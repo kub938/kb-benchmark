@@ -1,0 +1,177 @@
+/*
+ *  Copyright 2023 Collate.
+ *  Licensed under the Apache License, Version 2.0 (the "License");
+ *  you may not use this file except in compliance with the License.
+ *  You may obtain a copy of the License at
+ *  http://www.apache.org/licenses/LICENSE-2.0
+ *  Unless required by applicable law or agreed to in writing, software
+ *  distributed under the License is distributed on an "AS IS" BASIS,
+ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *  See the License for the specific language governing permissions and
+ *  limitations under the License.
+ */
+
+import {
+  createContext,
+  lazy,
+  ReactNode,
+  useCallback,
+  useContext,
+  useMemo,
+  useReducer,
+  useState,
+} from 'react';
+import { ActivityEvent } from '../../../generated/entity/activity/activityEvent';
+import { Conversation } from '../../../generated/entity/feed/conversation';
+import { useApplicationStore } from '../../../hooks/useApplicationStore';
+import { Task } from '../../../rest/tasksAPI';
+import withSuspenseFallback from '../../AppRouter/withSuspenseFallback';
+import {
+  ActivityFeedDrawerActions,
+  ActivityFeedProviderContextType,
+  ActivityFeedSelection,
+} from './ActivityFeedProviderContext.interface';
+const ActivityFeedDrawer = withSuspenseFallback(
+  lazy(() => import('../ActivityFeedDrawer/ActivityFeedDrawer'))
+);
+
+interface Props {
+  children: ReactNode;
+  // To override current userId in case of User profile page
+  // Will update logic to ser userID from props later
+  user?: string;
+}
+
+export const ActivityFeedContext = createContext({} as ActivityFeedSelection);
+
+const ActivityFeedActionsContext = createContext(
+  {} as ActivityFeedDrawerActions
+);
+
+const nextVersion = (version: number) => version + 1;
+
+const ActivityFeedProvider = ({ children, user }: Props) => {
+  const [selectedActivity, setSelectedActivity] = useState<ActivityEvent>();
+  const [selectedThread, setSelectedThread] = useState<Conversation>();
+  const [selectedTask, setSelectedTask] = useState<Task>();
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [threadVersion, bumpThreadVersion] = useReducer(nextVersion, 0);
+  const { currentUser } = useApplicationStore();
+  const userId = user ?? currentUser?.id ?? '';
+
+  const setActiveThread = useCallback((active?: Conversation) => {
+    setSelectedThread(active);
+    if (active) {
+      bumpThreadVersion();
+    }
+  }, []);
+
+  const setActiveTask = useCallback((active?: Task) => {
+    setSelectedTask(active);
+  }, []);
+
+  const setActiveActivity = useCallback((activity?: ActivityEvent) => {
+    setSelectedActivity(activity);
+    if (activity) {
+      bumpThreadVersion();
+    }
+  }, []);
+
+  const showTaskDrawer = useCallback((task: Task) => {
+    setIsDrawerOpen(true);
+    setSelectedTask(task);
+    setSelectedThread(undefined);
+    setSelectedActivity(undefined);
+  }, []);
+
+  // The drawer shows an activity ahead of a thread, and closing it keeps the
+  // activity selected, so opening a conversation drops it here.
+  const showDrawer = useCallback(
+    (thread: Conversation) => {
+      setIsDrawerOpen(true);
+      setSelectedActivity(undefined);
+      setActiveThread(thread);
+      setSelectedTask(undefined);
+    },
+    [setActiveThread]
+  );
+
+  const showActivityDrawer = useCallback(
+    (activity: ActivityEvent) => {
+      setIsDrawerOpen(true);
+      setSelectedThread(undefined);
+      setSelectedTask(undefined);
+      setActiveActivity(activity);
+    },
+    [setActiveActivity]
+  );
+
+  // Leaves the selection alone: the entity Activity tab's side panel shows the
+  // same thread or activity the drawer opened on.
+  const hideDrawer = useCallback(() => {
+    setIsDrawerOpen(false);
+  }, []);
+
+  const actions = useMemo(
+    () => ({
+      showDrawer,
+      showTaskDrawer,
+      showActivityDrawer,
+      hideDrawer,
+      setActiveThread,
+      setActiveTask,
+      setActiveActivity,
+      updateSelectedThread: setSelectedThread,
+      updateSelectedTask: setSelectedTask,
+      updateSelectedActivity: setSelectedActivity,
+    }),
+    [
+      showDrawer,
+      showTaskDrawer,
+      showActivityDrawer,
+      hideDrawer,
+      setActiveThread,
+      setActiveTask,
+      setActiveActivity,
+    ]
+  );
+
+  const selection = useMemo(
+    () => ({
+      selectedThread,
+      selectedTask,
+      selectedActivity,
+      isDrawerOpen,
+      threadVersion,
+      userId,
+    }),
+    [
+      selectedThread,
+      selectedTask,
+      selectedActivity,
+      isDrawerOpen,
+      threadVersion,
+      userId,
+    ]
+  );
+
+  return (
+    <ActivityFeedActionsContext.Provider value={actions}>
+      <ActivityFeedContext.Provider value={selection}>
+        {children}
+        {isDrawerOpen && <ActivityFeedDrawer open={isDrawerOpen} />}
+      </ActivityFeedContext.Provider>
+    </ActivityFeedActionsContext.Provider>
+  );
+};
+
+/** The drawer actions alone, for components that must not re-render on a selection. */
+export const useActivityFeedActions = () =>
+  useContext(ActivityFeedActionsContext);
+
+export const useActivityFeedProvider = (): ActivityFeedProviderContextType => ({
+  ...useContext(ActivityFeedContext),
+  ...useActivityFeedActions(),
+});
+
+export default ActivityFeedProvider;
