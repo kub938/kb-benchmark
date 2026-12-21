@@ -1,0 +1,14 @@
+{
+  "cause": "UI 쿼리 빌더의 Tier 필드(JSONLogicSearchClassBase.ts)는 fieldName 없이 키가 'tier'라서 {\"some\":[{\"var\":\"tier\"},{\"contains\":[{\"var\":\"tagFQN\"},[\"Tier.Tier1\"]]}]} 형태의 JSON Logic을 저장한다. 그러나 백엔드 RuleEngine에 넘어가는 맵은 엔티티를 JsonUtils.getMap으로 그대로 바꾼 것이고, 엔티티의 Tier는 tags 배열 안의 'Tier.*' 라벨로만 존재해 최상위 tier 키가 없다(tier는 검색 인덱스 문서에서만 파생된다). 따라서 var tier가 null이 되어 some은 항상 false이고, 예외도 없어 조용히 실패한다. 저장된 조건까지 동작하려면 평가 맵에 tags에서 뽑은 tier를 배열로 제공하거나, UI 필드를 tags로 매핑하고 저장된 규칙을 마이그레이션해야 한다.",
+  "files": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/rules/RuleEngine.java",
+    "openmetadata-ui/src/main/resources/ui/src/utils/JSONLogicSearchClassBase.ts",
+    "openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/elements/nodes/automatedTask/impl/CheckEntityAttributesImpl.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/elements/triggers/impl/TriggerEntityFilter.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/elements/triggers/WorkflowTriggerFilters.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/governance/approval/ApprovalGate.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/migration/utils/v210/MigrationUtil.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/migration/mysql/v210/Migration.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/migration/postgres/v210/Migration.java"
+  ]
+}

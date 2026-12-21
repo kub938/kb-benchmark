@@ -1,0 +1,15 @@
+{
+  "cause": "검색용 hasDomain() 변환(RBACConditionEvaluator.hasDomain)이 사용자의 도메인 ID만 domains.id term 절로 넣어 하위 도메인 문서를 제외한다. 반면 REST 엔티티 권한 판정(SubjectContext.hasDomains)은 FQN 계층을 따라 하위 도메인을 허용하므로 두 기준이 어긋난다. 또한 executionSummary API는 TestSuiteResource가 SubjectContext를 넘기지 않고 TestSuiteRepository.getTestSummary(UUID)가 주체 없는 aggregate를 호출해 RBAC 필터 없이 전체 도메인을 집계한다. dataQualityReport의 domain 파라미터 필터(addDomainFilter)도 정확히 일치하는 term뿐이라 하위 도메인까지 포함하는 목록 필터(SearchListFilter)와 다르고, DB 목록의 도메인 제한(EntityUtil.applyDomainQueryParam)도 배정된 도메인 ID만 사용한다.",
+  "files": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/search/security/RBACConditionEvaluator.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestSuiteRepository.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/dqtests/TestSuiteResource.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/search/queries/QueryBuilderFactory.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/queries/ElasticQueryBuilderFactory.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/queries/OpenSearchQueryBuilderFactory.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/queries/ElasticQueryBuilder.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/queries/OpenSearchQueryBuilder.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/EntityUtil.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchSearchManager.java"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "cause": "서비스 Insights 탭의 Agent 목록(agentsInfo)은 chartDataStream WebSocket 프레임이 올 때마다 ServiceInsightsTab.onSocketDataUpdate에서 통째로 교체된다. 서버(DataInsightSystemChartRepository)는 스트림이 끝나거나(COMPLETED) 실패하면(FAILED) ingestionPipelineStatus를 빈 배열로 보내고, 검색 조회가 실패한 DATA 프레임도 빈/부분 배열이 된다. 프런트는 Collate Agent만 이전 값을 보존하고(prev.filter(isCollateAgent)) 수집 Agent는 보존하지 않아, 빈 프레임이 오면 수집 Agent가 목록에서 사라지고 스트림 종료 후 재조회도 없어 새로고침해야 복구된다. 강제 종료된 프로세스는 종료 상태/terminal progress를 보내지 못해 상태가 running으로 남는 점(IngestionProgressTracker, useMetadataAgents)도 갱신이 멈추는 데 기여한다(추정).",
+  "files": [
+    "openmetadata-ui/src/main/resources/ui/src/components/ServiceInsights/ServiceInsightsTab.tsx",
+    "openmetadata-ui/src/main/resources/ui/src/utils/AgentsStatusWidgetUtils.tsx",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/DataInsightSystemChartRepository.java",
+    "openmetadata-ui/src/main/resources/ui/src/components/ServiceInsights/ServiceInsightsTab.interface.ts",
+    "openmetadata-ui/src/main/resources/ui/src/pages/ServiceDetailsPage/ServiceDetailsPage.tsx",
+    "openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/hooks/useMetadataAgents.ts",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/IngestionPipelineRepository.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/monitoring/IngestionProgressTracker.java"
+  ]
+}

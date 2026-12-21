@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#40431 Lineage 그래프의 Load more 위치와 자식 순서</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }
+  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; }
+  .ln { color: var(--muted); user-select: none; display: inline-block; width: 4ch; text-align: right; margin-right: 12px; }
+  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }
+  .diagram { overflow-x: auto; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .diagram svg text { fill: var(--text); font: 13px -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }
+  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .diagram .edge-label { fill: var(--muted); font-size: 11px; }
+  .legend { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+  .legend .swatch { width: 14px; height: 14px; border-radius: 3px; background: var(--hot-soft); border: 1.5px solid var(--hot); }
+  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }
+  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  ol.flow li.hot { border-left-color: var(--hot); }
+  ol.flow li.hot::before { background: var(--hot); color: #fff; }
+  ul.files { padding-left: 18px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">
+    <span><a href="https://github.com/open-metadata/OpenMetadata/issues/40431">이슈 #40431</a></span>
+    <span>작성 기준 커밋 <code>snapshot</code></span>
+    <span>2026-12-21</span>
+  </div>
+  <h1>Lineage 그래프에서 "Load more"가 정렬되지 않은 테이블들 사이에 나타남</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card">
+    <dl>
+      <dt>문제</dt><dd>자식이 한 페이지(기본 50개)보다 많으면 "Load more"는 그 부모의 자식 중 맨 끝에, 자식은 이름순으로 놓여야 한다. 실제로는 "Load more"가 열 중간에 놓이고 주변 테이블도 순서가 없다. 하위 테이블이 123개인 테이블을 레벨당 50개로 열면 재현된다.</dd>
+      <dt>문제 원인</dt><dd>
+        <ol>
+          <li>서버의 필터 없는 조회는 페이지를 이름순으로 자르지 않는다.
+            <ul>
+              <li>downstream: 검색 요청에 <code>from</code>/<code>size</code>만 있고 <code>sort</code>가 없다. <a href="https://github.com/open-metadata/OpenMetadata/blob/6abf87c6ee5c06bb53e42732cf89ba76a022f6c9/openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/EsUtils.java#L487-L489"><code>elasticsearch/EsUtils.java:487-489</code></a></li>
+              <li>upstream: 문서에 저장된 목록을 정렬 없이 자른다. <a href="https://github.com/open-metadata/OpenMetadata/blob/6abf87c6ee5c06bb53e42732cf89ba76a022f6c9/openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ESLineageGraphBuilder.java#L172-L174"><code>elasticsearch/ESLineageGraphBuilder.java:172-174</code></a></li>
+            </ul></li>
+          <li>화면은 "Load more"까지 일반 노드처럼 표시 이름으로 정렬한다. 그래서 "Load more (73 more)"가 L 자리에 들어간다. <a href="https://github.com/open-metadata/OpenMetadata/blob/6abf87c6ee5c06bb53e42732cf89ba76a022f6c9/openmetadata-ui/src/main/resources/ui/src/utils/EntityLineageNodeUtils.ts#L558-L560"><code>utils/EntityLineageNodeUtils.ts:558-560</code></a></li>
+          <li>ELK에는 노드 순서를 지키라는 옵션이 없고 교차 최소화(<code>LAYER_SWEEP</code>)가 켜져 있어, 열 안의 순서를 ELK가 다시 정한다. <a href="https://github.com/open-metadata/OpenMetadata/blob/6abf87c6ee5c06bb53e42732cf89ba76a022f6c9/openmetadata-ui/src/main/resources/ui/src/utils/Lineage/Layout/ELKUtil/ELKUtil.ts#L43-L44"><code>utils/Lineage/Layout/ELKUtil/ELKUtil.ts:43-44</code></a> <span class="badge guess">추정</span> 실제 재배치 결과는 실행해 보지 않았다.</li>
+        </ol></dd>
+      <dt>결과</dt><dd>열 맨 아래까지 내려간 사용자가 lineage가 끝났다고 오해할 수 있다. 추가로 불러온 테이블도 기존 테이블 사이에 섞여, 무엇이 새로 들어왔는지 알기 어렵다.</dd>
+    </dl>
+  </div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 860 330" role="img" aria-label="모듈 관계도">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+      <g class="node"><rect x="20" y="130" width="170" height="50" rx="8"/><text x="105" y="160" text-anchor="middle">Lineage.tsx</text></g>
+      <g class="node"><rect x="330" y="20" width="220" height="50" rx="8"/><text x="440" y="50" text-anchor="middle">ES/OSLineageGraphBuilder</text></g>
+      <g class="node hot"><rect x="670" y="20" width="170" height="50" rx="8"/><text x="755" y="50" text-anchor="middle">EsUtils / OsUtils</text></g>
+      <g class="node"><rect x="330" y="100" width="220" height="50" rx="8"/><text x="440" y="130" text-anchor="middle">EntityLineagePureUtils.ts</text></g>
+      <g class="node hot"><rect x="330" y="180" width="220" height="50" rx="8"/><text x="440" y="210" text-anchor="middle">EntityLineageNodeUtils.ts</text></g>
+      <g class="node"><rect x="330" y="260" width="220" height="50" rx="8"/><text x="440" y="290" text-anchor="middle">ElkLayoutUtils.ts</text></g>
+      <g class="node hot"><rect x="670" y="260" width="170" height="50" rx="8"/><text x="755" y="290" text-anchor="middle">ELKUtil.ts</text></g>
+      <path class="edge" d="M150,130 L330,48" marker-end="url(#arrow)"/><text class="edge-label" x="215" y="76" text-anchor="middle">lineage API</text>
+      <path class="edge" d="M190,147 L330,127" marker-end="url(#arrow)"/><text class="edge-label" x="270" y="118" text-anchor="middle">parseLineageData</text>
+      <path class="edge" d="M190,165 L330,202" marker-end="url(#arrow)"/><text class="edge-label" x="270" y="172" text-anchor="middle">createNodes</text>
+      <path class="edge" d="M150,180 L330,282" marker-end="url(#arrow)"/><text class="edge-label" x="190" y="252" text-anchor="middle">positionNodesUsingElk</text>
+      <path class="edge" d="M550,45 L670,45" marker-end="url(#arrow)"/><text class="edge-label" x="610" y="37" text-anchor="middle">getSearchRequest</text>
+      <path class="edge" d="M550,285 L670,285" marker-end="url(#arrow)"/><text class="edge-label" x="610" y="277" text-anchor="middle">layoutGraph</text>
+    </svg>
+    <div class="legend"><span class="swatch"></span>빨간색 칸 = 이슈 발생 지점</div>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <ol class="flow">
+      <li>사용자가 하위 테이블 123개인 테이블의 lineage를 연다 → <code>fetchLineageData</code>가 레벨당 50개로 조회한다.</li>
+      <li class="hot">서버가 정렬 조건 없이 50건을 고른다. 이름순 첫 50개라는 보장이 없다. <span class="badge hot">순서 어긋남</span></li>
+      <li><code>parseLineageData</code>가 부모의 전체 자식 수(123)와 받은 엣지 수(50)를 비교해 "Load more (73 more)" 노드와 엣지를 배열 끝에 붙인다.</li>
+      <li class="hot"><code>createNodes</code>가 전체를 표시 이름으로 다시 정렬한다. 끝에 있던 "Load more"가 L 자리로 옮겨진다. <span class="badge hot">증상 발생</span></li>
+      <li class="hot">ELK가 노드의 y 좌표를 정한다. 입력 순서를 지키라는 옵션이 없어 열 안의 순서가 또 바뀔 수 있다. <span class="badge hot">증상 발생</span> <span class="badge guess">추정</span></li>
+      <li>"Load more"를 누르면 <code>selectLoadMoreNode</code>가 <code>from=50</code>으로 다음 페이지를 받아 기존 데이터와 합치고, 3~5단계를 전체 노드에 다시 수행한다.</li>
+      <li class="hot">새 자식 50개가 기존 자식과 함께 정렬·배치되어 사이사이에 섞인다. 새 "Load more (23 more)"도 끝으로 가지 않는다. <span class="badge hot">증상 발생</span></li>
+    </ol>
+  </div>
+
+  <h2>모듈별 상세 동작</h2>
+
+  <div class="card hot">
+    <h3><code>utils/EntityLineageNodeUtils.ts</code> <span class="badge role">노드 생성</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>lineage 데이터를 React Flow 노드로 바꾼다.</dd>
+      <dt>입력</dt><dd>노드·엣지 배열, 루트 FQN, 들어오고 나가는 엣지 맵</dd>
+      <dt>동작</dt><dd>FQN으로 중복을 없애고 <code>getEntityName</code>(displayName, 없으면 name)의 <code>localeCompare</code>로 정렬한다. "Load more"인지는 정렬이 끝난 뒤 노드 타입을 정할 때만 확인한다.</dd>
+      <dt>출력</dt><dd>좌표가 모두 (0, 0)인 노드 배열</dd>
+      <dt>이슈 관계</dt><dd>"Load more"를 예외로 두지 않고, 부모별로 묶지도 않는다. 정렬 기준도 서버 쪽 필터 조회의 기준(FQN)과 다르다.</dd>
+    </dl>
+    <pre><code><span class="hl"><span class="ln">558</span>  const uniqueNodesData = Array.from(uniqueNodesMap.values()).sort((a, b) =&gt;</span>
+<span class="hl"><span class="ln">559</span>    getEntityName(a).localeCompare(getEntityName(b))</span>
+<span class="hl"><span class="ln">560</span>  );</span></code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/6abf87c6ee5c06bb53e42732cf89ba76a022f6c9/openmetadata-ui/src/main/resources/ui/src/utils/EntityLineageNodeUtils.ts#L558-L560"><code>utils/EntityLineageNodeUtils.ts:558-560</code></a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>utils/Lineage/Layout/ELKUtil/ELKUtil.ts</code> <span class="badge role">레이아웃 엔진</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>elkjs를 감싸 공통 옵션으로 그래프를 배치한다.</dd>
+      <dt>입력</dt><dd>크기가 있는 노드, 엣지, 선택적 옵션</dd>
+      <dt>동작</dt><dd>같은 두 노드 사이의 엣지를 하나로 줄인 뒤 <code>layered</code> 알고리즘을 실행한다.</dd>
+      <dt>출력</dt><dd>노드별 x, y 좌표</dd>
+      <dt>이슈 관계</dt><dd>모델 순서 관련 옵션이 없다. <code>semiInteractive</code>는 켜져 있지만 호출하는 쪽이 노드별 위치 힌트를 넘기지 않는다. <code>LineageMap.component.tsx</code>도 이 클래스를 쓰므로 기본 옵션은 두 화면이 공유한다.</dd>
+    </dl>
+    <pre><code><span class="ln">36</span>  static layoutOptions: LayoutOptions = {
+<span class="ln">37</span>    &#x27;elk.algorithm&#x27;: &#x27;layered&#x27;,
+<span class="ln">38</span>    &#x27;elk.direction&#x27;: &#x27;RIGHT&#x27;,
+<span class="ln">39</span>    &#x27;elk.spacing.componentComponent&#x27;: &#x27;180&#x27;,
+<span class="ln">40</span>    &#x27;elk.spacing.edgeEdge&#x27;: &#x27;24&#x27;,
+<span class="ln">41</span>    &#x27;elk.spacing.edgeNode&#x27;: &#x27;48&#x27;,
+<span class="ln">42</span>    &#x27;elk.spacing.nodeNode&#x27;: &#x27;110&#x27;,
+<span class="hl"><span class="ln">43</span>    &#x27;elk.layered.crossingMinimization.strategy&#x27;: &#x27;LAYER_SWEEP&#x27;,</span>
+<span class="hl"><span class="ln">44</span>    &#x27;elk.layered.crossingMinimization.semiInteractive&#x27;: &#x27;true&#x27;,</span>
+<span class="ln">45</span>    &#x27;elk.layered.mergeEdges&#x27;: &#x27;false&#x27;,
+<span class="ln">46</span>    &#x27;elk.layered.nodePlacement.bk.fixedAlignment&#x27;: &#x27;BALANCED&#x27;,
+<span class="ln">47</span>    &#x27;elk.layered.nodePlacement.strategy&#x27;: &#x27;BRANDES_KOEPF&#x27;,</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/6abf87c6ee5c06bb53e42732cf89ba76a022f6c9/openmetadata-ui/src/main/resources/ui/src/utils/Lineage/Layout/ELKUtil/ELKUtil.ts#L36-L47"><code>utils/Lineage/Layout/ELKUtil/ELKUtil.ts:36-47</code></a>
+  </div>
+
+  <div class="card">
+    <h3><code>utils/Lineage/Layout/ElkLayoutUtils.ts</code> <span class="badge role">레이아웃 어댑터</span></h3>
+    <dl>
+      <dt>역할</dt><dd>React Flow 노드를 ELK 형식으로 바꾸고 결과 좌표를 되돌려 넣는다.</dd>
+      <dt>입력</dt><dd>노드, 엣지, lineage가 있는 컬럼 맵</dd>
+      <dt>동작</dt><dd>노드마다 <code>id</code>, <code>width</code>, <code>height</code>만 넘긴다. 자식 순서나 "Load more" 여부는 전달하지 않는다.</dd>
+      <dt>출력</dt><dd>ELK 좌표를 그대로 쓴 노드. 배치 후 순서를 바로잡는 단계는 없다.</dd>
+      <dt>이슈 관계</dt><dd>순서 정보가 이 경계에서 사라지고, ELK가 정한 y가 곧 화면 순서가 된다.</dd>
+    </dl>
+    <pre><code><span class="ln">64</span>    const updatedNodes: Node[] = nodes.map((node) =&gt; {
+<span class="ln">65</span>      const layoutedNode = layoutedMap.get(node.id);
+<span class="ln">66</span>
+<span class="ln">67</span>      return {
+<span class="ln">68</span>        ...node,
+<span class="hl"><span class="ln">69</span>        position: { x: layoutedNode?.x ?? 0, y: layoutedNode?.y ?? 0 },</span>
+<span class="ln">70</span>        height: layoutedNode?.height ?? node.height,
+<span class="ln">71</span>        hidden: false,
+<span class="ln">72</span>      };
+<span class="ln">73</span>    });</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/6abf87c6ee5c06bb53e42732cf89ba76a022f6c9/openmetadata-ui/src/main/resources/ui/src/utils/Lineage/Layout/ElkLayoutUtils.ts#L64-L73"><code>utils/Lineage/Layout/ElkLayoutUtils.ts:64-73</code></a>
+  </div>
+
+  <div class="card">
+    <h3><code>utils/EntityLineagePureUtils.ts</code> <span class="badge role">데이터 변환</span></h3>
+    <dl>
+      <dt>역할</dt><dd>API 응답을 노드·엣지 배열로 바꾸고 "Load more" 노드를 만든다.</dd>
+      <dt>입력</dt><dd>노드 맵, 상·하위 엣지 맵, 교차 엣지</dd>
+      <dt>동작</dt><dd>부모별 엣지 수가 <code>paging</code>의 전체 수보다 적으면 "Load more"를 만든다. <code>pagination_data</code>에 부모 id와 다음 시작 위치를 담는다.</dd>
+      <dt>출력</dt><dd>일반 노드, "Load more", 임시 테이블 순서로 이어 붙인 배열</dd>
+      <dt>이슈 관계</dt><dd>여기서는 "Load more"가 일반 노드 뒤에 있지만, 이후 <code>createNodes</code>의 정렬이 이 순서를 없앤다. 부모를 알 수 있는 <code>parentId</code>는 정렬에 쓰이지 않는다.</dd>
+    </dl>
+    <pre><code><span class="ln">229</span>    type: EntityLineageNodeType.LOAD_MORE,
+<span class="ln">230</span>    name: `load_more_${uniqueNodeId}_${parentNode.id}`,
+<span class="hl"><span class="ln">231</span>    displayName: t(&#x27;label.load-more-count&#x27;, {</span>
+<span class="hl"><span class="ln">232</span>      count: totalCount - currentCount,</span>
+<span class="hl"><span class="ln">233</span>    }),</span>
+<span class="ln">234</span>    fullyQualifiedName: `load_more_${uniqueNodeId}_${parentNode.id}`,
+<span class="ln">235</span>    pagination_data: {
+<span class="ln">236</span>      index: currentCount,
+<span class="ln">237</span>      parentId: parentNode.id,
+<span class="ln">238</span>      childrenLength: totalCount - currentCount,
+<span class="ln">239</span>    },
+<span class="ln">240</span>    entityType: &#x27;load_more&#x27;,
+<span class="ln">241</span>    direction,</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/6abf87c6ee5c06bb53e42732cf89ba76a022f6c9/openmetadata-ui/src/main/resources/ui/src/utils/EntityLineagePureUtils.ts#L229-L241"><code>utils/EntityLineagePureUtils.ts:229-241</code></a>
+  </div>
+
+  <div class="card">
+    <h3><code>components/Lineage/Lineage/Lineage.tsx</code> <span class="badge role">컴포넌트</span></h3>
+    <dl>
+      <dt>역할</dt><dd>lineage 조회, 상태 관리, 다시 그리기를 맡는다.</dd>
+      <dt>입력</dt><dd>대상 FQN, lineage 설정, 노드 클릭</dd>
+      <dt>동작</dt><dd>"Load more" 클릭 시 <code>from</code>으로 다음 페이지를 받아 기존 맵과 합치고, <code>redrawLineage</code>가 노드 생성과 ELK 배치를 처음부터 다시 한다.</dd>
+      <dt>출력</dt><dd>React Flow의 <code>nodes</code>, <code>edges</code> 상태</dd>
+      <dt>이슈 관계</dt><dd>어떤 자식이 먼저 로드됐는지 기록하지 않아, 다시 그릴 때 "기존 뒤에 추가"를 구분할 정보가 없다.</dd>
+    </dl>
+    <pre><code><span class="ln">1593</span>        const concatenatedLineageData = {
+<span class="ln">1594</span>          nodes: {
+<span class="hl"><span class="ln">1595</span>            ...lineageData?.nodes,</span>
+<span class="hl"><span class="ln">1596</span>            ...addBaseNodeDepthToNodes(request.baseDepth, res.nodes),</span>
+<span class="ln">1597</span>          },
+<span class="ln">1598</span>          downstreamEdges: {
+<span class="ln">1599</span>            ...lineageData?.downstreamEdges,
+<span class="ln">1600</span>            ...res.downstreamEdges,
+<span class="ln">1601</span>          },</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/6abf87c6ee5c06bb53e42732cf89ba76a022f6c9/openmetadata-ui/src/main/resources/ui/src/components/Lineage/Lineage/Lineage.tsx#L1593-L1601"><code>components/Lineage/Lineage/Lineage.tsx:1593-1601</code></a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>EsUtils.java</code> / <code>OsUtils.java</code> <span class="badge role">검색 요청</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>lineage 탐색용 Elasticsearch/OpenSearch 요청을 만든다.</dd>
+      <dt>입력</dt><dd>방향, 필터, 검색 키, <code>from</code>, <code>size</code></dd>
+      <dt>동작</dt><dd>쿼리, 페이지 범위, 자식 수 집계를 넣는다. 정렬은 넣지 않는다.</dd>
+      <dt>출력</dt><dd><code>SearchRequest</code></dd>
+      <dt>이슈 관계</dt><dd>페이지가 이름순이 아니면, 화면에서 이름순으로 정렬할 때 다음 페이지의 자식이 기존 자식 사이로 들어간다.</dd>
+    </dl>
+    <pre><code><span class="ln">487</span>    searchRequestBuilder.query(restrictToOrgWideMemories(baseQuery));
+<span class="hl"><span class="ln">488</span>    searchRequestBuilder.from(from);</span>
+<span class="hl"><span class="ln">489</span>    searchRequestBuilder.size(size);</span>
+<span class="ln">490</span>
+<span class="ln">491</span>    // Add aggregation if needed
+<span class="ln">492</span>    if (!nullOrEmpty(aggName)) {
+<span class="ln">493</span>      String aggField = getLineageDirectionAggregationField(direction);
+<span class="ln">494</span>      searchRequestBuilder.aggregations(
+<span class="ln">495</span>          aggName, Aggregation.of(a -&gt; a.terms(t -&gt; t.field(aggField))));
+<span class="ln">496</span>    }</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/6abf87c6ee5c06bb53e42732cf89ba76a022f6c9/openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/EsUtils.java#L487-L496"><code>elasticsearch/EsUtils.java:487-496</code></a>
+  </div>
+
+  <div class="card">
+    <h3><code>ESLineageGraphBuilder.java</code> / <code>OSLineageGraphBuilder.java</code> <span class="badge role">그래프 탐색</span></h3>
+    <dl>
+      <dt>역할</dt><dd>한 단계씩 검색하며 lineage 결과를 만든다.</dd>
+      <dt>입력</dt><dd><code>SearchLineageRequest</code>(깊이, <code>layerFrom</code>, <code>layerSize</code>)</dd>
+      <dt>동작</dt><dd>downstream은 검색 요청에서, upstream은 문서의 <code>upstreamLineage</code> 목록을 <code>paginateList</code>로 잘라 페이지를 나눈다.</dd>
+      <dt>출력</dt><dd>노드와 엣지를 담은 <code>HashMap</code>. 맵 순서에 의미가 없다.</dd>
+      <dt>이슈 관계</dt><dd>필터가 있는 조회는 <code>FilteredLineagePage</code>가 자식을 FQN 순(<code>TreeSet</code>)으로 자르지만, 필터 없는 조회는 그렇지 않다.</dd>
+    </dl>
+    <pre><code><span class="hl"><span class="ln">172</span>          List&lt;EsLineageData&gt; paginatedUpstreamEntities =</span>
+<span class="hl"><span class="ln">173</span>              paginateList(</span>
+<span class="hl"><span class="ln">174</span>                  upStreamEntities, lineageRequest.getLayerFrom(), lineageRequest.getLayerSize());</span>
+<span class="ln">175</span>          for (EsLineageData data : paginatedUpstreamEntities) {
+<span class="ln">176</span>            result.getUpstreamEdges().putIfAbsent(data.getDocId(), data.withToEntity(toEntity));</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/6abf87c6ee5c06bb53e42732cf89ba76a022f6c9/openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ESLineageGraphBuilder.java#L172-L176"><code>elasticsearch/ESLineageGraphBuilder.java:172-176</code></a>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li>ELK가 123개 자식 그래프에서 실제로 어떤 순서를 내는지는 실행으로 확인하지 않았다.</li>
+    <li>"이름순"의 기준이 정해져 있지 않다. 화면은 displayName, 서버의 필터 조회는 FQN을 쓰므로 displayName이 따로 있는 테이블에서 두 순서가 달라진다.</li>
+    <li>한 자식이 여러 부모에 연결될 때 어느 부모의 순서를 따를지 이슈에 나와 있지 않다.</li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul class="files">
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/6abf87c6ee5c06bb53e42732cf89ba76a022f6c9/openmetadata-ui/src/main/resources/ui/src/utils/EntityLineageNodeUtils.ts#L542-L613"><code>utils/EntityLineageNodeUtils.ts:542-613</code></a> — 노드 생성과 정렬</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/6abf87c6ee5c06bb53e42732cf89ba76a022f6c9/openmetadata-ui/src/main/resources/ui/src/utils/Lineage/Layout/ELKUtil/ELKUtil.ts#L34-L89"><code>utils/Lineage/Layout/ELKUtil/ELKUtil.ts:34-89</code></a> — ELK 옵션과 실행</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/6abf87c6ee5c06bb53e42732cf89ba76a022f6c9/openmetadata-ui/src/main/resources/ui/src/utils/Lineage/Layout/ElkLayoutUtils.ts#L32-L82"><code>utils/Lineage/Layout/ElkLayoutUtils.ts:32-82</code></a> — ELK 입출력 변환</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/6abf87c6ee5c06bb53e42732cf89ba76a022f6c9/openmetadata-ui/src/main/resources/ui/src/utils/EntityLineagePureUtils.ts#L217-L296"><code>utils/EntityLineagePureUtils.ts:217-296</code></a> — "Load more" 노드 생성</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/6abf87c6ee5c06bb53e42732cf89ba76a022f6c9/openmetadata-ui/src/main/resources/ui/src/components/Lineage/Lineage/Lineage.tsx#L1557-L1664"><code>components/Lineage/Lineage/Lineage.tsx:1557-1664</code></a> — "Load more" 클릭 처리</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/6abf87c6ee5c06bb53e42732cf89ba76a022f6c9/openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/EsUtils.java#L449-L502"><code>elasticsearch/EsUtils.java:449-502</code></a> — Elasticsearch 검색 요청</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/6abf87c6ee5c06bb53e42732cf89ba76a022f6c9/openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OsUtils.java#L460-L500"><code>opensearch/OsUtils.java:460-500</code></a> — OpenSearch 검색 요청</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/6abf87c6ee5c06bb53e42732cf89ba76a022f6c9/openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ESLineageGraphBuilder.java#L218-L325"><code>elasticsearch/ESLineageGraphBuilder.java:218-325</code></a> — downstream 탐색</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/6abf87c6ee5c06bb53e42732cf89ba76a022f6c9/openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OSLineageGraphBuilder.java#L173-L175"><code>opensearch/OSLineageGraphBuilder.java:173-175</code></a> — upstream 페이지 자르기</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/6abf87c6ee5c06bb53e42732cf89ba76a022f6c9/openmetadata-service/src/main/java/org/openmetadata/service/search/lineage/FilteredLineagePage.java#L170-L198"><code>lineage/FilteredLineagePage.java:170-198</code></a> — 필터 조회의 이름순 페이지</li>
+  </ul>
+
+  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+</body>
+</html>

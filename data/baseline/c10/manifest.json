@@ -1,0 +1,11 @@
+{
+  "cause": "Okta confidential 클라이언트의 저장 검증(OktaAuthValidator.validateOktaConfidentialClient)은 스코프를 discovery 문서의 scopes_supported 와만 비교하고, 자격 증명은 스코프 없이 introspect 엔드포인트로만 확인한다. Okta 는 discovery 에 offline_access 를 광고하지만 해당 앱에 Refresh Token grant 나 인가 서버 정책이 없으면 authorize 단계에서 거부하므로, 실제로 쓸 수 없는 스코프가 검증을 통과해 저장된다. 저장 즉시 보안 설정이 다시 로드되고 AuthenticationCodeFlowHandler 가 그 스코프를 모든 로그인 요청에 넣어, 콜백에서 오류 응답을 받아 'Bad authentication response' 500 으로 끝난다. 설정 저장 전에 실제 클라이언트로 요청 스코프가 허용되는지 확인하고 scope 필드 오류로 알려주는 단계가 없는 것이 핵심이다.",
+  "files": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/security/auth/validator/OktaAuthValidator.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/security/AuthenticationCodeFlowHandler.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/security/auth/validator/OidcDiscoveryValidator.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/ValidationHttpUtil.java",
+    "openmetadata-ui/src/main/resources/ui/src/utils/AuthProvider.util.ts",
+    "openmetadata-ui/src/main/resources/ui/public/locales/en-US/SSO/oktaSSOClientConfig.md"
+  ]
+}

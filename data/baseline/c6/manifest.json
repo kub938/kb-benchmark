@@ -1,0 +1,13 @@
+{
+  "cause": "emailClaim이 비어 있으면 로그인은 legacy 경로인 AuthenticationCodeFlowHandler.getOrCreateOidcUser를 타는데, OidcIdentityResolver가 이미 구한 displayName이 이 메서드에 전달되지 않아 신규·기존 사용자 모두 표시 이름이 비어 있게 된다. picture 클레임은 서버 어디에서도 읽지 않아 profile.images가 채워지지 않는다. 프론트엔드는 confidential이면 백엔드가 처리한다고 가정하고 콜백 URL의 로그인 이름(jdoe)과 빈 사진만 넘기며, 표시 이름이 비어 있으면 그 로그인 이름을 표시 이름으로 저장한다. 또한 기존 사용자를 \"id,roles,teams\" 필드로만 조회해 profile이 null인 채로 addOrUpdateUser(전체 PUT)를 호출하므로, 관리자·팀 배정 시 저장된 프로필이 삭제된다.",
+  "files": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/security/AuthenticationCodeFlowHandler.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/security/SecurityUtil.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/UserUtil.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/security/EmailFirstUserProvisioner.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/security/OidcIdentityResolver.java",
+    "openmetadata-ui/src/main/resources/ui/src/utils/AuthProvider.util.ts",
+    "openmetadata-ui/src/main/resources/ui/src/utils/UserDataUtils.ts",
+    "openmetadata-service/src/main/java/org/openmetadata/service/security/auth/SamlAuthServletHandler.java"
+  ]
+}

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#35674 서버 방식 OIDC 로그인 시 표시 이름·프로필 사진 미반영</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }
+  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; }
+  .ln { color: var(--muted); user-select: none; display: inline-block; width: 3ch; text-align: right; margin-right: 12px; }
+  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }
+  .diagram { overflow-x: auto; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .diagram svg text { fill: var(--text); font: 13px -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }
+  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .diagram .edge-label { fill: var(--muted); font-size: 11px; }
+  .legend { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+  .legend .swatch { width: 14px; height: 14px; border-radius: 3px; background: var(--hot-soft); border: 1.5px solid var(--hot); }
+  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }
+  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  ol.flow li.hot { border-left-color: var(--hot); }
+  ol.flow li.hot::before { background: var(--hot); color: #fff; }
+  ul.files { padding-left: 18px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+<div class="meta"><span><a href="https://github.com/open-metadata/OpenMetadata/issues/35674">이슈 #35674</a></span><span>작성 기준 커밋 <code>snapshot</code></span><span>2026-12-21</span></div>
+<h1>서버 방식 OIDC로 로그인하면 사용자의 표시 이름과 프로필 사진이 반영되지 않음</h1>
+<h2>이슈 요약</h2><div class="card"><dl>
+<dt>문제</dt><dd>confidential OIDC 클라이언트에서 <code>emailClaim</code>을 비워 두고 로그인하면, 제공자의 이름과 사진 대신 로그인 이름과 머리글자가 보인다. 관리자나 팀이 배정되는 로그인에서는 저장돼 있던 프로필이 사라지기도 한다. public 클라이언트는 정상이다.</dd>
+<dt>문제 원인</dt><dd><ul>
+<li><b>표시 이름</b>: 리졸버가 이름을 구하지만 legacy 분기는 <code>getOrCreateOidcUser</code>에 넘기지 않는다. <a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-service/src/main/java/org/openmetadata/service/security/AuthenticationCodeFlowHandler.java#L647-L650">AuthenticationCodeFlowHandler.java:647-650</a></li>
+<li><b>사진</b>: 서버의 OIDC 로그인 경로에 <code>picture</code> 클레임을 읽는 코드가 없다. <a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-service/src/main/java/org/openmetadata/service/security/OidcIdentityResolver.java#L24-L25">OidcIdentityResolver.java:24-25</a></li>
+<li><b>화면 쪽 보완 없음</b>: 프론트엔드는 confidential이면 백엔드가 처리한다고 보고 이름과 이메일만 남긴다. <a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-ui/src/main/resources/ui/src/utils/AuthProvider.util.ts#L508-L513">AuthProvider.util.ts:508-513</a></li>
+<li><b>프로필 삭제</b>:<ol>
+<li>기존 사용자를 <code>id,roles,teams</code>만으로 조회해 <code>profile</code>이 null이 된다. <a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-service/src/main/java/org/openmetadata/service/security/AuthenticationCodeFlowHandler.java#L1194-L1195">AuthenticationCodeFlowHandler.java:1194-1195</a></li>
+<li>관리자·팀 변경이 있으면 그 객체를 통째로 저장한다. <a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-service/src/main/java/org/openmetadata/service/security/AuthenticationCodeFlowHandler.java#L1217-L1219">AuthenticationCodeFlowHandler.java:1217-1219</a></li>
+<li>저장 로직이 null을 삭제로 보고 기존 프로필을 지운다. <a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/UserRepository.java#L1902-L1904">UserRepository.java:1902-1904</a></li></ol></li>
+</ul></dd>
+<dt>결과</dt><dd>사용자 메뉴와 <code>GET /users/loggedInUser</code>에 제공자의 이름과 사진이 나오지 않는다. 표시 이름이 비어 있던 사용자는 프론트엔드가 로그인 이름(<code>jdoe</code>)을 표시 이름으로 저장해 버린다. 권한이 바뀌는 로그인에서는 기존 사진과 구독 설정이 함께 사라진다.</dd>
+</dl></div>
+<h2>연관 모듈 지도</h2><div class="card diagram"><svg viewBox="0 0 860 400" role="img" aria-label="모듈 관계도"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker></defs><g class="node"><rect x="20" y="20" width="200" height="54" rx="8"/><text x="120.0" y="43" text-anchor="middle">OidcIdentityResolver</text><text class="edge-label" x="120.0" y="62" text-anchor="middle">클레임 → 신원</text></g><g class="node"><rect x="330" y="20" width="200" height="54" rx="8"/><text x="430.0" y="43" text-anchor="middle">AuthenticationCodeFlow…</text><text class="edge-label" x="430.0" y="62" text-anchor="middle">handleCallback</text></g><g class="node"><rect x="640" y="20" width="200" height="54" rx="8"/><text x="740.0" y="43" text-anchor="middle">EmailFirstUserProvisioner</text><text class="edge-label" x="740.0" y="62" text-anchor="middle">emailClaim 설정 시</text></g><g class="node hot"><rect x="20" y="130" width="200" height="54" rx="8"/><text x="120.0" y="153" text-anchor="middle">SecurityUtil</text><text class="edge-label" x="120.0" y="172" text-anchor="middle">이름 추출 · picture 없음</text></g><g class="node hot"><rect x="330" y="130" width="200" height="54" rx="8"/><text x="430.0" y="153" text-anchor="middle">getOrCreateOidcUser</text><text class="edge-label" x="430.0" y="172" text-anchor="middle">emailClaim 미설정 시 (legacy)</text></g><g class="node"><rect x="640" y="130" width="200" height="54" rx="8"/><text x="740.0" y="153" text-anchor="middle">UserUtil</text><text class="edge-label" x="740.0" y="172" text-anchor="middle">addOrUpdateUser</text></g><g class="node"><rect x="640" y="240" width="200" height="54" rx="8"/><text x="740.0" y="263" text-anchor="middle">UserRepository</text><text class="edge-label" x="740.0" y="282" text-anchor="middle">전체 필드 비교(PUT)</text></g><g class="node"><rect x="20" y="320" width="200" height="54" rx="8"/><text x="120.0" y="343" text-anchor="middle">SamlCallback.tsx</text><text class="edge-label" x="120.0" y="362" text-anchor="middle">URL의 name, 빈 picture</text></g><g class="node hot"><rect x="330" y="320" width="200" height="54" rx="8"/><text x="430.0" y="343" text-anchor="middle">AuthProvider.util.ts</text><text class="edge-label" x="430.0" y="362" text-anchor="middle">prepareUserProfile…</text></g><g class="node"><rect x="640" y="320" width="200" height="54" rx="8"/><text x="740.0" y="343" text-anchor="middle">UserDataUtils.ts</text><text class="edge-label" x="740.0" y="362" text-anchor="middle">checkIfUpdateRequired</text></g><path class="edge" d="M330,47 L220,47" marker-end="url(#arrow)"/><text class="edge-label" x="275" y="40" text-anchor="middle">resolve</text><path class="edge" d="M530,47 L640,47" marker-end="url(#arrow)"/><text class="edge-label" x="585" y="40" text-anchor="middle">email-first</text><path class="edge" d="M120,74 L120,130" marker-end="url(#arrow)"/><text class="edge-label" x="160" y="106" text-anchor="middle">이름 추출</text><path class="edge" d="M430,74 L430,130" marker-end="url(#arrow)"/><text class="edge-label" x="475" y="106" text-anchor="middle">legacy 분기</text><path class="edge" d="M530,157 L640,157" marker-end="url(#arrow)"/><text class="edge-label" x="585" y="150" text-anchor="middle">저장</text><path class="edge" d="M740,74 L740,130" marker-end="url(#arrow)"/><text class="edge-label" x="765" y="106" text-anchor="middle">저장</text><path class="edge" d="M740,184 L740,240" marker-end="url(#arrow)"/><text class="edge-label" x="800" y="216" text-anchor="middle">createOrUpdate</text><path class="edge" d="M345,74 L250,110 L250,290 L150,320" marker-end="url(#arrow)"/><text class="edge-label" x="285" y="232" text-anchor="middle">redirect #id_token</text><path class="edge" d="M220,347 L330,347" marker-end="url(#arrow)"/><text class="edge-label" x="275" y="340" text-anchor="middle">로그인 처리</text><path class="edge" d="M530,347 L640,347" marker-end="url(#arrow)"/><text class="edge-label" x="585" y="340" text-anchor="middle">비교</text><path class="edge" d="M740,320 L740,294" marker-end="url(#arrow)"/><text class="edge-label" x="790" y="311" text-anchor="middle">PATCH</text></svg><div class="legend"><span class="swatch"></span>빨간색 칸 = 이슈 발생 지점</div></div>
+<h2>동작 흐름</h2><div class="card"><ol class="flow">
+<li>제공자가 인증 코드를 돌려주면 <code>handleCallback</code>이 토큰을 교환하고 ID 토큰의 클레임을 맵에 담는다. <a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-service/src/main/java/org/openmetadata/service/security/AuthenticationCodeFlowHandler.java#L643-L644">AuthenticationCodeFlowHandler.java:643-644</a></li>
+<li><code>emailClaim</code>이 비어 있어 <code>OidcIdentityResolver</code>는 legacy 경로를 탄다. 이때도 <code>displayName</code>은 계산한다. <a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-service/src/main/java/org/openmetadata/service/security/OidcIdentityResolver.java#L79-L93">OidcIdentityResolver.java:79-93</a></li>
+<li class="hot"><code>getOrCreateOidcUser</code>에는 사용자 이름, 이메일, 클레임만 전달되고 <code>displayName</code>은 버려진다. <span class="badge hot">증상 발생</span> <a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-service/src/main/java/org/openmetadata/service/security/AuthenticationCodeFlowHandler.java#L650-L650">AuthenticationCodeFlowHandler.java:650</a></li>
+<li class="hot">새 사용자는 표시 이름과 프로필 없이 저장된다. 기존 사용자도 둘을 확인하지 않는다. <span class="badge hot">증상 발생</span> <a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-service/src/main/java/org/openmetadata/service/security/AuthenticationCodeFlowHandler.java#L1243-L1247">AuthenticationCodeFlowHandler.java:1243-1247</a></li>
+<li class="hot">기존 사용자에게 관리자나 팀이 새로 배정되면, <code>profile</code>이 null인 객체가 저장돼 프로필이 삭제된다. <span class="badge hot">증상 발생</span> <a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-service/src/main/java/org/openmetadata/service/security/AuthenticationCodeFlowHandler.java#L1207-L1219">AuthenticationCodeFlowHandler.java:1207-1219</a></li>
+<li>서버는 <code>#id_token=…&amp;email=…&amp;name=…</code>으로 리다이렉트한다. <code>name</code>은 표시 이름이 아니라 <code>user.getName()</code>이다. <a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-service/src/main/java/org/openmetadata/service/security/AuthenticationCodeFlowHandler.java#L1153-L1154">AuthenticationCodeFlowHandler.java:1153-1154</a></li>
+<li>콜백 화면이 이 값으로 <code>OidcUser</code>를 만든다. <code>picture</code>는 빈 문자열이다. <a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-ui/src/main/resources/ui/src/pages/SamlCallback/SamlCallback.tsx#L58-L68">SamlCallback.tsx:58-68</a></li>
+<li class="hot"><code>checkIfUpdateRequired</code>는 표시 이름이 비어 있으면 <code>jdoe</code>를 표시 이름으로 PATCH하고, 사진은 없으므로 건너뛴다. <span class="badge hot">증상 발생</span> <a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-ui/src/main/resources/ui/src/utils/UserDataUtils.ts#L118-L144">UserDataUtils.ts:118-144</a></li>
+</ol></div>
+<h2>모듈별 상세 동작</h2>
+<div class="card hot"><h3><code>AuthenticationCodeFlowHandler.java</code> <span class="badge role">서버 핸들러</span> <span class="badge hot">이슈 지점</span></h3><dl><dt>역할</dt><dd>confidential OIDC의 로그인, 콜백, 토큰 갱신을 처리한다.</dd><dt>입력</dt><dd>ID 토큰 클레임, 인증·권한 설정</dd><dt>동작</dt><dd>신원을 해석한 뒤 email-first 또는 legacy 메서드로 사용자를 찾거나 만든다. legacy 메서드는 관리자 여부와 팀만 맞춘다.</dd><dt>출력</dt><dd>저장된 <code>User</code>, 세션, 리다이렉트</dd><dt>이슈 관계</dt><dd>legacy 호출에서 이름이 빠지고, 일부 필드만 조회한 객체를 전체 저장한다. 이슈의 중심 지점이다.</dd></dl><pre><code><span class="ln">647</span>      User user =
+<span class="ln">648</span>          identity.emailFirstFlow()
+<span class="ln">649</span>              ? getOrCreateEmailFirstOidcUser(identity.email(), identity.displayName(), claims)
+<span class="hl"><span class="ln">650</span>              : getOrCreateOidcUser(identity.userName(), identity.email(), claims);</span></code></pre><a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-service/src/main/java/org/openmetadata/service/security/AuthenticationCodeFlowHandler.java#L647-L650">AuthenticationCodeFlowHandler.java:647-650</a><pre><code><span class="ln">1192</span>    try {
+<span class="ln">1193</span>      // Fetch user with teams relationship loaded to preserve existing team memberships
+<span class="ln">1194</span>      User user =
+<span class="hl"><span class="ln">1195</span>          Entity.getEntityByName(Entity.USER, userName, &quot;id,roles,teams&quot;, Include.NON_DELETED);</span></code></pre><a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-service/src/main/java/org/openmetadata/service/security/AuthenticationCodeFlowHandler.java#L1192-L1195">AuthenticationCodeFlowHandler.java:1192-1195</a><pre><code><span class="ln">1213</span>      // Assign teams from claims if provided (this only adds, doesn&#x27;t remove existing teams)
+<span class="ln">1214</span>      boolean teamsAssigned = UserUtil.assignTeamsFromClaim(user, teamsFromClaim);
+<span class="ln">1215</span>      needsUpdate = needsUpdate || teamsAssigned;
+<span class="ln">1216</span>
+<span class="ln">1217</span>      if (needsUpdate) {
+<span class="hl"><span class="ln">1218</span>        UserUtil.addOrUpdateUser(user);</span>
+<span class="ln">1219</span>      }
+<span class="ln">1220</span>
+<span class="ln">1221</span>      return user;</code></pre><a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-service/src/main/java/org/openmetadata/service/security/AuthenticationCodeFlowHandler.java#L1213-L1221">AuthenticationCodeFlowHandler.java:1213-1221</a></div>
+<div class="card"><h3><code>OidcIdentityResolver.java</code> <span class="badge role">신원 해석</span></h3><dl><dt>역할</dt><dd>클레임에서 사용자 이름, 이메일, 표시 이름을 뽑고 도메인과 이메일 검증 여부를 확인한다.</dd><dt>입력</dt><dd>클레임 맵</dd><dt>동작</dt><dd><code>emailClaim</code>이 있고 매핑 설정이 없으면 email-first, 아니면 legacy로 해석한다.</dd><dt>출력</dt><dd><code>ResolvedOidcIdentity</code></dd><dt>이슈 관계</dt><dd>이름은 두 경로 모두 채우지만 사진을 담을 필드가 없다.</dd></dl><pre><code><span class="ln">92</span>    String displayName = extractDisplayNameFromClaims(claims);
+<span class="ln">93</span>    return new ResolvedOidcIdentity(userName, email, displayName, false);</code></pre><a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-service/src/main/java/org/openmetadata/service/security/OidcIdentityResolver.java#L92-L93">OidcIdentityResolver.java:92-93</a></div>
+<div class="card hot"><h3><code>SecurityUtil.java</code> <span class="badge role">클레임 유틸</span> <span class="badge hot">이슈 지점</span></h3><dl><dt>역할</dt><dd>클레임 값을 꺼내는 공용 함수 모음이다.</dd><dt>입력</dt><dd>클레임 맵</dd><dt>동작</dt><dd><code>name</code>을 먼저 쓰고, 없으면 <code>given_name</code>과 <code>family_name</code>을 합친다. <a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-service/src/main/java/org/openmetadata/service/security/SecurityUtil.java#L396-L444">SecurityUtil.java:396-444</a></dd><dt>출력</dt><dd>표시 이름 또는 null</dd><dt>이슈 관계</dt><dd>이름 추출은 이슈가 원하는 규칙을 이미 따른다. 사진을 추출하는 함수는 없다.</dd></dl><pre><code><span class="ln">401</span>    // Try direct name claims (name, displayName, displayname)
+<span class="ln">402</span>    String nameClaim = getClaimOrObject(claims.get(&quot;name&quot;));
+<span class="ln">403</span>    if (!nullOrEmpty(nameClaim)) {
+<span class="ln">404</span>      return nameClaim.trim();
+<span class="ln">405</span>    }</code></pre><a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-service/src/main/java/org/openmetadata/service/security/SecurityUtil.java#L401-L405">SecurityUtil.java:401-405</a></div>
+<div class="card"><h3><code>EmailFirstUserProvisioner.java</code> <span class="badge role">공용 프로비저너</span></h3><dl><dt>역할</dt><dd><code>emailClaim</code>을 쓰는 OIDC·SAML·LDAP 로그인의 사용자 조회와 생성을 맡는다.</dd><dt>입력</dt><dd>이메일, 표시 이름, 제공자 subject</dd><dt>동작</dt><dd><code>getAuthUpdateFields()</code>로 프로필까지 조회하므로 저장할 때 프로필이 지워지지 않는다. <a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/UserRepository.java#L838-L842">UserRepository.java:838-842</a></dd><dt>출력</dt><dd>저장된 <code>User</code></dd><dt>이슈 관계</dt><dd>legacy와 달리 이름을 반영하지만 사진은 다루지 않는다. 제공자 이름이 다르면 사용자가 직접 정한 이름도 덮어쓴다.</dd></dl><pre><code><span class="ln">172</span>  private boolean syncDisplayName(User user, String displayName) {
+<span class="hl"><span class="ln">173</span>    if (displayName == null || displayName.isBlank() || displayName.equals(user.getDisplayName())) {</span>
+<span class="ln">174</span>      return false;
+<span class="ln">175</span>    }
+<span class="ln">176</span>    LOG.debug(
+<span class="ln">177</span>        &quot;Updating displayName for user {} from &#x27;{}&#x27; to &#x27;{}&#x27;&quot;,
+<span class="ln">178</span>        user.getName(),
+<span class="ln">179</span>        user.getDisplayName(),
+<span class="ln">180</span>        displayName);
+<span class="ln">181</span>    user.setDisplayName(displayName);
+<span class="ln">182</span>    return true;
+<span class="ln">183</span>  }</code></pre><a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-service/src/main/java/org/openmetadata/service/security/EmailFirstUserProvisioner.java#L172-L183">EmailFirstUserProvisioner.java:172-183</a></div>
+<div class="card"><h3><code>UserUtil.java</code> <span class="badge role">저장 유틸</span></h3><dl><dt>역할</dt><dd>로그인 경로가 만든 사용자를 저장하고 변경 이벤트를 남긴다.</dd><dt>입력</dt><dd><code>User</code> 객체</dd><dt>동작</dt><dd><code>createOrUpdate</code>를 필드 범위 지정 없이 호출한다.</dd><dt>출력</dt><dd>저장된 <code>User</code>, <code>ChangeEvent</code></dd><dt>이슈 관계</dt><dd>전달받은 객체의 빈 필드가 그대로 삭제로 이어지는 통로다.</dd></dl><pre><code><span class="ln">488</span>      PutResponse&lt;User&gt; addedUser = userRepository.createOrUpdate(null, user, ADMIN_USER_NAME);
+<span class="ln">489</span></code></pre><a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-service/src/main/java/org/openmetadata/service/util/UserUtil.java#L488-L489">UserUtil.java:488-489</a></div>
+<div class="card"><h3><code>UserRepository.java</code> <span class="badge role">저장소</span></h3><dl><dt>역할</dt><dd>사용자 조회, 필드 정리, 변경 비교를 담당한다.</dd><dt>입력</dt><dd>조회 필드 목록, 수정된 <code>User</code></dd><dt>동작</dt><dd>요청하지 않은 <code>profile</code>은 조회 결과에서 null로 바꾼다. <a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/UserRepository.java#L509-L509">UserRepository.java:509</a> 저장할 때는 원본과 비교해 차이를 기록한다.</dd><dt>출력</dt><dd>DB에 저장된 사용자</dd><dt>이슈 관계</dt><dd><code>getAuthUpdateFields</code>의 주석이 이 삭제 위험을 직접 설명한다. legacy OIDC 경로는 이 필드 목록을 쓰지 않는다.</dd></dl><pre><code><span class="ln">1902</span>      compareAndUpdate(
+<span class="ln">1903</span>          &quot;profile&quot;,
+<span class="hl"><span class="ln">1904</span>          () -&gt; recordChange(&quot;profile&quot;, original.getProfile(), updated.getProfile(), true));</span></code></pre><a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/UserRepository.java#L1902-L1904">UserRepository.java:1902-1904</a></div>
+<div class="card hot"><h3><code>AuthProvider.util.ts</code> <span class="badge role">프론트엔드 유틸</span> <span class="badge hot">이슈 지점</span></h3><dl><dt>역할</dt><dd>로그인 직후 제공자 프로필을 화면용 사용자 정보로 바꾼다.</dd><dt>입력</dt><dd><code>OidcUser</code>, <code>clientType</code></dd><dt>동작</dt><dd>public이면 클레임에서 이름과 사진을 뽑고, confidential이면 <code>name</code>과 <code>email</code>만 남긴다.</dd><dt>출력</dt><dd>정리된 <code>OidcUser</code></dd><dt>이슈 관계</dt><dd>백엔드가 표시 이름을 처리한다는 주석의 가정이 legacy 경로에서는 맞지 않는다. public만 정상인 이유다.</dd></dl><pre><code><span class="ln">500</span>    profile:
+<span class="ln">501</span>      clientType === ClientType.Public
+<span class="ln">502</span>        ? getNameFromUserData(
+<span class="ln">503</span>            user.profile,
+<span class="ln">504</span>            jwtPrincipalClaims,
+<span class="ln">505</span>            principalDomain,
+<span class="ln">506</span>            jwtPrincipalClaimsMapping
+<span class="ln">507</span>          )
+<span class="ln">508</span>        : {
+<span class="hl"><span class="ln">509</span>            // For confidential clients, backend handles displayName extraction</span>
+<span class="hl"><span class="ln">510</span>            // via AuthenticationCodeFlowHandler during OAuth2 code flow</span>
+<span class="hl"><span class="ln">511</span>            name: user.profile?.name ?? &#x27;&#x27;,</span>
+<span class="ln">512</span>            email: user.profile?.email ?? &#x27;&#x27;,
+<span class="ln">513</span>          },</code></pre><a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-ui/src/main/resources/ui/src/utils/AuthProvider.util.ts#L500-L513">AuthProvider.util.ts:500-513</a></div>
+<div class="card"><h3><code>UserDataUtils.ts</code> <span class="badge role">프론트엔드 유틸</span></h3><dl><dt>역할</dt><dd>서버 사용자와 제공자 정보를 비교해 필요하면 PATCH한다.</dd><dt>입력</dt><dd>서버의 <code>User</code>, <code>OidcUser</code></dd><dt>동작</dt><dd>표시 이름이 비었거나 새 사진이 있을 때만 수정한다. <code>displayName</code>이 없으면 <code>profile.name</code>을 쓴다.</dd><dt>출력</dt><dd>갱신된 <code>User</code></dd><dt>이슈 관계</dt><dd>confidential에서는 <code>profile.name</code>이 로그인 이름이라 그 값이 표시 이름으로 저장된다.</dd></dl><pre><code><span class="ln">122</span>  const hasNewDisplayName =
+<span class="hl"><span class="ln">123</span>    !existingUserDetails.displayName &amp;&amp; updatedUserData.displayName;</span>
+<span class="ln">124</span>
+<span class="ln">125</span>  const shouldUpdateUser = hasNewProfileImage || hasNewDisplayName;</code></pre><a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-ui/src/main/resources/ui/src/utils/UserDataUtils.ts#L122-L125">UserDataUtils.ts:122-125</a></div>
+<h2>추가로 확인할 점</h2><ul>
+<li>이미 <code>jdoe</code>가 표시 이름으로 저장된 사용자는 직접 정한 이름과 구분되지 않을 수 있다. 로그인 이름과 같은 값을 빈 값으로 볼지 정해야 한다.</li>
+<li>email-first 경로는 제공자 이름으로 덮어쓴다. 직접 정한 이름을 유지한다는 요구가 이 경로에도 적용되는지 확인이 필요하다.</li>
+<li>legacy SAML 경로도 <code>profile</code> 없이 조회한 뒤 전체 저장한다. 같은 프로필 삭제가 생길 것으로 보인다. <span class="badge guess">추정</span> <a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-service/src/main/java/org/openmetadata/service/security/auth/SamlAuthServletHandler.java#L635-L675">SamlAuthServletHandler.java:635-675</a></li>
+<li>제공자가 <code>picture</code>를 ID 토큰이 아닌 UserInfo 응답에만 담는 경우가 있다. 콜백은 ID 토큰 클레임만 사용자 처리에 쓴다.</li>
+<li>코드를 읽어 확인한 내용이며, 실제 제공자로 재현하지는 않았다.</li></ul>
+<h2>참고 파일</h2><ul class="files"><li><a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-service/src/main/java/org/openmetadata/service/security/AuthenticationCodeFlowHandler.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/security/AuthenticationCodeFlowHandler.java</code></a> — OIDC 콜백과 legacy 사용자 처리</li><li><a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-service/src/main/java/org/openmetadata/service/security/OidcIdentityResolver.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/security/OidcIdentityResolver.java</code></a> — 클레임 해석</li><li><a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-service/src/main/java/org/openmetadata/service/security/SecurityUtil.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/security/SecurityUtil.java</code></a> — 표시 이름 추출</li><li><a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-service/src/main/java/org/openmetadata/service/security/EmailFirstUserProvisioner.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/security/EmailFirstUserProvisioner.java</code></a> — email-first 사용자 처리</li><li><a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-service/src/main/java/org/openmetadata/service/util/UserUtil.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/util/UserUtil.java</code></a> — 사용자 저장</li><li><a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/UserRepository.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/UserRepository.java</code></a> — 필드 정리와 변경 비교</li><li><a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java</code></a> — 전체 저장 의미를 설명하는 createOrUpdate</li><li><a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-service/src/main/java/org/openmetadata/service/security/auth/SamlAuthServletHandler.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/security/auth/SamlAuthServletHandler.java</code></a> — 비슷한 구조의 SAML 경로</li><li><a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-ui/src/main/resources/ui/src/utils/AuthProvider.util.ts"><code>openmetadata-ui/src/main/resources/ui/src/utils/AuthProvider.util.ts</code></a> — confidential 분기</li><li><a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-ui/src/main/resources/ui/src/utils/UserDataUtils.ts"><code>openmetadata-ui/src/main/resources/ui/src/utils/UserDataUtils.ts</code></a> — 로그인 후 PATCH</li><li><a href="https://github.com/open-metadata/OpenMetadata/blob/4e57bca9ba27732435c040fe03eb0ceb37fd0d4c/openmetadata-ui/src/main/resources/ui/src/pages/SamlCallback/SamlCallback.tsx"><code>openmetadata-ui/src/main/resources/ui/src/pages/SamlCallback/SamlCallback.tsx</code></a> — 콜백 화면</li></ul><footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer></main></body></html>
