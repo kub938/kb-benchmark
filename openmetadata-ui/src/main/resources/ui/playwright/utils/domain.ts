@@ -1,0 +1,1046 @@
+/*
+ *  Copyright 2025 Collate.
+ *  Licensed under the Apache License, Version 2.0 (the "License");
+ *  you may not use this file except in compliance with the License.
+ *  You may obtain a copy of the License at
+ *  http://www.apache.org/licenses/LICENSE-2.0
+ *  Unless required by applicable law or agreed to in writing, software
+ *  distributed under the License is distributed on an "AS IS" BASIS,
+ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *  See the License for the specific language governing permissions and
+ *  limitations under the License.
+ */
+import {
+  APIRequestContext,
+  expect,
+  Locator,
+  Page,
+  Response,
+} from '@playwright/test';
+import { get, isEmpty, isUndefined } from 'lodash';
+import { ACTION_TIMEOUT } from '../constant/common';
+import { LONG_DESCRIPTION_END_TEXT } from '../constant/domain';
+import { DataProduct } from '../support/domain/DataProduct';
+import { Domain } from '../support/domain/Domain';
+import { SubDomain } from '../support/domain/SubDomain';
+import { EntityTypeEndpoint } from '../support/entity/Entity.interface';
+import { EntityClass } from '../support/entity/EntityClass';
+import { TagClass } from '../support/tag/TagClass';
+import {
+  closeFirstPopupAlert,
+  fillDescriptionBox,
+  getApiContext,
+  INVALID_NAMES,
+  NAME_MAX_LENGTH_VALIDATION_ERROR,
+  NAME_VALIDATION_ERROR,
+  selectOptionWithRetry,
+} from './common';
+import {
+  addOwner,
+  searchCertification,
+  visitEntityPageByFqn,
+  waitForAllLoadersToDisappear,
+} from './entity';
+
+const waitForSearchDebounce = async (page: Page) => {
+  // Wait for loader to appear and disappear after search
+  // This ensures search debounce completed and results are stable
+  try {
+    await expect(page.getByTestId('loader')).not.toHaveCount(0, {
+      timeout: 999,
+    });
+    await waitForAllLoadersToDisappear(page);
+  } catch (e) {
+    // Loader never appeared - search was instant, which is fine
+    // Just continue without waiting
+  }
+};
+
+// A widget shows the add button when the value is unset and the edit button
+// once it is assigned. The caller knows which state the entity is in, so it
+// passes `isUpdate` and we open the exact button — click() auto-waits for it,
+// so there is no need to probe which of the two is currently rendered.
+const openWidgetEditor = (
+  page: Page,
+  addTestId: string,
+  editTestId: string,
+  isUpdate: boolean
+) => page.getByTestId(isUpdate ? editTestId : addTestId).click();
+
+export const addTierWidget = async (
+  page: Page,
+  tier: string,
+  endpoint: string,
+  isUpdate = false
+) => {
+  await openWidgetEditor(page, 'add-tier', 'edit-tier', isUpdate);
+
+  await waitForAllLoadersToDisappear(page);
+
+  const tierRow = page
+    .getByTestId('drop-down-menu')
+    .getByTestId(`Tier.${tier}`);
+  await tierRow.waitFor({ state: 'visible' });
+
+  const patchRequest = page.waitForResponse(
+    (response) =>
+      response.url().includes(`/api/v1/${endpoint}`) &&
+      response.request().method() === 'PATCH'
+  );
+
+  // Picking a tier saves it and closes the picker.
+  await tierRow.click();
+
+  const response = await patchRequest;
+  expect(response.status()).toBe(200);
+
+  await waitForAllLoadersToDisappear(page);
+
+  await expect(page.getByTestId('Tier')).toContainText(tier);
+};
+
+export const assignCertificationForWidget = async (
+  page: Page,
+  certification: TagClass,
+  endpoint: string
+) => {
+  await page.getByTestId('edit-certification').click();
+
+  const certificationMenu = page.getByTestId('drop-down-menu');
+  await certificationMenu.waitFor({ state: 'visible' });
+  await searchCertification(page, certification.responseData.name);
+
+  const patchRequest = page.waitForResponse(
+    (response) =>
+      response.url().includes(`/api/v1/${endpoint}`) &&
+      response.request().method() === 'PATCH'
+  );
+  // Picking a row commits it and closes the menu.
+  await certificationMenu
+    .getByTestId(certification.responseData.fullyQualifiedName)
+    .click();
+
+  const patchResponse = await patchRequest;
+  expect(patchResponse.status()).toBe(200);
+  await certificationMenu.waitFor({ state: 'hidden' });
+
+  await expect(page.getByTestId('certification-label')).toContainText(
+    certification.responseData.displayName
+  );
+};
+
+export const assignDomain = async (page: Page, domain: Domain['data']) => {
+  await page.getByTestId('add-domain').click();
+  await waitForAllLoadersToDisappear(page);
+  const searchDomain = page.waitForResponse(
+    `/api/v1/search/query?q=*${encodeURIComponent(domain.name)}*`
+  );
+  await page
+    .getByTestId('selectable-list')
+    .getByTestId('searchbar')
+    .fill(domain.name);
+  await searchDomain;
+  await page
+    .locator('[data-testid="owner-option"]')
+    .filter({ hasText: domain.displayName })
+    .click();
+
+  const patchReq = page.waitForResponse(
+    (req) => req.request().method() === 'PATCH'
+  );
+
+  await page.getByTestId('saveAssociatedTag').click();
+  await patchReq;
+  await waitForAllLoadersToDisappear(page);
+
+  await expect(page.getByTestId('domain-link')).toContainText(
+    domain.displayName
+  );
+};
+
+export const updateDomain = async (page: Page, domain: Domain['data']) => {
+  await page.getByTestId('add-domain').click();
+  await waitForAllLoadersToDisappear(page);
+  await page.getByTestId('selectable-list').getByTestId('searchbar').clear();
+  const searchDomain = page.waitForResponse(
+    `/api/v1/search/query?q=*${encodeURIComponent(domain.name)}*`
+  );
+  await page
+    .getByTestId('selectable-list')
+    .getByTestId('searchbar')
+    .fill(domain.name);
+  await searchDomain;
+  await page
+    .locator('[data-testid="owner-option"]')
+    .filter({ hasText: domain.displayName })
+    .click();
+
+  await expect(page.getByTestId('domain-link')).toContainText(
+    domain.displayName
+  );
+};
+
+export const removeDomain = async (page: Page) => {
+  await page.getByTestId('add-domain').click();
+  await waitForAllLoadersToDisappear(page);
+
+  await expect(page.getByTestId('remove-owner').locator('path')).toBeVisible();
+
+  await page.getByTestId('remove-owner').locator('svg').click();
+
+  await expect(page.getByTestId('no-domain-text')).toContainText('No Domain');
+};
+
+export const validateDomainForm = async (page: Page) => {
+  // Error messages
+  await expect(page.locator('#name_help')).toHaveText('Name is required');
+  await expect(page.locator('#description_help')).toHaveText(
+    'Description is required'
+  );
+
+  // Max length validation
+  await page.locator('[data-testid="name"]').type(INVALID_NAMES.MAX_LENGTH);
+
+  await expect(page.locator('#name_help')).toHaveText(
+    NAME_MAX_LENGTH_VALIDATION_ERROR
+  );
+
+  // With special char validation
+  await page.locator('[data-testid="name"]').clear();
+  await page
+    .locator('[data-testid="name"]')
+    .type(INVALID_NAMES.WITH_SPECIAL_CHARS);
+
+  await expect(page.locator('#name_help')).toHaveText(NAME_VALIDATION_ERROR);
+};
+
+/**
+ * Report where a domain the UI could not list actually is: present in the
+ * repository, present in the search index, both, or neither.
+ */
+const describeDomainVisibility = async (
+  page: Page,
+  domain: Domain['data']
+): Promise<string> => {
+  // Built inside the try, not above it: `getApiContext` reads the token through
+  // `page.evaluate`, which throws once the page or context is gone — and a
+  // closed page is exactly the case this diagnostic is here to explain. Outside
+  // the try that throw escapes and replaces the assertion failure the caller
+  // was reporting, so the diagnostic would eat the very error it exists for.
+  let afterAction: (() => Promise<void>) | undefined;
+
+  try {
+    const context = await getApiContext(page);
+    const apiContext = context.apiContext;
+    afterAction = context.afterAction;
+
+    const byName = await apiContext.get(
+      `/api/v1/domains/name/${encodeURIComponent(domain.name)}`
+    );
+    const inRepository = byName.status() === 200;
+
+    const search = await apiContext.get(
+      `/api/v1/search/query?q=${encodeURIComponent(
+        domain.name
+      )}&index=domain&from=0&size=10`
+    );
+    const hits = search.ok()
+      ? ((await search.json())?.hits?.hits ?? []).map(
+          (hit: { _source?: { name?: string } }) => hit._source?.name
+        )
+      : [];
+    const inIndex = hits.includes(domain.name);
+
+    return [
+      `Diagnostics for "${domain.name}":`,
+      `  GET /api/v1/domains/name/... -> ${byName.status()} (${
+        inRepository
+          ? 'the domain exists'
+          : 'the domain is NOT in the repository'
+      })`,
+      `  search index=domain -> ${search.status()}, ${
+        inIndex ? 'the domain IS indexed' : 'the domain is NOT indexed'
+      }; hits: ${JSON.stringify(hits)}`,
+      inRepository && inIndex
+        ? '  => written and indexed, so the listing UI or the search box is at fault, not eventual consistency.'
+        : inRepository
+        ? '  => written but not indexed: search read-after-write lag or a failed index write.'
+        : '  => never written: the fixture create failed or something deleted it.',
+    ].join('\n');
+  } catch (diagnosticError) {
+    return `Diagnostics unavailable: ${(diagnosticError as Error).message}`;
+  } finally {
+    await afterAction?.();
+  }
+};
+
+export const selectDomain = async (page: Page, domain: Domain['data']) => {
+  const searchBox = page
+    .getByTestId('page-layout-v1')
+    .getByPlaceholder('Search');
+  const domainRow = page.getByTestId(domain.name);
+
+  await waitForAllLoadersToDisappear(page);
+
+  // The domain listing is search-backed, and search indexing is eventually
+  // consistent — a domain created moments ago can legitimately be missing from
+  // the first query. Retry the search, reloading between attempts, so the row
+  // is only clicked once it is actually there; otherwise the click auto-waits
+  // against a list that will never contain it and burns the test timeout.
+  let hasSearched = false;
+  try {
+    await expect
+      .poll(
+        async () => {
+          if (hasSearched) {
+            await page.reload({ waitUntil: 'domcontentloaded' });
+            await waitForAllLoadersToDisappear(page);
+          }
+          hasSearched = true;
+
+          // The term lives in the URL (`q`), so after a reload the box already
+          // holds it and the page has searched for it on mount; re-filling the
+          // same text sends nothing and a wait for "the" search would hang the
+          // poll. Only type, and wait, when the box does not hold the term —
+          // and wait for that term's query, not whichever domain query lands.
+          if ((await searchBox.inputValue()) !== domain.name) {
+            const typedSearch = page.waitForResponse(
+              (response) => {
+                const url = new URL(response.url());
+
+                return (
+                  url.pathname.endsWith('/api/v1/search/query') &&
+                  url.searchParams.get('index') === 'domain' &&
+                  (url.searchParams.get('q') ?? '').includes(domain.name)
+                );
+              },
+              { timeout: 15_000 }
+            );
+            await searchBox.fill(domain.name);
+            await typedSearch;
+          }
+
+          await waitForSearchDebounce(page);
+
+          return domainRow.isVisible();
+        },
+        {
+          message: `Wait for domain "${domain.name}" to appear in the domain listing`,
+          timeout: 60_000,
+          intervals: [2_000, 3_000, 5_000],
+        }
+      )
+      .toBe(true);
+  } catch (error) {
+    // "It never showed up" is not a diagnosis. Ask the API the two questions
+    // that separate the candidate causes — was the domain ever written, and did
+    // the search index pick it up — so the failure names the layer that broke
+    // instead of costing another round of blob-artifact archaeology.
+    throw new Error(
+      `${(error as Error).message}\n\n${await describeDomainVisibility(
+        page,
+        domain
+      )}`
+    );
+  }
+
+  // Click the domain name cell, not the row center — the row's center column is
+  // the glossary-terms cell whose tags are their own links, so a row-center
+  // click lands on a tag instead of triggering the domain navigation.
+  await Promise.all([
+    domainRow.getByTestId('entity-name').click(),
+    page.waitForResponse('/api/v1/domains/name/*'),
+  ]);
+
+  await waitForAllLoadersToDisappear(page);
+};
+
+export const selectSubDomain = async (
+  page: Page,
+  domain: Domain['data'],
+  subDomain: SubDomain['data']
+) => {
+  const menuItem = page.getByRole('menuitem', { name: domain.displayName });
+
+  const domainRes = page.waitForResponse(
+    '/api/v1/search/query?q=*&from=0&size=0&index=domain&deleted=false&track_total_hits=true'
+  );
+  await menuItem.click();
+  await domainRes;
+
+  const subDomainRes = page.waitForResponse(
+    '/api/v1/search/query?q=*&from=0&size=50&index=domain&deleted=false&track_total_hits=true'
+  );
+  await page.getByTestId('subdomains').getByText('Sub Domains').click();
+  await subDomainRes;
+
+  await waitForAllLoadersToDisappear(page);
+
+  await page.getByTestId(subDomain.name).click();
+};
+
+export const selectDataProduct = async (
+  page: Page,
+  dataProduct: DataProduct['data']
+) => {
+  if (!dataProduct?.name) {
+    throw new Error(
+      `selectDataProduct: dataProduct.name is undefined. Ensure create() succeeded. Got: ${JSON.stringify(
+        dataProduct
+      )}`
+    );
+  }
+
+  const searchBox = page
+    .getByTestId('page-layout-v1')
+    .getByPlaceholder('Search');
+
+  await waitForAllLoadersToDisappear(page);
+  await searchBox.waitFor({ state: 'visible' });
+
+  const dataProductRow = page.getByTestId(dataProduct.name);
+
+  // Same eventual consistency as the domain listing above: a data product
+  // created moments ago can be missing from the first query, and the listing
+  // re-queries only when the search text changes. Retry the search, reloading
+  // between attempts, so the row is clicked only once it is really there.
+  //
+  // The response wait deliberately lives outside this callback -- waits here
+  // are test-bound, so a `waitForResponse` that never matches would hang the
+  // callback and the poll could never retry it.
+  let hasSearched = false;
+  await expect
+    .poll(
+      async () => {
+        if (hasSearched) {
+          await page.reload({ waitUntil: 'domcontentloaded' });
+          await waitForAllLoadersToDisappear(page);
+          await searchBox.waitFor({ state: 'visible' });
+        }
+        hasSearched = true;
+
+        await searchBox.fill('');
+        await searchBox.fill(dataProduct.name);
+
+        await waitForSearchDebounce(page);
+
+        return dataProductRow.isVisible();
+      },
+      {
+        message: `Wait for data product "${dataProduct.name}" to appear in the data product listing`,
+        // Deliberately well under the default 60s test budget: most callers of
+        // this helper do not set test.slow(), and a poll sized to the whole
+        // budget would starve the rest of the test instead of failing it.
+        timeout: 30_000,
+        intervals: [1_000, 2_000, 3_000, 5_000],
+      }
+    )
+    .toBe(true);
+
+  // Click the data product name cell, not the row center — the row's center
+  // column can be the glossary-terms cell whose tags are their own links, so a
+  // row-center click lands on a tag instead of triggering navigation.
+  await Promise.all([
+    page.waitForResponse('/api/v1/dataProducts/name/*'),
+    dataProductRow.getByTestId('entity-name').click(),
+  ]);
+
+  await waitForAllLoadersToDisappear(page);
+};
+
+export const goToAssetsTab = async (
+  page: Page,
+  domain: Domain['data'],
+  skipDomainSelection = false
+) => {
+  if (!skipDomainSelection) {
+    await selectDomain(page, domain);
+  }
+
+  await checkDomainDisplayName(page, domain.displayName);
+
+  await Promise.all([
+    page.getByTestId('assets').click(),
+    page.waitForResponse('/api/v1/search/query?q=&index=all*'),
+  ]);
+
+  await waitForAllLoadersToDisappear(page);
+};
+
+/**
+ * Fill the fields AddDomainForm shares between domains, subdomains and data
+ * products.
+ *
+ * Everything is resolved through the `add-domain-form` container rather than
+ * off `page`: DomainDetails mounts the data product drawer and the subdomain
+ * drawer as siblings, so a page-global `#root/name` or `descriptionBox` can see
+ * a second copy of this very form and strict mode violate (merge queue run
+ * 33847455975 ejected #32465 that way).
+ */
+export const fillCommonFormItems = async (
+  page: Page,
+  entity: Domain['data'] | DataProduct['data'] | SubDomain['data']
+) => {
+  const form = page.getByTestId('add-domain-form');
+
+  await form.locator('#root\\/name').fill(entity.name);
+  await form.locator('#root\\/displayName').fill(entity.displayName);
+  await fillDescriptionBox(form, entity.description);
+  if (!isEmpty(entity.owners) && !isUndefined(entity.owners)) {
+    await addOwner({
+      page,
+      owner: entity.owners[0].name,
+      type: entity.owners[0].type as 'Users' | 'Teams',
+      endpoint: EntityTypeEndpoint.Domain,
+      dataTestId: 'owner-container',
+      initiatorId: 'add-owner',
+    });
+  }
+};
+
+export const fillDomainForm = async (
+  page: Page,
+  entity: Domain['data'] | SubDomain['data']
+) => {
+  await fillCommonFormItems(page, entity);
+
+  const domainTypeTrigger = page
+    .getByTestId('add-domain-form')
+    .getByTestId('domainType')
+    .getByRole('button');
+  const domainTypeOption = page.getByRole('option', {
+    name: entity.domainType,
+    exact: true,
+  });
+
+  // React Aria can close the listbox mid-click and detach the option
+  // ("element was detached from the DOM"); selectOptionWithRetry re-resolves the
+  // trigger's expanded state and reopens the popover before retrying the click.
+  await selectOptionWithRetry(domainTypeTrigger, domainTypeOption);
+};
+
+/**
+ * Submit the AddDomain/AddDataProduct drawer via its footer Save button.
+ *
+ * The drawer is a SlideoutMenu whose footer height is coupled to its
+ * (re-rendering) body, so the footer — and the Save button inside it — keeps
+ * shifting while the form settles. A pointer `click()` gates on Playwright's
+ * "stable" actionability check and can spin until the test times out
+ * ("element is not stable" → "element was detached from the DOM"), especially
+ * under CI load. save-btn is a native <button>, so focus it (focus() has no
+ * stability gate) and activate it with Enter, which fires the button's native
+ * click without needing a stable pointer target.
+ */
+export const clickDrawerSave = async (page: Page) => {
+  const saveButton = page.getByTestId('save-btn');
+  await expect(saveButton).toBeVisible();
+  await saveButton.focus();
+  await page.keyboard.press('Enter');
+};
+
+export const checkDomainDisplayName = async (
+  page: Page,
+  displayName: string
+) => {
+  await expect(page.getByTestId('entity-header-display-name')).toHaveText(
+    displayName
+  );
+};
+
+export const checkAssetsCount = async (page: Page, count: number) => {
+  await expect
+    .poll(
+      async () => {
+        const text = await page
+          .getByTestId('assets')
+          .getByTestId('count')
+          .textContent();
+
+        return text?.trim();
+      },
+      { timeout: 30_000, intervals: [500, 1_000, 2_000] }
+    )
+    .toBe(count.toString());
+};
+
+export const checkDataProductCount = async (page: Page, count: number) => {
+  await expect
+    .poll(
+      async () => {
+        const text = await page
+          .getByTestId('data_products')
+          .getByTestId('count')
+          .textContent();
+
+        return text?.trim();
+      },
+      { timeout: 30_000, intervals: [500, 1_000, 2_000] }
+    )
+    .toBe(count.toString());
+};
+
+/**
+ * Asserts the sub-domain tab count, alongside checkAssetsCount and
+ * checkDataProductCount.
+ *
+ * Unlike those two this reloads between attempts. The sub-domain count is
+ * rendered from a search query the domain page issues once, on mount, and
+ * search indexing is eventually consistent — so a render that raced indexing
+ * never refreshes itself and polling the label alone would just re-read a
+ * frozen DOM until the timeout. Reloading re-issues the query.
+ */
+export const checkSubDomainCount = async (page: Page, count: number) => {
+  let shouldReload = false;
+
+  await expect
+    .poll(
+      async () => {
+        if (shouldReload) {
+          await page.reload({ waitUntil: 'domcontentloaded' });
+          await waitForAllLoadersToDisappear(page);
+        }
+        shouldReload = true;
+
+        const text = await page
+          .getByTestId('subdomains')
+          .getByTestId('count')
+          .textContent();
+
+        return text?.trim();
+      },
+      {
+        message: `Wait for the sub-domain tab count to reach ${count}`,
+        timeout: 120_000,
+        intervals: [2_000, 3_000, 5_000],
+      }
+    )
+    .toBe(count.toString());
+};
+
+export const createDomain = async (
+  page: Page,
+  domain: Domain['data'],
+  validate = false
+) => {
+  await page.click('[data-testid="add-domain"]');
+  await page.getByTestId('form-heading').waitFor({ timeout: 5000 });
+
+  await expect(page.getByTestId('form-heading')).toBeVisible();
+
+  const saveButton = page.getByRole('button', { name: 'Save' });
+
+  if (validate) {
+    await saveButton.click();
+    await validateDomainForm(page);
+  }
+
+  await fillDomainForm(page, domain);
+
+  const domainRes = page.waitForResponse('/api/v1/domains');
+  await saveButton.click();
+  await domainRes;
+
+  await selectDomain(page, domain);
+
+  await checkDomainDisplayName(page, domain.displayName);
+  await checkAssetsCount(page, 0);
+  await checkDataProductCount(page, 0);
+};
+
+export const createSubDomain = async (
+  page: Page,
+  subDomain: SubDomain['data']
+) => {
+  await page.getByTestId('domain-details-add-button').click();
+  await page.getByRole('menuitem', { name: 'Sub Domains' }).click();
+
+  await expect(page.getByText('Add Sub Domain')).toBeVisible();
+
+  await fillDomainForm(page, subDomain);
+  const saveRes = page.waitForResponse('/api/v1/domains');
+  await page.getByTestId('save-btn').click();
+  await saveRes;
+};
+
+export const addServicesToDomain = async (
+  page: Page,
+  domain: Domain['data'],
+  services: Array<{ name?: string; fullyQualifiedName?: string }>
+) => {
+  await goToAssetsTab(page, domain);
+
+  await page.getByTestId('domain-details-add-button').click();
+
+  const assetRes = page.waitForResponse('/api/v1/search/query?q=&index=all&*');
+  await page.getByRole('menuitem', { name: 'Assets', exact: true }).click();
+  await assetRes;
+
+  for (const { name = '', fullyQualifiedName: fqn } of services) {
+    const searchRes = page.waitForResponse(
+      `/api/v1/search/query?q=${name}&index=all&from=0&size=25&*`
+    );
+    await page
+      .getByTestId('asset-selection-modal')
+      .getByTestId('searchbar')
+      .fill(name);
+    await searchRes;
+
+    await page
+      .locator(`[data-testid="table-data-card_${fqn}"]`)
+      .getByTestId('asset-checkbox')
+      .click();
+  }
+
+  const assetsAddRes = page.waitForResponse(
+    `/api/v1/domains/${encodeURIComponent(
+      domain.fullyQualifiedName ?? ''
+    )}/assets/add`
+  );
+  await page.getByTestId('save-btn').click();
+  await assetsAddRes;
+};
+
+export const addAssetsToDataProduct = async (
+  page: Page,
+  dataProductFqn: string,
+  assets: EntityClass[]
+) => {
+  await page.getByTestId('assets').click();
+  await checkAssetsCount(page, 0);
+
+  await expect(page.getByTestId('empty-placeholder')).toBeVisible();
+
+  // Must match size=25 specifically: the drawer also fires a size=0 count query
+  // that matches a broader string pattern and can take 50+ s under load.
+  const assetRes = page.waitForResponse(
+    (response) =>
+      response.url().includes('/api/v1/search/query') &&
+      response.url().includes('q=&') &&
+      response.url().includes('index=all') &&
+      response.url().includes('size=25')
+  );
+  await page.getByTestId('data-product-details-add-button').click();
+  await assetRes;
+
+  await expect(page.getByTestId('searchbar')).toBeVisible();
+
+  for (const asset of assets) {
+    const name = get(asset, 'entityResponseData.name') as string | undefined;
+    const fqn = get(asset, 'entityResponseData.fullyQualifiedName') as
+      | string
+      | undefined;
+
+    if (!name || !fqn) {
+      throw new Error(
+        `addAssetsToDataProduct: asset missing entityResponseData.name or fullyQualifiedName. Ensure asset.create() succeeded. Got name=${name}, fqn=${fqn}`
+      );
+    }
+
+    const searchRes = page.waitForResponse(
+      (response) =>
+        response.url().includes('/api/v1/search/query') &&
+        response.url().includes(`q=${name}`) &&
+        response.url().includes('index=all') &&
+        response.url().includes('size=25')
+    );
+    await page.getByTestId('searchbar').fill(name);
+    await searchRes;
+
+    await page
+      .locator(`[data-testid="table-data-card_${fqn}"]`)
+      .getByTestId('asset-checkbox')
+      .click();
+  }
+
+  const assetsAddRes = page.waitForResponse(
+    `/api/v1/dataProducts/*/assets/add`
+  );
+  await page.getByTestId('save-btn').click();
+  await assetsAddRes;
+
+  await checkAssetsCount(page, assets.length);
+
+  // Data-product page URL to return to after visiting each asset's page.
+  const dataProductUrl = page.url();
+
+  for (const asset of assets) {
+    const fqn = get(asset, 'entityResponseData.fullyQualifiedName') as
+      | string
+      | undefined;
+
+    if (!fqn) {
+      throw new Error(
+        `addAssetsToDataProduct verification: asset missing entityResponseData.fullyQualifiedName`
+      );
+    }
+
+    // Navigate to the entity page via URL instead of clicking the
+    // entity-link inside the asset card. The card body re-renders
+    // asynchronously as tags / owners / counts stream in, so `.click()`
+    // retries "element is not stable" for the full test timeout under
+    // SharedInfra load. Direct navigation bypasses the stability race.
+    await visitEntityPageByFqn({ page, endpoint: asset.endpoint, fqn });
+
+    await expect(
+      page
+        .getByTestId('KnowledgePanel.DataProducts')
+        .getByTestId('data-products-list')
+        .getByTestId(`data-product-${dataProductFqn}`)
+    ).toBeVisible();
+  }
+
+  // Return to the data-product page so the caller's next assertions
+  // (asset count, remove-assets, delete) can run against it.
+  await page.goto(dataProductUrl);
+  await waitForAllLoadersToDisappear(page);
+};
+
+export const createDataProduct = async (
+  page: Page,
+  dataProduct: DataProduct['data']
+) => {
+  // Safety check to close potential domain not found alert
+  // Arrived due to parallel testing
+  await closeFirstPopupAlert(page);
+
+  await page.getByTestId('domain-details-add-button').click();
+  await page.getByRole('menuitem', { name: 'Data Products' }).click();
+
+  await expect(page.getByTestId('form-heading')).toContainText(
+    'Add Data Product'
+  );
+
+  await fillCommonFormItems(page, dataProduct);
+  const saveRes = page.waitForResponse('/api/v1/dataProducts');
+  await page.getByTestId('save-btn').click();
+  await saveRes;
+};
+
+/**
+ * Runs a navbar domain pick and waits for it to settle: the pick is saved on the user, then the
+ * page reloads. Interacting before the reload races it (e.g. a second pick lands first).
+ * A failed save shows a toast and skips the reload, so fail on its status instead of waiting.
+ */
+export const switchNavbarDomain = async (
+  page: Page,
+  pick: () => Promise<void>
+) => {
+  const saved = page.waitForResponse(
+    (response) =>
+      response.request().method() === 'PATCH' &&
+      /\/api\/v1\/users\/[^/]+$/.test(new URL(response.url()).pathname),
+    { timeout: ACTION_TIMEOUT }
+  );
+  const reloaded = page.waitForEvent('load', { timeout: ACTION_TIMEOUT });
+  // A failed save never reloads; keep the rejection handled until the status is checked.
+  reloaded.catch(() => undefined);
+  await pick();
+  const response = await saved;
+
+  expect(
+    response.ok(),
+    `saving the navbar domain returned ${response.status()}`
+  ).toBe(true);
+
+  await reloaded;
+  await waitForAllLoadersToDisappear(page);
+};
+
+/** Clears the navbar selection through the UI ("All Domains"), which also clears the persisted pick. */
+export const clearDomainFromNavbar = async (page: Page) => {
+  await switchNavbarDomain(page, async () => {
+    await page.getByTestId('domain-dropdown').click();
+    await page.getByTestId('tree-node-All Domains').click();
+  });
+};
+
+/**
+ * Removes a port from a data product via UI.
+ */
+export const removePortFromDataProduct = async (
+  page: Page,
+  portId: string,
+  portType: 'input' | 'output'
+) => {
+  await page.getByTestId(`port-actions-${portId}`).click();
+  await page.getByRole('menuitem', { name: 'Remove' }).click();
+
+  const removeRes = page.waitForResponse(
+    (res) =>
+      res.url().includes(`/${portType}Ports/remove`) &&
+      res.request().method() === 'PUT'
+  );
+  await page.getByRole('button', { name: 'Remove' }).click();
+  await removeRes;
+};
+
+const SEARCH_QUERY_PATH = '/api/v1/search/query';
+
+/** `q` with ES escaping stripped, so it compares against the term the test typed. */
+const unescaped = (value: string | null): string =>
+  (value ?? '').replaceAll('\\', '');
+
+/** Query params of a `/search/query` response, or undefined if it is a different call. */
+const searchQueryParams = (response: Response): URLSearchParams | undefined => {
+  const url = new URL(response.url());
+
+  return url.pathname.endsWith(SEARCH_QUERY_PATH)
+    ? url.searchParams
+    : undefined;
+};
+
+/**
+ * Selects a domain from the navbar dropdown.
+ * Clicks the domain dropdown, searches for the domain, and selects it.
+ */
+export const selectDomainFromNavbar = async (
+  page: Page,
+  domain: Domain['responseData']
+) => {
+  const domainDropdown = page.getByTestId('domain-dropdown');
+  const domainSearch = page.getByTestId('domain-dropdown-search');
+  const searchTerm = domain.displayName ?? domain.name;
+
+  await domainDropdown.click();
+  await domainSearch.waitFor({ state: 'visible' });
+
+  // Match the complete term so only the last keystroke's response resolves.
+  const domainSearchResponse = page.waitForResponse(
+    (response) => {
+      const params = searchQueryParams(response);
+
+      return (
+        params?.get('index')?.includes('domain') === true &&
+        unescaped(params.get('q')).includes(searchTerm)
+      );
+    },
+    { timeout: ACTION_TIMEOUT }
+  );
+
+  await domainSearch.click();
+  await page.keyboard.press('Control+a');
+  await domainSearch.pressSequentially(searchTerm);
+  await domainSearchResponse;
+
+  const domainNode = page.getByTestId(`tree-node-${domain.fullyQualifiedName}`);
+  await domainNode.waitFor({ state: 'visible' });
+  await switchNavbarDomain(page, () => domainNode.click());
+
+  // The label confirms the domain filter applied.
+  await expect(domainDropdown).toContainText(searchTerm);
+};
+
+export const verifyDescriptionRequiresScroll = async (
+  container: Locator,
+  page: Page
+) => {
+  const lateContent = container.getByText(LONG_DESCRIPTION_END_TEXT);
+
+  await expect(lateContent).toBeAttached();
+  await expect(lateContent).not.toBeInViewport();
+
+  await lateContent.scrollIntoViewIfNeeded();
+  // eslint-disable-next-line playwright/no-wait-for-timeout -- scroll animation settling time
+  await page.waitForTimeout(300);
+
+  await expect(lateContent).toBeInViewport();
+};
+
+export const verifyEndOfDescriptionReachable = async (
+  container: Locator,
+  page: Page
+) => {
+  const lateContent = container.getByText(LONG_DESCRIPTION_END_TEXT);
+
+  await expect(lateContent).toBeAttached();
+
+  await lateContent.scrollIntoViewIfNeeded();
+  // eslint-disable-next-line playwright/no-wait-for-timeout -- scroll animation settling time
+  await page.waitForTimeout(300);
+
+  await expect(lateContent).toBeInViewport();
+};
+
+const parseRequestBody = (postData: string | null | undefined) => {
+  if (!postData) {
+    return {};
+  }
+  try {
+    return JSON.parse(postData) as Record<string, unknown>;
+  } catch {
+    return {};
+  }
+};
+
+const matchesDomainBulkCall = (
+  url: string,
+  method: string,
+  action: 'add' | 'remove'
+) =>
+  method === 'PUT' &&
+  /\/api\/v1\/domains\/[^/]+\/assets\/(add|remove)$/.test(url) &&
+  url.endsWith(`/assets/${action}`);
+
+export const waitForDomainAssetsAddDryRun = (page: Page) =>
+  page.waitForResponse((response) => {
+    const request = response.request();
+    if (!matchesDomainBulkCall(response.url(), request.method(), 'add')) {
+      return false;
+    }
+
+    return parseRequestBody(request.postData()).dryRun === true;
+  });
+
+export const waitForDomainAssetsAddCommit = (page: Page) =>
+  page.waitForResponse((response) => {
+    const request = response.request();
+    if (!matchesDomainBulkCall(response.url(), request.method(), 'add')) {
+      return false;
+    }
+
+    return parseRequestBody(request.postData()).dryRun !== true;
+  });
+
+export const waitForDomainAssetsRemoveDryRun = (page: Page) =>
+  page.waitForResponse((response) => {
+    const request = response.request();
+    if (!matchesDomainBulkCall(response.url(), request.method(), 'remove')) {
+      return false;
+    }
+
+    return parseRequestBody(request.postData()).dryRun === true;
+  });
+
+export const waitForDomainAssetsRemoveCommit = (page: Page) =>
+  page.waitForResponse((response) => {
+    const request = response.request();
+    if (!matchesDomainBulkCall(response.url(), request.method(), 'remove')) {
+      return false;
+    }
+
+    return parseRequestBody(request.postData()).dryRun !== true;
+  });
+
+export const addAssetToDomainViaApi = async (
+  apiContext: APIRequestContext,
+  domain: Domain,
+  asset: { id: string; type: string }
+) => {
+  const fqn =
+    domain.responseData?.fullyQualifiedName ?? domain.data.fullyQualifiedName;
+  const response = await apiContext.put(
+    `/api/v1/domains/${encodeURIComponent(fqn ?? '')}/assets/add`,
+    {
+      data: { assets: [asset] },
+    }
+  );
+
+  if (!response.ok()) {
+    const text = await response.text();
+    throw new Error(
+      `addAssetToDomainViaApi failed (${response.status()}): ${text}`
+    );
+  }
+
+  return response.json();
+};
