@@ -1,0 +1,10 @@
+{
+  "cause": "Data Product의 Add Assets 선택 화면은 getQueryFilterToIncludeDomain이 만드는 필터를 쓰는데, 이 필터는 domains.fullyQualifiedName을 term/terms로 정확히 일치시켜 하위 도메인 자산을 제외한다. 백엔드 규칙 validateDataProductDomainMatch(LogicOps)도 자산 도메인 ID와 Data Product 도메인 ID의 교집합만 보고 조상 도메인을 따라가지 않아 추가를 거부한다. 같은 판정을 복제한 DataProductRepository.conflicts도 직접 일치만 보므로 도메인 변경 시 하위 도메인 자산의 연결을 끊는다. 반면 도메인 Assets 탭의 getQueryFilterForDomain은 term + prefix로 하위 도메인까지 포함해 범위가 서로 다르다.",
+  "files": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/rules/LogicOps.java",
+    "openmetadata-ui/src/main/resources/ui/src/utils/DomainFilterUtils.ts",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/DataProductRepository.java",
+    "openmetadata-ui/src/main/resources/ui/src/interface/queryFilter.interface.ts",
+    "openmetadata-ui/src/main/resources/ui/src/rest/dataProductAPI.ts"
+  ]
+}

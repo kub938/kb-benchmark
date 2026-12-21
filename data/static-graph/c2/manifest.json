@@ -1,0 +1,10 @@
+{
+  "cause": "MessageParser.EntityLink.parse는 <#E::table::<tableFqn>.<column>>을 문법상 정상으로 보고 '<tableFqn>.<column>' 전체를 테이블 FQN으로 넘긴다. EntityUtil.validateEntityLink는 FQN 조각 수를 검사하지 않고 바로 테이블을 조회하므로, 컬럼을 점으로 붙인 형식 오류가 EntityNotFoundException('table instance for ... not found', 404)으로 나온다. TaskResource.getTask는 이 함수도 거치지 않고 같은 방식으로 about을 직접 조회한다. UI에서는 UpdateDescriptionPage와 UpdateTagPage가 value를 따옴표를 고려하지 않고 split('.')으로 잘라 점이 든 컬럼을 찾지 못하고, 테이블 자체의 설명·태그를 현재 값으로 보여준다.",
+  "files": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/EntityUtil.java",
+    "openmetadata-ui/src/main/resources/ui/src/pages/TasksPage/UpdateDescriptionPage/UpdateDescriptionPage.tsx",
+    "openmetadata-ui/src/main/resources/ui/src/pages/TasksPage/UpdateTagPage/UpdateTagPage.tsx",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/tasks/TaskResource.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/exception/CatalogExceptionMessage.java"
+  ]
+}

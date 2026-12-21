@@ -1,0 +1,8 @@
+{
+  "cause": "Okta confidential 클라이언트 저장 검증(OktaAuthValidator)은 스코프를 discovery 문서의 scopes_supported와만 비교하고, 해당 Okta 앱이 offline_access(Refresh Token grant)를 실제로 허용하는지는 확인하지 않는다. 마지막 자격증명 검사도 introspection 호출에 스코프를 넣지 않아 잘못된 조합이 통과하고, 설정은 DB에 저장된 뒤 즉시 리로드된다. 이후 로그인은 저장된 scope를 그대로 authorize 요청에 실어 보내고, Okta가 오류(invalid_scope 추정)로 응답하면 handleCallback이 원인을 숨긴 'Bad authentication response' 500으로 끝낸다. 관리자도 같은 로그인 경로를 쓰므로 세션이 없으면 UI에서 되돌릴 수 없다.",
+  "files": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/security/auth/validator/OktaAuthValidator.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/security/auth/validator/OidcDiscoveryValidator.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/security/AuthenticationCodeFlowHandler.java"
+  ]
+}

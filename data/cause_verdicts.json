@@ -1,0 +1,250 @@
+{
+ "기준별 주요 원인": {
+  "22391": [
+   "Agents 탭: 모든 재조회에서 참이 되는 isLoading을 AgentGroup의 첫 로딩 표시로 넘겨, 강제 종료 후 재조회 때 카드 목록 전체가 스켈레톤으로 바뀜",
+   "Insights 위젯: 스트림을 끝내는 COMPLETED/FAILED 프레임의 빈 ingestionPipelineStatus를 그대로 적용해 수집(메타데이터) Agent가 지워지고 새로고침 전까지 복구되지 않음"
+  ],
+  "29774": [
+   "서버가 테이블 FQN 4단계를 넘는 점 표기 링크 전체를 테이블 FQN으로 조회해, 형식 오류(400) 대신 'table instance not found' 404를 냄",
+   "설명·태그 수정 화면이 컬럼 경로를 모든 점에서 잘라 점이 든 컬럼을 찾지 못하고 테이블의 설명·태그를 현재 값으로 보여줌",
+   "작업 제목(이름)에 점이 든 컬럼의 따옴표가 남아 서버가 거절하므로 설명·태그 작업 생성이 400으로 실패함"
+  ],
+  "30304": [
+   "0 이하의 tokenValidity가 검증 없이 저장되고 그대로 쓰여, OpenMetadata가 발급하는 JWT가 발급 즉시 만료되어 로그인이 불가능해짐(401과 갱신 반복)"
+  ],
+  "31077": [
+   "목록 검색의 q가 Lucene 문법을 해석하는 query_string 쿼리로 그대로 전달되어 특수 문자에서 파싱이 실패하고 500이 남(ES/OpenSearch 공통)"
+  ],
+  "31854": [
+   "Mentions 하위 탭도 tasks를 그리지만 조회는 My Tasks 탭에서만 작업을 가져오고 Mentions는 getFeedData로 빠져 tasks가 갱신되지 않음",
+   "ListFilter의 mentionedUser 조건이 field_relationship에 없는 toId 컬럼을 조회해 SQL 오류(500)가 남(실제 task id는 toFQN)",
+   "첫 페이지 조회를 시작할 때 이전 목록과 페이징 커서를 비우지 않아 로딩 표시 대신 이전 목록이 남음"
+  ],
+  "33835": [
+   "검색용 hasDomain() 변환이 사용자의 도메인 id만 정확히 비교해 하위 도메인 자산을 검색·목록·통계에서 제외함",
+   "Data Quality 요약의 도메인 필터(addDomainFilter)가 정확히 일치하는 도메인만 걸러 하위 도메인이 집계에서 빠짐",
+   "REST(DB) 목록의 도메인 제한(applyDomainQueryParam)이 배정된 도메인 id만 써서 하위 도메인이 빠짐"
+  ],
+  "35674": [
+   "emailClaim이 없는 legacy 경로에서 이미 구한 표시 이름을 사용자 저장에 넘기지 않고 버림",
+   "서버의 어느 경로도 picture 클레임을 읽지 않아 사진이 저장되지 않음",
+   "서버 방식 로그인 뒤 브라우저가 넘겨받은 로그인 이름을 표시 이름으로 저장함",
+   "기존 사용자를 id,roles,teams 필드만으로 조회해 저장하므로 관리자·팀 배정 시 저장된 프로필이 지워짐"
+  ],
+  "36609": [
+   "Tier 조건이 {\"var\":\"tier\"}로 저장되지만 직렬화된 엔티티의 Tier는 tags 안에만 있어 항상 거짓으로 평가됨(이미 저장된 규칙 포함)"
+  ],
+  "37376": [
+   "백엔드 규칙(LogicOps)이 자산과 Data Product의 도메인 id 교집합만 보고 하위 도메인을 인정하지 않음",
+   "Add Assets 선택 화면의 필터(getQueryFilterToIncludeDomain)가 도메인 FQN 정확 일치라 하위 도메인 자산이 나오지 않음",
+   "같은 판정을 복제한 DataProductRepository의 conflicts도 직접 일치만 봄"
+  ],
+  "40431": [
+   "UI 배치가 순서를 지키지 않음: Load more를 끝에 두지 않고, ELK가 모델 순서 옵션 없이 열 안을 자유롭게 재배치함",
+   "서버의 downstream 페이지 조회에 정렬이 없음",
+   "서버의 upstream 페이지가 저장된 순서 그대로 잘려 이름순이 아님"
+  ]
+ },
+ "판정": {
+  "c1/baseline": {
+   "issue": "33835",
+   "quote": "사용자의 도메인 ID만 domains.id term 절로 넣어 하위 도메인 문서를 제외한다",
+   "found": [
+    1,
+    2,
+    3
+   ],
+   "verdict": "일치",
+   "reason": "검색 RBAC, 통계 도메인 필터, DB 목록의 하위 도메인 누락을 모두 짚었다."
+  },
+  "c1/static-graph": {
+   "issue": "33835",
+   "quote": "사용자에게 직접 배정된 도메인 id만 domains.id term으로 비교해",
+   "found": [
+    1,
+    2,
+    3
+   ],
+   "verdict": "일치",
+   "reason": "검색 RBAC, 통계 도메인 필터, DB 목록의 하위 도메인 누락을 모두 짚었다."
+  },
+  "c10/baseline": {
+   "issue": "30304",
+   "quote": "실제로 쓸 수 없는 스코프가 검증을 통과해 저장된다",
+   "found": [],
+   "verdict": "불일치",
+   "reason": "스코프 검증 부족을 원인으로 보았으나 실제 수정은 0 이하 tokenValidity로 토큰이 즉시 만료되는 문제였다."
+  },
+  "c10/static-graph": {
+   "issue": "30304",
+   "quote": "해당 Okta 앱이 offline_access(Refresh Token grant)를 실제로 허용하는지는 확인하지 않는다",
+   "found": [],
+   "verdict": "불일치",
+   "reason": "스코프 검증 부족을 원인으로 보았으나 실제 수정은 0 이하 tokenValidity로 토큰이 즉시 만료되는 문제였다."
+  },
+  "c2/baseline": {
+   "issue": "29774",
+   "quote": "'<tableFqn>.<column>' 전체를 테이블 FQN으로 받아들이고",
+   "found": [
+    1,
+    2
+   ],
+   "verdict": "일부 일치",
+   "reason": "404 원인과 점 분리 문제는 짚었지만 작업 제목의 따옴표로 작업 생성이 400이 되는 원인은 없다."
+  },
+  "c2/static-graph": {
+   "issue": "29774",
+   "quote": "EntityUtil.validateEntityLink는 FQN 조각 수를 검사하지 않고 바로 테이블을 조회하므로",
+   "found": [
+    1,
+    2
+   ],
+   "verdict": "일부 일치",
+   "reason": "404 원인과 점 분리 문제는 짚었지만 작업 제목의 따옴표로 작업 생성이 400이 되는 원인은 없다."
+  },
+  "c3/baseline": {
+   "issue": "31077",
+   "quote": "q를 이스케이프나 검증 없이 Lucene query_string 쿼리에 그대로 넣는다",
+   "found": [
+    1
+   ],
+   "verdict": "일치",
+   "reason": "q가 query_string으로 파싱되어 500이 나는 원인을 정확히 짚었다."
+  },
+  "c3/static-graph": {
+   "issue": "31077",
+   "quote": "Lucene 문법을 해석하는 query_string 쿼리에 그대로 들어간다",
+   "found": [
+    1
+   ],
+   "verdict": "일치",
+   "reason": "q가 query_string으로 파싱되어 500이 나는 원인을 정확히 짚었다."
+  },
+  "c4/baseline": {
+   "issue": "36609",
+   "quote": "엔티티의 Tier는 tags 배열 안의 'Tier.*' 라벨로만 존재해 최상위 tier 키가 없다",
+   "found": [
+    1
+   ],
+   "verdict": "일치",
+   "reason": "tier가 tags에만 있어 var tier가 비는 원인과 저장된 규칙 문제를 짚었다."
+  },
+  "c4/static-graph": {
+   "issue": "36609",
+   "quote": "var tier가 null이 되어 some이 항상 거짓이 되고",
+   "found": [
+    1
+   ],
+   "verdict": "일치",
+   "reason": "tier가 tags에만 있어 var tier가 비는 원인과 저장된 규칙 문제를 짚었다."
+  },
+  "c5/baseline": {
+   "issue": "31854",
+   "quote": "isTaskActiveTab(=TASKS 탭)일 때만 getTaskData를 부르고 Mentions에서는 getFeedData(/feed)를 불러 entityThread만 갱신한다",
+   "found": [
+    1,
+    2,
+    3
+   ],
+   "verdict": "일치",
+   "reason": "조회 분기, 없는 toId 컬럼, 이전 목록과 커서를 비우지 않는 문제를 모두 짚었다."
+  },
+  "c5/static-graph": {
+   "issue": "31854",
+   "quote": "activeTab이 TASKS일 때만 getTaskData를 호출하고 MENTIONS에서는 getFeedData(대화 스레드 API)를 호출한다",
+   "found": [
+    1,
+    2,
+    3
+   ],
+   "verdict": "일치",
+   "reason": "조회 분기, 없는 toId 컬럼, 조회 시작 시 이전 tasks를 비우지 않는 문제를 모두 짚었다."
+  },
+  "c6/baseline": {
+   "issue": "35674",
+   "quote": "이미 구한 displayName이 이 메서드에 전달되지 않아",
+   "found": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "verdict": "일치",
+   "reason": "표시 이름 누락, 사진 미처리, 로그인 이름 저장, 프로필 삭제를 모두 짚었다."
+  },
+  "c6/static-graph": {
+   "issue": "35674",
+   "quote": "picture 클레임은 서버 측 어느 경로에서도 읽지 않으며",
+   "found": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "verdict": "일치",
+   "reason": "표시 이름 누락, 사진 미처리, 로그인 이름 저장, 프로필 삭제를 모두 짚었다."
+  },
+  "c7/baseline": {
+   "issue": "37376",
+   "quote": "자산 도메인 ID 집합과 Data Product 도메인 ID 집합의 교집합만 검사하고",
+   "found": [
+    1,
+    2,
+    3
+   ],
+   "verdict": "일치",
+   "reason": "백엔드 규칙, 선택 화면 필터, conflicts의 정확 일치 문제를 모두 짚었다."
+  },
+  "c7/static-graph": {
+   "issue": "37376",
+   "quote": "자산 도메인 ID와 Data Product 도메인 ID의 교집합만 보고 조상 도메인을 따라가지 않아",
+   "found": [
+    1,
+    2,
+    3
+   ],
+   "verdict": "일치",
+   "reason": "백엔드 규칙, 선택 화면 필터, conflicts의 정확 일치 문제를 모두 짚었다."
+  },
+  "c8/baseline": {
+   "issue": "22391",
+   "quote": "수집 Agent는 보존하지 않아, 빈 프레임이 오면 수집 Agent가 목록에서 사라지고",
+   "found": [
+    2
+   ],
+   "verdict": "일부 일치",
+   "reason": "Insights의 빈 종료 프레임은 짚었지만 Agents 탭이 재조회마다 스켈레톤으로 바뀌는 원인은 없다."
+  },
+  "c8/static-graph": {
+   "issue": "22391",
+   "quote": "ServiceInsightsTab은 이전 목록 중 Collate Agent만 넘기고",
+   "found": [
+    2
+   ],
+   "verdict": "일부 일치",
+   "reason": "Insights의 빈 종료 프레임은 짚었지만 Agents 탭이 재조회마다 스켈레톤으로 바뀌는 원인은 없다."
+  },
+  "c9/baseline": {
+   "issue": "40431",
+   "quote": "ELK layered 레이아웃은 모델 순서를 지키라는 옵션 없이 LAYER_SWEEP 교차 최소화를 수행하므로",
+   "found": [
+    1,
+    2,
+    3
+   ],
+   "verdict": "일치",
+   "reason": "UI 배치 순서, downstream 정렬 없음, upstream 미정렬 자르기를 모두 짚었다."
+  },
+  "c9/static-graph": {
+   "issue": "40431",
+   "quote": "LAYER_SWEEP 교차 최소화로 열 안의 순서를 정하고",
+   "found": [
+    1,
+    2,
+    3
+   ],
+   "verdict": "일치",
+   "reason": "UI 배치 순서, downstream 정렬 없음, upstream 미정렬 자르기를 모두 짚었다."
+  }
+ }
+}

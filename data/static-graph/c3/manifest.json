@@ -1,0 +1,12 @@
+{
+  "cause": "Test Case/Test Suite 목록 API(search/list)의 q 값은 서버에서 이스케이프 없이 buildTestCaseSearchV2 → buildSearchQueryBuilderV2 로 전달되어 Lucene 문법을 해석하는 query_string 쿼리에 그대로 들어간다. 그래서 URL의 ':' 는 필드 구분자, '/' 는 정규식 구분자로 해석되어 파싱이 실패하고 모든 샤드가 실패해 500이 된다. Elasticsearch와 OpenSearch 빌더가 같은 구조라 둘 다 해당한다. 스냅샷의 메인 목록 훅(useTestCaseList, useTestSuitesData)은 이미 클라이언트에서 이스케이프하지만, 서버에는 방어가 없고 같은 API를 쓰는 AddTestCaseList, AddToBundleSuiteModal 등은 검색어를 그대로 보낸다.",
+  "files": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchSourceBuilderFactory.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchSourceBuilderFactory.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/search/SearchSourceBuilderFactory.java",
+    "openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddTestCaseList/AddTestCaseList.component.tsx",
+    "openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddToBundleSuiteModal/AddToBundleSuiteModal.component.tsx",
+    "openmetadata-ui/src/main/resources/ui/src/components/Explore/EntitySummaryPanel/DataQualityTab/DataQualityTab.tsx",
+    "openmetadata-ui/src/main/resources/ui/src/components/DataContract/ContractQualityFormTab/ContractQualityFormTab.tsx"
+  ]
+}
