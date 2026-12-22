@@ -1,13 +1,16 @@
 # kb-benchmark
 
 이슈 설명 HTML을 자동으로 만들 때 **Knowledge Base(KB)가 토큰, 시간, 정확도를 개선하는지** 비교하는 실험입니다.
-측정은 처음부터 다시 설계하는 중이며, 이전 측정 파일과 결과는 git 기록에만 남아 있습니다.
+먼저 KB 없는 상태를 기준점으로 재고, 이후 KB를 붙여 비교합니다. 예전 예비 측정의 파일은 git 기록에만 남아 있습니다.
 
 ## 구성
 | 위치 | 내용 |
 |---|---|
-| `.github/workflows/issue-explainer.yml` | 이슈 설명 워크플로 |
-| `case/c1` ~ `case/c10` 브랜치 | 이후 테스트 환경에서 쓸 수 있게 남겨 둔 코드. 워크플로는 쓰지 않음. OpenMetadata에서 실제로 해결된 버그 이슈 10건의 수정 직전 코드. 기존 KB 문서를 지웠고 원본 히스토리는 없음 |
+| `.github/workflows/issue-explainer.yml` | 이슈가 등록되면 실행되는 운영 워크플로 |
+| `.github/workflows/explain.yml` | 이슈를 분석해 문서를 만드는 공통 단계. 운영과 테스트가 함께 씀 |
+| `.github/workflows/test.yml` | 테스트 실행과 채점 |
+| `test/` | 테스트 이슈 본문, 정답, 채점 스크립트 |
+| `case/c1` ~ `case/c10` 브랜치 | 테스트에서 분석하는 코드. OpenMetadata에서 실제로 해결된 버그 이슈의 수정 직전 상태. 기존 KB 문서를 지웠고 원본 히스토리는 없음. c10 은 이슈에 원인 단서가 없어 테스트에서 뺌 |
 | `.claude/skills/issue-explainer/` | 이슈 설명 스킬과 HTML 템플릿 |
 | `.github/codebase-map/` | 투표·의견 패널, 시트 전송, 설정 |
 
@@ -28,6 +31,27 @@
 1. Actions 시크릿 등록: `CLAUDE_CODE_OAUTH_TOKEN` (`claude setup-token` 으로 발급), `CODEBASE_MAP_SINK_URL`, `CODEBASE_MAP_TOKEN` (Hello-Job 과 같은 값)
 2. 구글 시트의 Apps Script 를 `.github/codebase-map/apps-script/Code.gs` 로 바꾸고 배포 관리 → 수정 → 새 버전으로 배포. 하지 않으면 투표 수정이 저장되지 않는다
 3. `issue-docs` 브랜치를 만들고 Settings → Pages 를 `issue-docs` / `docs` 로 설정
+
+## 테스트
+이미 해결된 이슈 9건(c1~c9)을 이 저장소에 실제 이슈로 등록하고, 수정 직전 코드로 분석해 실제로 나온 문서를 평가한다. 조건마다 이슈별 3회 실행한다.
+
+1. Actions → Test → Run workflow. 케이스를 비우면 전체, 회차 기본값은 `1,2,3`
+2. 회차마다 문서가 만들어져 이슈에 댓글로 달린다. 문서를 읽고 오른쪽 아래에서 투표한다. 시트에는 `NOKB1-이슈번호`(KB 없음 1회차)처럼 회차별로 쌓인다
+3. 채점 결과는 `issue-docs` 브랜치의 `docs/test/<조건>/` 에 기록된다. `results.csv` 는 실행별, `summary.csv` 는 케이스별 평균
+
+| 측정값 | 뜻 |
+|---|---|
+| 정답 적중률 (주 지표) | 실제로 수정된 파일 중 예측한 비율 |
+| 예측 적중률 | 예측한 파일 중 실제로 수정된 비율 |
+| 상위3 적중, 모듈 적중률 | 예측 앞 3개 중 맞은 수, 폴더 단위 적중률 |
+| 토큰, 비용, 시간, 도구 호출 수 | 실행 기록에서 계산. 토큰은 캐시를 포함한 합계 |
+| 원인 일치 | 문서의 원인과 실제 수정을 비교해 Claude가 판정 |
+
+- 정답은 실제 수정 커밋에서 바뀐 기존 소스 파일이다. 테스트, 번역, 생성 코드, 새로 추가된 파일은 뺀다
+- 정답과 이전 회차 결과는 Claude에게 보이지 않는다
+- 테스트 이슈에는 `test:cN` 라벨을 붙인다. 이 라벨이 있으면 운영 워크플로는 실행되지 않는다. 라벨은 이슈를 만들 때 함께 붙인다
+- 모델과 Claude Code 버전은 `explain.yml` 에 고정돼 있다. 바꾸면 처음부터 다시 잰다
+- 예측은 최대 15개라 정답이 20개인 c3 의 정답 적중률은 75% 를 넘을 수 없다
 
 ## `case/*` 브랜치에서 지운 것
 `CLAUDE.md` `AGENTS.md` `GEMINI.md` `ARCHITECTURE.md` `DEVELOPER.md` (모든 폴더), `.claude/` `.agents/` `.gitar/` `.github/` `.cursor/` `skills/` `docs/` `openspec/`, 루트의 README 외 `.md`
