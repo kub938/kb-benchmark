@@ -3,7 +3,7 @@ name: Explain Issue
 # 이슈 하나를 분석해 설명 HTML을 만들고 이슈에 다는 공통 단계.
 # issue-explainer.yml(운영)과 test.yml(테스트)이 함께 쓴다. 테스트가 운영과 달라지지 않게 단계는 여기서만 고친다.
 #  1) 분석할 코드를 받는다
-#  2) 이슈 내용과 스킬을 준비한다
+#  2) 이슈 내용과 스킬을 준비한다. kb 를 켜면 받은 코드로 관계 KB(.kb/)도 만든다
 #  3) Claude가 이슈와 해결에 필요한 모듈 관계를 분석해 설명 HTML을 만든다
 #  4) HTML에 투표·의견 패널을 넣고 예측 파일 목록을 구글 시트로 보낸다
 #  5) 문서 브랜치에 올리고(GitHub Pages) 이슈에 링크와 요약을 댓글로 단다
@@ -32,6 +32,10 @@ on:
         description: "댓글에 덧붙일 설명 (테스트 조건과 회차)"
         type: string
         default: ""
+      kb:
+        description: "분석 전에 정적 분석 KB를 만들어 Claude에게 준다"
+        type: boolean
+        default: false
       artifact:
         description: "채점용 파일을 올릴 이름. 비우면 올리지 않음"
         type: string
@@ -66,6 +70,7 @@ jobs:
           sparse-checkout: |
             .claude/skills/issue-explainer
             .github/codebase-map
+            .github/kb
 
       - name: 분석 준비
         id: prep
@@ -73,7 +78,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p "$TOOL"
-          mv .tool/.claude/skills/issue-explainer .tool/.github/codebase-map "$TOOL/"
+          mv .tool/.claude/skills/issue-explainer .tool/.github/codebase-map .tool/.github/kb "$TOOL/"
           rm -rf .tool
           # 받은 코드에 든 훅, MCP, 지시문이 이 저장소의 권한으로 실행되지 않게 지운다
           find . -path ./.git -prune -o \( -name .claude -o -name .mcp.json -o -name CLAUDE.md -o -name CLAUDE.local.md -o -name AGENTS.md \) -prune -exec rm -rf {} +
@@ -83,6 +88,13 @@ jobs:
           # 테스트용 라벨은 Claude에게 보이지 않게 뺀다
           jq '.labels |= map(select(.name | startswith("test:") | not))' "$RUNNER_TEMP/issue.json" > .issue/issue.json
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      # 이슈나 git 기록은 보지 않고 받은 코드만으로 만든다
+      - name: KB 만들기
+        if: inputs.kb
+        run: |
+          python3 "$TOOL/kb/build_kb.py" . .kb | tee "$RUNNER_TEMP/kb.json"
+          cp "$TOOL/kb/GUIDE.md" .kb/GUIDE.md
 
       - name: Claude 분석
         id: claude
@@ -98,13 +110,14 @@ jobs:
             - 이슈: .issue/issue.json
             - 분석할 코드: 현재 폴더 (${{ env.CODE_REPO }})
             - 코드 링크 기준: https://github.com/${{ env.CODE_REPO }}/blob/${{ steps.prep.outputs.sha }}
+            ${{ inputs.kb && '- 코드 관계 KB: 분석을 시작하기 전에 .kb/GUIDE.md 를 읽고 그대로 활용하세요' || '' }}
           # 액션의 기본값인 auto 모드는 목록에 없는 도구도 승인할 수 있어 default 로 고정한다.
-          # git, gh, 웹으로 원본 저장소의 수정 내용을 찾아보지 못하게 막는다.
+          # 셸과 웹은 도구 목록에서 아예 뺀다. 원본 저장소의 수정 내용을 찾아보지 못하고, 막힌 명령을 시도하다 실패하지도 않는다.
           claude_args: |
             --model claude-sonnet-5-5
             --permission-mode default
             --allowedTools "Read,Write,Edit,Glob,Grep"
-            --disallowedTools "WebFetch,WebSearch,Bash(git:*),Bash(gh:*),Bash(curl:*)"
+            --disallowedTools "WebFetch,WebSearch,Bash,Monitor"
 
       - name: 투표 패널 삽입과 시트 전송
         id: doc
@@ -179,7 +192,8 @@ jobs:
           cp .issue/manifest.json "$R/" 2>/dev/null || true
           cp "docs/issues/${ISSUE_NUMBER}"-*.html "$R/doc.html" 2>/dev/null || true
           if [ -n "$TRANSCRIPT" ]; then cp "$TRANSCRIPT" "$R/transcript.json"; fi
-          jq -n --arg name "$NAME" --arg issue "$ISSUE_NUMBER" --arg sha "$CODE_SHA" '{name: $name, issue: $issue, code_sha: $sha}' > "$R/meta.json"
+          if [ ! -s "$RUNNER_TEMP/kb.json" ]; then echo '{}' > "$RUNNER_TEMP/kb.json"; fi
+          jq --arg name "$NAME" --arg issue "$ISSUE_NUMBER" --arg sha "$CODE_SHA" '{name: $name, issue: $issue, code_sha: $sha} + .' "$RUNNER_TEMP/kb.json" > "$R/meta.json"
 
       - name: 채점용 파일 올리기
         if: always() && inputs.artifact != ''

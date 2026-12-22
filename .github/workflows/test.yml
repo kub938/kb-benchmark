@@ -16,10 +16,10 @@ on:
         default: "1,2,3"
         required: true
       condition:
-        description: "조건"
+        description: "조건 (nokb2: KB 없음, kb: 정적 분석 KB)"
         type: choice
-        options: [nokb]
-        default: nokb
+        options: [nokb2, kb]
+        default: nokb2
 
 concurrency:
   group: test
@@ -61,7 +61,7 @@ jobs:
                   ['gh', 'issue', 'list', '--state', 'all', '--label', f'test:{c}', '--json', 'number'], text=True))
               if len(found) != 1: raise SystemExit(f"'test:{c}' 라벨이 붙은 이슈가 정확히 1개 있어야 함: {found}")
               n = found[0]['number']
-              matrix += [{'case': c, 'round': r, 'issue': str(n), 'key': f'{cond.upper()}{r}-{n}'} for r in rounds]
+              matrix += [{'case': c, 'round': r, 'issue': str(n), 'key': f'{cond.upper()}R{r}-{n}'} for r in rounds]
           matrix.sort(key=lambda m: m['round'])
           print(json.dumps(matrix, indent=1))
           with open(os.environ['GITHUB_OUTPUT'], 'a') as f: f.write(f"matrix={json.dumps({'include': matrix})}\n")
@@ -85,6 +85,7 @@ jobs:
       issue_key: ${{ matrix.key }}
       doc_path: docs/test/${{ inputs.condition }}/${{ matrix.case }}-r${{ matrix.round }}.html
       note: ${{ inputs.condition }} ${{ matrix.round }}회차
+      kb: ${{ inputs.condition == 'kb' }}
       artifact: result-${{ inputs.condition }}-${{ matrix.case }}-r${{ matrix.round }}
     secrets: inherit
 
