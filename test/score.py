@@ -8,6 +8,7 @@
     runs/<케이스>-r<회차>.json  실행 1회의 측정값
     results.csv                 실행 1회 = 1행
     summary.csv                 케이스별 회차 평균과 전체 평균
+  <docs/test>/compare.csv       조건끼리 케이스별 평균 비교
   원인 일치는 같은 폴더의 cause.json 에서 읽는다: {"c1-r1": {"판정": "일치|일부|불일치", "이유": "..."}}
 """
 import csv
@@ -23,6 +24,8 @@ CORE_LINES = 10  # 수정 커밋에서 코드가 이 줄 수 이상 바뀐 정�
 RUN_RE = re.compile(r"result-([a-z0-9]+)-(c\d+)-r(\d+)")
 AVERAGED = ["정답 적중률", "예측 적중률", "상위3 적중", "모듈 적중률", "토큰", "비용(달러)", "시간(초)", "도구 호출 수"]
 SPLIT = ["핵심 적중률", "부수 적중률"]
+COMPARED = ["정답 적중률", *SPLIT, "예측 적중률", "토큰", "비용(달러)", "시간(초)", "도구 호출 수"]
+KB_USE = ["KB 사용 횟수", "KB 생성(초)"]
 
 
 def load(path, default=None):
@@ -64,15 +67,19 @@ def usage(messages: list) -> dict:
     """실행 기록에서 토큰(입력 + 캐시 생성 + 캐시 읽기 + 출력, 모든 모델 합계), 비용, 시간, 도구 호출 수를 뽑는다."""
     init = next((m for m in messages if m.get("type") == "system" and m.get("subtype") == "init"), {})
     result = next((m for m in reversed(messages) if m.get("type") == "result"), {})
-    tools = Counter(b.get("name") for m in messages if m.get("type") == "assistant"
-                    for b in (m.get("message") or {}).get("content") or []
-                    if isinstance(b, dict) and b.get("type") == "tool_use")
+    calls = [b for m in messages if m.get("type") == "assistant" for b in (m.get("message") or {}).get("content") or []
+             if isinstance(b, dict) and b.get("type") == "tool_use"]
+    tools = Counter(b.get("name") for b in calls)
+    # 사용법(GUIDE.md)을 읽은 것은 KB 를 쓴 것으로 세지 않는다
+    looked = [str(b["input"].get("file_path") or b["input"].get("path") or b["input"].get("pattern") or "")
+              for b in calls if b.get("name") in ("Read", "Grep", "Glob") and isinstance(b.get("input"), dict)]
+    kb_use = sum(".kb/" in f"{p}/" and not p.endswith("GUIDE.md") for p in looked)
     kinds = ("inputTokens", "cacheCreationInputTokens", "cacheReadInputTokens", "outputTokens")
     parts = {k: sum(v.get(k, 0) for v in (result.get("modelUsage") or {}).values()) for k in kinds}
     return {
         "토큰": sum(parts.values()), "토큰 구성": parts, "비용(달러)": round(result.get("total_cost_usd") or 0, 4),
         "시간(초)": round((result.get("duration_ms") or 0) / 1000, 1),
-        "도구 호출 수": sum(tools.values()), "도구별": dict(tools),
+        "도구 호출 수": sum(tools.values()), "도구별": dict(tools), "KB 사용 횟수": kb_use,
         "막힌 도구": [d.get("tool_name") for d in result.get("permission_denials") or []],
         "모델": init.get("model"), "버전": init.get("claude_code_version"),
         "정상 종료": result.get("subtype") == "success" and not result.get("is_error"),
@@ -84,7 +91,8 @@ def score_run(folder: Path, case: str, rnd: int, truth: dict) -> dict:
     files = manifest.get("files") if isinstance(manifest, dict) else None
     use = usage(load(folder / "transcript.json", []))
     ok = isinstance(files, list) and use["정상 종료"]
-    return {"케이스": case, "회차": rnd, "성공": ok, **load(folder / "meta.json", {}), **use,
+    meta = load(folder / "meta.json", {})
+    return {"케이스": case, "회차": rnd, "성공": ok, **meta, **use, "KB 생성(초)": meta.get("kb_seconds", ""),
             **grade(truth[case], [str(f) for f in files or []][:MAX_FILES])}
 
 
@@ -107,7 +115,8 @@ def tables(cond_dir: Path):
          "원인 일치 (Claude 판정)": cause.get(f"{r['케이스']}-r{r['회차']}", {}).get("판정", ""),
          **{k: r[k] for k in ["정답 파일 수", "예측 파일 수", "적중 파일 수", *AVERAGED, "모델", "버전"]}, **c,
          "막힌 도구": " ".join(map(str, r["막힌 도구"])),
-         "놓친 파일": " ".join(r["놓친 파일"]), "정답 외 예측": " ".join(r["정답 외 예측"])} for r, c in zip(runs, core)])
+         "놓친 파일": " ".join(r["놓친 파일"]), "정답 외 예측": " ".join(r["정답 외 예측"]),
+         **{k: r.get(k, "") for k in KB_USE}} for r, c in zip(runs, core)])
     summary = []
     for case in sorted({r["케이스"] for r in runs}):
         done = [r for r in runs if r["케이스"] == case and r["성공"]]
@@ -126,6 +135,18 @@ def tables(cond_dir: Path):
                         "정답 적중률 최소": "", "정답 적중률 최대": ""})
         write_csv(cond_dir / "summary.csv", summary)
     return runs
+
+
+def compare(out: Path):
+    """조건별 summary.csv 를 케이스마다 나란히 놓는다."""
+    conds = {}
+    for path in sorted(out.glob("*/summary.csv")):
+        with path.open(encoding="utf-8-sig") as f:
+            conds[path.parent.name] = {r["케이스"]: r for r in csv.DictReader(f)}
+    cases = list(dict.fromkeys(c for rows in conds.values() for c in rows if c != "평균")) + ["평균"]
+    write_csv(out / "compare.csv", [
+        {"케이스": c, **{f"{k} ({cond})": rows.get(c, {}).get(k, "") for k in COMPARED for cond, rows in conds.items()}}
+        for c in cases])
 
 
 def main():
@@ -151,6 +172,7 @@ def main():
         sys.exit("채점할 실행 결과가 없음")
     for cond in conditions:
         tables(out / cond)
+    compare(out)
 
 
 if __name__ == "__main__":
