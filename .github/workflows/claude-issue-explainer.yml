@@ -5,7 +5,7 @@ name: Claude Issue Explainer
 #  2) Claude가 issue-explainer 스킬로 설명 HTML과 예측 파일 목록(manifest)을 만든다
 #  3) HTML에 측정용 블록(열람 기록 · 투표 · 의견)을 넣고 manifest를 구글 시트로 보낸다
 #  4) 문서 브랜치(config.json 의 docs_branch)에 커밋 → GitHub Pages → 이슈에 링크와 요약 댓글
-# main 에는 정답(data/truth.json 등)이 있으므로 Claude가 실행되는 동안 main 의 내용은 작업 폴더에 두지 않는다.
+# main 의 파일이나 git 기록에 측정 정답이 있을 수 있으므로 Claude가 실행되는 동안 main 의 내용은 작업 폴더에 두지 않는다.
 # 문서를 다시 만들려면 Actions 탭에서 이슈 번호를 넣어 수동 실행한다.
 
 on:
