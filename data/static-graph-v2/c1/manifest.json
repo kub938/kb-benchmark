@@ -1,0 +1,14 @@
+{
+ "cause": "검색 RBAC의 hasDomain() 변환(RBACConditionEvaluator.hasDomain)은 사용자에게 배정된 도메인 id와 정확히 같은 domains.id만 term으로 매칭해, REST 평가(SubjectContext.checkDomainHierarchyAccess)처럼 하위 도메인을 포함하지 않는다. Data Quality 요약 통계(TestSuiteRepository.getDataQualityReport → addDomainFilter)는 domain 파라미터를 domains.fullyQualifiedName term 하나로만 걸어, 목록(SearchListFilter.domainSubtreeCondition: term+prefix)과 달리 하위 도메인을 빼고 집계한다. 또한 목록은 listInternalFromSearch에서 navbar 도메인 필터와 retainReadableRows 후처리(계층 인식)를 거치지만 집계는 RBAC 쿼리만 적용되므로, 검색 접근제어가 꺼져 있거나 hasDomain이 정확 일치로 변환되면 통계 범위가 목록과 달라진다.",
+ "files": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/security/RBACConditionEvaluator.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestSuiteRepository.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/resources/dqtests/TestSuiteResource.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/queries/QueryBuilderFactory.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/queries/OpenSearchQueryBuilderFactory.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/queries/ElasticQueryBuilderFactory.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchSearchManager.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchAggregationManager.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchAggregationManager.java"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+  "cause": "백엔드는 entityLink를 MessageParser.EntityLink.parse로 '::' 기준 분해만 하고, EntityUtil.validateEntityLink가 entityFQN 전체(<tableFqn>.<column>)를 그대로 Entity.getEntityReferenceByName(table, ...)로 조회하므로 EntityNotFoundException('table instance for ... not found', 404)이 난다. 컬럼을 점으로 붙인 형태인지 검사해 400과 '::columns::' 형식 안내를 주는 검증이 없고, 일부 목록 API(ConversationRepository.scopedTarget, ActivityResource.authorizeEntityLinkView)는 이 404를 삼켜 빈 결과로 돌린다. UI 작업 화면(UpdateDescriptionPage/UpdateTagPage)은 value를 '.'로 단순 split해서 getColumnObjectByPath에 넘기므로, 이름에 점이 든(따옴표로 감싼) 컬럼은 경로가 잘못 쪼개져 현재 설명·태그를 찾지 못한다.",
+  "files": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/EntityUtil.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/feeds/MessageParser.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ConversationRepository.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/activity/ActivityResource.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/exception/CatalogExceptionMessage.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ConversationFilter.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ActivityStreamRepository.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/AnnouncementRepository.java",
+    "openmetadata-ui/src/main/resources/ui/src/pages/TasksPage/UpdateDescriptionPage/UpdateDescriptionPage.tsx",
+    "openmetadata-ui/src/main/resources/ui/src/pages/TasksPage/UpdateTagPage/UpdateTagPage.tsx",
+    "openmetadata-ui/src/main/resources/ui/src/utils/TaskFieldUtils.ts",
+    "openmetadata-ui/src/main/resources/ui/src/pages/TasksPage/EntityTasks/EntityTasks.component.tsx"
+  ]
+}

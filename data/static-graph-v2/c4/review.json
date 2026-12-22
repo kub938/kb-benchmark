@@ -1,0 +1,22 @@
+[
+{"file":"openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/elements/triggers/impl/FilterEntityImpl.java","decision":"뺌","reason":"TriggerEntityFilter/WorkflowTriggerFilters에 위임만 하며 엔티티 맵이나 규칙을 직접 다루지 않는다."},
+{"file":"openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/WorkflowTriggerFieldsRegistry.java","decision":"뺌","reason":"트리거 필드 목록 레지스트리로 JsonLogic 평가와 무관하다."},
+{"file":"openmetadata-ui/src/main/resources/ui/src/constants/JSONLogicSearch.constants.ts","decision":"뺌","reason":"TIER 키를 필드 목록에 포함할 뿐이며 키 이름 자체는 유지해도 된다."},
+{"file":"openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/metadata/MetadataCollectionService.java","decision":"뺌","reason":"CheckEntityAttributesImpl.attributesOf와 RuleEngine.apply를 그대로 재사용하므로 그쪽 수정으로 함께 고쳐진다."},
+{"file":"openmetadata-service/src/main/java/org/openmetadata/service/rules/RuleValidationException.java","decision":"뺌","reason":"예외 타입 정의일 뿐이다."},
+{"file":"openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/EntityStatusWorkflows.java","decision":"뺌","reason":"TriggerEntityFilter를 호출만 한다."},
+{"file":"openmetadata-ui/src/main/resources/ui/src/utils/governance/lifecycle/LifecycleStatus.utils.ts","decision":"뺌","reason":"라이프사이클 상태 유틸로 Tier 필드 정의와 무관하다."},
+{"file":"openmetadata-ui/src/main/resources/ui/src/utils/queryBuilderWidgets/glossaryTermQueryField.ts","decision":"뺌","reason":"용어집 필드 위젯이며 Tier와 무관하다."},
+{"file":"openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/elements/nodes/automatedTask/impl/BatchEntities.java","decision":"뺌","reason":"엔티티 배치 처리로 규칙 컨텍스트를 만들지 않는다."},
+{"file":"openmetadata-service/src/main/java/org/openmetadata/service/rules/LogicOps.java","decision":"넣음","reason":"tier 값을 tags에서 추려 평가하는 커스텀 연산이나 contains 처리를 추가한다면 이곳이 수정 지점이다."},
+{"file":"openmetadata-service/src/main/java/org/openmetadata/service/governance/approval/GovernanceApprovalRegistry.java","decision":"뺌","reason":"WorkflowTriggerFilters를 호출만 한다."},
+{"file":"openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/elements/nodes/automatedTask/CheckEntityAttributesTask.java","decision":"뺌","reason":"Flowable 태스크 구성만 하며 평가는 Impl이 한다."},
+{"file":"openmetadata-spec/src/main/java/org/openmetadata/schema/EntityInterface.java","decision":"뺌","reason":"엔티티 인터페이스 정의로, tier는 이미 tags 안에 있어 스키마 변경이 필요 없다."},
+{"file":"openmetadata-ui/src/main/resources/ui/src/components/DataContract/ContractSemanticFormTab/ContractSemanticFormTab.tsx","decision":"뺌","reason":"getSematicRuleFields를 쓰며, 그 tierField는 이미 fieldName: 'tags'로 올바르다."},
+{"file":"openmetadata-ui/src/main/resources/ui/src/utils/queryBuilder/config.ts","decision":"뺌","reason":"클래스베이스에서 config를 받아 넘기기만 한다."},
+{"file":"openmetadata-service/src/main/java/org/openmetadata/service/governance/approval/ApprovalGate.java","decision":"뺌","reason":"WorkflowTriggerFilters.matchesExclusionFilter를 호출하므로 그쪽 수정으로 함께 고쳐진다."},
+{"file":"openmetadata-ui/src/main/resources/ui/src/components/DataAssetRules/DataAssetRules.component.tsx","decision":"뺌","reason":"getMapFields()의 TIER 정의를 그대로 가져다 쓰므로 JSONLogicSearchClassBase 수정으로 고쳐진다."},
+{"file":"openmetadata-ui/src/main/resources/ui/src/utils/QueryBuilderOMConfig.tsx","decision":"뺌","reason":"쿼리빌더 공통 설정으로 Tier 필드 경로를 정하지 않는다."},
+{"file":"openmetadata-ui/src/main/resources/ui/src/constants/DataContract.constants.ts","decision":"뺌","reason":"SEMANTIC_TAG_OPERATORS 상수만 제공한다."},
+{"file":"openmetadata-ui/src/main/resources/ui/src/utils/QueryBuilderPureUtils.ts","decision":"뺌","reason":"tier 관련 특수 처리가 없고 필드 경로를 정하지 않는다."}
+]

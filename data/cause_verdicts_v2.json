@@ -1,0 +1,243 @@
+{
+ "기준별 주요 원인": {
+  "22391": [
+   "Agents 탭이 모든 파이프라인 재조회마다 isLoading을 AgentGroup의 isLoading(첫 로드 전용)으로 넘겨, 실행 강제 종료 후 재조회 동안 카드 목록 전체가 스켈레톤으로 교체되어 Agent가 사라짐",
+   "Insights 위젯이 스트림을 닫는 COMPLETED/FAILED 프레임(ingestionPipelineStatus가 빈 배열)을 그대로 적용하고 Collate Agent만 보존해, 실행 종료로 스트림이 끝나면 수집(metadata) Agent가 목록에서 빠지고 다시 채워지지 않음"
+  ],
+  "29774": [
+   "서버가 점 표기 컬럼 링크(<#E::table::tableFqn.col>)의 전체를 테이블 FQN으로 조회해 'table instance ... not found' 404를 내고, 앞 4단계가 실제 테이블이면 400과 ::columns:: 형식을 안내하는 검증이 없음",
+   "UI 설명/태그 업데이트 작업 페이지가 컬럼 경로를 모든 점에서 split해 점이 든 컬럼을 찾지 못하고 테이블의 설명·태그를 현재 값으로 보여줌",
+   "점이 든 컬럼에 대한 작업 제목에 컬럼 이름의 따옴표가 남아, 서버가 따옴표 이름을 거부하면서 설명/태그 요청 작업 생성이 400으로 실패함"
+  ],
+  "30304": [
+   "OIDC(및 SAML) 설정에 0 이하 tokenValidity가 저장·사용될 수 있어 수명 0인 로그인 JWT가 발급되어 로그인이 막히며, 저장 시 이 값을 거부하는 검증이 없음",
+   "tokenValidity 오류(클라이언트 최소값·서버 400)가 접힌 Advanced Config 패널이 렌더되지 않아 표시되지 않아 설정 변경이 왜 실패하는지 알 수 없음",
+   "클라이언트가 이미 만료된 토큰으로 refresh→401을 무한 반복하는 루프에 제한이 없음"
+  ],
+  "31077": [
+   "Data Quality 목록 검색(*/search/list)의 자유 텍스트 q가 서버에서 Lucene query_string으로 파싱되어 ':' '/' 등 예약 문자(및 예약어)에서 Failed to parse query 예외로 500이 남; UI 쪽 이스케이프만으로는 직접 API 호출 등에서 막지 못함"
+  ],
+  "31854": [
+   "ActivityFeedTab의 조회 effect가 My Tasks 하위 탭에서만 getTaskData를 호출해, Mentions 탭은 getFeedData로 entityThread만 갱신하고 TaskListV1이 렌더하는 tasks는 갱신되지 않음(이전 목록 잔존/새로고침 시 빈 화면)",
+   "ListFilter의 mentionedUser 조건이 field_relationship에 없는 toId 컬럼을 조회해 SQL 오류로 500(실제로는 toFQN에 task id 저장)",
+   "탭 전환 시 이전 목록·페이징 커서가 비워지지 않고 isFirstLoad 리셋이 전달되지 않는 subTab prop에 묶여 있어, 로딩 표시 대신 이전 목록이 남거나 이전 커서로 이어 붙음"
+  ],
+  "33835": [
+   "검색 RBAC의 hasDomain() 변환이 사용자의 도메인과 정확히 같은 도메인만 매칭해, 엔티티 수준 검사와 달리 하위 도메인 자산을 검색·목록·통계에서 제외함",
+   "Data Quality 요약 통계의 domain 필터가 정확한 도메인만 term 매칭해 하위 도메인 테스트 케이스를 누락(단일 절 bool 필터일 때는 아예 빠짐)",
+   "도메인 제한 사용자의 REST 목록 조회가 배정 도메인만 사용하고 하위 도메인으로 확장하지 않음"
+  ],
+  "35674": [
+   "emailClaim이 비어 있을 때 쓰이는 레거시(principal-claims) 경로가 OidcIdentityResolver가 구한 표시 이름을 버림",
+   "어떤 서버 경로도 OIDC picture 클레임을 읽어 프로필에 저장하지 않음",
+   "브라우저가 서버 주도(confidential) 로그인 후 전달받은 사용자명을 표시 이름으로 저장함",
+   "레거시 경로가 사용자를 'id,roles,teams' 필드로만 로드해 저장하므로 관리자/팀 배정 시 저장된 프로필이 지워짐"
+  ],
+  "36609": [
+   "UI의 Tier 필드가 tags로 매핑되지 않아 {\"var\":\"tier\"}로 저장되는데, 엔티티 맵에는 tier 키가 없고 Tier는 tags 안에만 있어 조건이 항상 거짓(오류 없이)으로 평가됨; 이미 저장된 tier 규칙은 RuleEngine이 tags로 해석해야 동작함"
+  ],
+  "37376": [
+   "백엔드 Data Product Domain Validation 규칙(LogicOps)과 그 미러(DataProductRepository.conflicts)가 도메인 정확 일치만 보고 하위 도메인을 상위 도메인 범위로 인정하지 않아 자산 추가를 거부함",
+   "UI Add Assets 선택기의 도메인 필터가 정확 일치만 걸어 하위 도메인 자산을 검색 결과에서 제외함(도메인 Assets 탭과 범위 불일치)"
+  ],
+  "40431": [
+   "서버의 lineage 자식 페이지에 순서가 없음(downstream은 정렬 없는 검색, upstream은 저장된 엣지 목록을 정렬 없이 slice)",
+   "ELK 레이아웃이 모델 순서 유지 없이 각 열을 자유롭게 재배치함",
+   "UI가 Load more 노드를 부모의 자식 중 마지막에 두지 않음(다른 노드와 함께 이름 정렬되어 중간에 섞임)"
+  ]
+ },
+ "판정": {
+  "c1/baseline": {
+   "issue": "33835",
+   "quote": "사용자의 도메인 ID만 domains.id term 절로 넣어 하위 도메인 문서를 제외한다",
+   "found": [
+    1,
+    2,
+    3
+   ],
+   "verdict": "일치",
+   "reason": "hasDomain 정확 일치, DQ 통계 addDomainFilter 정확 일치, REST 목록(applyDomainQueryParam)의 배정 도메인만 사용을 모두 짚었다."
+  },
+  "c1/static-graph-v2": {
+   "issue": "33835",
+   "quote": "domain 파라미터를 domains.fullyQualifiedName term 하나로만 걸어",
+   "found": [
+    1,
+    2
+   ],
+   "verdict": "일부 일치",
+   "reason": "hasDomain 정확 일치와 DQ 통계 필터는 짚었지만 REST 목록이 하위 도메인으로 확장되지 않는 문제는 짚지 못하고 오히려 목록은 계층 인식이라고 보았다."
+  },
+  "c10/baseline": {
+   "issue": "30304",
+   "quote": "스코프를 discovery 문서의 scopes_supported 와만 비교하고",
+   "found": [],
+   "verdict": "불일치",
+   "reason": "offline_access 스코프 검증 부족을 원인으로 보았으나 실제 수정은 0 이하 tokenValidity로 인한 수명 0 토큰과 오류 미표시 문제다."
+  },
+  "c10/static-graph-v2": {
+   "issue": "30304",
+   "quote": "스코프 검증은 discovery 문서의 scopes_supported에 포함되는지만 본다",
+   "found": [],
+   "verdict": "불일치",
+   "reason": "스코프 검증 문제를 원인으로 보았으나 실제 수정은 0 이하 tokenValidity로 수명 0 로그인 토큰이 발급되는 문제다."
+  },
+  "c2/baseline": {
+   "issue": "29774",
+   "quote": "'<tableFqn>.<column>' 전체를 테이블 FQN으로 받아들이고",
+   "found": [
+    1,
+    2
+   ],
+   "verdict": "일부 일치",
+   "reason": "서버 404·400 검증 부재와 UI 단순 split은 짚었지만 작업 제목 따옴표로 인한 요청 생성 400은 짚지 못했다."
+  },
+  "c2/static-graph-v2": {
+   "issue": "29774",
+   "quote": "'.col'이 테이블 FQN의 일부로 들어가고",
+   "found": [
+    1,
+    2
+   ],
+   "verdict": "일부 일치",
+   "reason": "서버 404와 UI의 단순 split 문제는 짚었지만 작업 제목의 따옴표로 인한 요청 생성 400은 짚지 못했다."
+  },
+  "c3/baseline": {
+   "issue": "31077",
+   "quote": "q를 이스케이프나 검증 없이 Lucene query_string 쿼리에 그대로 넣는다",
+   "found": [
+    1
+   ],
+   "verdict": "일치",
+   "reason": "서버가 q를 query_string으로 파싱해 예약 문자에서 500이 나고 UI 이스케이프로는 막지 못한다는 핵심 원인을 정확히 짚었다."
+  },
+  "c3/static-graph-v2": {
+   "issue": "31077",
+   "quote": "이스케이프 없이 query_string 쿼리의 query 값으로 그대로 들어간다",
+   "found": [
+    1
+   ],
+   "verdict": "일치",
+   "reason": "q가 서버에서 query_string으로 들어가 Lucene 예약 문자 파싱 오류로 500이 나는 원인을 정확히 짚었다."
+  },
+  "c4/baseline": {
+   "issue": "36609",
+   "quote": "엔티티의 Tier는 tags 배열 안의 'Tier.*' 라벨로만 존재해 최상위 tier 키가 없다",
+   "found": [
+    1
+   ],
+   "verdict": "일치",
+   "reason": "UI가 tier를 var로 저장하나 평가 맵에 tier가 없어 항상 거짓이 되는 원인과 저장된 규칙 처리 필요성을 짚었다."
+  },
+  "c4/static-graph-v2": {
+   "issue": "36609",
+   "quote": "fieldName: 'tags'를 빠뜨려, 저장되는 JsonLogic이 {\"some\":[{\"var\":\"tier\"},...]} 처럼 존재하지 않는 'tier' 배열을 순회한다",
+   "found": [
+    1
+   ],
+   "verdict": "일치",
+   "reason": "UI의 tags 매핑 누락과 엔티티에 tier 키가 없어 항상 거짓이 되는 원인, 저장된 규칙의 백엔드 해석 필요성까지 짚었다."
+  },
+  "c5/baseline": {
+   "issue": "31854",
+   "quote": "탭 전환 시 이전 tasks와 paging이 비워지지 않고, 무한 스크롤 effect가 이전 커서로 다시 조회하며",
+   "found": [
+    1,
+    2,
+    3
+   ],
+   "verdict": "일치",
+   "reason": "잘못된 fetcher, toId SQL 오류, 탭 전환 시 이전 목록·커서 잔존으로 로딩 대신 이전 목록이 남는 문제를 모두 짚었다."
+  },
+  "c5/static-graph-v2": {
+   "issue": "31854",
+   "quote": "isTaskActiveTab이 activeTab === TASKS일 때만 true라서 Mentions 하위 탭에서는 목록 조회 effect가 getTaskData 대신 getFeedData(스레드 API)를 호출한다",
+   "found": [
+    1,
+    2
+   ],
+   "verdict": "일부 일치",
+   "reason": "잘못된 fetcher와 toId 컬럼 SQL 오류는 짚었지만 탭 전환 시 이전 목록·커서가 남고 로딩이 표시되지 않는 원인은 짚지 못했다."
+  },
+  "c6/baseline": {
+   "issue": "35674",
+   "quote": "프론트엔드는 confidential이면 백엔드가 처리한다고 가정하고 콜백 URL의 로그인 이름(jdoe)과 빈 사진만 넘기며, 표시 이름이 비어 있으면 그 로그인 이름을 표시 이름으로 저장한다",
+   "found": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "verdict": "일치",
+   "reason": "표시 이름 누락, picture 미처리, 브라우저의 사용자명 저장, 'id,roles,teams' 로드로 인한 프로필 삭제를 모두 짚었다."
+  },
+  "c6/static-graph-v2": {
+   "issue": "35674",
+   "quote": "OidcIdentityResolver가 계산한 displayName을 버리고 picture 클레임은 어디서도 읽지 않는다",
+   "found": [
+    1,
+    2,
+    4
+   ],
+   "verdict": "일부 일치",
+   "reason": "표시 이름 누락·picture 미처리·프로필 삭제는 짚었지만 브라우저가 사용자명을 표시 이름으로 저장하는 원인은 짚지 못했다."
+  },
+  "c7/baseline": {
+   "issue": "37376",
+   "quote": "교집합만 검사하고 도메인 계층(상위-하위)을 보지 않아, 하위 도메인 자산은 불일치로 판정되어 거부된다",
+   "found": [
+    1,
+    2
+   ],
+   "verdict": "일치",
+   "reason": "백엔드 규칙(및 conflicts)과 UI 선택기 필터의 정확 일치 문제를 모두 짚었다."
+  },
+  "c7/static-graph-v2": {
+   "issue": "37376",
+   "quote": "Collections.disjoint로 확인하므로, 하위 도메인(DomainA.SubB.SubC)에 속한 자산은 상위 도메인(DomainA)의 Data Product와 '불일치'로 판정되어",
+   "found": [
+    1,
+    2
+   ],
+   "verdict": "일치",
+   "reason": "백엔드 규칙(및 conflicts 미러)과 UI 선택기 필터의 정확 일치 문제를 모두 짚었다."
+  },
+  "c8/baseline": {
+   "issue": "22391",
+   "quote": "프런트는 Collate Agent만 이전 값을 보존하고(prev.filter(isCollateAgent)) 수집 Agent는 보존하지 않아",
+   "found": [
+    2
+   ],
+   "verdict": "일부 일치",
+   "reason": "Insights 위젯의 빈 종료 프레임 처리 원인은 정확히 짚었지만 Agents 탭 재조회 시 스켈레톤으로 목록이 교체되는 원인은 짚지 못했다."
+  },
+  "c8/static-graph-v2": {
+   "issue": "22391",
+   "quote": "serviceActiveRuns에 그 run이 만료 없이 '활성'으로 남고 SSE 재연결 때마다 스냅샷으로 재전송된다",
+   "found": [],
+   "verdict": "불일치",
+   "reason": "IngestionProgressTracker·useMetadataAgents의 terminal 이벤트 누락을 원인으로 보았으나 실제 원인은 재조회 시 스켈레톤 교체와 Insights 위젯의 빈 종료 프레임 처리다."
+  },
+  "c9/baseline": {
+   "issue": "40431",
+   "quote": "getSearchRequest)에는 sort가 없고 upstream 목록도 정렬 없이 잘라",
+   "found": [
+    1,
+    2,
+    3
+   ],
+   "verdict": "일치",
+   "reason": "서버 페이지 무정렬, ELK 자유 재배치, Load more가 이름 정렬로 중간에 섞이는 원인을 모두 짚었다."
+  },
+  "c9/static-graph-v2": {
+   "issue": "40431",
+   "quote": "displayName이 'Load more (N)'인 Load more 노드가 'L' 이름 테이블들 사이로 섞이고",
+   "found": [
+    2,
+    3
+   ],
+   "verdict": "일부 일치",
+   "reason": "ELK 재배치와 Load more 정렬 위치는 짚었지만 서버 페이지에 순서가 없는 원인은 짚지 못하고 FQN 순서라고 잘못 보았다."
+  }
+ }
+}

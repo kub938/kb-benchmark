@@ -1,0 +1,102 @@
+[
+ {
+  "file": "openmetadata-service/src/main/java/org/openmetadata/service/search/CustomPropertySearchFields.java",
+  "decision": "뺌",
+  "reason": "커스텀 속성 검색 필드 구성으로 test case q 처리와 무관하다."
+ },
+ {
+  "file": "openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchRequestBuilder.java",
+  "decision": "뺌",
+  "reason": "쿼리를 담는 빌더일 뿐 q 문자열을 해석하지 않는다."
+ },
+ {
+  "file": "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchRequestBuilder.java",
+  "decision": "뺌",
+  "reason": "쿼리를 담는 빌더일 뿐 q 문자열을 해석하지 않는다."
+ },
+ {
+  "file": "openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticAggregationBuilder.java",
+  "decision": "뺌",
+  "reason": "집계 생성용으로 검색어 파싱 오류와 무관하다."
+ },
+ {
+  "file": "openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticHighlightBuilder.java",
+  "decision": "뺌",
+  "reason": "하이라이트 설정으로 query_string 파싱과 무관하다."
+ },
+ {
+  "file": "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchAggregationBuilder.java",
+  "decision": "뺌",
+  "reason": "집계 생성용으로 검색어 파싱 오류와 무관하다."
+ },
+ {
+  "file": "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchHighlightBuilder.java",
+  "decision": "뺌",
+  "reason": "하이라이트 설정으로 query_string 파싱과 무관하다."
+ },
+ {
+  "file": "openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/UserIndex.java",
+  "decision": "뺌",
+  "reason": "사용자 인덱스 필드 정의로 Data Quality 목록과 무관하다."
+ },
+ {
+  "file": "openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchAggregationManager.java",
+  "decision": "뺌",
+  "reason": "집계 API 경로이며 /testCases/search/list 경로가 아니다."
+ },
+ {
+  "file": "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchAggregationManager.java",
+  "decision": "뺌",
+  "reason": "집계 API 경로이며 /testCases/search/list 경로가 아니다."
+ },
+ {
+  "file": "openmetadata-service/src/main/java/org/openmetadata/service/search/SearchRankingHelper.java",
+  "decision": "뺌",
+  "reason": "랭킹 부스트 보조로 파싱 오류와 무관하다."
+ },
+ {
+  "file": "openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/TestCaseResolutionStatusIndex.java",
+  "decision": "뺌",
+  "reason": "인시던트 인덱스 필드 정의로 이 목록 검색과 무관하다."
+ },
+ {
+  "file": "openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchSearchManager.java",
+  "decision": "넣음",
+  "reason": "listWithOffset 에서 q 를 그대로 소스 빌더에 넘기는 지점이라 이스케이프 위치 후보다."
+ },
+ {
+  "file": "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchSearchManager.java",
+  "decision": "넣음",
+  "reason": "OpenSearch 쪽 listWithOffset 에서 q 를 그대로 넘기는 지점이다."
+ },
+ {
+  "file": "openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/ContextMemoryIndex.java",
+  "decision": "뺌",
+  "reason": "컨텍스트 메모리 인덱스로 무관하다."
+ },
+ {
+  "file": "openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/aggregations/ElasticTopHitsAggregations.java",
+  "decision": "뺌",
+  "reason": "집계 구현으로 무관하다."
+ },
+ {
+  "file": "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/aggregations/OpenTopHitsAggregations.java",
+  "decision": "뺌",
+  "reason": "집계 구현으로 무관하다."
+ },
+ {
+  "file": "openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/TestCaseResultIndex.java",
+  "decision": "뺌",
+  "reason": "테스트 결과 인덱스 필드 정의로 목록 검색어 파싱과 무관하다."
+ },
+ {
+  "file": "openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/aggregations/ElasticTermsAggregations.java",
+  "decision": "뺌",
+  "reason": "집계 구현으로 무관하다."
+ },
+ {
+  "file": "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/aggregations/OpenTermsAggregations.java",
+  "decision": "뺌",
+  "reason": "집계 구현으로 무관하다."
+ }
+]

@@ -1,0 +1,22 @@
+[
+{"file":"openmetadata-ui/src/main/resources/ui/src/pages/TasksPage/shared/Assignees.tsx","decision":"뺌","reason":"담당자 선택 UI로 컬럼 경로 해석과 무관하다."},
+{"file":"openmetadata-ui/src/main/resources/ui/src/pages/TasksPage/TasksPage.interface.ts","decision":"뺌","reason":"타입 정의뿐이라 점 포함 컬럼 경로 처리에 영향이 없다."},
+{"file":"openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/Shared/FeedFieldPath/FeedFieldPath.utils.ts","decision":"뺌","reason":"about 링크를 ANTLR split으로 표시만 하며 증상 경로가 아니다."},
+{"file":"openmetadata-ui/src/main/resources/ui/src/pages/TasksPage/shared/TaskFormLayout.tsx","decision":"뺌","reason":"레이아웃 컴포넌트로 현재 값 조회 로직이 없다."},
+{"file":"openmetadata-ui/src/main/resources/ui/src/utils/TaskAssigneeUtils.ts","decision":"뺌","reason":"담당자 계산 유틸로 무관하다."},
+{"file":"openmetadata-ui/src/main/resources/ui/src/utils/TaskFieldPathUtils.ts","decision":"넣음","reason":"인용부호를 고려한 getTaskFieldNames가 이미 있어 Update 페이지가 이를 쓰도록 바뀌거나 함께 손볼 가능성이 있다."},
+{"file":"openmetadata-ui/src/main/resources/ui/src/utils/TaskFormSchemaUtils.ts","decision":"뺌","reason":"폼 스키마 처리로 컬럼 이름 분리와 무관하다."},
+{"file":"openmetadata-ui/src/main/resources/ui/src/constants/char.constants.ts","decision":"뺌","reason":"FQN_SEPARATOR_CHAR 상수 정의일 뿐이다."},
+{"file":"openmetadata-ui/src/main/resources/ui/src/pages/TasksPage/shared/TaskPayloadSchemaFields.tsx","decision":"뺌","reason":"페이로드 필드 렌더링으로 현재 값 조회와 무관하다."},
+{"file":"openmetadata-ui/src/main/resources/ui/src/rest/taskFormSchemasAPI.ts","decision":"뺌","reason":"폼 스키마 REST 호출로 무관하다."},
+{"file":"openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ActivityStreamRepository.java","decision":"넣음","reason":"listByAbout가 entityLink를 파싱해 FQN 해시로 조회하므로 잘못된 링크 검증이 들어갈 수 있는 지점이다."},
+{"file":"openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ConversationFilter.java","decision":"넣음","reason":"entityLink를 파싱해 aboutFqnHash를 만들며 점 표기 링크가 그대로 테이블 FQN으로 쓰인다."},
+{"file":"openmetadata-ui/src/main/resources/ui/src/constants/regex.constants.ts","decision":"뺌","reason":"앞뒤 인용부호 제거 정규식 정의로 바꿀 필요가 없어 보인다."},
+{"file":"openmetadata-ui/src/main/resources/ui/src/pages/TasksPage/EntityTasks/EntityTasks.component.tsx","decision":"뺌","reason":"작업 요청 진입 버튼으로 value를 넘기기만 한다."},
+{"file":"openmetadata-ui/src/main/resources/ui/src/utils/RecordUtils.ts","decision":"뺌","reason":"범용 레코드 유틸로 무관하다."},
+{"file":"openmetadata-ui/src/main/resources/ui/src/hoc/withPageLayout.tsx","decision":"뺌","reason":"페이지 레이아웃 HOC로 무관하다."},
+{"file":"openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/ConversationReplyResourceContext.java","decision":"뺌","reason":"답글 권한 컨텍스트로 링크 검증과 무관하다."},
+{"file":"openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/ConversationResourceContext.java","decision":"뺌","reason":"대화 권한 컨텍스트로 링크 검증과 무관하다."},
+{"file":"openmetadata-ui/src/main/resources/ui/src/utils/EntityPureUtils.ts","decision":"뺌","reason":"getTableColumnName 래퍼만 있어 증상 경로가 아니다."},
+{"file":"openmetadata-ui/src/main/resources/ui/src/components/DataQuality/IncidentManager/TestCaseResultTab/TestCaseConfigurationCard/TestCaseConfigurationCard.utils.ts","decision":"뺌","reason":"테스트 케이스 카드 유틸로 무관하다."}
+]
