@@ -1,0 +1,49 @@
+{
+ "케이스": "c2",
+ "회차": 2,
+ "성공": false,
+ "name": "result-nokb-c2-r2",
+ "issue": "8",
+ "code_sha": "cc2dd3f9e8d69952fe1c4746ccef2e358fed6730",
+ "토큰": 773992,
+ "토큰 구성": {
+  "inputTokens": 1390,
+  "cacheCreationInputTokens": 49386,
+  "cacheReadInputTokens": 698463,
+  "outputTokens": 24753
+ },
+ "비용(달러)": 0.5149,
+ "시간(초)": 148.4,
+ "도구 호출 수": 17,
+ "도구별": {
+  "Read": 2,
+  "Bash": 14,
+  "Write": 1
+ },
+ "막힌 도구": [
+  "Bash",
+  "Bash",
+  "Bash"
+ ],
+ "모델": "claude-sonnet-5-5",
+ "버전": "2.1.345",
+ "정상 종료": true,
+ "정답 파일 수": 8,
+ "예측 파일 수": 0,
+ "적중 파일 수": 0,
+ "정답 적중률": 0.0,
+ "예측 적중률": 0,
+ "상위3 적중": 0,
+ "모듈 적중률": 0.0,
+ "놓친 파일": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/exception/CatalogExceptionMessage.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/resources/tasks/TaskResource.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/util/EntityUtil.java",
+  "openmetadata-ui/src/main/resources/ui/src/pages/TasksPage/UpdateDescriptionPage/UpdateDescriptionPage.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/pages/TasksPage/UpdateTagPage/UpdateTagPage.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/pages/TasksPage/shared/DescriptionTabs.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/utils/TaskEntityFetchUtils.ts",
+  "openmetadata-ui/src/main/resources/ui/src/utils/TaskFieldUtils.ts"
+ ],
+ "정답 외 예측": []
+}

@@ -1,0 +1,53 @@
+{
+ "케이스": "c9",
+ "회차": 1,
+ "성공": true,
+ "name": "result-nokb-c9-r1",
+ "issue": "15",
+ "code_sha": "117ea39a4d41f2943446c36d6617f4a955101b28",
+ "토큰": 1129320,
+ "토큰 구성": {
+  "inputTokens": 1389,
+  "cacheCreationInputTokens": 82301,
+  "cacheReadInputTokens": 1023299,
+  "outputTokens": 22331
+ },
+ "비용(달러)": 0.6521,
+ "시간(초)": 144.1,
+ "도구 호출 수": 32,
+ "도구별": {
+  "Read": 16,
+  "Bash": 1,
+  "Glob": 3,
+  "Grep": 9,
+  "Write": 3
+ },
+ "막힌 도구": [
+  "Bash"
+ ],
+ "모델": "claude-sonnet-5-5",
+ "버전": "2.1.345",
+ "정상 종료": true,
+ "정답 파일 수": 9,
+ "예측 파일 수": 8,
+ "적중 파일 수": 3,
+ "정답 적중률": 0.3333,
+ "예측 적중률": 0.375,
+ "상위3 적중": 1,
+ "모듈 적중률": 0.5,
+ "놓친 파일": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ESLineageGraphBuilder.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/EsUtils.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/lineage/AbstractLineageGraphBuilder.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/lineage/FilteredLineagePage.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OSLineageGraphBuilder.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OsUtils.java"
+ ],
+ "정답 외 예측": [
+  "openmetadata-ui/src/main/resources/ui/src/utils/EntityLineagePureUtils.ts",
+  "openmetadata-ui/src/main/resources/ui/src/components/Lineage/Lineage/Lineage.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/utils/Lineage/LineageQuery.utils.ts",
+  "openmetadata-ui/src/main/resources/ui/src/utils/EntityLineagePureUtils.test.ts",
+  "openmetadata-ui/src/main/resources/ui/src/utils/EntityLineageUtils.test.tsx"
+ ]
+}

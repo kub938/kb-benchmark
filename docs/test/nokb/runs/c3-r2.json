@@ -1,0 +1,52 @@
+{
+ "케이스": "c3",
+ "회차": 2,
+ "성공": true,
+ "name": "result-nokb-c3-r2",
+ "issue": "9",
+ "code_sha": "63db462bbef376ad8e64f3bfa5567d395157bc0e",
+ "토큰": 1084750,
+ "토큰 구성": {
+  "inputTokens": 1393,
+  "cacheCreationInputTokens": 68274,
+  "cacheReadInputTokens": 989066,
+  "outputTokens": 26017
+ },
+ "비용(달러)": 0.6288,
+ "시간(초)": 164.6,
+ "도구 호출 수": 43,
+ "도구별": {
+  "Read": 22,
+  "Bash": 1,
+  "Grep": 17,
+  "Write": 3
+ },
+ "막힌 도구": [
+  "Bash"
+ ],
+ "모델": "claude-sonnet-5-5",
+ "버전": "2.1.345",
+ "정상 종료": true,
+ "정답 파일 수": 20,
+ "예측 파일 수": 13,
+ "적중 파일 수": 11,
+ "정답 적중률": 0.55,
+ "예측 적중률": 0.8462,
+ "상위3 적중": 3,
+ "모듈 적중률": 0.5833,
+ "놓친 파일": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/resources/dqtests/TestCaseResultResource.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/EntityBuilderConstant.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/TestCaseIndex.java",
+  "openmetadata-spec/src/main/resources/elasticsearch/en/test_case_index_mapping.json",
+  "openmetadata-spec/src/main/resources/elasticsearch/en/test_suite_index_mapping.json",
+  "openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddDataQualityTest/components/AddTestSuitePipeline.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddTestCaseList/AddTestCaseList.component.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddTestCaseList/AddTestCaseList.interface.ts",
+  "openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddToBundleSuiteModal/AddToBundleSuiteModal.component.tsx"
+ ],
+ "정답 외 예측": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/SearchRankingHelper.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/resources/dqtests/TestSuiteResource.java"
+ ]
+}

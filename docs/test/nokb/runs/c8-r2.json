@@ -1,0 +1,57 @@
+{
+ "케이스": "c8",
+ "회차": 2,
+ "성공": true,
+ "name": "result-nokb-c8-r2",
+ "issue": "14",
+ "code_sha": "d0c1edc8a0fc876d3ee447ed42d309e73772f029",
+ "토큰": 1518962,
+ "토큰 구성": {
+  "inputTokens": 1402,
+  "cacheCreationInputTokens": 99068,
+  "cacheReadInputTokens": 1393477,
+  "outputTokens": 25015
+ },
+ "비용(달러)": 0.7858,
+ "시간(초)": 158.1,
+ "도구 호출 수": 41,
+ "도구별": {
+  "Read": 17,
+  "Bash": 1,
+  "Glob": 3,
+  "Grep": 17,
+  "Write": 3
+ },
+ "막힌 도구": [
+  "Bash"
+ ],
+ "모델": "claude-sonnet-5-5",
+ "버전": "2.1.345",
+ "정상 종료": true,
+ "정답 파일 수": 7,
+ "예측 파일 수": 8,
+ "적중 파일 수": 0,
+ "정답 적중률": 0.0,
+ "예측 적중률": 0.0,
+ "상위3 적중": 0,
+ "모듈 적중률": 0.0,
+ "놓친 파일": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/resources/services/ingestionpipelines/IngestionPipelineResource.java",
+  "openmetadata-spec/src/main/java/org/openmetadata/service/clients/pipeline/PipelineServiceClient.java",
+  "openmetadata-ui/src/main/resources/ui/src/components/ServiceInsights/ServiceInsightsTab.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/components/Settings/Services/Ingestion/Ingestion.component.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/components/Settings/Services/Ingestion/IngestionPipelineList/IngestionPipelineList.component.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/components/common/AirflowMessageBanner/AirflowMessageBanner.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/constants/ServiceInsightsTab.constants.ts"
+ ],
+ "정답 외 예측": [
+  "openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/hooks/useMetadataAgents.ts",
+  "openmetadata-ui/src/main/resources/ui/src/pages/ServiceDetailsPage/ServiceDetailsPage.tsx",
+  "openmetadata-service/src/main/java/org/openmetadata/service/monitoring/IngestionProgressTracker.java",
+  "openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/hooks/useServiceProgressStream.ts",
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/IngestionPipelineRepository.java",
+  "openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/utils/agentsDataMapper.ts",
+  "openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/components/AgentGroup.component.tsx",
+  "openmetadata-service/src/main/java/org/openmetadata/service/monitoring/ServiceProgressStreamer.java"
+ ]
+}

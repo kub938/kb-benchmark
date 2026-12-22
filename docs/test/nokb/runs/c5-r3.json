@@ -1,0 +1,46 @@
+{
+ "케이스": "c5",
+ "회차": 3,
+ "성공": true,
+ "name": "result-nokb-c5-r3",
+ "issue": "11",
+ "code_sha": "de461e98f7620b2652b9d1bc1e143903c86e4c61",
+ "토큰": 645880,
+ "토큰 구성": {
+  "inputTokens": 1383,
+  "cacheCreationInputTokens": 52885,
+  "cacheReadInputTokens": 569788,
+  "outputTokens": 21824
+ },
+ "비용(달러)": 0.483,
+ "시간(초)": 129.1,
+ "도구 호출 수": 32,
+ "도구별": {
+  "Read": 12,
+  "Bash": 2,
+  "Grep": 13,
+  "Glob": 2,
+  "Write": 3
+ },
+ "막힌 도구": [
+  "Bash"
+ ],
+ "모델": "claude-sonnet-5-5",
+ "버전": "2.1.345",
+ "정상 종료": true,
+ "정답 파일 수": 6,
+ "예측 파일 수": 6,
+ "적중 파일 수": 4,
+ "정답 적중률": 0.6667,
+ "예측 적중률": 0.6667,
+ "상위3 적중": 3,
+ "모듈 적중률": 0.8,
+ "놓친 파일": [
+  "openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedTab/ActivityFeedTab.interface.ts",
+  "openmetadata-ui/src/main/resources/ui/src/components/DataQuality/IncidentManager/TestCaseIncidentTab/TestCaseIncidentTab.component.tsx"
+ ],
+ "정답 외 예측": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/resources/tasks/TaskResource.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TaskRepository.java"
+ ]
+}
