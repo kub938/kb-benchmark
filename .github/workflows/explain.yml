@@ -99,12 +99,12 @@ jobs:
             - 분석할 코드: 현재 폴더 (${{ env.CODE_REPO }})
             - 코드 링크 기준: https://github.com/${{ env.CODE_REPO }}/blob/${{ steps.prep.outputs.sha }}
           # 액션의 기본값인 auto 모드는 목록에 없는 도구도 승인할 수 있어 default 로 고정한다.
-          # git, gh, 웹으로 원본 저장소의 수정 내용을 찾아보지 못하게 막는다.
+          # 셸과 웹은 도구 목록에서 아예 뺀다. 원본 저장소의 수정 내용을 찾아보지 못하고, 막힌 명령을 시도하다 실패하지도 않는다.
           claude_args: |
             --model claude-sonnet-5-5
             --permission-mode default
             --allowedTools "Read,Write,Edit,Glob,Grep"
-            --disallowedTools "WebFetch,WebSearch,Bash(git:*),Bash(gh:*),Bash(curl:*)"
+            --disallowedTools "WebFetch,WebSearch,Bash,Monitor"
 
       - name: 투표 패널 삽입과 시트 전송
         id: doc
