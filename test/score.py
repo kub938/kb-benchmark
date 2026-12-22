@@ -2,7 +2,8 @@
 """테스트 실행을 채점해 문서 브랜치의 docs/test 에 기록한다. test.yml 이 모든 분석이 끝난 뒤 부른다.
 
 사용법: python3 test/score.py <실행 결과 폴더> <docs/test 폴더>
-  실행 결과 폴더: result-<조건>-<케이스>-r<회차>/ 마다 meta.json, manifest.json, transcript.json
+  실행 결과 폴더: 실행마다 한 폴더에 meta.json, manifest.json, transcript.json
+                  meta.json 의 name 은 result-<조건>-<케이스>-r<회차>
   만드는 파일 (<docs/test>/<조건>/ 아래)
     runs/<케이스>-r<회차>.json  실행 1회의 측정값
     results.csv                 실행 1회 = 1행
@@ -112,8 +113,10 @@ def main():
     truth = load(Path(__file__).with_name("truth.json"))
     print("| 조건 | 케이스 | 회차 | 결과 | 정답 적중률 | 예측 적중률 | 상위3 | 토큰 | 비용 | 시간 |\n|" + "---|" * 10)
     conditions = set()
-    for folder in sorted(results.iterdir()):
-        m = RUN_RE.fullmatch(folder.name)
+    # 결과가 하나뿐이면 폴더 없이 풀리므로 폴더 이름 대신 meta.json 으로 찾는다
+    for meta in sorted(results.rglob("meta.json")):
+        folder = meta.parent
+        m = RUN_RE.fullmatch(load(meta, {}).get("name") or folder.name)
         if not m:
             continue
         cond, case, rnd = m[1], m[2], int(m[3])
