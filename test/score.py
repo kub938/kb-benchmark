@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""테스트 실행을 채점해 문서 브랜치의 docs/test 에 기록한다. test.yml 이 모든 분석이 끝난 뒤 부른다.
+
+사용법: python3 test/score.py <실행 결과 폴더> <docs/test 폴더>
+  실행 결과 폴더: result-<조건>-<케이스>-r<회차>/ 마다 meta.json, manifest.json, transcript.json
+  만드는 파일 (<docs/test>/<조건>/ 아래)
+    runs/<케이스>-r<회차>.json  실행 1회의 측정값
+    results.csv                 실행 1회 = 1행
+    summary.csv                 케이스별 회차 평균과 전체 평균
+  원인 일치는 같은 폴더의 cause.json 에서 읽는다: {"c1-r1": {"판정": "일치|일부|불일치", "이유": "..."}}
+"""
+import csv
+import json
+import re
+import statistics as st
+import sys
+from collections import Counter
+from pathlib import Path
+
+MAX_FILES = 15  # 스킬이 정한 예측 파일 수의 상한
+RUN_RE = re.compile(r"result-([a-z0-9]+)-(c\d+)-r(\d+)")
+AVERAGED = ["정답 적중률", "예측 적중률", "상위3 적중", "모듈 적중률", "토큰", "비용(달러)", "시간(초)", "도구 호출 수"]
+
+
+def load(path, default=None):
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return default
+
+
+def grade(truth: list, predicted: list) -> dict:
+    """예측 파일 목록을 실제로 수정된 파일 목록과 비교한다. 모듈은 파일이 든 폴더로 본다."""
+    folder = lambda f: f.rsplit("/", 1)[0]
+    hit = [f for f in truth if f in predicted]
+    truth_dirs, predicted_dirs = {folder(f) for f in truth}, {folder(f) for f in predicted}
+    return {
+        "정답 파일 수": len(truth), "예측 파일 수": len(predicted), "적중 파일 수": len(hit),
+        "정답 적중률": round(len(hit) / len(truth), 4),
+        "예측 적중률": round(len(hit) / len(predicted), 4) if predicted else 0,
+        "상위3 적중": sum(f in truth for f in predicted[:3]),
+        "모듈 적중률": round(len(truth_dirs & predicted_dirs) / len(truth_dirs), 4),
+        "놓친 파일": [f for f in truth if f not in predicted],
+        "정답 외 예측": [f for f in predicted if f not in truth],
+    }
+
+
+def usage(messages: list) -> dict:
+    """실행 기록에서 토큰(입력 + 캐시 생성 + 캐시 읽기 + 출력, 모든 모델 합계), 비용, 시간, 도구 호출 수를 뽑는다."""
+    init = next((m for m in messages if m.get("type") == "system" and m.get("subtype") == "init"), {})
+    result = next((m for m in reversed(messages) if m.get("type") == "result"), {})
+    tools = Counter(b.get("name") for m in messages if m.get("type") == "assistant"
+                    for b in (m.get("message") or {}).get("content") or []
+                    if isinstance(b, dict) and b.get("type") == "tool_use")
+    kinds = ("inputTokens", "cacheCreationInputTokens", "cacheReadInputTokens", "outputTokens")
+    parts = {k: sum(v.get(k, 0) for v in (result.get("modelUsage") or {}).values()) for k in kinds}
+    return {
+        "토큰": sum(parts.values()), "토큰 구성": parts, "비용(달러)": round(result.get("total_cost_usd") or 0, 4),
+        "시간(초)": round((result.get("duration_ms") or 0) / 1000, 1),
+        "도구 호출 수": sum(tools.values()), "도구별": dict(tools),
+        "막힌 도구": [d.get("tool_name") for d in result.get("permission_denials") or []],
+        "모델": init.get("model"), "버전": init.get("claude_code_version"),
+        "정상 종료": result.get("subtype") == "success" and not result.get("is_error"),
+    }
+
+
+def score_run(folder: Path, case: str, rnd: int, truth: dict) -> dict:
+    manifest = load(folder / "manifest.json")
+    files = manifest.get("files") if isinstance(manifest, dict) else None
+    use = usage(load(folder / "transcript.json", []))
+    ok = isinstance(files, list) and use["정상 종료"]
+    return {"케이스": case, "회차": rnd, "성공": ok, **load(folder / "meta.json", {}), **use,
+            **grade(truth[case], [str(f) for f in files or []][:MAX_FILES])}
+
+
+def write_csv(path: Path, rows: list):
+    with path.open("w", newline="", encoding="utf-8-sig") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+
+
+def tables(cond_dir: Path):
+    """runs/ 에 쌓인 모든 실행으로 표를 다시 만든다. 실패한 실행은 평균에서 뺀다."""
+    cause = load(cond_dir / "cause.json", {})
+    runs = sorted((load(p) for p in (cond_dir / "runs").glob("*.json")), key=lambda r: (r["케이스"], r["회차"]))
+    write_csv(cond_dir / "results.csv", [
+        {"케이스": r["케이스"], "회차": r["회차"], "이슈": r.get("issue"), "성공": "O" if r["성공"] else "실패",
+         "원인 일치 (Claude 판정)": cause.get(f"{r['케이스']}-r{r['회차']}", {}).get("판정", ""),
+         **{k: r[k] for k in ["정답 파일 수", "예측 파일 수", "적중 파일 수", *AVERAGED, "모델", "버전"]},
+         "막힌 도구": " ".join(map(str, r["막힌 도구"])),
+         "놓친 파일": " ".join(r["놓친 파일"]), "정답 외 예측": " ".join(r["정답 외 예측"])} for r in runs])
+    summary = []
+    for case in sorted({r["케이스"] for r in runs}):
+        done = [r for r in runs if r["케이스"] == case and r["성공"]]
+        if done:
+            summary.append({"케이스": case, "성공 횟수": len(done),
+                            **{k: round(st.mean(r[k] for r in done), 4) for k in AVERAGED},
+                            "정답 적중률 최소": min(r["정답 적중률"] for r in done),
+                            "정답 적중률 최대": max(r["정답 적중률"] for r in done)})
+    if summary:
+        # 케이스마다 회차 수가 달라도 같은 비중이 되게 케이스 평균을 다시 평균 낸다
+        summary.append({"케이스": "평균", "성공 횟수": sum(s["성공 횟수"] for s in summary),
+                        **{k: round(st.mean(s[k] for s in summary), 4) for k in AVERAGED},
+                        "정답 적중률 최소": "", "정답 적중률 최대": ""})
+        write_csv(cond_dir / "summary.csv", summary)
+    return runs
+
+
+def main():
+    results, out = Path(sys.argv[1]), Path(sys.argv[2])
+    truth = load(Path(__file__).with_name("truth.json"))
+    print("| 조건 | 케이스 | 회차 | 결과 | 정답 적중률 | 예측 적중률 | 상위3 | 토큰 | 비용 | 시간 |\n|" + "---|" * 10)
+    conditions = set()
+    for folder in sorted(results.iterdir()):
+        m = RUN_RE.fullmatch(folder.name)
+        if not m:
+            continue
+        cond, case, rnd = m[1], m[2], int(m[3])
+        r = score_run(folder, case, rnd, truth)
+        runs = out / cond / "runs"
+        runs.mkdir(parents=True, exist_ok=True)
+        (runs / f"{case}-r{rnd}.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
+        conditions.add(cond)
+        print(f"| {cond} | {case} | {rnd} | {'성공' if r['성공'] else '실패'} | {r['정답 적중률']:.1%} | {r['예측 적중률']:.1%} "
+              f"| {r['상위3 적중']} | {r['토큰']:,} | ${r['비용(달러)']:.2f} | {r['시간(초)']:.0f}초 |")
+    if not conditions:
+        sys.exit("채점할 실행 결과가 없음")
+    for cond in conditions:
+        tables(out / cond)
+
+
+if __name__ == "__main__":
+    main()
