@@ -1,0 +1,123 @@
+name: Test
+
+# 테스트 이슈(test:cN 라벨)를 수정 직전 코드(case/cN 브랜치)로 분석하고 채점한다. Actions 탭에서 직접 실행한다.
+#  1) 케이스와 회차마다 explain.yml 로 문서를 만들고 이슈에 단다 (운영과 같은 단계)
+#  2) 모든 분석이 끝난 뒤 정답(test/truth.json)과 비교해 문서 브랜치의 docs/test/<조건>/ 에 기록한다
+# 같은 케이스와 회차를 다시 실행하면 그 회차의 문서와 기록을 덮어쓴다.
+
+on:
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: "케이스 (쉼표 구분, 비우면 전체)"
+        required: false
+      rounds:
+        description: "회차 (쉼표 구분)"
+        default: "1,2,3"
+        required: true
+      condition:
+        description: "조건"
+        type: choice
+        options: [nokb]
+        default: nokb
+
+concurrency:
+  group: test
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: read
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: test
+      - name: 케이스와 회차 정하기
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          CASES: ${{ inputs.cases }}
+          ROUNDS: ${{ inputs.rounds }}
+          COND: ${{ inputs.condition }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, subprocess
+          split = lambda s: list(dict.fromkeys(x.strip() for x in s.split(',') if x.strip()))
+          known = [c['id'] for c in json.load(open('test/cases.json'))]
+          cases = split(os.environ['CASES']) or known
+          rounds = split(os.environ['ROUNDS'])
+          cond = os.environ['COND']
+          if set(cases) - set(known): raise SystemExit(f'모르는 케이스: {set(cases) - set(known)}')
+          if not rounds or not all(r.isdigit() and 1 <= int(r) <= 9 for r in rounds): raise SystemExit(f'회차는 1~9: {rounds}')
+          matrix = []
+          for c in cases:
+              found = json.loads(subprocess.check_output(
+                  ['gh', 'issue', 'list', '--state', 'all', '--label', f'test:{c}', '--json', 'number'], text=True))
+              if len(found) != 1: raise SystemExit(f"'test:{c}' 라벨이 붙은 이슈가 정확히 1개 있어야 함: {found}")
+              n = found[0]['number']
+              matrix += [{'case': c, 'round': r, 'issue': str(n), 'key': f'{cond.upper()}{r}-{n}'} for r in rounds]
+          matrix.sort(key=lambda m: m['round'])
+          print(json.dumps(matrix, indent=1))
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f: f.write(f"matrix={json.dumps({'include': matrix})}\n")
+          EOF
+
+  run:
+    needs: plan
+    name: ${{ matrix.case }} ${{ matrix.round }}회차
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    permissions:
+      contents: write
+      issues: write
+    uses: ./.github/workflows/explain.yml
+    with:
+      issue_number: ${{ matrix.issue }}
+      code_repo: ${{ github.repository }}
+      code_ref: case/${{ matrix.case }}
+      issue_key: ${{ matrix.key }}
+      doc_path: docs/test/${{ inputs.condition }}/${{ matrix.case }}-r${{ matrix.round }}.html
+      note: ${{ inputs.condition }} ${{ matrix.round }}회차
+      artifact: result-${{ inputs.condition }}-${{ matrix.case }}-r${{ matrix.round }}
+    secrets: inherit
+
+  score:
+    needs: [plan, run]
+    # 일부 분석이 실패해도 끝난 것은 채점한다
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
+        with:
+          ref: issue-docs
+          path: site
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: result-*
+          path: results
+      - name: 채점하고 기록하기
+        run: |
+          set -o pipefail
+          python3 test/score.py results site/docs/test | tee -a "$GITHUB_STEP_SUMMARY"
+          cd site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/test
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -q -m "test: 채점 결과 기록"
+          for attempt in 1 2 3 4 5; do
+            if git push -q origin HEAD:issue-docs; then exit 0; fi
+            sleep $((attempt * 3))
+            git pull -q --rebase origin issue-docs
+          done
+          echo "::error::push 실패"; exit 1

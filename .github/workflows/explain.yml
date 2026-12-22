@@ -1,0 +1,189 @@
+name: Explain Issue
+
+# 이슈 하나를 분석해 설명 HTML을 만들고 이슈에 다는 공통 단계.
+# issue-explainer.yml(운영)과 test.yml(테스트)이 함께 쓴다. 테스트가 운영과 달라지지 않게 단계는 여기서만 고친다.
+#  1) 분석할 코드를 받는다
+#  2) 이슈 내용과 스킬을 준비한다
+#  3) Claude가 이슈와 해결에 필요한 모듈 관계를 분석해 설명 HTML을 만든다
+#  4) HTML에 투표·의견 패널을 넣고 예측 파일 목록을 구글 시트로 보낸다
+#  5) 문서 브랜치에 올리고(GitHub Pages) 이슈에 링크와 요약을 댓글로 단다
+
+on:
+  workflow_call:
+    inputs:
+      issue_number:
+        type: string
+        required: true
+      code_repo:
+        type: string
+        default: open-metadata/OpenMetadata
+      code_ref:
+        type: string
+        default: main
+      issue_key:
+        description: "시트에 쓰는 키. 비우면 config.json 의 앞글자 + 이슈 번호"
+        type: string
+        default: ""
+      doc_path:
+        description: "문서 브랜치 안의 저장 경로. 비우면 docs/issues/<번호>-<제목>.html"
+        type: string
+        default: ""
+      note:
+        description: "댓글에 덧붙일 설명 (테스트 조건과 회차)"
+        type: string
+        default: ""
+      artifact:
+        description: "채점용 파일을 올릴 이름. 비우면 올리지 않음"
+        type: string
+        default: ""
+
+jobs:
+  explain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      issues: write
+    env:
+      CODE_REPO: ${{ inputs.code_repo }}
+      DOC_PATH: ${{ inputs.doc_path }}
+      GH_REPO: ${{ github.repository }}
+      ISSUE_NUMBER: ${{ inputs.issue_number }}
+      TOOL: ${{ github.workspace }}/../issue-tool
+    steps:
+      - name: 분석할 코드 받기
+        uses: actions/checkout@v6
+        with:
+          repository: ${{ env.CODE_REPO }}
+          ref: ${{ inputs.code_ref }}
+          persist-credentials: false   # Claude가 읽을 수 있는 폴더에 토큰을 남기지 않는다
+
+      - name: 스킬과 스크립트 받기
+        uses: actions/checkout@v6
+        with:
+          path: .tool
+          persist-credentials: false
+          sparse-checkout: |
+            .claude/skills/issue-explainer
+            .github/codebase-map
+
+      - name: 분석 준비
+        id: prep
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$TOOL"
+          mv .tool/.claude/skills/issue-explainer .tool/.github/codebase-map "$TOOL/"
+          rm -rf .tool
+          # 받은 코드에 든 훅, MCP, 지시문이 이 저장소의 권한으로 실행되지 않게 지운다
+          find . -path ./.git -prune -o \( -name .claude -o -name .mcp.json -o -name CLAUDE.md -o -name CLAUDE.local.md -o -name AGENTS.md \) -prune -exec rm -rf {} +
+          mkdir -p .claude/skills .issue docs/issues
+          cp -R "$TOOL/issue-explainer" .claude/skills/
+          gh issue view "$ISSUE_NUMBER" --json number,title,body,labels,url > "$RUNNER_TEMP/issue.json"
+          # 테스트용 라벨은 Claude에게 보이지 않게 뺀다
+          jq '.labels |= map(select(.name | startswith("test:") | not))' "$RUNNER_TEMP/issue.json" > .issue/issue.json
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Claude 분석
+        id: claude
+        # 전후 비교가 깨지지 않게 버전과 모델을 고정한다. 이 커밋은 Claude Code 2.1.345 를 설치한다.
+        # 버전이나 모델을 바꾸면 테스트를 처음부터 다시 잰다.
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: |
+            .claude/skills/issue-explainer/SKILL.md 를 읽고 그대로 따라 이슈 #${{ env.ISSUE_NUMBER }} 의 설명 문서를 만드세요.
+
+            - 이슈: .issue/issue.json
+            - 분석할 코드: 현재 폴더 (${{ env.CODE_REPO }})
+            - 코드 링크 기준: https://github.com/${{ env.CODE_REPO }}/blob/${{ steps.prep.outputs.sha }}
+          # 액션의 기본값인 auto 모드는 목록에 없는 도구도 승인할 수 있어 default 로 고정한다.
+          # git, gh, 웹으로 원본 저장소의 수정 내용을 찾아보지 못하게 막는다.
+          claude_args: |
+            --model claude-sonnet-5-5
+            --permission-mode default
+            --allowedTools "Read,Write,Edit,Glob,Grep"
+            --disallowedTools "WebFetch,WebSearch,Bash(git:*),Bash(gh:*),Bash(curl:*)"
+
+      - name: 투표 패널 삽입과 시트 전송
+        id: doc
+        env:
+          CODEBASE_MAP_SINK_URL: ${{ secrets.CODEBASE_MAP_SINK_URL }}
+          CODEBASE_MAP_TOKEN: ${{ secrets.CODEBASE_MAP_TOKEN }}
+          ISSUE_KEY: ${{ inputs.issue_key }}
+        run: |
+          KEY="${ISSUE_KEY:-$(jq -r .issue_key_prefix "$TOOL/codebase-map/config.json")${ISSUE_NUMBER}}"
+          DOC="$(find docs/issues -maxdepth 1 -name "${ISSUE_NUMBER}-*.html" | head -1)"
+          if [ -z "$DOC" ]; then echo "::error::Claude가 docs/issues/${ISSUE_NUMBER}-*.html 을 만들지 못함"; exit 1; fi
+          python3 "$TOOL/codebase-map/inject_snippet.py" "$KEY" "$DOC" .issue/manifest.json "$DOC"
+          echo "path=$DOC" >> "$GITHUB_OUTPUT"
+
+      - name: 문서 게시와 이슈 댓글
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DOC: ${{ steps.doc.outputs.path }}
+          CODE_SHA: ${{ steps.prep.outputs.sha }}
+          CODE_REF: ${{ inputs.code_ref }}
+          NOTE: ${{ inputs.note }}
+        run: |
+          CONFIG="$TOOL/codebase-map/config.json"
+          BR="$(jq -r .docs_branch "$CONFIG")"
+          DEST="${DOC_PATH:-$DOC}"
+          URL="$(jq -r .pages_base_url "$CONFIG")/${DEST#docs/}"
+          SITE="$RUNNER_TEMP/site"
+
+          gh auth setup-git
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git clone -q --depth 1 --branch "$BR" "https://github.com/${GITHUB_REPOSITORY}.git" "$SITE"
+          mkdir -p "$SITE/$(dirname "$DEST")"
+          # 제목이 바뀌어 파일 이름이 달라져도 이슈마다 문서는 하나만 둔다 (문서 경로를 직접 정하면 해당 없음)
+          if [ -z "$DOC_PATH" ]; then rm -f "$SITE/docs/issues/${ISSUE_NUMBER}"-*.html; fi
+          cp "$DOC" "$SITE/$DEST"
+          git -C "$SITE" add -A docs
+          if ! git -C "$SITE" diff --cached --quiet; then
+            git -C "$SITE" commit -q -m "docs: explain issue #${ISSUE_NUMBER}${NOTE:+ ($NOTE)}"
+            # 여러 이슈가 동시에 올라와 push 가 거절되면 다시 시도한다
+            pushed=""
+            for attempt in 1 2 3 4 5 6; do
+              if git -C "$SITE" push -q origin "HEAD:$BR"; then pushed=1; break; fi
+              sleep $((attempt * 3 + RANDOM % 5))
+              git -C "$SITE" pull -q --rebase origin "$BR"
+            done
+            if [ -z "$pushed" ]; then echo "::error::push 실패"; exit 1; fi
+          fi
+
+          OUT="$RUNNER_TEMP/comment.md"
+          if grep -q __DOC_LINK__ .issue/comment.md 2>/dev/null; then
+            sed "s#__DOC_LINK__#${URL}#g" .issue/comment.md > "$OUT"
+          else
+            printf '## 📄 이슈 설명 문서\n\n**[이슈 설명 문서 열기](%s)**\n' "$URL" > "$OUT"
+          fi
+          {
+            if [ -n "$NOTE" ]; then printf '\n테스트: %s\n' "$NOTE"; fi
+            printf '\n분석한 코드: [%s %s (%s)](https://github.com/%s/tree/%s)\n' "$CODE_REPO" "$CODE_REF" "${CODE_SHA:0:9}" "$CODE_REPO" "$CODE_SHA"
+            printf '\n_(Pages 반영까지 1~2분 걸릴 수 있어요)_\n'
+          } >> "$OUT"
+          gh issue comment "$ISSUE_NUMBER" --body-file "$OUT"
+
+      # 테스트에서만: 채점에 쓸 파일을 남긴다. 중간에 실패해도 남겨서 실패로 기록한다
+      - name: 채점용 파일 모으기
+        if: always() && inputs.artifact != ''
+        env:
+          TRANSCRIPT: ${{ steps.claude.outputs.execution_file }}
+          CODE_SHA: ${{ steps.prep.outputs.sha }}
+        run: |
+          R="$RUNNER_TEMP/result"; mkdir -p "$R"
+          cp .issue/manifest.json "$R/" 2>/dev/null || true
+          cp "docs/issues/${ISSUE_NUMBER}"-*.html "$R/doc.html" 2>/dev/null || true
+          if [ -n "$TRANSCRIPT" ]; then cp "$TRANSCRIPT" "$R/transcript.json"; fi
+          jq -n --arg issue "$ISSUE_NUMBER" --arg sha "$CODE_SHA" '{issue: $issue, code_sha: $sha}' > "$R/meta.json"
+
+      - name: 채점용 파일 올리기
+        if: always() && inputs.artifact != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ inputs.artifact }}
+          path: ${{ runner.temp }}/result
+          overwrite: true
