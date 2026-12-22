@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#15 Lineage 그래프에서 "Load more"가 정렬되지 않은 테이블들 사이에 나타남</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }
+  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; }
+  .ln { color: var(--muted); user-select: none; display: inline-block; width: 3ch; text-align: right; margin-right: 12px; }
+  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }
+  .diagram { overflow-x: auto; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .diagram svg text { fill: var(--text); font: 13px -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }
+  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .diagram .edge-label { fill: var(--muted); font-size: 11px; }
+  .legend { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+  .legend .swatch { width: 14px; height: 14px; border-radius: 3px; background: var(--hot-soft); border: 1.5px solid var(--hot); }
+  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }
+  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  ol.flow li.hot { border-left-color: var(--hot); }
+  ol.flow li.hot::before { background: var(--hot); color: #fff; }
+  ul.files { padding-left: 18px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">
+    <span><a href="https://github.com/kub938/kb-benchmark/issues/15">이슈 #15</a></span>
+    <span>작성 기준 커밋 <code>117ea39</code></span>
+    <span>2026-12-22</span>
+  </div>
+  <h1>Lineage 그래프에서 "Load more"가 정렬되지 않은 테이블들 사이에 나타남</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card">
+    <dl>
+      <dt>문제</dt><dd>부모 노드의 자식이 한 페이지(기본 50개)보다 많으면 "Load more" 노드가 생긴다. 기대하는 모습은 각 부모의 자식이 이름순으로 놓이고 "Load more"가 그 부모 자식 중 맨 끝에 오는 것이다. 실제로는 "Load more"가 열 중간에 놓이고 주변 테이블도 순서가 없다. 눌러서 불러온 테이블도 기존 테이블 뒤가 아니라 사이사이에 섞인다.</dd>
+      <dt>문제 원인</dt><dd>
+        <ol>
+          <li>"Load more" 노드를 일반 노드와 같은 배열에 넣는다. 이 노드는 <code>displayName</code>이 "Load more (N more)"인 가짜 엔티티다. <a href="https://github.com/kub938/kb-benchmark/blob/117ea39a4d41f2943446c36d6617f4a955101b28/openmetadata-ui/src/main/resources/ui/src/utils/EntityLineagePureUtils.ts#L590-L594">EntityLineagePureUtils.ts:590-594</a>, <a href="https://github.com/kub938/kb-benchmark/blob/117ea39a4d41f2943446c36d6617f4a955101b28/openmetadata-ui/src/main/resources/ui/src/utils/EntityLineagePureUtils.ts#L217-L243">EntityLineagePureUtils.ts:217-243</a></li>
+          <li><code>createNodes</code>가 그래프 전체 노드(모든 부모의 자식과 "Load more" 포함)를 표시 이름의 <code>localeCompare</code> 하나로 정렬한다. 부모별 묶음도, "Load more를 맨 끝에 두는" 규칙도, 서버 페이지 순서도 반영하지 않는다. 그래서 "Load more"는 이름 "Load more…"가 놓이는 알파벳 위치에 끼어든다. <a href="https://github.com/kub938/kb-benchmark/blob/117ea39a4d41f2943446c36d6617f4a955101b28/openmetadata-ui/src/main/resources/ui/src/utils/EntityLineageNodeUtils.ts#L558-L560">EntityLineageNodeUtils.ts:558-560</a></li>
+          <li>"Load more"를 누르면 새 페이지를 기존 노드 맵에 합치고 <code>parseLineageData</code>와 <code>createNodes</code>를 다시 돌린다. 같은 전역 정렬이 다시 적용되어 새 자식이 기존 자식 뒤가 아니라 이름 위치에 섞이고, 새 "Load more"도 같은 방식으로 자리를 잡는다. <a href="https://github.com/kub938/kb-benchmark/blob/117ea39a4d41f2943446c36d6617f4a955101b28/openmetadata-ui/src/main/resources/ui/src/components/Lineage/Lineage/Lineage.tsx#L1593-L1638">Lineage.tsx:1593-1638</a></li>
+          <li>ELK 레이아웃에는 이렇게 만든 배열 순서가 그대로 전달되고, ELK 설정에는 순서를 따로 고정하는 장치가 없다. 같은 열 안의 최종 세로 순서는 ELK가 정한다. <a href="https://github.com/kub938/kb-benchmark/blob/117ea39a4d41f2943446c36d6617f4a955101b28/openmetadata-ui/src/main/resources/ui/src/utils/Lineage/Layout/ElkLayoutUtils.ts#L38-L60">ElkLayoutUtils.ts:38-60</a>, <a href="https://github.com/kub938/kb-benchmark/blob/117ea39a4d41f2943446c36d6617f4a955101b28/openmetadata-ui/src/main/resources/ui/src/utils/Lineage/Layout/ELKUtil/ELKUtil.ts#L36-L53">ELKUtil.ts:36-53</a> <span class="badge guess">추정</span> (ELK가 입력 순서를 얼마나 유지하는지는 실행해 보지 못했다)</li>
+        </ol>
+      </dd>
+      <dt>결과</dt><dd>열 끝까지 내려간 사용자가 "Load more"를 보지 못해 lineage가 끝났다고 오해할 수 있다. 추가로 불러온 테이블이 기존 테이블 사이에 섞여 어떤 테이블이 새로 들어왔는지 알기 어렵다.</dd>
+    </dl>
+  </div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 760 300" role="img" aria-label="모듈 관계도">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+
+      <g class="node"><rect x="20" y="20" width="200" height="50" rx="8"/><text x="120" y="42" text-anchor="middle">Lineage.tsx</text><text x="120" y="58" text-anchor="middle">selectLoadMoreNode / redrawLineage</text></g>
+      <g class="node"><rect x="280" y="20" width="200" height="50" rx="8"/><text x="380" y="42" text-anchor="middle">LineageQuery.utils.ts</text><text x="380" y="58" text-anchor="middle">getLoadMoreRequest</text></g>
+      <g class="node"><rect x="540" y="20" width="200" height="50" rx="8"/><text x="640" y="42" text-anchor="middle">rest/lineageAPI.ts</text><text x="640" y="58" text-anchor="middle">getLineageDataByFQN (서버)</text></g>
+
+      <g class="node"><rect x="20" y="120" width="200" height="50" rx="8"/><text x="120" y="142" text-anchor="middle">EntityLineagePureUtils.ts</text><text x="120" y="158" text-anchor="middle">parseLineageData / pagination</text></g>
+      <g class="node hot"><rect x="280" y="120" width="200" height="50" rx="8"/><text x="380" y="142" text-anchor="middle">EntityLineageNodeUtils.ts</text><text x="380" y="158" text-anchor="middle">createNodes (전역 정렬)</text></g>
+      <g class="node"><rect x="540" y="120" width="200" height="50" rx="8"/><text x="640" y="142" text-anchor="middle">ElkLayoutUtils.ts</text><text x="640" y="158" text-anchor="middle">positionNodesUsingElk</text></g>
+
+      <g class="node"><rect x="540" y="220" width="200" height="50" rx="8"/><text x="640" y="242" text-anchor="middle">ELKUtil.ts</text><text x="640" y="258" text-anchor="middle">layered 레이아웃 옵션</text></g>
+      <g class="node"><rect x="280" y="220" width="200" height="50" rx="8"/><text x="380" y="242" text-anchor="middle">LoadMoreNode.tsx</text><text x="380" y="258" text-anchor="middle">노드 렌더</text></g>
+
+      <path class="edge" d="M220,45 L280,45" marker-end="url(#arrow)"/>
+      <path class="edge" d="M480,45 L540,45" marker-end="url(#arrow)"/>
+      <path class="edge" d="M120,70 L120,120" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="128" y="98">parse</text>
+      <path class="edge" d="M220,145 L280,145" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="250" y="138" text-anchor="middle">nodes</text>
+      <path class="edge" d="M480,145 L540,145" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="510" y="138" text-anchor="middle">배열 순서</text>
+      <path class="edge" d="M640,170 L640,220" marker-end="url(#arrow)"/>
+      <path class="edge" d="M380,170 L380,220" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="388" y="198">type 지정</text>
+    </svg>
+    <div class="legend"><span class="swatch"></span>빨간색 칸 = 이슈 발생 지점</div>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <ol class="flow">
+      <li>자식 123개인 테이블로 lineage를 연다(레벨당 50개). 서버가 자식 50개와 자식 총수(<code>paging.entityDownstreamCount</code>)를 돌려준다.</li>
+      <li><code>parseLineageData</code>가 <code>processPagination</code>으로 부모별 드로운 자식 수(50)와 총수(123)를 비교해 "Load more (73 more)" 노드와 부모→Load more 엣지를 만든다. 일반 노드 뒤에 붙여 한 배열에 담는다.</li>
+      <li class="hot"><code>createNodes</code>가 이 배열 전체를 <code>getEntityName</code> 기준 <code>localeCompare</code>로 정렬한다. "Load more (73 more)"가 이름 순서 위치로 들어간다. <span class="badge hot">증상 발생</span></li>
+      <li><code>redrawLineage</code>가 정렬된 노드를 <code>positionNodesUsingElk</code>에 넘기고, ELK 결과 좌표로 그린다. 사용자는 "Load more"가 열 중간에 있는 것을 본다. <span class="badge guess">추정</span></li>
+      <li>사용자가 "Load more"를 클릭한다 → <code>onNodeClick</code> → <code>selectLoadMoreNode</code>. <code>pagination_data.index</code>(50)를 <code>from</code>으로, 부모 FQN으로 <code>getLineageDataByFQN</code>을 호출한다.</li>
+      <li>응답 노드와 엣지를 기존 <code>lineageData</code>에 합치고 <code>parseLineageData</code> → <code>updateLineageData(shouldRedraw)</code>로 다시 그린다. 이전 "Load more"는 사라지고 남은 개수만큼 새로 만들어진다.</li>
+      <li class="hot">다시 <code>createNodes</code>의 전역 이름 정렬이 적용된다. 새로 온 51~100번째 테이블이 기존 50개 사이에 섞이고 새 "Load more"도 임의의 위치에 놓인다. <span class="badge hot">증상 발생</span></li>
+    </ol>
+  </div>
+
+  <h2>모듈별 상세 동작</h2>
+
+  <div class="card hot">
+    <h3><code>utils/EntityLineageNodeUtils.ts</code> <span class="badge role">유틸 함수</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>lineage 응답 노드를 React Flow 노드로 바꾼다. 이 함수가 없으면 노드가 그려지지 않는다.</dd>
+      <dt>입력</dt><dd><code>nodesData</code>(일반 노드 + load-more 노드), <code>edgesData</code>, <code>entityFqn</code>, incoming/outgoing 맵</dd>
+      <dt>동작</dt><dd>FQN 기준으로 중복을 제거한 뒤 <code>getEntityName</code>(<code>displayName || name</code>)으로 <b>전체를 한 번에</b> 정렬한다. 이어서 노드 타입(<code>load-more</code>/input/output/default)을 정하고 위치는 <code>{x:0, y:0}</code>으로 둔다. 위치는 뒤에서 ELK가 정한다.</dd>
+      <dt>출력</dt><dd>정렬된 React Flow 노드 배열</dd>
+      <dt>이슈 관계</dt><dd>정렬 기준에 부모 구분이 없고, load-more 노드를 끝으로 보내는 처리도 없다. 이 정렬이 이슈의 직접 원인이다. 수정하면 <code>Lineage.tsx</code>의 모든 호출 경로(초기 로드, Load more, reveal, 편집 후 redraw)가 영향을 받는다.</dd>
+    </dl>
+    <pre><code><span class="ln">551</span>const uniqueNodesMap = new Map&lt;string, LineageNodeType&gt;();
+<span class="ln">552</span>nodesData.forEach((node) =&gt; {
+<span class="ln">553</span>  if (node?.fullyQualifiedName) {
+<span class="ln">554</span>    uniqueNodesMap.set(node.fullyQualifiedName, node);
+<span class="ln">555</span>  }
+<span class="ln">556</span>});
+<span class="hl"><span class="ln">558</span>const uniqueNodesData = Array.from(uniqueNodesMap.values()).sort((a, b) =&gt;</span>
+<span class="hl"><span class="ln">559</span>  getEntityName(a).localeCompare(getEntityName(b))</span>
+<span class="ln">560</span>);</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/117ea39a4d41f2943446c36d6617f4a955101b28/openmetadata-ui/src/main/resources/ui/src/utils/EntityLineageNodeUtils.ts#L551-L613">EntityLineageNodeUtils.ts:551-613</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>utils/EntityLineagePureUtils.ts</code> <span class="badge role">유틸 함수</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>서버 lineage 응답을 노드·엣지 목록으로 파싱하고, 자식이 더 남은 부모에 "Load more" 노드를 만든다.</dd>
+      <dt>입력</dt><dd><code>LineageData</code>(nodes, downstreamEdges, upstreamEdges, crossEdges), <code>entityFqn</code>, <code>rootFqn</code></dd>
+      <dt>동작</dt><dd><code>countEdgesByEndpoint</code>로 부모별 드로운 자식 수를 센다. <code>handleNodePagination</code>이 총수보다 적으면 <code>createLoadMoreNode</code>로 가짜 노드를 만든다. 이 노드의 <code>displayName</code>은 <code>label.load-more-count</code>("Load more ({{count}} more)")이고 <code>pagination_data</code>에 <code>index</code>(현재 개수), <code>parentId</code>를 담는다. <code>parseLineageData</code>는 <code>[...processedNodes, ...newNodes]</code>로 합친다.</dd>
+      <dt>출력</dt><dd><code>{ nodes, edges, entity }</code></dd>
+      <dt>이슈 관계</dt><dd>"Load more"가 "부모 자식 목록의 마지막"이라는 정보(순서, 소속 부모)는 <code>parentId</code>에만 있고, 정렬에 쓸 키(예: 부모별 순번)가 노드에 없다. 배열에서는 맨 뒤에 붙지만 다음 단계 <code>createNodes</code>가 그 순서를 버린다. 고칠 때 순서 정보를 여기서 심을지, <code>createNodes</code>에서 정렬을 바꿀지 결정해야 한다.</dd>
+    </dl>
+    <pre><code><span class="ln">226</span>return {
+<span class="ln">227</span>  id: newNodeId,
+<span class="ln">229</span>  type: EntityLineageNodeType.LOAD_MORE,
+<span class="hl"><span class="ln">231</span>  displayName: t('label.load-more-count', {</span>
+<span class="ln">232</span>    count: totalCount - currentCount,
+<span class="ln">233</span>  }),
+<span class="ln">235</span>  pagination_data: { index: currentCount, parentId: parentNode.id, ... },
+<span class="ln">242</span>};
+<span class="hl"><span class="ln">590</span>const finalNodes = [...processedNodes, ...newNodes];</span></code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/117ea39a4d41f2943446c36d6617f4a955101b28/openmetadata-ui/src/main/resources/ui/src/utils/EntityLineagePureUtils.ts#L217-L296">EntityLineagePureUtils.ts:217-296</a>,
+    <a href="https://github.com/kub938/kb-benchmark/blob/117ea39a4d41f2943446c36d6617f4a955101b28/openmetadata-ui/src/main/resources/ui/src/utils/EntityLineagePureUtils.ts#L556-L612">EntityLineagePureUtils.ts:556-612</a>
+  </div>
+
+  <div class="card">
+    <h3><code>components/Lineage/Lineage/Lineage.tsx</code> <span class="badge role">컴포넌트</span></h3>
+    <dl>
+      <dt>역할</dt><dd>lineage 캔버스. 데이터 로드, 노드 클릭, Load more, redraw를 조율한다.</dd>
+      <dt>입력</dt><dd>노드 클릭 이벤트(<code>onNodeClick</code>), <code>entityLineage</code>, <code>lineageData</code>, <code>lineageConfig</code></dd>
+      <dt>동작</dt><dd><code>selectLoadMoreNode</code>는 클릭된 노드의 <code>pagination_data</code>에서 <code>parentId</code>와 <code>from</code>을 꺼내 <code>getLoadMoreRequest</code>로 요청을 만들고, 응답을 <code>lineageData</code>에 합쳐(<code>{...lineageData.nodes, ...res.nodes}</code>) <code>parseLineageData</code> 후 <code>updateLineageData</code>로 redraw한다. <code>redrawLineage</code>는 <code>createNodes</code> 결과를 <code>positionNodesUsingElk</code>로 배치한다.</dd>
+      <dt>출력</dt><dd>갱신된 노드·엣지 상태(<code>setNodes</code>, <code>setEdges</code>)</dd>
+      <dt>이슈 관계</dt><dd>"새로 불러온 자식이 기존 자식 뒤에 붙지 않는" 증상이 이 경로에서 보인다. 노드 병합 자체는 맵이라 순서를 만들지 않으므로, 순서는 하류의 <code>createNodes</code>가 정한다. 같은 <code>createNodes</code>를 쓰는 <code>revealNode</code>(검색 reveal)와 초기 로드도 같은 정렬 영향을 받는다.</dd>
+    </dl>
+    <a href="https://github.com/kub938/kb-benchmark/blob/117ea39a4d41f2943446c36d6617f4a955101b28/openmetadata-ui/src/main/resources/ui/src/components/Lineage/Lineage/Lineage.tsx#L1557-L1664">Lineage.tsx:1557-1664</a>,
+    <a href="https://github.com/kub938/kb-benchmark/blob/117ea39a4d41f2943446c36d6617f4a955101b28/openmetadata-ui/src/main/resources/ui/src/components/Lineage/Lineage/Lineage.tsx#L783-L872">Lineage.tsx:783-872</a>
+  </div>
+
+  <div class="card">
+    <h3><code>utils/Lineage/LineageQuery.utils.ts</code> <span class="badge role">유틸 함수</span></h3>
+    <dl>
+      <dt>역할</dt><dd>"Load more" 클릭 시 서버에 보낼 요청(대상 FQN, depth, 부모)을 만든다.</dd>
+      <dt>입력</dt><dd>설정, 방향, 필터 여부, 루트·부모 참조, 부모 depth</dd>
+      <dt>동작</dt><dd>필터가 있으면 루트 기준 + <code>parentFqn</code>, 없으면 부모 기준 1레벨 요청을 만든다. 페이지 시작 위치는 호출 쪽에서 <code>from</code>으로 넘긴다.</dd>
+      <dt>출력</dt><dd><code>LoadMoreRequest</code></dd>
+      <dt>이슈 관계</dt><dd>이슈가 말하는 "서버의 페이지 순서"는 이 요청의 <code>from</code>/<code>size</code> 응답 순서다. 서버가 이름순으로 주는지는 클라이언트 코드에서 확인하지 못했다. 정렬 키를 정하는 전제가 된다.</dd>
+    </dl>
+    <a href="https://github.com/kub938/kb-benchmark/blob/117ea39a4d41f2943446c36d6617f4a955101b28/openmetadata-ui/src/main/resources/ui/src/utils/Lineage/LineageQuery.utils.ts#L50-L79">LineageQuery.utils.ts:50-79</a>
+  </div>
+
+  <div class="card">
+    <h3><code>utils/Lineage/Layout/ElkLayoutUtils.ts</code>, <code>ELKUtil/ELKUtil.ts</code> <span class="badge role">레이아웃</span></h3>
+    <dl>
+      <dt>역할</dt><dd>노드 좌표를 계산한다. 노드는 모두 <code>(0,0)</code>으로 들어오고 ELK가 열(layer)과 세로 순서를 정한다.</dd>
+      <dt>입력</dt><dd><code>createNodes</code>가 만든 노드 배열(순서 포함), 엣지</dd>
+      <dt>동작</dt><dd>입력 배열 순서대로 <code>ElkNode</code>를 만들고 <code>layered</code> 알고리즘(<code>LAYER_SWEEP</code> 교차 최소화, <code>semiInteractive: true</code>)으로 배치한다. 같은 노드 쌍의 평행 엣지는 하나로 줄인다.</dd>
+      <dt>출력</dt><dd>각 노드의 <code>position</code></dd>
+      <dt>이슈 관계</dt><dd>ELK는 엣지 교차를 줄이려고 같은 열 안의 순서를 바꿀 수 있다. 따라서 <code>createNodes</code>의 순서만 고쳐도 최종 화면에서 "Load more가 맨 끝"이 보장되는지는 별도 확인이 필요하다. <span class="badge guess">추정</span></dd>
+    </dl>
+    <a href="https://github.com/kub938/kb-benchmark/blob/117ea39a4d41f2943446c36d6617f4a955101b28/openmetadata-ui/src/main/resources/ui/src/utils/Lineage/Layout/ElkLayoutUtils.ts#L32-L82">ElkLayoutUtils.ts:32-82</a>,
+    <a href="https://github.com/kub938/kb-benchmark/blob/117ea39a4d41f2943446c36d6617f4a955101b28/openmetadata-ui/src/main/resources/ui/src/utils/Lineage/Layout/ELKUtil/ELKUtil.ts#L36-L53">ELKUtil.ts:36-53</a>
+  </div>
+
+  <div class="card">
+    <h3><code>components/Entity/EntityLineage/LoadMoreNode/LoadMoreNode.tsx</code> <span class="badge role">컴포넌트</span></h3>
+    <dl>
+      <dt>역할</dt><dd>"Load more" 노드를 렌더한다. <code>EntityLineageUtils.tsx</code>의 노드 타입 맵(<code>'load-more': LoadMoreNode</code>)으로 등록된다.</dd>
+      <dt>입력</dt><dd>React Flow <code>NodeProps</code></dd>
+      <dt>동작</dt><dd>표시 이름만 보여 주는 단순 컴포넌트다.</dd>
+      <dt>출력</dt><dd>핸들이 있는 노드 UI</dd>
+      <dt>이슈 관계</dt><dd>배치와 무관하다. 고칠 대상이 아니다.</dd>
+    </dl>
+    <a href="https://github.com/kub938/kb-benchmark/blob/117ea39a4d41f2943446c36d6617f4a955101b28/openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityLineage/LoadMoreNode/LoadMoreNode.tsx#L40-L52">LoadMoreNode.tsx:40-52</a>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li>서버가 한 부모의 자식을 어떤 순서로 페이징하는지(이름순인지)는 서버 코드를 보지 않아 확인하지 못했다. 이슈는 "서버의 페이지 순서와 같게"라고 하므로 서버 정렬 키와 클라이언트 <code>localeCompare</code>(로케일 의존)의 결과가 일치하는지 봐야 한다.</li>
+    <li>ELK(<code>semiInteractive</code>)가 입력 배열 순서를 같은 열에서 얼마나 유지하는지는 실행해 보지 못했다. <code>createNodes</code> 정렬만 고쳐도 되는지, ELK 옵션(예: 모델 순서 고정)까지 필요한지 확인이 필요하다.</li>
+    <li>업스트림 방향의 "Load more"도 같은 경로(<code>handleNodePagination</code>의 <code>isDownstream=false</code>)를 쓰므로 함께 검증해야 한다.</li>
+    <li>기존 테스트(<code>EntityLineagePureUtils.test.ts</code>, <code>EntityLineageUtils.test.tsx</code>, <code>LineageBeyondLoadedPage.spec.ts</code>)가 현재 정렬 동작에 의존하는지 확인이 필요하다.</li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul class="files">
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/117ea39a4d41f2943446c36d6617f4a955101b28/openmetadata-ui/src/main/resources/ui/src/utils/EntityLineageNodeUtils.ts"><code>openmetadata-ui/src/main/resources/ui/src/utils/EntityLineageNodeUtils.ts</code></a> — <code>createNodes</code>의 전역 이름 정렬</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/117ea39a4d41f2943446c36d6617f4a955101b28/openmetadata-ui/src/main/resources/ui/src/utils/EntityLineagePureUtils.ts"><code>openmetadata-ui/src/main/resources/ui/src/utils/EntityLineagePureUtils.ts</code></a> — Load more 노드·엣지 생성, <code>parseLineageData</code></li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/117ea39a4d41f2943446c36d6617f4a955101b28/openmetadata-ui/src/main/resources/ui/src/components/Lineage/Lineage/Lineage.tsx"><code>openmetadata-ui/src/main/resources/ui/src/components/Lineage/Lineage/Lineage.tsx</code></a> — Load more 클릭 처리, redraw</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/117ea39a4d41f2943446c36d6617f4a955101b28/openmetadata-ui/src/main/resources/ui/src/utils/Lineage/LineageQuery.utils.ts"><code>openmetadata-ui/src/main/resources/ui/src/utils/Lineage/LineageQuery.utils.ts</code></a> — Load more 요청 구성</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/117ea39a4d41f2943446c36d6617f4a955101b28/openmetadata-ui/src/main/resources/ui/src/utils/Lineage/Layout/ElkLayoutUtils.ts"><code>openmetadata-ui/src/main/resources/ui/src/utils/Lineage/Layout/ElkLayoutUtils.ts</code></a> — ELK 입력 구성</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/117ea39a4d41f2943446c36d6617f4a955101b28/openmetadata-ui/src/main/resources/ui/src/utils/Lineage/Layout/ELKUtil/ELKUtil.ts"><code>openmetadata-ui/src/main/resources/ui/src/utils/Lineage/Layout/ELKUtil/ELKUtil.ts</code></a> — ELK 옵션</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/117ea39a4d41f2943446c36d6617f4a955101b28/openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityLineage/LoadMoreNode/LoadMoreNode.tsx"><code>openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityLineage/LoadMoreNode/LoadMoreNode.tsx</code></a> — Load more 노드 UI</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/117ea39a4d41f2943446c36d6617f4a955101b28/openmetadata-ui/src/main/resources/ui/src/utils/EntityNameUtils.ts"><code>openmetadata-ui/src/main/resources/ui/src/utils/EntityNameUtils.ts</code></a> — <code>getEntityName</code> (정렬 키)</li>
+  </ul>
+
+  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+<!-- codebase-map:start -->
+<!-- codebase-map: 측정용 블록 (inject_snippet.py가 자동 삽입, 직접 수정하지 말 것) -->
+<!-- 1) manifest: HTML이 "고칠 곳"이라고 판단한 파일 목록 (관련도 높은 순, 저장소 루트 기준 상대 경로) -->
+<script type="application/json" id="codebase-map-manifest">{"issue": "NOKB1-15", "generated_at": "2026-12-22T18:58:53+00:00", "files": ["openmetadata-ui/src/main/resources/ui/src/utils/EntityLineageNodeUtils.ts", "openmetadata-ui/src/main/resources/ui/src/utils/EntityLineagePureUtils.ts", "openmetadata-ui/src/main/resources/ui/src/components/Lineage/Lineage/Lineage.tsx", "openmetadata-ui/src/main/resources/ui/src/utils/Lineage/Layout/ElkLayoutUtils.ts", "openmetadata-ui/src/main/resources/ui/src/utils/Lineage/Layout/ELKUtil/ELKUtil.ts", "openmetadata-ui/src/main/resources/ui/src/utils/Lineage/LineageQuery.utils.ts", "openmetadata-ui/src/main/resources/ui/src/utils/EntityLineagePureUtils.test.ts", "openmetadata-ui/src/main/resources/ui/src/utils/EntityLineageUtils.test.tsx"]}</script>
+
+<!-- 2) 피드백 패널 -->
+<style>
+  #cbm-feedback { position: fixed; right: 16px; bottom: 16px; z-index: 2147483647;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #fff; color: #1f2328; border: 1px solid #d0d7de; border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12); padding: 12px 14px; width: 260px; }
+  #cbm-feedback p { margin: 0 0 8px; font-weight: 600; }
+  #cbm-feedback .cbm-row { display: flex; gap: 6px; }
+  #cbm-feedback button { flex: 1; padding: 6px 4px; border: 1px solid #d0d7de; border-radius: 6px;
+    background: #f6f8fa; color: inherit; font: inherit; cursor: pointer; }
+  #cbm-feedback button:hover:not(:disabled) { background: #eaeef2; }
+  #cbm-feedback button:disabled { cursor: default; opacity: .55; }
+  #cbm-feedback button.cbm-picked { border-color: #0969da; background: #ddf4ff; }
+  #cbm-feedback textarea { box-sizing: border-box; width: 100%; margin: 8px 0 6px; padding: 6px 8px;
+    border: 1px solid #d0d7de; border-radius: 6px; background: #fff; color: inherit; font: inherit; resize: vertical; }
+  #cbm-feedback .cbm-msg { margin-top: 8px; color: #59636e; min-height: 1em; }
+  #cbm-feedback .cbm-close { position: absolute; top: 4px; right: 8px; border: 0; background: none;
+    flex: none; padding: 2px; color: #59636e; }
+</style>
+<div id="cbm-feedback" role="region" aria-label="분석 피드백">
+  <button class="cbm-close" type="button" aria-label="닫기">×</button>
+  <p>이 분석이 이슈 파악에 도움이 됐나요?</p>
+  <div class="cbm-row">
+    <button type="button" data-vote="helpful">도움됨</button>
+    <button type="button" data-vote="not_helpful">도움 안 됨</button>
+    <button type="button" data-vote="wrong">분석 오류</button>
+  </div>
+  <textarea rows="3" maxlength="1000" aria-label="의견" placeholder="의견을 남겨 주세요 (선택)"></textarea>
+  <div class="cbm-row"><button type="button" class="cbm-save">저장</button></div>
+  <div class="cbm-msg" aria-live="polite"></div>
+</div>
+
+<!-- 3) 열람 기록 + 투표 전송 -->
+<script>
+(function () {
+  var SINK_URL = "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec";
+  var VIEWER_KEY = "codebase-map-viewer";
+  var LABELS = { helpful: "도움됨", not_helpful: "도움 안 됨", wrong: "분석 오류" };
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function getViewer(ask) {
+    var v = store(VIEWER_KEY);
+    if (!v && ask) {
+      v = (window.prompt("측정용으로 GitHub 아이디를 입력해 주세요 (처음 한 번만 물어봐요)") || "").trim();
+      if (v) store(VIEWER_KEY, v);
+    }
+    return v;
+  }
+
+  var manifest;
+  try { manifest = JSON.parse(document.getElementById("codebase-map-manifest").textContent); } catch (e) { return; }
+  var issue = manifest.issue;
+  var voteKey = "codebase-map-vote:" + issue;
+
+  // --- 열람 기록 (실패해도 HTML 사용에는 영향 없음)
+  try {
+    var viewPayload = JSON.stringify({ type: "view", issue: issue, viewer: getViewer(true) || "unknown",
+                                       page: String(location.href).slice(0, 200) });
+    if (navigator.sendBeacon) navigator.sendBeacon(SINK_URL, new Blob([viewPayload], { type: "text/plain" }));
+    else fetch(SINK_URL, { method: "POST", mode: "no-cors", body: viewPayload });
+  } catch (e) {}
+
+  // --- 투표 + 의견 (저장한 뒤에도 바꿔서 다시 저장할 수 있다)
+  var panel = document.getElementById("cbm-feedback");
+  var msg = panel.querySelector(".cbm-msg");
+  var buttons = panel.querySelectorAll("button[data-vote]");
+  var opinion = panel.querySelector("textarea");
+  var saveButton = panel.querySelector(".cbm-save");
+  var picked = null;
+  panel.querySelector(".cbm-close").onclick = function () { panel.style.display = "none"; };
+
+  function pick(vote) {
+    picked = vote;
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i].getAttribute("data-vote") === vote;
+      buttons[i].className = on ? "cbm-picked" : "";
+      buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) buttons[i].disabled = busy;
+    opinion.disabled = saveButton.disabled = busy;
+  }
+
+  function save() {
+    if (!picked) { msg.textContent = "세 가지 중 하나를 먼저 골라 주세요."; return; }
+    var viewer = getViewer(true);
+    if (!viewer) { msg.textContent = "GitHub 아이디가 있어야 저장할 수 있어요."; return; }
+    var data = { vote: picked, reason: opinion.value.trim() };
+    setBusy(true);
+    msg.textContent = "저장 중...";
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(SINK_URL, { method: "POST",
+                      body: JSON.stringify({ type: "vote", issue: issue, viewer: viewer, vote: data.vote,
+                                             reason: data.reason, update: true }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.ok) {
+          store(voteKey, JSON.stringify(data));
+          saveButton.textContent = "수정 저장";
+          msg.textContent = res.updated ? "수정했어요." : "저장했어요. 나중에 바꿀 수 있어요.";
+        } else if (res.error === "already_voted") {
+          msg.textContent = "수정 실패: 이미 '" + (LABELS[res.vote] || res.vote) + "'(으)로 저장돼 있어요.";
+        } else { msg.textContent = "저장 실패: " + res.error; }
+      })
+      .catch(function () { msg.textContent = "저장에 실패했어요. 잠시 후 다시 눌러 주세요."; })
+      .then(function () { setBusy(false); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { pick(this.getAttribute("data-vote")); };
+  }
+  saveButton.onclick = save;
+
+  try {
+    var previous = JSON.parse(store(voteKey));
+    if (previous && LABELS[previous.vote]) {
+      pick(previous.vote);
+      opinion.value = previous.reason || "";
+      saveButton.textContent = "수정 저장";
+      msg.textContent = "이전에 저장한 내용이에요. 바꿔서 다시 저장할 수 있어요.";
+    }
+  } catch (e) {}
+})();
+</script>
+<!-- codebase-map:end -->
+</body>
+</html>
