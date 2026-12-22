@@ -1,8 +1,0 @@
-{
-  "cause": "ActivityFeedTab은 Mentions 탭에서도 TaskListV1에 tasks를 넘기지만, 조회는 isTaskActiveTab(=TASKS 탭)일 때만 getTaskData를 부르고 Mentions에서는 getFeedData(/feed)를 불러 entityThread만 갱신한다. 그래서 tasks는 My Tasks 결과가 남거나 새로고침 후 빈 배열이다. 탭 전환 시 이전 tasks와 paging이 비워지지 않고, 무한 스크롤 effect가 이전 커서로 다시 조회하며 isFirstLoad를 false로 바꿔 로딩 표시 대신 이전 목록이 남을 수 있다. 서버에서는 ListFilter.getMentionedUserCondition이 field_relationship에 없는 컬럼 toId를 조회해(실제 컬럼은 toFQN, 여기에 task id가 저장됨) SQL 오류로 500이 난다.",
-  "files": [
-    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ListFilter.java",
-    "openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedTab/ActivityFeedTab.component.tsx",
-    "openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedProvider/ActivityFeedProvider.tsx"
-  ]
-}

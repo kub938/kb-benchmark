@@ -1,9 +1,0 @@
-{
-  "cause": "emailClaim이 비어 있으면 OidcIdentityResolver가 레거시 경로를 타고, 여기서 뽑은 displayName을 AuthenticationCodeFlowHandler.handleCallback이 getOrCreateOidcUser에 넘기지 않아 신규·기존 사용자 모두 표시 이름이 저장되지 않는다. picture 클레임은 서버 측 어느 경로에서도 읽지 않으며, 콜백 화면에는 로그인 이름만 전달되어 프런트엔드가 빈 displayName을 'jdoe' 같은 값으로 채운다. 또한 getOrCreateOidcUser는 기존 사용자를 'id,roles,teams' 필드만으로 조회해 profile이 null인 상태로 PUT(addOrUpdateUser)하므로, 관리자·팀 배정 시 저장된 프로필이 삭제된다. email-first 경로는 반대로 사용자가 정한 표시 이름을 매 로그인마다 덮어쓰고 사진은 반영하지 않는다.",
-  "files": [
-    "openmetadata-service/src/main/java/org/openmetadata/service/security/AuthenticationCodeFlowHandler.java",
-    "openmetadata-service/src/main/java/org/openmetadata/service/security/SecurityUtil.java",
-    "openmetadata-service/src/main/java/org/openmetadata/service/security/OidcIdentityResolver.java",
-    "openmetadata-service/src/main/java/org/openmetadata/service/security/EmailFirstUserProvisioner.java"
-  ]
-}
