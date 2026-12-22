@@ -1,8 +1,0 @@
-{
-  "cause": "프론트엔드: ActivityFeedTab은 activeTab이 TASKS일 때만 getTaskData를 호출하고 MENTIONS에서는 getFeedData(대화 스레드 API)를 호출한다. 그런데 화면의 TaskListV1은 두 탭 모두 provider의 tasks 상태를 그리므로, Mentions로 바꾸면 tasks가 갱신되지 않아 My Tasks 목록이 남고 새로고침하면 초기값 []이라 빈 화면이 나온다. ActivityFeedProvider도 조회를 시작할 때 이전 tasks를 비우거나 늦게 온 응답을 거르지 않는다. 백엔드: ListFilter.getMentionedUserCondition이 field_relationship 테이블에 없는 fr.toId 컬럼을 조회해 SQL 오류(500)가 난다. 멘션 저장 시 task id는 toFQN 컬럼에 들어간다.",
-  "files": [
-    "openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedTab/ActivityFeedTab.component.tsx",
-    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ListFilter.java",
-    "openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedProvider/ActivityFeedProvider.tsx"
-  ]
-}

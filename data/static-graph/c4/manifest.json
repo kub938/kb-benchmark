@@ -1,7 +1,0 @@
-{
-  "cause": "규칙 편집기의 Tier 필드(JSONLogicSearchClassBase.mapFields)는 fieldName 매핑 없이 'tier' 키로 정의되어, 저장되는 JSON Logic이 {\"some\":[{\"var\":\"tier\"}, ... tagFQN ...]} 형태가 된다. 그런데 백엔드가 규칙에 넘기는 값은 JsonUtils.getMap(entity)이고, 엔티티에는 최상위 tier 속성이 없이 Tier가 tags 안의 Tier.* 태그로만 들어 있다 (tier는 검색 인덱스에서만 분리된다). RuleEngine은 tier를 tags에서 만들어 주지 않으므로 var tier가 null이 되어 some이 항상 거짓이 되고, 오류 없이 불일치로 처리된다. 데이터 계약 편집기는 tier 필드에 fieldName 'tags'를 지정해 이 문제를 피하고 있으며, 이미 저장된 규칙까지 동작하려면 RuleEngine의 평가 컨텍스트에서 tier를 해석해야 한다.",
-  "files": [
-    "openmetadata-service/src/main/java/org/openmetadata/service/rules/RuleEngine.java",
-    "openmetadata-ui/src/main/resources/ui/src/utils/JSONLogicSearchClassBase.ts"
-  ]
-}
