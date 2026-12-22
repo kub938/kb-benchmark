@@ -19,8 +19,10 @@ from collections import Counter
 from pathlib import Path
 
 MAX_FILES = 15  # 스킬이 정한 예측 파일 수의 상한
+CORE_LINES = 10  # 수정 커밋에서 코드가 이 줄 수 이상 바뀐 정답 파일을 핵심 파일로 본다
 RUN_RE = re.compile(r"result-([a-z0-9]+)-(c\d+)-r(\d+)")
 AVERAGED = ["정답 적중률", "예측 적중률", "상위3 적중", "모듈 적중률", "토큰", "비용(달러)", "시간(초)", "도구 호출 수"]
+SPLIT = ["핵심 적중률", "부수 적중률"]
 
 
 def load(path, default=None):
@@ -44,6 +46,18 @@ def grade(truth: list, predicted: list) -> dict:
         "놓친 파일": [f for f in truth if f not in predicted],
         "정답 외 예측": [f for f in predicted if f not in truth],
     }
+
+
+def core_grade(lines: dict, missed: list) -> dict:
+    """정답 파일을 바뀐 코드 줄 수로 핵심과 부수로 나눠 각각의 적중률을 구한다."""
+    groups = {"핵심": [f for f, n in lines.items() if n >= CORE_LINES],
+              "부수": [f for f, n in lines.items() if n < CORE_LINES]}
+    out = {}
+    for name, files in groups.items():
+        hit = sum(f not in missed for f in files)
+        out[f"{name} 파일 수"], out[f"{name} 적중 수"] = len(files), hit
+        out[f"{name} 적중률"] = round(hit / len(files), 4) if files else ""
+    return out
 
 
 def usage(messages: list) -> dict:
@@ -85,24 +99,30 @@ def tables(cond_dir: Path):
     """runs/ 에 쌓인 모든 실행으로 표를 다시 만든다. 실패한 실행은 평균에서 뺀다."""
     cause = load(cond_dir / "cause.json", {})
     runs = sorted((load(p) for p in (cond_dir / "runs").glob("*.json")), key=lambda r: (r["케이스"], r["회차"]))
+    # 놓친 파일로 계산하므로 예전 실행도 분석을 다시 돌리지 않고 채점된다
+    lines = load(Path(__file__).with_name("truth_lines.json"))
+    core = [core_grade(lines[r["케이스"]], r["놓친 파일"]) for r in runs]
     write_csv(cond_dir / "results.csv", [
         {"케이스": r["케이스"], "회차": r["회차"], "이슈": r.get("issue"), "성공": "O" if r["성공"] else "실패",
          "원인 일치 (Claude 판정)": cause.get(f"{r['케이스']}-r{r['회차']}", {}).get("판정", ""),
-         **{k: r[k] for k in ["정답 파일 수", "예측 파일 수", "적중 파일 수", *AVERAGED, "모델", "버전"]},
+         **{k: r[k] for k in ["정답 파일 수", "예측 파일 수", "적중 파일 수", *AVERAGED, "모델", "버전"]}, **c,
          "막힌 도구": " ".join(map(str, r["막힌 도구"])),
-         "놓친 파일": " ".join(r["놓친 파일"]), "정답 외 예측": " ".join(r["정답 외 예측"])} for r in runs])
+         "놓친 파일": " ".join(r["놓친 파일"]), "정답 외 예측": " ".join(r["정답 외 예측"])} for r, c in zip(runs, core)])
     summary = []
     for case in sorted({r["케이스"] for r in runs}):
         done = [r for r in runs if r["케이스"] == case and r["성공"]]
+        cores = [c for r, c in zip(runs, core) if r["케이스"] == case and r["성공"]]
         if done:
             summary.append({"케이스": case, "성공 횟수": len(done),
                             **{k: round(st.mean(r[k] for r in done), 4) for k in AVERAGED},
+                            **{k: round(st.mean(c[k] for c in cores), 4) if cores[0][k] != "" else "" for k in SPLIT},
                             "정답 적중률 최소": min(r["정답 적중률"] for r in done),
                             "정답 적중률 최대": max(r["정답 적중률"] for r in done)})
     if summary:
         # 케이스마다 회차 수가 달라도 같은 비중이 되게 케이스 평균을 다시 평균 낸다
         summary.append({"케이스": "평균", "성공 횟수": sum(s["성공 횟수"] for s in summary),
                         **{k: round(st.mean(s[k] for s in summary), 4) for k in AVERAGED},
+                        **{k: round(st.mean(s[k] for s in summary if s[k] != ""), 4) for k in SPLIT},
                         "정답 적중률 최소": "", "정답 적중률 최대": ""})
         write_csv(cond_dir / "summary.csv", summary)
     return runs
