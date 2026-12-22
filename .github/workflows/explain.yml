@@ -173,12 +173,13 @@ jobs:
         env:
           TRANSCRIPT: ${{ steps.claude.outputs.execution_file }}
           CODE_SHA: ${{ steps.prep.outputs.sha }}
+          NAME: ${{ inputs.artifact }}
         run: |
           R="$RUNNER_TEMP/result"; mkdir -p "$R"
           cp .issue/manifest.json "$R/" 2>/dev/null || true
           cp "docs/issues/${ISSUE_NUMBER}"-*.html "$R/doc.html" 2>/dev/null || true
           if [ -n "$TRANSCRIPT" ]; then cp "$TRANSCRIPT" "$R/transcript.json"; fi
-          jq -n --arg issue "$ISSUE_NUMBER" --arg sha "$CODE_SHA" '{issue: $issue, code_sha: $sha}' > "$R/meta.json"
+          jq -n --arg name "$NAME" --arg issue "$ISSUE_NUMBER" --arg sha "$CODE_SHA" '{name: $name, issue: $issue, code_sha: $sha}' > "$R/meta.json"
 
       - name: 채점용 파일 올리기
         if: always() && inputs.artifact != ''
