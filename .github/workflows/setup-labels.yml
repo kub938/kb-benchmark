@@ -1,0 +1,19 @@
+name: Setup Labels
+
+# 한 번만 수동 실행: 측정에 쓰는 라벨(bench, case:c1 ~ case:c10)을 만든다
+on:
+  workflow_dispatch:
+
+jobs:
+  labels:
+    runs-on: ubuntu-24.04
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: |
+          gh label create bench --repo "$GITHUB_REPOSITORY" --color 5319e7 --description "붙이면 KB 벤치마크 실행" --force
+          for i in $(seq 1 10); do
+            gh label create "case:c$i" --repo "$GITHUB_REPOSITORY" --color c5def5 --description "case/c$i 브랜치 코드로 측정" --force
+          done

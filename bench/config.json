@@ -1,0 +1,18 @@
+{
+  "version": "actions-v1",
+  "model": "claude-opus-5-5",
+  "claude_code_version": "2.1.345",
+  "trigger_label": "bench",
+  "case_label_prefix": "case:",
+  "conditions": [
+    "nokb",
+    "static-graph-v1"
+  ],
+  "repeats": 3,
+  "allowed_tools": {
+    "nokb": "Read,Write,Glob,Grep,Bash(date:*)",
+    "static-graph-v1": "Read,Write,Glob,Grep,Bash(date:*),Bash(python3 __KB__/neighbors.py:*)",
+    "static-graph-v2": "Read,Write,Glob,Grep,Bash(date:*),Bash(python3 __KB__/neighbors.py:*)"
+  },
+  "disallowed_tools": "Edit,MultiEdit,NotebookEdit,WebFetch,WebSearch,Task,Agent,TodoWrite"
+}

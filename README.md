@@ -1,5 +1,7 @@
 # kb-benchmark
 
+> **측정은 GitHub Actions로 합니다. 방법과 고정한 항목은 [`bench/README.md`](bench/README.md).** 아래 `data/` 의 결과는 채팅 안 서브에이전트로 돌린 예비 측정이며 결론에 쓰지 않습니다.
+
 이슈 설명 HTML을 자동으로 만들 때 **Knowledge Base(KB)가 토큰, 시간, 정확도를 개선하는지** 비교하는 실험입니다.
 대상 코드는 OpenMetadata(Java + React + Python)이고, 실제로 해결된 버그 이슈 10건을 사용합니다.
 
