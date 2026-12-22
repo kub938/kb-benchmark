@@ -6,20 +6,21 @@
 ## 구성
 | 위치 | 내용 |
 |---|---|
-| `case/c1` ~ `case/c10` 브랜치 | OpenMetadata에서 실제로 해결된 버그 이슈 10건의 수정 직전 코드. 기존 KB 문서를 지웠고 원본 히스토리는 없음 |
+| `.github/workflows/issue-explainer.yml` | 이슈 설명 워크플로 |
+| `case/c1` ~ `case/c10` 브랜치 | 이후 테스트 환경에서 쓸 수 있게 남겨 둔 코드. 워크플로는 쓰지 않음. OpenMetadata에서 실제로 해결된 버그 이슈 10건의 수정 직전 코드. 기존 KB 문서를 지웠고 원본 히스토리는 없음 |
 | `.claude/skills/issue-explainer/` | 이슈 설명 스킬과 HTML 템플릿 |
-| `.github/codebase-map/` | 분석할 코드 결정, 투표·의견 패널, 시트 전송 |
-| `.github/workflows/claude-issue-explainer.yml` | 이슈 설명 자동 생성 워크플로 |
+| `.github/codebase-map/` | 투표·의견 패널, 시트 전송, 설정 |
 
-## 이슈 설명 자동 생성 (Claude Issue Explainer)
-이슈를 등록하면 라벨과 상관없이 바로 Claude가 관련 코드를 설명하는 HTML을 만들어 GitHub Pages에 올리고, 이슈에 링크와 요약 댓글을 단다. 저장소 구성원이 쓴 이슈만 자동 실행한다.
+## 이슈 설명 자동 생성 (Issue Explainer)
+이슈 등록 → 이슈와 해결에 필요한 모듈 관계 분석 → 설명 HTML 생성 순서로 진행한다. 저장소 구성원이 쓴 이슈만 자동 실행한다.
 
-| 이슈 제목이나 본문 | 분석하는 코드 |
-|---|---|
-| `case/c3` 처럼 케이스 브랜치가 적혀 있음 | 이 저장소의 그 브랜치 (여러 개면 처음 나온 것) |
-| 적혀 있지 않음 | [OpenMetadata](https://github.com/open-metadata/OpenMetadata) `main` 의 최신 코드 |
+1. [OpenMetadata](https://github.com/open-metadata/OpenMetadata) `main` 의 최신 코드를 받는다
+2. 이슈 내용과 스킬을 준비한다
+3. Claude가 코드를 분석해 설명 HTML을 만든다
+4. HTML에 투표·의견 패널을 넣고 예측 파일 목록을 구글 시트로 보낸다
+5. HTML을 GitHub Pages에 올리고 이슈에 링크와 요약을 댓글로 단다
 
-- 다시 만들기: Actions → Claude Issue Explainer → Run workflow 에 이슈 번호 입력
+- 다시 만들기: Actions → Issue Explainer → Run workflow 에 이슈 번호 입력
 - HTML 오른쪽 아래에서 도움이 됐는지 고르고 의견을 남길 수 있다. 저장한 뒤에도 바꿀 수 있고 마지막 내용만 남는다
 - 열람, 투표, 의견, 예측 파일 목록은 Hello-Job 과 같은 구글 시트에 `KB-이슈번호` 로 쌓인다 (`view`, `vote`, `manifest` 탭. 의견은 `vote` 의 `reason` 열)
 

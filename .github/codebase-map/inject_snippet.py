@@ -12,11 +12,17 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from metrics import normalize_path
 from sink import load_config, sink_post
 
 HERE = Path(__file__).parent
 MAX_FILES = 15
+
+
+def normalize_path(path: str) -> str:
+    path = path.strip().replace("\\", "/")
+    while path.startswith("./"):
+        path = path[2:]
+    return path.lstrip("/")
 
 
 def build_manifest(issue: str, manifest_path: Path) -> dict:
