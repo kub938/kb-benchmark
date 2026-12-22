@@ -85,3 +85,21 @@
 - 같은 환경의 KB 없음 2건: c2 정답 적중률 62.5% (v2 62.5%), c9 77.8% (v2 33.3%)
 - 설계 문제: 그래프가 보여준 정답 파일은 대부분 후보별 목록에 있었는데, v2 는 "상위 20개" 만 검토하게 했다. 상위 20개 안의 정답은 10건 합쳐 5개뿐이었다
 - 원인 일치 3차 판정(`data/cause_verdicts_v2.json`)에서 KB 없음 결과는 2차와 똑같이 나왔다
+
+## 이슈 설명 자동 생성 (Claude Issue Explainer)
+이슈를 등록하면 라벨과 상관없이 바로 Claude가 관련 코드를 설명하는 HTML을 만들어 GitHub Pages에 올리고, 이슈에 링크와 요약 댓글을 단다. 저장소 구성원이 쓴 이슈만 자동 실행한다.
+
+| 이슈 제목이나 본문 | 분석하는 코드 |
+|---|---|
+| `case/c3` 처럼 케이스 브랜치가 적혀 있음 | 이 저장소의 그 브랜치 (여러 개면 처음 나온 것) |
+| 적혀 있지 않음 | [OpenMetadata](https://github.com/open-metadata/OpenMetadata) `main` 의 최신 코드 |
+
+- 다시 만들기: Actions → Claude Issue Explainer → Run workflow 에 이슈 번호 입력
+- 벤치마크 측정과는 별개다. 측정 규칙은 `protocol/` 을 따르고, 여기서 만든 결과는 `data/` 에 섞지 않는다
+- HTML 오른쪽 아래에서 도움이 됐는지 고르고 의견을 남길 수 있다. 저장한 뒤에도 바꿀 수 있고 마지막 내용만 남는다
+- 열람, 투표, 의견, 예측 파일 목록은 Hello-Job 과 같은 구글 시트에 `KB-이슈번호` 로 쌓인다 (`view`, `vote`, `manifest` 탭. 의견은 `vote` 의 `reason` 열)
+
+설치 (관리자 1회)
+1. Actions 시크릿 등록: `CLAUDE_CODE_OAUTH_TOKEN` (`claude setup-token` 으로 발급), `CODEBASE_MAP_SINK_URL`, `CODEBASE_MAP_TOKEN` (Hello-Job 과 같은 값)
+2. 구글 시트의 Apps Script 를 `.github/codebase-map/apps-script/Code.gs` 로 바꾸고 배포 관리 → 수정 → 새 버전으로 배포. 하지 않으면 투표 수정이 저장되지 않는다
+3. `issue-docs` 브랜치를 만들고 Settings → Pages 를 `issue-docs` / `docs` 로 설정
