@@ -1,0 +1,8 @@
+# openmetadata-ui/src/main/resources/ui/src/components/DataContract/ContractSemantics
+
+데이터 계약의 시맨틱 규칙 목록을 보여 주는 ContractSemantics 컴포넌트.
+
+## ContractSemantics.component.tsx
+- 이 파일을 씀 (1): ui:components/DataContract/ContractDetailTab/ ContractDetail.tsx
+- 이 파일이 씀 (3): ui:components/common/RichTextEditor/ RichTextEditorPreviewNew.tsx; ui:components/common/StatusBadge/ StatusBadgeV2.component.tsx; ui:utils/DataContract/ DataContractUtils.ts
+- 쓰는 스키마 (2): schema:entity/data/ dataContract.json; schema:entity/datacontract/ dataContractResult.json

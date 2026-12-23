@@ -1,0 +1,30 @@
+# 영역: bulk-csv
+
+CSV import/export and bulk asset operations.
+
+경로 앞의 service:, ui:, ui-core:, schema: 는 줄인 표시다. 고를 때 이대로 적으면 된다.
+
+## openmetadata-service/src/main/java/org/openmetadata/csv
+엔티티 CSV 내보내기·가져오기 모듈. EntityCsv 가 importCsv, exportCsv 를 맡고, CsvUtil 이 필드 변환을 돕고, 진행 상황 콜백 인터페이스를 둔다.
+- 파일 4개
+- 이어진 모듈: service:jdbi3, schema:type, service:util, schema:entity/data
+
+## service:csv
+CSV 가져오기와 내보내기 비동기 작업. CsvAsyncJobManager 가 작업을 만들고 CsvImportExportJobHandler 가 실행하며 CsvExportPayload 와 CsvExportSpool 이 결과를 저장한다.
+- 파일 10개
+- 이어진 모듈: service:jobs, service:resources/audit, schema:type, service:
+
+## service:jobs
+백그라운드 작업 실행기. GenericBackgroundWorker 가 background_jobs 를 가져와 JobHandler 로 실행하고 BackgroundJobCleanupScheduler 가 오래된 작업을 정리한다.
+- 파일 8개
+- 이어진 모듈: service:, schema:jobs, service:csv, service:jdbi3
+
+## service:resources/csv
+CSV 가져오기·내보내기 비동기 작업 API. CsvAsyncJobResource 가 작업 목록, 상태, 결과 스트리밍, 취소를 맡고 CsvDocumentationResource 가 CSV 형식 문서를 제공한다.
+- 파일 2개
+- 이어진 모듈: service:csv, service:, service:security, ui:rest
+
+## service:util
+서버 공통 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, AsyncService, JsonPatchUtils, DescriptionSanitizer, 고아 데이터 정리, CSV 가져오기·내보내기 메시지 모델을 담는다.
+- 이 영역의 파일 6개 (폴더 전체 85개): BulkAssetsOperationMessage.java, BulkAssetsOperationResponse.java, CSVExportMessage.java, CSVExportResponse.java, CSVImportMessage.java, CSVImportResponse.java
+- 이어진 모듈: service:resources, service:csv, service:resources/databases, service:resources/teams

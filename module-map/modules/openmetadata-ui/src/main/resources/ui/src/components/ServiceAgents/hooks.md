@@ -1,0 +1,35 @@
+# openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/hooks
+
+서비스 에이전트 훅. useMetadataAgents(SSE 실시간 갱신), useAgentRuns, useAgentLogs, useAgentActions, useAgentPermissions, useServiceProgressStream 을 둔다.
+
+## useAgentActionAvailability.ts
+- 이 파일을 씀 (4): ui:components/ServiceAgents/components/ AgentCard.component.tsx, AgentGroup.component.tsx, RunHistoryDrawer.component.tsx; ui:components/Settings/Services/Ingestion/ AddIngestionButton.component.tsx
+- 이 파일이 씀 (1): ui:context/AirflowStatusProvider/ AirflowStatusProvider.tsx
+
+## useAgentActions.ts
+- 이 파일을 씀 (1): ui:components/ServiceAgents/components/ MetadataAgentsView.component.tsx
+- 이 파일이 씀 (3): ui:components/ServiceAgents/ AgentsPage.interface.ts; ui:rest/ ingestionPipelineAPI.ts; ui:utils/ ToastUtils.ts
+
+## useAgentLogs.ts
+- 이 파일을 씀 (1): ui:components/ServiceAgents/components/ MetadataAgentsView.component.tsx
+- 이 파일이 씀 (4): ui:components/ServiceAgents/ AgentsPage.interface.ts; ui:components/ServiceAgents/utils/ agentsDataMapper.ts; ui:hooks/ useIngestionLogSource.ts; ui:utils/ SseStreamUtils.ts
+- 쓰는 스키마 (1): schema:entity/services/ingestionPipelines/ ingestionPipeline.json
+
+## useAgentPermissions.ts
+- 이 파일을 씀 (1): ui:components/ServiceAgents/components/ MetadataAgentsView.component.tsx
+- 이 파일이 씀 (3): ui:components/ServiceAgents/ AgentsPage.interface.ts; ui:context/PermissionProvider/ PermissionProvider.interface.ts, PermissionProvider.tsx
+- 쓰는 스키마 (1): schema:entity/policies/accessControl/ resourceDescriptor.json
+
+## useAgentRuns.ts
+- 이 파일을 씀 (1): ui:components/ServiceAgents/components/ RunHistoryDrawer.component.tsx
+- 이 파일이 씀 (4): ui:components/ServiceAgents/ AgentsPage.interface.ts; ui:components/ServiceAgents/utils/ agentsDataMapper.ts; ui:rest/ ingestionPipelineAPI.ts; ui:utils/ ToastUtils.ts
+
+## useMetadataAgents.ts
+- 이 파일을 씀 (1): ui:pages/ServiceDetailsPage/ ServiceDetailsPage.tsx
+- 이 파일이 씀 (8): ui:components/ServiceAgents/ AgentsPage.interface.ts; ui:components/ServiceAgents/hooks/ useServiceProgressStream.ts; ui:components/ServiceAgents/utils/ agentsDataMapper.ts; ui:constants/ Services.constant.ts; ui:enums/ entity.enum.ts, service.enum.ts; ui:rest/ ingestionPipelineAPI.ts; ui:utils/ AgentsProgressPureUtils.ts
+- 쓰는 스키마 (2): schema:entity/services/ingestionPipelines/ ingestionPipeline.json, serviceProgressEvent.json
+
+## useServiceProgressStream.ts
+- 이 파일을 씀 (1): ui:components/ServiceAgents/hooks/ useMetadataAgents.ts
+- 이 파일이 씀 (6): ui:enums/ service.enum.ts; ui:utils/ HistoryUtils.ts, ServicePureUtils.ts, SseStreamUtils.ts, StringUtils.ts, SwTokenStorageUtils.ts
+- 쓰는 스키마 (1): schema:entity/services/ingestionPipelines/ serviceProgressEvent.json

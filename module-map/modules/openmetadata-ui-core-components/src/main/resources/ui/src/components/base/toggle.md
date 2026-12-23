@@ -1,0 +1,7 @@
+# openmetadata-ui-core-components/src/main/resources/ui/src/components/base/toggle
+
+켜고 끄는 스위치 컴포넌트. ToggleBase 와 이를 감싼 Toggle 을 제공한다.
+
+## toggle.tsx
+- 이 파일을 씀 (22): ui-core:components/ index.ts; ui-core:components/application/form-field/ render-field-element.tsx; ui-core:stories/ Toggle.stories.tsx; ui:components/Alerts/DestinationFormItemV2/DestinationSelectItemV2/ DestinationSelectItemV2.tsx; ui:components/ExploreV1/ ExploreV1.component.tsx; ui:components/OntologyExplorer/ FilterToolbar.tsx, GraphSettingsPanel.tsx; ui:components/SearchSettings/SearchPreview/ SearchPreview.tsx; ui:components/Settings/CustomProperty/AddCustomProperty/ AddCustomProperty.tsx; ui:components/Settings/Persona/PersonaAIContext/ PersonaAIContext.component.tsx; ui:components/Settings/Persona/PersonaAIContext/ContextRuleEditor/ ContextRuleEditor.component.tsx; ui:components/WorkflowDefinitions/WorkflowBuilder/forms/ SchemaBasedNodeForm.tsx; ui:components/WorkflowDefinitions/WorkflowBuilder/forms/ConditionBuilder/ ConditionBuilder.tsx; ui:components/common/Form/JSONSchema/JSONSchemaTemplate/ BooleanFieldTemplate.tsx; ui:components/common/FormBuilderV1/fields/ CoreBooleanField.tsx; ui:components/common/atoms/drawer/ AiFormModal.tsx; ui:pages/ColumnBulkOperations/ColumnGrid/ ColumnGrid.component.tsx; ui:pages/IntakeForms/ IntakeFormDesignerModal.tsx, IntakeFormsPage.tsx; ui:pages/TagsPage/ TagsForm.tsx; ui:utils/ ClassificationUtils.tsx, formUtils.tsx
+- 이 파일이 씀 (2): ui-core:utils/ cx.ts, tailwindClasses.ts

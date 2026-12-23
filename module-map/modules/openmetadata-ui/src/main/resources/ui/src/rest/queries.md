@@ -1,0 +1,112 @@
+# openmetadata-ui/src/main/resources/ui/src/rest/queries
+
+엔티티를 FQN 으로 조회하는 react-query 키, 쿼리 함수, prefetch 모음. 테이블, 대시보드, 용어집, 도메인, 태그 등의 기본 조회 필드를 정한다.
+
+## apiCollectionQuery.ts
+- 이 파일을 씀 (1): ui:pages/APICollectionPage/ APICollectionPage.tsx
+- 이 파일이 씀 (2): ui:enums/ entity.enum.ts; ui:rest/ apiCollectionsAPI.ts
+- 쓰는 스키마 (2): schema:entity/data/ apiCollection.json; schema:type/ include.json
+
+## apiEndpointQuery.ts
+- 이 파일을 씀 (1): ui:pages/APIEndpointPage/ APIEndpointPage.tsx
+- 이 파일이 씀 (2): ui:enums/ entity.enum.ts; ui:rest/ apiEndpointsAPI.ts
+- 쓰는 스키마 (1): schema:entity/data/ apiEndpoint.json
+
+## chartQuery.ts
+- 이 파일을 씀 (1): ui:pages/ChartDetailsPage/ ChartDetailsPage.component.tsx
+- 이 파일이 씀 (2): ui:enums/ entity.enum.ts; ui:rest/ chartsAPI.ts
+- 쓰는 스키마 (1): schema:entity/data/ chart.json
+
+## containerQuery.ts
+- 이 파일을 씀 (1): ui:pages/ContainerPage/ ContainerPage.tsx
+- 이 파일이 씀 (2): ui:enums/ entity.enum.ts; ui:rest/ storageAPI.ts
+- 쓰는 스키마 (2): schema:entity/data/ container.json; schema:type/ include.json
+
+## dashboardDataModelQuery.ts
+- 이 파일을 씀 (1): ui:pages/DataModelPage/ DataModelPage.component.tsx
+- 이 파일이 씀 (2): ui:enums/ entity.enum.ts; ui:rest/ dataModelsAPI.ts
+- 쓰는 스키마 (2): schema:entity/data/ dashboardDataModel.json; schema:type/ include.json
+
+## dashboardQuery.ts
+- 이 파일을 씀 (2): ui:components/ExploreV1/ExploreSearchCard/ ExploreSearchCard.tsx; ui:pages/DashboardDetailsPage/ DashboardDetailsPage.component.tsx
+- 이 파일이 씀 (2): ui:enums/ entity.enum.ts; ui:rest/ dashboardAPI.ts
+- 쓰는 스키마 (1): schema:entity/data/ dashboard.json
+
+## dataProductQuery.ts
+- 이 파일을 씀 (1): ui:components/DataProducts/DataProductsPage/ DataProductsPage.component.tsx
+- 이 파일이 씀 (2): ui:enums/ entity.enum.ts; ui:rest/ dataProductAPI.ts
+- 쓰는 스키마 (1): schema:entity/domains/ dataProduct.json
+
+## databaseQuery.ts
+- 이 파일을 씀 (1): ui:pages/DatabaseDetailsPage/ DatabaseDetailsPage.tsx
+- 이 파일이 씀 (2): ui:enums/ entity.enum.ts; ui:rest/ databaseAPI.ts
+- 쓰는 스키마 (2): schema:entity/data/ database.json; schema:type/ include.json
+
+## databaseSchemaQuery.ts
+- 이 파일을 씀 (1): ui:pages/DatabaseSchemaPage/ DatabaseSchemaPage.component.tsx
+- 이 파일이 씀 (2): ui:enums/ entity.enum.ts; ui:rest/ databaseAPI.ts
+- 쓰는 스키마 (2): schema:entity/data/ databaseSchema.json; schema:type/ include.json
+
+## docStoreQuery.ts
+- 이 파일을 씀 (5): ui:hooks/ useCustomPages.ts, useResolvedAppMode.ts; ui:pages/CustomizablePage/ CustomizablePage.tsx; ui:pages/DataMarketplacePage/ DataMarketplacePage.component.tsx; ui:pages/MyDataPage/ MyDataPage.component.tsx
+- 이 파일이 씀 (3): ui:constants/ char.constants.ts; ui:enums/ entity.enum.ts; ui:rest/ DocStoreAPI.ts
+- 쓰는 스키마 (1): schema:entity/docStore/ document.json
+
+## domainQuery.ts
+- 이 파일을 씀 (4): ui:components/DataAssets/AssetsSelectionModal/ useAssetSelectionState.ts; ui:components/Domain/DomainDetailPage/ DomainDetailPage.component.tsx; ui:components/Glossary/GlossaryTerms/tabs/ AssetsTabs.component.tsx; ui:components/MyData/Widgets/DomainsWidget/ DomainsWidget.tsx
+- 이 파일이 씀 (2): ui:enums/ entity.enum.ts; ui:rest/ domainAPI.ts
+- 쓰는 스키마 (1): schema:entity/domains/ domain.json
+
+## glossaryQuery.ts
+- 이 파일이 씀 (2): ui:enums/ entity.enum.ts; ui:rest/ glossaryAPI.ts
+- 쓰는 스키마 (1): schema:entity/data/ glossary.json
+
+## glossaryTermQuery.ts
+- 이 파일을 씀 (1): ui:pages/Glossary/GlossaryPage/ GlossaryPage.component.tsx
+- 이 파일이 씀 (2): ui:enums/ entity.enum.ts; ui:rest/ glossaryAPI.ts
+- 쓰는 스키마 (1): schema:entity/data/ glossaryTerm.json
+
+## incidentManagerQuery.ts
+- 이 파일을 씀 (1): ui:pages/IncidentManager/IncidentManagerDetailPage/ useTestCaseDetailPage.tsx
+- 이 파일이 씀 (2): ui:enums/ entity.enum.ts; ui:rest/ testAPI.ts
+- 쓰는 스키마 (1): schema:tests/ testCase.json
+
+## metricQuery.ts
+- 이 파일을 씀 (1): ui:pages/MetricsPage/MetricDetailsPage/ MetricDetailsPage.tsx
+- 이 파일이 씀 (2): ui:enums/ entity.enum.ts; ui:rest/ metricsAPI.ts
+- 쓰는 스키마 (1): schema:entity/data/ metric.json
+
+## mlModelQuery.ts
+- 이 파일을 씀 (1): ui:pages/MlModelPage/ MlModelPage.component.tsx
+- 이 파일이 씀 (2): ui:enums/ entity.enum.ts; ui:rest/ mlModelAPI.ts
+- 쓰는 스키마 (1): schema:entity/data/ mlmodel.json
+
+## pipelineQuery.ts
+- 이 파일을 씀 (2): ui:components/ExploreV1/ExploreSearchCard/ ExploreSearchCard.tsx; ui:pages/PipelineDetails/ PipelineDetailsPage.component.tsx
+- 이 파일이 씀 (2): ui:enums/ entity.enum.ts; ui:rest/ pipelineAPI.ts
+- 쓰는 스키마 (1): schema:entity/data/ pipeline.json
+
+## searchIndexQuery.ts
+- 이 파일을 씀 (1): ui:pages/SearchIndexDetailsPage/ SearchIndexDetailsPage.tsx
+- 이 파일이 씀 (2): ui:enums/ entity.enum.ts; ui:rest/ SearchIndexAPI.ts
+- 쓰는 스키마 (1): schema:entity/data/ searchIndex.json
+
+## storedProcedureQuery.ts
+- 이 파일을 씀 (1): ui:pages/StoredProcedure/ StoredProcedurePage.tsx
+- 이 파일이 씀 (2): ui:rest/ storedProceduresAPI.ts; ui:utils/ StoredProceduresUtils.tsx
+- 쓰는 스키마 (2): schema:entity/data/ storedProcedure.json; schema:type/ include.json
+
+## tableQuery.ts
+- 이 파일을 씀 (2): ui:components/ExploreV1/ExploreSearchCard/ ExploreSearchCard.tsx; ui:pages/TableDetailsPageV1/ TableDetailsPageV1.tsx
+- 이 파일이 씀 (4): ui:enums/ entity.enum.ts; ui:rest/ queryAPI.ts, tableAPI.ts; ui:utils/ DatasetDetailsUtils.ts
+- 쓰는 스키마 (1): schema:entity/data/ table.json
+
+## tagQuery.ts
+- 이 파일을 씀 (1): ui:pages/TagPage/ TagPage.tsx
+- 이 파일이 씀 (2): ui:enums/ entity.enum.ts; ui:rest/ tagAPI.ts
+- 쓰는 스키마 (1): schema:entity/classification/ tag.json
+
+## topicQuery.ts
+- 이 파일을 씀 (2): ui:components/ExploreV1/ExploreSearchCard/ ExploreSearchCard.tsx; ui:pages/TopicDetails/ TopicDetailsPage.component.tsx
+- 이 파일이 씀 (2): ui:enums/ entity.enum.ts; ui:rest/ topicsAPI.ts
+- 쓰는 스키마 (1): schema:entity/data/ topic.json

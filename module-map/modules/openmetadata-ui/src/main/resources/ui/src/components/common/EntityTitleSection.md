@@ -1,0 +1,11 @@
+# openmetadata-ui/src/main/resources/ui/src/components/common/EntityTitleSection
+
+엔티티 제목과 아이콘을 보여 주는 EntityTitleSection 컴포넌트.
+
+## EntityTitleSection.interface.ts
+- 이 파일을 씀 (1): ui:components/common/EntityTitleSection/ EntityTitleSection.tsx
+- 이 파일이 씀 (1): ui:enums/ entity.enum.ts
+
+## EntityTitleSection.tsx
+- 이 파일을 씀 (1): ui:components/Explore/EntitySummaryPanel/ EntitySummaryPanel.component.tsx
+- 이 파일이 씀 (14): ui-core:components/base/buttons/ button.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui:components/Modals/EntityNameModal/ EntityNameModal.component.tsx, EntityNameModal.interface.ts; ui:components/common/EntityTitleSection/ EntityTitleSection.interface.ts; ui:constants/ constants.ts; ui:enums/ entity.enum.ts; ui:rest/ tableAPI.ts; ui:utils/ BlockEditorPureUtils.ts, EntityNameUtils.ts, EntityUtilClassBase.ts, SearchClassBase.ts, StringUtils.ts, ToastUtils.ts

@@ -1,0 +1,29 @@
+# openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetsSelectionModal
+
+자산을 골라 다른 엔티티에 연결하는 AssetSelectionModal 과 AssetSelectionDrawer. useAssetSelectionState 가 선택 상태를 관리하고 Footer 가 확인 동작을 맡는다.
+
+## AssetSelectionContentBody.tsx
+- 이 파일을 씀 (2): ui:components/DataAssets/AssetsSelectionModal/ AssetSelectionDrawer.tsx, AssetSelectionModal.tsx
+- 이 파일이 씀 (12): ui-core:components/base/box/ box.tsx; ui-core:components/base/divider/ divider.tsx; ui-core:components/foundations/ typography.tsx; ui:components/DataAssets/AssetsSelectionModal/ useAssetSelectionState.ts; ui:components/DataAssets/DomainAssetDryRunModal/ DomainAssetDryRunModal.component.tsx; ui:components/Explore/ ExploreQuickFilters.tsx; ui:components/common/Banner/ Banner.tsx; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolder.tsx; ui:components/common/Loader/ Loader.tsx; ui:components/common/SearchBarComponent/ SearchBar.component.tsx; ui:components/common/TableDataCardV2/ TableDataCardV2.tsx; ui:enums/ search.enum.ts
+
+## AssetSelectionDrawer.tsx
+- 이 파일을 씀 (3): ui:components/DataProducts/DataProductsDetailsPage/ DataProductsDetailsPage.component.tsx; ui:components/DataProducts/InputOutputPortsTab/ InputOutputPortsTab.component.tsx; ui:components/Domain/DomainDetails/ DomainDetails.component.tsx
+- 이 파일이 씀 (7): ui-core:components/application/slideout-menus/ slideout-menu.tsx; ui-core:components/foundations/ typography.tsx; ui:components/DataAssets/AssetsSelectionModal/ AssetSelectionContentBody.tsx, AssetSelectionFooter.tsx, useAssetSelectionState.ts; ui:components/Glossary/GlossaryTerms/tabs/ AssetsTabs.interface.ts; ui:pages/ExplorePage/ ExplorePage.interface.ts
+
+## AssetSelectionFooter.tsx
+- 이 파일을 씀 (2): ui:components/DataAssets/AssetsSelectionModal/ AssetSelectionDrawer.tsx, AssetSelectionModal.tsx
+- 이 파일이 씀 (4): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/divider/ divider.tsx; ui-core:components/foundations/ typography.tsx
+
+## AssetSelectionModal.interface.ts
+- 이 파일을 씀 (10): ui:components/DataAssets/AssetsSelectionModal/ AssetSelectionModal.tsx; ui:components/DataAssets/DomainLabelV2/ DomainLabelV2.tsx; ui:components/Entity/EntityLineage/ CustomControls.component.tsx; ui:components/Entity/EntityLineage/LineageLayers/ LineageLayers.tsx; ui:components/common/DomainLabel/ DomainLabel.component.tsx, DomainLabelNew.tsx; ui:components/common/DomainsSection/ DomainsSection.tsx; ui:constants/ Assets.constants.ts; ui:pages/PlatformLineage/ PlatformLineage.tsx; ui:utils/Assets/ AssetsUtils.tsx
+- 이 파일이 씀 (4): ui:components/Glossary/GlossaryTerms/tabs/ AssetsTabs.interface.ts; ui:enums/ entity.enum.ts; ui:interface/ knowledge-center.interface.ts; ui:pages/ExplorePage/ ExplorePage.interface.ts
+- 쓰는 스키마 (36): schema:entity/classification/ classification.json, tag.json; schema:entity/data/ apiCollection.json, apiEndpoint.json, chart.json, container.json, dashboard.json, dashboardDataModel.json, database.json, databaseSchema.json, directory.json, file.json, glossary.json, glossaryTerm.json, metric.json, mlmodel.json, pipeline.json, searchIndex.json, spreadsheet.json, storedProcedure.json, table.json, topic.json, worksheet.json; schema:entity/domains/ domain.json; schema:entity/services/ apiService.json, dashboardService.json, databaseService.json, driveService.json, messagingService.json, mlmodelService.json, pipelineService.json, searchService.json, securityService.json, storageService.json; schema:entity/teams/ team.json, user.json
+
+## AssetSelectionModal.tsx
+- 이 파일을 씀 (2): ui:components/Glossary/GlossaryTerms/ GlossaryTermsV1.component.tsx; ui:pages/TagPage/ TagPage.tsx
+- 이 파일이 씀 (6): ui-core:components/application/modals/ modal.tsx; ui:components/DataAssets/AssetsSelectionModal/ AssetSelectionContentBody.tsx, AssetSelectionFooter.tsx, AssetSelectionModal.interface.ts, useAssetSelectionState.ts; ui:components/Glossary/GlossaryTerms/tabs/ AssetsTabs.interface.ts
+
+## useAssetSelectionState.ts
+- 이 파일을 씀 (3): ui:components/DataAssets/AssetsSelectionModal/ AssetSelectionContentBody.tsx, AssetSelectionDrawer.tsx, AssetSelectionModal.tsx
+- 이 파일이 씀 (23): ui:/ queryClient.ts; ui:components/Entity/EntityExportModalProvider/ EntityExportModalProvider.interface.ts; ui:components/Explore/ ExplorePage.interface.ts; ui:components/Glossary/GlossaryTerms/tabs/ AssetsTabs.interface.ts; ui:components/SearchedData/ SearchedData.interface.ts; ui:constants/ constants.ts; ui:context/WebSocketProvider/ WebSocketProvider.tsx; ui:enums/ entity.enum.ts, search.enum.ts; ui:interface/ search.interface.ts; ui:pages/ExplorePage/ ExplorePage.interface.ts; ui:rest/ dataProductAPI.ts, domainAPI.ts, glossaryAPI.ts, searchAPI.ts, tagAPI.ts; ui:rest/queries/ domainQuery.ts; ui:utils/ AdvancedSearchPureUtils.ts, EntityReferenceUtils.ts, ExplorePureUtils.ts, ToastUtils.ts; ui:utils/Domain/ DomainDryRunUtils.ts; ui:utils/ExplorePage/ ExplorePageUtils.ts
+- 쓰는 스키마 (5): schema:entity/classification/ tag.json; schema:entity/data/ glossaryTerm.json; schema:entity/domains/ dataProduct.json, domain.json; schema:type/ bulkOperationResult.json

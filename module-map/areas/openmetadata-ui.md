@@ -1,0 +1,9 @@
+# 영역: openmetadata-ui
+
+UI 프로젝트의 Vite 빌드 설정과 Playwright 테스트 설정을 담은 영역.
+
+경로 앞의 service:, ui:, ui-core:, schema: 는 줄인 표시다. 고를 때 이대로 적으면 된다.
+
+## openmetadata-ui/src/main/resources/ui
+UI 프로젝트의 빌드와 테스트 설정. Playwright 설정(일반, SSO)과, 글꼴 preload 링크를 index.html 에 넣는 Vite 설정이 있다.
+- 파일 3개

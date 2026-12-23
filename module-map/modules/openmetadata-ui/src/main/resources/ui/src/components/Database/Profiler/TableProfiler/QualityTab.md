@@ -1,0 +1,8 @@
+# openmetadata-ui/src/main/resources/ui/src/components/Database/Profiler/TableProfiler/QualityTab
+
+테이블 프로파일러의 데이터 품질 탭. QualityTab 이 테이블에 걸린 테스트 케이스 목록과 결과를 보여준다.
+
+## QualityTab.component.tsx
+- 이 파일을 씀 (1): ui:components/Database/Profiler/TableProfiler/ ProfilerClassBase.ts
+- 이 파일이 씀 (29): ui-core:components/application/tabs/ tabs.tsx; ui:components/DataQuality/TestSuite/TestSuitePipelineTab/ TestSuitePipelineTab.component.tsx; ui:components/Database/Profiler/DataQualityTab/ DataQualityTab.tsx; ui:components/Database/Profiler/ProfilerDashboard/ profilerDashboard.interface.ts; ui:components/Database/Profiler/TableProfiler/ TableProfilerProvider.tsx; ui:components/Entity/EntityExportModalProvider/ EntityExportModalProvider.component.tsx; ui:components/common/EntityPageInfos/ManageButton/ ManageButton.tsx; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolder.tsx; ui:components/common/NextPrevious/ NextPrevious.interface.ts; ui:components/common/SearchBarComponent/ SearchBar.component.tsx; ui:components/common/SummaryCard/ SummaryCardV1.tsx; ui:components/common/TabsLabel/ TabsLabel.component.tsx; ui:constants/ TestSuite.constant.ts, constants.ts, profiler.constant.ts; ui:context/LimitsProvider/ useLimitsStore.ts; ui:context/PermissionProvider/ PermissionProvider.interface.ts, PermissionProvider.tsx; ui:enums/ TestSuite.enum.ts, common.enum.ts, entity.enum.ts; ui:hooks/useCustomLocation/ useCustomLocation.ts; ui:rest/ ingestionPipelineAPI.ts, testAPI.ts; ui:utils/ EntityDataBreadcrumbUtils.ts, EntityNameUtils.ts, PermissionsUtils.ts, RouterUtils.ts, TestCaseUtils.tsx
+- 쓰는 스키마 (3): schema:entity/policies/ policy.json; schema:entity/services/ingestionPipelines/ ingestionPipeline.json; schema:tests/ testCase.json
