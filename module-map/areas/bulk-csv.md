@@ -12,8 +12,8 @@ CSV import/export and bulk asset operations.
 ## service:csv
 CSV 가져오기와 내보내기 비동기 작업. CsvAsyncJobManager 가 작업을 만들고 CsvImportExportJobHandler 가 실행하며 CsvExportPayload 와 CsvExportSpool 이 결과를 저장한다.
 - 파일 10개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(BulkImportVersioning.java, CsvAsyncJobArgs.java, CsvAsyncJobManager.java, CsvImportExportJobHandler.java); 새 이름: ColumnImpactExportArgs, TestCaseExportArgs, configureLimits, jobLimits, maxActiveJobsPerUser, createColumnImpactExportJob, createTestCaseExportJob, getImportResult, decodeImportResult, refusalMessage, importCsv, runTestCaseExport 외 4개
-- 이어진 모듈: service:jdbi3, service:jobs, service:, service:resources/audit
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(BulkImportVersioning.java, CsvAsyncJobArgs.java, CsvAsyncJobManager.java, CsvImportExportJobHandler.java); 새 이름: ColumnImpactExportArgs, TestCaseExportArgs, configureLimits, jobLimits, maxActiveJobsPerUser, createColumnImpactExportJob, createTestCaseExportJob, getImportResult, decodeImportResult, refusalMessage, importCsv, runTestCaseExport 외 5개
+- 이어진 모듈: service:jdbi3, service:jobs, schema:type, service:
 
 ## service:jobs
 백그라운드 작업 큐. GenericBackgroundWorker 가 job 을 가져와 JobHandler 로 실행하고, JobDAO 가 background_jobs 를 다루며 BackgroundJobCleanupScheduler 가 오래된 작업을 정리한다.

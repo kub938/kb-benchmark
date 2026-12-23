@@ -24,6 +24,7 @@ Secrets managers and the encrypted connection fields they protect.
 ## service:exception
 서버 예외 클래스와 응답 매퍼. EntityNotFoundException, BadRequestException 같은 예외와 CatalogExceptionMessage 오류 문구, CatalogGenericExceptionMapper 가 HTTP 응답을 만든다.
 - 이 영역의 파일 2개 (폴더 전체 38개): SecretsManagerException.java, SecretsManagerUpdateException.java
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(CatalogExceptionMessage.java); 새 이름: columnInTableEntityLink
 - 이어진 모듈: service:secrets, service:security, openmetadata-spec/src/main/java/org/openmetadata/sdk/exception
 
 ## service:fernet
@@ -34,7 +35,7 @@ Fernet 암호화. Fernet 이 문자열 비밀값을 암호화하고 복호화하
 ## service:fernet/rotation
 Fernet 키 교체 도구. FernetKeyRotation 이 SQL 테이블과 Redis 의 저장된 토큰을 기본 키로 다시 암호화하고, FernetSweep 과 FernetTokens 가 토큰을 찾아 분류한다.
 - 파일 20개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(VersionsStore.java); 새 이름: bindableId
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(RedisTokenStore.java, VersionsStore.java); 새 이름: compareAndSetStored, stored, decoded, bindableId
 - 이어진 모듈: service:fernet, service:cache, service:jdbi3/locator, service:security/session
 
 ## service:migration/utils/v208

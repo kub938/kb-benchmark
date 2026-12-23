@@ -41,7 +41,7 @@ Fernet 키 교체 도구. FernetKeyRotation 이 SQL 테이블과 Redis 의 저�
 
 ## RedisTokenStore.java
 - 이 파일을 씀 (2): service:fernet/rotation/ FernetKeyRotation.java, TokenStores.java
-- 이 파일이 씀 (6): service:fernet/ Fernet.java; service:fernet/rotation/ Encoding.java, Location.java, StoredText.java, TokenStore.java, Writability.java
+- 이 파일이 씀 (7): service:cache/ CacheValueCodec.java; service:fernet/ Fernet.java; service:fernet/rotation/ Encoding.java, Location.java, StoredText.java, TokenStore.java, Writability.java
 
 ## SqlCatalog.java
 - 이 파일을 씀 (4): service:fernet/rotation/ Dialect.java, SqlTableStore.java, TokenStores.java, VersionsStore.java

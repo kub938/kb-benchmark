@@ -364,10 +364,9 @@ AI 사이드바와 맞춤 화면에서 도메인 범위를 보여주고 바꾸�
 - 이어진 모듈: ui:utils, schema:type, ui-core:components/application/tag, schema:entity/data
 
 ## ui:components/common/FilePreviewer
-파일 미리보기 FilePreviewer. resolveRenderer 가 형식에 따라 이미지, PDF, 마크다운, 텍스트 렌더러를 고르고 미지원 형식은 별도로 표시한다.
-- 파일 9개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(ImageRenderer.tsx, MarkdownRenderer.tsx, PdfRenderer.tsx); 이름은 그대로
-- 이어진 모듈: schema:entity/data, ui-core:components/foundations, ui:components/ContextCenter/DocumentsView, ui-core:components/base/buttons
+파일 미리보기 공통 컴포넌트. FilePreviewer 가 resolveRenderer 로 CSV, 이미지, PDF, 마크다운, 텍스트 렌더러를 고르고 parseCsvPreview 로 CSV 를 읽는다.
+- 파일 10개
+- 이어진 모듈: ui-core:components/foundations, schema:entity/data, ui:components/ContextCenter/DocumentsView, ui-core:
 
 ## ui:components/common/FilterSelectDropdown
 기존 AntD SearchDropdown 을 대체하는 FilterSelectDropdown. 같은 props 로 FilterSelect 코어 컴포넌트를 그린다.

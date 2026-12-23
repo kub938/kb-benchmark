@@ -3,7 +3,8 @@
 검색 기반 리니지 그래프 생성. Small, Medium, Large, Streaming 전략과 LineageGraphCache, LineageDomainFilter, SearchLineagePermissionFilter 로 크기와 권한에 맞게 만든다.
 
 ## AbstractLineageGraphBuilder.java
-- 이 파일을 씀 (7): service:resources/lineage/ LineageResource.java; service:search/ SearchRepository.java; service:search/elasticsearch/ ESLineageGraphBuilder.java, ElasticSearchClient.java; service:search/lineage/ SearchLineagePermissionFilter.java; service:search/opensearch/ OSLineageGraphBuilder.java, OpenSearchClient.java
+- 설명: 검색 기반 lineage 그래프 빌더의 공통 부분. 노드를 깊이 → FQN 이름순으로 정렬해 from/size(기본 50)로 자르지만 결과를 HashMap 에 담아 응답 순서에는 정렬이 남지 않는다. 전략 클래스들이 상속하고 LineageResource 경로에서 쓰인다.
+- 이 파일을 씀 (9): service:resources/lineage/ LineageResource.java; service:search/ SearchRepository.java; service:search/elasticsearch/ ESLineageGraphBuilder.java, ElasticSearchSearchManager.java, ElasticSearchClient.java; service:search/lineage/ SearchLineagePermissionFilter.java; service:search/opensearch/ OSLineageGraphBuilder.java, OpenSearchSearchManager.java, OpenSearchClient.java
 - 이 파일이 씀 (23): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:search/ ColumnMetadataCache.java, SearchClient.java, SearchUtils.java; service:search/lineage/ FilteredLineagePage.java, GuavaLineageGraphCache.java, LineageCacheKey.java, LineageFilterClassifier.java, LineageGraphCache.java, LineageGraphConfiguration.java, LineageGraphExecutor.java, LineageGraphStrategy.java, LineageProgressTracker.java, LineageQueryContext.java, LineageStrategySelector.java, LoggingProgressTracker.java, MissingLineageEntityException.java, NoOpProgressTracker.java; service:util/ FullyQualifiedName.java, LineageUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (7): schema:api/lineage/ entityCountLineageRequest.json, esLineageData.json, lineageDirection.json, lineagePaginationInfo.json, nodeInformation.json, searchLineageRequest.json, searchLineageResult.json
 
@@ -77,7 +78,7 @@
 - 쓰는 스키마 (1): schema:api/lineage/ searchLineageResult.json
 
 ## MissingLineageEntityException.java
-- 이 파일을 씀 (3): service:search/elasticsearch/ EsUtils.java; service:search/lineage/ AbstractLineageGraphBuilder.java; service:search/opensearch/ OsUtils.java
+- 이 파일을 씀 (5): service:search/elasticsearch/ ESLineageGraphBuilder.java, EsUtils.java; service:search/lineage/ AbstractLineageGraphBuilder.java; service:search/opensearch/ OSLineageGraphBuilder.java, OsUtils.java
 - 이 파일이 씀 (1): openmetadata-spec/src/main/java/org/openmetadata/sdk/exception/ SearchException.java
 
 ## NoOpProgressTracker.java

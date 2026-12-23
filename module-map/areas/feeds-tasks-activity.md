@@ -12,6 +12,7 @@ JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Tabl
 ## service:resources/activity
 ActivityResource 가 활동 스트림 API 를 제공한다. 엔티티별·사용자별 활동 이벤트, 내 피드와 팔로우 피드, 멘션 피드, 활동 수, 답글(listReplies, addReply), 반응(addReaction)을 다루고 authorizeEntityLinkView 와 authorizeTargetView 로 대상 엔티티의 조회 권한을 확인한다.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ActivityResource.java); 이름은 그대로
 - 이어진 모듈: service:security, service:security/policyevaluator, schema:type, service:jdbi3
 
 ## service:resources/feeds
@@ -22,6 +23,7 @@ ActivityResource 가 활동 스트림 API 를 제공한다. 엔티티별·사용
 ## service:resources/tasks
 태스크(Task) REST API. TaskResource 가 태스크 목록, 검색, 내 태스크, 데이터 접근 요청, 승인과 해결을 처리하고 TaskAboutVisibility 가 태스크 대상 엔티티의 조회 권한을 따져 걸러낸다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(TaskResource.java); 이름은 그대로
 - 이어진 모듈: schema:type, service:jdbi3, service:security, service:security/policyevaluator
 
 ## service:socket

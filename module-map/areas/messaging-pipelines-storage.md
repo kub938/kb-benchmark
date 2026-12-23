@@ -13,7 +13,7 @@ JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Tabl
 파이프라인 REST API. PipelineResource 가 파이프라인의 목록·조회·일괄 생성과 갱신, 실행 상태(PipelineStatus)와 요약 조회를 처리하고 PipelineMapper 가 변환한다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(PipelineResource.java); 새 이름: PipelineTaskList, getTasksPaginatedByFQN
-- 이어진 모듈: schema:type, service:jdbi3, schema:api/data, service:
+- 이어진 모듈: schema:type, service:jdbi3, service:util, schema:api/data
 
 ## service:resources/searchindex
 검색 인덱스 엔티티 REST API. SearchIndexResource 가 SearchIndex 의 목록·조회·일괄 생성과 갱신·오래된 항목 삭제·설명 수정을 처리하고 Mapper 가 변환한다.

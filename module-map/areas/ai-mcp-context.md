@@ -85,6 +85,7 @@ MCP HTTP 전송 계층. HttpServletStatelessServerTransport 가 JSON-RPC 요청�
 ## openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools
 MCP 도구 구현 모음. SearchMetadataTool, GetEntityTool, GetLineageTool, CreateEntityTool, PatchEntityTool 과 SPARQL, 온톨로지, 컨텍스트 조회 도구를 제공한다.
 - 파일 45개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(RootCauseAnalysisTool.java); 새 이름: rootId, downstreamRequest
 - 이어진 모듈: service:security, schema:type, openmetadata-mcp/src/main/java/org/openmetadata/mcp/util, service:security/policyevaluator
 
 ## openmetadata-mcp/src/main/java/org/openmetadata/mcp/usage

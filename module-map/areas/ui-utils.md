@@ -165,8 +165,8 @@ KPI 화면 유틸. KPIChartType 과 지표 옵션(KPIMetricTypeOptions), filterC
 - 이어진 모듈: ui:components/ActivityFeed/ActivityFeedTab, ui:constants, ui:enums, ui:utils/i18next
 
 ## ui:utils/Lineage
-리니지 유틸. 서버 쿼리 필터·검색(LineageQuery.utils), 아키텍처 레이어 매칭, 컬럼 변환 파싱, 캔버스 엣지 히트 테스트와 엣지 상세 갱신.
-- 파일 7개
+리니지 그래프 유틸리티. 서버 조회 쿼리(LineageQuery.utils), 아키텍처 레이어 매칭·편집, 컬럼 변환 파싱, 캔버스 엣지 적중 판정과 저장된 엣지 갱신을 맡는다.
+- 파일 8개
 - 이어진 모듈: ui:interface, ui-core:icons, ui:components/Entity/EntityLineage, schema:api/lineage
 
 ## ui:utils/Lineage/Layout

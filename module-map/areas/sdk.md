@@ -221,6 +221,7 @@ SDK에서 학습 자료(LearningResource) 엔티티를 만들고 put 으로 갱�
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/lineage
 SDK의 LineageAPI. 리니지 조회, 추가, 삭제, 내보내기와 이름·엔티티 수 기준 리니지 검색(searchLineage)을 제공한다.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(LineageAPI.java); 이름은 그대로
 - 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/network, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions, openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/ontology

@@ -17,7 +17,7 @@
 - 쓰는 스키마 (2): schema:type/ entityLineage.json, entityReference.json
 
 ## LineageHydrator.java
-- 이 파일을 씀 (2): service:lineage/ LineageSceneResolver.java; service:resources/lineage/ LineageResource.java
+- 이 파일을 씀 (3): service:lineage/ LineageSceneLoader.java, LineageSceneResolver.java; service:resources/lineage/ LineageResource.java
 - 이 파일이 씀 (10): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ EntityRepository.java; service:security/ Authorizer.java, ViewOperations.java, ViewPermissionFilter.java; service:security/policyevaluator/ ResourceContext.java; service:util/ EntityUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java
 - 쓰는 스키마 (7): schema:api/lineage/ esLineageData.json, hydrateLineageRequest.json, hydrateLineageResponse.json, nodeInformation.json, searchLineageResult.json; schema:type/ entityReference.json, include.json
 
@@ -58,7 +58,7 @@
 
 ## LineageSceneLoader.java
 - 이 파일을 씀 (2): service:lineage/ LineageSceneEdges.java, LineageSceneResolver.java
-- 이 파일이 씀 (12): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:lineage/ LineageSceneCounts.java, LineageSceneEdges.java, LineageSceneHierarchy.java, LineageSceneMapper.java, LineageSceneQuery.java, LineageSceneRequest.java, LineageSceneSearch.java, LineageSceneTasks.java; service:search/ SearchClient.java, SearchRepository.java, SearchUtils.java
+- 이 파일이 씀 (13): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:lineage/ LineageHydrator.java, LineageSceneCounts.java, LineageSceneEdges.java, LineageSceneHierarchy.java, LineageSceneMapper.java, LineageSceneQuery.java, LineageSceneRequest.java, LineageSceneSearch.java, LineageSceneTasks.java; service:search/ SearchClient.java, SearchRepository.java, SearchUtils.java
 - 쓰는 스키마 (5): schema:api/lineage/ esLineageData.json, lineageScene.json, nodeInformation.json, searchLineageRequest.json, searchLineageResult.json
 
 ## LineageSceneMapper.java
