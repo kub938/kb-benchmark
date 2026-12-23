@@ -4,7 +4,7 @@
 
 ## AttachmentPlaceholder.tsx
 - 이 파일을 씀 (1): ui:components/BlockEditor/Extensions/File/ FileNodeView.tsx
-- 이 파일이 씀 (3): ui-core:components/foundations/ typography.tsx; ui:components/BlockEditor/ BlockEditor.interface.ts; ui:utils/ BlockEditorUtils.ts
+- 이 파일이 씀 (3): ui-core:components/foundations/ typography.tsx; ui:components/BlockEditor/ BlockEditor.interface.ts; ui:utils/ BlockEditorFileUtils.ts
 
 ## FileAttachment.tsx
 - 이 파일을 씀 (1): ui:components/BlockEditor/Extensions/File/ FileNodeView.tsx

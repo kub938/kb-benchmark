@@ -67,6 +67,7 @@ CostAnalysisWorkflow. 데이터베이스 서비스의 테이블 비용 분석 �
 ## service:apps/bundles/insights/workflows/dataAssets
 Data Insights 자산 스냅샷 워크플로. DataAssetsWorkflow 가 엔티티 버전별 일별 스냅샷을 만들고, TestCaseSnapshotStore 가 테스트 케이스 커버리지를 인덱스에 저장한다.
 - 파일 4개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(TestCaseSnapshotStore.java); 새 이름: deleteOnce
 - 이어진 모듈: service:apps/bundles/insights/workflows/dataAssets/processors, service:workflows/interfaces, service:, service:apps/bundles/insights
 
 ## service:apps/bundles/insights/workflows/dataAssets/processors
@@ -137,8 +138,8 @@ KPI REST API. KpiResource 가 KPI 의 목록·조회·생성·수정·삭제와 
 - 이어진 모듈: service:jdbi3, schema:dataInsight/kpi, service:, service:resources
 
 ## service:search
-검색 계층의 공통 인터페이스와 유틸리티. SearchRepository, SearchClient, 인덱스 재생성(DefaultRecreateHandler), 컬럼 집계(ColumnAggregator), 쿼리 필터 파싱과 검증(QueryFilterParser), 상속 필드 전파를 담는다.
-- 이 영역의 파일 2개 (폴더 전체 68개): DataInsightAggregatorClient.java, DataInsightMetricFilter.java
+검색 엔진 계층. SearchRepository 와 클라이언트 인터페이스, 컬럼 그리드 집계(ColumnAggregator), 쿼리 필터 파서(QueryFilterParser), 인덱스 재생성(DefaultRecreateHandler), 상속 필드 전파, 온톨로지 용어 검색을 다룬다.
+- 이 영역의 파일 2개 (폴더 전체 70개): DataInsightAggregatorClient.java, DataInsightMetricFilter.java
 - 이어진 모듈: schema:dataInsight/custom, service:search/elasticsearch/dataInsightAggregators, service:search/opensearch/dataInsightAggregator, service:search/elasticsearch
 
 ## service:search/elasticsearch

@@ -30,6 +30,7 @@
 - 쓰는 스키마 (2): schema:search/ aggregationRequest.json, searchRequest.json
 
 ## RBACConditionEvaluator.java
+- 설명: 정책 SpEL 조건을 검색 쿼리로 바꾼다. hasDomain 은 사용자 도메인 id 와 정확히 같은 domains.id 문서, 사용자 도메인 문서 자체, 도메인 없는 문서만 허용하고 하위 도메인은 펼치지 않는다. 검색 매니저(ElasticRbacQueries, applyRbacCondition)가 evaluateConditions 로 호출하며 REST 쪽 SubjectContext.hasDomains 와 규칙이 다르다.
 - 이 파일을 씀 (13): service:search/ SearchUtils.java; service:search/elasticsearch/ ElasticRbacQueries.java, ElasticSearchAggregationManager.java, ElasticSearchClient.java, ElasticSearchColumnAggregator.java, ElasticSearchDataInsightAggregatorManager.java, ElasticSearchSearchManager.java; service:search/opensearch/ OpenSearchAggregationManager.java, OpenSearchClient.java, OpenSearchColumnAggregator.java, OpenSearchDataInsightAggregatorManager.java, OpenSearchRbacQueries.java, OpenSearchSearchManager.java
 - 이 파일이 씀 (8): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:search/queries/ OMQueryBuilder.java, QueryBuilderFactory.java; service:search/security/ ConditionCollector.java; service:security/policyevaluator/ CompiledRule.java, ServiceAttributeResolver.java, SubjectContext.java
 - 쓰는 스키마 (4): schema:entity/policies/accessControl/ resourceDescriptor.json, rule.json; schema:entity/teams/ user.json; schema:type/ entityReference.json

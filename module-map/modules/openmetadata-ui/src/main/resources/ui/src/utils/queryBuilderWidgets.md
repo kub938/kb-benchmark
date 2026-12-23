@@ -38,4 +38,4 @@
 - 이 파일이 씀 (1): ui-core:components/base/input/ input.tsx
 
 ## glossaryTermQueryField.ts
-- 이 파일을 씀 (4): ui:utils/ AdvancedSearchClassBase.ts, JSONLogicSearchClassBase.ts, QueryBuilderOMConfig.tsx; ui:utils/DataContract/ DataContractUtils.ts
+- 이 파일을 씀 (4): ui:utils/ AdvancedSearchClassBase.ts, JSONLogicSearchClassBase.ts, QueryBuilderOMConfig.tsx; ui:utils/DataContract/ DataContractSemanticRuleUtils.ts

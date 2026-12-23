@@ -21,8 +21,8 @@ Fernet 키 교체 도구. FernetKeyRotation 이 SQL 테이블과 Redis 의 저�
 - 이어진 모듈: service:fernet
 
 ## service:security/session
-로그인 세션 저장. SessionService 가 세션을 만들고 갱신하고 폐기하며 JdbcSessionStore 와 RedisSessionStore 가 UserSession 을 저장한다. SessionCookieUtil 이 세션 쿠키를 읽고 쓴다.
-- 이 영역의 파일 1개 (폴더 전체 14개): RedisSessionStore.java
+로그인 세션 저장소. SessionService 가 UserSession 을 만들고 갱신하며, JdbcSessionStore 와 RedisSessionStore 가 저장하고 SessionCookieUtil 이 세션 쿠키를 다룬다.
+- 이 영역의 파일 1개 (폴더 전체 16개): RedisSessionStore.java
 - 이어진 모듈: common/src/main/java/org/openmetadata/common/utils, service:fernet/rotation, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
 
 ## service:socket

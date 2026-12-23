@@ -336,6 +336,11 @@ MySQL 2.1.2 버전의 Java 데이터 마이그레이션 진입점. Migration 클
 - 파일 1개
 - 이어진 모듈: service:migration/utils/v212, service:migration/utils, service:jdbi3/locator, service:migration/api
 
+## service:migration/mysql/v220
+MySQL 용 v220 버전 마이그레이션. Migration.runDataMigration 이 v220 데이터 마이그레이션 단계를 실행한다.
+- 파일 1개
+- 이어진 모듈: service:migration/utils, service:migration/utils/v220, service:jdbi3/locator, service:migration/api
+
 ## service:migration/postgres/v110
 PostgreSQL 용 v110 버전 마이그레이션. Migration 클래스의 runDataMigration 과 runPostDDLScripts 가 데이터 이전과 DDL 후처리를 수행한다.
 - 파일 1개
@@ -639,6 +644,11 @@ Postgres 2.1.1 버전의 Java 데이터 마이그레이션 진입점. Migration 
 Postgres 2.1.2 버전의 Java 데이터 마이그레이션 진입점. Migration 클래스의 runDataMigration 이 해당 버전 유틸리티를 호출한다.
 - 파일 1개
 - 이어진 모듈: service:migration/utils/v212, service:migration/utils, service:jdbi3/locator, service:migration/api
+
+## service:migration/postgres/v220
+Postgres 용 v220 버전 마이그레이션. Migration.runDataMigration 이 v220 데이터 마이그레이션 단계를 실행한다.
+- 파일 1개
+- 이어진 모듈: service:migration/utils, service:migration/utils/v220, service:jdbi3/locator, service:migration/api
 
 ## service:migration/utils
 마이그레이션 실행 공통 유틸리티. MigrationFile 이 SQL 파일을 읽고 SqlUnit 으로 묶고, DataMigrationStep 이 한 번만 실행하며, SearchSettingsMergeUtil 이 검색 설정을 병합한다.
@@ -945,6 +955,7 @@ Automator 의 태그·용어 추가 액션 설정을 새 형식으로 옮기는 
 ## service:migration/utils/v210
 2.1.0 마이그레이션. Conversation V2 전환, 작업 필드 경로 변환, 웹훅 비밀값 암호화, 알림 목적지 id 부여, 사용자 첫 접속 플래그, 사용자 정의 속성 참조와 서비스 FQN 복구 등을 처리한다.
 - 파일 40개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ServiceLineagePipelineHopRepairMigration.java); 이름은 그대로
 - 이어진 모듈: service:jdbi3, service:migration/mysql/v210, schema:type, service:migration/postgres/v210
 
 ## service:migration/utils/v211
@@ -957,6 +968,11 @@ Automator 의 태그·용어 추가 액션 설정을 새 형식으로 옮기는 
 - 파일 5개
 - 이어진 모듈: service:migration/postgres/v212, schema:type, service:migration/mysql/v212, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
 
+## service:migration/utils/v220
+v220 마이그레이션 유틸리티. FileColumnSearchSettingsMigration 은 검색 설정에 File 컬럼 필드를 추가하고, PersonalDateRecognizerMigration 은 날짜 인식기 태그 규칙을 교체한다.
+- 파일 2개
+- 이어진 모듈: service:jdbi3/locator, service:migration/mysql/v220, service:migration/postgres/v220, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
+
 ## service:seeding
 시스템 필수 시드 데이터 관리. EssentialSeeds가 봇과 에이전트를 등록·점검하고 SeedDataGate가 시드 실행 여부와 지문을 정하며 EssentialSeedsStatus가 상태 점검 단계를 만든다.
 - 파일 5개
@@ -965,4 +981,4 @@ Automator 의 태그·용어 추가 액션 설정을 새 형식으로 옮기는 
 ## service:util
 서버 공용 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, DescriptionSanitizer, AsyncService, EmailUtil 외에 엔티티 관계 정리, 파티션 관리, CSV 내보내기와 가져오기 메시지 모델이 있다.
 - 이 영역의 파일 1개 (폴더 전체 102개): OpenMetadataOperations.java
-- 이어진 모듈: service:jdbi3, service:util/dbtune, service:config/source, service:search
+- 이어진 모듈: service:jdbi3, service:util/dbtune, service:search, service:config/source

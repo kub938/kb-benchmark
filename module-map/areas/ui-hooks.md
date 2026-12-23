@@ -17,18 +17,23 @@ UI 공용 훅 모음. 권한·인증, 앱 모드(useAppMode), FQN, 리니지 저
 ## ui:hooks/LocationSearch
 URL 의 쿼리 문자열(location.search)을 파싱해 돌려주는 useLocationSearch 훅.
 - 파일 1개
-- 이어진 모듈: ui:hooks, ui:hooks/useCustomLocation, ui:pages/DatabaseDetailsPage, ui:pages/KnowledgeCenterFilterPage
+- 이어진 모듈: ui:components/observability/IncidentManager, ui:hooks, ui:hooks/useCustomLocation, ui:pages/DatabaseDetailsPage
 
 ## ui:hooks/common
 여러 화면에서 쓰는 범용 훅. useDebouncedValue 는 값이 멈춘 뒤에 반영하고, useReportDirty 는 편집 초안이 원본과 다른지 알려 준다.
 - 파일 2개
-- 이어진 모듈: ui:components/common/CustomPropertyTable/CustomPropertyCard/renderers, ui:components/Certification, ui:components/Glossary/hooks, ui:components/IncidentManager
+- 이어진 모듈: ui:components/common/CustomPropertyTable/CustomPropertyCard/renderers, ui:components/Certification, ui:components/DataAssets/EntityHeaderProperties, ui:components/Glossary/hooks
 
 ## ui:hooks/currentUserStore
 현재 사용자의 UI 설정을 저장하는 useCurrentUserPreferences 스토어. 최근 검색, 부팅 시 앱 모드 등을 로컬과 백엔드에 동기화한다(hydrateBackendSyncedPreferences).
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(useCurrentUserStore.ts); 이름은 그대로
 - 이어진 모듈: ui:hooks, ui:utils, ui:components/AppModeSwitcher, ui:components/Auth/AuthProviders
+
+## ui:hooks/governance/dataContract
+엔티티의 데이터 계약을 조회하는 훅. useEntityDataContract 가 계약과 실행 상태를 폴링하고 권한이 없는 경우(isContractForbidden)를 구분한다.
+- 파일 1개
+- 이어진 모듈: schema:entity/data, schema:type, ui:components/DataAssets/AssetHealthWidget, ui:components/DataAssets/DataAssetsHeader
 
 ## ui:hooks/governance/domain
 도메인과 데이터 제품의 색상·아이콘 스타일을 id 별로 불러오는 useDomainStyles.

@@ -36,7 +36,7 @@ UI 전반에서 쓰는 TypeScript 인터페이스 모음. 검색 소스 타입(s
 - 쓰는 스키마 (2): schema:entity/applications/ app.json; schema:entity/applications/marketplace/ appMarketPlaceDefinition.json
 
 ## auth.interface.ts
-- 이 파일을 씀 (2): ui:components/Auth/AuthProviders/ AuthProvider.interface.ts; ui:hooks/ useApplicationStore.ts
+- 이 파일을 씀 (3): ui:components/Auth/AuthProviders/ AuthProvider.interface.ts; ui:hooks/ useApplicationStore.ts; ui:utils/ ExtensionPointTypes.ts
 - 쓰는 스키마 (1): schema:configuration/ authenticationConfiguration.json
 
 ## codemirror.interface.ts

@@ -1,6 +1,6 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/resources/dqtests
 
-데이터 품질 REST 리소스. TestCaseResource, TestSuiteResource, TestDefinitionResource, TestCaseResultResource, TestCaseResolutionStatusResource 와 DataQualityDimensionResource 와 Mapper 를 담는다.
+데이터 품질 REST 리소스. TestCaseResource, TestSuiteResource, TestDefinitionResource, TestCaseResultResource, TestCaseResolutionStatusResource 와 DataQualityDimensionResource 와 Mapper 를 담는다. withViewableTests, mayViewTestsOf 로 사용자가 볼 수 있는 테스트만 걸러 낸다.
 
 ## DataQualityDimensionMapper.java
 - 이 파일을 씀 (1): service:resources/dqtests/ DataQualityDimensionResource.java
@@ -73,7 +73,7 @@
 - 쓰는 스키마 (4): schema:api/tests/ createTestSuite.json; schema:entity/data/ table.json; schema:tests/ testSuite.json; schema:type/ entityReference.json
 
 ## TestSuiteResource.java
-- 설명: /dataQuality/testSuites/search/list 가 q 를 받아 repository.listFromSearchWithOffset 으로 검색한다. q 는 검증 없이 전달된다. (⚠ 이 설명을 쓴 뒤 코드가 바뀜)
+- 설명: 테스트 스위트 REST. /executionSummary(deprecated)는 권한 확인 후 repository.getTestSummary 를 부르고, /dataQualityReport 는 SubjectContext 를 만들어 repository.getDataQualityReport 에 넘긴다. /dataQualityReport/batch 는 요청을 병렬 집계한다.
 - 이 파일을 씀 (1): service:jdbi3/ TestSuiteRepository.java
 - 이 파일이 씀 (23): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:jdbi3/ ListFilter.java, TestSuiteRepository.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/dqtests/ TestSuiteMapper.java; service:search/ SearchListFilter.java, SearchSortFilter.java; service:security/ AuthRequest.java, AuthorizationLogic.java, Authorizer.java, DefaultAuthorizer.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java, ResourceContextInterface.java, SubjectContext.java; service:util/ EntityUtil.java, FullyQualifiedName.java, RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
 - 쓰는 스키마 (11): schema:api/data/ restoreEntity.json; schema:api/tests/ createTestSuite.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:tests/ basic.json, dataQualityReport.json, dataQualityReportBatchRequest.json, dataQualityReportBatchResponse.json, testSuite.json; schema:type/ entityHistory.json, entityReference.json, include.json

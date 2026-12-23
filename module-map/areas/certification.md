@@ -12,4 +12,5 @@ Certification of assets.
 ## service:governance/workflows/elements/nodes/automatedTask/impl
 워크플로 자동 작업 노드 구현. SetEntityAttributeImpl, CheckEntityAttributesImpl, RollbackEntityImpl 등이 엔티티를 수정·검사하고 BatchEntities, BatchParallelism 이 배치를 병렬 처리한다.
 - 이 영역의 파일 1개 (폴더 전체 12개): SetEntityCertificationImpl.java
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(CollectMetadataImpl.java); 이름은 그대로
 - 이어진 모듈: service:governance/workflows, schema:type, service:, service:governance/workflows/elements/nodes/automatedTask

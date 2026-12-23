@@ -14,6 +14,7 @@
 ## AuditLogList.component.tsx
 - 이 파일을 씀 (2): ui:components/discovery/personal-space/Profile/tabs/access-control/ AccessControlAuditLogsPanel.tsx; ui:pages/AuditLogsPage/ AuditLogsPage.tsx
 - 이 파일이 씀 (21): ui-core:components/application/owner/ owner-chip.tsx; ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/skeleton/ skeleton.tsx; ui-core:components/base/tags/ tags.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ NoSearch.tsx; ui:components/AuditLog/ AuditLogList.interface.ts, AuditLogList.utils.ts; ui:components/common/EmptyPlaceholder/ NoDataPlaceholder.tsx, NoFilteredResultsPlaceholder.tsx, NoSearchResultsPlaceholder.tsx; ui:components/common/ProfilePicture/ ProfilePicture.tsx; ui:enums/ entity.enum.ts; ui:utils/ EntityLinkUtils.ts, EntityNameUtils.ts, Fqn.ts, RouterUtils.ts, SettingsModalLinkUtils.ts; ui:utils/Owner/ ownerConversionUtils.ts; ui:utils/date-time/ DateTimeUtils.ts
+- 쓰는 스키마 (1): schema:type/ changeEvent.json
 
 ## AuditLogList.interface.ts
 - 이 파일을 씀 (1): ui:components/AuditLog/ AuditLogList.component.tsx

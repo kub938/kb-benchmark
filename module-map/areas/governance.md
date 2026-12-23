@@ -37,6 +37,7 @@ Governance workflows, approvals, intake forms, rules.
 ## service:governance/workflows/elements/nodes/automatedTask/impl
 워크플로 자동 작업 노드 구현. SetEntityAttributeImpl, CheckEntityAttributesImpl, RollbackEntityImpl 등이 엔티티를 수정·검사하고 BatchEntities, BatchParallelism 이 배치를 병렬 처리한다.
 - 파일 12개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(CollectMetadataImpl.java); 이름은 그대로
 - 이어진 모듈: service:governance/workflows, schema:type, service:, service:governance/workflows/elements/nodes/automatedTask
 
 ## service:governance/workflows/elements/nodes/automatedTask/runApp
@@ -112,6 +113,7 @@ Flowable 실행 잠금을 푸는 SQL 매퍼. UnlockExecutionSql 과 UnlockJobSql
 ## service:governance/workflows/metadata
 메타데이터 완성도 태스크. MetadataCollectionService 가 자산과 수명주기 단계마다 하나의 Metadata Completion 태스크를 두고 비어 있는 필수 필드를 나열하며 단계가 바뀌면 정리한다.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(MetadataCollectionService.java); 새 이름: closeTasksOfDeletedAsset, isAskedFor, openTasksOf, isAbout
 - 이어진 모듈: schema:type, service:governance/workflows/elements/nodes/automatedTask/impl, service:util, service:exception
 
 ## service:governance/workflows/util
@@ -122,7 +124,7 @@ Flowable 실행 잠금을 푸는 SQL 매퍼. UnlockExecutionSql 과 UnlockJobSql
 ## service:jdbi3
 엔티티 저장소 계층. EntityRepository 와 엔티티별 Repository, CollectionDAO 와 DAO 인터페이스가 DB 조회와 저장을 맡고, 태그 적용과 컬럼, 활동 스트림, 리니지, 컨텍스트 메모리를 처리한다.
 - 이 영역의 파일 6개 (폴더 전체 211개): GovernanceDAOs.java, WorkflowDefinitionRepository.java, WorkflowDocStoreDAOs.java, WorkflowInstanceRepository.java, WorkflowInstanceStateRepository.java, WorkflowRepository.java
-- 이어진 모듈: service:governance/workflows, service:governance/approval, schema:governance/workflows, service:util
+- 이어진 모듈: service:governance/workflows, service:governance/approval, service:util, schema:governance/workflows
 
 ## service:resources/governance
 거버넌스 REST API. ChangeRequestResource 변경 요청, IntakeFormResource 인테이크 양식, WorkflowDefinitionResource 워크플로 정의, 워크플로 인스턴스와 상태 조회를 제공한다.
@@ -132,6 +134,7 @@ Flowable 실행 잠금을 푸는 SQL 매퍼. UnlockExecutionSql 과 UnlockJobSql
 ## service:rules
 엔티티 규칙(RuleEngine)을 JsonLogic 으로 평가하는 모듈. LogicOps 가 사용자 정의 연산을 더하고 RuleEngine 이 생성·수정 시 시맨틱 규칙을 검사해 RuleValidationException 을 던진다.
 - 파일 4개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(LogicOps.java); 새 이름: serverResolvedFqns
 - 이어진 모듈: schema:type, service:jdbi3, common/src/main/java/org/openmetadata/common/utils, service:
 
 ## service:util

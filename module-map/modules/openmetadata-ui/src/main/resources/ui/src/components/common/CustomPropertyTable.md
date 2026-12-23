@@ -13,10 +13,10 @@
 - 쓰는 스키마 (1): schema:entity/ type.json
 
 ## useCustomPropertyValueSave.interface.ts
-- 이 파일을 씀 (1): ui:components/common/CustomPropertyTable/ useCustomPropertyValueSave.ts
+- 이 파일을 씀 (3): ui:components/DataAssets/DataAssetsHeader/ DataAssetsHeader.component.tsx; ui:components/DataAssets/EntityHeaderProperties/ useHeaderCustomProperties.tsx; ui:components/common/CustomPropertyTable/ useCustomPropertyValueSave.ts
 - 쓰는 스키마 (1): schema:entity/ type.json
 
 ## useCustomPropertyValueSave.ts
-- 이 파일을 씀 (1): ui:components/common/CustomPropertyTable/ CustomPropertyTable.tsx
+- 이 파일을 씀 (2): ui:components/DataAssets/EntityHeaderProperties/ useHeaderCustomProperties.tsx; ui:components/common/CustomPropertyTable/ CustomPropertyTable.tsx
 - 이 파일이 씀 (3): ui:components/Customization/GenericProvider/ GenericContext.ts; ui:components/common/CustomPropertyTable/ useCustomPropertyValueSave.interface.ts; ui:utils/ CustomProperty.utils.ts
 - 쓰는 스키마 (1): schema:type/ customProperty.json

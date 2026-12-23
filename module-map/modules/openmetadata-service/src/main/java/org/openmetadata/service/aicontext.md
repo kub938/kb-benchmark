@@ -1,10 +1,10 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/aicontext
 
-AI 에이전트용 컨텍스트 생성. AIContextBuilder 가 자산의 용어와 지식을 모으고, AIContextFinder 가 질문으로 검색하며, 페르소나 컨텍스트의 캐시와 마크다운 렌더링을 담당한다.
+데이터 자산과 Persona 의 AI Context 를 조립해 마크다운으로 렌더링한다. AIContextBuilder, AIContextFinder, PersonaContextBuilder, PersonaContextCache 가 용어집·아티클·지표 지식과 권한 필터를 다룬다.
 
 ## AIContextBuilder.java
 - 이 파일을 씀 (12): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ GetConceptContextTool.java, GetEntityTool.java; service:aicontext/ AIContextFinder.java, AIContextFinderAccess.java, AIContextMarkdown.java, AttachedKnowledgeBatch.java, ConceptContextBuilder.java, ConceptContextCatalog.java, PersonaContextBuilder.java, PersonaContextVisibility.java; service:resources/ EntityResource.java; service:search/indexes/ AIContextIndex.java
-- 이 파일이 씀 (21): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:aicontext/ AIContextMarkdown.java, ConceptContextBuilder.java, ConceptContextCatalog.java, PromptText.java; service:jdbi3/ TableRepository.java, EntityRepository.java; service:lineage/ LineagePermissionFilter.java; service:resources/context/ ContextMemoryVisibility.java; service:search/ SearchRepository.java; service:search/vector/ PageBodyTextContributor.java, VectorIndexService.java; service:security/ AuthorizationException.java, Authorizer.java, DefaultAuthorizer.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java, SubjectContext.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (24): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:aicontext/ AIContextMarkdown.java, ConceptContextBuilder.java, ConceptContextCatalog.java, MetricContextBudget.java, PromptText.java; service:jdbi3/ MetricRepository.java, TableRepository.java, EntityRepository.java; service:lineage/ LineagePermissionFilter.java; service:resources/context/ ContextMemoryVisibility.java; service:search/ SearchRepository.java; service:search/vector/ PageBodyTextContributor.java, VectorIndexService.java; service:security/ AuthorizationException.java, Authorizer.java, DefaultAuthorizer.java, ViewPermissionFilter.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java, SubjectContext.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (17): schema:api/data/ createMetric.json; schema:entity/context/ contextMemory.json, contextMemoryStatus.json; schema:entity/data/ glossaryTerm.json, metric.json, page.json, table.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:tests/ basic.json, testSuite.json; schema:type/ aiContext.json, entityLineage.json, entityReference.json, entityRelationship.json, include.json, status.json, tagLabel.json
 
 ## AIContextFinder.java
@@ -48,6 +48,9 @@ AI 에이전트용 컨텍스트 생성. AIContextBuilder 가 자산의 용어와
 ## MetricColumnResolver.java
 - 이 파일을 씀 (1): service:aicontext/ ConceptContextBuilder.java
 - 이 파일이 씀 (4): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:aicontext/ ConceptContextBuilder.java; service:util/ FullyQualifiedName.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java
+
+## MetricContextBudget.java
+- 이 파일을 씀 (1): service:aicontext/ AIContextBuilder.java
 
 ## PersonaContextAccess.java
 - 이 파일을 씀 (3): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ GetPersonaContextTool.java, PersonaSearchScope.java; service:resources/teams/ PersonaResource.java

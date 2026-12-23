@@ -96,6 +96,7 @@ CostAnalysisWorkflow. 데이터베이스 서비스의 테이블 비용 분석 �
 ## service:apps/bundles/insights/workflows/dataAssets
 Data Insights 자산 스냅샷 워크플로. DataAssetsWorkflow 가 엔티티 버전별 일별 스냅샷을 만들고, TestCaseSnapshotStore 가 테스트 케이스 커버리지를 인덱스에 저장한다.
 - 파일 4개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(TestCaseSnapshotStore.java); 새 이름: deleteOnce
 - 이어진 모듈: service:apps/bundles/insights/workflows/dataAssets/processors, service:workflows/interfaces, service:, service:apps/bundles/insights
 
 ## service:apps/bundles/insights/workflows/dataAssets/processors

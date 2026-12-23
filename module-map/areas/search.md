@@ -70,8 +70,8 @@ Anthropic, OpenAI, Bedrock, Google Gemini 에 대한 LLM 채팅 완성 클라이
 - 이어진 모듈: common/src/main/java/org/openmetadata/common/utils, service:, service:resources, service:search
 
 ## service:search
-검색 계층의 공통 인터페이스와 유틸리티. SearchRepository, SearchClient, 인덱스 재생성(DefaultRecreateHandler), 컬럼 집계(ColumnAggregator), 쿼리 필터 파싱과 검증(QueryFilterParser), 상속 필드 전파를 담는다.
-- 파일 68개
+검색 엔진 계층. SearchRepository 와 클라이언트 인터페이스, 컬럼 그리드 집계(ColumnAggregator), 쿼리 필터 파서(QueryFilterParser), 인덱스 재생성(DefaultRecreateHandler), 상속 필드 전파, 온톨로지 용어 검색을 다룬다.
+- 파일 70개
 - 이어진 모듈: service:jdbi3, service:search/indexes, service:search/elasticsearch, service:search/opensearch
 
 ## service:search/capability
@@ -107,7 +107,7 @@ Elasticsearch 타입드 쿼리 빌더. ElasticQueryBuilder 와 ElasticQueryBuild
 ## service:search/indexes
 엔티티를 검색 문서로 바꾸는 인덱스 클래스 모음. TableIndex, DashboardIndex, GlossaryTermIndex 등이 buildSearchIndexDocInternal 로 문서를 만들고 LineageIndex, DocBuildContext, AIContextIndex 가 공통 필드를 더한다.
 - 파일 82개
-- 이어진 모듈: service:search, service:, schema:entity/data, schema:type
+- 이어진 모듈: service:search, service:, schema:type, schema:entity/data
 
 ## service:search/lineage
 검색 기반 리니지 그래프 빌더. AbstractLineageGraphBuilder 와 Small, Medium, Large, StreamingGraphStrategy 가 그래프 크기별로 조회하고 GuavaLineageGraphCache 와 권한, 도메인 필터(SearchLineagePermissionFilter, LineageDomainFilter)가 결과를 다듬는다.

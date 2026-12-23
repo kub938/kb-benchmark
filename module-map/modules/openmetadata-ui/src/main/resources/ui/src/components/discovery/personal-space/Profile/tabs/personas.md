@@ -8,7 +8,7 @@
 
 ## PersonaCustomizeGrid.tsx
 - 이 파일을 씀 (1): ui:components/discovery/personal-space/Profile/tabs/personas/ PersonaDetail.tsx
-- 이 파일이 씀 (6): ui-core:components/base/box/ box.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/foundations/ typography.tsx; ui:components/discovery/personal-space/Profile/components/ LandingIcon.constants.ts; ui:components/discovery/personal-space/Profile/tabs/personas/ personaCategoryIcons.ts; ui:utils/Persona/ PersonaUtils.ts
+- 이 파일이 씀 (6): ui-core:components/base/box/ box.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/foundations/ typography.tsx; ui:components/discovery/personal-space/Profile/tabs/personas/ personaCategoryIcons.ts; ui:constants/ LandingIcon.constants.ts; ui:utils/Persona/ PersonaUtils.ts
 
 ## PersonaDetail.tsx
 - 이 파일을 씀 (1): ui:components/discovery/personal-space/Profile/tabs/personas/ PersonasPanel.tsx
