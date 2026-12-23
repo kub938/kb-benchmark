@@ -4,9 +4,11 @@ name: Explain Issue
 # issue-explainer.yml(운영)과 test.yml(테스트)이 함께 쓴다. 테스트가 운영과 달라지지 않게 단계는 여기서만 고친다.
 #  1) 분석할 코드를 받는다
 #  2) 이슈 내용과 스킬을 준비한다. kb 를 켜면 받은 코드로 관계 KB(.kb/)도 만든다
+#     map_ref 를 주면 모듈 관계도를 현재 코드로 갱신하고, Claude가 원인 모듈을 고른 뒤 이어진 파일을 후보로 펼친다
 #  3) Claude가 이슈와 해결에 필요한 모듈 관계를 분석해 설명 HTML을 만든다
 #  4) HTML에 투표·의견 패널을 넣고 예측 파일 목록을 구글 시트로 보낸다
 #  5) 문서 브랜치에 올리고(GitHub Pages) 이슈에 링크와 요약을 댓글로 단다
+#  6) map_save 를 켜면 이번에 읽은 파일의 설명을 관계도에 저장한다. 다음 이슈가 이어서 쓴다
 
 on:
   workflow_call:
@@ -36,6 +38,22 @@ on:
         description: "분석 전에 정적 분석 KB를 만들어 Claude에게 준다"
         type: boolean
         default: false
+      map_ref:
+        description: "모듈 관계도 브랜치. 비우면 관계도를 쓰지 않는다"
+        type: string
+        default: ""
+      map_save:
+        description: "분석하며 알게 된 설명을 관계도 브랜치에 저장한다"
+        type: boolean
+        default: false
+      map_after:
+        description: "저장된 마지막 단계가 이 이름이어야 시작한다 (차례로 쌓는 테스트에서 순서 확인)"
+        type: string
+        default: ""
+      map_name:
+        description: "관계도에 남길 이번 단계의 이름"
+        type: string
+        default: ""
       artifact:
         description: "채점용 파일을 올릴 이름. 비우면 올리지 않음"
         type: string
@@ -44,7 +62,7 @@ on:
 jobs:
   explain:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     permissions:
       contents: write
       issues: write
@@ -96,6 +114,54 @@ jobs:
           python3 "$TOOL/kb/build_kb.py" . .kb | tee "$RUNNER_TEMP/kb.json"
           cp "$TOOL/kb/GUIDE.md" .kb/GUIDE.md
 
+      # ---- 모듈 관계도 (map_ref 를 줄 때만) ----
+      - name: Java 호출 분석
+        if: inputs.map_ref != ''
+        run: bash "$TOOL/kb/code_calls.sh" "$TOOL/kb/module_map.py" "$RUNNER_TEMP/calls.json"
+
+      - name: 관계도 갱신
+        if: inputs.map_ref != ''
+        env:
+          MAP_REF: ${{ inputs.map_ref }}
+          MAP_AFTER: ${{ inputs.map_after }}
+        run: |
+          set -o pipefail
+          git clone -q --depth 1 --branch "$MAP_REF" "https://github.com/${GITHUB_REPOSITORY}.git" "$RUNNER_TEMP/map-repo"
+          MAP="$RUNNER_TEMP/map-repo/module-map"
+          LAST="$(jq -r 'last // ""' "$MAP/applied.json" 2>/dev/null || true)"
+          if [ -n "$MAP_AFTER" ] && [ "$LAST" != "$MAP_AFTER" ]; then echo "::error::관계도가 '$MAP_AFTER' 다음 상태가 아님 (마지막: '$LAST')"; exit 1; fi
+          # Claude 가 볼 관계도에는 원본 자료(graph.json, notes.json)를 넣지 않는다
+          CALLS="$RUNNER_TEMP/calls.json" python3 "$TOOL/kb/module_map.py" refresh . "$MAP" | tee "$RUNNER_TEMP/map.json"
+          mkdir -p .map
+          cp -R "$MAP/AREAS.md" "$MAP/areas" "$MAP/modules" .map/
+          cp "$TOOL/kb/MODULE_PROMPT.md" .map/
+          printf '*\n' > .map/.gitignore
+
+      - name: Claude 원인 모듈 고르기
+        id: pick
+        if: inputs.map_ref != ''
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: .map/MODULE_PROMPT.md 를 읽고 공통 규칙과 2번을 따라 이슈 #${{ env.ISSUE_NUMBER }} 의 원인 모듈을 골라 .issue/pick.json 에 쓰세요. 분석과 문서 작성은 하지 않습니다.
+          claude_args: |
+            --model claude-sonnet-5-5
+            --permission-mode default
+            --allowedTools "Read,Write,Edit"
+            --disallowedTools "WebFetch,WebSearch,Bash,Monitor"
+
+      - name: 이어진 파일 펼치기
+        if: inputs.map_ref != ''
+        env:
+          PICK_LOG: ${{ steps.pick.outputs.execution_file }}
+        run: |
+          # 다음 Claude 단계가 같은 파일에 기록을 덮어쓰므로 옮겨 둔다
+          cp "$PICK_LOG" "$RUNNER_TEMP/pick-transcript.json"
+          CALLS="$RUNNER_TEMP/calls.json" python3 "$TOOL/kb/module_map.py" expand . "$RUNNER_TEMP/map-repo/module-map" .issue/pick.json .issue/candidates.md | tee "$RUNNER_TEMP/expand.json"
+          mv .issue/expand.json "$RUNNER_TEMP/candidates.json"
+          if [ "$(jq .picked_modules "$RUNNER_TEMP/expand.json")" = 0 ]; then echo "::error::고른 모듈이 없음"; exit 1; fi
+
       - name: Claude 분석
         id: claude
         # 전후 비교가 깨지지 않게 버전과 모델을 고정한다. 이 커밋은 Claude Code 2.1.345 를 설치한다.
@@ -111,6 +177,7 @@ jobs:
             - 분석할 코드: 현재 폴더 (${{ env.CODE_REPO }})
             - 코드 링크 기준: https://github.com/${{ env.CODE_REPO }}/blob/${{ steps.prep.outputs.sha }}
             ${{ inputs.kb && '- 코드 관계 KB: 분석을 시작하기 전에 .kb/GUIDE.md 를 읽고 그대로 활용하세요' || '' }}
+            ${{ inputs.map_ref != '' && '- 모듈 관계도: 분석을 시작하기 전에 .map/MODULE_PROMPT.md 의 공통 규칙과 3번을 읽고 그대로 따르세요' || '' }}
           # 액션의 기본값인 auto 모드는 목록에 없는 도구도 승인할 수 있어 default 로 고정한다.
           # 셸과 웹은 도구 목록에서 아예 뺀다. 원본 저장소의 수정 내용을 찾아보지 못하고, 막힌 명령을 시도하다 실패하지도 않는다.
           claude_args: |
@@ -180,6 +247,22 @@ jobs:
           } >> "$OUT"
           gh issue comment "$ISSUE_NUMBER" --body-file "$OUT"
 
+      - name: 관계도에 저장
+        if: inputs.map_ref != '' && inputs.map_save
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRANSCRIPT: ${{ steps.claude.outputs.execution_file }}
+          MAP_REF: ${{ inputs.map_ref }}
+          BY: ${{ inputs.map_name || format('issue-{0}', inputs.issue_number) }}
+        run: |
+          set -o pipefail
+          MAP="$RUNNER_TEMP/map-repo/module-map"
+          python3 "$TOOL/kb/module_map.py" merge . "$MAP" .issue "$RUNNER_TEMP/pick-transcript.json" "$TRANSCRIPT" | tee "$RUNNER_TEMP/merge.json"
+          CALLS="$RUNNER_TEMP/calls.json" python3 "$TOOL/kb/module_map.py" refresh . "$MAP"
+          jq --arg by "$BY" '. + [$by]' <(cat "$MAP/applied.json" 2>/dev/null || echo '[]') > "$RUNNER_TEMP/applied.json"
+          cp "$RUNNER_TEMP/applied.json" "$MAP/applied.json"
+          bash "$TOOL/kb/push_map.sh" "$MAP" "$MAP_REF" "map: $BY 분석 내용 추가"
+
       # 테스트에서만: 채점에 쓸 파일을 남긴다. 중간에 실패해도 남겨서 실패로 기록한다
       - name: 채점용 파일 모으기
         if: always() && inputs.artifact != ''
@@ -192,6 +275,8 @@ jobs:
           cp .issue/manifest.json "$R/" 2>/dev/null || true
           cp "docs/issues/${ISSUE_NUMBER}"-*.html "$R/doc.html" 2>/dev/null || true
           if [ -n "$TRANSCRIPT" ]; then cp "$TRANSCRIPT" "$R/transcript.json"; fi
+          for f in pick-transcript map expand candidates merge; do cp "$RUNNER_TEMP/$f.json" "$R/" 2>/dev/null || true; done
+          cp .issue/pick.json .issue/notes.json .issue/candidates.md "$R/" 2>/dev/null || true
           if [ ! -s "$RUNNER_TEMP/kb.json" ]; then echo '{}' > "$RUNNER_TEMP/kb.json"; fi
           jq --arg name "$NAME" --arg issue "$ISSUE_NUMBER" --arg sha "$CODE_SHA" '{name: $name, issue: $issue, code_sha: $sha} + .' "$RUNNER_TEMP/kb.json" > "$R/meta.json"
 
