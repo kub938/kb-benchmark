@@ -1,0 +1,71 @@
+{
+ "케이스": "c7",
+ "회차": 2,
+ "성공": true,
+ "name": "result-map-c7-r2",
+ "issue": "13",
+ "code_sha": "44b189c37e79a76063ed4239d0e82ce2b03fea4b",
+ "토큰": 1426394,
+ "토큰 구성": {
+  "inputTokens": 1447,
+  "cacheCreationInputTokens": 66456,
+  "cacheReadInputTokens": 766860,
+  "outputTokens": 20823
+ },
+ "비용(달러)": 0.8051,
+ "시간(초)": 159.7,
+ "도구 호출 수": 55,
+ "도구별": {
+  "Read": 16,
+  "Grep": 12,
+  "Write": 4
+ },
+ "KB 사용 횟수": 0,
+ "막힌 도구": [],
+ "모델": "claude-sonnet-5-5",
+ "버전": "2.1.345",
+ "정상 종료": true,
+ "고른 모듈": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/rules",
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3",
+  "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetsSelectionModal",
+  "openmetadata-service/src/main/java/org/openmetadata/service/resources/domains",
+  "openmetadata-ui/src/main/resources/ui/src/context/RuleEnforcementProvider",
+  "openmetadata-ui/src/main/resources/ui/src/utils",
+  "openmetadata-ui/src/main/resources/ui/src/components/DataProducts/DataProductsDetailsPage",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search",
+  "openmetadata-ui/src/main/resources/ui/src/rest",
+  "openmetadata-service/src/main/java/org/openmetadata/service/mapper"
+ ],
+ "고른 모듈의 정답": 5,
+ "후보의 정답": 5,
+ "읽은 정답": 3,
+ "후보 수": 837,
+ "설명 붙은 후보": 8,
+ "새 파일 설명": 4,
+ "고친 파일 설명": 1,
+ "버린 파일 설명": 0,
+ "고친 모듈 설명": 0,
+ "그대로 둔 모듈 설명": 211,
+ "고르기 토큰": 570808,
+ "고르기 비용(달러)": 0.2544,
+ "고르기 시간(초)": 33.9,
+ "고르기 도구 호출 수": 23,
+ "관계도 준비(초)": 5.6,
+ "KB 생성(초)": "",
+ "정답 파일 수": 6,
+ "예측 파일 수": 4,
+ "적중 파일 수": 3,
+ "정답 적중률": 0.5,
+ "예측 적중률": 0.75,
+ "상위3 적중": 3,
+ "모듈 적중률": 0.6,
+ "놓친 파일": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/DomainRepository.java",
+  "openmetadata-ui/src/main/resources/ui/src/interface/queryFilter.interface.ts",
+  "openmetadata-ui/src/main/resources/ui/src/rest/dataProductAPI.ts"
+ ],
+ "정답 외 예측": [
+  "openmetadata-ui/src/main/resources/ui/src/components/DataProducts/DataProductsDetailsPage/DataProductsDetailsPage.component.tsx"
+ ]
+}
