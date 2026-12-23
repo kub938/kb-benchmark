@@ -1,6 +1,6 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/resources/dqtests
 
-데이터 품질 REST 리소스. TestCaseResource, TestSuiteResource, TestDefinitionResource, TestCaseResultResource, TestCaseResolutionStatusResource 와 DataQualityDimensionResource 와 Mapper 를 담는다.
+데이터 품질 REST 리소스. TestCaseResource, TestSuiteResource, TestDefinitionResource, TestCaseResultResource, TestCaseResolutionStatusResource 와 DataQualityDimensionResource, Mapper 를 담고, withViewableTests, mayViewTestsOf 로 조회 가능한 테스트를 가려낸다.
 
 ## DataQualityDimensionMapper.java
 - 이 파일을 씀 (1): service:resources/dqtests/ DataQualityDimensionResource.java

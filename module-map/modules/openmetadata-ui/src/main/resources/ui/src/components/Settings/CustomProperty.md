@@ -23,6 +23,6 @@
 - 쓰는 스키마 (1): schema:type/ customProperty.json
 
 ## CustomPropertyTable.utils.ts
-- 이 파일을 씀 (1): ui:components/Settings/CustomProperty/ CustomPropertiesListTable.tsx
+- 이 파일을 씀 (3): ui:components/DataAssets/EntityHeaderProperties/ CustomizeEntityHeaderPanel.tsx, useHeaderCustomProperties.tsx; ui:components/Settings/CustomProperty/ CustomPropertiesListTable.tsx
 - 이 파일이 씀 (4): ui:components/Settings/CustomProperty/ CustomPropertyTable.interface.ts; ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyCard.constants.ts, CustomPropertyCard.utils.ts; ui:utils/ EntityNameUtils.ts
 - 쓰는 스키마 (1): schema:type/ customProperty.json

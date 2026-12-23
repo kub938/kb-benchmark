@@ -29,6 +29,7 @@
 ## ui:components/AuditLog
 감사 로그(AuditLog) 화면. AuditLogList 가 변경 이력을 필드별 이전, 이후 값으로 그리고 AuditLogFilters 가 이벤트 유형과 사용자 필터를 제공하며 AuditLogList.utils 가 변경 값을 파싱한다.
 - 파일 5개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AuditLogFilters.component.tsx, AuditLogList.component.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:types, ui:components/common/EmptyPlaceholder, ui:enums
 
 ## ui:components/Customization/CustomizeTabWidget
@@ -398,6 +399,7 @@ KPI 진행 위젯(KpiProgressWidget). 거버넌스 목표와 진행 속도, 기�
 ## ui:components/Settings/Applications/AppLogo
 애플리케이션 로고를 그리는 AppLogo 컴포넌트. 앱 카드와 상세 화면에서 쓰인다.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AppLogo.component.tsx); 이름은 그대로
 - 이어진 모듈: ui:components/Settings/Applications/AppDetails, ui:components/Settings/Applications/AppInstallVerifyCard, ui:components/Settings/Applications/ApplicationCard, ui:components/Settings/Applications/MarketPlaceAppDetails
 
 ## ui:components/Settings/Applications/AppLogsViewer
@@ -786,6 +788,7 @@ AI 모드의 사용자 메뉴 AIUserMenu. 전환 가능한 페르소나(getUserP
 ## ui:components/discovery/personal-space/InboxPage/components
 Inbox 화면 컴포넌트. ActivityFeedItem, ActivityToolbar, 태스크 목록 항목과 툴바, TaskDetailPanel, TaskActionCommentModal, TaskTransitionFormModal, TaskTitle 등을 그린다.
 - 파일 31개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(TaskTransitionFormModal.tsx); 이름은 그대로
 - 이어진 모듈: ui-core:icons, ui:components/discovery/personal-space/InboxPage, ui:utils, ui-core:components/base/box
 
 ## ui:components/discovery/personal-space/InboxPage/tabs
@@ -821,13 +824,13 @@ Inbox 화면 컴포넌트. ActivityFeedItem, ActivityToolbar, 태스크 목록 �
 ## ui:components/discovery/personal-space/Profile
 개인 공간 프로필 페이지. ProfilePage 와 사이드 내비(profileNavConfig), OwnProfile 내 프로필, OtherUserProfile, ProfileDetailsPanel, 비밀번호 변경 가능 판별을 다룬다.
 - 파일 9개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(ProfileDetailsPanel.tsx, ProfilePage.tsx, profileNavConfig.tsx); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(ProfileDetailsPanel.tsx, ProfileDetailsPanel.utils.ts, ProfilePage.tsx, profileNavConfig.tsx); 새 이름: getApplicableSecurityRows
 - 이어진 모듈: ui-core:icons, ui:components/discovery/personal-space/Profile/tabs/members, ui:components/discovery/personal-space/Profile/components, ui:hooks
 
 ## ui:components/discovery/personal-space/Profile/components
-개인 프로필 설정 페이지의 행 컴포넌트. 페르소나·팀·역할·도메인 행, 비밀번호 변경과 강도(PasswordStrength), 액세스 토큰, 미저장 변경 안내를 다룬다.
-- 파일 20개
-- 이어진 모듈: ui:utils, schema:entity/teams, ui:components/discovery/personal-space/Profile/tabs/platform-settings, ui-core:components/foundations
+개인 공간 프로필 설정 화면의 구성 요소. 액세스 토큰, 비밀번호 변경과 강도 표시, 페르소나, 팀, 역할, 도메인, 설명 행과 SettingsSection 을 제공한다.
+- 파일 19개
+- 이어진 모듈: ui:utils, schema:entity/teams, ui-core:components/foundations, ui:components/discovery/personal-space/Profile/tabs/platform-settings
 
 ## ui:components/discovery/personal-space/Profile/customProperties
 사용자 프로필의 커스텀 속성 목록. CustomPropertiesList, CustomPropertyRow, UserCustomPropertiesList 가 사용자 접근 권한에 따라 속성을 보여 준다.
@@ -875,7 +878,7 @@ Inbox 화면 컴포넌트. ActivityFeedItem, ActivityToolbar, 태스크 목록 �
 프로필 설정의 멤버(Members) 탭. 사용자와 팀 목록·상세, 사용자 생성과 CSV 가져오기, 온라인 사용자, 팀 계층 드래그, 사용자 상세 접근 권한과 헤더 훅을 다룬다.
 - 파일 31개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 23개 바뀜(Members.constants.ts, Members.types.ts, Members.utils.ts, MembersAddTeamForm.tsx, MembersAssetsTab.tsx, MembersCreateUserForm.tsx 외 17개); 새 이름: TEAMS_TABLE_SCROLL, TEAMS_PAGE_SIZE_OPTIONS
-- 이어진 모듈: ui:utils, ui-core:icons, ui-core:components/base/buttons, ui:constants
+- 이어진 모듈: ui:utils, ui-core:icons, ui:constants, ui-core:components/base/buttons
 
 ## ui:components/discovery/personal-space/Profile/tabs/notification
 프로필 모달의 Notification 탭. 알림 규칙 목록·상세·폼, 대상(destination) 설정, 필터 편집기, 최근 이벤트, 진단 정보와 알림 섹션 구성을 맡는다.
@@ -904,6 +907,7 @@ Permissions 탭의 섹션 컴포넌트. MembershipSection, DirectRolesSection, T
 ## ui:components/discovery/personal-space/Profile/tabs/platform-settings
 플랫폼 설정 페이지. 이메일, 로그인, 테마, 로고, 시간 형식, 프로파일러, 데이터 품질 차원, 리니지, 테이블 스키마, 학습 리소스, 헬스 체크 설정의 조회 화면과 편집 폼을 담는다.
 - 파일 48개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(PlatformSettingsLanding.tsx); 이름은 그대로
 - 이어진 모듈: ui-core:icons, ui:utils, ui:rest, ui-core:components/base/box
 
 ## ui:components/discovery/personal-space/Profile/tabs/platform-settings/search

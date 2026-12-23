@@ -7,7 +7,8 @@
 ## ui:components/WorkflowDefinitions/WorkflowBuilder
 워크플로 정의 빌더 캔버스. WorkflowCanvas, CustomNodes(시작·종료·자동·사용자 태스크 노드), 노드 설정 사이드바, 연결 조건 모달, 실행 이력, 헤더와 컨트롤을 구성한다.
 - 파일 13개
-- 이어진 모듈: ui:utils, ui-core:icons, ui-core:components/foundations, ui:interface
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(WorkflowHeader.tsx); 이름은 그대로
+- 이어진 모듈: ui-core:icons, ui:utils, ui-core:components/foundations, ui:interface
 
 ## ui:components/WorkflowDefinitions/WorkflowBuilder/common
 워크플로우 빌더 폼에서 공통으로 쓰는 FormField 와 InfoLabel 컴포넌트.

@@ -7,6 +7,7 @@
 ## ui:components/APIEndpoint/APIEndpointDetails
 API 엔드포인트 상세 화면. APIEndpointDetails 컴포넌트와 APIEndpointDetailsProps 타입을 담는다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(APIEndpointDetails.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:hooks, schema:entity/data, ui-core:icons
 
 ## ui:components/APIEndpoint/APIEndpointSchema
@@ -22,6 +23,7 @@ API 엔드포인트의 버전 기록 화면. APIEndpointVersion 컴포넌트가 
 ## ui:components/Chart/ChartDetails
 차트(Chart) 엔티티 상세 화면을 그리는 ChartDetails 컴포넌트와 ChartDetailsProps 타입.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ChartDetails.component.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:enums, ui:hooks, schema:entity/data
 
 ## ui:components/Chart/ChartVersion
@@ -57,6 +59,7 @@ API 엔드포인트의 버전 기록 화면. APIEndpointVersion 컴포넌트가 
 ## ui:components/Dashboard/DashboardDetails
 대시보드 엔티티의 상세 화면 DashboardDetails. ChartType 과 ChartsPermissions 로 차트와 권한을 다룬다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DashboardDetails.component.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, schema:entity/data, ui:enums, ui:hooks
 
 ## ui:components/Dashboard/DashboardVersion
@@ -72,6 +75,7 @@ API 엔드포인트의 버전 기록 화면. APIEndpointVersion 컴포넌트가 
 ## ui:components/Dashboard/DataModel/DataModels
 대시보드 데이터 모델의 상세 화면 DataModelDetails 와 데이터 모델 목록을 표로 보여 주는 DataModelsTable.
 - 파일 3개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DataModelDetails.component.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui-core:icons, ui:constants, ui:enums
 
 ## ui:components/Dashboard/DataModel/DataModels/ModelTab
@@ -92,7 +96,8 @@ API 엔드포인트의 버전 기록 화면. APIEndpointVersion 컴포넌트가 
 ## ui:components/DataAssets/AssetHealthWidget
 자산 상세의 건강 상태 위젯 AssetHealthWidget. useAssetHealth 와 utils 가 파이프라인, 데이터 품질, 관측성, 계약 상태 행과 헤더를 만든다.
 - 파일 6개
-- 이어진 모듈: ui-core:icons, schema:entity/data, ui:rest, schema:entity/services/ingestionPipelines
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(useAssetHealth.ts); 이름은 그대로
+- 이어진 모듈: ui-core:icons, schema:entity/data, schema:entity/services/ingestionPipelines, ui:enums
 
 ## ui:components/DataAssets/AssetsSelectionModal
 자산을 골라 다른 엔티티에 연결하는 AssetSelectionModal 과 AssetSelectionDrawer. useAssetSelectionState 가 선택 상태를 관리하고 Footer 가 확인 동작을 맡는다.
@@ -122,6 +127,7 @@ API 엔드포인트의 버전 기록 화면. APIEndpointVersion 컴포넌트가 
 ## ui:components/DataAssets/DataAssetsHeader
 데이터 자산 상세 페이지 상단의 DataAssetsHeader. 자산 이름, 소유자, 도메인, 팔로우(FollowStarIcon), 통계 항목(StatItem)을 보여 주고 자산 유형별 타입을 정의한다.
 - 파일 7개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(DataAssetsHeader.component.tsx, DataAssetsHeader.interface.ts); 이름은 그대로
 - 이어진 모듈: schema:entity/data, ui:utils, ui-core:icons, schema:entity/services
 
 ## ui:components/DataAssets/DataAssetsVersionHeader
@@ -133,6 +139,11 @@ API 엔드포인트의 버전 기록 화면. APIEndpointVersion 컴포넌트가 
 도메인에 자산을 옮길 때 사전 실행 결과를 보여 주는 DomainAssetDryRunModal.
 - 파일 2개
 - 이어진 모듈: schema:type, ui:utils, ui-core:components/application/modals, ui-core:components/base/alert
+
+## ui:components/DataAssets/EntityHeaderProperties
+엔티티 상세 헤더에 표시할 커스텀 속성 UI. EntityHeaderProperties, CustomizeEntityHeaderPanel, HeaderCustomPropertyEditor 와 useHeaderCustomProperties 훅이 고정할 속성을 고르고 편집한다.
+- 파일 6개
+- 이어진 모듈: ui-core:icons, ui:utils, ui-core:components/base/buttons, ui:components/DataAssets/DataAssetsHeader
 
 ## ui:components/DataAssets/ReviewerLabelV2
 엔티티의 리뷰어를 표시하고 바꾸는 ReviewerLabelV2 컴포넌트.
@@ -237,6 +248,7 @@ API 엔드포인트의 버전 기록 화면. APIEndpointVersion 컴포넌트가 
 ## ui:components/Database/Profiler/TableProfiler/QualityTab
 테이블 프로파일러의 데이터 품질 탭. QualityTab 이 테이블에 걸린 테스트 케이스 목록과 결과를 보여준다.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(QualityTab.component.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui-core:icons, ui:constants, ui:enums
 
 ## ui:components/Database/Profiler/TableProfiler/TableProfilerChart
@@ -262,7 +274,8 @@ API 엔드포인트의 버전 기록 화면. APIEndpointVersion 컴포넌트가 
 ## ui:components/Database/RetentionPeriod
 데이터베이스 엔티티의 보존 기간(Retention Period)을 보여주고 수정하는 컴포넌트. RetentionPeriodProps 를 받는다.
 - 파일 2개
-- 이어진 모듈: ui-core:components/base/buttons, ui-core:components/application/modals, ui-core:components/base/alert, ui-core:components/base/input
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(RetentionPeriod.component.tsx, RetentionPeriod.interface.ts); 새 이름: isValidRetentionPeriod, formatRetentionPeriod
+- 이어진 모듈: ui-core:components/application/modals, ui-core:components/base/alert, ui-core:components/base/buttons, ui-core:components/base/input
 
 ## ui:components/Database/SampleDataTable
 테이블 샘플 데이터를 표로 보여주는 모듈. SampleDataTable 컴포넌트와 RowData 셀, CSV 내보내기용 buildSampleDataCSVContent 를 가진다.
@@ -277,7 +290,7 @@ API 엔드포인트의 버전 기록 화면. APIEndpointVersion 컴포넌트가 
 ## ui:components/Database/SchemaEditor
 SQL 등 스키마와 코드를 보여주고 편집하는 에디터. SchemaEditor 가 CodeEditor 를 감싸며 Mode 와 SchemaEditorProps 를 쓴다.
 - 파일 3개
-- 이어진 모듈: ui:interface, ui:components/Modals/SchemaModal, ui:components/common/CopyButton, ui:constants
+- 이어진 모듈: ui:interface, ui:components/Modals/SchemaModal, ui:components/common/CopyButton, ui:components/common/CustomPropertyTable/CustomPropertyCard/renderers
 
 ## ui:components/Database/SchemaTable
 테이블 스키마 탭의 SchemaTable. 컬럼 목록을 표로 그리고 설명과 태그 수정, 컬럼 커스텀 속성 셀(ColumnCustomPropertyCell)을 제공한다.
@@ -337,6 +350,7 @@ SQL 등 스키마와 코드를 보여주고 편집하는 에디터. SchemaEditor
 ## ui:components/DriveService/Directory
 드라이브 서비스의 디렉터리 상세 화면. DirectoryDetails 가 DirectoryDetailsProps 로 디렉터리 정보와 탭을 보여준다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DirectoryDetails.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:hooks, schema:entity/data, ui-core:icons
 
 ## ui:components/DriveService/Directory/DirectoryChildrenTable
@@ -352,6 +366,7 @@ SQL 등 스키마와 코드를 보여주고 편집하는 에디터. SchemaEditor
 ## ui:components/DriveService/File
 드라이브 서비스의 파일 상세 화면. FileDetails 가 FileDetailsProps 로 파일 정보와 탭을 보여준다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(FileDetails.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:hooks, schema:entity/data, ui-core:icons
 
 ## ui:components/DriveService/File/FileColumnsTable
@@ -372,6 +387,7 @@ SQL 등 스키마와 코드를 보여주고 편집하는 에디터. SchemaEditor
 ## ui:components/DriveService/Spreadsheet
 드라이브 서비스의 스프레드시트 상세 화면. SpreadsheetDetails 가 SpreadsheetDetailsProps 로 정보와 탭을 보여준다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(SpreadsheetDetails.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:hooks, schema:entity/data, ui-core:icons
 
 ## ui:components/DriveService/Spreadsheet/SpreadsheetVersion
@@ -392,6 +408,7 @@ SQL 등 스키마와 코드를 보여주고 편집하는 에디터. SchemaEditor
 ## ui:components/DriveService/Worksheet
 드라이브 서비스의 워크시트 상세 화면. WorksheetDetails 가 WorksheetDetailsProps 로 정보와 탭을 보여준다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(WorksheetDetails.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, schema:entity/data, ui-core:icons, ui:components/ActivityFeed/ActivityFeedTab
 
 ## ui:components/DriveService/Worksheet/WorksheetColumnsTable
@@ -512,6 +529,7 @@ SQL 등 스키마와 코드를 보여주고 편집하는 에디터. SchemaEditor
 ## ui:components/Entity/Task/TaskTab
 태스크 상세 탭(TaskTabNew). 담당자와 소유 여부, 편집 권한, 워크플로 태스크 처리 권한을 계산하고 TaskActionSplitButton 으로 승인과 거절 동작을 낸다.
 - 파일 4개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(TaskTabNew.component.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui-core:icons, ui:rest, schema:entity
 
 ## ui:components/Entity/Task/TaskTabIncidentManagerHeader
@@ -532,6 +550,7 @@ Task 탭에서 인시던트 매니저 헤더를 보여주는 화면 컴포넌트
 ## ui:components/MlModel/MlModelDetail
 ML 모델 상세 화면. MlModelDetail 이 MlModelFeaturesList 로 피처 목록을, SourceList 로 피처 소스를 보여 준다.
 - 파일 4개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(MlModelDetail.component.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:enums, ui:hooks, schema:entity/data
 
 ## ui:components/MlModel/MlModelVersion
@@ -557,6 +576,7 @@ ML 모델의 버전 변경 이력을 비교해 보여 주는 MlModelVersion 컴�
 ## ui:components/Pipeline/PipelineDetails
 파이프라인 상세 페이지 PipelineDetails 컴포넌트. props 타입은 PipeLineDetailsProp.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(PipelineDetails.component.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:enums, schema:entity/data, ui-core:icons
 
 ## ui:components/Pipeline/PipelineTaskTab
@@ -602,6 +622,7 @@ ML 모델의 버전 변경 이력을 비교해 보여 주는 MlModelVersion 컴�
 ## ui:components/Topic/TopicDetails
 토픽(Topic) 상세 페이지를 구성하는 TopicDetails 컴포넌트.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(TopicDetails.component.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:hooks, schema:entity/data, ui-core:icons
 
 ## ui:components/Topic/TopicSchema
@@ -647,6 +668,7 @@ ML 모델의 버전 변경 이력을 비교해 보여 주는 MlModelVersion 컴�
 ## ui:pages/APICollectionPage
 API 컬렉션 상세 페이지와 버전 페이지, 컬렉션에 속한 API 엔드포인트 목록 탭(APIEndpointsTab)을 보여준다.
 - 파일 3개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(APICollectionPage.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:enums, ui:hooks, ui:rest
 
 ## ui:pages/APIEndpointPage
@@ -687,11 +709,13 @@ API 엔드포인트 엔티티의 상세 페이지(APIEndpointPage).
 ## ui:pages/ContainerPage
 스토리지 컨테이너 엔티티의 상세 페이지 ContainerPage.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ContainerPage.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:enums, ui:constants, ui:hooks
 
 ## ui:pages/CustomizeDetailsPage
 페르소나별 상세 페이지 커스터마이징 화면. CustomizeDetailsPage 가 PageTypeToEntityTypeMap 으로 페이지 유형을 엔티티 유형에 대응시킨다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(CustomizeDetailsPage.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils/CustomizePage, schema:system/ui, ui:components/Customization/CustomizeTabWidget, ui:components/discovery/personal-space/Profile/tabs/personas/customize
 
 ## ui:pages/DashboardDetailsPage
@@ -707,11 +731,13 @@ API 엔드포인트 엔티티의 상세 페이지(APIEndpointPage).
 ## ui:pages/DatabaseDetailsPage
 데이터베이스 상세 페이지. DatabaseDetailsPage.tsx 가 데이터베이스 엔티티의 정보와 하위 스키마 목록을 보여준다.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DatabaseDetailsPage.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:enums, ui:constants, ui:hooks
 
 ## ui:pages/DatabaseSchemaPage
 데이터베이스 스키마 상세 페이지. DatabaseSchemaPage.component.tsx 와 SchemaTablesTab 이 스키마 정보와 소속 테이블 목록을 보여준다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DatabaseSchemaPage.component.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:constants, ui:hooks, ui:enums
 
 ## ui:pages/DatabaseSchemaVersionPage
@@ -757,6 +783,7 @@ ML 모델 상세 페이지. MlModelPage.component.tsx 가 ML 모델 엔티티의
 ## ui:pages/SearchIndexDetailsPage
 검색 인덱스(SearchIndex) 엔티티 상세 화면 SearchIndexDetailsPage. 필드, 샘플 데이터, 버전, 팔로우 같은 탭과 헤더를 구성한다.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(SearchIndexDetailsPage.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:enums, ui:hooks, ui-core:icons
 
 ## ui:pages/SearchIndexDetailsPage/SearchIndexFieldsTab
@@ -772,6 +799,7 @@ ML 모델 상세 페이지. MlModelPage.component.tsx 가 ML 모델 엔티티의
 ## ui:pages/ServiceDetailsPage
 서비스 상세 페이지. ServiceDetailsPage 가 탭과 서비스 정보를 구성하고, ServiceMainTabContent 가 서비스 하위 항목(데이터베이스 등) 목록 패널을 보여 준다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ServiceDetailsPage.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:rest, schema:entity/services, ui:constants
 
 ## ui:pages/ServiceVersionPage
@@ -787,11 +815,13 @@ ML 모델 상세 페이지. MlModelPage.component.tsx 가 ML 모델 엔티티의
 ## ui:pages/StoredProcedure
 저장 프로시저(StoredProcedure) 상세 화면 StoredProcedurePage 와 코드를 보여 주는 StoredProcedureTab. 프로시저 정의와 메타데이터를 표시한다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(StoredProcedurePage.tsx, StoredProcedureTab.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:enums, ui:hooks, ui-core:icons
 
 ## ui:pages/TableDetailsPageV1
 테이블 상세 페이지 TableDetailsPageV1. 테이블 정보와 탭, 컬럼, 프로파일러, 리니지, 계약 등 자산 상세 화면을 구성한다.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(TableDetailsPageV1.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:rest, ui:hooks, ui:components/DataQuality/DataQualityIndicator
 
 ## ui:pages/TableDetailsPageV1/FrequentlyJoinedTables

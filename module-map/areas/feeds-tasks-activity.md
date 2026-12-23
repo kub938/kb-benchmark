@@ -43,6 +43,7 @@ Server-Sent Events 연결을 관리하는 SseConnectionRegistry. 기능별로 �
 ## service:tasks
 태스크 워크플로 지원. TaskWorkflowHandler 가 태스크 해결과 승인을 처리하고 TaskFieldValidator, TaskFormSchemaValidator 가 필드와 폼 스키마를 검증하며 TaskReviewVotes 가 다중 승인 투표를 집계한다.
 - 파일 11개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(TaskAssigneeCleanup.java); 이름은 그대로
 - 이어진 모듈: service:jdbi3, schema:type, service:governance/workflows, service:util
 
 ## service:util

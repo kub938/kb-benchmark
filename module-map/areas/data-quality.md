@@ -10,15 +10,13 @@ Test cases, suites, definitions, results, incidents, profiles.
 - 이어진 모듈: schema:type, schema:tests, service:search, service:util
 
 ## service:resources/dqtests
-데이터 품질 REST 리소스. TestCaseResource, TestSuiteResource, TestDefinitionResource, TestCaseResultResource, TestCaseResolutionStatusResource 와 DataQualityDimensionResource 와 Mapper 를 담는다.
+데이터 품질 REST 리소스. TestCaseResource, TestSuiteResource, TestDefinitionResource, TestCaseResultResource, TestCaseResolutionStatusResource 와 DataQualityDimensionResource, Mapper 를 담고, withViewableTests, mayViewTestsOf 로 조회 가능한 테스트를 가려낸다.
 - 파일 14개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 5개 바뀜(TestCaseResolutionStatusResource.java, TestCaseResource.java, TestCaseResultMapper.java, TestCaseResultResource.java, TestSuiteResource.java); 새 이름: resolveListedTestCaseFQN, requireSameTestCase, rowAuthorization, withViewableTests, mayViewTestsOf, testedEntity, snapshotRedaction
 - 이어진 모듈: service:jdbi3, schema:tests, service:security/policyevaluator, service:security
 
 ## service:resources/entityProfiles
 엔티티 프로파일 데이터 REST API. EntityProfileResource 가 ID 나 이름으로 프로파일 데이터를 추가·조회·삭제하고 전체 목록을 반환한다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(EntityProfileResource.java); 이름은 그대로
 - 이어진 모듈: service:jdbi3, service:security/policyevaluator, schema:type, service:resources
 
 ## service:util

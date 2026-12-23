@@ -12,6 +12,7 @@ Ontology, relationship types.
 ## service:migration/utils/v210
 2.1.0 마이그레이션. Conversation V2 전환, 작업 필드 경로 변환, 웹훅 비밀값 암호화, 알림 목적지 id 부여, 사용자 첫 접속 플래그, 사용자 정의 속성 참조와 서비스 FQN 복구 등을 처리한다.
 - 이 영역의 파일 1개 (폴더 전체 40개): OntologyRolesMigration.java
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ServiceLineagePipelineHopRepairMigration.java); 이름은 그대로
 - 이어진 모듈: service:jdbi3, schema:type, service:, service:exception
 
 ## service:ontology

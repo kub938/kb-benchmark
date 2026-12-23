@@ -42,7 +42,7 @@
 
 ## AccessControlLanding.tsx
 - 이 파일을 씀 (1): ui:components/discovery/personal-space/Profile/tabs/access-control/ AccessControlPanel.tsx
-- 이 파일이 씀 (11): ui-core:components/base/box/ box.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ AuditLogs.tsx, PermissionDebugger.tsx, Policy.tsx, Role.tsx; ui:components/discovery/personal-space/Profile/components/ LandingIcon.constants.ts; ui:components/discovery/personal-space/Profile/tabs/access-control/ AccessControl.types.ts, AccessControl.utils.ts; ui:hooks/ authHooks.ts
+- 이 파일이 씀 (11): ui-core:components/base/box/ box.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ AuditLogs.tsx, PermissionDebugger.tsx, Policy.tsx, Role.tsx; ui:components/discovery/personal-space/Profile/tabs/access-control/ AccessControl.types.ts, AccessControl.utils.ts; ui:constants/ LandingIcon.constants.ts; ui:hooks/ authHooks.ts
 
 ## AccessControlPanel.tsx
 - 이 파일을 씀 (1): ui:components/discovery/personal-space/Profile/ profileNavConfig.tsx

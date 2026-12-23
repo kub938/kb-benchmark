@@ -12,7 +12,7 @@ Service entities and their connection schemas.
 ## service:resources/services
 서비스 리소스 공통 기반. ServiceEntityResource 가 연결 설정의 복호화와 마스킹 해제를 맡고 ServicesOverviewResource 가 서비스 유형 전반의 개요를 조회한다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ServiceEntityResource.java); 새 이름: getEntitySpecificOperations, filterPipelines, canEditConnection, decryptServiceForList, snapshotRedaction, create, patchInternal, mayRetargetConnection, patchMayChangeConnection, requireSecretsReenteredOnRetarget, delete, deleteByName 외 5개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ServiceEntityResource.java); 새 이름: getEntitySpecificOperations, filterPipelines, decryptServiceForList, snapshotRedaction, create, patchInternal, mayRetargetConnection, patchMayChangeConnection, requireSecretsReenteredOnRetarget, delete, deleteByName, restoreEntity 외 4개
 - 이어진 모듈: schema:type, service:jdbi3, service:security, service:security/policyevaluator
 
 ## service:resources/services/apiservices

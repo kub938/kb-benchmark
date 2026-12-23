@@ -124,6 +124,7 @@ Handlebars 헬퍼의 공통 인터페이스 HandlebarsHelper. 알림 템플릿 �
 ## service:events
 변경 이벤트 처리 핸들러. ChangeEventHandler 가 응답에서 변경 이벤트를 만들어 저장하고, ChangeEventMasking 이 민감 값을 가리며, AuditEventHandler 가 감사 기록을 남긴다.
 - 파일 9개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(ChangeEventHandler.java, ChangeEvents.java); 새 이름: eventChange, previousVersion, eventTimestamp
 - 이어진 모듈: service:, schema:type, service:util, service:jdbi3
 
 ## service:events/consumer

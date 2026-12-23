@@ -135,6 +135,6 @@ SAML 로그인 콜백 페이지 SamlCallback. getSamlCallbackParams 로 응답 �
 - 이어진 모듈: ui-core:components/application/form-field, ui:constants, ui:components/AppRouter, ui:utils
 
 ## ui:utils
-UI 공용 유틸리티 모음. 엔티티별 상세·요약 유틸, 고급 검색, 리니지 캔버스, 알림, 인증 설정, 블록 에디터, 컨텍스트 센터, 글로서리, 인제스천 등의 헬퍼와 ClassBase 를 담는다.
-- 이 영역의 파일 1개 (폴더 전체 340개): AuthProvider.util.ts
+UI 공용 유틸리티 함수 모음. 고급 검색, 에이전트 상태, 알림, 앱, 블록 에디터, 캔버스, 컬럼 업데이트, 컨텍스트 센터, 엔티티 표시와 계보, FQN 등 화면 전반의 헬퍼를 담는다.
+- 이 영역의 파일 1개 (폴더 전체 342개): AuthProvider.util.ts
 - 이어진 모듈: ui:components/Auth/AppAuthenticators, ui:components/Auth/AuthProviders, ui:constants, ui:utils/Auth/AuthCoordinator

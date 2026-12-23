@@ -9,7 +9,7 @@
 
 ## BuildEntityUrlHelper.java
 - 이 파일을 씀 (1): service:alerting/content/template/ HandlebarsProvider.java
-- 이 파일이 씀 (7): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:alerting/content/template/handlebars/ HandlebarsHelper.java; service:exception/ EntityNotFoundException.java; service:util/ EntityUtil.java; service:util/email/ EmailUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (8): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:alerting/content/template/handlebars/ HandlebarsHelper.java; service:exception/ EntityNotFoundException.java; service:util/ EntityUrls.java, EntityUtil.java; service:util/email/ EmailUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (4): schema:api/ handlebarsHelpers.json; schema:entity/data/ dataContract.json; schema:entity/services/ingestionPipelines/ ingestionPipeline.json; schema:type/ include.json
 
 ## CamelCaseToTitleHelper.java

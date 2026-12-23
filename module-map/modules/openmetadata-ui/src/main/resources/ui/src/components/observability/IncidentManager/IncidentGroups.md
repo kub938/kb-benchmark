@@ -44,12 +44,12 @@
 - 쓰는 스키마 (3): schema:api/tests/ createTestCaseResolutionStatus.json; schema:tests/ testCaseIncidentGroup.json, testCaseResolutionStatus.json
 
 ## IncidentGroups.types.ts
-- 이 파일을 씀 (21): ui:components/observability/IncidentManager/IncidentGroups/ IncidentGroupBulk.utils.ts, IncidentGroupBulkFailuresModal.tsx, IncidentGroupBulkStatusModal.tsx, IncidentGroupByDropdown.tsx, IncidentGroupDetail.tsx, IncidentGroupDrawer.tsx, IncidentGroupIncidents.utils.ts, IncidentGroupRelatedBadge.tsx, IncidentGroups.constants.ts, IncidentGroups.utils.ts, IncidentGroupsFilters.tsx, IncidentGroupsLoadError.tsx, IncidentGroupsSelectionBar.tsx, IncidentGroupsTable.tsx, IncidentGroupsView.tsx, IncidentList.tsx, IncidentStatusBreakdown.tsx, IncidentTrendSparkline.tsx, useIncidentGroupBulkUpdate.ts, useIncidentGroupIncidents.ts, useIncidentGroups.ts
+- 이 파일을 씀 (22): ui:components/observability/IncidentManager/ IncidentManagerPageWidgets.tsx; ui:components/observability/IncidentManager/IncidentGroups/ IncidentGroupBulk.utils.ts, IncidentGroupBulkFailuresModal.tsx, IncidentGroupBulkStatusModal.tsx, IncidentGroupByDropdown.tsx, IncidentGroupDetail.tsx, IncidentGroupDrawer.tsx, IncidentGroupIncidents.utils.ts, IncidentGroupRelatedBadge.tsx, IncidentGroups.constants.ts, IncidentGroups.utils.ts, IncidentGroupsFilters.tsx, IncidentGroupsLoadError.tsx, IncidentGroupsSelectionBar.tsx, IncidentGroupsTable.tsx, IncidentGroupsView.tsx, IncidentList.tsx, IncidentStatusBreakdown.tsx, IncidentTrendSparkline.tsx, useIncidentGroupBulkUpdate.ts, useIncidentGroupIncidents.ts, useIncidentGroups.ts
 - 이 파일이 씀 (1): ui:rest/ incidentManagerAPI.ts
 - 쓰는 스키마 (5): schema:api/tests/ createTestCaseResolutionStatus.json; schema:tests/ testCaseIncidentGroup.json, testCaseResolutionStatus.json; schema:type/ bulkOperationResult.json, entityReference.json
 
 ## IncidentGroups.utils.ts
-- 이 파일을 씀 (10): ui:components/observability/IncidentManager/IncidentGroups/ IncidentGroupByDropdown.tsx, IncidentGroupDetail.tsx, IncidentGroupDrawer.tsx, IncidentGroupIncidents.utils.ts, IncidentGroupsTable.tsx, IncidentGroupsView.tsx, IncidentStatusBreakdown.tsx, IncidentTrendSparkline.tsx, useIncidentGroupIncidents.ts, useIncidentGroups.ts
+- 이 파일을 씀 (11): ui:components/observability/IncidentManager/ IncidentManagerPage.tsx; ui:components/observability/IncidentManager/IncidentGroups/ IncidentGroupByDropdown.tsx, IncidentGroupDetail.tsx, IncidentGroupDrawer.tsx, IncidentGroupIncidents.utils.ts, IncidentGroupsTable.tsx, IncidentGroupsView.tsx, IncidentStatusBreakdown.tsx, IncidentTrendSparkline.tsx, useIncidentGroupIncidents.ts, useIncidentGroups.ts
 - 이 파일이 씀 (5): ui:components/observability/IncidentManager/IncidentGroups/ IncidentGroups.constants.ts, IncidentGroups.types.ts; ui:rest/ incidentManagerAPI.ts; ui:utils/ EntityNameUtils.ts, PaginationUtils.ts
 - 쓰는 스키마 (1): schema:tests/ testCaseIncidentGroup.json
 

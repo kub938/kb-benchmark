@@ -99,7 +99,7 @@ SDK 의 BaseResource. 엔티티 스냅샷을 저장해 create, get, getByName, l
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/services
 SDK 서비스의 기반 EntityServiceBase. 스냅샷 캐시, create, upsert, 대량 생성, get, getByName, list 와 컨텍스트 조회를 공통으로 구현한다.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(EntityServiceBase.java); 새 이름: TagOwner, equals, hashCode, FetchedTags, boundedSnapshots, rememberFetchedTags, rememberPopulatedTags, rebaseSubmittedTags, guardTagEdits, fetchUpdateBaseline, pruneFieldsNotPresentInUpdated, requiresFetch 외 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(EntityServiceBase.java); 새 이름: TagOwner, equals, hashCode, FetchedTags, boundedSnapshots, rememberFetchedTags, rememberPopulatedTags, rebaseSubmittedTags, guardTagEdits, fetchUpdateBaseline, pruneFieldsNotPresentInUpdated, isServerRepresentation 외 3개
 - 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent, openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/collections, openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/builders, openmetadata-sdk/src/main/java/org/openmetadata/sdk/entities
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/ai

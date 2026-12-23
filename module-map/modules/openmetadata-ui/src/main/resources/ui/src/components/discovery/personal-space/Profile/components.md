@@ -1,6 +1,6 @@
 # openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/components
 
-개인 프로필 설정 페이지의 행 컴포넌트. 페르소나·팀·역할·도메인 행, 비밀번호 변경과 강도(PasswordStrength), 액세스 토큰, 미저장 변경 안내를 다룬다.
+개인 공간 프로필 설정 화면의 구성 요소. 액세스 토큰, 비밀번호 변경과 강도 표시, 페르소나, 팀, 역할, 도메인, 설명 행과 SettingsSection 을 제공한다.
 
 ## AccessTokenPanel.tsx
 - 이 파일을 씀 (1): ui:components/discovery/personal-space/Profile/ profileNavConfig.tsx
@@ -43,9 +43,6 @@
 ## InlineEditCard.tsx
 - 이 파일을 씀 (7): ui:components/discovery/personal-space/Profile/components/ DefaultPersonaRow.tsx, DomainsRow.tsx, PersonaRow.tsx, PreferredNameRow.tsx, RolesRow.tsx, TeamsRow.tsx, UserDescriptionRow.tsx
 - 이 파일이 씀 (8): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx, button.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Edit01.tsx, Lock01.tsx; ui:components/discovery/personal-space/Profile/components/ FieldRow.tsx; ui:utils/ ToastUtils.ts
-
-## LandingIcon.constants.ts
-- 이 파일을 씀 (6): ui:components/discovery/personal-space/Profile/tabs/access-control/ AccessControlLanding.tsx; ui:components/discovery/personal-space/Profile/tabs/governance/ GovernanceLanding.tsx; ui:components/discovery/personal-space/Profile/tabs/members/ MembersLanding.tsx; ui:components/discovery/personal-space/Profile/tabs/notification/ NotificationLanding.tsx; ui:components/discovery/personal-space/Profile/tabs/personas/ PersonaCustomizeGrid.tsx; ui:components/discovery/personal-space/Profile/tabs/platform-settings/ PlatformSettingsLanding.tsx
 
 ## PasswordStrength.utils.ts
 - 이 파일을 씀 (2): ui:components/discovery/personal-space/Profile/components/ ChangePasswordRow.tsx, PasswordStrengthMeter.tsx

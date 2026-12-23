@@ -58,7 +58,7 @@ ODCS 데이터 계약 가져오기와 내보내기. 버전별 매퍼와 ODCSImpo
 데이터 계약 실행 결과를 차트로 보여 주는 ContractExecutionChart 와 툴팁 컴포넌트.
 - 파일 3개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(ContractExecutionChart.component.tsx, ContractExecutionChart.interface.ts, ContractExecutionChartTooltip.component.tsx); 새 이름: ContractExecutionChartTooltipProps
-- 이어진 모듈: ui-core:charts, ui:constants, schema:entity/datacontract, ui:utils/DataContract
+- 이어진 모듈: ui-core:charts, ui:constants, schema:entity/datacontract, ui:utils
 
 ## ui:components/DataContract/ContractFormStep
 데이터 계약 생성·수정 폼의 단계 컴포넌트 ContractFormStep과 ContractFormStepProps 타입을 둔다.
@@ -123,7 +123,7 @@ ODCS 데이터 계약 가져오기와 내보내기. 버전별 매퍼와 ODCSImpo
 데이터 계약 추가 폼에서 시맨틱 규칙을 입력하는 ContractSemanticFormTab.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ContractSemanticFormTab.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:components/application/form-field, ui-core:icons, ui-core:components/base/buttons, schema:entity/data
+- 이어진 모듈: ui-core:components/application/form-field, ui-core:icons, ui-core:components/base/buttons, ui:utils/DataContract
 
 ## ui:components/DataContract/ContractSemantics
 데이터 계약의 시맨틱 규칙 목록을 보여 주는 ContractSemantics 컴포넌트.
@@ -140,7 +140,7 @@ ODCS 데이터 계약 가져오기와 내보내기. 버전별 매퍼와 ODCSImpo
 엔티티 상세 페이지의 계약 탭 ContractTab. 계약의 보기와 추가, 수정을 연결한다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ContractTab.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:context/PermissionProvider, ui:enums, schema:entity/data
+- 이어진 모듈: ui:utils, ui:components/common/EmptyPlaceholder, ui:context/PermissionProvider, ui:enums
 
 ## ui:components/DataContract/ContractTermOfService
 데이터 계약의 이용 약관 항목을 보여 주는 ContractTermsOfService.

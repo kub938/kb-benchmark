@@ -30,6 +30,7 @@
 - 쓰는 스키마 (2): schema:search/ aggregationRequest.json, searchRequest.json
 
 ## RBACConditionEvaluator.java
+- 설명: 정책 SpEL 조건을 검색 쿼리로 바꾼다. evaluateConditions 가 허용·거부 규칙을 bool 쿼리로 합치고, hasDomain 은 사용자 도메인 id 를 domains.id term 쿼리로, matchAnyDomain 은 domains.fullyQualifiedName 정확 일치로 만든다. 도메인 계층(상위 도메인)은 반영하지 않는다. ElasticRbacQueries, OpenSearchRbacQueries 가 호출한다.
 - 이 파일을 씀 (13): service:search/ SearchUtils.java; service:search/elasticsearch/ ElasticRbacQueries.java, ElasticSearchAggregationManager.java, ElasticSearchClient.java, ElasticSearchColumnAggregator.java, ElasticSearchDataInsightAggregatorManager.java, ElasticSearchSearchManager.java; service:search/opensearch/ OpenSearchAggregationManager.java, OpenSearchClient.java, OpenSearchColumnAggregator.java, OpenSearchDataInsightAggregatorManager.java, OpenSearchRbacQueries.java, OpenSearchSearchManager.java
 - 이 파일이 씀 (8): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:search/queries/ OMQueryBuilder.java, QueryBuilderFactory.java; service:search/security/ ConditionCollector.java; service:security/policyevaluator/ CompiledRule.java, ServiceAttributeResolver.java, SubjectContext.java
 - 쓰는 스키마 (4): schema:entity/policies/accessControl/ resourceDescriptor.json, rule.json; schema:entity/teams/ user.json; schema:type/ entityReference.json

@@ -49,6 +49,7 @@ Fernet 키 교체 도구. FernetKeyRotation 이 SQL 테이블과 Redis 의 저�
 ## service:migration/utils/v210
 2.1.0 마이그레이션. Conversation V2 전환, 작업 필드 경로 변환, 웹훅 비밀값 암호화, 알림 목적지 id 부여, 사용자 첫 접속 플래그, 사용자 정의 속성 참조와 서비스 FQN 복구 등을 처리한다.
 - 이 영역의 파일 3개 (폴더 전체 40개): AuthenticationSecretsEncryptionMigration.java, StoredWebhookSecrets.java, WebhookSecretsMigration.java
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ServiceLineagePipelineHopRepairMigration.java); 이름은 그대로
 - 이어진 모듈: service:jdbi3, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, service:fernet, service:migration/mysql/v210
 
 ## service:resources/events/subscription
@@ -62,8 +63,8 @@ Fernet 키 교체 도구. FernetKeyRotation 이 SQL 테이블과 Redis 의 저�
 - 이어진 모듈: service:, service:secrets, service:security, service:security/policyevaluator
 
 ## service:secrets
-비밀값 관리자. SecretsManager 추상 클래스와 AWS, AWS SSM, Azure KV, GCP, Kubernetes, DB, InMemory 구현이 서비스 연결과 인증 정보를 암호화, 복호화하며 OwnedSecrets 가 소유자별 키를 만든다.
-- 파일 22개
+시크릿 매니저. SecretsManager 와 AWS·Azure·GCP·Kubernetes·DB·InMemory 구현체가 서비스 연결 비밀번호를 암호화·복호화하고, OwnedSecrets 가 소유자별 키로 저장한다.
+- 파일 23개
 - 이어진 모듈: service:jdbi3, service:exception, schema:security/secrets, service:util
 
 ## service:secrets/converter

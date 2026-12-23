@@ -8,9 +8,9 @@
 - 쓰는 스키마 (3): schema:entity/teams/ user.json; schema:type/ entityReference.json, include.json
 
 ## LogicOps.java
-- 설명: JsonLogic 사용자 정의 연산 모음. validateDataProductDomainMatch 는 자산의 dataProducts 와 domains 를 받아 Data Product 의 CONTAINS 도메인과 ID 집합이 겹치는지 Collections.disjoint 로 판정한다. 계층은 보지 않는다. RuleEngine 이 등록해 쓰고 entityRulesSettings.json 의 Data Product Domain Validation 규칙이 호출한다.
+- 설명: JsonLogic 사용자 정의 연산 모음. validateDataProductDomainMatch 는 자산의 dataProducts 와 domains 를 받아 Data Product 의 CONTAINS 도메인과 ID 집합이 겹치는지 Collections.disjoint 로 판정한다. 계층은 보지 않는다. RuleEngine 이 등록해 쓰고 entityRulesSettings.json 의 Data Product Domain Validation 규칙이 호출한다. (⚠ 이 설명을 쓴 뒤 코드가 바뀜)
 - 이 파일을 씀 (2): service:resources/system/ SystemResource.java; service:rules/ RuleEngine.java
-- 이 파일이 씀 (4): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:rules/ JsonLogicUtils.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (5): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:jdbi3/ DomainRepository.java; service:rules/ JsonLogicUtils.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (4): schema:type/ entityReference.json, entityRelationship.json, include.json, tagLabel.json
 
 ## RuleEngine.java

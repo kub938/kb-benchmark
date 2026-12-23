@@ -28,6 +28,7 @@ Elasticsearch 구현체. ElasticSearchClient 와 검색, 인덱스, 엔티티, �
 - 짝 구현 (1): service:search/opensearch/ OpenSearchQueryBuilder.java
 
 ## ElasticRbacQueries.java
+- 설명: 호출자 정책 조건을 Elasticsearch 쿼리에 AND 한다. 감사 리포트 가시성 필터를 붙이고, 접근 제어가 켜져 있고 관리자가 아니면 RBACConditionEvaluator.evaluateConditions 결과를 filter 로 붙인다. 결과가 null 이면 match none. ElasticSearchAggregationManager 와 SearchManager 가 호출한다.
 - 이 파일을 씀 (5): service:search/elasticsearch/ ElasticSearchAggregationManager.java, ElasticSearchClient.java, ElasticSearchColumnAggregator.java, ElasticSearchDataInsightAggregatorManager.java, ElasticSearchSearchManager.java
 - 이 파일이 씀 (7): service:search/ SearchUtils.java; service:search/elasticsearch/queries/ ElasticQueryBuilder.java, ElasticQueryBuilderFactory.java; service:search/queries/ OMQueryBuilder.java; service:search/security/ AuditReportSearchVisibility.java, RBACConditionEvaluator.java; service:security/policyevaluator/ SubjectContext.java
 - 짝 구현 (1): service:search/opensearch/ OpenSearchRbacQueries.java
