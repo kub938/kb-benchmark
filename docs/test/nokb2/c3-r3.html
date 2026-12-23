@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#9 Data Quality 목록에서 URL 같은 문자열을 검색하면 500 오류가 남</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }
+  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; }
+  .ln { color: var(--muted); user-select: none; display: inline-block; width: 3ch; text-align: right; margin-right: 12px; }
+  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }
+  .diagram { overflow-x: auto; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .diagram svg text { fill: var(--text); font: 13px -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }
+  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .diagram .edge-label { fill: var(--muted); font-size: 11px; }
+  .legend { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+  .legend .swatch { width: 14px; height: 14px; border-radius: 3px; background: var(--hot-soft); border: 1.5px solid var(--hot); }
+  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }
+  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  ol.flow li.hot { border-left-color: var(--hot); }
+  ol.flow li.hot::before { background: var(--hot); color: #fff; }
+  ul.files { padding-left: 18px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">
+    <span><a href="https://github.com/kub938/kb-benchmark/issues/9">이슈 #9</a></span>
+    <span>작성 기준 커밋 <code>63db462b</code></span>
+    <span>2026-12-23</span>
+  </div>
+  <h1>Data Quality 목록에서 URL 같은 문자열을 검색하면 500 오류가 남</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card">
+    <dl>
+      <dt>문제</dt><dd>Test Cases / Test Suites 목록 검색창에 <code>:</code>, <code>/</code> 등 특수 문자가 든 문자열(예: URL)을 넣으면 "포함" 검색이 되어야 하는데, 목록이 500 오류로 실패한다. ES·OpenSearch 모두 해당한다.</dd>
+      <dt>문제 원인</dt><dd>
+        <ol>
+          <li>목록 API의 <code>q</code> 파라미터가 가공 없이 검색 계층까지 전달된다. <a href="https://github.com/kub938/kb-benchmark/blob/63db462bbef376ad8e64f3bfa5567d395157bc0e/openmetadata-service/src/main/java/org/openmetadata/service/resources/dqtests/TestCaseResource.java#L1539">TestCaseResource.java:1539</a>, <a href="https://github.com/kub938/kb-benchmark/blob/63db462bbef376ad8e64f3bfa5567d395157bc0e/openmetadata-service/src/main/java/org/openmetadata/service/resources/dqtests/TestSuiteResource.java#L313-L322">TestSuiteResource.java:313-322</a></li>
+          <li><code>q</code>가 비어 있지 않으면 <code>getSearchSourceBuilderV2</code> → <code>buildTestCaseSearchV2</code> → <code>buildSearchQueryBuilderV2</code>로 이어진다. <a href="https://github.com/kub938/kb-benchmark/blob/63db462bbef376ad8e64f3bfa5567d395157bc0e/openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchSearchManager.java#L273-L277">ElasticSearchSearchManager.java:273-277</a>, <a href="https://github.com/kub938/kb-benchmark/blob/63db462bbef376ad8e64f3bfa5567d395157bc0e/openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchSourceBuilderFactory.java#L463-L467">ElasticSearchSourceBuilderFactory.java:463-467</a></li>
+          <li><code>buildSearchQueryBuilderV2</code>가 사용자 입력을 이스케이프 없이 Lucene <code>query_string</code> 쿼리의 <code>query</code>에 그대로 넣는다. <code>:</code>는 필드 지정, <code>/</code>는 정규식 시작 등 문법 문자로 해석된다. <a href="https://github.com/kub938/kb-benchmark/blob/63db462bbef376ad8e64f3bfa5567d395157bc0e/openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchSourceBuilderFactory.java#L229-L238">ElasticSearchSourceBuilderFactory.java:229-238</a>, <a href="https://github.com/kub938/kb-benchmark/blob/63db462bbef376ad8e64f3bfa5567d395157bc0e/openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticQueryBuilder.java#L270-L275">ElasticQueryBuilder.java:270-275</a></li>
+          <li>OpenSearch 쪽도 같은 구조다. <a href="https://github.com/kub938/kb-benchmark/blob/63db462bbef376ad8e64f3bfa5567d395157bc0e/openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchSourceBuilderFactory.java#L257-L266">OpenSearchSourceBuilderFactory.java:257-266</a>, <a href="https://github.com/kub938/kb-benchmark/blob/63db462bbef376ad8e64f3bfa5567d395157bc0e/openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchQueryBuilder.java#L271-L276">OpenSearchQueryBuilder.java:271-276</a></li>
+          <li>문법 오류가 나면 검색 엔진이 <code>query_shard_exception</code>(Failed to parse query)을 내고, <code>doListWithOffset</code>이 이를 예외로 바꿔 던져 500이 된다. <a href="https://github.com/kub938/kb-benchmark/blob/63db462bbef376ad8e64f3bfa5567d395157bc0e/openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchSearchManager.java#L344-L350">OpenSearchSearchManager.java:344-350</a> (ES 쪽 동일 구조는 <code>doListWithOffset</code> 후반부로 <span class="badge guess">추정</span>: 해당 catch 블록은 읽지 않음)</li>
+        </ol>
+      </dd>
+      <dt>결과</dt><dd>URL·경로·괄호 등이 든 검색어를 쓰면 Data Quality 목록이 통째로 오류 상태가 되어 해당 항목을 검색할 수 없고, 서버 로그에 <code>query_shard_exception</code>이 쌓인다.</dd>
+    </dl>
+  </div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 760 330" role="img" aria-label="모듈 관계도">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+      <g class="node"><rect x="10" y="20" width="170" height="50" rx="8"/><text x="95" y="42" text-anchor="middle">TestCaseResource</text><text x="95" y="60" text-anchor="middle">TestSuiteResource</text></g>
+      <path class="edge" d="M180,45 L250,45" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="215" y="38" text-anchor="middle">q</text>
+      <g class="node"><rect x="250" y="20" width="200" height="50" rx="8"/><text x="350" y="42" text-anchor="middle">EntityResource /</text><text x="350" y="60" text-anchor="middle">EntityRepository</text></g>
+      <path class="edge" d="M450,45 L520,45" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="485" y="38" text-anchor="middle">listWithOffset</text>
+      <g class="node"><rect x="520" y="20" width="220" height="50" rx="8"/><text x="630" y="50" text-anchor="middle">SearchRepository</text></g>
+      <path class="edge" d="M630,70 L630,120" marker-end="url(#arrow)"/>
+      <g class="node"><rect x="470" y="120" width="270" height="50" rx="8"/><text x="605" y="142" text-anchor="middle">ElasticSearchSearchManager /</text><text x="605" y="160" text-anchor="middle">OpenSearchSearchManager</text></g>
+      <path class="edge" d="M605,170 L605,220" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="615" y="200">q 비어 있지 않음</text>
+      <g class="node hot"><rect x="420" y="220" width="320" height="50" rx="8"/><text x="580" y="242" text-anchor="middle">ElasticSearch / OpenSearch</text><text x="580" y="260" text-anchor="middle">SourceBuilderFactory.buildSearchQueryBuilderV2</text></g>
+      <path class="edge" d="M420,245 L330,245" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="375" y="238" text-anchor="middle">query</text>
+      <g class="node hot"><rect x="100" y="220" width="230" height="50" rx="8"/><text x="215" y="242" text-anchor="middle">ElasticQueryBuilder /</text><text x="215" y="260" text-anchor="middle">OpenSearchQueryBuilder.queryStringQuery</text></g>
+    </svg>
+    <div class="legend"><span class="swatch"></span>빨간색 칸 = 이슈 발생 지점</div>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <ol class="flow">
+      <li>사용자가 Data Quality → Test Cases(또는 Test Suites)에서 검색창에 <code>https://host/observability/test-case/...</code>를 입력한다. 목록 API가 <code>q</code> 쿼리 파라미터로 호출된다 (<code>@QueryParam("q")</code>, <code>TestSuiteResource.java:282</code>, <code>TestCaseResource.java:443</code>).</li>
+      <li>리소스가 <code>q</code>를 <code>listInternalFromSearch</code> / <code>listFromSearchWithOffset</code>으로 넘긴다. 필터(<code>SearchListFilter</code>)에도 <code>q</code>가 담긴다.</li>
+      <li><code>EntityRepository.listFromSearchWithOffset</code>이 <code>searchRepository.listWithOffset(..., q, queryString, subjectContext)</code>를 호출하고, 검색 클라이언트의 <code>SearchManager.listWithOffset</code>으로 위임된다.</li>
+      <li><code>!nullOrEmpty(q)</code>이므로 <code>getSearchSourceBuilderV2(index, q, ...)</code>가 호출된다. 인덱스가 test case/test suite라 <code>buildTestCaseSearchV2</code>로 분기한다.</li>
+      <li class="hot"><code>buildSearchQueryBuilderV2</code>가 <code>q</code>를 이스케이프 없이 <code>query_string</code> 쿼리에 넣는다. <code>:</code>·<code>/</code>가 Lucene 문법으로 해석된다. <span class="badge hot">증상 발생</span></li>
+      <li class="hot">검색 엔진이 쿼리 파싱에 실패해 <code>query_shard_exception</code> / <code>all shards failed</code>를 반환하고, 서버는 이를 예외로 던져 500을 응답한다. UI 목록은 오류 상태가 된다. <span class="badge hot">증상 발생</span></li>
+    </ol>
+  </div>
+
+  <h2>모듈별 상세 동작</h2>
+
+  <div class="card hot">
+    <h3><code>ElasticSearchSourceBuilderFactory.buildSearchQueryBuilderV2</code> <span class="badge role">쿼리 빌더</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>검색어를 ES 쿼리로 바꾼다. 퍼지 가능 필드는 <code>query_string</code>, 나머지는 <code>multi_match</code>로 만들어 <code>bool should</code>로 묶는다.</dd>
+      <dt>입력</dt><dd>사용자 검색어 <code>query</code>, 필드별 가중치 <code>fields</code></dd>
+      <dt>동작</dt><dd>필드를 퍼지/비퍼지로 나눈 뒤 <code>ElasticQueryBuilder.queryStringQuery(query, ...)</code>에 <code>query</code>를 그대로 전달한다. 이스케이프나 문법 검증은 없다.</dd>
+      <dt>출력</dt><dd><code>bool(should: query_string, multi_match, minimumShouldMatch=1)</code></dd>
+      <dt>이슈 관계</dt><dd>특수 문자가 문법으로 해석되는 지점. 고칠 곳. 이 메서드는 user/team, service, context memory, test case result 등 다른 인덱스 빌더도 호출하므로(<code>ElasticSearchSourceBuilderFactory.java:270,383,390,470,478</code>) 수정하면 함께 영향받는다.</dd>
+    </dl>
+    <pre><code><span class="ln">229</span>Query fuzzyQuery =
+<span class="ln">230</span>    ElasticQueryBuilder.queryStringQuery(
+<span class="hl"><span class="ln">231</span>        query,</span>
+<span class="ln">232</span>        fuzzyFields,
+<span class="ln">233</span>        Operator.And,
+<span class="ln">234</span>        "1",
+<span class="ln">235</span>        10,
+<span class="ln">236</span>        3,
+<span class="ln">237</span>        DEFAULT_TIE_BREAKER,
+<span class="ln">238</span>        TextQueryType.MostFields);</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/63db462bbef376ad8e64f3bfa5567d395157bc0e/openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchSourceBuilderFactory.java#L218-L254">ElasticSearchSourceBuilderFactory.java:218-254</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>OpenSearchSourceBuilderFactory.buildSearchQueryBuilderV2</code> <span class="badge role">쿼리 빌더</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>ES 버전과 같은 일을 OpenSearch 클라이언트 타입으로 한다.</dd>
+      <dt>입력</dt><dd>검색어, 필드 가중치</dd>
+      <dt>동작</dt><dd><code>OpenSearchQueryBuilder.queryStringQuery</code>에 검색어를 그대로 넘긴다.</dd>
+      <dt>출력</dt><dd>동일 구조의 <code>bool</code> 쿼리</dd>
+      <dt>이슈 관계</dt><dd>이슈가 "ES와 OpenSearch 모두"라고 한 부분. ES와 쌍으로 고쳐야 한다. <code>buildTestCaseSearchV2</code>는 357-361행.</dd>
+    </dl>
+    <a href="https://github.com/kub938/kb-benchmark/blob/63db462bbef376ad8e64f3bfa5567d395157bc0e/openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchSourceBuilderFactory.java#L246-L282">OpenSearchSourceBuilderFactory.java:246-282</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>ElasticQueryBuilder.queryStringQuery</code> / <code>OpenSearchQueryBuilder.queryStringQuery</code> <span class="badge role">쿼리 헬퍼</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>query_string</code> 쿼리 객체를 만드는 정적 헬퍼. 오버로드가 3개다.</dd>
+      <dt>입력</dt><dd>쿼리 문자열, 필드, 연산자, fuzziness 등</dd>
+      <dt>동작</dt><dd><code>qs.query(query)</code>로 문자열을 그대로 설정한다. 다른 호출자(<code>buildCostAnalysisReportDataSearchV2</code> 등)가 의도적으로 Lucene 문법을 쓸 수도 있다 <span class="badge guess">추정</span></dd>
+      <dt>출력</dt><dd><code>Query</code> 객체</dd>
+      <dt>이슈 관계</dt><dd>이스케이프를 여기에 두면 모든 호출자에 영향이 가고, 호출부(<code>buildSearchQueryBuilderV2</code>)에 두면 영향 범위가 좁다. 어느 쪽이든 <code>multi_match</code> 경로(<code>:</code> 등은 문제 없음)와 일관되게 글자 그대로 검색되어야 한다.</dd>
+    </dl>
+    <pre><code><span class="ln">270</span>return Query.of(
+<span class="ln">271</span>    q -&gt;
+<span class="ln">272</span>        q.queryString(
+<span class="ln">273</span>            qs -&gt; {
+<span class="hl"><span class="ln">274</span>              qs.query(query);</span>
+<span class="ln">275</span>              qs.fields(fieldList);</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/63db462bbef376ad8e64f3bfa5567d395157bc0e/openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticQueryBuilder.java#L252-L285">ElasticQueryBuilder.java:252-285</a>,
+    <a href="https://github.com/kub938/kb-benchmark/blob/63db462bbef376ad8e64f3bfa5567d395157bc0e/openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchQueryBuilder.java#L253-L285">OpenSearchQueryBuilder.java:253-285</a>
+  </div>
+
+  <div class="card">
+    <h3><code>ElasticSearchSearchManager</code> / <code>OpenSearchSearchManager</code> <span class="badge role">검색 매니저</span></h3>
+    <dl>
+      <dt>역할</dt><dd>목록 검색 요청을 조립해 실행한다.</dd>
+      <dt>입력</dt><dd><code>filter</code>, <code>limit</code>, <code>offset</code>, <code>index</code>, 정렬, <code>q</code>, <code>queryString</code>, <code>SubjectContext</code></dd>
+      <dt>동작</dt><dd><code>q</code>가 있으면 소스 빌더 팩토리로 쿼리를 만들고, 이어 <code>queryString</code>(원시 DSL)이 있으면 쿼리를 덮어쓰며, 필터와 RBAC 조건을 붙여 <code>doListWithOffset</code>으로 실행한다.</dd>
+      <dt>출력</dt><dd><code>SearchResultListMapper</code>. 엔진 예외는 <code>buildSearchException</code>으로 변환해 던진다.</dd>
+      <dt>이슈 관계</dt><dd><code>q</code>를 가공 없이 팩토리로 전달하는 중간 경로. 오류가 발생하고 전파되는 곳이지만 원인은 쿼리 생성 쪽이다.</dd>
+    </dl>
+    <a href="https://github.com/kub938/kb-benchmark/blob/63db462bbef376ad8e64f3bfa5567d395157bc0e/openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchSearchManager.java#L257-L296">ElasticSearchSearchManager.java:257-296</a>,
+    <a href="https://github.com/kub938/kb-benchmark/blob/63db462bbef376ad8e64f3bfa5567d395157bc0e/openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchSearchManager.java#L354-L416">OpenSearchSearchManager.java:354-416</a>
+  </div>
+
+  <div class="card">
+    <h3><code>TestCaseResource</code> / <code>TestSuiteResource</code> <span class="badge role">REST 리소스</span></h3>
+    <dl>
+      <dt>역할</dt><dd>Data Quality 목록 API. <code>q</code>와 <code>queryString</code> 파라미터를 받는다.</dd>
+      <dt>입력</dt><dd>HTTP 쿼리 파라미터</dd>
+      <dt>동작</dt><dd>TestCase는 <code>buildSearchListFilter</code>에서 <code>addQueryParam("q", q)</code> 후 <code>executeTestCaseSearch</code> → <code>listInternalFromSearch</code>. TestSuite는 <code>repository.listFromSearchWithOffset</code>을 직접 호출한다.</dd>
+      <dt>출력</dt><dd><code>ResultList</code></dd>
+      <dt>이슈 관계</dt><dd><code>q</code>에 대한 검증·이스케이프가 없는 진입점. 원인은 아니지만 증상이 노출되는 API.</dd>
+    </dl>
+    <a href="https://github.com/kub938/kb-benchmark/blob/63db462bbef376ad8e64f3bfa5567d395157bc0e/openmetadata-service/src/main/java/org/openmetadata/service/resources/dqtests/TestCaseResource.java#L1508-L1548">TestCaseResource.java:1508-1548</a>,
+    <a href="https://github.com/kub938/kb-benchmark/blob/63db462bbef376ad8e64f3bfa5567d395157bc0e/openmetadata-service/src/main/java/org/openmetadata/service/resources/dqtests/TestSuiteResource.java#L279-L323">TestSuiteResource.java:279-323</a>
+  </div>
+
+  <div class="card">
+    <h3><code>SearchRankingHelper.unescapePlainTextQuery</code> <span class="badge role">유틸</span></h3>
+    <dl>
+      <dt>역할</dt><dd>이미 <code>\:</code> 처럼 이스케이프된 입력을 평문으로 되돌린다.</dd>
+      <dt>입력</dt><dd>쿼리 문자열</dd>
+      <dt>동작</dt><dd><code>ESCAPED_QUERY_CHARACTERS</code>(<code>+-=&amp;|&gt;&lt;!(){}[]^"~*?:\/</code>) 앞의 역슬래시를 제거한다.</dd>
+      <dt>출력</dt><dd>역슬래시가 제거된 문자열</dd>
+      <dt>이슈 관계</dt><dd>데이터 에셋 검색 경로(<code>ElasticSearchSourceBuilderFactory.java:565,1174</code> 등)에서만 호출되고, test case 경로(<code>buildTestCaseSearchV2</code>)에서는 호출되지 않는다(Grep으로 확인). 같은 문자 집합이 이미 있어 참고가 된다.</dd>
+    </dl>
+    <a href="https://github.com/kub938/kb-benchmark/blob/63db462bbef376ad8e64f3bfa5567d395157bc0e/openmetadata-service/src/main/java/org/openmetadata/service/search/SearchRankingHelper.java#L214-L231">SearchRankingHelper.java:214-231</a>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li>UI가 검색어를 <code>q</code>로 보내는지, 이미 일부 이스케이프를 하는지는 이번에 확인하지 않았다 (<code>openmetadata-ui</code> 미확인). <span class="badge guess">추정</span></li>
+    <li>Test Suite의 OpenSearch 인덱스 분기(<code>isDataQualityIndex</code> → <code>buildTestCaseSearchV2</code>)는 ES 쪽 코드를 근거로 한 것이다. OpenSearch 쪽 분기 상단은 부분적으로만 읽었다.</li>
+    <li><code>buildSearchQueryBuilderV2</code>는 user/team, 서비스 등 다른 검색에서도 쓰이므로, 수정 시 기존 사용자의 Lucene 문법(와일드카드 등) 기대가 깨지지 않는지 확인이 필요하다.</li>
+    <li>ES 쪽 <code>doListWithOffset</code>의 예외 변환부는 읽지 않았다.</li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul class="files">
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/63db462bbef376ad8e64f3bfa5567d395157bc0e/openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchSourceBuilderFactory.java"><code>openmetadata-service/.../search/elasticsearch/ElasticSearchSourceBuilderFactory.java</code></a> — ES용 쿼리 생성(이슈 지점)</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/63db462bbef376ad8e64f3bfa5567d395157bc0e/openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchSourceBuilderFactory.java"><code>openmetadata-service/.../search/opensearch/OpenSearchSourceBuilderFactory.java</code></a> — OpenSearch용 쿼리 생성(이슈 지점)</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/63db462bbef376ad8e64f3bfa5567d395157bc0e/openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticQueryBuilder.java"><code>openmetadata-service/.../search/elasticsearch/ElasticQueryBuilder.java</code></a> — <code>query_string</code> 헬퍼</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/63db462bbef376ad8e64f3bfa5567d395157bc0e/openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchQueryBuilder.java"><code>openmetadata-service/.../search/opensearch/OpenSearchQueryBuilder.java</code></a> — <code>query_string</code> 헬퍼</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/63db462bbef376ad8e64f3bfa5567d395157bc0e/openmetadata-service/src/main/java/org/openmetadata/service/search/SearchRankingHelper.java"><code>openmetadata-service/.../search/SearchRankingHelper.java</code></a> — 이스케이프 문자 집합과 unescape 유틸</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/63db462bbef376ad8e64f3bfa5567d395157bc0e/openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchSearchManager.java"><code>openmetadata-service/.../search/elasticsearch/ElasticSearchSearchManager.java</code></a> — 목록 검색 실행</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/63db462bbef376ad8e64f3bfa5567d395157bc0e/openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchSearchManager.java"><code>openmetadata-service/.../search/opensearch/OpenSearchSearchManager.java</code></a> — 목록 검색 실행</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/63db462bbef376ad8e64f3bfa5567d395157bc0e/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java"><code>openmetadata-service/.../jdbi3/EntityRepository.java</code></a> — <code>listFromSearchWithOffset</code> (4632-4679)</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/63db462bbef376ad8e64f3bfa5567d395157bc0e/openmetadata-service/src/main/java/org/openmetadata/service/resources/dqtests/TestCaseResource.java"><code>openmetadata-service/.../resources/dqtests/TestCaseResource.java</code></a> — Test Cases 목록 API</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/63db462bbef376ad8e64f3bfa5567d395157bc0e/openmetadata-service/src/main/java/org/openmetadata/service/resources/dqtests/TestSuiteResource.java"><code>openmetadata-service/.../resources/dqtests/TestSuiteResource.java</code></a> — Test Suites 목록 API</li>
+  </ul>
+
+  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+<!-- codebase-map:start -->
+<!-- codebase-map: 측정용 블록 (inject_snippet.py가 자동 삽입, 직접 수정하지 말 것) -->
+<!-- 1) manifest: HTML이 "고칠 곳"이라고 판단한 파일 목록 (관련도 높은 순, 저장소 루트 기준 상대 경로) -->
+<script type="application/json" id="codebase-map-manifest">{"issue": "NOKB2R3-9", "generated_at": "2026-12-23T05:53:19+00:00", "files": ["openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchSourceBuilderFactory.java", "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchSourceBuilderFactory.java", "openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticQueryBuilder.java", "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchQueryBuilder.java", "openmetadata-service/src/main/java/org/openmetadata/service/search/SearchRankingHelper.java", "openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchSearchManager.java", "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchSearchManager.java"]}</script>
+
+<!-- 2) 피드백 패널 -->
+<style>
+  #cbm-feedback { position: fixed; right: 16px; bottom: 16px; z-index: 2147483647;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #fff; color: #1f2328; border: 1px solid #d0d7de; border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12); padding: 12px 14px; width: 260px; }
+  #cbm-feedback p { margin: 0 0 8px; font-weight: 600; }
+  #cbm-feedback .cbm-row { display: flex; gap: 6px; }
+  #cbm-feedback button { flex: 1; padding: 6px 4px; border: 1px solid #d0d7de; border-radius: 6px;
+    background: #f6f8fa; color: inherit; font: inherit; cursor: pointer; }
+  #cbm-feedback button:hover:not(:disabled) { background: #eaeef2; }
+  #cbm-feedback button:disabled { cursor: default; opacity: .55; }
+  #cbm-feedback button.cbm-picked { border-color: #0969da; background: #ddf4ff; }
+  #cbm-feedback textarea { box-sizing: border-box; width: 100%; margin: 8px 0 6px; padding: 6px 8px;
+    border: 1px solid #d0d7de; border-radius: 6px; background: #fff; color: inherit; font: inherit; resize: vertical; }
+  #cbm-feedback .cbm-msg { margin-top: 8px; color: #59636e; min-height: 1em; }
+  #cbm-feedback .cbm-close { position: absolute; top: 4px; right: 8px; border: 0; background: none;
+    flex: none; padding: 2px; color: #59636e; }
+</style>
+<div id="cbm-feedback" role="region" aria-label="분석 피드백">
+  <button class="cbm-close" type="button" aria-label="닫기">×</button>
+  <p>이 분석이 이슈 파악에 도움이 됐나요?</p>
+  <div class="cbm-row">
+    <button type="button" data-vote="helpful">도움됨</button>
+    <button type="button" data-vote="not_helpful">도움 안 됨</button>
+    <button type="button" data-vote="wrong">분석 오류</button>
+  </div>
+  <textarea rows="3" maxlength="1000" aria-label="의견" placeholder="의견을 남겨 주세요 (선택)"></textarea>
+  <div class="cbm-row"><button type="button" class="cbm-save">저장</button></div>
+  <div class="cbm-msg" aria-live="polite"></div>
+</div>
+
+<!-- 3) 열람 기록 + 투표 전송 -->
+<script>
+(function () {
+  var SINK_URL = "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec";
+  var VIEWER_KEY = "codebase-map-viewer";
+  var LABELS = { helpful: "도움됨", not_helpful: "도움 안 됨", wrong: "분석 오류" };
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function getViewer(ask) {
+    var v = store(VIEWER_KEY);
+    if (!v && ask) {
+      v = (window.prompt("측정용으로 GitHub 아이디를 입력해 주세요 (처음 한 번만 물어봐요)") || "").trim();
+      if (v) store(VIEWER_KEY, v);
+    }
+    return v;
+  }
+
+  var manifest;
+  try { manifest = JSON.parse(document.getElementById("codebase-map-manifest").textContent); } catch (e) { return; }
+  var issue = manifest.issue;
+  var voteKey = "codebase-map-vote:" + issue;
+
+  // --- 열람 기록 (실패해도 HTML 사용에는 영향 없음)
+  try {
+    var viewPayload = JSON.stringify({ type: "view", issue: issue, viewer: getViewer(true) || "unknown",
+                                       page: String(location.href).slice(0, 200) });
+    if (navigator.sendBeacon) navigator.sendBeacon(SINK_URL, new Blob([viewPayload], { type: "text/plain" }));
+    else fetch(SINK_URL, { method: "POST", mode: "no-cors", body: viewPayload });
+  } catch (e) {}
+
+  // --- 투표 + 의견 (저장한 뒤에도 바꿔서 다시 저장할 수 있다)
+  var panel = document.getElementById("cbm-feedback");
+  var msg = panel.querySelector(".cbm-msg");
+  var buttons = panel.querySelectorAll("button[data-vote]");
+  var opinion = panel.querySelector("textarea");
+  var saveButton = panel.querySelector(".cbm-save");
+  var picked = null;
+  panel.querySelector(".cbm-close").onclick = function () { panel.style.display = "none"; };
+
+  function pick(vote) {
+    picked = vote;
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i].getAttribute("data-vote") === vote;
+      buttons[i].className = on ? "cbm-picked" : "";
+      buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) buttons[i].disabled = busy;
+    opinion.disabled = saveButton.disabled = busy;
+  }
+
+  function save() {
+    if (!picked) { msg.textContent = "세 가지 중 하나를 먼저 골라 주세요."; return; }
+    var viewer = getViewer(true);
+    if (!viewer) { msg.textContent = "GitHub 아이디가 있어야 저장할 수 있어요."; return; }
+    var data = { vote: picked, reason: opinion.value.trim() };
+    setBusy(true);
+    msg.textContent = "저장 중...";
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(SINK_URL, { method: "POST",
+                      body: JSON.stringify({ type: "vote", issue: issue, viewer: viewer, vote: data.vote,
+                                             reason: data.reason, update: true }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.ok) {
+          store(voteKey, JSON.stringify(data));
+          saveButton.textContent = "수정 저장";
+          msg.textContent = res.updated ? "수정했어요." : "저장했어요. 나중에 바꿀 수 있어요.";
+        } else if (res.error === "already_voted") {
+          msg.textContent = "수정 실패: 이미 '" + (LABELS[res.vote] || res.vote) + "'(으)로 저장돼 있어요.";
+        } else { msg.textContent = "저장 실패: " + res.error; }
+      })
+      .catch(function () { msg.textContent = "저장에 실패했어요. 잠시 후 다시 눌러 주세요."; })
+      .then(function () { setBusy(false); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { pick(this.getAttribute("data-vote")); };
+  }
+  saveButton.onclick = save;
+
+  try {
+    var previous = JSON.parse(store(voteKey));
+    if (previous && LABELS[previous.vote]) {
+      pick(previous.vote);
+      opinion.value = previous.reason || "";
+      saveButton.textContent = "수정 저장";
+      msg.textContent = "이전에 저장한 내용이에요. 바꿔서 다시 저장할 수 있어요.";
+    }
+  } catch (e) {}
+})();
+</script>
+<!-- codebase-map:end -->
+</body>
+</html>
