@@ -7,3 +7,4 @@ UI 프로젝트의 Vite 빌드 설정과 Playwright 테스트 설정을 담은 �
 ## openmetadata-ui/src/main/resources/ui
 UI 프로젝트의 빌드와 테스트 설정. Playwright 설정(일반, SSO)과, 글꼴 preload 링크를 index.html 에 넣는 Vite 설정이 있다.
 - 파일 3개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(playwright.config.ts, vite.config.ts); 이름은 그대로

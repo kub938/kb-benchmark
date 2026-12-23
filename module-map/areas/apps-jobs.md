@@ -5,8 +5,8 @@ Applications, the app scheduler and marketplace, background jobs.
 경로 앞의 service:, ui:, ui-core:, schema: 는 줄인 표시다. 고를 때 이대로 적으면 된다.
 
 ## service:apps
-네이티브 애플리케이션 프레임워크. ApplicationHandler 와 ApplicationContext 가 앱 설치, 제거, 실행을 관리하고 AbstractNativeApplication 이 스케줄과 설정 암호화를 맡는다.
-- 파일 8개
+서버 내장 애플리케이션의 공통 기반. AbstractNativeApplication 이 설치·예약·실행을 맡고 ApplicationHandler, ApplicationContext 가 앱 등록과 설정 암복호화를 관리한다.
+- 파일 9개
 - 이어진 모듈: service:jdbi3, service:, schema:entity/applications, service:apps/scheduler
 
 ## service:apps/bundles/autoPilot
@@ -22,6 +22,7 @@ CacheWarmupApp. 대량 SQL과 Redis 파이프라인 쓰기로 엔티티 번들�
 ## service:apps/bundles/changeEvent
 변경 이벤트 알림 소비 기반. AbstractEventConsumer 가 이벤트를 읽어 Destination 별로 전달하고 실패와 재시도를 처리하며 AlertFactory 가 Alert 를 만든다.
 - 파일 6개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AbstractEventConsumer.java); 새 이름: deadLetterEvent, persistTick, recordDelivery, recordFailure
 - 이어진 모듈: schema:events, service:events/errors, service:resources/events/subscription, service:util
 
 ## service:apps/bundles/changeEvent/email
@@ -32,6 +33,7 @@ CacheWarmupApp. 대량 SQL과 Redis 파이프라인 쓰기로 엔티티 번들�
 ## service:apps/bundles/changeEvent/feed
 ActivityStreamPublisher. 변경 이벤트를 activity_stream 테이블에 기록하고 활동 이벤트를 브로드캐스트한다.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ActivityStreamPublisher.java); 이름은 그대로
 - 이어진 모듈: service:apps/bundles/changeEvent, schema:type, service:, service:events/errors
 
 ## service:apps/bundles/changeEvent/gchat
@@ -60,13 +62,14 @@ DataContractValidationApp. 기존 데이터 계약과 데이터 제품 계약을
 - 이어진 모듈: service:jdbi3, schema:system, service:util, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
 
 ## service:apps/bundles/dataRetention
-DataRetention 앱. 오래된 변경 이벤트, 활동 스레드, 고아 관계와 태그 사용, 테스트 케이스와 결과 등을 정리한다.
-- 파일 1개
-- 이어진 모듈: service:util, service:jdbi3, schema:entity/applications, schema:system
+데이터 보존 앱. DataRetention 이 오래된 변경 이벤트, 활동 스레드, 고아 테스트 케이스 등을 정리하고 DataRetentionExtension 으로 추가 정리 단계를 받는다.
+- 파일 5개
+- 이어진 모듈: service:jdbi3, service:util, schema:entity/applications/configuration/internal, common/src/main/java/org/openmetadata/common/utils
 
 ## service:apps/bundles/insights
 데이터 인사이트 앱. DataInsightsApp 이 데이터 스트림과 백필 워크플로를 실행하고, DataInsightsReportApp 이 KPI 결과와 소유권·설명·티어 리포트를 보낸다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DataInsightsApp.java); 새 이름: getDataAssetTypes, isAliasedFromLiveIndex
 - 이어진 모듈: service:jdbi3, service:apps/scheduler, service:exception, service:search
 
 ## service:apps/bundles/insights/processors
@@ -77,16 +80,19 @@ CreateReportDataProcessor. 데이터 인사이트 리포트 데이터를 생성�
 ## service:apps/bundles/insights/search
 데이터 인사이트 검색 설정. DataInsightsSearchInterface 가 인덱스 매핑과 템플릿을 읽어 만들고 EntityIndexMap, IndexTemplate 이 구성을 담는다.
 - 파일 5개
-- 이어진 모듈: service:apps/bundles/insights/search/opensearch, service:apps/bundles/insights/search/elasticsearch, service:apps/bundles/insights/workflows/dataAssets, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(DataInsightsSearchConfiguration.java, DataInsightsSearchInterface.java, EntityIndexMap.java, IndexTemplate.java); 새 이름: MappingFields, prepareDataAssetTemplates, updateDataAssetsDataStream, isMappingConflict, forDataStream
+- 이어진 모듈: service:apps/bundles/insights/search/opensearch, service:apps/bundles/insights/workflows/dataAssets, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, schema:dataInsight/custom
 
 ## service:apps/bundles/insights/search/elasticsearch
 ElasticSearchDataInsightsClient. Elasticsearch 에 컴포넌트·인덱스 템플릿과 데이터 자산 데이터 스트림을 만들고 삭제한다.
 - 파일 1개
-- 이어진 모듈: service:apps/bundles/insights/search, service:apps/bundles/insights, service:apps/bundles/insights/search/opensearch, openmetadata-spec/src/main/java/org/openmetadata/search
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ElasticSearchDataInsightsClient.java); 새 이름: getResourcePath, putWriteIndexMapping, rolloverDataStream
+- 이어진 모듈: service:apps/bundles/insights, service:apps/bundles/insights/search, service:apps/bundles/insights/search/opensearch, openmetadata-spec/src/main/java/org/openmetadata/search
 
 ## service:apps/bundles/insights/search/opensearch
 OpenSearchDataInsightsClient. OpenSearch 에 컴포넌트·인덱스 템플릿과 데이터 자산 데이터 스트림을 만들고 삭제한다.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(OpenSearchDataInsightsClient.java); 새 이름: getResourcePath, putWriteIndexMapping, rolloverDataStream
 - 이어진 모듈: service:apps/bundles/insights/search, service:apps/bundles/insights, service:apps/bundles/insights/search/elasticsearch, service:search/opensearch
 
 ## service:apps/bundles/insights/sinks
@@ -115,23 +121,24 @@ CostAnalysisWorkflow. 데이터베이스 서비스의 테이블 비용 분석 �
 - 이어진 모듈: service:apps/bundles/insights/workflows/costAnalysis, schema:system, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, service:exception
 
 ## service:apps/bundles/insights/workflows/dataAssets
-DataAssetsWorkflow. 엔티티를 읽어 일별 스냅샷으로 만들고 검색 인덱스에 쓰며 보존 정책에 따라 기존 데이터를 지운다.
-- 파일 1개
-- 이어진 모듈: service:apps/bundles/insights/workflows/dataAssets/processors, service:workflows/interfaces, service:, service:apps/bundles/insights
+데이터 인사이트의 데이터 자산 워크플로. DataAssetsWorkflow 가 엔티티 버전별 스냅샷을 만들어 색인하고 DataInsightsExtensions 로 실행 단위 확장을 적용한다.
+- 파일 3개
+- 이어진 모듈: service:apps/bundles/insights/workflows/dataAssets/processors, service:workflows/interfaces, service:, service:jdbi3
 
 ## service:apps/bundles/insights/workflows/dataAssets/processors
 데이터 자산 처리기. DataInsightsEntityEnricherProcessor 가 엔티티를 보강하고 ElasticSearch·OpenSearch 처리기가 벌크 색인 작업을 만든다.
 - 파일 3개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DataInsightsEntityEnricherProcessor.java); 이름은 그대로
 - 이어진 모듈: service:apps/bundles/insights/workflows/dataAssets/processors/enricher/steps, service:apps/bundles/insights/workflows/dataAssets/processors/enricher, schema:system, service:apps/bundles/insights/workflows/dataAssets
 
 ## service:apps/bundles/insights/workflows/dataAssets/processors/enricher
-엔티티 보강 파이프라인. EnrichmentPipeline 이 단계를 실행하고 VersionResolver 가 버전 구간을, SnapshotMaterializer 가 일별 스냅샷을 만든다.
-- 파일 10개
-- 이어진 모듈: service:apps/bundles/insights/workflows/dataAssets/processors/enricher/steps, service:apps/bundles/insights/workflows/dataAssets/processors, openmetadata-spec/src/main/java/org/openmetadata/schema, service:apps/bundles/insights/utils
+데이터 인사이트 스냅샷 보강 파이프라인. EnrichmentPipeline 이 단계를 실행하고 VersionResolver, SnapshotMaterializer 가 버전 이력을 일별 스냅샷으로 펼친다.
+- 파일 11개
+- 이어진 모듈: service:apps/bundles/insights/workflows/dataAssets/processors/enricher/steps, service:apps/bundles/insights/workflows/dataAssets/processors, openmetadata-spec/src/main/java/org/openmetadata/schema, schema:type
 
 ## service:apps/bundles/insights/workflows/dataAssets/processors/enricher/steps
-엔티티 보강 단계 모음. 소유자 이름과 팀, 티어, 엔티티 상태, 설명 통계와 출처, 태그·티어 출처, 사용자 정의 속성을 스냅샷에 넣는다.
-- 파일 9개
+데이터 인사이트 스냅샷의 보강 단계 구현. 설명 통계, 소유자 이름과 팀, 태그·티어 출처, 커스텀 속성, 엔티티 상태 같은 필드를 스냅샷에 채운다.
+- 파일 10개
 - 이어진 모듈: service:apps/bundles/insights/workflows/dataAssets/processors/enricher, service:apps/bundles/insights/workflows/dataAssets/processors, openmetadata-spec/src/main/java/org/openmetadata/schema, service:search
 
 ## service:apps/bundles/insights/workflows/webAnalytics
@@ -142,6 +149,7 @@ WebAnalyticsWorkflow. 웹 분석 이벤트를 읽어 엔티티 조회와 사용�
 ## service:apps/bundles/insights/workflows/webAnalytics/processors
 웹 분석 처리기. WebAnalyticsEntityViewProcessor 는 URL 별 엔티티 조회를, 사용자 활동 Processor 와 Aggregator 는 사용자별 활동을 집계한다.
 - 파일 3개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(WebAnalyticsUserActivityAggregator.java); 이름은 그대로
 - 이어진 모듈: service:apps/bundles/insights/workflows/webAnalytics, schema:system, service:exception, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
 
 ## service:apps/bundles/insights/workflows/webAnalytics/sources
@@ -155,24 +163,26 @@ MCP 애플리케이션. McpApplication 과 McpAppConstants 가 apps_extension_ti
 - 이어진 모듈: openmetadata-mcp/src/main/java/org/openmetadata/mcp, openmetadata-mcp/src/main/java/org/openmetadata/mcp/usage, service:apps, service:jdbi3
 
 ## service:apps/bundles/rdf
-RDF 인덱싱 앱. RdfIndexApp 이 엔티티와 관계를 RDF 저장소에 색인하고 RdfBatchProcessor 가 배치와 리니지 관계를 처리한다.
-- 파일 3개
-- 이어진 모듈: service:apps/bundles/rdf/distributed, service:rdf, service:jdbi3, schema:type
+RDF 색인 앱. RdfIndexApp 이 엔티티를 RDF 저장소에 전체 재색인하고 RdfReindexer, RdfBatchProcessor 가 배치 쓰기를, RdfInferenceApp 이 추론 구체화를 맡는다.
+- 파일 9개
+- 이어진 모듈: service:jdbi3, service:rdf, schema:system, schema:entity/applications
 
-## service:apps/bundles/rdf/distributed
-RDF 분산 인덱싱. 코디네이터와 실행기가 파티션을 만들고 워커가 처리하며 완료 추적기, 폴링 알림기, 통계 집계기가 진행을 맞춘다.
-- 파일 10개
-- 이어진 모듈: service:apps/bundles/searchIndex/distributed, service:jdbi3, service:apps/bundles/rdf, schema:system
+## service:apps/bundles/rdf/sink
+RDF 재색인용 단일 쓰기 싱크. RdfBulkSink 가 번역된 배치를 큐에 모아 하나의 쓰기 스레드로 RDF 저장소에 반영한다.
+- 파일 1개
+- 이어진 모듈: service:apps/bundles/rdf, service:rdf, service:rdf/storage, openmetadata-spec/src/main/java/org/openmetadata/schema
 
 ## service:apps/bundles/searchIndex
 검색 재색인 앱. SearchIndexApp 과 ReindexingOrchestrator 가 엔티티를 색인하고 ES·OS 벌크 싱크, 서킷 브레이커, 통계, 진행 리스너를 쓴다.
 - 파일 35개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(OrphanedIndexCleaner.java, ReindexingOrchestrator.java); 새 이름: detachOrphanedIndexesFromAliases, detachIfOrphaned, isOrphanedIndex, isKnownCanonicalIndex, managedAliases, detachOrphanedIndexesPreFlight
 - 이어진 모듈: service:apps/bundles/searchIndex/distributed, service:search, schema:system, service:apps/bundles/searchIndex/listeners
 
 ## service:apps/bundles/searchIndex/distributed
 분산 검색 재색인. DistributedSearchIndexCoordinator 가 파티션과 락을 관리하고 Executor, PartitionWorker, JobRecoveryManager 가 처리와 복구를 맡는다.
 - 파일 18개
-- 이어진 모듈: service:apps/bundles/searchIndex, service:jdbi3, service:apps/bundles/rdf/distributed, service:
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(DistributedSearchIndexCoordinator.java, JobRecoveryManager.java); 이름은 그대로
+- 이어진 모듈: service:apps/bundles/searchIndex, service:jdbi3, service:, service:search
 
 ## service:apps/bundles/searchIndex/listeners
 재색인 진행 리스너. LoggingProgressListener 는 로그로, QuartzProgressListener 는 Quartz 작업 상태로, SlackProgressListener 는 Slack 으로 알린다.
@@ -187,7 +197,8 @@ RDF 분산 인덱싱. 코디네이터와 실행기가 파티션을 만들고 워
 ## service:apps/bundles/searchIndex/stats
 검색 인덱싱 작업의 읽기, 처리, 싱크, 벡터 단계별 성공과 실패 건수를 센다. EntityStatsTracker, StageStatsTracker, JobStatsManager 가 작업 통계를 모은다.
 - 파일 5개
-- 이어진 모듈: service:apps/bundles/searchIndex, service:jdbi3, service:apps/bundles/searchIndex/distributed
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(JobStatsManager.java); 이름은 그대로
+- 이어진 모듈: service:jdbi3, service:apps/bundles/searchIndex, service:apps/bundles/searchIndex/distributed
 
 ## service:apps/logging
 내부 앱 실행 로그를 실행별 파일로 남기는 Logback appender. AppRunLogAppender 가 로그를 잡아 RunLogBuffer 에 쌓고 파일에 쓰며 오래된 로그를 지운다.
@@ -197,24 +208,27 @@ RDF 분산 인덱싱. 코디네이터와 실행기가 파티션을 만들고 워
 ## service:apps/scheduler
 Quartz 로 앱을 예약하고 실행하는 AppScheduler 와 CustomJobFactory. OmAppJobListener 는 실행 결과를 앱 실행 기록과 상태에 반영한다.
 - 파일 3개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AppScheduler.java, OmAppJobListener.java); 새 이름: scheduleFor
 - 이어진 모듈: service:apps, service:jdbi3, schema:entity/applications, service:apps/bundles/insights
 
 ## service:jdbi3
-엔티티별 Repository 와 CollectionDAO 로 DB 에 저장하고 조회한다. EntityRepository 를 상속해 테이블, 용어집, 태그, 사용자, 테스트, 워크플로 등 모든 엔티티를 다룬다.
-- 이 영역의 파일 2개 (폴더 전체 142개): AppMarketPlaceRepository.java, AppRepository.java
+JDBI 기반 저장소 계층. EntityRepository 를 상속한 엔티티별 Repository 와 CollectionDAO 및 도메인별 DAO 가 DB 저장, 관계, 필드 채우기를 맡는다.
+- 이 영역의 파일 2개 (폴더 전체 175개): AppMarketPlaceRepository.java, AppRepository.java
 - 이어진 모듈: service:util, service:resources/apps, schema:type, service:apps
 
 ## service:jobs
 백그라운드 작업 실행기. GenericBackgroundWorker 가 background_jobs 를 가져와 JobHandler 로 실행하고 BackgroundJobCleanupScheduler 가 오래된 작업을 정리한다.
 - 파일 8개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(BackgroundJobCleanupScheduler.java, GenericBackgroundWorker.java, JobDAO.java); 없어진 이름: runCleanupSafely
 - 이어진 모듈: service:, schema:jobs, service:csv, service:jdbi3
 
 ## service:resources/apps
 애플리케이션 관리 REST API. AppResource 가 앱 설치·실행 이력·스케줄과 런타임 비밀값 제거를 맡고, AppMarketPlaceResource 가 마켓플레이스 앱 정의를 다룬다.
 - 파일 4개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AppResource.java); 새 이름: authorizeAppOperation
 - 이어진 모듈: service:jdbi3, service:util, schema:entity/applications, schema:type
 
 ## service:util
-서버 공통 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, AsyncService, JsonPatchUtils, DescriptionSanitizer, 고아 데이터 정리, CSV 가져오기·내보내기 메시지 모델을 담는다.
-- 이 영역의 파일 1개 (폴더 전체 85개): AppMarketPlaceUtil.java
+서버 공용 유틸리티 모음. EntityUtil, FullyQualifiedName, EntityETag, DescriptionSanitizer, AsyncService, 고아 관계 정리, CSV 가져오기·내보내기 메시지, 외부 URL 정책 등이 있다.
+- 이 영역의 파일 1개 (폴더 전체 90개): AppMarketPlaceUtil.java
 - 이어진 모듈: service:jdbi3, service:resources/apps, schema:entity/applications/marketplace, schema:type

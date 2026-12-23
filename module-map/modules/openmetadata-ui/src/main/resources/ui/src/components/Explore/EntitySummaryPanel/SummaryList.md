@@ -7,6 +7,6 @@
 - 이 파일이 씀 (3): ui:components/Explore/EntitySummaryPanel/SummaryList/ SummaryList.interface.ts; ui:components/Explore/EntitySummaryPanel/SummaryList/SummaryListItems/ SummaryListItems.component.tsx; ui:enums/ EntitySummary.enum.ts
 
 ## SummaryList.interface.ts
-- 이 파일을 씀 (9): ui:components/Explore/EntitySummaryPanel/APIEndpointSummary/ APIEndpointSummary.tsx; ui:components/Explore/EntitySummaryPanel/GlossaryTermSummary/ GlossaryTermSummary.component.tsx; ui:components/Explore/EntitySummaryPanel/SummaryList/ SummaryList.component.tsx; ui:components/Explore/EntitySummaryPanel/SummaryList/SummaryListItems/ SummaryListItems.interface.ts; ui:components/Tag/TagsV1/ TagsV1.component.tsx, TagsV1.interface.ts; ui:components/common/SummaryTagsDescription/ SummaryTagsDescription.component.tsx; ui:utils/ EntitySummaryPanelPureUtils.ts, EntitySummaryPanelUtils.tsx
+- 이 파일을 씀 (7): ui:components/Explore/EntitySummaryPanel/APIEndpointSummary/ APIEndpointSummary.tsx; ui:components/Explore/EntitySummaryPanel/GlossaryTermSummary/ GlossaryTermSummary.component.tsx; ui:components/Explore/EntitySummaryPanel/SummaryList/ SummaryList.component.tsx; ui:components/Explore/EntitySummaryPanel/SummaryList/SummaryListItems/ SummaryListItems.interface.ts; ui:components/common/SummaryTagsDescription/ SummaryTagsDescription.component.tsx; ui:utils/ EntitySummaryPanelPureUtils.ts, EntitySummaryPanelUtils.tsx
 - 이 파일이 씀 (1): ui:enums/ EntitySummary.enum.ts
 - 쓰는 스키마 (4): schema:entity/data/ chart.json, mlmodel.json, table.json; schema:type/ tagLabel.json

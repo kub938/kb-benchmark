@@ -14,7 +14,7 @@
 
 ## ReindexFailures.component.tsx
 - 이 파일을 씀 (1): ui:components/Settings/Applications/AppLogsViewer/ AppLogsViewer.component.tsx
-- 이 파일이 씀 (4): ui:components/Settings/Applications/AppLogsViewer/ ReindexFailures.interface.ts; ui:rest/ searchAPI.ts; ui:utils/ ToastUtils.ts; ui:utils/date-time/ DateTimeUtils.ts
+- 이 파일이 씀 (8): ui:components/Settings/Applications/AppLogsViewer/ ReindexFailures.interface.ts; ui:components/common/Table/ Table.interface.ts, TableV2.tsx; ui:constants/ Applications.constant.ts; ui:rest/ rdfAPI.ts, searchAPI.ts; ui:utils/ ToastUtils.ts; ui:utils/date-time/ DateTimeUtils.ts
 
 ## ReindexFailures.interface.ts
 - 이 파일을 씀 (1): ui:components/Settings/Applications/AppLogsViewer/ ReindexFailures.component.tsx

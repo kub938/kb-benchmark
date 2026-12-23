@@ -4,7 +4,7 @@
 
 ## AbstractEventConsumer.java
 - 이 파일을 씀 (5): service:apps/bundles/changeEvent/ AlertPublisher.java; service:events/scheduled/ EventSubscriptionScheduler.java; service:events/subscription/ AlertUtil.java; service:jdbi3/ EventSubscriptionRepository.java; service:resources/events/subscription/ EventSubscriptionMapper.java
-- 이 파일이 씀 (14): service:/ Entity.java; service:apps/bundles/changeEvent/ Alert.java, AlertFactory.java, Consumer.java, Destination.java; service:events/errors/ EventPublisherException.java; service:events/subscription/ AlertUtil.java; service:jdbi3/ CollectionDAO.java; service:notifications/recipients/ RecipientResolver.java; service:notifications/recipients/context/ Recipient.java; service:util/ DIContainer.java, PerRequestContextCleaner.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java, ResultList.java
+- 이 파일이 씀 (14): service:/ Entity.java; service:apps/bundles/changeEvent/ Alert.java, AlertFactory.java, Consumer.java, Destination.java; service:events/errors/ EventPublisherException.java; service:events/subscription/ AlertUtil.java; service:jdbi3/ AccessControlDAOs.java; service:notifications/recipients/ RecipientResolver.java; service:notifications/recipients/context/ Recipient.java; service:util/ DIContainer.java, PerRequestContextCleaner.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java, ResultList.java
 - 쓰는 스키마 (7): schema:events/ alertMetrics.json, eventSubscription.json, eventSubscriptionOffset.json, failedEvent.json; schema:events/api/ createEventSubscription.json; schema:system/ entityError.json; schema:type/ changeEvent.json
 
 ## Alert.java

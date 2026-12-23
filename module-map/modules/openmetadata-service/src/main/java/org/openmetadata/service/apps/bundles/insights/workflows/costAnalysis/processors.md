@@ -14,7 +14,7 @@
 
 ## DatabaseServiceTablesProcessor.java
 - 이 파일을 씀 (1): service:apps/bundles/insights/workflows/costAnalysis/ CostAnalysisWorkflow.java
-- 이 파일이 씀 (11): service:/ Entity.java; service:apps/bundles/insights/workflows/costAnalysis/ CostAnalysisWorkflow.java; service:exception/ SearchIndexException.java; service:jdbi3/ CollectionDAO.java, EntityProfileRepository.java, EntityTimeSeriesDAO.java; service:workflows/interfaces/ Processor.java; service:workflows/searchIndex/ ReindexingUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java, ResultList.java
+- 이 파일이 씀 (10): service:/ Entity.java; service:apps/bundles/insights/workflows/costAnalysis/ CostAnalysisWorkflow.java; service:exception/ SearchIndexException.java; service:jdbi3/ CollectionDAO.java, EntityProfileRepository.java; service:workflows/interfaces/ Processor.java; service:workflows/searchIndex/ ReindexingUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java, ResultList.java
 - 쓰는 스키마 (5): schema:entity/data/ table.json; schema:system/ eventPublisherJob.json, indexingError.json; schema:type/ entityProfile.json, lifeCycle.json
 
 ## RawCostAnalysisReportDataProcessor.java

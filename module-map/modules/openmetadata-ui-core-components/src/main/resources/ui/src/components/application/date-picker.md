@@ -15,11 +15,11 @@
 - 이 파일이 씀 (1): ui-core:utils/ cx.ts
 
 ## date-picker.tsx
-- 이 파일을 씀 (2): ui-core:components/ index.ts; ui:components/Domain/AddDomainForm/ AddDomainFormExtensionFields.tsx
+- 이 파일을 씀 (3): ui-core:components/ index.ts; ui:components/Domain/AddDomainForm/ AddDomainFormExtensionFields.tsx; ui:components/common/CustomPropertyTable/ PropertyValue.tsx
 - 이 파일이 씀 (3): ui-core:components/application/date-picker/ calendar.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:utils/ cx.ts
 
 ## date-range-picker.tsx
-- 이 파일을 씀 (1): ui-core:components/ index.ts
+- 이 파일을 씀 (4): ui-core:components/ index.ts; ui:components/discovery/personal-space/Profile/tabs/access-control/ AccessControlAuditLogFilters.tsx, AccessControlAuditLogsPanel.tsx; ui:components/observability/DataQuality/Dashboard/ DqDateRangeFilter.tsx
 - 이 파일이 씀 (6): ui-core:components/application/date-picker/ date-input.tsx, range-calendar.tsx, range-preset.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:i18n/ useCoreTranslation.ts; ui-core:utils/ cx.ts
 
 ## range-calendar.tsx

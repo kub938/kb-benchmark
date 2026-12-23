@@ -3,8 +3,8 @@
 AI 컨텍스트 플랫폼. AIContextBuilder 와 AIContextFinder 가 자산 컨텍스트를 조립하고 검색하며, Persona 컨텍스트를 빌드·캐시하고 마크다운으로 렌더링한다.
 
 ## AIContextBuilder.java
-- 이 파일을 씀 (7): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ GetAssetContextTool.java, GetKnowledgeContentTool.java; service:aicontext/ AIContextMarkdown.java, AttachedKnowledgeBatch.java, PersonaContextBuilder.java; service:resources/ EntityResource.java; service:search/indexes/ AIContextIndex.java
-- 이 파일이 씀 (14): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:jdbi3/ TableRepository.java, EntityRepository.java; service:resources/context/ ContextMemoryVisibility.java; service:search/vector/ OpenSearchVectorService.java; service:security/ AuthorizationException.java, Authorizer.java, DefaultAuthorizer.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java, SubjectContext.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일을 씀 (6): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ GetEntityTool.java; service:aicontext/ AIContextMarkdown.java, AttachedKnowledgeBatch.java, PersonaContextBuilder.java; service:resources/ EntityResource.java; service:search/indexes/ AIContextIndex.java
+- 이 파일이 씀 (15): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:aicontext/ AIContextMarkdown.java; service:jdbi3/ TableRepository.java, EntityRepository.java; service:resources/context/ ContextMemoryVisibility.java; service:search/vector/ OpenSearchVectorService.java; service:security/ AuthorizationException.java, Authorizer.java, DefaultAuthorizer.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java, SubjectContext.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (16): schema:api/data/ createMetric.json; schema:entity/context/ contextMemory.json; schema:entity/data/ glossaryTerm.json, metric.json, page.json, table.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:tests/ basic.json, testSuite.json; schema:type/ aiContext.json, entityLineage.json, entityReference.json, entityRelationship.json, include.json, status.json, tagLabel.json
 
 ## AIContextFinder.java
@@ -18,27 +18,27 @@ AI 컨텍스트 플랫폼. AIContextBuilder 와 AIContextFinder 가 자산 컨�
 - 쓰는 스키마 (1): schema:entity/policies/accessControl/ resourceDescriptor.json
 
 ## AIContextMarkdown.java
-- 이 파일을 씀 (5): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ FindContextTool.java, GetAssetContextTool.java; service:aicontext/ PersonaContextMarkdown.java; service:resources/ EntityResource.java; service:resources/teams/ PersonaResource.java
+- 이 파일을 씀 (6): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ FindContextTool.java, GetEntityTool.java; service:aicontext/ AIContextBuilder.java, PersonaContextMarkdown.java; service:resources/ EntityResource.java; service:resources/teams/ PersonaResource.java
 - 이 파일이 씀 (5): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:aicontext/ AIContextBuilder.java, AIContextFinder.java, PromptText.java
-- 쓰는 스키마 (3): schema:type/ aiContext.json, entityLineage.json, personaContextDefinition.json
+- 쓰는 스키마 (4): schema:entity/data/ table.json; schema:type/ aiContext.json, entityLineage.json, personaContextDefinition.json
 
 ## AttachedKnowledgeBatch.java
 - 이 파일을 씀 (1): service:resources/ai/ AIContextResource.java
-- 이 파일이 씀 (7): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:aicontext/ AIContextBuilder.java, PersonaContextBuilder.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ CollectionDAO.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java
+- 이 파일이 씀 (8): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:aicontext/ AIContextBuilder.java, PersonaContextBuilder.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ CollectionDAO.java, CoreRelationshipDAOs.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java
 - 쓰는 스키마 (5): schema:entity/data/ metric.json, page.json; schema:type/ aiContext.json, entityRelationship.json, include.json
 
 ## BudgetTracker.java
 - 이 파일을 씀 (1): service:aicontext/ PersonaContextMarkdown.java
 
 ## PersonaContextAccess.java
-- 이 파일을 씀 (2): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ GetPersonaContextTool.java; service:resources/teams/ PersonaResource.java
+- 이 파일을 씀 (3): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ GetPersonaContextTool.java, PersonaSearchScope.java; service:resources/teams/ PersonaResource.java
 - 이 파일이 씀 (6): service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ UserRepository.java; service:security/ AuthorizationException.java, DefaultAuthorizer.java; service:security/policyevaluator/ SubjectContext.java
 - 쓰는 스키마 (3): schema:entity/teams/ persona.json; schema:type/ entityReference.json, include.json
 
 ## PersonaContextBuilder.java
-- 이 파일을 씀 (6): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ GetPersonaContextTool.java; service:aicontext/ AttachedKnowledgeBatch.java, PersonaContextCache.java, PersonaContextMarkdown.java; service:jdbi3/ PersonaRepository.java; service:resources/teams/ PersonaResource.java
-- 이 파일이 씀 (14): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:aicontext/ AIContextBuilder.java, PersonaContextMarkdown.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ CollectionDAO.java, DataProductRepository.java; service:search/ SearchRepository.java, SearchResultListMapper.java, SearchSortFilter.java; service:util/ FullyQualifiedName.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java, ResultList.java
-- 쓰는 스키마 (12): schema:entity/data/ glossaryTerm.json, metric.json, page.json, table.json; schema:entity/teams/ persona.json; schema:type/ aiContext.json, entityReference.json, entityRelationship.json, include.json, personaContext.json, personaContextDefinition.json, status.json
+- 이 파일을 씀 (7): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ GetPersonaContextTool.java, PersonaSearchScope.java; service:aicontext/ AttachedKnowledgeBatch.java, PersonaContextCache.java, PersonaContextMarkdown.java; service:jdbi3/ PersonaRepository.java; service:resources/teams/ PersonaResource.java
+- 이 파일이 씀 (17): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:aicontext/ AIContextBuilder.java, PersonaContextMarkdown.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ CollectionDAO.java, DataProductRepository.java, MetricRepository.java, CoreRelationshipDAOs.java, TimeSeriesDAOs.java; service:search/ SearchRepository.java, SearchResultListMapper.java, SearchSortFilter.java; service:util/ FullyQualifiedName.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java, ResultList.java
+- 쓰는 스키마 (13): schema:api/data/ metricObservability.json; schema:entity/data/ glossaryTerm.json, metric.json, page.json, table.json; schema:entity/teams/ persona.json; schema:type/ aiContext.json, entityReference.json, entityRelationship.json, include.json, personaContext.json, personaContextDefinition.json, status.json
 
 ## PersonaContextCache.java
 - 이 파일을 씀 (3): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ GetPersonaContextTool.java; service:jdbi3/ PersonaRepository.java; service:resources/teams/ PersonaResource.java

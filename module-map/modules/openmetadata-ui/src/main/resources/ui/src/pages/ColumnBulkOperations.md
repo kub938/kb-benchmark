@@ -4,4 +4,4 @@
 
 ## ColumnBulkOperations.component.tsx
 - 이 파일을 씀 (2): ui:components/AppRouter/ AuthenticatedAppRouter.tsx, SettingsRouter.tsx
-- 이 파일이 씀 (6): ui:components/PageLayoutV1/ PageLayoutV1.tsx; ui:components/common/HeaderBreadcrumb/ HeaderBreadcrumb.component.tsx, HeaderBreadcrumb.utils.tsx; ui:components/common/HeaderShell/ HeaderShell.component.tsx; ui:hooks/ useAppMode.ts; ui:pages/ColumnBulkOperations/ColumnGrid/ ColumnGrid.component.tsx
+- 이 파일이 씀 (6): ui-core:components/application/page-layout/ page-layout.tsx; ui:components/PageLayoutV1/ PageLayoutV1.tsx; ui:components/common/HeaderBreadcrumb/ HeaderBreadcrumb.component.tsx, HeaderBreadcrumb.utils.tsx; ui:hooks/ useAppMode.ts; ui:pages/ColumnBulkOperations/ColumnGrid/ ColumnGrid.component.tsx

@@ -4,10 +4,13 @@
 
 ## DataInsightsSearchConfiguration.java
 - 이 파일을 씀 (3): service:apps/bundles/insights/search/ DataInsightsSearchInterface.java; service:apps/bundles/insights/search/opensearch/ OpenSearchDataInsightsClient.java; service:apps/bundles/insights/workflows/dataAssets/ DataAssetsWorkflow.java
+- 이 파일이 씀 (1): service:apps/bundles/insights/search/ DataInsightsSearchInterface.java
+- 쓰는 스키마 (1): schema:dataInsight/custom/ dataAssetType.json
 
 ## DataInsightsSearchInterface.java
-- 이 파일을 씀 (5): service:apps/bundles/insights/ DataInsightsApp.java; service:apps/bundles/insights/search/ IndexTemplate.java; service:apps/bundles/insights/search/elasticsearch/ ElasticSearchDataInsightsClient.java; service:apps/bundles/insights/search/opensearch/ OpenSearchDataInsightsClient.java; service:apps/bundles/insights/workflows/dataAssets/ DataAssetsWorkflow.java
-- 이 파일이 씀 (6): service:apps/bundles/insights/search/ DataInsightsSearchConfiguration.java, EntityIndexMap.java, IndexMappingTemplate.java; service:exception/ UnhandledServerException.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java; openmetadata-spec/src/main/java/org/openmetadata/search/ IndexMapping.java
+- 이 파일을 씀 (7): service:apps/bundles/insights/ DataInsightsApp.java; service:apps/bundles/insights/search/ DataInsightsSearchConfiguration.java, IndexTemplate.java; service:apps/bundles/insights/search/elasticsearch/ ElasticSearchDataInsightsClient.java; service:apps/bundles/insights/search/opensearch/ OpenSearchDataInsightsClient.java; service:apps/bundles/insights/workflows/dataAssets/ DataAssetsWorkflow.java; service:search/ SearchRepository.java
+- 이 파일이 씀 (7): service:apps/bundles/insights/search/ DataInsightsSearchConfiguration.java, EntityIndexMap.java, IndexMappingTemplate.java, IndexTemplate.java; service:exception/ UnhandledServerException.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java; openmetadata-spec/src/main/java/org/openmetadata/search/ IndexMapping.java
+- 쓰는 스키마 (1): schema:dataInsight/custom/ dataAssetType.json
 
 ## EntityIndexMap.java
 - 이 파일을 씀 (3): service:apps/bundles/insights/search/ DataInsightsSearchInterface.java, IndexMappingTemplate.java; service:apps/bundles/insights/search/opensearch/ OpenSearchDataInsightsClient.java
@@ -17,5 +20,5 @@
 - 이 파일이 씀 (1): service:apps/bundles/insights/search/ EntityIndexMap.java
 
 ## IndexTemplate.java
-- 이 파일을 씀 (2): service:apps/bundles/insights/search/elasticsearch/ ElasticSearchDataInsightsClient.java; service:apps/bundles/insights/search/opensearch/ OpenSearchDataInsightsClient.java
+- 이 파일을 씀 (1): service:apps/bundles/insights/search/ DataInsightsSearchInterface.java
 - 이 파일이 씀 (2): service:apps/bundles/insights/search/ DataInsightsSearchInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java

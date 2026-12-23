@@ -1,14 +1,19 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/resources/data
 
-데이터 계약 REST API. DataContractResource 가 데이터 계약의 목록·조회·생성·YAML 생성·수정과 검색을 제공하고, DataContractMapper 가 생성 요청을 변환한다.
+데이터 계약 REST API. DataContractResource 가 계약 CRUD, 버전, YAML 생성을 제공하고 ODCSTestCaseWriteGuard 가 가져오기 시 테스트 케이스 쓰기 권한을 검사한다.
 
 ## DataContractMapper.java
 - 이 파일을 씀 (1): service:resources/data/ DataContractResource.java
-- 이 파일이 씀 (2): service:/ Entity.java; service:util/ EntityUtil.java
+- 이 파일이 씀 (3): service:/ Entity.java; service:exception/ BadRequestException.java; service:util/ EntityUtil.java
 - 쓰는 스키마 (4): schema:api/data/ createDataContract.json; schema:entity/data/ dataContract.json; schema:type/ entityReference.json, include.json
 
 ## DataContractResource.java
 - 이 파일을 씀 (1): service:jdbi3/ DataContractRepository.java
-- 이 파일이 씀 (22): service:/ Entity.java, OpenMetadataApplicationConfig.java; service:clients/pipeline/ PipelineServiceClientFactory.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ DataContractRepository.java, EntityTimeSeriesDAO.java, ListFilter.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/data/ DataContractMapper.java; service:security/ Authorizer.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java; service:util/ EntityUtil.java, ODCSConverter.java, RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/exception/ JsonParsingException.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java, ResultList.java; openmetadata-spec/src/main/java/org/openmetadata/sdk/ PipelineServiceClientInterface.java
-- 쓰는 스키마 (10): schema:api/data/ createDataContract.json, restoreEntity.json; schema:entity/data/ dataContract.json; schema:entity/datacontract/ contractValidation.json, dataContractResult.json; schema:entity/datacontract/odcs/ odcsDataContract.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:type/ entityHistory.json, entityReference.json, include.json
+- 이 파일이 씀 (32): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java, OpenMetadataApplicationConfig.java; service:clients/pipeline/ PipelineServiceClientFactory.java; service:datacontract/odcs/ ODCSImportAnalyzer.java, ODCSLenientReader.java, ODCSQualityRuleExporter.java, ODCSQualityRuleImporter.java, ODCSTestCaseMaterializer.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ DataContractRepository.java, EntityTimeSeriesDAO.java, ListFilter.java, TestCaseRepository.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/data/ DataContractMapper.java, ODCSTestCaseWriteGuard.java; service:security/ Authorizer.java; service:security/policyevaluator/ CreateResourceContext.java, OperationContext.java, ResourceContext.java, ResourceContextInterface.java; service:util/ EntityUtil.java, ODCSConverter.java, RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/exception/ JsonParsingException.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java, ResultList.java; openmetadata-spec/src/main/java/org/openmetadata/sdk/ PipelineServiceClientInterface.java
+- 쓰는 스키마 (11): schema:api/data/ createDataContract.json, restoreEntity.json; schema:entity/data/ dataContract.json, table.json; schema:entity/datacontract/ contractValidation.json, dataContractResult.json; schema:entity/datacontract/odcs/ odcsDataContract.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:type/ entityHistory.json, entityReference.json, include.json
 - API (1): ui:rest/ contractAPI.ts
+
+## ODCSTestCaseWriteGuard.java
+- 이 파일을 씀 (1): service:resources/data/ DataContractResource.java
+- 이 파일이 씀 (13): service:/ Entity.java; service:datacontract/odcs/ ODCSTestCaseMaterializer.java; service:exception/ EntityNotFoundException.java; service:limits/ Limits.java; service:resources/feeds/ MessageParser.java; service:security/ AuthRequest.java, AuthorizationException.java, AuthorizationLogic.java, Authorizer.java; service:security/policyevaluator/ CreateResourceContext.java, OperationContext.java, ResourceContextInterface.java, TestCaseResourceContext.java
+- 쓰는 스키마 (4): schema:entity/policies/accessControl/ resourceDescriptor.json; schema:tests/ testCase.json; schema:type/ entityReference.json, include.json

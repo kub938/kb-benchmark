@@ -3,7 +3,6 @@
 테이블 열 표시 메뉴에서 끌어 순서를 바꾸는 DraggableMenuItem 과 react-aria 용 DraggableMenuItemV2 컴포넌트.
 
 ## DraggableMenuItem.component.tsx
-- 이 파일을 씀 (1): ui:components/common/Table/ Table.tsx
 - 이 파일이 씀 (1): ui:components/common/Table/DraggableMenu/ DraggableMenuItem.interface.ts
 
 ## DraggableMenuItem.interface.ts

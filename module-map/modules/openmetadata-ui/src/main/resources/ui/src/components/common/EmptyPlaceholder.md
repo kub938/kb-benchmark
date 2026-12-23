@@ -3,7 +3,7 @@
 데이터 없음, 검색 결과 없음, 권한 없음, 오류 상태의 빈 화면 컴포넌트 모음. resolveSingleAction 이 handler 로 단일 액션을 만든다.
 
 ## CreatePlaceholder.tsx
-- 이 파일을 씀 (4): ui:components/Glossary/GlossaryTerms/tabs/ AssetsTabs.component.tsx; ui:components/common/CustomPropertyTable/ CustomPropertyTable.tsx; ui:components/common/EmptyPlaceholder/ index.ts; ui:pages/IntakeForms/ IntakeFormsPage.tsx
+- 이 파일을 씀 (6): ui:components/DataMarketplace/MarketplaceDataProductsWidget/ MarketplaceDataProductsWidget.component.tsx; ui:components/DataMarketplace/MarketplaceDomainsWidget/ MarketplaceDomainsWidget.component.tsx; ui:components/Glossary/GlossaryTerms/tabs/ AssetsTabs.component.tsx; ui:components/common/CustomPropertyTable/ CustomPropertyTable.tsx; ui:components/common/EmptyPlaceholder/ index.ts; ui:pages/IntakeForms/ IntakeFormsPage.tsx
 - 이 파일이 씀 (5): ui-core:components/application/empty-placeholder/ empty-placeholder.tsx; ui:components/common/EmptyPlaceholder/ EmptyPlaceholder.interface.ts, EmptyPlaceholder.utils.ts, PermissionPlaceholder.tsx; ui:utils/i18next/ LocalUtil.tsx
 
 ## EmptyPlaceholder.interface.ts
@@ -15,25 +15,24 @@
 - 이 파일이 씀 (1): ui-core:components/application/empty-placeholder/ empty-placeholder-shell.tsx
 
 ## NoDataPlaceholder.tsx
-- 이 파일을 씀 (1): ui:components/common/EmptyPlaceholder/ index.ts
+- 이 파일을 씀 (2): ui:components/common/EmptyPlaceholder/ index.ts; ui:pages/Glossary/GlossaryPage/ GlossaryPage.component.tsx
 - 이 파일이 씀 (2): ui-core:components/application/empty-placeholder/ empty-placeholder.tsx; ui:components/common/EmptyPlaceholder/ EmptyPlaceholder.interface.ts
 
 ## NoFilteredResultsPlaceholder.tsx
-- 이 파일을 씀 (3): ui:components/DataProduct/ DataProductListPage.tsx; ui:components/DomainListing/ DomainListPage.tsx; ui:components/common/EmptyPlaceholder/ index.ts
-- 이 파일이 씀 (3): ui-core:components/application/empty-placeholder/ empty-placeholder.tsx; ui:components/common/EmptyPlaceholder/ EmptyPlaceholder.interface.ts, EmptyPlaceholder.utils.ts
+- 이 파일을 씀 (2): ui:components/Glossary/GlossaryTermTab/ GlossaryTermTab.component.tsx; ui:components/common/EmptyPlaceholder/ index.ts
+- 이 파일이 씀 (4): ui-core:components/application/empty-placeholder/ empty-placeholder.tsx; ui-core:icons/ NoFilterFunnel.tsx; ui:components/common/EmptyPlaceholder/ EmptyPlaceholder.interface.ts, EmptyPlaceholder.utils.ts
 
 ## NoSearchResultsPlaceholder.tsx
-- 이 파일을 씀 (1): ui:components/common/EmptyPlaceholder/ index.ts
-- 이 파일이 씀 (2): ui-core:components/application/empty-placeholder/ empty-placeholder.tsx; ui:components/common/EmptyPlaceholder/ EmptyPlaceholder.interface.ts
+- 이 파일을 씀 (2): ui:components/Glossary/GlossaryTermTab/ GlossaryTermTab.component.tsx; ui:components/common/EmptyPlaceholder/ index.ts
+- 이 파일이 씀 (3): ui-core:components/application/empty-placeholder/ empty-placeholder.tsx; ui-core:icons/ NoSearch.tsx; ui:components/common/EmptyPlaceholder/ EmptyPlaceholder.interface.ts
 
 ## PermissionPlaceholder.tsx
 - 이 파일을 씀 (2): ui:components/common/EmptyPlaceholder/ CreatePlaceholder.tsx, index.ts
-- 이 파일이 씀 (3): ui-core:components/application/empty-placeholder/ empty-placeholder.tsx; ui:components/common/EmptyPlaceholder/ EmptyPlaceholder.interface.ts; ui:utils/i18next/ LocalUtil.tsx
+- 이 파일이 씀 (4): ui-core:components/application/empty-placeholder/ empty-placeholder.tsx; ui-core:icons/ Lock.tsx; ui:components/common/EmptyPlaceholder/ EmptyPlaceholder.interface.ts; ui:utils/i18next/ LocalUtil.tsx
 
 ## SomethingWentWrongPlaceholder.tsx
 - 이 파일을 씀 (1): ui:components/common/EmptyPlaceholder/ index.ts
 - 이 파일이 씀 (3): ui-core:components/application/empty-placeholder/ empty-placeholder.tsx; ui:components/common/EmptyPlaceholder/ EmptyPlaceholder.interface.ts, EmptyPlaceholder.utils.ts
 
 ## index.ts
-- 이 파일을 씀 (4): ui:components/DataMarketplace/MarketplaceDataProductsWidget/ MarketplaceDataProductsWidget.component.tsx; ui:components/DataMarketplace/MarketplaceDomainsWidget/ MarketplaceDomainsWidget.component.tsx; ui:components/OntologyExplorer/ OntologyExplorer.tsx; ui:pages/ColumnBulkOperations/ColumnGrid/ ColumnGrid.component.tsx
 - 이 파일이 씀 (8): ui:components/common/EmptyPlaceholder/ CreatePlaceholder.tsx, EmptyPlaceholder.interface.ts, EmptyPlaceholder.utils.ts, NoDataPlaceholder.tsx, NoFilteredResultsPlaceholder.tsx, NoSearchResultsPlaceholder.tsx, PermissionPlaceholder.tsx, SomethingWentWrongPlaceholder.tsx

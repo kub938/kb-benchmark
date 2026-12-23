@@ -8,4 +8,4 @@
 
 ## EntityTitleSection.tsx
 - 이 파일을 씀 (1): ui:components/Explore/EntitySummaryPanel/ EntitySummaryPanel.component.tsx
-- 이 파일이 씀 (14): ui-core:components/base/buttons/ button.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui:components/Modals/EntityNameModal/ EntityNameModal.component.tsx, EntityNameModal.interface.ts; ui:components/common/EntityTitleSection/ EntityTitleSection.interface.ts; ui:constants/ constants.ts; ui:enums/ entity.enum.ts; ui:rest/ tableAPI.ts; ui:utils/ BlockEditorPureUtils.ts, EntityNameUtils.ts, EntityUtilClassBase.ts, SearchClassBase.ts, StringUtils.ts, ToastUtils.ts
+- 이 파일이 씀 (14): ui-core:components/base/buttons/ button.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui:components/Modals/EntityNameModal/ EntityNameModal.component.tsx, EntityNameModal.interface.ts; ui:components/common/EntityTitleSection/ EntityTitleSection.interface.ts; ui:constants/ constants.ts; ui:enums/ entity.enum.ts; ui:rest/ tableAPI.ts; ui:utils/ BlockEditorPureUtils.ts, EntityNameUtils.ts, EntitySearchUtils.tsx, EntityUtilClassBase.ts, SearchClassBase.ts, ToastUtils.ts

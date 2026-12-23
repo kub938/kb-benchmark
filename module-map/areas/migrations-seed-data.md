@@ -5,8 +5,8 @@ Schema migrations, seed data and the operations CLI.
 경로 앞의 service:, ui:, ui-core:, schema: 는 줄인 표시다. 고를 때 이대로 적으면 된다.
 
 ## service:jdbi3
-엔티티별 Repository 와 CollectionDAO 로 DB 에 저장하고 조회한다. EntityRepository 를 상속해 테이블, 용어집, 태그, 사용자, 테스트, 워크플로 등 모든 엔티티를 다룬다.
-- 이 영역의 파일 1개 (폴더 전체 142개): MigrationDAO.java
+JDBI 기반 저장소 계층. EntityRepository 를 상속한 엔티티별 Repository 와 CollectionDAO 및 도메인별 DAO 가 DB 저장, 관계, 필드 채우기를 맡는다.
+- 이 영역의 파일 1개 (폴더 전체 175개): MigrationDAO.java
 - 이어진 모듈: service:jdbi3/locator, service:migration/utils, service:migration/api, service:
 
 ## service:migration
@@ -17,7 +17,8 @@ Schema migrations, seed data and the operations CLI.
 ## service:migration/api
 마이그레이션 실행 틀을 정의하는 모듈. MigrationProcess 인터페이스와 MigrationProcessImpl 이 스키마 변경 SQL과 데이터 이전을 실행하고, MigrationWorkflow 가 실행할 버전을 골라 순서대로 돌린다.
 - 파일 4개
-- 이어진 모듈: service:migration/context, service:util, service:migration/utils, service:
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(MigrationProcess.java, MigrationProcessImpl.java, MigrationWorkflow.java); 새 이름: getDataMigrationIdentity, getDataMigrationIdentity, overridesDataMigration, hasPendingWork, recordDataMigration; 없어진 이름: filterAndGetMigrationsToRun
+- 이어진 모듈: service:migration/context, service:migration/utils, service:util, service:
 
 ## service:migration/context
 마이그레이션 전후의 데이터 상태를 계산하는 모듈. MigrationWorkflowContext 가 초기와 단계별 컨텍스트를 구하고 MigrationContext, MigrationOps, CommonMigrationOps 가 compute 로 값을 만든다.
@@ -264,6 +265,26 @@ MySQL 용 v200 버전 마이그레이션. Migration 클래스의 runDataMigratio
 - 파일 1개
 - 이어진 모듈: service:migration/utils/v200, service:jdbi3/locator, service:migration/api, service:migration/utils
 
+## service:migration/mysql/v201
+MySQL 2.0.1 버전 마이그레이션 클래스. Migration.runDataMigration 이 해당 버전의 데이터 마이그레이션을 실행한다.
+- 파일 1개
+- 이어진 모듈: service:migration/api, service:migration/utils, service:migration/utils/v201
+
+## service:migration/mysql/v202
+MySQL 2.0.2 버전 마이그레이션 클래스. Migration.runDataMigration 이 해당 버전의 데이터 마이그레이션을 실행한다.
+- 파일 1개
+- 이어진 모듈: service:migration/utils/v202, service:migration/api, service:migration/utils
+
+## service:migration/mysql/v203
+MySQL 2.0.3 버전 마이그레이션 클래스. Migration.runDataMigration 이 해당 버전의 데이터 마이그레이션을 실행한다.
+- 파일 1개
+- 이어진 모듈: service:migration/utils/v203, service:migration/api, service:migration/utils
+
+## service:migration/mysql/v210
+MySQL 2.1.0 버전 마이그레이션 클래스. Migration.runDataMigration 이 해당 버전의 데이터 마이그레이션을 실행한다.
+- 파일 1개
+- 이어진 모듈: service:migration/utils/v210, service:jdbi3/locator, service:migration/api, service:migration/utils
+
 ## service:migration/postgres/v110
 PostgreSQL 용 v110 버전 마이그레이션. Migration 클래스의 runDataMigration 과 runPostDDLScripts 가 데이터 이전과 DDL 후처리를 수행한다.
 - 파일 1개
@@ -499,10 +520,30 @@ PostgreSQL 용 v200 버전 마이그레이션 단계. Migration 클래스의 run
 - 파일 1개
 - 이어진 모듈: service:migration/utils/v200, service:jdbi3/locator, service:migration/api, service:migration/utils
 
+## service:migration/postgres/v201
+PostgreSQL 2.0.1 버전 마이그레이션 클래스. Migration.runDataMigration 이 해당 버전의 데이터 마이그레이션을 실행한다.
+- 파일 1개
+- 이어진 모듈: service:migration/api, service:migration/utils, service:migration/utils/v201
+
+## service:migration/postgres/v202
+PostgreSQL 2.0.2 버전 마이그레이션 클래스. Migration.runDataMigration 이 해당 버전의 데이터 마이그레이션을 실행한다.
+- 파일 1개
+- 이어진 모듈: service:migration/utils/v202, service:migration/api, service:migration/utils
+
+## service:migration/postgres/v203
+PostgreSQL 2.0.3 버전 마이그레이션 클래스. Migration.runDataMigration 이 해당 버전의 데이터 마이그레이션을 실행한다.
+- 파일 1개
+- 이어진 모듈: service:migration/utils/v203, service:migration/api, service:migration/utils
+
+## service:migration/postgres/v210
+PostgreSQL 2.1.0 버전 마이그레이션 클래스. Migration.runDataMigration 이 해당 버전의 데이터 마이그레이션을 실행한다.
+- 파일 1개
+- 이어진 모듈: service:migration/utils/v210, service:jdbi3/locator, service:migration/api, service:migration/utils
+
 ## service:migration/utils
-마이그레이션 공통 유틸. MigrationFile 이 버전 폴더의 SQL 파일과 클래스 이름을 다루고, FlywayMigrationFile, PiiRecognizerMigrationUtil, SearchSettingsMergeUtil 이 있다.
-- 파일 5개
-- 이어진 모듈: service:jdbi3, service:util, service:migration/api, service:
+마이그레이션 공통 유틸. MigrationFile 이 버전별 SQL 파일을 읽고 FlywayMigrationFile, MigrationCodeFingerprint, SearchSettingsMergeUtil 이 파일 변환과 검색 설정 병합을 맡는다.
+- 파일 6개
+- 이어진 모듈: service:migration/api, service:util, service:jdbi3, service:
 
 ## service:migration/utils/V112
 v112 마이그레이션 유틸. fixExecutableTestSuiteFQN 으로 실행형 테스트 스위트 FQN 을 고치고 lowerCaseUserNameAndEmail 로 사용자 이름과 이메일을 소문자로 바꾼다.
@@ -597,7 +638,7 @@ v1115 마이그레이션 유틸. removeDeprecatedSamlAuthorityUrl 이 SAML 인�
 ## service:migration/utils/v1126
 파이프라인 서비스 사이의 서비스 리니지 엣지를 만들어 넣는 마이그레이션. migratePipelineServiceEdges 가 엣지를 모으고, 웹훅 인증 방식을 secretKey 로 되돌리는 revertWebhookAuthTypeToSecretKey 도 있다.
 - 파일 1개
-- 이어진 모듈: schema:type, service:, service:jdbi3, service:migration/mysql/v1126
+- 이어진 모듈: schema:type, service:jdbi3, service:, service:migration/mysql/v1126
 
 ## service:migration/utils/v1129
 태스크와 스레드에 도메인 정보를 채워 넣는 마이그레이션. migrateTaskDomains 가 스레드와 Task 엔티티의 domains 를 MySQL/Postgres 용 SQL 로 배치 삽입하여 도메인 사용자가 태스크를 보게 한다.
@@ -637,6 +678,7 @@ MongoDB 연결 정보를 연결 문자열 방식으로 옮기는 마이그레이
 ## service:migration/utils/v131
 저장된 스케줄의 cron 표현식을 새 형식으로 바꾸는 마이그레이션. migrateCronExpression 이 파이프라인과 애플리케이션 스케줄 값을 변환한다.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(MigrationUtil.java); 이름은 그대로
 - 이어진 모듈: service:jdbi3, service:migration/mysql/v133, service:migration/postgres/v133, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
 
 ## service:migration/utils/v132
@@ -657,6 +699,7 @@ dbt 설정에 dbtConfigType 값을 추가하는 마이그레이션. migrateDbtCo
 ## service:migration/utils/v150
 Automator 소유자와 정책을 옮기고, 옛 데이터 인사이트 파이프라인을 지우고 시스템 데이터 인사이트 차트를 만드는 마이그레이션. migrateTestCaseDimension 도 포함한다.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(MigrationUtil.java); 이름은 그대로
 - 이어진 모듈: service:jdbi3, schema:dataInsight/custom, service:, service:exception
 
 ## service:migration/utils/v153
@@ -667,7 +710,7 @@ Automator 소유자와 정책을 옮기고, 옛 데이터 인사이트 파이프
 ## service:migration/utils/v155
 LDAP 인증을 쓰는 사용자의 이름을 이메일 앞부분으로 바꾸고 사용자 이름 해시를 다시 계산하는 마이그레이션. updateUserNameToEmailPrefixForLdapAuthProvider 와 updateUserEntityNameHash 가 맡는다.
 - 파일 1개
-- 이어진 모듈: service:jdbi3, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, service:migration/mysql/v155, service:migration/postgres/v155
+- 이어진 모듈: openmetadata-spec/src/main/java/org/openmetadata/schema/utils, service:jdbi3, service:migration/mysql/v155, service:migration/postgres/v155
 
 ## service:migration/utils/v157
 테이블 비교(table diff) 테스트 정의의 파라미터를 새 형식으로 바꾸는 마이그레이션. migrateTableDiffParams 가 caseSensitiveColumns 파라미터 유무를 확인해 테스트 케이스를 고친다.
@@ -677,6 +720,7 @@ LDAP 인증을 쓰는 사용자의 이름을 이메일 앞부분으로 바꾸고
 ## service:migration/utils/v159
 애플리케이션 실행 기록(app extension)에 확장 이름을 채우는 마이그레이션. addAppExtensionName 과 updateAppExtension 이 저장된 행을 갱신한다.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(MigrationUtil.java); 이름은 그대로
 - 이어진 모듈: service:jdbi3, schema:entity/applications, service:, service:exception
 
 ## service:migration/utils/v160
@@ -737,12 +781,28 @@ Automator 의 태그·용어 추가 액션 설정을 새 형식으로 옮기는 
 ## service:migration/utils/v200
 Task 엔티티 도입에 맞춰 스레드와 제안(suggestion)을 태스크로 옮기고 Task 정책을 추가하는 대규모 마이그레이션. 검색 순위 설정 보충과 searchIndex 설정 복구(SearchIndexSettingsRepair)도 있다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(MigrationUtil.java); 새 이름: persistPolicyAndInvalidateCache
 - 이어진 모듈: service:jdbi3, schema:type, service:governance/workflows, common/src/main/java/org/openmetadata/common/utils
 
-## service:migration/utils/v210
-태스크 전환 뒤 옛 스레드 저장소를 보관 처리하는 마이그레이션. archiveLegacyThreadStorage 가 테이블 존재 여부를 확인하고 처리한다.
+## service:migration/utils/v201
+2.0.1 버전 데이터 마이그레이션 유틸. MigrationUtil 이 AutoPilot 워크플로를 불러와 다시 배포한다.
 - 파일 1개
-- 이어진 모듈: service:jdbi3/locator
+- 이어진 모듈: service:governance/workflows, service:jdbi3, service:, service:exception
+
+## service:migration/utils/v202
+2.0.2 검색 설정 복구 마이그레이션. SearchAllowedFieldsRepair 가 allowedFields 목록을, SearchNameKeywordRepair 가 name.keyword 검색 필드를 복원한다.
+- 파일 2개
+- 이어진 모듈: common/src/main/java/org/openmetadata/common/utils, service:migration/mysql/v202, service:migration/postgres/v202, service:migration/utils
+
+## service:migration/utils/v203
+2.0.3 마이그레이션 유틸. 용어 관계 카디널리티 보정, 서비스 간 리니지의 파이프라인 경유 복구, table 검색 설정에 aliases 필드를 추가한다.
+- 파일 3개
+- 이어진 모듈: service:jdbi3, schema:type, service:migration/mysql/v203, service:migration/postgres/v203
+
+## service:migration/utils/v210
+2.1.0 마이그레이션 유틸. Conversation V2 이전, 서비스 이름에 점이 든 FQN 복구, 데이터 계약 참조와 품질 차원 보정, 검색 집계·부스트 설정을 고친다.
+- 파일 11개
+- 이어진 모듈: service:jdbi3, schema:type, service:migration/mysql/v210, service:migration/postgres/v210
 
 ## service:seeding
 서버 시작 시 시드 데이터 적재 여부를 정하는 모듈. SeedDataGate 가 지문을 비교해 시드와 검색 템플릿 갱신 필요 여부를 판단하고 RequiredSeedRows 가 필수 행을 정의한다.
@@ -750,6 +810,6 @@ Task 엔티티 도입에 맞춰 스레드와 제안(suggestion)을 태스크로 
 - 이어진 모듈: service:jdbi3, service:resources/ai, service:, service:search
 
 ## service:util
-서버 공통 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, AsyncService, JsonPatchUtils, DescriptionSanitizer, 고아 데이터 정리, CSV 가져오기·내보내기 메시지 모델을 담는다.
-- 이 영역의 파일 1개 (폴더 전체 85개): OpenMetadataOperations.java
+서버 공용 유틸리티 모음. EntityUtil, FullyQualifiedName, EntityETag, DescriptionSanitizer, AsyncService, 고아 관계 정리, CSV 가져오기·내보내기 메시지, 외부 URL 정책 등이 있다.
+- 이 영역의 파일 1개 (폴더 전체 90개): OpenMetadataOperations.java
 - 이어진 모듈: service:jdbi3, service:util/dbtune, service:search, service:

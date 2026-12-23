@@ -3,11 +3,11 @@
 이미지와 첨부 파일을 저장하는 AssetService 와 S3, Azure, 메모리, NoOp 구현체. AssetServiceFactory 가 고르고 ObjectDeleteQueueService 가 삭제를 큐로 처리한다.
 
 ## AssetService.java
-- 이 파일을 씀 (11): service:attachments/ AssetServiceFactory.java, AzureAssetService.java, InMemoryAssetService.java, NoOpAssetService.java, QueuedDeleteAssetService.java, S3AssetService.java; service:drive/ ContextFileExtractionService.java; service:jdbi3/ ContextFileRepository.java, SystemRepository.java; service:resources/attachments/ AttachmentResource.java; service:resources/drive/ ContextFileResource.java
+- 이 파일을 씀 (11): service:attachments/ AssetServiceFactory.java, AzureAssetService.java, InMemoryAssetService.java, NoOpAssetService.java, QueuedDeleteAssetService.java, S3AssetService.java; service:context/center/ ContextFileProcessingService.java; service:jdbi3/ ContextFileRepository.java, SystemRepository.java; service:resources/attachments/ AttachmentResource.java; service:resources/drive/ ContextFileResource.java
 - 쓰는 스키마 (1): schema:attachments/ asset.json
 
 ## AssetServiceFactory.java
-- 이 파일을 씀 (5): service:drive/ ContextFileExtractionService.java; service:jdbi3/ ContextFileRepository.java, SystemRepository.java; service:resources/attachments/ AttachmentResource.java; service:resources/drive/ ContextFileResource.java
+- 이 파일을 씀 (5): service:context/center/ ContextFileProcessingService.java; service:jdbi3/ ContextFileRepository.java, SystemRepository.java; service:resources/attachments/ AttachmentResource.java; service:resources/drive/ ContextFileResource.java
 - 이 파일이 씀 (9): service:/ OpenMetadataApplicationConfig.java; service:attachments/ AssetService.java, AzureAssetService.java, InMemoryAssetService.java, NoOpAssetService.java, ObjectDeleteQueueService.java, QueuedDeleteAssetService.java, S3AssetService.java; service:config/ ObjectStorageConfiguration.java
 
 ## AzureAssetService.java

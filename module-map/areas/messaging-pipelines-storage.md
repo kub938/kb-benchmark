@@ -5,26 +5,30 @@ Topics, pipelines, containers and search-index entities.
 경로 앞의 service:, ui:, ui-core:, schema: 는 줄인 표시다. 고를 때 이대로 적으면 된다.
 
 ## service:jdbi3
-엔티티별 Repository 와 CollectionDAO 로 DB 에 저장하고 조회한다. EntityRepository 를 상속해 테이블, 용어집, 태그, 사용자, 테스트, 워크플로 등 모든 엔티티를 다룬다.
-- 이 영역의 파일 5개 (폴더 전체 142개): ContainerRepository.java, PipelineRepository.java, PipelineServiceRepository.java, SearchIndexRepository.java, TopicRepository.java
-- 이어진 모듈: schema:type, service:util, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, schema:entity/data
+JDBI 기반 저장소 계층. EntityRepository 를 상속한 엔티티별 Repository 와 CollectionDAO 및 도메인별 DAO 가 DB 저장, 관계, 필드 채우기를 맡는다.
+- 이 영역의 파일 5개 (폴더 전체 175개): ContainerRepository.java, PipelineRepository.java, PipelineServiceRepository.java, SearchIndexRepository.java, TopicRepository.java
+- 이어진 모듈: schema:type, service:util, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, schema:entity/services
 
 ## service:resources/pipelines
 파이프라인 REST API. PipelineResource 가 파이프라인의 목록·조회·일괄 생성과 갱신, 실행 상태(PipelineStatus)와 요약 조회를 처리하고 PipelineMapper 가 변환한다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(PipelineResource.java); 이름은 그대로
 - 이어진 모듈: schema:type, service:jdbi3, schema:api/data, service:
 
 ## service:resources/searchindex
 검색 인덱스 엔티티 REST API. SearchIndexResource 가 SearchIndex 의 목록·조회·일괄 생성과 갱신·오래된 항목 삭제·설명 수정을 처리하고 Mapper 가 변환한다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(SearchIndexResource.java); 이름은 그대로
 - 이어진 모듈: schema:type, service:jdbi3, schema:api/data, service:
 
 ## service:resources/storages
 스토리지 컨테이너(Container)를 관리하는 REST API. ContainerResource 가 목록, 조회, 일괄 생성, 오래된 항목 삭제, 패치, 팔로워를 처리하고 ContainerMapper 가 요청을 엔티티로 바꾼다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ContainerResource.java); 이름은 그대로
 - 이어진 모듈: schema:type, service:jdbi3, schema:api/data, schema:entity/data
 
 ## service:resources/topics
 메시징 토픽(Topic)을 관리하는 REST API. TopicResource 가 목록, 조회, 일괄 생성, 오래된 항목 삭제, 설명 수정, 버전을 처리하고 TopicMapper 가 요청을 엔티티로 바꾼다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(TopicResource.java); 이름은 그대로
 - 이어진 모듈: schema:type, service:jdbi3, schema:api/data, service:

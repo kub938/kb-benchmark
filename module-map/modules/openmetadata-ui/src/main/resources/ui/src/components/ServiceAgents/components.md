@@ -11,6 +11,7 @@
 - 이 파일이 씀 (3): ui-core:components/base/box/ box.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/skeleton/ skeleton.tsx
 
 ## AgentGroup.component.tsx
+- 설명: Agent 카드 목록을 그린다. isLoading 이면 스켈레톤, agents 가 비면 emptyPlaceholder, 아니면 agent.id 를 key 로 AgentCard 를 그린다. MetadataAgentsView 가 쓰고 Ingestion.component 의 isLoading 이 그대로 전달된다.
 - 이 파일을 씀 (1): ui:components/ServiceAgents/components/ MetadataAgentsView.component.tsx
 - 이 파일이 씀 (11): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/skeleton/ skeleton.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui:components/ServiceAgents/ AgentsPage.interface.ts; ui:components/ServiceAgents/components/ AgentCard.component.tsx, AgentCardSkeleton.component.tsx; ui:components/ServiceAgents/hooks/ useAgentActionAvailability.ts; ui:components/common/Loader/ Loader.tsx
 

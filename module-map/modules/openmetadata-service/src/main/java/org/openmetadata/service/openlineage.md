@@ -9,7 +9,7 @@ OpenLineage 이벤트를 리니지로 바꾸는 모듈. OpenLineageMapper 가 �
 
 ## OpenLineageEntityResolver.java
 - 이 파일을 씀 (2): service:openlineage/ OpenLineageMapper.java; service:resources/lineage/ OpenLineageResource.java
-- 이 파일이 씀 (6): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ EntityRepository.java, ListFilter.java; service:openlineage/ OpenLineageDatasetNameNormalizer.java
+- 이 파일이 씀 (7): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ EntityRepository.java, ListFilter.java; service:openlineage/ OpenLineageDatasetNameNormalizer.java; service:util/ LikeEscape.java
 - 쓰는 스키마 (7): schema:api/lineage/openlineage/ openLineageDataset.json, openLineageFacets.json; schema:entity/data/ container.json, pipeline.json, table.json; schema:type/ entityReference.json, include.json
 
 ## OpenLineageMapper.java

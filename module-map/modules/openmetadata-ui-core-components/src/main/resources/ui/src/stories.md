@@ -1,6 +1,6 @@
 # openmetadata-ui-core-components/src/main/resources/ui/src/stories
 
-코어 컴포넌트의 Storybook 스토리 모음. Alert, Avatar, Badge, Table, Modal, Slider, Pagination 등 컴포넌트별 사용 예를 보여준다.
+UI 코어 컴포넌트의 Storybook 스토리 모음. Modal, Avatar, FilterSelect, Table, Tags, Toast, Tree 등 컴포넌트별 사용 예와 변형을 보여 준다.
 
 ## Accordion.stories.tsx
 - 이 파일이 씀 (1): ui-core:components/application/accordion/ accordion.tsx
@@ -62,6 +62,9 @@
 ## EmptyPlaceholder.stories.tsx
 - 이 파일이 씀 (1): ui-core:components/application/empty-placeholder/ empty-placeholder.tsx
 
+## EntityTags.stories.tsx
+- 이 파일이 씀 (5): ui-core:components/application/tag/ auto-classification-tag.tsx, classification-tag.tsx, data-product-tag.tsx, domain-tag.tsx, glossary-tag.tsx
+
 ## FeaturedIcon.stories.tsx
 - 이 파일이 씀 (1): ui-core:components/foundations/featured-icon/ featured-icon.tsx
 
@@ -74,8 +77,17 @@
 ## FilterBar.stories.tsx
 - 이 파일이 씀 (4): ui-core:components/application/filter-bar/ filter-bar.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/input/ input.tsx; ui-core:components/base/select/ select.tsx
 
+## FilterSelect.stories.tsx
+- 이 파일이 씀 (2): ui-core:components/application/filter-select/ filter-select.tsx, filter-select.types.ts
+
 ## Grid.stories.tsx
 - 이 파일이 씀 (1): ui-core:components/base/grid/ grid.tsx
+
+## HoverCard.stories.tsx
+- 이 파일이 씀 (2): ui-core:components/application/hover-card/ hover-card.tsx; ui-core:components/base/avatar/ avatar.tsx
+
+## Icons.stories.tsx
+- 이 파일이 씀 (2): ui-core:icons/ index.ts; ui-core:icons-static/ types.ts
 
 ## Input.stories.tsx
 - 이 파일이 씀 (2): ui-core:components/base/input/ input.tsx; ui-core:components/base/textarea/ textarea.tsx
@@ -107,14 +119,26 @@
 ## Select.stories.tsx
 - 이 파일이 씀 (1): ui-core:components/base/select/ select.tsx
 
+## SimpleModal.stories.tsx
+- 이 파일이 씀 (2): ui-core:components/application/modals/ simple-modal.tsx; ui-core:components/base/buttons/ button.tsx
+
+## SkeletonParagraph.stories.tsx
+- 이 파일이 씀 (1): ui-core:components/base/skeleton/ skeleton-paragraph.tsx
+
 ## SlideoutMenu.stories.tsx
 - 이 파일이 씀 (2): ui-core:components/application/slideout-menus/ slideout-menu.tsx; ui-core:components/base/buttons/ button.tsx
 
 ## Slider.stories.tsx
 - 이 파일이 씀 (1): ui-core:components/base/slider/ slider.tsx
 
+## StatusBadge.stories.tsx
+- 이 파일이 씀 (2): ui-core:components/base/badges/ badge-types.ts, badges.tsx
+
 ## Table.stories.tsx
 - 이 파일이 씀 (3): ui-core:components/application/pagination/ pagination.tsx; ui-core:components/application/table/ table.tsx; ui-core:components/base/badges/ badges.tsx
+
+## TagSelect.stories.tsx
+- 이 파일이 씀 (1): ui-core:components/base/select/ tag-select.tsx
 
 ## Tags.stories.tsx
 - 이 파일이 씀 (1): ui-core:components/base/tags/ tags.tsx
@@ -132,7 +156,7 @@
 - 이 파일이 씀 (1): ui-core:components/application/tree/ tree.tsx
 
 ## TreeSelect.stories.tsx
-- 이 파일이 씀 (2): ui-core:components/application/tree-select/ tree-select.tsx, tree-select.types.ts
+- 이 파일이 씀 (6): ui-core:components/application/filter-select/ filter-select.tsx; ui-core:components/application/tag/ glossary-tag.tsx; ui-core:components/application/tree-select/ tree-select.types.ts; ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/base/card/ card.tsx; ui-core:icons/ index.ts
 
 ## Typography.stories.tsx
 - 이 파일이 씀 (1): ui-core:components/foundations/ typography.tsx

@@ -25,7 +25,7 @@ SAML 로그인용 서블릿 모음. SamlLoginServlet, SamlAssertionConsumerServl
 
 ## SamlSettingsHolder.java
 - 이 파일을 씀 (3): service:/ OpenMetadataApplication.java; service:security/auth/ SamlAuthServletHandler.java; service:security/saml/ SamlMetadataServlet.java
-- 이 파일이 씀 (3): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ OpenMetadataApplicationConfig.java; service:security/auth/ SecurityConfigurationManager.java
+- 이 파일이 씀 (4): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ OpenMetadataApplicationConfig.java; service:security/ TokenValidityResolver.java; service:security/auth/ SecurityConfigurationManager.java
 - 쓰는 스키마 (3): schema:configuration/ authenticationConfiguration.json, authorizerConfiguration.json; schema:security/client/ samlSSOClientConfig.json
 
 ## SamlTokenRefreshServlet.java

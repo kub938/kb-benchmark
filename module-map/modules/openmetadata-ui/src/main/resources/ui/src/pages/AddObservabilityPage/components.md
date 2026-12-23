@@ -8,5 +8,5 @@
 
 ## ObservabilityAlertFormFields.tsx
 - 이 파일을 씀 (1): ui:pages/AddObservabilityPage/components/ ObservabilityAlertForm.tsx
-- 이 파일이 씀 (7): ui:components/Alerts/AlertFormSourceItem/ AlertFormSourceItem.tsx; ui:components/Alerts/DestinationFormItem/ DestinationFormItem.component.tsx; ui:components/Alerts/ObservabilityFormFiltersItem/ ObservabilityFormFiltersItem.tsx; ui:components/Alerts/ObservabilityFormTriggerItem/ ObservabilityFormTriggerItem.tsx; ui:components/common/RichTextEditor/ RichTextEditor.tsx; ui:constants/ Form.constants.ts; ui:pages/AddObservabilityPage/ AddObservabilityPage.interface.ts
+- 이 파일이 씀 (7): ui:components/Alerts/AlertFormSourceItem/ AlertFormSourceItem.tsx; ui:components/Alerts/DestinationFormItem/ DestinationFormItemFormBridge.tsx; ui:components/Alerts/ObservabilityFormFiltersItem/ ObservabilityFormFiltersItem.tsx; ui:components/Alerts/ObservabilityFormTriggerItem/ ObservabilityFormTriggerItem.tsx; ui:components/common/RichTextEditor/ RichTextEditor.tsx; ui:constants/ Form.constants.ts; ui:pages/AddObservabilityPage/ AddObservabilityPage.interface.ts
 - 쓰는 스키마 (2): schema:entity/events/ notificationTemplate.json; schema:events/ eventSubscription.json

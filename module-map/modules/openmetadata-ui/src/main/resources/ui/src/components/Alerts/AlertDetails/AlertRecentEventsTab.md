@@ -3,7 +3,7 @@
 알림 상세의 최근 이벤트 탭. AlertRecentEventsTab 이 AlertEventDetailsToDisplay 형태로 이벤트를 보여준다.
 
 ## AlertRecentEventsTab.interface.ts
-- 이 파일을 씀 (2): ui:components/Alerts/AlertDetails/AlertRecentEventsTab/ AlertRecentEventsTab.tsx; ui:utils/Alerts/ AlertsUtilPure.ts
+- 이 파일을 씀 (3): ui:components/Alerts/AlertDetails/AlertRecentEventsTab/ AlertRecentEventsTab.tsx; ui:components/observability/Alerts/ AlertAiRecentEventsTab.tsx; ui:utils/Alerts/ AlertsUtilPure.ts
 - 쓰는 스키마 (2): schema:events/ eventSubscription.json; schema:events/api/ typedEvent.json
 
 ## AlertRecentEventsTab.tsx

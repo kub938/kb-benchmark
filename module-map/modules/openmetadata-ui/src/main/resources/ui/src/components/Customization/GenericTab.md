@@ -12,6 +12,6 @@
 - 쓰는 스키마 (1): schema:system/ui/ page.json
 
 ## LeftPanelContainer.tsx
-- 이 파일을 씀 (2): ui:components/Customization/CustomizeTabWidget/ CustomizeTabWidget.tsx; ui:components/DataAssets/CommonWidgets/ CommonWidgets.tsx
+- 이 파일을 씀 (2): ui:components/Customization/CustomizeTabWidget/ CustomizeTabWidget.tsx; ui:components/DataAssets/CommonWidgets/widgets/ LeftPanelWidget.tsx
 - 이 파일이 씀 (6): ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/Customization/GenericWidget/ GenericWidget.tsx; ui:components/MyData/CustomizableComponents/EmptyWidgetPlaceholder/ EmptyWidgetPlaceholder.tsx; ui:hooks/ useGridLayoutDirection.ts; ui:pages/CustomizablePage/ CustomizablePage.interface.ts; ui:utils/CustomizePage/ CustomizePageDispatchUtils.ts
 - 쓰는 스키마 (1): schema:system/ui/ page.json

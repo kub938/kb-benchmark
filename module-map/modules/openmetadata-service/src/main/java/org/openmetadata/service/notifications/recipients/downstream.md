@@ -8,5 +8,5 @@
 - 쓰는 스키마 (2): schema:events/ eventSubscription.json; schema:type/ changeEvent.json
 
 ## EntityLineageResolver.java
-- 이 파일을 씀 (7): service:notifications/recipients/ RecipientResolver.java; service:notifications/recipients/downstream/impl/ DataContractLineageResolver.java, DefaultLineageResolver.java, LineageBasedDownstreamHandler.java, TestCaseLineageResolver.java, TestSuiteLineageResolver.java, ThreadLineageResolver.java
+- 이 파일을 씀 (7): service:notifications/recipients/ RecipientResolver.java; service:notifications/recipients/downstream/impl/ ConversationLineageResolver.java, DataContractLineageResolver.java, DefaultLineageResolver.java, LineageBasedDownstreamHandler.java, TestCaseLineageResolver.java, TestSuiteLineageResolver.java
 - 쓰는 스키마 (2): schema:type/ changeEvent.json, entityReference.json
