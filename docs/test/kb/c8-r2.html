@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#14 수집 프로세스가 강제 종료되면 Agent가 Agent List에서 잠시 사라짐</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }
+  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; }
+  .ln { color: var(--muted); user-select: none; display: inline-block; width: 3ch; text-align: right; margin-right: 12px; }
+  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }
+  .diagram { overflow-x: auto; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .diagram svg text { fill: var(--text); font: 13px -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }
+  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .diagram .edge-label { fill: var(--muted); font-size: 11px; }
+  .legend { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+  .legend .swatch { width: 14px; height: 14px; border-radius: 3px; background: var(--hot-soft); border: 1.5px solid var(--hot); }
+  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }
+  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  ol.flow li.hot { border-left-color: var(--hot); }
+  ol.flow li.hot::before { background: var(--hot); color: #fff; }
+  ul.files { padding-left: 18px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">
+    <span><a href="https://github.com/kub938/kb-benchmark/issues/14">이슈 #14</a></span>
+    <span>작성 기준 커밋 <code>d0c1edc8</code></span>
+    <span>2026-12-23</span>
+  </div>
+  <h1>수집 프로세스가 강제 종료되면 Agent가 Agent List에서 잠시 사라짐</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card">
+    <dl>
+      <dt>문제</dt>
+      <dd>수집 Agent 여러 개가 실행 중일 때 그중 하나의 프로세스를 SIGKILL로 죽이거나 컨테이너를 멈추면, 그 Agent가 Agent List에서 사라지고 새로고침해야 다시 보인다. 기대 동작은 목록에 계속 보이거나 새로고침 없이 자동 갱신되는 것이다.</dd>
+      <dt>문제 원인</dt>
+      <dd>
+        <ol>
+          <li>목록은 부모 페이지가 가져온 <code>ingestionPipelines</code>와 SSE 스트림 이벤트를 <code>useMetadataAgents</code>가 합쳐 만든다. <a href="https://github.com/kub938/kb-benchmark/blob/d0c1edc8a0fc876d3ee447ed42d309e73772f029/openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/hooks/useMetadataAgents.ts#L75-L105">useMetadataAgents.ts:75-105</a></li>
+          <li>강제 종료된 프로세스는 마지막 진행 이벤트를 보내지 못한다. 백엔드는 터미널 이벤트(<code>PIPELINE_COMPLETE</code>/<code>ERROR</code>)에서만 실행 중인 run을 지운다. <a href="https://github.com/kub938/kb-benchmark/blob/d0c1edc8a0fc876d3ee447ed42d309e73772f029/openmetadata-service/src/main/java/org/openmetadata/service/monitoring/IngestionProgressTracker.java#L201-L216">IngestionProgressTracker.java:201-216</a></li>
+          <li>프론트도 터미널 이벤트가 있어야 <code>liveOverridesRef</code> 정리와 <code>refetchAgent</code> 보정이 일어난다. <a href="https://github.com/kub938/kb-benchmark/blob/d0c1edc8a0fc876d3ee447ed42d309e73772f029/openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/hooks/useMetadataAgents.ts#L180-L207">useMetadataAgents.ts:180-207</a></li>
+          <li>코드상 UI에는 Agent를 목록에서 걸러내는 로직이 없다(<code>AgentGroup</code>은 개수만 센다). 따라서 "사라짐"은 목록 재조회 결과(<code>getIngestionPipelines</code> 또는 ES 검색)에서 해당 pipeline이 빠지거나 상태가 바뀐 채 오는 경우로 보이나 코드로 확인하지 못했다. <span class="badge guess">추정</span></li>
+        </ol>
+      </dd>
+      <dt>결과</dt>
+      <dd>강제 종료된 Agent가 터미널 이벤트 없이 목록에서 사라지거나 상태가 갱신되지 않아, 사용자가 페이지를 새로고침해야 실제 상태를 볼 수 있다.</dd>
+    </dl>
+  </div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 760 300" role="img" aria-label="모듈 관계도">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+      <g class="node"><rect x="20" y="20" width="190" height="50" rx="8"/><text x="115" y="50" text-anchor="middle">ServiceDetailsPage.tsx</text></g>
+      <g class="node hot"><rect x="285" y="20" width="190" height="50" rx="8"/><text x="380" y="50" text-anchor="middle">useMetadataAgents.ts</text></g>
+      <g class="node"><rect x="550" y="20" width="190" height="50" rx="8"/><text x="645" y="50" text-anchor="middle">MetadataAgentsView</text></g>
+      <path class="edge" d="M210,45 L285,45" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="248" y="38" text-anchor="middle">pipelines</text>
+      <path class="edge" d="M475,45 L550,45" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="512" y="38" text-anchor="middle">agents</text>
+      <g class="node"><rect x="285" y="130" width="190" height="50" rx="8"/><text x="380" y="160" text-anchor="middle">useServiceProgressStream</text></g>
+      <path class="edge" d="M380,130 L380,70" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="415" y="105" text-anchor="middle">onEvent</text>
+      <g class="node"><rect x="20" y="130" width="190" height="50" rx="8"/><text x="115" y="160" text-anchor="middle">getIngestionPipelines</text></g>
+      <path class="edge" d="M115,130 L115,70" marker-end="url(#arrow)"/>
+      <g class="node hot"><rect x="285" y="230" width="190" height="50" rx="8"/><text x="380" y="260" text-anchor="middle">IngestionProgressTracker</text></g>
+      <path class="edge" d="M380,230 L380,180" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="440" y="210" text-anchor="middle">SSE /progress/service/…</text>
+    </svg>
+    <div class="legend"><span class="swatch"></span>빨간색 칸 = 이슈 발생 지점</div>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <ol class="flow">
+      <li>서비스 페이지 진입 → <code>getAllIngestionWorkflows</code>가 pipeline 목록을 가져와 <code>ingestionPipelines</code>에 저장</li>
+      <li><code>useMetadataAgents</code>가 목록으로 agents를 만들고, <code>useServiceProgressStream</code>이 서비스 단위 SSE에 연결</li>
+      <li>Agent들이 실행되며 진행 이벤트가 오고, <code>handleProgressEvent</code>가 <code>liveOverridesRef</code>와 agents를 갱신</li>
+      <li class="hot">한 프로세스가 SIGKILL/컨테이너 중지로 종료 → <code>PIPELINE_COMPLETE</code>/<code>ERROR</code> 이벤트가 오지 않음 <span class="badge hot">증상 발생</span></li>
+      <li class="hot">백엔드 <code>serviceActiveRuns</code>에 해당 run이 남고, 프론트는 마지막 running 상태를 유지하며 <code>syncCompletedAgents</code>도 호출되지 않음 <span class="badge hot">증상 발생</span></li>
+      <li class="hot">목록이 다시 조회되는 시점에 해당 Agent가 목록에서 빠져 보임. 새로고침하면 다시 나타남 <span class="badge guess">추정</span></li>
+    </ol>
+  </div>
+
+  <h2>모듈별 상세 동작</h2>
+
+  <div class="card hot">
+    <h3><code>openmetadata-ui/.../ServiceAgents/hooks/useMetadataAgents.ts</code> <span class="badge role">훅</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>pipeline 목록과 SSE 이벤트를 합쳐 Agent view-model을 만든다.</dd>
+      <dt>입력</dt><dd><code>pipelines</code>, <code>serviceCategory</code>, <code>serviceFqn</code>, SSE <code>ServiceProgressEvent</code></dd>
+      <dt>동작</dt><dd><code>pipelines</code>가 바뀔 때마다 agents를 통째로 다시 만든다(running 오버라이드만 보존). 터미널 이벤트가 있어야 오버라이드를 지우고 완료된 Agent를 <code>refetchAgent</code>로 보정한다.</dd>
+      <dt>출력</dt><dd><code>{ agents, discoveredCount }</code></dd>
+      <dt>이슈 관계</dt><dd>터미널 이벤트가 없는 강제 종료를 처리하는 경로가 없다. 오버라이드와 보정은 모두 터미널 이벤트에 의존한다.</dd>
+    </dl>
+    <pre><code><span class="ln">180</span>const isTerminal = isTerminalProgressUpdate(event.event.updateType);
+<span class="ln">187</span>if (isTerminal) {
+<span class="hl"><span class="ln">188</span>  liveOverridesRef.current.delete(agent.fqn);</span>
+<span class="ln">189</span>} else {
+<span class="ln">190</span>  liveOverridesRef.current.set(agent.fqn, next);
+<span class="ln">191</span>}
+<span class="ln">199</span>if (isTerminal) {
+<span class="hl"><span class="ln">200</span>  completedThisSessionRef.current.add(event.pipelineFqn);</span></code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/d0c1edc8a0fc876d3ee447ed42d309e73772f029/openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/hooks/useMetadataAgents.ts#L140-L210">useMetadataAgents.ts:140-210</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>openmetadata-service/.../monitoring/IngestionProgressTracker.java</code> <span class="badge role">서비스</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>run별 진행 상태를 보관하고 서비스 단위 SSE 리스너에 전달하며, 접속 시 활성 run 스냅샷을 재생한다.</dd>
+      <dt>입력</dt><dd><code>updateProgress(pipelineFqn, runId, update, ingestionPipeline)</code></dd>
+      <dt>동작</dt><dd><code>routeToService</code>가 이벤트를 <code>serviceActiveRuns</code>에 기록하고 리스너에 알린다. run 제거는 터미널 이벤트일 때만 한다.</dd>
+      <dt>출력</dt><dd>SSE 이벤트, <code>getActiveRunSnapshots</code> 스냅샷</dd>
+      <dt>이슈 관계</dt><dd>프로세스가 죽으면 터미널 이벤트가 없어 run이 활성 상태로 남는다(제거하는 별도 만료 로직은 이 파일에서 찾지 못함).</dd>
+    </dl>
+    <a href="https://github.com/kub938/kb-benchmark/blob/d0c1edc8a0fc876d3ee447ed42d309e73772f029/openmetadata-service/src/main/java/org/openmetadata/service/monitoring/IngestionProgressTracker.java#L178-L216">IngestionProgressTracker.java:178-216</a>
+  </div>
+
+  <div class="card">
+    <h3><code>openmetadata-ui/.../pages/ServiceDetailsPage/ServiceDetailsPage.tsx</code> <span class="badge role">페이지</span></h3>
+    <dl>
+      <dt>역할</dt><dd>pipeline 목록을 조회해 <code>ingestionPipelines</code> 상태로 들고, <code>useMetadataAgents</code>에 넘긴다.</dd>
+      <dt>입력</dt><dd>검색어, 상태·타입 필터, 새로고침</dd>
+      <dt>동작</dt><dd>필터가 없으면 <code>getIngestionPipelines</code>, 있으면 ES <code>searchQuery</code>로 목록을 채운다. 목록은 마운트·필터 변경·새로고침 때만 재조회되고 SSE 이벤트로는 재조회되지 않는다.</dd>
+      <dt>출력</dt><dd><code>ingestionPipelines</code>(→ hook의 <code>pipelines</code>)</dd>
+      <dt>이슈 관계</dt><dd>목록의 원천. 재조회 결과에서 Agent가 빠지는지가 "사라짐"의 후보 지점이다. <span class="badge guess">추정</span></dd>
+    </dl>
+    <a href="https://github.com/kub938/kb-benchmark/blob/d0c1edc8a0fc876d3ee447ed42d309e73772f029/openmetadata-ui/src/main/resources/ui/src/pages/ServiceDetailsPage/ServiceDetailsPage.tsx#L608-L640">ServiceDetailsPage.tsx:608-640</a>
+  </div>
+
+  <div class="card">
+    <h3><code>openmetadata-ui/.../ServiceAgents/hooks/useServiceProgressStream.ts</code> <span class="badge role">훅</span></h3>
+    <dl>
+      <dt>역할</dt><dd>서비스 단위 SSE 연결을 공유해 이벤트를 구독자에게 전달한다.</dd>
+      <dt>입력</dt><dd><code>serviceCategory</code>, <code>serviceFqn</code>, <code>onEvent</code></dd>
+      <dt>동작</dt><dd><code>/api/v1/services/ingestionPipelines/progress/service/{serviceType}/{fqn}/stream</code>에 연결하고, 끊기면 백오프로 재연결한다. 재연결 시 백엔드가 활성 run 스냅샷을 다시 보낸다.</dd>
+      <dt>출력</dt><dd><code>onEvent</code> 호출, <code>streamHealth</code></dd>
+      <dt>이슈 관계</dt><dd>전제 경로. 프로세스 종료를 알리는 이벤트 종류가 스트림에 없다.</dd>
+    </dl>
+    <a href="https://github.com/kub938/kb-benchmark/blob/d0c1edc8a0fc876d3ee447ed42d309e73772f029/openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/hooks/useServiceProgressStream.ts#L127-L181">useServiceProgressStream.ts:127-181</a>
+  </div>
+
+  <div class="card">
+    <h3><code>openmetadata-service/.../ingestionpipelines/IngestionPipelineResource.java</code> <span class="badge role">API</span></h3>
+    <dl>
+      <dt>역할</dt><dd>스트림 엔드포인트와 진행 업데이트(PUT) 엔드포인트를 제공한다.</dd>
+      <dt>입력</dt><dd><code>GET /progress/service/{serviceType}/{serviceFqn}/stream</code>, <code>PUT /progress/{fqn}/{runId}</code></dd>
+      <dt>동작</dt><dd>스트림은 <code>repository.streamServiceProgress</code>(→ <code>ServiceProgressStreamer</code>)로 위임한다. 진행 업데이트는 수집 프로세스가 직접 보낸다.</dd>
+      <dt>출력</dt><dd>SSE 응답</dd>
+      <dt>이슈 관계</dt><dd>진행 이벤트의 유일한 출처가 수집 프로세스의 PUT이라, 프로세스가 죽으면 이벤트가 끊긴다.</dd>
+    </dl>
+    <a href="https://github.com/kub938/kb-benchmark/blob/d0c1edc8a0fc876d3ee447ed42d309e73772f029/openmetadata-service/src/main/java/org/openmetadata/service/resources/services/ingestionpipelines/IngestionPipelineResource.java#L1939-L1975">IngestionPipelineResource.java:1939-1975</a>
+  </div>
+
+  <div class="card">
+    <h3><code>openmetadata-ui/.../ServiceAgents/utils/agentsDataMapper.ts</code> <span class="badge role">유틸</span></h3>
+    <dl>
+      <dt>역할</dt><dd>pipeline을 Agent view-model로 변환한다.</dd>
+      <dt>입력</dt><dd><code>IngestionPipeline</code></dd>
+      <dt>동작</dt><dd>최신 <code>pipelineStatuses[0]</code> 상태로 status를 정한다. 상태가 없으면 <code>'none'</code>이다.</dd>
+      <dt>출력</dt><dd><code>Agent</code></dd>
+      <dt>이슈 관계</dt><dd>매핑 단계에서 Agent를 버리지는 않는다(전제 확인용).</dd>
+    </dl>
+    <a href="https://github.com/kub938/kb-benchmark/blob/d0c1edc8a0fc876d3ee447ed42d309e73772f029/openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/utils/agentsDataMapper.ts#L297-L333">agentsDataMapper.ts:297-333</a>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li>Agent가 "사라지는" 정확한 지점을 코드로 확인하지 못했다. 재현하며 네트워크 탭에서 <code>/ingestionPipelines</code> 목록 응답과 SSE 프레임에 해당 pipeline이 있는지 확인해야 한다.</li>
+    <li>kill 후 서버가 해당 pipeline의 status를 어떻게 바꾸는지(<code>IngestionPipelineRepository</code>, 플랫폼 서비스 클라이언트)는 읽지 않았다.</li>
+    <li>필터 사용 시 쓰는 ES 검색 인덱스의 반영 지연 여부.</li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul class="files">
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/d0c1edc8a0fc876d3ee447ed42d309e73772f029/openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/hooks/useMetadataAgents.ts"><code>useMetadataAgents.ts</code></a> — 목록과 SSE 병합</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/d0c1edc8a0fc876d3ee447ed42d309e73772f029/openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/hooks/useServiceProgressStream.ts"><code>useServiceProgressStream.ts</code></a> — SSE 구독</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/d0c1edc8a0fc876d3ee447ed42d309e73772f029/openmetadata-ui/src/main/resources/ui/src/pages/ServiceDetailsPage/ServiceDetailsPage.tsx"><code>ServiceDetailsPage.tsx</code></a> — 목록 조회</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/d0c1edc8a0fc876d3ee447ed42d309e73772f029/openmetadata-ui/src/main/resources/ui/src/utils/AgentsProgressPureUtils.ts"><code>AgentsProgressPureUtils.ts</code></a> — 진행 이벤트 적용</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/d0c1edc8a0fc876d3ee447ed42d309e73772f029/openmetadata-service/src/main/java/org/openmetadata/service/monitoring/IngestionProgressTracker.java"><code>IngestionProgressTracker.java</code></a> — 활성 run 추적</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/d0c1edc8a0fc876d3ee447ed42d309e73772f029/openmetadata-service/src/main/java/org/openmetadata/service/monitoring/ServiceProgressStreamer.java"><code>ServiceProgressStreamer.java</code></a> — 서비스 SSE</li>
+  </ul>
+
+  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+<!-- codebase-map:start -->
+<!-- codebase-map: 측정용 블록 (inject_snippet.py가 자동 삽입, 직접 수정하지 말 것) -->
+<!-- 1) manifest: HTML이 "고칠 곳"이라고 판단한 파일 목록 (관련도 높은 순, 저장소 루트 기준 상대 경로) -->
+<script type="application/json" id="codebase-map-manifest">{"issue": "KBR2-14", "generated_at": "2026-12-23T06:08:24+00:00", "files": ["openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/hooks/useMetadataAgents.ts", "openmetadata-service/src/main/java/org/openmetadata/service/monitoring/IngestionProgressTracker.java", "openmetadata-ui/src/main/resources/ui/src/pages/ServiceDetailsPage/ServiceDetailsPage.tsx", "openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/hooks/useServiceProgressStream.ts", "openmetadata-service/src/main/java/org/openmetadata/service/monitoring/ServiceProgressStreamer.java", "openmetadata-service/src/main/java/org/openmetadata/service/resources/services/ingestionpipelines/IngestionPipelineResource.java", "openmetadata-ui/src/main/resources/ui/src/utils/AgentsProgressPureUtils.ts", "openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/utils/agentsDataMapper.ts"]}</script>
+
+<!-- 2) 피드백 패널 -->
+<style>
+  #cbm-feedback { position: fixed; right: 16px; bottom: 16px; z-index: 2147483647;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #fff; color: #1f2328; border: 1px solid #d0d7de; border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12); padding: 12px 14px; width: 260px; }
+  #cbm-feedback p { margin: 0 0 8px; font-weight: 600; }
+  #cbm-feedback .cbm-row { display: flex; gap: 6px; }
+  #cbm-feedback button { flex: 1; padding: 6px 4px; border: 1px solid #d0d7de; border-radius: 6px;
+    background: #f6f8fa; color: inherit; font: inherit; cursor: pointer; }
+  #cbm-feedback button:hover:not(:disabled) { background: #eaeef2; }
+  #cbm-feedback button:disabled { cursor: default; opacity: .55; }
+  #cbm-feedback button.cbm-picked { border-color: #0969da; background: #ddf4ff; }
+  #cbm-feedback textarea { box-sizing: border-box; width: 100%; margin: 8px 0 6px; padding: 6px 8px;
+    border: 1px solid #d0d7de; border-radius: 6px; background: #fff; color: inherit; font: inherit; resize: vertical; }
+  #cbm-feedback .cbm-msg { margin-top: 8px; color: #59636e; min-height: 1em; }
+  #cbm-feedback .cbm-close { position: absolute; top: 4px; right: 8px; border: 0; background: none;
+    flex: none; padding: 2px; color: #59636e; }
+</style>
+<div id="cbm-feedback" role="region" aria-label="분석 피드백">
+  <button class="cbm-close" type="button" aria-label="닫기">×</button>
+  <p>이 분석이 이슈 파악에 도움이 됐나요?</p>
+  <div class="cbm-row">
+    <button type="button" data-vote="helpful">도움됨</button>
+    <button type="button" data-vote="not_helpful">도움 안 됨</button>
+    <button type="button" data-vote="wrong">분석 오류</button>
+  </div>
+  <textarea rows="3" maxlength="1000" aria-label="의견" placeholder="의견을 남겨 주세요 (선택)"></textarea>
+  <div class="cbm-row"><button type="button" class="cbm-save">저장</button></div>
+  <div class="cbm-msg" aria-live="polite"></div>
+</div>
+
+<!-- 3) 열람 기록 + 투표 전송 -->
+<script>
+(function () {
+  var SINK_URL = "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec";
+  var VIEWER_KEY = "codebase-map-viewer";
+  var LABELS = { helpful: "도움됨", not_helpful: "도움 안 됨", wrong: "분석 오류" };
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function getViewer(ask) {
+    var v = store(VIEWER_KEY);
+    if (!v && ask) {
+      v = (window.prompt("측정용으로 GitHub 아이디를 입력해 주세요 (처음 한 번만 물어봐요)") || "").trim();
+      if (v) store(VIEWER_KEY, v);
+    }
+    return v;
+  }
+
+  var manifest;
+  try { manifest = JSON.parse(document.getElementById("codebase-map-manifest").textContent); } catch (e) { return; }
+  var issue = manifest.issue;
+  var voteKey = "codebase-map-vote:" + issue;
+
+  // --- 열람 기록 (실패해도 HTML 사용에는 영향 없음)
+  try {
+    var viewPayload = JSON.stringify({ type: "view", issue: issue, viewer: getViewer(true) || "unknown",
+                                       page: String(location.href).slice(0, 200) });
+    if (navigator.sendBeacon) navigator.sendBeacon(SINK_URL, new Blob([viewPayload], { type: "text/plain" }));
+    else fetch(SINK_URL, { method: "POST", mode: "no-cors", body: viewPayload });
+  } catch (e) {}
+
+  // --- 투표 + 의견 (저장한 뒤에도 바꿔서 다시 저장할 수 있다)
+  var panel = document.getElementById("cbm-feedback");
+  var msg = panel.querySelector(".cbm-msg");
+  var buttons = panel.querySelectorAll("button[data-vote]");
+  var opinion = panel.querySelector("textarea");
+  var saveButton = panel.querySelector(".cbm-save");
+  var picked = null;
+  panel.querySelector(".cbm-close").onclick = function () { panel.style.display = "none"; };
+
+  function pick(vote) {
+    picked = vote;
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i].getAttribute("data-vote") === vote;
+      buttons[i].className = on ? "cbm-picked" : "";
+      buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) buttons[i].disabled = busy;
+    opinion.disabled = saveButton.disabled = busy;
+  }
+
+  function save() {
+    if (!picked) { msg.textContent = "세 가지 중 하나를 먼저 골라 주세요."; return; }
+    var viewer = getViewer(true);
+    if (!viewer) { msg.textContent = "GitHub 아이디가 있어야 저장할 수 있어요."; return; }
+    var data = { vote: picked, reason: opinion.value.trim() };
+    setBusy(true);
+    msg.textContent = "저장 중...";
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(SINK_URL, { method: "POST",
+                      body: JSON.stringify({ type: "vote", issue: issue, viewer: viewer, vote: data.vote,
+                                             reason: data.reason, update: true }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.ok) {
+          store(voteKey, JSON.stringify(data));
+          saveButton.textContent = "수정 저장";
+          msg.textContent = res.updated ? "수정했어요." : "저장했어요. 나중에 바꿀 수 있어요.";
+        } else if (res.error === "already_voted") {
+          msg.textContent = "수정 실패: 이미 '" + (LABELS[res.vote] || res.vote) + "'(으)로 저장돼 있어요.";
+        } else { msg.textContent = "저장 실패: " + res.error; }
+      })
+      .catch(function () { msg.textContent = "저장에 실패했어요. 잠시 후 다시 눌러 주세요."; })
+      .then(function () { setBusy(false); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { pick(this.getAttribute("data-vote")); };
+  }
+  saveButton.onclick = save;
+
+  try {
+    var previous = JSON.parse(store(voteKey));
+    if (previous && LABELS[previous.vote]) {
+      pick(previous.vote);
+      opinion.value = previous.reason || "";
+      saveButton.textContent = "수정 저장";
+      msg.textContent = "이전에 저장한 내용이에요. 바꿔서 다시 저장할 수 있어요.";
+    }
+  } catch (e) {}
+})();
+</script>
+<!-- codebase-map:end -->
+</body>
+</html>
