@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#11 Tasks의 Mentions 하위 탭이 나를 멘션한 작업을 보여주지 않음</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }
+  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; }
+  .ln { color: var(--muted); user-select: none; display: inline-block; width: 3ch; text-align: right; margin-right: 12px; }
+  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }
+  .diagram { overflow-x: auto; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .diagram svg text { fill: var(--text); font: 13px -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }
+  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .diagram .edge-label { fill: var(--muted); font-size: 11px; }
+  .legend { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+  .legend .swatch { width: 14px; height: 14px; border-radius: 3px; background: var(--hot-soft); border: 1.5px solid var(--hot); }
+  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }
+  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  ol.flow li.hot { border-left-color: var(--hot); }
+  ol.flow li.hot::before { background: var(--hot); color: #fff; }
+  ul.files { padding-left: 18px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">
+    <span><a href="https://github.com/kub938/kb-benchmark/issues/11">이슈 #11</a></span>
+    <span>작성 기준 커밋 <code>de461e98</code></span>
+    <span>2026-12-23</span>
+  </div>
+  <h1>Tasks의 Mentions 하위 탭이 나를 멘션한 작업을 보여주지 않음</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card">
+    <dl>
+      <dt>문제</dt>
+      <dd>엔티티 상세 Activity Feeds &amp; Tasks → Tasks에서 Mentions를 눌러도 My Tasks 목록이 그대로 남고, 새로고침하면 빈 화면 안내가 나온다. <code>GET /api/v1/tasks?mentionedUser=…</code> 는 MySQL, PostgreSQL 모두에서 500을 반환한다.</dd>
+      <dt>문제 원인</dt>
+      <dd>
+        <ol>
+          <li>Mentions 탭이면 UI가 <code>listTasks({ mentionedUser, aboutEntity, … })</code> 를 호출한다. <a href="https://github.com/kub938/kb-benchmark/blob/de461e98f7620b2652b9d1bc1e143903c86e4c61/openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedProvider/ActivityFeedProvider.tsx#L236-L246">ActivityFeedProvider.tsx:236-246</a></li>
+          <li>서버는 <code>mentionedUser</code> 를 <code>ListFilter</code> 에 그대로 넘기고 <a href="https://github.com/kub938/kb-benchmark/blob/de461e98f7620b2652b9d1bc1e143903c86e4c61/openmetadata-service/src/main/java/org/openmetadata/service/resources/tasks/TaskResource.java#L283-L285">TaskResource.java:283-285</a>, <code>getMentionedUserCondition()</code> 가 <code>field_relationship</code> 에서 <code>fr.toId</code> 를 고르는 SQL을 만든다. <a href="https://github.com/kub938/kb-benchmark/blob/de461e98f7620b2652b9d1bc1e143903c86e4c61/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ListFilter.java#L281-L293">ListFilter.java:281-293</a></li>
+          <li>이 테이블에는 <code>toId</code> 컬럼이 없고(<code>fromFQN, toFQN, fromType, toType, relation, …</code>), 작업 ID는 <code>toFQN</code> 에 문자열로 저장된다. 그래서 쿼리가 SQL 오류가 되어 500이 난다. <a href="https://github.com/kub938/kb-benchmark/blob/de461e98f7620b2652b9d1bc1e143903c86e4c61/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TaskRepository.java#L754-L775">TaskRepository.java:754-775</a></li>
+          <li>요청이 실패하면 <code>catch</code> 에서 토스트만 띄우고 <code>setTasks</code> 를 호출하지 않아 이전 My Tasks 목록이 그대로 남는다. 새로고침 직후에는 <code>tasks</code> 초기값이 빈 배열이라 빈 화면 안내가 보인다. <a href="https://github.com/kub938/kb-benchmark/blob/de461e98f7620b2652b9d1bc1e143903c86e4c61/openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedProvider/ActivityFeedProvider.tsx#L326-L339">ActivityFeedProvider.tsx:326-339</a></li>
+        </ol>
+      </dd>
+      <dt>결과</dt>
+      <dd>사용자는 자신을 멘션한 작업을 볼 수 없고, Mentions를 눌러도 My Tasks 목록이 남아 탭이 동작하지 않는 것처럼 보인다. 같은 조건을 쓰는 다른 호출(<code>/tasks/count?view=mentioned</code>, 도메인 목록의 <code>mentionedUser</code>)도 같은 SQL을 타므로 영향을 받는다 <span class="badge guess">추정</span></dd>
+    </dl>
+  </div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 900 330" role="img" aria-label="모듈 관계도">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+
+      <g class="node"><rect x="10" y="40" width="190" height="56" rx="8"/><text x="105" y="64" text-anchor="middle">ActivityFeedTab</text><text x="105" y="82" text-anchor="middle">feedFilter = MENTIONS</text></g>
+      <path class="edge" d="M200,68 L250,68" marker-end="url(#arrow)"/>
+      <g class="node"><rect x="250" y="40" width="190" height="56" rx="8"/><text x="345" y="64" text-anchor="middle">ActivityFeedProvider</text><text x="345" y="82" text-anchor="middle">getTaskData</text></g>
+      <path class="edge" d="M440,68 L490,68" marker-end="url(#arrow)"/>
+      <g class="node"><rect x="490" y="40" width="170" height="56" rx="8"/><text x="575" y="64" text-anchor="middle">tasksAPI.ts</text><text x="575" y="82" text-anchor="middle">listTasks</text></g>
+      <path class="edge" d="M660,68 L700,68 L700,140" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="760" y="108" text-anchor="middle">GET /v1/tasks?mentionedUser</text>
+
+      <g class="node"><rect x="610" y="140" width="180" height="56" rx="8"/><text x="700" y="164" text-anchor="middle">TaskResource</text><text x="700" y="182" text-anchor="middle">list</text></g>
+      <path class="edge" d="M610,168 L520,168" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="565" y="160" text-anchor="middle">addQueryParam</text>
+      <g class="node hot"><rect x="330" y="140" width="190" height="56" rx="8"/><text x="425" y="164" text-anchor="middle">ListFilter</text><text x="425" y="182" text-anchor="middle">getMentionedUserCondition</text></g>
+      <path class="edge" d="M425,196 L425,250" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="435" y="228">SELECT fr.toId …</text>
+
+      <g class="node"><rect x="330" y="250" width="190" height="56" rx="8"/><text x="425" y="274" text-anchor="middle">field_relationship</text><text x="425" y="292" text-anchor="middle">toId 컬럼 없음</text></g>
+      <path class="edge" d="M240,278 L330,278" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="285" y="270" text-anchor="middle">insert</text>
+      <g class="node"><rect x="50" y="250" width="190" height="56" rx="8"/><text x="145" y="274" text-anchor="middle">TaskRepository</text><text x="145" y="292" text-anchor="middle">storeMentions</text></g>
+      <path class="edge" d="M345,96 L345,118 L150,118 L150,140" marker-end="url(#arrow)" style="display:none"/>
+    </svg>
+    <div class="legend"><span class="swatch"></span>빨간색 칸 = 이슈 발생 지점</div>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <ol class="flow">
+      <li>테이블 상세 → Activity Feeds &amp; Tasks → Tasks (기본은 My Tasks). <code>activeTab = tasks</code>, <code>feedFilter</code> 는 <code>undefined</code> 라서 <code>getTaskData</code> 가 <code>aboutEntity: fqn</code> 으로 <code>listTasks</code> 를 호출하고 목록이 채워진다.</li>
+      <li>사용자가 Mentions를 클릭 → <code>TaskToggle</code> 의 <code>onChange</code> → <code>handleTabChange('mentions')</code> 가 <code>isFirstLoad</code> 를 true로, URL 하위 탭을 <code>mentions</code> 로 바꾸고 선택된 작업을 비운다.</li>
+      <li><code>activeTab</code> 이 바뀌어 <code>feedFilter</code> 가 <code>FeedFilter.MENTIONS</code> 로 계산되고, effect가 <code>getTaskData(MENTIONS, …)</code> 를 호출한다. <code>loading = true</code> 가 되어 잠시 Loader가 보인다.</li>
+      <li><code>getTaskData</code> 의 MENTIONS 분기가 <code>listTasks({ mentionedUser: 현재 사용자 FQN, aboutEntity: fqn, … })</code> 를 보낸다.</li>
+      <li>서버 <code>TaskResource.list</code> 가 <code>mentionedUser</code> 를 <code>ListFilter</code> 에 담고, <code>getCondition()</code> 이 <code>getMentionedUserCondition()</code> 의 SQL 조각을 WHERE에 붙인다.</li>
+      <li class="hot">그 SQL이 존재하지 않는 <code>fr.toId</code> 를 조회해 DB 오류가 나고 응답이 500이 된다. <span class="badge hot">증상 발생</span></li>
+      <li class="hot">UI의 <code>catch</code> 가 토스트만 띄우고 <code>finally</code> 에서 <code>loading = false</code>. <code>setTasks</code> 가 호출되지 않아 이전 My Tasks 목록이 남는다. <span class="badge hot">증상 발생</span></li>
+      <li class="hot">새로고침하면 <code>tasks = []</code> 에서 시작해 같은 요청이 또 실패하므로 <code>TaskListV1</code> 이 빈 화면 안내(<code>message.no-mentions</code>)를 그린다. <span class="badge hot">증상 발생</span></li>
+    </ol>
+  </div>
+
+  <h2>모듈별 상세 동작</h2>
+
+  <div class="card hot">
+    <h3><code>openmetadata-service/.../jdbi3/ListFilter.java</code> <span class="badge role">SQL 조건 빌더</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>목록 API의 쿼리 파라미터를 WHERE 절 조각과 바인딩 값으로 바꾼다. 이 모듈이 없으면 작업 목록의 필터가 동작하지 않는다.</dd>
+      <dt>입력</dt><dd><code>queryParams</code> 의 <code>mentionedUser</code> (사용자 FQN)</dd>
+      <dt>동작</dt><dd><code>getCondition()</code> 이 여러 조건 메서드를 모아 이어 붙이고(<code>:100</code>), 그중 <code>getMentionedUserCondition()</code> 이 <code>mentionedUserParam</code> 을 바인딩해 <code>field_relationship</code> 서브쿼리를 만든다.</dd>
+      <dt>출력</dt><dd><code>id IN (SELECT fr.toId FROM field_relationship fr WHERE fr.fromFQN = :mentionedUserParam AND fr.toType = 'task' AND fr.relation = N)</code></dd>
+      <dt>이슈 관계</dt><dd>서브쿼리가 <code>fr.toId</code> 를 고르는데 테이블에는 해당 컬럼이 없다(스키마는 <code>fromFQN, toFQN, fromType, toType, relation, jsonSchema, json</code> 및 해시 컬럼). 작업 ID는 <code>toFQN</code> 에 들어 있다. 수정은 여기서 한다. 같은 메서드를 쓰는 모든 목록과 개수 호출이 영향을 받는다. 이 컬럼명이 실제 원인이라는 점은 스키마 DDL과 INSERT 문으로 확인했고, 수정 후 <code>id</code> 와 <code>toFQN</code> 의 타입 비교가 PostgreSQL에서도 통하는지는 확인하지 못했다 <span class="badge guess">추정</span></dd>
+    </dl>
+    <pre><code><span class="ln">281</span>private String getMentionedUserCondition() {
+<span class="ln">282</span>  String mentionedUser = queryParams.get("mentionedUser");
+<span class="ln">283</span>  if (mentionedUser == null) {
+<span class="ln">284</span>    return "";
+<span class="ln">285</span>  }
+<span class="ln">286</span>  queryParams.put("mentionedUserParam", mentionedUser);
+<span class="ln">287</span>  return String.format(
+<span class="hl"><span class="ln">288</span>      "(id IN (SELECT fr.toId FROM field_relationship fr "</span>
+<span class="ln">289</span>          + "WHERE fr.fromFQN = :mentionedUserParam "
+<span class="ln">290</span>          + "AND fr.toType = 'task' "
+<span class="ln">291</span>          + "AND fr.relation = %d))",
+<span class="ln">292</span>      Relationship.MENTIONED_IN.ordinal());
+<span class="ln">293</span>}</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/de461e98f7620b2652b9d1bc1e143903c86e4c61/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ListFilter.java#L281-L293">ListFilter.java:281-293</a>
+  </div>
+
+  <div class="card">
+    <h3><code>openmetadata-service/.../jdbi3/TaskRepository.java</code> <span class="badge role">저장소</span></h3>
+    <dl>
+      <dt>역할</dt><dd>작업을 저장하고, 댓글에 나온 멘션을 <code>field_relationship</code> 에 기록한다.</dd>
+      <dt>입력</dt><dd>작업과 댓글 메시지. 댓글 추가 경로에서 <code>storeMentions(task, comment.getMessage())</code> 를 부른다(<code>:740</code>).</dd>
+      <dt>동작</dt><dd><code>MessageParser.getEntityLinks</code> 로 멘션을 뽑고, 멘션마다 <code>fieldRelationshipDAO().insert(...)</code> 를 호출한다. 인자 순서가 (fromFQNHash, toFQNHash, fromFQN, toFQN, fromType, toType, relation, json)이므로 <code>fromFQN</code> = 멘션된 사용자/팀 이름, <code>toFQN</code> = 작업 UUID 문자열, <code>toType</code> = <code>task</code>, relation = <code>MENTIONED_IN</code> 이다.</dd>
+      <dt>출력</dt><dd><code>field_relationship</code> 행</dd>
+      <dt>이슈 관계</dt><dd>조회 쪽이 가정해야 할 저장 형식을 정의한다. 작업 ID는 <code>toFQN</code> 에 있다. 멘션은 댓글에서만 저장되므로, 댓글이 없는 작업은 Mentions에 나오지 않는다(코드로 확인).</dd>
+    </dl>
+    <pre><code><span class="ln">764</span>daoCollection
+<span class="ln">765</span>    .fieldRelationshipDAO()
+<span class="ln">766</span>    .insert(
+<span class="ln">767</span>        mention.getFullyQualifiedFieldValue(),
+<span class="ln">768</span>        task.getId().toString(),
+<span class="ln">769</span>        mention.getFullyQualifiedFieldValue(),
+<span class="ln">770</span>        task.getId().toString(),
+<span class="ln">771</span>        mention.getFullyQualifiedFieldType(),
+<span class="ln">772</span>        Entity.TASK,
+<span class="ln">773</span>        Relationship.MENTIONED_IN.ordinal(),
+<span class="ln">774</span>        null));</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/de461e98f7620b2652b9d1bc1e143903c86e4c61/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TaskRepository.java#L754-L775">TaskRepository.java:754-775</a>
+  </div>
+
+  <div class="card">
+    <h3><code>openmetadata-service/.../resources/tasks/TaskResource.java</code> <span class="badge role">REST API</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>GET /v1/tasks</code> 목록과 <code>/count</code> 를 제공한다.</dd>
+      <dt>입력</dt><dd>쿼리 파라미터 <code>mentionedUser</code>, <code>aboutEntity</code>, <code>limit</code> 등</dd>
+      <dt>동작</dt><dd><code>list</code> 는 파라미터를 <code>ListFilter.addQueryParam</code> 으로 옮긴 뒤 <code>listInternal</code> 을 호출한다(<code>:283-287</code>). <code>/count</code> 의 <code>view=mentioned</code> 는 <code>getCurrentUserMentionedFqn</code> 값을 같은 <code>mentionedUser</code> 로 넘긴다(<code>:1337-1338</code>).</dd>
+      <dt>출력</dt><dd>작업 목록 또는 개수 응답</dd>
+      <dt>이슈 관계</dt><dd>파라미터 전달은 올바르고 SQL은 <code>ListFilter</code> 가 만든다. 이 파일을 고칠 필요는 없을 가능성이 높지만, 같은 조건을 쓰는 호출 지점이다.</dd>
+    </dl>
+    <a href="https://github.com/kub938/kb-benchmark/blob/de461e98f7620b2652b9d1bc1e143903c86e4c61/openmetadata-service/src/main/java/org/openmetadata/service/resources/tasks/TaskResource.java#L283-L287">TaskResource.java:283-287</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>openmetadata-ui/.../ActivityFeedProvider/ActivityFeedProvider.tsx</code> <span class="badge role">컨텍스트</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>작업·피드 목록과 로딩 상태를 들고 있고, 화면이 필터별로 데이터를 불러오게 해 준다.</dd>
+      <dt>입력</dt><dd><code>getTaskData(filterType, after, entityType, fqn, taskStatusGroup, limit)</code></dd>
+      <dt>동작</dt><dd>시작 시 <code>setLoading(true)</code>. <code>FeedFilter.MENTIONS</code> 이면 <code>listTasks({ mentionedUser, aboutEntity, after, limit, domain, fields })</code> 를 부른다. 성공하면 <code>setTasks</code>, 실패하면 토스트, 마지막에 <code>setLoading(false)</code>.</dd>
+      <dt>출력</dt><dd><code>tasks</code>, <code>entityPaging</code>, <code>loading</code></dd>
+      <dt>이슈 관계</dt><dd>MENTIONS 분기는 <code>statusGroup</code> 없이 호출하며 파라미터 이름도 서버와 맞다. 호출 자체는 정상이지만 실패했을 때 <code>tasks</code> 를 비우지 않아, 증상의 "My Tasks가 그대로 남음"과 "로딩 대신 이전 목록"이 여기서 나온다. 에러 시 목록을 비울지는 설계 판단이 필요하다.</dd>
+    </dl>
+    <pre><code><span class="ln">236</span>if (feedFilterType === FeedFilter.MENTIONS) {
+<span class="ln">237</span>  const userFqn = currentUser?.fullyQualifiedName ?? currentUser?.name;
+<span class="ln">238</span>  taskResponse = await listTasks({
+<span class="ln">239</span>    mentionedUser: userFqn,
+<span class="ln">240</span>    aboutEntity:
+<span class="ln">241</span>      entityType !== EntityType.USER &amp;&amp; fqn ? fqn : undefined,
+<span class="ln">242</span>    after, limit, domain, fields: taskFields,
+<span class="ln">243</span>  });
+...
+<span class="hl"><span class="ln">328</span>  setTasks((prev) =&gt; (after ? [...prev, ...sortedTasks] : sortedTasks));</span>
+<span class="ln">330</span>} catch (err) {
+<span class="ln">331</span>  showErrorToast(err as AxiosError, ...);
+<span class="ln">337</span>} finally { setLoading(false); }</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/de461e98f7620b2652b9d1bc1e143903c86e4c61/openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedProvider/ActivityFeedProvider.tsx#L225-L339">ActivityFeedProvider.tsx:225-339</a>
+  </div>
+
+  <div class="card">
+    <h3><code>openmetadata-ui/.../ActivityFeedTab/ActivityFeedTab.component.tsx</code> <span class="badge role">컴포넌트</span></h3>
+    <dl>
+      <dt>역할</dt><dd>엔티티 상세의 활동 피드 탭. All / Tasks 메뉴와 Tasks 안의 My Tasks / Mentions 토글을 그린다.</dd>
+      <dt>입력</dt><dd>URL 하위 탭(<code>subTab</code>), <code>entityType</code>, <code>fqn</code>, 작업 상태 필터 <code>taskFilter</code></dd>
+      <dt>동작</dt><dd><code>activeTab</code> 으로 <code>feedFilter</code> 를 계산하고(<code>:334-351</code>), 값이 바뀌면 effect가 <code>getTaskData</code> 를 호출한다(<code>:381-406</code>). 토글 변경은 <code>handleTabChange</code> 가 URL을 바꾸고 선택 항목을 비운다(<code>:188-202</code>, <code>:614-642</code>). 목록은 <code>TaskListV1</code> 에 <code>isLoading = isFirstLoad &amp;&amp; loading</code> 으로 넘긴다(<code>:849-860</code>).</dd>
+      <dt>출력</dt><dd>Mentions일 때 <code>tasks</code> 목록 또는 <code>message.no-mentions</code> 빈 화면</dd>
+      <dt>이슈 관계</dt><dd>요청 트리거는 의도대로 동작한다. Mentions 탭에서 Open/Closed 드롭다운은 비활성이고 <code>taskFilter</code> 는 MENTIONS 요청에 쓰이지 않는다.</dd>
+    </dl>
+    <pre><code><span class="ln">348</span>feedFilter:
+<span class="hl"><span class="ln">349</span>  activeTab === ActivityFeedTabs.MENTIONS ? FeedFilter.MENTIONS : filter,</span></code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/de461e98f7620b2652b9d1bc1e143903c86e4c61/openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedTab/ActivityFeedTab.component.tsx#L334-L351">ActivityFeedTab.component.tsx:334-351</a>
+  </div>
+
+  <div class="card">
+    <h3><code>openmetadata-ui/.../ActivityFeedList/TaskListV1.component.tsx</code> <span class="badge role">컴포넌트</span></h3>
+    <dl>
+      <dt>역할</dt><dd>작업 카드 목록 또는 로딩, 빈 화면 안내를 그린다.</dd>
+      <dt>입력</dt><dd><code>taskList</code>, <code>isLoading</code>, <code>emptyPlaceholderText</code></dd>
+      <dt>동작</dt><dd><code>isLoading</code> 이면 Loader, 목록이 비면 안내, 아니면 카드를 그린다(<code>:78-105</code>). 목록이 있고 선택이 없으면 첫 작업을 자동 선택한다(<code>:48-54</code>).</dd>
+      <dt>출력</dt><dd>카드 목록 / Loader / 빈 안내</dd>
+      <dt>이슈 관계</dt><dd>받은 <code>taskList</code> 만 그리므로, Provider가 비우지 않은 이전 목록을 그대로 표시한다.</dd>
+    </dl>
+    <a href="https://github.com/kub938/kb-benchmark/blob/de461e98f7620b2652b9d1bc1e143903c86e4c61/openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedList/TaskListV1.component.tsx#L48-L105">TaskListV1.component.tsx:48-105</a>
+  </div>
+
+  <div class="card">
+    <h3><code>openmetadata-ui/.../rest/tasksAPI.ts</code> <span class="badge role">API 클라이언트</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>/v1/tasks</code> 호출 함수 모음.</dd>
+      <dt>입력</dt><dd><code>ListTasksParams</code> (<code>mentionedUser</code> 포함, <code>:101</code>)</dd>
+      <dt>동작</dt><dd><code>listTasks</code> 가 <code>APIClient.get(BASE_URL, { params })</code> 로 파라미터를 그대로 쿼리스트링으로 보낸다(<code>:133-139</code>). <code>getTaskCounts</code> 도 <code>mentionedUser</code> 를 받는다(<code>:392-404</code>).</dd>
+      <dt>출력</dt><dd>페이지 응답</dd>
+      <dt>이슈 관계</dt><dd>전달만 하므로 수정 대상이 아니다.</dd>
+    </dl>
+    <a href="https://github.com/kub938/kb-benchmark/blob/de461e98f7620b2652b9d1bc1e143903c86e4c61/openmetadata-ui/src/main/resources/ui/src/rest/tasksAPI.ts#L133-L139">tasksAPI.ts:133-139</a>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li>수정한 쿼리가 PostgreSQL에서 <code>id</code> 컬럼과 <code>toFQN</code>(VARCHAR) 비교에서 형 변환 문제가 없는지는 코드만으로 확인하지 못했다 <span class="badge guess">추정</span></li>
+    <li><code>ListFilter.getMentionedUserCondition()</code> 은 <code>DomainResource</code> 도 같은 파라미터명으로 쓴다(<code>DomainResource.java:236-237</code>). 도메인 목록에서 어떻게 쓰이는지는 읽지 않았다.</li>
+    <li>이슈는 수정 후 Mentions에서 나를 멘션한 작업이 보여야 한다고 한다. 멘션은 댓글에서만 저장되므로(<code>TaskRepository.java:740</code>) 작업 설명이나 생성 시 멘션이 대상인지는 이슈에 적혀 있지 않다.</li>
+    <li>기존 단위 테스트: <code>ActivityFeedProvider.test.tsx</code>, Playwright <code>TaskComments.spec.ts</code> 에 <code>mentionedUser</code> 호출이 있다(내용은 읽지 않음).</li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul class="files">
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/de461e98f7620b2652b9d1bc1e143903c86e4c61/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ListFilter.java#L281-L293"><code>openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ListFilter.java</code></a> — 멘션 조건 SQL (이슈 지점)</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/de461e98f7620b2652b9d1bc1e143903c86e4c61/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TaskRepository.java#L754-L775"><code>openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TaskRepository.java</code></a> — 멘션 저장 형식</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/de461e98f7620b2652b9d1bc1e143903c86e4c61/openmetadata-service/src/main/java/org/openmetadata/service/resources/tasks/TaskResource.java#L283-L287"><code>openmetadata-service/src/main/java/org/openmetadata/service/resources/tasks/TaskResource.java</code></a> — 목록·개수 API</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/de461e98f7620b2652b9d1bc1e143903c86e4c61/openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedProvider/ActivityFeedProvider.tsx#L225-L339"><code>openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedProvider/ActivityFeedProvider.tsx</code></a> — Mentions 요청과 실패 처리</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/de461e98f7620b2652b9d1bc1e143903c86e4c61/openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedTab/ActivityFeedTab.component.tsx#L334-L406"><code>openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedTab/ActivityFeedTab.component.tsx</code></a> — 탭 전환과 요청 트리거</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/de461e98f7620b2652b9d1bc1e143903c86e4c61/openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedList/TaskListV1.component.tsx#L48-L105"><code>openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedList/TaskListV1.component.tsx</code></a> — 목록 렌더</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/de461e98f7620b2652b9d1bc1e143903c86e4c61/openmetadata-ui/src/main/resources/ui/src/rest/tasksAPI.ts#L133-L139"><code>openmetadata-ui/src/main/resources/ui/src/rest/tasksAPI.ts</code></a> — <code>listTasks</code></li>
+  </ul>
+
+  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+<!-- codebase-map:start -->
+<!-- codebase-map: 측정용 블록 (inject_snippet.py가 자동 삽입, 직접 수정하지 말 것) -->
+<!-- 1) manifest: HTML이 "고칠 곳"이라고 판단한 파일 목록 (관련도 높은 순, 저장소 루트 기준 상대 경로) -->
+<script type="application/json" id="codebase-map-manifest">{"issue": "MAPR1-11", "generated_at": "2026-12-23T10:05:22+00:00", "files": ["openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ListFilter.java", "openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedProvider/ActivityFeedProvider.tsx", "openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedTab/ActivityFeedTab.component.tsx", "openmetadata-service/src/main/java/org/openmetadata/service/resources/tasks/TaskResource.java", "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TaskRepository.java"]}</script>
+
+<!-- 2) 피드백 패널 -->
+<style>
+  #cbm-feedback { position: fixed; right: 16px; bottom: 16px; z-index: 2147483647;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #fff; color: #1f2328; border: 1px solid #d0d7de; border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12); padding: 12px 14px; width: 260px; }
+  #cbm-feedback p { margin: 0 0 8px; font-weight: 600; }
+  #cbm-feedback .cbm-row { display: flex; gap: 6px; }
+  #cbm-feedback button { flex: 1; padding: 6px 4px; border: 1px solid #d0d7de; border-radius: 6px;
+    background: #f6f8fa; color: inherit; font: inherit; cursor: pointer; }
+  #cbm-feedback button:hover:not(:disabled) { background: #eaeef2; }
+  #cbm-feedback button:disabled { cursor: default; opacity: .55; }
+  #cbm-feedback button.cbm-picked { border-color: #0969da; background: #ddf4ff; }
+  #cbm-feedback textarea { box-sizing: border-box; width: 100%; margin: 8px 0 6px; padding: 6px 8px;
+    border: 1px solid #d0d7de; border-radius: 6px; background: #fff; color: inherit; font: inherit; resize: vertical; }
+  #cbm-feedback .cbm-msg { margin-top: 8px; color: #59636e; min-height: 1em; }
+  #cbm-feedback .cbm-close { position: absolute; top: 4px; right: 8px; border: 0; background: none;
+    flex: none; padding: 2px; color: #59636e; }
+</style>
+<div id="cbm-feedback" role="region" aria-label="분석 피드백">
+  <button class="cbm-close" type="button" aria-label="닫기">×</button>
+  <p>이 분석이 이슈 파악에 도움이 됐나요?</p>
+  <div class="cbm-row">
+    <button type="button" data-vote="helpful">도움됨</button>
+    <button type="button" data-vote="not_helpful">도움 안 됨</button>
+    <button type="button" data-vote="wrong">분석 오류</button>
+  </div>
+  <textarea rows="3" maxlength="1000" aria-label="의견" placeholder="의견을 남겨 주세요 (선택)"></textarea>
+  <div class="cbm-row"><button type="button" class="cbm-save">저장</button></div>
+  <div class="cbm-msg" aria-live="polite"></div>
+</div>
+
+<!-- 3) 열람 기록 + 투표 전송 -->
+<script>
+(function () {
+  var SINK_URL = "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec";
+  var VIEWER_KEY = "codebase-map-viewer";
+  var LABELS = { helpful: "도움됨", not_helpful: "도움 안 됨", wrong: "분석 오류" };
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function getViewer(ask) {
+    var v = store(VIEWER_KEY);
+    if (!v && ask) {
+      v = (window.prompt("측정용으로 GitHub 아이디를 입력해 주세요 (처음 한 번만 물어봐요)") || "").trim();
+      if (v) store(VIEWER_KEY, v);
+    }
+    return v;
+  }
+
+  var manifest;
+  try { manifest = JSON.parse(document.getElementById("codebase-map-manifest").textContent); } catch (e) { return; }
+  var issue = manifest.issue;
+  var voteKey = "codebase-map-vote:" + issue;
+
+  // --- 열람 기록 (실패해도 HTML 사용에는 영향 없음)
+  try {
+    var viewPayload = JSON.stringify({ type: "view", issue: issue, viewer: getViewer(true) || "unknown",
+                                       page: String(location.href).slice(0, 200) });
+    if (navigator.sendBeacon) navigator.sendBeacon(SINK_URL, new Blob([viewPayload], { type: "text/plain" }));
+    else fetch(SINK_URL, { method: "POST", mode: "no-cors", body: viewPayload });
+  } catch (e) {}
+
+  // --- 투표 + 의견 (저장한 뒤에도 바꿔서 다시 저장할 수 있다)
+  var panel = document.getElementById("cbm-feedback");
+  var msg = panel.querySelector(".cbm-msg");
+  var buttons = panel.querySelectorAll("button[data-vote]");
+  var opinion = panel.querySelector("textarea");
+  var saveButton = panel.querySelector(".cbm-save");
+  var picked = null;
+  panel.querySelector(".cbm-close").onclick = function () { panel.style.display = "none"; };
+
+  function pick(vote) {
+    picked = vote;
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i].getAttribute("data-vote") === vote;
+      buttons[i].className = on ? "cbm-picked" : "";
+      buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) buttons[i].disabled = busy;
+    opinion.disabled = saveButton.disabled = busy;
+  }
+
+  function save() {
+    if (!picked) { msg.textContent = "세 가지 중 하나를 먼저 골라 주세요."; return; }
+    var viewer = getViewer(true);
+    if (!viewer) { msg.textContent = "GitHub 아이디가 있어야 저장할 수 있어요."; return; }
+    var data = { vote: picked, reason: opinion.value.trim() };
+    setBusy(true);
+    msg.textContent = "저장 중...";
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(SINK_URL, { method: "POST",
+                      body: JSON.stringify({ type: "vote", issue: issue, viewer: viewer, vote: data.vote,
+                                             reason: data.reason, update: true }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.ok) {
+          store(voteKey, JSON.stringify(data));
+          saveButton.textContent = "수정 저장";
+          msg.textContent = res.updated ? "수정했어요." : "저장했어요. 나중에 바꿀 수 있어요.";
+        } else if (res.error === "already_voted") {
+          msg.textContent = "수정 실패: 이미 '" + (LABELS[res.vote] || res.vote) + "'(으)로 저장돼 있어요.";
+        } else { msg.textContent = "저장 실패: " + res.error; }
+      })
+      .catch(function () { msg.textContent = "저장에 실패했어요. 잠시 후 다시 눌러 주세요."; })
+      .then(function () { setBusy(false); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { pick(this.getAttribute("data-vote")); };
+  }
+  saveButton.onclick = save;
+
+  try {
+    var previous = JSON.parse(store(voteKey));
+    if (previous && LABELS[previous.vote]) {
+      pick(previous.vote);
+      opinion.value = previous.reason || "";
+      saveButton.textContent = "수정 저장";
+      msg.textContent = "이전에 저장한 내용이에요. 바꿔서 다시 저장할 수 있어요.";
+    }
+  } catch (e) {}
+})();
+</script>
+<!-- codebase-map:end -->
+</body>
+</html>
