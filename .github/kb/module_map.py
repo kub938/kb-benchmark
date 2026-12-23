@@ -464,7 +464,7 @@ def cmd_areas(args):
                     texts[area][module] = entry["text"]
     out = Path(args[1])
     out.mkdir(parents=True, exist_ok=True)
-    text = "\n\n".join(f"## {a}\n" + "\n".join(f"- {short(m)}: {t[:90]}" for m, t in list(ms.items())[:25]) for a, ms in sorted(texts.items()))
+    text = "\n\n".join(f"## {a}\n" + "\n".join(f"- {short(m)}: {t[:90]}" for m, t in list(ms.items())[::-(-len(ms) // 40)]) for a, ms in sorted(texts.items()))
     (out / "areas.md").write_text(f"# 설명할 영역 {len(texts)}개\n\n{text}\n", encoding="utf-8")
     print(json.dumps({"areas": len(texts)}))
 
