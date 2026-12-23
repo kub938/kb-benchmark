@@ -4,4 +4,4 @@
 
 ## AppliedFilterText.tsx
 - 이 파일을 씀 (1): ui:components/ExploreV1/ ExploreV1.component.tsx
-- 이 파일이 씀 (6): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ CheckCircle02.tsx, Edit01.tsx, XCircle.tsx
+- 이 파일이 씀 (7): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ CheckCircle02.tsx, Edit01.tsx, XCircle.tsx

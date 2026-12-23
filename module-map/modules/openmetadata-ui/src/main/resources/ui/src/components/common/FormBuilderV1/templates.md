@@ -1,10 +1,13 @@
 # openmetadata-ui/src/main/resources/ui/src/components/common/FormBuilderV1/templates
 
-FormBuilderV1 의 코어 템플릿. 배열, 필드, 오류, 객체 필드를 그리고 CoreObjectFieldTemplate.utils 가 고급 속성 순서와 자격 증명 속성을 정한다.
+FormBuilderV1 의 react-jsonschema-form 템플릿. CoreFieldTemplate, CoreObjectFieldTemplate, CoreArrayFieldTemplate 등이 필드와 배열, 오류 표시를 그린다.
 
 ## CoreArrayFieldTemplate.tsx
 - 이 파일을 씀 (2): ui:components/Settings/Services/Ingestion/IngestionWorkflowForm/ IngestionWorkflowForm.tsx; ui:components/common/FormBuilderV1/ FormBuilderV1.tsx
-- 이 파일이 씀 (4): ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Plus.tsx, Trash01.tsx
+- 이 파일이 씀 (5): ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Plus.tsx, Trash01.tsx; ui:components/common/FormBuilderV1/templates/ CoreArrayFieldTemplate.utils.ts
+
+## CoreArrayFieldTemplate.utils.ts
+- 이 파일을 씀 (2): ui:components/common/FormBuilderV1/ FormBuilderV1.tsx; ui:components/common/FormBuilderV1/templates/ CoreArrayFieldTemplate.tsx
 
 ## CoreFieldErrorTemplate.tsx
 - 이 파일을 씀 (2): ui:components/Settings/Services/Ingestion/IngestionWorkflowForm/ IngestionWorkflowForm.tsx; ui:components/common/FormBuilderV1/ FormBuilderV1.tsx

@@ -13,5 +13,5 @@
 - 쓰는 스키마 (1): schema:entity/teams/ user.json
 
 ## Users.interface.ts
-- 이 파일을 씀 (5): ui:components/MyData/RightSidebar/ FollowingWidget.tsx; ui:components/MyData/Widgets/MyTasksWidget/ useMyTasksPath.ts; ui:components/MyData/Widgets/YoursAndFollowedWidget/ YoursAndFollowedWidget.constants.ts; ui:components/Settings/Users/ Users.component.tsx; ui:utils/ SettingsModalLinkUtils.ts
+- 이 파일을 씀 (4): ui:components/MyData/Widgets/MyTasksWidget/ useMyTasksPath.ts; ui:components/MyData/Widgets/YoursAndFollowedWidget/ YoursAndFollowedWidget.constants.ts; ui:components/Settings/Users/ Users.component.tsx; ui:utils/ SettingsModalLinkUtils.ts
 - 쓰는 스키마 (2): schema:auth/ personalAccessToken.json; schema:entity/teams/ user.json

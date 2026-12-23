@@ -4,15 +4,20 @@ Glossaries, glossary terms, tags, classifications, recognizers.
 
 경로 앞의 service:, ui:, ui-core:, schema: 는 줄인 표시다. 고를 때 이대로 적으면 된다.
 
+## service:glossary
+용어집 용어 속성 정의와 값 관리. GlossaryTermPropertyGuard, GlossaryTermPropertyRules 가 검증하고, Resolver, Visibility, CSV, History 클래스가 상속, 노출, 내보내기를 처리한다.
+- 파일 25개
+- 이어진 모듈: service:jdbi3, schema:type, schema:entity/data, common/src/main/java/org/openmetadata/common/utils
+
 ## service:jdbi3
-엔티티 저장소 계층. EntityRepository 와 엔티티별 Repository, CollectionDAO 와 DAO 인터페이스가 DB 조회와 저장을 맡고, 태그 적용과 컬럼, 활동 스트림, 리니지, 컨텍스트 메모리를 처리한다.
-- 이 영역의 파일 9개 (폴더 전체 211개): ClassificationRepository.java, ClassificationTagDAOs.java, CustomPropertyReferences.java, GlossaryRepository.java, GlossaryTermPendingLabels.java, GlossaryTermRepository.java, RecognizerFeedbackRepository.java, TagRepository.java, TermRelationMetadataCodec.java
-- 이어진 모듈: schema:type, service:util, service:search, service:ontology
+JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Table, Glossary, Metric, ContextMemory 등), CollectionDAO, ListFilter 가 엔터티 저장과 조회를 맡는다.
+- 이 영역의 파일 10개 (폴더 전체 217개): ClassificationRepository.java, ClassificationTagDAOs.java, CustomPropertyReferences.java, GlossaryRepository.java, GlossaryTermPendingLabels.java, GlossaryTermPropertyPurge.java, GlossaryTermRepository.java, RecognizerFeedbackRepository.java, TagRepository.java, TermRelationMetadataCodec.java
+- 이어진 모듈: schema:type, service:glossary, service:util, service:search
 
 ## service:resources/glossary
 용어집 REST API. GlossaryResource 와 GlossaryTermResource 가 용어집과 용어의 목록·조회·생성·수정·투표를 처리하고 용어 검색과 관계 유형 사용 수를 제공한다.
 - 파일 4개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(GlossaryResource.java, GlossaryTermResource.java); 새 이름: listGlossaryTermPendingAssets, requireParent, heldMoveResponse, startMove
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(GlossaryMapper.java, GlossaryResource.java, GlossaryTermMapper.java, GlossaryTermResource.java); 새 이름: authorizeCreateOrUpdate, authorizeDefinitionsOfPut, getPropertyImpact, authorizeCreateOrUpdate, authorizePropertiesOfNewTerm, authorizePropertiesOfPut, retainViewableValues, viewableValues, keepHiddenValues, snapshotRedaction, listGlossaryTermPendingAssets, getPropertyImpact 외 4개
 - 이어진 모듈: schema:type, schema:api/data, service:security, service:jdbi3
 
 ## service:resources/tags

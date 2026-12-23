@@ -11,7 +11,7 @@
 
 ## usePageHeader.tsx
 - 이 파일을 씀 (3): ui:components/DataProduct/ DataProductListPage.tsx; ui:components/DomainListing/ DomainListPage.tsx; ui:pages/CustomPropertiesPageV1/ CustomPropertiesPageV1.tsx
-- 이 파일이 씀 (10): ui-core:components/application/page-layout/ page-layout.tsx; ui-core:components/base/badges/ badges.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/foundations/ typography.tsx; ui-core:components/foundations/featured-icon/ featured-icon.tsx; ui-core:icons/ Plus.tsx; ui:components/Learning/LearningIcon/ LearningIcon.component.tsx; ui:components/common/ProfilePicture/ ProfilePicture.tsx; ui:hooks/ useApplicationStore.ts
+- 이 파일이 씀 (11): ui-core:components/application/page-layout/ page-layout.tsx; ui-core:components/base/badges/ badges.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/foundations/ typography.tsx; ui-core:components/foundations/featured-icon/ featured-icon.tsx; ui-core:icons/ Plus.tsx; ui:components/Learning/LearningIcon/ LearningIcon.component.tsx; ui:components/common/ProfilePicture/ ProfilePicture.tsx; ui:hooks/ useApplicationStore.ts; ui:utils/i18next/ LocalUtil.tsx
 
 ## useTitleAndCount.tsx
 - 이 파일을 씀 (2): ui:components/DataProduct/ DataProductListPage.tsx; ui:components/DomainListing/ DomainListPage.tsx

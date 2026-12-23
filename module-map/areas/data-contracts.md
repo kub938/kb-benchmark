@@ -5,15 +5,14 @@ Data contracts and their validation.
 경로 앞의 service:, ui:, ui-core:, schema: 는 줄인 표시다. 고를 때 이대로 적으면 된다.
 
 ## service:apps/bundles/dataContracts
-DataContractValidationApp. 기존 데이터 계약과 데이터 제품 계약을 주기적으로 검증하고 실패를 통계에 기록한다.
-- 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DataContractValidationApp.java); 새 이름: validateWithInheritance
-- 이어진 모듈: service:jdbi3, schema:system, schema:type, service:util
+데이터 계약 검증 앱. DataContractValidationApp 이 계약을 주기적으로 검사하고, SchemaContractTableValidator 가 스키마 계약을 상속하는 테이블을 검증한다.
+- 파일 3개
+- 이어진 모듈: service:jdbi3, schema:type, schema:entity/data, service:util
 
 ## service:datacontract/odcs
-ODCS 데이터 계약 가져오기와 내보내기. 버전별 매퍼와 ODCSImportService, ODCSExportService 가 변환하고, 품질 규칙은 ODCSTestCaseBuilder 로 테스트 케이스가 되며 SLA 는 ODCSSlaMapper 가 옮긴다.
-- 파일 47개
-- 이어진 모듈: schema:entity/datacontract/odcs, common/src/main/java/org/openmetadata/common/utils, schema:entity/data, service:util
+ODCS 데이터 계약 가져오기와 내보내기. ODCSImportService, ODCSExportService, ODCSSlaMapper, ODCSQualityRuleMapper 가 계약, SLA, 품질 규칙을 테스트 케이스로 변환한다.
+- 파일 48개
+- 이어진 모듈: schema:entity/datacontract/odcs, common/src/main/java/org/openmetadata/common/utils, service:util, schema:entity/data
 
 ## service:datacontract/sla
 데이터 계약 SLA 검증. ContractSlaValidator 가 SlaCheck 로 갱신 주기·지연·가용 시각을 확인하고 TableRefreshHistoryLoader 가 프로파일러 데이터에서 테이블 갱신 시각을 읽는다.
@@ -21,15 +20,15 @@ ODCS 데이터 계약 가져오기와 내보내기. 버전별 매퍼와 ODCSImpo
 - 이어진 모듈: service:jdbi3, schema:entity/data, schema:entity/datacontract, schema:type
 
 ## service:jdbi3
-엔티티 저장소 계층. EntityRepository 와 엔티티별 Repository, CollectionDAO 와 DAO 인터페이스가 DB 조회와 저장을 맡고, 태그 적용과 컬럼, 활동 스트림, 리니지, 컨텍스트 메모리를 처리한다.
-- 이 영역의 파일 1개 (폴더 전체 211개): DataContractRepository.java
-- 이어진 모듈: schema:type, schema:entity/datacontract, service:util, service:exception
+JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Table, Glossary, Metric, ContextMemory 등), CollectionDAO, ListFilter 가 엔터티 저장과 조회를 맡는다.
+- 이 영역의 파일 2개 (폴더 전체 217개): DataContractInheritedResultsCleanup.java, DataContractRepository.java
+- 이어진 모듈: schema:type, service:util, schema:entity/datacontract, service:apps/bundles/dataContracts
 
 ## service:resources/data
 데이터 계약 REST API. DataContractResource 가 계약 CRUD, 버전, YAML 생성을 제공하고 ODCSTestCaseWriteGuard 가 가져오기 시 테스트 케이스 쓰기 권한을 검사한다.
 - 파일 3개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(DataContractMapper.java, DataContractResource.java, ODCSTestCaseWriteGuard.java); 새 이름: hasSupportedTarget, authorizeContractTargetView, isResolvableReference, ODCSImportDocument; 없어진 이름: tableContext, createRequests, updateRequests
-- 이어진 모듈: service:datacontract/odcs, schema:type, service:jdbi3, service:security/policyevaluator
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(DataContractMapper.java, DataContractResource.java, ODCSTestCaseWriteGuard.java); 새 이름: authorizeContractTargetView, isResolvableReference, ODCSImportDocument, withSkippedQualityRules, canViewGovernedAsset, loadExportEntity; 없어진 이름: tableContext, updateRequests
+- 이어진 모듈: service:datacontract/odcs, service:jdbi3, schema:type, service:security
 
 ## service:util
 서버 공용 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, DescriptionSanitizer, AsyncService, EmailUtil 외에 엔티티 관계 정리, 파티션 관리, CSV 내보내기와 가져오기 메시지 모델이 있다.
@@ -87,13 +86,13 @@ ODCS 데이터 계약 가져오기와 내보내기. 버전별 매퍼와 ODCSImpo
 데이터 계약의 SLA 항목을 카드로 보여 주는 ContractSLA 컴포넌트.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ContractSLA.component.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:icons, schema:entity/data, schema:entity/datacontract, ui-core:components/base/box
+- 이어진 모듈: ui-core:icons, schema:entity/data, ui:components/data-contract/ContractDiffText, ui:utils
 
 ## ui:components/DataContract/ContractSLAFormTab
 데이터 계약 추가 폼에서 SLA 를 입력하는 ContractSLAFormTab.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ContractSLAFormTab.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:components/application/form-field, schema:entity/data, ui-core:components/base/box, ui-core:components/base/form
+- 이어진 모듈: ui-core:components/application/form-field, schema:entity/data, ui-core:components/base/box, ui-core:components/base/card
 
 ## ui:components/DataContract/ContractSchemaFormTab
 데이터 계약 추가 폼에서 스키마 컬럼을 고르는 ContractSchemaFormTab.
@@ -105,7 +104,7 @@ ODCS 데이터 계약 가져오기와 내보내기. 버전별 매퍼와 ODCSImpo
 데이터 계약에 포함된 스키마 컬럼을 표로 보여 주는 ContractSchemaTable.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ContractSchemaTable.component.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:icons, ui:components/common/Table, schema:entity/data, schema:entity/datacontract
+- 이어진 모듈: ui-core:icons, ui:components/common/Table, ui:utils/DataContract, schema:entity/data
 
 ## ui:components/DataContract/ContractSecurity
 데이터 계약의 보안 설정을 카드로 보여 주는 ContractSecurityCard.
@@ -129,7 +128,7 @@ ODCS 데이터 계약 가져오기와 내보내기. 버전별 매퍼와 ODCSImpo
 데이터 계약의 시맨틱 규칙 목록을 보여 주는 ContractSemantics 컴포넌트.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ContractSemantics.component.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:icons, schema:entity/data, schema:entity/datacontract, ui-core:components/base/box
+- 이어진 모듈: ui-core:icons, ui:utils/DataContract, schema:entity/data, schema:entity/datacontract
 
 ## ui:components/DataContract/ContractStatusAlert
 데이터 계약 상태 알림 배너. ContractStatusAlert와 ContractStatusAlertProps 타입을 둔다.
@@ -146,7 +145,7 @@ ODCS 데이터 계약 가져오기와 내보내기. 버전별 매퍼와 ODCSImpo
 데이터 계약의 이용 약관 항목을 보여 주는 ContractTermsOfService.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ContractTermsOfService.component.tsx); 이름은 그대로
-- 이어진 모듈: schema:entity/data, ui:components/BlockEditor, ui:components/DataContract/AddDataContract, ui:components/DataContract/ContractFormStep
+- 이어진 모듈: schema:entity/data, ui-core:components/base/box, ui-core:components/base/card, ui:components/BlockEditor
 
 ## ui:components/DataContract/ContractViewSwitchTab
 계약 화면에서 카드 보기와 YAML 보기를 전환하는 ContractViewSwitchTab.
@@ -157,6 +156,7 @@ ODCS 데이터 계약 가져오기와 내보내기. 버전별 매퍼와 ODCSImpo
 ## ui:components/DataContract/ContractYaml
 데이터 계약을 YAML 문서로 보여 주는 ContractYaml 컴포넌트.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ContractYaml.component.tsx); 이름은 그대로
 - 이어진 모듈: schema:entity/data, ui:components/AppRouter, ui:components/DataContract/ContractDetailTab, ui:components/Database/SchemaEditor
 
 ## ui:components/DataContract/ODCSImportModal

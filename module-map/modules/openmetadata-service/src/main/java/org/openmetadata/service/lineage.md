@@ -1,6 +1,11 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/lineage
 
-리니지 장면 조립과 권한 필터. LineageScene* 클래스가 검색 인덱스로 자산과 필드 간선을 모아 장면을 만들고, LineageHydrator 와 LineagePermissionFilter 가 볼 수 있는 노드만 남긴다.
+리니지 장면(Lineage Scene) 구성. LineageSceneResolver 와 Loader, Query, Mapper 가 검색 인덱스로 노드와 엣지를 모으고, LineageHydrator 가 권한에 맞게 걸러 낸다.
+
+## DashboardChartLineageSync.java
+- 이 파일을 씀 (1): service:jdbi3/ DashboardRepository.java
+- 이 파일이 씀 (4): service:/ Entity.java; service:jdbi3/ CoreRelationshipDAOs.java, LineageRepository.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 쓰는 스키마 (5): schema:api/lineage/ addLineage.json; schema:entity/data/ dashboard.json; schema:type/ entityLineage.json, entityReference.json, entityRelationship.json
 
 ## LineageEdgePipeline.java
 - 이 파일을 씀 (2): service:jdbi3/ LineageRepository.java; service:migration/utils/v210/ LineageEdgePipelineCleanupMigration.java

@@ -1,6 +1,9 @@
 # openmetadata-mcp/src/main/java/org/openmetadata/mcp/util
 
-MCP 도구 공용 유틸. McpParams 인자 변환, McpResponseTrim 과 ResponseBudget 응답 크기 제한, PageCursor 커서 인코딩, VectorPagingContract 벡터 검색 페이징.
+MCP 도구가 함께 쓰는 유틸리티. PageCursor 페이지 커서, ResponseBudget 응답 크기 제한, McpParams 인자 변환, McpResponseTrim 응답 축소, HiddenCharacters 숨은 문자 제거를 맡는다.
+
+## HiddenCharacters.java
+- 이 파일을 씀 (2): openmetadata-mcp/src/main/java/org/openmetadata/mcp/ McpServer.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ DefaultToolContext.java
 
 ## McpParams.java
 - 이 파일을 씀 (9): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ CompanyContextTool.java, FindContextTool.java, GetEntityTool.java, GetLineageTool.java, McpToolParameters.java, RootCauseAnalysisTool.java, SearchMetadataTool.java, SemanticSearchTool.java, TestDefinitionsTool.java
@@ -13,6 +16,9 @@ MCP 도구 공용 유틸. McpParams 인자 변환, McpResponseTrim 과 ResponseB
 ## PageCursor.java
 - 이 파일을 씀 (4): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ GetLineageTool.java, SearchMetadataTool.java, TestDefinitionsTool.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/util/ VectorPagingContract.java
 - 이 파일이 씀 (1): openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+
+## RankedHits.java
+- 이 파일을 씀 (2): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ CompanyContextTool.java, SemanticSearchTool.java
 
 ## ResponseBudget.java
 - 이 파일을 씀 (8): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ CompanyContextTool.java, EntityNeighborhoodTool.java, LineageEdgePager.java, RdfBody.java, RootCauseAnalysisTool.java, SearchMetadataTool.java, SemanticSearchTool.java, TestDefinitionsTool.java

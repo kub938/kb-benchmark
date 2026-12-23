@@ -18,7 +18,7 @@ UI 코어의 선택 컴포넌트. Select, ComboBox, MultiSelect, TagSelect, Sele
 - 이 파일이 씀 (1): ui-core:utils/ cx.ts
 
 ## select-item.tsx
-- 이 파일을 씀 (6): ui-core:components/ index.ts; ui-core:components/base/select/ multi-select.tsx, select.tsx, tag-select.tsx; ui-core:stories/ Modal.stories.tsx; ui:components/Settings/Services/AddService/Steps/ SelectServiceType.tsx
+- 이 파일을 씀 (7): ui-core:components/ index.ts; ui-core:components/base/select/ multi-select.tsx, select.tsx, tag-select.tsx; ui-core:stories/ Modal.stories.tsx, SlideoutMenu.stories.tsx; ui:components/Settings/Services/AddService/Steps/ SelectServiceType.tsx
 - 이 파일이 씀 (6): ui-core:components/base/avatar/ avatar.tsx; ui-core:components/base/select/ select.tsx; ui-core:icons/ index.ts; ui-core:utils/ cx.ts, is-react-component.ts, tailwindClasses.ts
 
 ## select-list-box.tsx

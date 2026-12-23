@@ -12,7 +12,8 @@
 ## ui:context/AsyncDeleteProvider
 비동기 삭제 작업의 진행과 웹소켓 응답을 추적하는 AsyncDeleteProvider 와 useAsyncDeleteProvider 훅.
 - 파일 2개
-- 이어진 모듈: ui:components/common/DeleteWidget, ui:interface/entity, ui:components/AppRouter, ui:components/NavBar
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AsyncDeleteProvider.tsx); 새 이름: useOnAsyncDeleteCompleted
+- 이어진 모듈: ui:components/common/DeleteWidget, ui:interface/entity, ui:components/AppRouter, ui:components/Glossary/GlossaryTermTab
 
 ## ui:context/LimitsProvider
 리소스 사용 한도와 배너 정보를 담는 useLimitStore 저장소. ResourceLimit, LimitConfig, BannerDetails 타입을 쓴다.

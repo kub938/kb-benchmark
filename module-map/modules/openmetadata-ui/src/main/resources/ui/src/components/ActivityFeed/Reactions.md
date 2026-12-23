@@ -14,5 +14,5 @@
 
 ## Reactions.tsx
 - 이 파일을 씀 (5): ui:components/ActivityFeed/ActivityFeedCardNew/ CommentCard.component.tsx; ui:components/ActivityFeed/ActivityFeedCardV2/FeedCardFooter/ ActivityEventFooter.tsx, FeedCardFooterNew.tsx; ui:components/discovery/personal-space/InboxPage/components/ ActivityFeedItem.tsx, ActivityThread.tsx
-- 이 파일이 씀 (9): ui-core:components/application/popover/ popover.tsx; ui-core:components/base/buttons/ button-utility.tsx; ui-core:icons/ FaceSmile.tsx, Reactions.tsx; ui:components/ActivityFeed/Reactions/ Emoji.tsx, Reaction.tsx; ui:constants/ reactions.constant.ts; ui:enums/ reactions.enum.ts; ui:hooks/ useApplicationStore.ts
+- 이 파일이 씀 (8): ui-core:components/application/popover/ popover.tsx; ui-core:components/base/buttons/ button-utility.tsx; ui-core:icons/ FaceSmile.tsx; ui:components/ActivityFeed/Reactions/ Emoji.tsx, Reaction.tsx; ui:constants/ reactions.constant.ts; ui:enums/ reactions.enum.ts; ui:hooks/ useApplicationStore.ts
 - 쓰는 스키마 (1): schema:type/ reaction.json

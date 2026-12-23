@@ -7,22 +7,24 @@ Governance workflows, approvals, intake forms, rules.
 ## service:governance
 엔티티 상태 수명주기 정책. EntityLifecycle 이 단계와 허용되는 전이를 정의하고 EntityStatusAdapter 가 생성된 enum 을 전송용 코드로 변환한다.
 - 파일 2개
-- 이어진 모듈: service:jdbi3, service:governance/approval, service:governance/workflows/elements/nodes/automatedTask/impl, service:resources/context
+- 이어진 모듈: service:jdbi3, service:governance/approval, service:governance/workflows/elements/nodes/automatedTask/impl, service:governance/workflows/util
 
 ## service:governance/approval
 변경 요청 승인 거버넌스. ApprovalGate 가 승인 대상 편집을 가로채고 ChangeRequestService 가 변경 요청을 관리하며 ApprovalDecisionService, ChangeApplyService 가 결정 기록과 반영을 맡는다.
 - 파일 22개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 7개 바뀜(ApprovalDecisionService.java, ApprovalGate.java, ChangeRequestRun.java, ChangeRequestService.java, ChangeRequestVisibility.java, GovernanceApprovalRegistry.java 외 1개); 새 이름: withdrawAutomaticApproval, importChangeDescription, asRecorded, recordedValue, fromVariables, of, followReviewThresholds, reviewersOf, Cache, inheritedChangeEntityTypes, startsOnInheritedChanges, eventsOf 외 1개
 - 이어진 모듈: schema:governance/changeRequest, service:jdbi3, schema:type, service:governance/workflows
 
 ## service:governance/workflows
-거버넌스 워크플로 엔진. WorkflowHandler 가 Flowable 엔진과 배포, 실행을 관리하고, 실패와 종료 리스너, 트리거 필드, 온톨로지 승인 워크플로, 인스턴스 종료를 처리한다.
-- 파일 31개
+거버넌스 워크플로(Flowable) 실행 코어. WorkflowHandler 가 엔진을 관리하고, WorkflowEventConsumer 가 변경 이벤트로 실행을 시작하며, 승인 단계와 인스턴스 기록과 종료를 맡는다.
+- 파일 33개
 - 이어진 모듈: service:jdbi3, service:governance/workflows/elements/nodes/automatedTask/impl, service:governance/workflows/elements/nodes/userTask/impl, schema:type
 
 ## service:governance/workflows/elements
 워크플로 정의를 Flowable 요소로 만드는 계층. NodeFactory 와 NodeFactoryRegistry 가 노드를 생성하고 TriggerFactory 가 트리거를 만들며 Edge 가 연결 조건을 추가한다.
 - 파일 7개
-- 이어진 모듈: service:governance/workflows/elements/nodes/automatedTask, schema:governance/workflows/elements/nodes/automatedTask, service:governance/workflows, service:governance/workflows/elements/triggers
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(TriggerFactory.java); 새 이름: getMainWorkflowDefinitionNameFromTriggerProcess
+- 이어진 모듈: service:governance/workflows/elements/nodes/automatedTask, service:governance/workflows, schema:governance/workflows/elements/nodes/automatedTask, service:governance/workflows/elements/triggers
 
 ## service:governance/workflows/elements/nodes/automatedTask
 워크플로 자동 작업 노드 정의. SetEntityAttributeTask, CheckEntityAttributesTask, RollbackEntityTask, SinkTask 등이 Flowable 서비스 태스크와 예외 경계 이벤트를 워크플로에 추가한다.
@@ -37,7 +39,7 @@ Governance workflows, approvals, intake forms, rules.
 ## service:governance/workflows/elements/nodes/automatedTask/impl
 워크플로 자동 작업 노드 구현. SetEntityAttributeImpl, CheckEntityAttributesImpl, RollbackEntityImpl 등이 엔티티를 수정·검사하고 BatchEntities, BatchParallelism 이 배치를 병렬 처리한다.
 - 파일 12개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(CollectMetadataImpl.java); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(CheckChangeDescriptionTaskImpl.java, CheckEntityAttributesImpl.java, CollectMetadataImpl.java, RollbackEntityImpl.java); 새 이름: inheritedRunAuthor, reviewedRange, legacyReviewedRange, isPriorApprovalTask, applyRejection, rejectReviewedChanges, patchReviewedChanges; 없어진 이름: isApprovedBaseline, recordsApprovalTransition, setsApprovedStatus, wasUpdatedByReviewer, matchesUser, isTeam, belongsToReviewerTeam
 - 이어진 모듈: service:governance/workflows, schema:type, service:, service:governance/workflows/elements/nodes/automatedTask
 
 ## service:governance/workflows/elements/nodes/automatedTask/runApp
@@ -73,6 +75,7 @@ WebhookSinkProvider 가 엔티티 데이터를 HTTP 웹훅으로 보낸다. 재�
 ## service:governance/workflows/elements/nodes/userTask
 워크플로의 사용자 승인 노드. UserApprovalTask 와 CreateTask 가 승인 Task 엔티티와 담당자를 만들고, AutomationProposals 가 자동 제안 용어의 승인 요청을 구성한다.
 - 파일 4개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(CreateTask.java, UserApprovalTask.java); 새 이름: findPriorOpenApprovals, oldestPayload, modeApprovalThreshold, cyclePreview, ownApprovalRange, carriedApprovalBases; 없어진 이름: findPriorOpenApprovalPayload
 - 이어진 모듈: service:governance/workflows/flowable/builders, schema:type, service:governance/workflows/elements/nodes/userTask/impl, service:governance/workflows
 
 ## service:governance/workflows/elements/nodes/userTask/helper
@@ -81,18 +84,20 @@ WebhookSinkProvider 가 엔티티 데이터를 HTTP 웹훅으로 보낸다. 재�
 - 이어진 모듈: service:governance/workflows/elements/nodes/userTask, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, schema:type
 
 ## service:governance/workflows/elements/nodes/userTask/impl
-승인 사용자 작업 구현. SetApprovalAssigneesImpl 이 담당자를 정하고, OwnerCascade 가 소유자 대체 규칙을 적용하며, ApprovalOutcomeRecorder 가 단계별 결정을 기록하고 ExpireOnTimerImpl 이 만료를 처리한다.
-- 파일 12개
-- 이어진 모듈: service:governance/workflows, service:governance/workflows/elements/nodes/userTask, service:jdbi3, service:governance/approval
+승인 사용자 태스크 구현. AssigneeRule, ApprovalAssigneeRules, SetApprovalAssigneesImpl 이 승인자를 정하고, ApprovalOutcomeRecorder 가 투표 결과를 기록한다.
+- 파일 14개
+- 이어진 모듈: service:governance/workflows, service:governance/workflows/elements/nodes/userTask, service:jdbi3, schema:type
 
 ## service:governance/workflows/elements/triggers
 워크플로 시작 트리거. EventBasedEntityTrigger 가 엔티티 이벤트로, PeriodicBatchEntityTrigger 가 주기적 배치로 시작하며 WorkflowTriggerFilters 가 필드와 엔티티 필터를 판정한다.
 - 파일 4개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(EventBasedEntityTrigger.java); 새 이름: startsOnInheritedChanges, getInheritedChangeSignalId
 - 이어진 모듈: service:governance/workflows/flowable/builders, service:governance/workflows, service:governance/workflows/elements, service:governance/workflows/elements/triggers/impl
 
 ## service:governance/workflows/elements/triggers/impl
 트리거 구현. FetchEntitiesImpl 이 배치 대상 엔티티를 가져오고 FilterEntityImpl 이 변경 필드와 제외 조건을 검사하며 TriggerEntityFilter 가 JsonLogic 필터를 해석한다.
 - 파일 3개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(FetchEntitiesImpl.java, FilterEntityImpl.java); 새 이름: startedWhileSuspended, mainWorkflowName, leavesDecided, startsNoRun, isPropertyRemoval
 - 이어진 모듈: service:governance/workflows, service:governance/workflows/elements/triggers, service:search, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
 
 ## service:governance/workflows/flowable
@@ -110,6 +115,11 @@ Flowable 실행 잠금을 푸는 SQL 매퍼. UnlockExecutionSql 과 UnlockJobSql
 - 파일 3개
 - 이어진 모듈: service:governance/workflows
 
+## service:governance/workflows/inheritance
+상위 엔터티의 변경이 상속 필드를 통해 하위 엔터티에 미치는 영향 처리. InheritedFields, ParentChange, InheritedChangeFanOut 이 하위 워크플로를 시작한다.
+- 파일 5개
+- 이어진 모듈: service:governance/workflows, schema:type, service:, service:jobs
+
 ## service:governance/workflows/metadata
 메타데이터 완성도 태스크. MetadataCollectionService 가 자산과 수명주기 단계마다 하나의 Metadata Completion 태스크를 두고 비어 있는 필수 필드를 나열하며 단계가 바뀌면 정리한다.
 - 파일 1개
@@ -117,13 +127,13 @@ Flowable 실행 잠금을 푸는 SQL 매퍼. UnlockExecutionSql 과 UnlockJobSql
 - 이어진 모듈: schema:type, service:governance/workflows/elements/nodes/automatedTask/impl, service:util, service:exception
 
 ## service:governance/workflows/util
-워크플로 보조 유틸. ChangePreviewUtils 가 태스크 payload 의 proposedChanges 변경 미리보기를 만들고 병합하며 FieldChangeValueExtractor 가 필드 값과 FQN 을 뽑는다.
-- 파일 2개
-- 이어진 모듈: service:governance/approval, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, schema:type, common/src/main/java/org/openmetadata/common/utils
+승인 주기의 변경 내역 유틸리티. ApprovalCycleHistory, ApprovalCycleDiff 가 검토 범위의 버전 변경을 계산하고, ChangePreviewUtils 가 proposedChanges 미리보기를 만든다.
+- 파일 6개
+- 이어진 모듈: schema:type, service:governance/approval, service:governance/workflows, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
 
 ## service:jdbi3
-엔티티 저장소 계층. EntityRepository 와 엔티티별 Repository, CollectionDAO 와 DAO 인터페이스가 DB 조회와 저장을 맡고, 태그 적용과 컬럼, 활동 스트림, 리니지, 컨텍스트 메모리를 처리한다.
-- 이 영역의 파일 6개 (폴더 전체 211개): GovernanceDAOs.java, WorkflowDefinitionRepository.java, WorkflowDocStoreDAOs.java, WorkflowInstanceRepository.java, WorkflowInstanceStateRepository.java, WorkflowRepository.java
+JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Table, Glossary, Metric, ContextMemory 등), CollectionDAO, ListFilter 가 엔터티 저장과 조회를 맡는다.
+- 이 영역의 파일 6개 (폴더 전체 217개): GovernanceDAOs.java, WorkflowDefinitionRepository.java, WorkflowDocStoreDAOs.java, WorkflowInstanceRepository.java, WorkflowInstanceStateRepository.java, WorkflowRepository.java
 - 이어진 모듈: service:governance/workflows, service:governance/approval, service:util, schema:governance/workflows
 
 ## service:resources/governance

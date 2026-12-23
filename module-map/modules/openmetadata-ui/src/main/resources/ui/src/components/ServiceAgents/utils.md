@@ -3,8 +3,8 @@
 서비스 에이전트 유틸. agents.utils 의 권한, ETA 계산, shouldShowLastRunMetric, getFinishedSuffix 와 agentsDataMapper 의 mapPipelineToAgent, mapPipelineStatusToRun, parseLogLines 변환을 둔다.
 
 ## agents.utils.ts
-- 이 파일을 씀 (6): ui:components/ServiceAgents/components/ AgentCard.component.tsx, AgentOverflowMenu.component.tsx, DeploymentSummaryCard.component.tsx, RunHistoryDrawer.component.tsx, RunStepRow.component.tsx; ui:components/ServiceAgents/components/shared/ StatusPill.component.tsx
-- 이 파일이 씀 (11): ui-core:icons/ BookClosed.tsx, Code01.tsx, Database01.tsx, Grid01.tsx, LayersThree01.tsx, PlatformLineage.tsx, Shield01.tsx, Sparkle.tsx, Zap.tsx; ui:components/ServiceAgents/ AgentsPage.interface.ts; ui:utils/date-time/ DateTimeUtils.ts
+- 이 파일을 씀 (7): ui:components/ServiceAgents/components/ AgentCard.component.tsx, AgentOverflowMenu.component.tsx, DeploymentSummaryCard.component.tsx, MetadataAgentsView.component.tsx, RunHistoryDrawer.component.tsx, RunStepRow.component.tsx; ui:components/ServiceAgents/components/shared/ StatusPill.component.tsx
+- 이 파일이 씀 (11): ui-core:icons/ BookClosed.tsx, Code01.tsx, Database.tsx, Grid01.tsx, LayersThree01.tsx, PlatformLineage.tsx, Shield01.tsx, Sparkle.tsx, Zap.tsx; ui:components/ServiceAgents/ AgentsPage.interface.ts; ui:utils/date-time/ DateTimeUtils.ts
 
 ## agentsDataMapper.ts
 - 이 파일을 씀 (3): ui:components/ServiceAgents/hooks/ useAgentLogs.ts, useAgentRuns.ts, useMetadataAgents.ts

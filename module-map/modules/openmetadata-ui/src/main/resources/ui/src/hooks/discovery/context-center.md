@@ -1,6 +1,11 @@
 # openmetadata-ui/src/main/resources/ui/src/hooks/discovery/context-center
 
-컨텍스트 센터 메모리 훅. 메모리 동작 권한, 충돌 검토 목록, 문서 메모리 추출 상태(useMemoryExtraction), 상태 사유 해석을 제공한다.
+Context Center 훅. useFolderTreeFilter, useMemoryActionPermissions, useMemoryConflictReviews, useMemoryExtraction, useMemoryStatusReason.
+
+## useFolderTreeFilter.ts
+- 이 파일을 씀 (2): ui:components/ContextCenter/DocumentsView/ DocumentFolderView.component.tsx, DocumentsView.interface.ts
+- 이 파일이 씀 (3): ui:constants/ ContextCenter.constants.ts; ui:rest/ assetAPI.ts; ui:utils/ ToastUtils.ts
+- 쓰는 스키마 (2): schema:entity/data/ contextFile.json, folder.json
 
 ## useMemoryActionPermissions.ts
 - 이 파일을 씀 (3): ui:components/ContextCenter/MemoriesView/ MemoriesView.component.tsx, MemoriesView.interface.ts; ui:pages/ContextCenterPage/ContextCenterMemoriesPage/ ContextCenterMemoriesPage.tsx

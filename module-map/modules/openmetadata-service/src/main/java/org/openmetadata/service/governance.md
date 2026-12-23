@@ -8,5 +8,5 @@
 - 쓰는 스키마 (1): schema:type/ status.json
 
 ## EntityStatusAdapter.java
-- 이 파일을 씀 (5): service:governance/ EntityLifecycle.java; service:governance/approval/ ApprovalGate.java; service:governance/workflows/elements/nodes/automatedTask/impl/ RollbackEntityImpl.java; service:jdbi3/ EntityRepository.java; service:util/ EntityFieldUtils.java
+- 이 파일을 씀 (6): service:governance/ EntityLifecycle.java; service:governance/approval/ ApprovalGate.java; service:governance/workflows/elements/nodes/automatedTask/impl/ RollbackEntityImpl.java; service:governance/workflows/util/ ApprovedBaseline.java; service:jdbi3/ EntityRepository.java; service:util/ EntityFieldUtils.java
 - 이 파일이 씀 (1): openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java

@@ -7,6 +7,7 @@ UI 전반에서 쓰는 상수 값과 설정 목록을 정의한 영역.
 ## ui:constants
 UI 상수 모음. 고급 검색 드롭다운, 알림, 데이터 계약, 커스텀 속성, 컨텍스트 센터, 대시보드 위젯, 색상, 라우터 등 화면별 상수와 더미 데이터를 정의한다.
 - 파일 103개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 24개 바뀜(Assets.constants.ts, BlockEditor.constants.ts, ContextCenter.constants.ts, CustomProperty.constants.ts, CustomizeWidgets.constants.ts, DataContract.constants.ts 외 18개); 새 이름: DOCUMENT_LINKABLE_ASSET_TYPES, DOCUMENT_LINKABLE_ASSET_QUERY_FILTER, DOCUMENT_QUICK_FILTER_FIELDS, CHILD_FIELD_APPLIES_TO, TAB_GRID_PADDING, CUSTOM_TAB_GRID_PADDING, PROPERTIES_WIDGET, CONTRACT_CARD_HEADER_CONTAINER_CLASS, COMPACT_RICH_TEXT_EDITOR_CLASS, SUMMARY_SECTION_CLASS_NAME, SUMMARY_SECTION_HEADER_CLASS_NAME, MISSING_DESCRIPTION_FILTER_VALUE 외 4개; 없어진 이름: TaskOperation, ANNOUNCEMENT_BG, ANNOUNCEMENT_BORDER, TASK_BORDER, GLOBAL_BORDER
 - 이어진 모듈: ui:utils, ui-core:icons, ui:enums, ui:rest
 
 ## ui:constants/common

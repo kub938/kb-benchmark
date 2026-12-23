@@ -31,7 +31,7 @@
 ## ui:components/ServiceAgents/utils
 서비스 에이전트 유틸. agents.utils 의 권한, ETA 계산, shouldShowLastRunMetric, getFinishedSuffix 와 agentsDataMapper 의 mapPipelineToAgent, mapPipelineStatusToRun, parseLogLines 변환을 둔다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(agents.utils.ts, agentsDataMapper.ts); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(agents.utils.ts, agentsDataMapper.ts); 새 이름: isAgentActive
 - 이어진 모듈: ui-core:icons, ui:components/ServiceAgents/components, ui:components/ServiceAgents/hooks, ui:components/ServiceAgents
 
 ## ui:components/ServiceInsights
@@ -61,14 +61,14 @@
 ## ui:components/Settings/Applications/AppDetails
 애플리케이션 상세 화면. AppDetails 가 설정, 스케줄, 최근 실행, 라이브 인덱싱 탭을 그리고 ApplicationsClassBase 가 앱 로고와 스키마를 로드한다.
 - 파일 4개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(AppDetails.component.tsx, ApplicationsClassBase.assets.ts, ApplicationsClassBase.ts); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(AppDetails.component.tsx, ApplicationsClassBase.assets.ts, ApplicationsClassBase.ts); 없어진 이름: appLogoLoaders
 - 이어진 모듈: ui-core:icons, ui:utils, ui:components/discovery/personal-space/Profile/tabs/applications, schema:entity/applications
 
 ## ui:components/Settings/Applications/AppInstallVerifyCard
 애플리케이션 설치 확인 카드. AppInstallVerifyCard 컴포넌트가 설치 전 앱 정보를 확인하는 단계를 보여 준다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AppInstallVerifyCard.component.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:icons, schema:entity/applications/marketplace, ui-core:components/application/accordion, ui-core:components/base/avatar
+- 이어진 모듈: ui-core:icons, ui:utils, schema:entity/applications/marketplace, ui-core:components/application/accordion
 
 ## ui:components/Settings/Applications/AppLiveIndexing
 애플리케이션의 실시간 인덱싱(Live Indexing) 상태를 보여 주는 AppLiveIndexing 컴포넌트.
@@ -80,7 +80,7 @@
 애플리케이션 로고를 그리는 AppLogo 컴포넌트. 앱 카드와 상세 화면에서 쓰인다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AppLogo.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:components/Settings/Applications/AppDetails, ui:components/Settings/Applications/AppInstallVerifyCard, ui:components/Settings/Applications/ApplicationCard, ui:components/Settings/Applications/MarketPlaceAppDetails
+- 이어진 모듈: ui:components/Settings/Applications/AppDetails, ui-core:components/base/box, ui:components/Settings/Applications/AppInstallVerifyCard, ui:components/Settings/Applications/ApplicationCard
 
 ## ui:components/Settings/Applications/AppLogsViewer
 앱 실행 로그 뷰어. AppLogsViewer 가 작업 통계와 엔티티별 재색인 통계를 보여 주고 ReindexFailures 가 재색인 실패 목록을 표시한다.
@@ -149,6 +149,7 @@ MCP 애플리케이션 설정 화면. McpApplicationConfiguration 이 useMcpConf
 ## ui:components/Settings/Services/AddIngestion/IngestionNameCard
 인제스천 파이프라인 이름 입력 카드. IngestionNameCard 컴포넌트.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(IngestionNameCard.tsx); 이름은 그대로
 - 이어진 모듈: ui-core:components/base/input, ui:components/Settings/Services/AddIngestion
 
 ## ui:components/Settings/Services/AddIngestion/IngestionObjectFieldTemplate
@@ -262,6 +263,7 @@ MCP 애플리케이션 설정 화면. McpApplicationConfiguration 이 useMcpConf
 ## ui:components/Settings/Services/ServiceSectionCard
 서비스 상세의 섹션 카드 ServiceSectionCard. 제목 옆 오른쪽 위에 액션 영역을 그린다.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ServiceSectionCard.tsx); 이름은 그대로
 - 이어진 모듈: ui-core:icons, ui:components/Settings/Services/ServiceAttributes, ui:pages/ServiceDetailsPage
 
 ## ui:components/common/AirflowMessageBanner
@@ -283,9 +285,8 @@ FormBuilderV1 의 JSON 스키마 폼 필드 컴포넌트. CoreArrayField, CoreBo
 - 이어진 모듈: ui:components/common/FormBuilderV1, ui-core:, ui-core:components/base/input, ui-core:components/foundations
 
 ## ui:components/common/FormBuilderV1/templates
-FormBuilderV1 의 코어 템플릿. 배열, 필드, 오류, 객체 필드를 그리고 CoreObjectFieldTemplate.utils 가 고급 속성 순서와 자격 증명 속성을 정한다.
-- 파일 7개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 6개 바뀜(CoreArrayFieldTemplate.tsx, CoreFieldTemplate.tsx, CoreObjectFieldTemplate.interface.ts, CoreObjectFieldTemplate.tsx, CoreObjectFieldTemplate.utils.ts, CoreWrapIfAdditionalTemplate.tsx); 새 이름: FieldDocsContext
+FormBuilderV1 의 react-jsonschema-form 템플릿. CoreFieldTemplate, CoreObjectFieldTemplate, CoreArrayFieldTemplate 등이 필드와 배열, 오류 표시를 그린다.
+- 파일 8개
 - 이어진 모듈: ui:components/common/FormBuilderV1, ui-core:icons, ui-core:components/base/buttons, ui:components/Settings/Services/Ingestion/IngestionWorkflowForm
 
 ## ui:components/common/FormBuilderV1/widgets
@@ -297,7 +298,7 @@ FormBuilderV1 의 core UI 입력 위젯. 체크박스, 날짜(YYYY-MM-DD), 입�
 ## ui:components/common/LogViewerModal
 인제스천 실행 로그를 모달로 보여 주는 LogViewerModal 과 LogViewerToolbarToggle. useLogAutoFollow 가 스크롤 자동 따라가기를 처리하고 LogsViewerModalContainer 가 로그를 가져온다.
 - 파일 8개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(LogViewerModal.component.tsx); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(LogViewerModal.component.tsx, LogViewerModal.interface.ts, LogViewerModal.utils.tsx); 새 이름: countPrependedLines
 - 이어진 모듈: ui-core:icons, ui:hooks, ui-core:components/base/buttons, ui:utils
 
 ## ui:components/common/ServiceDocPanel
@@ -307,10 +308,9 @@ FormBuilderV1 의 core UI 입력 위젯. 체크박스, 날짜(YYYY-MM-DD), 입�
 - 이어진 모듈: ui-core:icons, ui:utils, ui:constants, ui:utils/i18next
 
 ## ui:components/common/TestConnection
-서비스 연결 테스트를 실행하고 단계별 결과와 상태를 보여주는 TestConnection 컴포넌트. TestConnectionProps 와 TestStatus 를 정의한다.
-- 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(TestConnection.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui-core:icons, schema:entity/automations, ui:components/Settings/Services/ServiceConfig
+서비스 연결 테스트 컴포넌트 TestConnection. 테스트 워크플로 상태(TestStatus)를 보여주고 lazy 로딩 버전도 둔다.
+- 파일 3개
+- 이어진 모듈: ui:utils, ui-core:icons, schema:entity/automations, ui-core:components/base/buttons
 
 ## ui:components/common/TestConnection/ConnectionStepCard
 연결 테스트의 각 단계 이름과 성공·실패 상태를 카드로 보여주는 ConnectionStepCard 컴포넌트.
@@ -331,9 +331,8 @@ Connections 앱 모듈. connectionsModule 과 CONNECTIONS_ROUTES 가 /service/<�
 - 이어진 모듈: ui:utils, ui-core:icons, ui:components/integration/ConnectionServiceDetailsPage, ui:components/AppRouter
 
 ## ui:components/integration/ConnectionServiceDetailsPage
-연결 서비스 상세 페이지. 데이터 자산 탭, 에이전트 탭, 파일·스프레드시트 탭, AutoPilot 실행·팔로우 버튼, 브레드크럼, 하위 자산 개수 조회를 담당한다.
-- 파일 14개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(ServiceAgentsTab.tsx, useServiceAgents.ts); 이름은 그대로
+연결 서비스 상세 페이지 ConnectionServiceDetailsPage. 데이터 자산, 에이전트, 파일·스프레드시트 탭, AutoPilot 버튼, 팔로우 버튼, 자산 개수 훅을 둔다.
+- 파일 13개
 - 이어진 모듈: ui:utils, ui:rest, ui:enums, ui:constants
 
 ## ui:components/integration/ConnectionServiceDetailsPage/DataAssetHeaderDetailsRow
@@ -351,7 +350,7 @@ Connections 화면의 공통 레이아웃. ConnectionsLayout 이 보조 내비�
 Connections 목록 페이지. 카테고리별 카드와 목록 보기, 건강 상태 및 삭제 필터, 검색, 서비스 추가 액션을 두며 useConnectionsData, useServicesOverview 가 서비스 데이터를 조회한다.
 - 파일 11개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 8개 바뀜(ConnectionsFilterButton.tsx, ConnectionsListView.tsx, ConnectionsPage.constants.ts, ConnectionsPage.tsx, ConnectionsSecondaryNav.tsx, ServiceConnectionCard.tsx 외 2개); 없어진 이름: GRID_PAGE_SIZE_OPTIONS, LIST_PAGE_SIZE_OPTIONS
-- 이어진 모듈: ui-core:icons, ui:utils, ui:constants, schema:api/services
+- 이어진 모듈: ui:utils, ui-core:icons, ui:constants, schema:api/services
 
 ## ui:components/integration/ServiceConnectionView
 서비스 연결 설정 보기. ServiceConnectionView 가 서비스의 연결 구성을 읽기 전용으로 보여준다.
@@ -426,4 +425,4 @@ Airflow 연결 상태를 조회해 하위 화면에 전달하는 AirflowStatusPr
 서비스 종류별 서비스 목록을 보여 주는 ServicesPage. 서비스를 나열하고 새 서비스 추가와 삭제 동작을 연결한다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ServicesPage.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:constants, ui:components/common/TitleBreadcrumb, ui-core:components/application/tabs
+- 이어진 모듈: ui:constants, ui:components/AppRouter, ui:components/common/TitleBreadcrumb, ui:utils

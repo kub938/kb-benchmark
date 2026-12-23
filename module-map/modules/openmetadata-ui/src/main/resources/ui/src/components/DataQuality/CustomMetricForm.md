@@ -13,5 +13,5 @@
 
 ## CustomMetricFormDrawer.tsx
 - 이 파일을 씀 (1): ui:components/Database/Profiler/TableProfiler/ TableProfilerProvider.tsx
-- 이 파일이 씀 (12): ui-core:components/base/box/ box.tsx; ui-core:components/base/grid/ grid.tsx; ui:components/DataQuality/CustomMetricForm/ CustomMetricForm.component.tsx; ui:components/Database/Profiler/TableProfiler/ SingleColumnProfile.tsx; ui:components/Database/Profiler/TableProfiler/TableProfilerChart/ TableProfilerChart.tsx; ui:components/common/atoms/drawer/ ShowHintToggle.tsx, useFormDrawer.tsx; ui:constants/common/ formHint.constants.ts; ui:hooks/useCustomLocation/ useCustomLocation.ts; ui:rest/ customMetricAPI.ts; ui:utils/ FormDrawerUtils.ts, ToastUtils.ts
+- 이 파일이 씀 (11): ui-core:components/base/grid/ grid.tsx; ui:components/DataQuality/CustomMetricForm/ CustomMetricForm.component.tsx; ui:components/Database/Profiler/TableProfiler/ SingleColumnProfile.tsx; ui:components/Database/Profiler/TableProfiler/TableProfilerChart/ TableProfilerChart.tsx; ui:components/common/atoms/drawer/ ShowHintToggle.tsx, useFormDrawer.tsx; ui:constants/common/ formHint.constants.ts; ui:hooks/useCustomLocation/ useCustomLocation.ts; ui:rest/ customMetricAPI.ts; ui:utils/ FormDrawerUtils.ts, ToastUtils.ts
 - 쓰는 스키마 (1): schema:entity/data/ table.json

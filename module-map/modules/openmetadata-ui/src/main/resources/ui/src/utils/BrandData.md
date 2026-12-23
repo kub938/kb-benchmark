@@ -4,4 +4,4 @@
 
 ## BrandClassBase.ts
 - 이 파일을 씀 (10): ui:components/Modals/WhatsNewModal/WhatsNewAlert/ WhatsNewAlert.component.tsx; ui:components/MyData/WelcomeScreen/ WelcomeScreen.component.tsx, WelcomeScreen.constants.ts; ui:components/NavBar/ NavBar.tsx; ui:components/common/BrandImage/ BrandImage.tsx; ui:components/common/ErrorBoundary/ ErrorFallback.tsx; ui:components/discovery/personal-space/Profile/tabs/platform-settings/ LogoPreview.tsx; ui:components/platform/ai-shell/Sidebar/ SidebarBrand.tsx; ui:pages/SignUp/ SignUpPage.tsx; ui:utils/ ServiceIconUtils.ts
-- 이 파일이 씀 (2): ui:context/UntitledUIThemeProvider/ theme-provider.interface.ts; ui:utils/i18next/ LocalUtil.tsx
+- 이 파일이 씀 (4): ui-core:icons/ LogoMonogramOmd.tsx, LogoOmd.tsx; ui:context/UntitledUIThemeProvider/ theme-provider.interface.ts; ui:utils/i18next/ LocalUtil.tsx

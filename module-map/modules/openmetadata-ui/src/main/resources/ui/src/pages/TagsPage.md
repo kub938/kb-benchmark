@@ -28,4 +28,4 @@
 
 ## tagFormFields.tsx
 - 이 파일을 씀 (1): ui:pages/TagsPage/ TagsForm.tsx
-- 이 파일이 씀 (3): ui-core:components/application/form-field/ form-field.types.ts; ui:constants/ regex.constants.ts; ui:pages/TagsPage/ TagsPage.interface.ts
+- 이 파일이 씀 (4): ui-core:components/application/form-field/ form-field.types.ts; ui:constants/ constants.ts, regex.constants.ts; ui:pages/TagsPage/ TagsPage.interface.ts

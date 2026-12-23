@@ -43,5 +43,5 @@
 
 ## AgentSparqlService.java
 - 이 파일을 씀 (3): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ RdfMcpTool.java, SparqlQueryTool.java; service:resources/rdf/ RdfResource.java
-- 이 파일이 씀 (12): service:rdf/ RdfRepository.java, RdfSparqlService.java, SparqlQueryExecutionGuard.java, SparqlQueryLimits.java; service:rdf/agent/ AgentSparqlException.java, AgentSparqlFailures.java, AgentSparqlQueryPlan.java, AgentSparqlQueryValidator.java, AgentSparqlResult.java, AgentSparqlResultMapper.java; service:rdf/federation/ SparqlFederationGuard.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (14): service:rdf/ RdfRepository.java, RdfSparqlService.java, SparqlQueryExecutionGuard.java, SparqlQueryLimits.java; service:rdf/agent/ AgentSparqlException.java, AgentSparqlFailures.java, AgentSparqlQueryPlan.java, AgentSparqlQueryValidator.java, AgentSparqlResult.java, AgentSparqlResultMapper.java; service:rdf/federation/ SparqlFederationGuard.java; service:security/ ImpersonationContext.java; service:security/listaccess/ AccessScope.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (3): schema:api/rdf/ agentSparqlError.json, agentSparqlResponse.json, rdfStatus.json

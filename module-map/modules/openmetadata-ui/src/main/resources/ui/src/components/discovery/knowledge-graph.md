@@ -53,7 +53,7 @@
 
 ## KnowledgeGraphInspectorParts.tsx
 - 이 파일을 씀 (3): ui:components/discovery/knowledge-graph/ KnowledgeGraphGroupInspector.tsx, KnowledgeGraphOverlays.tsx, KnowledgeGraphRelationship.tsx
-- 이 파일이 씀 (12): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Alert.tsx, ArrowRight.tsx, CheckCircle.tsx, ChevronRight.tsx, Database01.tsx; ui:components/discovery/knowledge-graph/ KnowledgeGraph.relations.ts; ui:components/discovery/knowledge-graph/GraphElements/ CustomNode.tsx; ui:utils/discovery/knowledge-graph/ knowledge-graph.utils.ts
+- 이 파일이 씀 (12): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Alert.tsx, ArrowRight.tsx, CheckCircle.tsx, ChevronRight.tsx, Database.tsx; ui:components/discovery/knowledge-graph/ KnowledgeGraph.relations.ts; ui:components/discovery/knowledge-graph/GraphElements/ CustomNode.tsx; ui:utils/discovery/knowledge-graph/ knowledge-graph.utils.ts
 
 ## KnowledgeGraphLegend.tsx
 - 이 파일을 씀 (1): ui:components/discovery/knowledge-graph/ KnowledgeGraph.tsx

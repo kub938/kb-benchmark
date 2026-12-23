@@ -5,11 +5,11 @@ Bundled ontology packs: their content, the importer that plans them and the job 
 경로 앞의 service:, ui:, ui-core:, schema: 는 줄인 표시다. 고를 때 이대로 적으면 된다.
 
 ## service:ontology
-온톨로지 기능 서비스. 네이티브 온톨로지 CSV 와 RDF 읽기, 쓰기, 변경 집합 적용, 개념 바인딩, 릴리스, 대량 편집, 팩 설치, AI 제안 서비스와 관계 유형 검증을 담는다.
-- 이 영역의 파일 7개 (폴더 전체 121개): OntologyPackInstallCancelledException.java, OntologyPackInstallJobHandler.java, OntologyPackInstallJobManager.java, OntologyPackInstallations.java, OntologyPackInstaller.java, OntologyPackSliceApplier.java, OntologyPackSlicePlan.java
+온톨로지 서비스 계층. 변경 세트, 대량 작성, CSV 읽기와 쓰기, 팩 설치, 릴리스 캡처, 바인딩, SHACL 모양 검사, AI 제안, 데이터 그래프 페이지 조회를 맡는다.
+- 이 영역의 파일 7개 (폴더 전체 170개): OntologyPackInstallCancelledException.java, OntologyPackInstallJobHandler.java, OntologyPackInstallJobManager.java, OntologyPackInstallations.java, OntologyPackInstaller.java, OntologyPackSliceApplier.java, OntologyPackSlicePlan.java
 - 이어진 모듈: schema:api/data, schema:type, service:jdbi3, service:resources/ontology
 
 ## service:rdf
-RDF 그래프 서비스. 엔티티를 RDF 로 투영해 저장하고, SPARQL 실행과 SHACL 검증, 용어집과 온톨로지 가져오기, 내보내기, 릴리스 투영, 리니지 그래프 조회를 맡는다.
-- 이 영역의 파일 1개 (폴더 전체 80개): NativeOntologyRdfImporter.java
+RDF 와 온톨로지 변환 및 SPARQL 계층. 용어집과 릴리스를 OWL, SKOS, SHACL 로 내보내거나 가져오고, RdfRepository 와 SparqlService 가 Fuseki 질의를 실행한다.
+- 이 영역의 파일 1개 (폴더 전체 87개): NativeOntologyRdfImporter.java
 - 이어진 모듈: service:ontology, schema:type, schema:api/data, schema:entity/data

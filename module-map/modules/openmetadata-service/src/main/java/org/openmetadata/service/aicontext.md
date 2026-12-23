@@ -14,7 +14,7 @@
 
 ## AIContextFinderAccess.java
 - 이 파일을 씀 (4): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ FindContextTool.java; service:resources/ai/ AIContextResource.java; service:resources/context/ ContextMemoryEvidenceAccess.java; service:resources/tags/ TagResource.java
-- 이 파일이 씀 (6): service:/ Entity.java; service:aicontext/ AIContextBuilder.java, AIContextFinder.java; service:security/ Authorizer.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java
+- 이 파일이 씀 (7): service:/ Entity.java; service:aicontext/ AIContextBuilder.java, AIContextFinder.java; service:security/ Authorizer.java, EntityTypeAccess.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java
 - 쓰는 스키마 (2): schema:entity/policies/accessControl/ resourceDescriptor.json; schema:type/ aiContext.json
 
 ## AIContextMarkdown.java
@@ -64,7 +64,7 @@
 
 ## PersonaContextCache.java
 - 이 파일을 씀 (5): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ PersonaSearchScope.java, GetPersonaContextTool.java; service:aicontext/ PersonaContextAccess.java; service:jdbi3/ PersonaRepository.java; service:resources/teams/ PersonaResource.java
-- 이 파일이 씀 (12): service:/ Entity.java; service:aicontext/ PersonaContextBuilder.java, PersonaContextHash.java, PersonaContextSourceCache.java; service:cache/ CacheBundle.java, CacheConfig.java, CacheInvalidationPubSub.java, CacheKeys.java, CacheProvider.java, Invalidatable.java; service:security/ Authorizer.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (13): service:/ Entity.java; service:aicontext/ PersonaContextBuilder.java, PersonaContextHash.java, PersonaContextSourceCache.java; service:cache/ CacheBundle.java, CacheConfig.java, CacheInvalidationPubSub.java, CacheKeys.java, CacheProvider.java, Invalidatable.java; service:security/ Authorizer.java; service:util/ PerRequestContextCleaner.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (3): schema:entity/teams/ persona.json; schema:type/ personaContext.json, personaContextDefinition.json
 
 ## PersonaContextHash.java

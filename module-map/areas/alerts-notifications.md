@@ -105,7 +105,7 @@
 ## ui:pages/AddObservabilityPage
 관찰 가능성(Observability) 알림을 추가하는 페이지 AddObservabilityPage. 알림 폼 데이터와 리소스, 템플릿 관련 인터페이스를 함께 정의한다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AddObservabilityPage.interface.ts); 없어진 이름: UseAlertFormDataOptions, UseObservabilityAlertResourcesReturn, UseObservabilityAlertTemplatesReturn, UseObservabilityAlertTemplatesOptions, UseAlertFormDataReturn
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AddObservabilityPage.interface.ts, AddObservabilityPage.tsx); 없어진 이름: UseAlertFormDataOptions, UseObservabilityAlertResourcesReturn, UseObservabilityAlertTemplatesReturn, UseObservabilityAlertTemplatesOptions, UseAlertFormDataReturn
 - 이어진 모듈: ui:pages/AddObservabilityPage/hooks, ui:components/common/EmptyPlaceholder, ui:pages/AddObservabilityPage/components, schema:events
 
 ## ui:pages/AddObservabilityPage/components

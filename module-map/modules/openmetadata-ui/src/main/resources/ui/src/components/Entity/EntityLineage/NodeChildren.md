@@ -14,5 +14,5 @@
 
 ## VirtualColumnList.component.tsx
 - 이 파일을 씀 (1): ui:components/Entity/EntityLineage/NodeChildren/ NodeChildren.component.tsx
-- 이 파일이 씀 (8): ui-core:components/base/buttons/ button-utility.tsx; ui-core:icons/ ChevronDown.tsx, ChevronUp.tsx; ui:components/Entity/EntityLineage/ CustomNode.utils.tsx; ui:constants/ Lineage.constants.ts; ui:hooks/ useLineageStore.ts; ui:interface/ lineage.interface.ts; ui:utils/ EntityLink.ts
+- 이 파일이 씀 (9): ui-core:components/base/buttons/ button-utility.tsx; ui-core:icons/ ChevronDown.tsx, ChevronUp.tsx; ui:components/Entity/EntityLineage/ CustomNode.utils.tsx; ui:constants/ Lineage.constants.ts; ui:hooks/ useLineageStore.ts; ui:interface/ lineage.interface.ts; ui:utils/ EntityLink.ts, FqnUtils.ts
 - 쓰는 스키마 (2): schema:api/lineage/ lineageDirection.json; schema:tests/ testCase.json

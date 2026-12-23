@@ -4,7 +4,7 @@
 경로 앞의 service:, ui:, ui-core:, schema: 는 줄인 표시다. 고를 때 이대로 적으면 된다.
 
 - **access-users-teams** (모듈 37개): 사용자, 팀, 역할, 정책, 봇의 목록과 상세 화면, 프로필, 토큰, 권한 제공자를 다루는 UI 영역.
-- **ai-context-mcp** (모듈 55개): 컨텍스트 센터의 문서, 메모리, 페르소나 AI 컨텍스트와 지식 센터 페이지를 다루는 UI 영역.
+- **ai-context-mcp** (모듈 54개): 컨텍스트 센터의 문서, 메모리, 페르소나 AI 컨텍스트와 지식 센터 페이지를 다루는 UI 영역.
 - **ai-mcp-context** (모듈 28개): AI agents and governance, the MCP server, context memory, prompts, LLM clients.
 - **alerts-notifications** (모듈 27개): 알림(Alert) 규칙, 대상(destination), 관측성 알림의 목록, 상세, 생성 폼을 다루는 UI 영역.
 - **apis** (모듈 3개): API collections and endpoints.
@@ -18,50 +18,50 @@
 - **columns** (모듈 2개): Column-level operations across assets.
 - **core** (모듈 25개): The entity framework and server wiring every entity goes through: a change here can break any IT, so it runs the full suite.
 - **dashboards-charts** (모듈 4개): Dashboards, charts, dashboard data models.
-- **data-assets** (모듈 170개): 테이블, 대시보드, 파이프라인, 컨테이너 같은 데이터 자산의 상세 화면과 공통 위젯, 규칙을 다루는 UI 영역.
+- **data-assets** (모듈 173개): 테이블, 대시보드, 파이프라인, 컨테이너 같은 데이터 자산의 상세 화면과 공통 위젯, 규칙을 다루는 UI 영역.
 - **data-contracts** (모듈 29개): Data contracts and their validation.
-- **data-insights** (모듈 37개): Data insights, KPIs, report data, web analytics.
+- **data-insights** (모듈 38개): Data insights, KPIs, report data, web analytics.
 - **data-marketplace** (모듈 16개): 데이터 마켓플레이스의 개요, 검색, 도메인과 데이터 프로덕트 목록 위젯을 다루는 UI 영역.
 - **data-quality** (모듈 5개): Test cases, suites, definitions, results, incidents, profiles.
 - **data-quality-observability** (모듈 72개): 테스트 케이스, 테스트 스위트, 인시던트, 프로파일러 등 데이터 품질과 옵저버빌리티 화면을 다루는 UI 영역.
 - **databases** (모듈 3개): Databases, schemas, tables, stored procedures.
-- **discovery-search** (모듈 41개): 탐색(Explore) 화면, 검색 필터와 요약 패널, 검색 설정, 지식 그래프 훅을 다루는 UI 영역.
+- **discovery-search** (모듈 42개): 탐색(Explore) 화면, 검색 필터와 요약 패널, 검색 설정, 지식 그래프 훅을 다루는 UI 영역.
 - **domains** (모듈 2개): Domains and data products.
 - **domains-data-products** (모듈 28개): 도메인과 하위 도메인, 데이터 프로덕트의 목록, 상세, 생성 폼과 입출력 포트 화면을 다루는 UI 영역.
 - **drives-attachments** (모듈 5개): Drives, files, folders, spreadsheets, attachments.
 - **events-notifications** (모듈 35개): Change events, event subscriptions, alerts, notification templates and channels, email.
 - **feeds-tasks-activity** (모듈 9개): Feeds, threads, tasks, announcements, activity, conversations, suggestions, websockets.
-- **glossary-classification** (모듈 30개): 용어집, 용어, 분류(Classification), 태그의 목록과 상세, 생성 폼 화면을 다루는 UI 영역.
-- **glossary-tags** (모듈 4개): Glossaries, glossary terms, tags, classifications, recognizers.
-- **governance** (모듈 27개): Governance workflows, approvals, intake forms, rules.
+- **glossary-classification** (모듈 32개): 용어집, 용어, 분류(Classification), 태그의 목록과 상세, 생성 폼 화면을 다루는 UI 영역.
+- **glossary-tags** (모듈 5개): Glossaries, glossary terms, tags, classifications, recognizers.
+- **governance** (모듈 28개): Governance workflows, approvals, intake forms, rules.
 - **governance-workflows** (모듈 10개): 노드와 연결선으로 거버넌스 워크플로우 정의를 편집하는 WorkflowBuilder 와 노드별 설정 폼 영역.
 - **ingestion-pipelines** (모듈 18개): Ingestion pipelines, pipeline service clients, test connections, automations, ingestion logs.
 - **k8s** (모듈 7개): The Kubernetes operator and the k8s pipeline client.
 - **knowledge-docstore** (모듈 5개): Knowledge pages, the document store, learning resources.
-- **lineage** (모듈 33개): Lineage, column lineage, OpenLineage.
+- **lineage** (모듈 34개): Lineage, column lineage, OpenLineage.
 - **messaging-pipelines-storage** (모듈 5개): Topics, pipelines, containers and search-index entities.
 - **metrics** (모듈 15개): 메트릭 엔티티의 생성 폼, 자산 탭, 커스텀 속성 값 등 메트릭 상세 화면을 다루는 UI 영역.
 - **migrations-seed-data** (모듈 191개): Schema migrations, seed data and the operations CLI.
 - **ml-models** (모듈 3개): ML models.
-- **ontology** (모듈 4개): Ontology, relationship types.
+- **ontology** (모듈 5개): Ontology, relationship types.
 - **ontology-packs** (모듈 2개): Bundled ontology packs: their content, the importer that plans them and the job that installs them. Selects the pack install and subclass ITs; every pack's plan is pinned by BundledOntologyPackImportTest.
 - **ontology-rdf** (모듈 10개): 온톨로지 탐색기 OntologyExplorer 의 G6 그래프, 훅, 그래프 변환 유틸을 다루는 UI 영역.
 - **openmetadata-clients** (모듈 6개): OpenMetadata 서버에 접속하는 Java 클라이언트의 게이트웨이, 검색 API, 인증 제공자를 담은 영역.
 - **openmetadata-service** (모듈 3개): 서버의 엔티티 Repository 와 REST 리소스, 알림 메시지 포매터, 수신자 결정, 템플릿 처리를 담은 영역.
 - **openmetadata-ui** (모듈 2개): UI 프로젝트의 Vite 빌드 설정과 Playwright 테스트 설정을 담은 영역.
 - **openmetadata-ui-core-components** (모듈 1개): UI 에서 공용으로 쓰는 코어 컴포넌트 라이브러리 패키지 영역.
-- **platform-settings-shell** (모듈 201개): 상단 앱 바와 검색 제안, 상세 페이지 커스터마이징, 설정 화면 같은 플랫폼 공통 UI 셸 영역.
+- **platform-settings-shell** (모듈 200개): 상단 앱 바와 검색 제안, 상세 페이지 커스터마이징, 설정 화면 같은 플랫폼 공통 UI 셸 영역.
 - **queries-usage-metrics** (모듈 4개): Queries, usage, metrics.
 - **rdf** (모듈 18개): The RDF store, SPARQL, linked data.
 - **sdk** (모듈 50개): The Java SDK the ITs call the server through. The ITs that name a changed SDK class, directly or through other SDK classes, cover it.
 - **search** (모듈 41개): Search: indexing, index mappings and documents, queries and ranking, the ES/OS clients, vector search, reindexing.
 - **secrets** (모듈 15개): Secrets managers and the encrypted connection fields they protect.
-- **security** (모듈 21개): Authentication, authorization, policies, roles, bots, tokens, SCIM.
+- **security** (모듈 24개): Authentication, authorization, policies, roles, bots, tokens, SCIM.
 - **services** (모듈 18개): Service entities and their connection schemas.
 - **services-ingestion-agents** (모듈 72개): 서비스 연결과 수집(ingestion) 에이전트의 실행 상태, 실행 단계, 로그를 보여 주는 UI 영역.
 - **shared-utilities** (모듈 11개): Helpers with no area of their own. The ITs that name them, their callers' areas and the smoke set cover a change.
 - **system-config** (모듈 16개): Configuration, settings, system and health endpoints, limits, monitoring, logging.
-- **tasks-activity** (모듈 60개): 활동 피드 카드, 태스크, 대화와 답글 등 사용자 활동과 업무 요청 화면을 다루는 UI 영역.
+- **tasks-activity** (모듈 59개): 활동 피드 카드, 태스크, 대화와 답글 등 사용자 활동과 업무 요청 화면을 다루는 UI 영역.
 - **teams-users** (모듈 3개): Users, teams, personas.
 - **types-custom-properties** (모듈 3개): Entity types and custom properties.
 - **ui** (모듈 1개): UI 앱의 진입점 App, AppRoot 와 앱 전체가 공유하는 QueryClient 를 담은 영역.
@@ -73,15 +73,15 @@
 - **ui-components-PaginationComponent** (모듈 1개): 목록 화면에서 쓰는 페이지 이동 컴포넌트 PaginationComponent 영역.
 - **ui-components-PendingChanges** (모듈 4개): 엔티티의 승인 대기 중인 변경 사항을 보여 주는 PendingChanges 컴포넌트 영역.
 - **ui-components-Visualisations** (모듈 1개): 차트 등 데이터를 시각화하는 공용 컴포넌트 영역.
-- **ui-components-common** (모듈 167개): 표, 검색, 입력, 배지 등 여러 화면이 함께 쓰는 공통 UI 컴포넌트 모음 영역.
-- **ui-components-data-contract** (모듈 3개): 데이터 계약(Data Contract)을 만들고 보여 주는 UI 컴포넌트 영역.
+- **ui-components-common** (모듈 166개): 표, 검색, 입력, 배지 등 여러 화면이 함께 쓰는 공통 UI 컴포넌트 모음 영역.
+- **ui-components-data-contract** (모듈 6개): 데이터 계약(Data Contract)을 만들고 보여 주는 UI 컴포넌트 영역.
 - **ui-constants** (모듈 4개): UI 전반에서 쓰는 상수 값과 설정 목록을 정의한 영역.
 - **ui-context** (모듈 6개): 권한, 규칙 적용, 전역 검색 등 앱 전역 상태를 공급하는 React 컨텍스트 제공자 영역.
 - **ui-contexts** (모듈 1개): 앱 전역에서 공유하는 React 컨텍스트 정의 영역.
 - **ui-core** (모듈 1개): UI 코어 패키지의 최상위 진입점과 공용 모듈 영역.
 - **ui-core-charts** (모듈 2개): 코어 패키지의 차트 컴포넌트와 차트 설정 영역.
 - **ui-core-colors** (모듈 1개): 코어 패키지의 색상 팔레트와 색상 토큰 정의 영역.
-- **ui-core-components** (모듈 62개): 코어 패키지의 버튼, 입력, 표 같은 기본 UI 컴포넌트 모음 영역.
+- **ui-core-components** (모듈 66개): 코어 패키지의 버튼, 입력, 표 같은 기본 UI 컴포넌트 모음 영역.
 - **ui-core-constants** (모듈 1개): 코어 패키지에서 쓰는 상수 정의 영역.
 - **ui-core-hooks** (모듈 1개): 코어 패키지에서 공용으로 쓰는 React 훅 영역.
 - **ui-core-i18n** (모듈 1개): 코어 패키지의 다국어(i18n) 설정과 번역 처리 영역.
@@ -94,11 +94,11 @@
 - **ui-core-utils** (모듈 1개): 코어 패키지에서 공용으로 쓰는 유틸 함수 영역.
 - **ui-enums** (모듈 1개): UI 에서 쓰는 열거형(enum) 정의 영역.
 - **ui-hoc** (모듈 1개): 컴포넌트를 감싸 기능을 더하는 고차 컴포넌트(HOC) 영역.
-- **ui-hooks** (모듈 19개): UI 에서 공용으로 쓰는 React 훅 모음 영역.
+- **ui-hooks** (모듈 21개): UI 에서 공용으로 쓰는 React 훅 모음 영역.
 - **ui-interface** (모듈 9개): UI 에서 쓰는 TypeScript 인터페이스 정의 영역.
-- **ui-pages** (모듈 5개): 라우트에 연결되는 페이지 컴포넌트 모음 영역.
+- **ui-pages** (모듈 6개): 라우트에 연결되는 페이지 컴포넌트 모음 영역.
 - **ui-rest** (모듈 2개): 서버 REST API 를 호출하는 UI 의 요청 함수 영역.
 - **ui-services** (모듈 1개): UI 가 서버와 통신하거나 서비스 로직을 처리하는 서비스 모듈 영역.
 - **ui-styles** (모듈 1개): UI 전역 스타일과 테마 스타일 정의 영역.
 - **ui-types** (모듈 1개): UI 에서 쓰는 TypeScript 타입 선언 영역.
-- **ui-utils** (모듈 59개): UI 전반에서 쓰는 공용 유틸 함수 모음 영역.
+- **ui-utils** (모듈 61개): UI 전반에서 쓰는 공용 유틸 함수 모음 영역.

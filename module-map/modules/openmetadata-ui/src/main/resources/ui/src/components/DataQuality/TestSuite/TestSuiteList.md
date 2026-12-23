@@ -8,7 +8,7 @@
 
 ## TestSuites.component.tsx
 - 이 파일을 씀 (1): ui:pages/DataQuality/ DataQualityClassBase.ts
-- 이 파일이 씀 (15): ui-core:components/application/empty-placeholder/ empty-placeholder-shell.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/grid/ grid.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ ChevronDown.tsx, Plus.tsx; ui:components/DataQuality/SummaryPannel/ PieChartSummaryPanel.component.tsx; ui:components/DataQuality/TestSuite/TestSuiteList/ TestSuiteListPanel.component.tsx, useTestSuitesListPage.ts; ui:components/common/EmptyPlaceholder/ PermissionPlaceholder.tsx; ui:components/common/UserTeamSelectableList/ UserTeamSelectableList.component.tsx; ui:pages/DataQuality/ DataQualityProvider.tsx; ui:utils/ PermissionDerivation.ts, PermissionsUtils.ts
+- 이 파일이 씀 (12): ui-core:components/application/empty-placeholder/ empty-placeholder-shell.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/grid/ grid.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ ChevronDown.tsx, Plus.tsx; ui:components/DataQuality/SummaryPannel/ PieChartSummaryPanel.component.tsx; ui:components/DataQuality/TestSuite/TestSuiteList/ TestSuiteListPanel.component.tsx, useTestSuitesListPage.ts; ui:components/common/UserTeamSelectableList/ UserTeamSelectableList.component.tsx; ui:pages/DataQuality/ DataQualityProvider.tsx
 
 ## TestSuitesTable.component.tsx
 - 이 파일을 씀 (1): ui:components/DataQuality/TestSuite/TestSuiteList/ TestSuiteListPanel.component.tsx
@@ -27,7 +27,7 @@
 ## useTestSuitesData.ts
 - 설명: fetchTestSuites 가 q 를 같은 방식으로 만들어 getListTestSuitesBySearch 를 부른다. 요청 파라미터를 키로 30초 응답 캐시를 쓰고 최신 요청만 상태에 반영한다. (⚠ 이 설명을 쓴 뒤 코드가 바뀜)
 - 이 파일을 씀 (1): ui:components/DataQuality/TestSuite/TestSuiteList/ useTestSuitesListPage.ts
-- 이 파일이 씀 (11): ui:components/common/NextPrevious/ NextPrevious.interface.ts; ui:constants/ constants.ts; ui:context/PermissionProvider/ PermissionProvider.interface.ts; ui:enums/ TestSuite.enum.ts, common.enum.ts, entity.enum.ts; ui:hooks/paging/ usePaging.ts; ui:pages/DataQuality/ DataQualityPage.interface.ts; ui:rest/ testAPI.ts; ui:utils/ PermissionDerivation.ts, ToastUtils.ts
+- 이 파일이 씀 (9): ui:components/common/NextPrevious/ NextPrevious.interface.ts; ui:constants/ constants.ts; ui:enums/ TestSuite.enum.ts, common.enum.ts, entity.enum.ts; ui:hooks/paging/ usePaging.ts; ui:pages/DataQuality/ DataQualityPage.interface.ts; ui:rest/ testAPI.ts; ui:utils/ ToastUtils.ts
 - 쓰는 스키마 (1): schema:tests/ testCase.json
 
 ## useTestSuitesListPage.ts

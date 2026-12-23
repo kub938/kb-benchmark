@@ -9,7 +9,7 @@
 
 ## DiagnosticsResource.java
 - 이 파일을 씀 (1): service:/ OpenMetadataApplication.java
-- 이 파일이 씀 (2): service:jdbi3/ BulkExecutor.java; service:security/ Authorizer.java
+- 이 파일이 씀 (3): service:jdbi3/ BulkExecutor.java; service:monitoring/ JettyMetrics.java; service:security/ Authorizer.java
 
 ## IndexResource.java
 - 이 파일을 씀 (2): service:/ OpenMetadataApplication.java; service:socket/ OpenMetadataAssetServlet.java

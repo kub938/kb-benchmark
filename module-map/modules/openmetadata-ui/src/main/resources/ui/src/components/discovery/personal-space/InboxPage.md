@@ -1,6 +1,6 @@
 # openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/InboxPage
 
-개인 공간의 Inbox 페이지. InboxPage 가 Activity 와 Triage 탭을 두고 활동 피드와 태스크 큐(useTaskQueue)를 보여 주며, 태스크 상세·해결 동작·타임라인·통계 타일 유틸과 활동·태스크 건수 훅을 담는다.
+개인 공간의 Inbox 페이지. Activity/Triage 탭, 활동 변경 파싱(inbox.utils), 태스크 목록·상세·해결·타임라인 유틸과 useTaskQueue, useInboxActivity 훅을 둔다.
 
 ## InboxContent.tsx
 - 이 파일을 씀 (1): ui:components/discovery/personal-space/ personalSpace.module.tsx
@@ -20,7 +20,7 @@
 - 이 파일이 씀 (4): ui:components/discovery/personal-space/InboxPage/ inbox.utils.ts, taskScope.utils.ts; ui:enums/ entity.enum.ts; ui:utils/ EntityLink.ts
 
 ## inbox.utils.ts
-- 이 파일을 씀 (24): ui:components/ActivityFeed/ActivityFeedCard/FeedCardBody/ FeedCardBodyNew.tsx; ui:components/activity-feed/ActivityFeed/ ActivityFeed.tsx, useActivityDatePresetParam.ts, useActivityFeedCounts.ts; ui:components/discovery/personal-space/InboxPage/ InboxContent.tsx, activityKind.ts, activityScope.ts, taskDetail.types.ts, taskDetail.utils.ts, taskList.utils.ts, taskResolution.utils.ts, taskResolve.utils.ts, useInboxActivity.ts, useInboxCounts.ts, useTaskQueue.ts; ui:components/discovery/personal-space/InboxPage/components/ ActivityChangePanel.tsx, ActivityFeedItem.tsx, ActivityThread.tsx, ActivityToolbar.tsx, TaskActivityTimeline.tsx, TaskCommentRow.tsx, TaskDetailPanel.tsx, TaskDetailSummary.tsx; ui:components/discovery/personal-space/InboxPage/tabs/ ActivityTab.tsx
+- 이 파일을 씀 (27): ui:components/ActivityFeed/ActivityFeedCard/FeedCardBody/ FeedCardBodyNew.tsx; ui:components/ActivityFeed/ActivityFeedCardV2/FeedCardBody/OwnerFeed/ ActivityOwnersFeed.tsx; ui:components/ActivityFeed/ActivityFeedCardV2/FeedCardBody/TagsFeed/ ActivityTagsFeed.tsx; ui:components/activity-feed/ActivityFeed/ ActivityDateFilter.tsx, ActivityFeed.tsx, useActivityDatePresetParam.ts, useActivityFeedCounts.ts; ui:components/discovery/personal-space/InboxPage/ InboxContent.tsx, activityKind.ts, activityScope.ts, taskDetail.types.ts, taskDetail.utils.ts, taskList.utils.ts, taskResolution.utils.ts, taskResolve.utils.ts, useInboxActivity.ts, useInboxCounts.ts, useTaskQueue.ts; ui:components/discovery/personal-space/InboxPage/components/ ActivityChangePanel.tsx, ActivityFeedItem.tsx, ActivityThread.tsx, ActivityToolbar.tsx, TaskActivityTimeline.tsx, TaskCommentRow.tsx, TaskDetailPanel.tsx, TaskDetailSummary.tsx; ui:components/discovery/personal-space/InboxPage/tabs/ ActivityTab.tsx
 - 이 파일이 씀 (7): ui:constants/ profiler.constant.ts; ui:enums/ reactions.enum.ts; ui:interface/ inbox.interface.ts; ui:rest/ activityAPI.ts, conversationsAPI.ts; ui:utils/ EntityNameUtils.ts; ui:utils/date-time/ DateTimeUtils.ts
 - 쓰는 스키마 (6): schema:entity/activity/ activityEvent.json; schema:entity/feed/ conversation.json; schema:entity/tasks/ task.json; schema:type/ entityReference.json, reaction.json, tagLabel.json
 
@@ -30,7 +30,7 @@
 - 쓰는 스키마 (4): schema:entity/tasks/ task.json; schema:tests/ testCase.json, testCaseResolutionStatus.json; schema:type/ tagLabel.json
 
 ## taskDetail.utils.ts
-- 이 파일을 씀 (8): ui:components/discovery/personal-space/InboxPage/ taskList.utils.ts, taskTitle.utils.ts, useTaskAboutEntity.ts; ui:components/discovery/personal-space/InboxPage/components/ InboxTaskListItem.tsx, InboxTaskListToolbar.tsx, TaskActivityTimeline.tsx, TaskDetailPanel.tsx, TaskQueueBody.tsx
+- 이 파일을 씀 (9): ui:components/discovery/personal-space/InboxPage/ taskList.utils.ts, taskTitle.utils.ts, useTaskAboutEntity.ts; ui:components/discovery/personal-space/InboxPage/components/ InboxTaskListItem.tsx, InboxTaskListToolbar.tsx, TaskActivityTimeline.tsx, TaskAgentEvidence.tsx, TaskDetailPanel.tsx, TaskQueueBody.tsx
 - 이 파일이 씀 (16): ui:components/Entity/Task/MetadataCompletionTask/ MetadataCompletionTask.utils.ts; ui:components/Explore/ ExplorePage.interface.ts; ui:components/discovery/personal-space/InboxPage/ inbox.utils.ts, taskDetail.types.ts, taskLabel.utils.ts, taskResolution.utils.ts; ui:constants/ Feeds.constants.ts, char.constants.ts, constants.ts; ui:utils/ EntityNameUtils.ts, FeedUtilsPure.ts, Fqn.ts, ProposedChangesUtils.ts, TaskActionUtils.ts, TaskFieldPathUtils.ts, TaskPayloadUtils.ts
 - 쓰는 스키마 (10): schema:entity/tasks/ task.json; schema:type/ descriptionUpdatePayload.json, domainUpdatePayload.json, glossaryApprovalPayload.json, ownershipUpdatePayload.json, suggestionPayload.json, tagLabel.json, tagUpdatePayload.json, testCaseResolutionPayload.json, tierUpdatePayload.json
 
@@ -75,9 +75,13 @@
 - 쓰는 스키마 (1): schema:entity/tasks/ task.json
 
 ## useActivityReplies.ts
-- 이 파일을 씀 (1): ui:components/discovery/personal-space/InboxPage/components/ ActivityFeedItem.tsx
+- 이 파일을 씀 (2): ui:components/ActivityFeed/ActivityFeedProvider/ useFeedReplies.ts; ui:components/discovery/personal-space/InboxPage/components/ ActivityFeedItem.tsx
 - 이 파일이 씀 (2): ui:rest/ activityAPI.ts, conversationsAPI.ts
 - 쓰는 스키마 (1): schema:entity/feed/ conversation.json
+
+## useConfirmDelete.ts
+- 이 파일을 씀 (2): ui:components/discovery/personal-space/InboxPage/components/ ActivityThread.tsx, TaskCommentRow.tsx
+- 이 파일이 씀 (2): ui:utils/ APIUtils.ts, ToastUtils.ts
 
 ## useCurrentUserIds.ts
 - 이 파일을 씀 (3): ui:components/ActivityFeed/TaskFeedCard/ TaskFeedCardFromTask.component.tsx; ui:components/discovery/personal-space/InboxPage/ useTaskQueue.ts; ui:components/discovery/personal-space/InboxPage/components/ TaskDetailPanel.tsx
@@ -85,7 +89,7 @@
 - 쓰는 스키마 (1): schema:entity/teams/ user.json
 
 ## useFeedDeleteAccess.ts
-- 이 파일을 씀 (1): ui:components/discovery/personal-space/InboxPage/components/ ActivityThread.tsx
+- 이 파일을 씀 (3): ui:components/ActivityFeed/ActivityFeedCardNew/ ActivityFeedcardNew.component.tsx; ui:components/ActivityFeed/Shared/ ActivityFeedActions.tsx; ui:components/discovery/personal-space/InboxPage/components/ ActivityThread.tsx
 - 이 파일이 씀 (4): ui:components/discovery/personal-space/ inbox.constants.ts; ui:enums/ permissions.enum.ts; ui:hooks/ useApplicationStore.ts; ui:rest/ permissionAPI.ts
 - 쓰는 스키마 (1): schema:entity/policies/accessControl/ resourcePermission.json
 

@@ -4,8 +4,8 @@
 
 ## ChartMapper.java
 - 이 파일을 씀 (1): service:resources/charts/ ChartResource.java
-- 이 파일이 씀 (3): service:/ Entity.java; service:mapper/ EntityMapper.java; service:util/ EntityUtil.java
-- 쓰는 스키마 (2): schema:api/data/ createChart.json; schema:entity/data/ chart.json
+- 이 파일이 씀 (4): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:mapper/ EntityMapper.java; service:util/ EntityUtil.java
+- 쓰는 스키마 (3): schema:api/data/ createChart.json; schema:entity/data/ chart.json; schema:type/ entityReference.json
 
 ## ChartResource.java
 - 이 파일을 씀 (1): service:jdbi3/ ChartRepository.java

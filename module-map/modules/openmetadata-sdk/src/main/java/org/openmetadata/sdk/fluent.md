@@ -40,7 +40,7 @@ SDK 의 엔티티별 유창한 API. Tables, Databases, Glossaries, Domains, Data
 
 ## CustomProperties.java
 - 이 파일이 씀 (4): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/ Glossaries.java, Tables.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/ EntityServiceBase.java
-- 쓰는 스키마 (1): schema:entity/data/ table.json
+- 쓰는 스키마 (2): schema:entity/data/ glossary.json, table.json
 
 ## DashboardDataModels.java
 - 이 파일이 씀 (6): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/common/ EntityRestorer.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/models/ ListParams.java, ListResponse.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/ EntityServiceBase.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/dataassets/ DashboardDataModelService.java

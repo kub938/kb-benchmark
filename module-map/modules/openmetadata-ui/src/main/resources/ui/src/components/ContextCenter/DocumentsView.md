@@ -1,15 +1,20 @@
 # openmetadata-ui/src/main/resources/ui/src/components/ContextCenter/DocumentsView
 
-Context Center 의 문서 보기 화면. DocumentsView, DocumentFolderView 가 폴더별 파일 목록을 보여 주고 DocumentPreviewPanel 이 선택한 문서를 미리 본다.
+UI Context Center 문서 보기. DocumentsView 가 파일 목록과 공유 설정을, DocumentFolderView 가 폴더를, DocumentPreviewPanel 과 DocumentGovernanceCard 가 미리보기와 거버넌스 정보를 보여 준다.
 
 ## DocumentFolderView.component.tsx
 - 이 파일을 씀 (1): ui:pages/ContextCenterPage/ContextCenterDocumentsPage/ ContextCenterDocumentsPage.tsx
-- 이 파일이 씀 (21): ui-core:/ index.ts; ui-core:components/base/badges/ badges.tsx; ui-core:components/base/buttons/ button-utility.tsx, button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/skeleton/ skeleton.tsx; ui-core:components/foundations/ dot-icon.tsx, typography.tsx; ui-core:icons/ Documents.tsx, Plus.tsx, Trash01.tsx, UploadCloud01.tsx; ui:/ queryClient.ts; ui:components/ContextCenter/CreateFolderModal/ CreateFolderModal.component.tsx; ui:components/ContextCenter/DocumentsView/ DocumentsView.interface.ts; ui:components/common/DeleteModal/ DeleteModal.tsx; ui:constants/ ContextCenter.constants.ts; ui:rest/ assetAPI.ts; ui:utils/ ContextCenterQueryKeys.ts, EntityNameUtils.ts, ToastUtils.ts
+- 이 파일이 씀 (22): ui-core:/ index.ts; ui-core:components/base/badges/ badges.tsx; ui-core:components/base/buttons/ button-utility.tsx, button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/skeleton/ skeleton.tsx; ui-core:components/foundations/ dot-icon.tsx, typography.tsx; ui-core:icons/ Documents.tsx, Plus.tsx, Trash01.tsx, UploadCloud01.tsx; ui:/ queryClient.ts; ui:components/ContextCenter/CreateFolderModal/ CreateFolderModal.component.tsx; ui:components/ContextCenter/DocumentsView/ DocumentsView.interface.ts; ui:components/common/DeleteModal/ DeleteModal.tsx; ui:constants/ ContextCenter.constants.ts; ui:hooks/discovery/context-center/ useFolderTreeFilter.ts; ui:rest/ assetAPI.ts; ui:utils/ ContextCenterQueryKeys.ts, EntityNameUtils.ts, ToastUtils.ts
 - 쓰는 스키마 (2): schema:entity/data/ contextFile.json, folder.json
+
+## DocumentGovernanceCard.tsx
+- 이 파일을 씀 (1): ui:components/ContextCenter/DocumentsView/ DocumentPreviewPanel.component.tsx
+- 이 파일이 씀 (21): ui-core:components/application/owner/ owner.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/foundations/ typography.tsx; ui:components/ContextCenter/DocumentsView/ DocumentsView.interface.ts; ui:components/KnowledgeCenter/RelatedDataAssets/ RelatedDataAssets.tsx; ui:components/common/DataProductsSection/ DataProductsSection.tsx; ui:components/common/DomainsSection/ DomainsSection.tsx; ui:components/common/GlossaryTermsSection/ GlossaryTermsSection.tsx; ui:components/common/Loader/ Loader.tsx; ui:components/common/TagsSection/ TagsSection.tsx; ui:components/common/TierSection/ TierSection.tsx; ui:components/common/UserTeamSelectableList/ UserTeamSelectableList.component.tsx; ui:constants/ ContextCenter.constants.ts; ui:enums/ entity.enum.ts, permissions.enum.ts; ui:hooks/ useEntityRules.ts; ui:hooks/useEntityPermissions/ useEntityPermissions.ts; ui:rest/ assetAPI.ts; ui:utils/ TablePureUtils.ts, ToastUtils.ts
+- 쓰는 스키마 (3): schema:entity/ type.json; schema:entity/data/ contextFile.json; schema:type/ tagLabel.json
 
 ## DocumentPreviewPanel.component.tsx
 - 이 파일을 씀 (1): ui:pages/ContextCenterPage/ContextCenterDocumentsPage/ ContextCenterDocumentsPage.tsx
-- 이 파일이 씀 (17): ui-core:/ index.ts; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ XClose.tsx; ui:components/ContextCenter/DocumentStatusBadge/ DocumentStatusBadge.component.tsx; ui:components/ContextCenter/DocumentsView/ DocumentsView.interface.ts; ui:components/ContextCenter/ExtractedMemoriesCard/ ExtractedMemoriesCard.component.tsx; ui:components/common/CopyButton/ CopyButton.tsx; ui:components/discovery/context-center/MemoryExtractionButton/ MemoryExtractionButton.tsx; ui:constants/ ContextCenter.constants.ts; ui:rest/ assetAPI.ts; ui:utils/ ContextCenterPureUtils.ts, EntityNameUtils.ts; ui:utils/date-time/ DateTimeUtils.ts; ui:utils/discovery/context-center/ memoryExtraction.utils.ts
+- 이 파일이 씀 (18): ui-core:/ index.ts; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ XClose.tsx; ui:components/ContextCenter/DocumentStatusBadge/ DocumentStatusBadge.component.tsx; ui:components/ContextCenter/DocumentsView/ DocumentGovernanceCard.tsx, DocumentsView.interface.ts; ui:components/ContextCenter/ExtractedMemoriesCard/ ExtractedMemoriesCard.component.tsx; ui:components/common/CopyButton/ CopyButton.tsx; ui:components/discovery/context-center/MemoryExtractionButton/ MemoryExtractionButton.tsx; ui:constants/ ContextCenter.constants.ts; ui:rest/ assetAPI.ts; ui:utils/ ContextCenterPureUtils.ts, EntityNameUtils.ts; ui:utils/date-time/ DateTimeUtils.ts; ui:utils/discovery/context-center/ memoryExtraction.utils.ts
 - 쓰는 스키마 (1): schema:entity/data/ contextFile.json
 
 ## DocumentsView.component.tsx
@@ -18,5 +23,6 @@ Context Center 의 문서 보기 화면. DocumentsView, DocumentFolderView 가 �
 - 쓰는 스키마 (3): schema:entity/ type.json; schema:entity/context/ contextMemory.json; schema:entity/data/ contextFile.json
 
 ## DocumentsView.interface.ts
-- 이 파일을 씀 (4): ui:components/ContextCenter/DocumentsView/ DocumentFolderView.component.tsx, DocumentPreviewPanel.component.tsx, DocumentsView.component.tsx; ui:pages/ContextCenterPage/ContextCenterDocumentsPage/ ContextCenterDocumentsPage.tsx
+- 이 파일을 씀 (5): ui:components/ContextCenter/DocumentsView/ DocumentFolderView.component.tsx, DocumentGovernanceCard.tsx, DocumentPreviewPanel.component.tsx, DocumentsView.component.tsx; ui:pages/ContextCenterPage/ContextCenterDocumentsPage/ ContextCenterDocumentsPage.tsx
+- 이 파일이 씀 (2): ui:hooks/discovery/context-center/ useFolderTreeFilter.ts; ui:rest/ assetAPI.ts
 - 쓰는 스키마 (2): schema:entity/data/ contextFile.json, folder.json

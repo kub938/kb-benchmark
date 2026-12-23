@@ -4,4 +4,4 @@
 
 ## SuccessScreen.tsx
 - 이 파일을 씀 (1): ui:components/Settings/Services/AddIngestion/ AddIngestion.component.tsx
-- 이 파일이 씀 (11): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ CheckCircle02.tsx; ui:components/common/AirflowMessageBanner/ AirflowMessageBanner.tsx; ui:components/common/Loader/ Loader.tsx; ui:constants/ Services.constant.ts, docs.constants.ts; ui:context/AirflowStatusProvider/ AirflowStatusProvider.tsx; ui:enums/ form.enum.ts
+- 이 파일이 씀 (12): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ CheckCircle02.tsx, CollateSupport.tsx; ui:components/common/AirflowMessageBanner/ AirflowMessageBanner.tsx; ui:components/common/Loader/ Loader.tsx; ui:constants/ Services.constant.ts, docs.constants.ts; ui:context/AirflowStatusProvider/ AirflowStatusProvider.tsx; ui:enums/ form.enum.ts

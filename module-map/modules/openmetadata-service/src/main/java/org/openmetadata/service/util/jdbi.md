@@ -15,11 +15,11 @@ JDBI 설정과 DB 접근 보조. JdbiUtils 초기화, BindFQN, BindJson, BindUUI
 - 이 파일이 씀 (1): service:util/ FullyQualifiedName.java
 
 ## BindFQN.java
-- 이 파일을 씀 (12): service:jdbi3/ AccessControlDAOs.java, AiGovernanceDAOs.java, ClassificationTagDAOs.java, CollectionDAO.java, CoreRelationshipDAOs.java, EntityDAO.java, EntityTimeSeriesDAO.java, FeedDAOs.java, IncidentOpenIntervalDAO.java, KnowledgeAssetDAOs.java, TimeSeriesDAOs.java, WorkflowDocStoreDAOs.java
+- 이 파일을 씀 (13): service:jdbi3/ AccessControlDAOs.java, AiGovernanceDAOs.java, ClassificationTagDAOs.java, CollectionDAO.java, CoreRelationshipDAOs.java, EntityDAO.java, EntityDataDAOs.java, EntityTimeSeriesDAO.java, FeedDAOs.java, IncidentOpenIntervalDAO.java, KnowledgeAssetDAOs.java, TimeSeriesDAOs.java, WorkflowDocStoreDAOs.java
 - 이 파일이 씀 (1): service:util/ FullyQualifiedName.java
 
 ## BindJson.java
-- 이 파일을 씀 (21): service:jdbi3/ AccessControlDAOs.java, ActivityAuditDAOs.java, AiGovernanceDAOs.java, ClassificationTagDAOs.java, CollectionDAO.java, CoreRelationshipDAOs.java, EntityDAO.java, EntityTimeSeriesDAO.java, EventSubscriptionDAOs.java, FeedDAOs.java, IndexMappingVersionDAO.java, KnowledgeAssetDAOs.java, MigrationDAO.java, OAuthDAOs.java, OntologyConceptBindingDAO.java, OntologyReleaseDAO.java, SearchReindexDAOs.java, SystemTokenDAOs.java, TimeSeriesDAOs.java, WorkflowDocStoreDAOs.java; service:jobs/ JobDAO.java
+- 이 파일을 씀 (21): service:jdbi3/ AccessControlDAOs.java, ActivityAuditDAOs.java, AiGovernanceDAOs.java, ClassificationTagDAOs.java, CollectionDAO.java, CoreRelationshipDAOs.java, EntityDAO.java, EntityTimeSeriesDAO.java, EventSubscriptionDAOs.java, FeedDAOs.java, IndexMappingVersionDAO.java, KnowledgeAssetDAOs.java, MigrationDAO.java, OAuthDAOs.java, OntologyReleaseDAO.java, PipelineStatusTimeSeriesDAO.java, SearchReindexDAOs.java, SystemTokenDAOs.java, TimeSeriesDAOs.java, WorkflowDocStoreDAOs.java; service:jobs/ JobDAO.java
 - 이 파일이 씀 (1): service:util/ JsonStorageUtils.java
 
 ## BindJsonContains.java

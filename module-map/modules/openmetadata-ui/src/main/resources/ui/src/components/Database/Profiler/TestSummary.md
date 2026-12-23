@@ -3,7 +3,7 @@
 테스트 케이스 요약 패널(TestSummary). 실행 이력 그래프 TestSummaryGraph, 실행 목록, 상태 범례, 기대값 대비 결과 문구를 보여 주고 선택한 실행을 URL 에 둔다.
 
 ## TestSummary.constants.ts
-- 이 파일을 씀 (5): ui:components/DataQuality/IncidentManager/IncidentManagerPageHeader/ TestCaseLastRunBanner.utils.ts; ui:components/DataQuality/IncidentManager/RunDetailsCard/ RunDetailsCard.tsx, RunDetailsCard.utils.ts; ui:components/Database/Profiler/TestSummary/ TestSummary.utils.ts; ui:components/Database/Profiler/TestSummary/RunSummaryTiles/ RunSummaryTiles.tsx
+- 이 파일을 씀 (6): ui:components/DataQuality/IncidentManager/IncidentManagerPageHeader/ TestCaseLastRunBanner.utils.ts; ui:components/DataQuality/IncidentManager/RunDetailsCard/ RunDetailsCard.tsx, RunDetailsCard.utils.ts; ui:components/Database/Profiler/TestSummary/ TestSummary.utils.ts; ui:components/Database/Profiler/TestSummary/RunSummaryTiles/ RunSummaryTiles.tsx; ui:utils/entity/hover-card/ qualityHoverCard.configs.ts
 
 ## TestSummary.tsx
 - 이 파일을 씀 (1): ui:components/DataQuality/IncidentManager/TestCaseResultTab/ TestCaseResultTab.component.tsx

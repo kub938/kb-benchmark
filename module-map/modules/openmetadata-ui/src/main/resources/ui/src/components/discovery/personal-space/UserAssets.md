@@ -31,7 +31,7 @@
 
 ## UserAssetsEmpty.tsx
 - 이 파일을 씀 (1): ui:components/discovery/personal-space/UserAssets/ UserAssetsView.tsx
-- 이 파일이 씀 (10): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:icons/ Database01.tsx, Eye.tsx; ui:components/common/EmptyPlaceholder/ NoDataPlaceholder.tsx; ui:components/discovery/personal-space/UserAssets/ UserAssets.constants.ts, UserAssets.utils.ts; ui:constants/ constants.ts; ui:hooks/ useApplicationStore.ts; ui:utils/ UsersPureUtils.ts
+- 이 파일이 씀 (10): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:icons/ Database.tsx, Eye.tsx; ui:components/common/EmptyPlaceholder/ NoDataPlaceholder.tsx; ui:components/discovery/personal-space/UserAssets/ UserAssets.constants.ts, UserAssets.utils.ts; ui:constants/ constants.ts; ui:hooks/ useApplicationStore.ts; ui:utils/ UsersPureUtils.ts
 - 쓰는 스키마 (1): schema:entity/teams/ user.json
 
 ## UserAssetsView.tsx

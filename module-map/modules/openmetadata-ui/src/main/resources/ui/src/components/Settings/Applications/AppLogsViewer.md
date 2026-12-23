@@ -4,7 +4,7 @@
 
 ## AppLogsViewer.component.tsx
 - 이 파일을 씀 (1): ui:components/Settings/Applications/AppRunsHistory/ AppRunsHistory.component.tsx
-- 이 파일이 씀 (17): ui-core:components/base/badges/ badge-types.ts, badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/divider/ divider.tsx; ui-core:components/base/grid/ grid.tsx; ui-core:components/foundations/ typography.tsx; ui:components/Settings/Applications/AppLogsViewer/ AppLogsViewer.interface.ts, ReindexFailures.component.tsx; ui:components/common/Badge/ Badge.component.tsx; ui:components/common/LogViewerModal/ LogViewerModal.component.tsx; ui:components/common/Table/ TableV2.tsx; ui:constants/ constants.ts; ui:utils/ ApplicationUtils.tsx; ui:utils/common/ layout.utils.ts; ui:utils/date-time/ DateTimeUtils.ts
+- 이 파일이 씀 (16): ui-core:components/base/badges/ badge-types.ts, badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/divider/ divider.tsx; ui-core:components/base/grid/ grid.tsx; ui-core:components/foundations/ typography.tsx; ui:components/Settings/Applications/AppLogsViewer/ AppLogsViewer.interface.ts, ReindexFailures.component.tsx; ui:components/common/LogViewerModal/ LogViewerModal.component.tsx; ui:components/common/Table/ TableV2.tsx; ui:constants/ constants.ts; ui:utils/ ApplicationUtils.tsx; ui:utils/common/ layout.utils.ts; ui:utils/date-time/ DateTimeUtils.ts
 - 쓰는 스키마 (1): schema:entity/applications/ appRunRecord.json
 
 ## AppLogsViewer.interface.ts

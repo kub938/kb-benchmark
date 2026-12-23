@@ -9,6 +9,6 @@
 
 ## DataInsightChartResource.java
 - 이 파일을 씀 (1): service:jdbi3/ DataInsightChartRepository.java
-- 이 파일이 씀 (13): service:/ Entity.java, OpenMetadataApplicationConfig.java; service:jdbi3/ DataInsightChartRepository.java, ListFilter.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/datainsight/ DataInsightChartMapper.java; service:search/ SearchRepository.java; service:security/ Authorizer.java; service:security/policyevaluator/ OperationContext.java; service:seeding/ SeedDataGate.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
+- 이 파일이 씀 (15): service:/ Entity.java, OpenMetadataApplicationConfig.java; service:jdbi3/ DataInsightChartRepository.java, ListFilter.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/datainsight/ DataInsightChartMapper.java; service:search/ SearchRepository.java; service:security/ Authorizer.java, DefaultAuthorizer.java; service:security/listaccess/ AccessScope.java; service:security/policyevaluator/ OperationContext.java; service:seeding/ SeedDataGate.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
 - 쓰는 스키마 (7): schema:api/data/ restoreEntity.json; schema:api/dataInsight/ createDataInsightChart.json; schema:dataInsight/ dataInsightChart.json, dataInsightChartResult.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:type/ entityHistory.json, include.json
 - API (1): ui:rest/ DataInsightAPI.ts

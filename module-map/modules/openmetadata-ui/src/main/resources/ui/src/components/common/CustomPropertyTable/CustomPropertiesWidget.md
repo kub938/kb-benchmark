@@ -20,7 +20,7 @@
 - 이 파일이 씀 (7): ui-core:components/base/box/ box.tsx; ui-core:components/foundations/ typography.tsx; ui:components/common/CustomPropertyTable/CustomPropertiesWidget/ CustomPropertiesTabLayoutSection.interface.ts, CustomPropertiesWidget.utils.ts, CustomPropertyLayoutEditor.tsx; ui:components/common/Loader/ Loader.tsx; ui:hooks/ useEntityTypeCustomProperties.ts
 
 ## CustomPropertiesWidget.constants.ts
-- 이 파일을 씀 (6): ui:components/Customization/GenericWidget/ GenericWidget.tsx; ui:components/MyData/CustomizableComponents/AddDetailsPageWidgetModal/ AddCustomPropertiesWidgetTabContent.tsx; ui:components/common/CustomPropertyTable/CustomPropertiesWidget/ CustomPropertiesRightPanel.tsx, CustomPropertiesWidget.utils.ts, CustomPropertiesWidgetEditor.tsx, CustomPropertiesWidgetStylePicker.tsx
+- 이 파일을 씀 (7): ui:components/Customization/GenericWidget/ GenericWidget.tsx; ui:components/MyData/CustomizableComponents/AddDetailsPageWidgetModal/ AddCustomPropertiesWidgetTabContent.tsx; ui:components/common/CustomPropertyTable/CustomPropertiesWidget/ CustomPropertiesRightPanel.tsx, CustomPropertiesWidget.utils.ts, CustomPropertiesWidgetEditor.tsx, CustomPropertiesWidgetSettingsForm.tsx, CustomPropertiesWidgetStylePicker.tsx
 - 이 파일이 씀 (2): ui:components/common/CustomPropertyTable/CustomPropertiesWidget/ CustomPropertiesWidget.interface.ts; ui:constants/ CustomizeWidgets.constants.ts
 
 ## CustomPropertiesWidget.interface.ts
@@ -46,7 +46,7 @@
 
 ## CustomPropertiesWidgetSettingsForm.tsx
 - 이 파일을 씀 (2): ui:components/MyData/CustomizableComponents/AddDetailsPageWidgetModal/ AddCustomPropertiesWidgetTabContent.tsx; ui:components/common/CustomPropertyTable/CustomPropertiesWidget/ CustomPropertiesWidgetSettingsModal.tsx
-- 이 파일이 씀 (10): ui-core:components/base/box/ box.tsx; ui-core:components/base/divider/ divider.tsx; ui-core:components/foundations/ typography.tsx; ui:components/common/CustomPropertyTable/CustomPropertiesWidget/ CustomPropertiesWidget.interface.ts, CustomPropertiesWidget.utils.ts, CustomPropertiesWidgetSettingsForm.interface.ts, CustomPropertiesWidgetStylePicker.tsx, CustomPropertyPicker.tsx; ui:components/common/Loader/ Loader.tsx; ui:hooks/ useEntityTypeCustomProperties.ts
+- 이 파일이 씀 (13): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/divider/ divider.tsx; ui-core:components/base/input/ input.tsx; ui-core:components/foundations/ typography.tsx; ui:components/common/CustomPropertyTable/CustomPropertiesWidget/ CustomPropertiesWidget.constants.ts, CustomPropertiesWidget.interface.ts, CustomPropertiesWidget.utils.ts, CustomPropertiesWidgetSettingsForm.interface.ts, CustomPropertiesWidgetStylePicker.tsx, CustomPropertyPicker.tsx; ui:components/common/Loader/ Loader.tsx; ui:hooks/ useEntityTypeCustomProperties.ts
 
 ## CustomPropertiesWidgetSettingsModal.interface.ts
 - 이 파일을 씀 (1): ui:components/common/CustomPropertyTable/CustomPropertiesWidget/ CustomPropertiesWidgetSettingsModal.tsx
