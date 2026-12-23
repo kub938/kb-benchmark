@@ -87,6 +87,7 @@
 ## ui:components/Tag/TagsV1
 태그 하나를 칩 형태로 그려주는 TagsV1 컴포넌트. 태그 종류에 따라 표시와 링크를 달리한다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(TagsV1.component.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:constants, schema:type, ui:components/Explore/EntitySummaryPanel/SummaryList
 
 ## ui:components/Tag/TagsViewer
@@ -117,6 +118,7 @@
 ## ui:pages/TagPage
 개별 태그(Tag) 상세 화면 TagPage. 태그 설명, 연결된 자산, 소유자 등을 보여 주고 수정한다.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(TagPage.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:constants, ui:components/AppRouter, ui:enums
 
 ## ui:pages/TagsPage

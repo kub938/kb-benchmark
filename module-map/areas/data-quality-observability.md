@@ -17,17 +17,20 @@
 ## ui:components/DataQuality/AddDataQualityTest/components
 테스트 케이스 생성/수정 폼. TestCaseFormDrawer, TestCaseFormBody, ParameterForm, TableDiffFields 와 transformTestCaseFormData 로 payload 를 만든다.
 - 파일 10개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AddTestSuitePipeline.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui-core:components/application/form-field, ui:constants, schema:tests
 
 ## ui:components/DataQuality/AddTestCaseList
 번들 테스트 스위트에 테스트 케이스를 추가하는 목록. AddTestCaseList 와 필터 컴포넌트, 선택 항목을 정리하는 AddTestCaseListForm.utils 가 있다.
 - 파일 6개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AddTestCaseList.component.tsx, AddTestCaseList.interface.ts); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:components/DataQuality/AddDataQualityTest/components, ui:components/SearchDropdown, ui:rest
 
 ## ui:components/DataQuality/AddToBundleSuiteModal
 테스트 케이스를 기존 번들 테스트 스위트에 추가하는 모달. AddToBundleSuiteModal 컴포넌트와 props 인터페이스를 둔다.
 - 파일 2개
-- 이어진 모듈: ui:utils, schema:tests, ui:constants, ui-core:components/application/modals
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AddToBundleSuiteModal.component.tsx); 이름은 그대로
+- 이어진 모듈: ui:utils, schema:tests, ui-core:components/application/modals, ui-core:components/base/buttons
 
 ## ui:components/DataQuality/BundleSuiteForm
 번들 테스트 스위트 생성 폼. BundleSuiteFormDrawer 와 BundleSuiteFormBody, buildCreateTestSuite·buildBundlePipelinePayload 로 요청 데이터를 만든다.
@@ -167,12 +170,14 @@
 ## ui:components/DataQuality/TestCases
 데이터 품질의 테스트 케이스 목록 탭. TestCases 컴포넌트와 useTestCaseList, useTestCaseFilters, useTestCaseActions 훅이 조회, 필터, 수정을 나눠 맡는다.
 - 파일 8개
-- 이어진 모듈: ui:utils, ui:constants, ui:pages/DataQuality, ui:components/DataQuality
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(useTestCaseList.ts); 이름은 그대로
+- 이어진 모듈: ui:constants, ui:utils, ui:pages/DataQuality, ui:components/DataQuality
 
 ## ui:components/DataQuality/TestSuite/TestSuiteList
 데이터 품질의 테스트 스위트 목록 탭. TestSuites 와 TestSuitesTable, useTestSuitesData·useTestSuiteFilters 훅이 조회, 필터, 정렬을 맡는다.
 - 파일 7개
-- 이어진 모듈: ui:utils, ui:pages/DataQuality, ui:enums, schema:tests
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(useTestSuitesData.ts); 이름은 그대로
+- 이어진 모듈: ui:pages/DataQuality, ui:utils, ui:enums, schema:tests
 
 ## ui:components/DataQuality/TestSuite/TestSuitePipelineTab
 테스트 스위트 상세의 파이프라인 탭. TestSuitePipelineTab 이 스위트에 연결된 수집 파이프라인 목록을 보여준다.

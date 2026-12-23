@@ -182,7 +182,7 @@
 ## ui:components/BlockEditor/Extensions/hashtag
 블록 에디터의 해시태그 확장. Hashtag 와 hashtagSuggestion 이 # 입력 시 제안을 띄우고 HashList 가 제안 목록을 그린다.
 - 파일 3개
-- 이어진 모듈: ui:utils, ui:components/BlockEditor, ui:enums, ui:components/BlockEditor/Extensions
+- 이어진 모듈: ui:utils, ui:components/BlockEditor, ui:enums, ui-core:components/base/box
 
 ## ui:components/BlockEditor/Extensions/image
 블록 에디터 이미지 확장의 공통 설정. ImageClassBase 가 인증이 필요한 이미지와 파일 URL 처리를, ImagePopoverContentProps 가 팝업 속성을 정의한다.

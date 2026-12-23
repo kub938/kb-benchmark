@@ -342,7 +342,7 @@
 
 ## TestCaseIndex.java
 - 이 파일을 씀 (3): service:search/ SearchIndexFactory.java; service:search/elasticsearch/ ElasticSearchSourceBuilderFactory.java; service:search/opensearch/ OpenSearchSourceBuilderFactory.java
-- 이 파일이 씀 (12): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ TestCaseRepository.java, TestCaseResolutionStatusRepository.java; service:resources/feeds/ MessageParser.java; service:search/ SearchIndexUtils.java; service:search/indexes/ DocBuildContext.java, SearchIndex.java, TaggableIndex.java, TestSuiteIndex.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java
+- 이 파일이 씀 (13): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ TestCaseRepository.java, TestCaseResolutionStatusRepository.java; service:resources/feeds/ MessageParser.java; service:search/ EntityBuilderConstant.java, SearchIndexUtils.java; service:search/indexes/ DocBuildContext.java, SearchIndex.java, TaggableIndex.java, TestSuiteIndex.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java
 - 쓰는 스키마 (5): schema:tests/ testCase.json, testDefinition.json, testSuite.json; schema:type/ entityReference.json, include.json
 
 ## TestCaseResolutionStatusIndex.java

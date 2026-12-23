@@ -74,7 +74,7 @@
 - **ui-components-PageLayoutV1** (모듈 1개): 좌우 패널과 본문을 배치하는 페이지 레이아웃 PageLayoutV1 컴포넌트 영역.
 - **ui-components-PaginationComponent** (모듈 1개): 목록 화면에서 쓰는 페이지 이동 컴포넌트 PaginationComponent 영역.
 - **ui-components-Visualisations** (모듈 1개): 차트 등 데이터를 시각화하는 공용 컴포넌트 영역.
-- **ui-components-common** (모듈 176개): 표, 검색, 입력, 배지 등 여러 화면이 함께 쓰는 공통 UI 컴포넌트 모음 영역.
+- **ui-components-common** (모듈 177개): 표, 검색, 입력, 배지 등 여러 화면이 함께 쓰는 공통 UI 컴포넌트 모음 영역.
 - **ui-constants** (모듈 1개): UI 전반에서 쓰는 상수 값과 설정 목록을 정의한 영역.
 - **ui-context** (모듈 7개): 권한, 규칙 적용, 전역 검색 등 앱 전역 상태를 공급하는 React 컨텍스트 제공자 영역.
 - **ui-contexts** (모듈 1개): 앱 전역에서 공유하는 React 컨텍스트 정의 영역.
