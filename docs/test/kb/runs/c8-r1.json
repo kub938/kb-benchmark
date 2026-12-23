@@ -1,0 +1,56 @@
+{
+ "케이스": "c8",
+ "회차": 1,
+ "성공": true,
+ "name": "result-kb-c8-r1",
+ "issue": "14",
+ "code_sha": "d0c1edc8a0fc876d3ee447ed42d309e73772f029",
+ "kb_files": 6241,
+ "kb_seconds": 3.3,
+ "토큰": 886078,
+ "토큰 구성": {
+  "inputTokens": 1438,
+  "cacheCreationInputTokens": 78887,
+  "cacheReadInputTokens": 784338,
+  "outputTokens": 21415
+ },
+ "비용(달러)": 0.6081,
+ "시간(초)": 131.4,
+ "도구 호출 수": 37,
+ "도구별": {
+  "Read": 19,
+  "Grep": 12,
+  "Glob": 3,
+  "Write": 3
+ },
+ "KB 사용 횟수": 2,
+ "막힌 도구": [],
+ "모델": "claude-sonnet-5-5",
+ "버전": "2.1.345",
+ "정상 종료": true,
+ "KB 생성(초)": 3.3,
+ "정답 파일 수": 7,
+ "예측 파일 수": 8,
+ "적중 파일 수": 1,
+ "정답 적중률": 0.1429,
+ "예측 적중률": 0.125,
+ "상위3 적중": 1,
+ "모듈 적중률": 0.1429,
+ "놓친 파일": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/resources/services/ingestionpipelines/IngestionPipelineResource.java",
+  "openmetadata-spec/src/main/java/org/openmetadata/service/clients/pipeline/PipelineServiceClient.java",
+  "openmetadata-ui/src/main/resources/ui/src/components/ServiceInsights/ServiceInsightsTab.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/components/Settings/Services/Ingestion/IngestionPipelineList/IngestionPipelineList.component.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/components/common/AirflowMessageBanner/AirflowMessageBanner.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/constants/ServiceInsightsTab.constants.ts"
+ ],
+ "정답 외 예측": [
+  "openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/components/AgentGroup.component.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/pages/ServiceDetailsPage/ServiceDetailsPage.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/hooks/useMetadataAgents.ts",
+  "openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/components/MetadataAgentsView.component.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/hooks/useServiceProgressStream.ts",
+  "openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/hooks/useAgentActions.ts",
+  "openmetadata-service/src/main/java/org/openmetadata/service/monitoring/ServiceProgressStreamer.java"
+ ]
+}
