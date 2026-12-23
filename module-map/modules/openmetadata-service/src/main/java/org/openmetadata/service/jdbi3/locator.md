@@ -1,0 +1,34 @@
+# openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/locator
+
+(설명 없음)
+
+## ConnectionAwareAnnotationSqlLocator.java
+- 이 파일을 씀 (2): service:/ OpenMetadataApplication.java; service:util/jdbi/ JdbiUtils.java
+- 이 파일이 씀 (4): service:jdbi3/locator/ ConnectionAwareSqlBatch.java, ConnectionAwareSqlQuery.java, ConnectionAwareSqlUpdate.java, ConnectionType.java
+
+## ConnectionAwareSqlBatch.java
+- 이 파일을 씀 (4): service:jdbi3/ CollectionDAO.java, EntityDAO.java; service:jdbi3/locator/ ConnectionAwareAnnotationSqlLocator.java, ConnectionAwareSqlBatchContainer.java
+- 이 파일이 씀 (2): service:jdbi3/locator/ ConnectionAwareSqlBatchContainer.java, ConnectionType.java
+
+## ConnectionAwareSqlBatchContainer.java
+- 이 파일을 씀 (1): service:jdbi3/locator/ ConnectionAwareSqlBatch.java
+- 이 파일이 씀 (1): service:jdbi3/locator/ ConnectionAwareSqlBatch.java
+
+## ConnectionAwareSqlQuery.java
+- 이 파일을 씀 (7): service:jdbi3/ CollectionDAO.java, EntityDAO.java, EntityTimeSeriesDAO.java, MigrationDAO.java; service:jdbi3/locator/ ConnectionAwareAnnotationSqlLocator.java, ConnectionAwareSqlQueryContainer.java; service:jobs/ JobDAO.java
+- 이 파일이 씀 (2): service:jdbi3/locator/ ConnectionAwareSqlQueryContainer.java, ConnectionType.java
+
+## ConnectionAwareSqlQueryContainer.java
+- 이 파일을 씀 (1): service:jdbi3/locator/ ConnectionAwareSqlQuery.java
+- 이 파일이 씀 (1): service:jdbi3/locator/ ConnectionAwareSqlQuery.java
+
+## ConnectionAwareSqlUpdate.java
+- 이 파일을 씀 (8): service:jdbi3/ CollectionDAO.java, EntityDAO.java, EntityTimeSeriesDAO.java, IndexMappingVersionDAO.java, MigrationDAO.java; service:jdbi3/locator/ ConnectionAwareAnnotationSqlLocator.java, ConnectionAwareSqlUpdateContainer.java; service:jobs/ JobDAO.java
+- 이 파일이 씀 (2): service:jdbi3/locator/ ConnectionAwareSqlUpdateContainer.java, ConnectionType.java
+
+## ConnectionAwareSqlUpdateContainer.java
+- 이 파일을 씀 (1): service:jdbi3/locator/ ConnectionAwareSqlUpdate.java
+- 이 파일이 씀 (1): service:jdbi3/locator/ ConnectionAwareSqlUpdate.java
+
+## ConnectionType.java
+- 이 파일을 씀 (54): service:apps/scheduler/ AppScheduler.java; service:events/scheduled/ EventSubscriptionScheduler.java; service:governance/workflows/ WorkflowHandler.java; service:jdbi3/ CollectionDAO.java, EntityDAO.java, EntityTimeSeriesDAO.java, IndexMappingVersionDAO.java, MigrationDAO.java; service:jdbi3/locator/ ConnectionAwareAnnotationSqlLocator.java, ConnectionAwareSqlBatch.java, ConnectionAwareSqlQuery.java, ConnectionAwareSqlUpdate.java; service:jobs/ JobDAO.java; service:migration/api/ MigrationWorkflow.java; service:migration/mysql/v1100/ Migration.java; service:migration/mysql/v1104/ Migration.java; service:migration/mysql/v1110/ Migration.java; service:migration/mysql/v1115/ Migration.java; service:migration/mysql/v11210/ Migration.java; service:migration/mysql/v1125/ Migration.java; service:migration/mysql/v1129/ Migration.java; service:migration/mysql/v1130/ Migration.java; service:migration/mysql/v1133/ Migration.java; service:migration/mysql/v199/ Migration.java; service:migration/mysql/v200/ Migration.java; service:migration/postgres/v1100/ Migration.java; service:migration/postgres/v1104/ Migration.java; service:migration/postgres/v1110/ Migration.java; service:migration/postgres/v1115/ Migration.java; service:migration/postgres/v11210/ Migration.java; service:migration/postgres/v1125/ Migration.java; service:migration/postgres/v1129/ Migration.java; service:migration/postgres/v1130/ Migration.java; service:migration/postgres/v1133/ Migration.java; service:migration/postgres/v199/ Migration.java; service:migration/postgres/v200/ Migration.java; service:migration/utils/ FlywayMigrationFile.java, MigrationFile.java; service:migration/utils/v1100/ MigrationUtil.java; service:migration/utils/v1104/ MigrationUtil.java; service:migration/utils/v1110/ MigrationUtil.java; service:migration/utils/v1114/ MigrationUtil.java; service:migration/utils/v1115/ MigrationUtil.java; service:migration/utils/v11210/ MigrationUtil.java; service:migration/utils/v1125/ MigrationUtil.java; service:migration/utils/v1129/ MigrationUtil.java; service:migration/utils/v1130/ MigrationUtil.java; service:migration/utils/v1133/ MigrationUtil.java; service:migration/utils/v199/ MigrationUtil.java; service:migration/utils/v200/ MigrationUtil.java; service:migration/utils/v210/ MigrationUtil.java; service:resources/databases/ DatasourceConfig.java; service:util/ ActivityStreamPartitionManager.java, OpenMetadataOperations.java

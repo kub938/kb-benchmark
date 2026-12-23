@@ -1,0 +1,21 @@
+# openmetadata-ui/src/main/resources/ui/src/components/SettingsSso/SSOConfigurationForm
+
+(설명 없음)
+
+## SSOConfigurationForm.interface.ts
+- 이 파일을 씀 (1): ui:components/SettingsSso/SSOConfigurationForm/ SSOConfigurationForm.tsx
+- 이 파일이 씀 (2): ui:constants/ SSO.constant.ts; ui:rest/ securityConfigAPI.ts
+- 쓰는 스키마 (1): schema:settings/ settings.json
+
+## SSOConfigurationForm.tsx
+- 이 파일을 씀 (1): ui:components/SettingsSso/ SettingsSso.tsx
+- 이 파일이 씀 (23): ui:components/Modals/UnsavedChangesModal/ UnsavedChangesModal.component.tsx; ui:components/SettingsSso/ProviderSelector/ ProviderSelector.tsx; ui:components/SettingsSso/SSOConfigurationForm/ SSOConfigurationForm.interface.ts, SsoConfigurationFormArrayFieldTemplate.tsx, SsoRolesSelectField.tsx; ui:components/SettingsSso/SSODocPanel/ SSODocPanel.tsx; ui:components/SettingsSso/SSOGroupedFieldTemplate/ SSOGroupedFieldTemplate.tsx; ui:components/SettingsSso/SsoTestLogin/ SsoTestLoginModal.tsx, useSsoTestLogin.ts; ui:components/common/Form/JSONSchema/JSONSchemaTemplate/ DescriptionFieldTemplate.tsx; ui:components/common/Form/JSONSchema/JSONSchemaTemplate/FieldErrorTemplate/ FieldErrorTemplate.tsx; ui:components/common/Form/JSONSchema/JsonSchemaWidgets/ SelectWidget.tsx; ui:components/common/Form/JSONSchema/JsonSchemaWidgets/LdapRoleMappingWidget/ LdapRoleMappingWidget.tsx; ui:components/common/InlineAlert/ InlineAlert.tsx; ui:components/common/Loader/ Loader.tsx; ui:components/common/ResizablePanels/ ResizablePanels.tsx; ui:constants/ SSO.constant.ts; ui:hooks/ useApplicationStore.ts; ui:rest/ securityConfigAPI.ts; ui:utils/ SSOUtils.ts, SwTokenStorageUtils.ts, ToastUtils.ts, formPureUtils.ts
+- 쓰는 스키마 (2): schema:entity/teams/ user.json; schema:settings/ settings.json
+
+## SsoConfigurationFormArrayFieldTemplate.tsx
+- 이 파일을 씀 (1): ui:components/SettingsSso/SSOConfigurationForm/ SSOConfigurationForm.tsx
+- 이 파일이 씀 (3): ui:hooks/ useClipBoard.ts; ui:utils/ SSOUtils.ts; ui:utils/CSV/ CSVPureUtils.ts
+
+## SsoRolesSelectField.tsx
+- 이 파일을 씀 (1): ui:components/SettingsSso/SSOConfigurationForm/ SSOConfigurationForm.tsx
+- 이 파일이 씀 (2): ui:rest/ rolesAPIV1.ts; ui:utils/ ToastUtils.ts

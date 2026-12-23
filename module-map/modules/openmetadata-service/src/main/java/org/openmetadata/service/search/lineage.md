@@ -1,0 +1,85 @@
+# openmetadata-service/src/main/java/org/openmetadata/service/search/lineage
+
+(설명 없음)
+
+## AbstractLineageGraphBuilder.java
+- 이 파일이 씀 (16): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:search/ LineagePathPreserver.java, QueryFilterParser.java; service:search/lineage/ GuavaLineageGraphCache.java, LineageCacheKey.java, LineageFilterClassifier.java, LineageGraphCache.java, LineageGraphConfiguration.java, LineageGraphExecutor.java, LineageGraphStrategy.java, LineageProgressTracker.java, LineageQueryContext.java, LineageStrategySelector.java, LoggingProgressTracker.java, NoOpProgressTracker.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 쓰는 스키마 (7): schema:api/lineage/ entityCountLineageRequest.json, esLineageData.json, lineageDirection.json, lineagePaginationInfo.json, nodeInformation.json, searchLineageRequest.json, searchLineageResult.json
+
+## GuavaLineageGraphCache.java
+- 이 파일을 씀 (1): service:search/lineage/ AbstractLineageGraphBuilder.java
+- 이 파일이 씀 (3): service:search/lineage/ LineageCacheKey.java, LineageGraphCache.java, LineageGraphConfiguration.java
+- 쓰는 스키마 (1): schema:api/lineage/ searchLineageResult.json
+
+## LargeGraphStrategy.java
+- 이 파일을 씀 (1): service:search/lineage/ LineageStrategySelector.java
+- 이 파일이 씀 (5): service:search/lineage/ LineageGraphConfiguration.java, LineageGraphExecutor.java, LineageGraphStrategy.java, LineageProgressTracker.java, LineageQueryContext.java
+- 쓰는 스키마 (1): schema:api/lineage/ searchLineageResult.json
+
+## LineageCacheKey.java
+- 이 파일을 씀 (3): service:search/lineage/ AbstractLineageGraphBuilder.java, GuavaLineageGraphCache.java, LineageGraphCache.java
+- 쓰는 스키마 (1): schema:api/lineage/ searchLineageRequest.json
+
+## LineageDomainFilter.java
+- 이 파일을 씀 (4): service:jdbi3/ LineageRepository.java; service:search/ SearchRepository.java; service:search/elasticsearch/ ElasticSearchSearchManager.java; service:search/opensearch/ OpenSearchSearchManager.java
+- 이 파일이 씀 (3): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:security/policyevaluator/ DomainAccessFilter.java, SubjectContext.java
+- 쓰는 스키마 (4): schema:api/lineage/ esLineageData.json, nodeInformation.json, searchLineageResult.json; schema:type/ entityReference.json
+
+## LineageFilterClassifier.java
+- 이 파일을 씀 (1): service:search/lineage/ AbstractLineageGraphBuilder.java
+- 이 파일이 씀 (2): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:search/ QueryFilterParser.java
+
+## LineageGraphCache.java
+- 이 파일을 씀 (2): service:search/lineage/ AbstractLineageGraphBuilder.java, GuavaLineageGraphCache.java
+- 이 파일이 씀 (1): service:search/lineage/ LineageCacheKey.java
+- 쓰는 스키마 (1): schema:api/lineage/ searchLineageResult.json
+
+## LineageGraphConfiguration.java
+- 이 파일을 씀 (5): service:search/lineage/ AbstractLineageGraphBuilder.java, GuavaLineageGraphCache.java, LargeGraphStrategy.java, LineageQueryContext.java, StreamingGraphStrategy.java
+- 이 파일이 씀 (1): service:resources/settings/ SettingsCache.java
+- 쓰는 스키마 (2): schema:configuration/ lineageSettings.json; schema:settings/ settings.json
+
+## LineageGraphExecutor.java
+- 이 파일을 씀 (6): service:search/lineage/ AbstractLineageGraphBuilder.java, LargeGraphStrategy.java, LineageStrategySelector.java, MediumGraphStrategy.java, SmallGraphStrategy.java, StreamingGraphStrategy.java
+- 이 파일이 씀 (1): service:search/lineage/ LineageQueryContext.java
+- 쓰는 스키마 (1): schema:api/lineage/ searchLineageResult.json
+
+## LineageGraphStrategy.java
+- 이 파일을 씀 (6): service:search/lineage/ AbstractLineageGraphBuilder.java, LargeGraphStrategy.java, LineageStrategySelector.java, MediumGraphStrategy.java, SmallGraphStrategy.java, StreamingGraphStrategy.java
+- 이 파일이 씀 (1): service:search/lineage/ LineageQueryContext.java
+- 쓰는 스키마 (1): schema:api/lineage/ searchLineageResult.json
+
+## LineageProgressTracker.java
+- 이 파일을 씀 (8): service:search/lineage/ AbstractLineageGraphBuilder.java, LargeGraphStrategy.java, LineageQueryContext.java, LoggingProgressTracker.java, MediumGraphStrategy.java, NoOpProgressTracker.java, SmallGraphStrategy.java, StreamingGraphStrategy.java
+
+## LineageQueryContext.java
+- 이 파일을 씀 (8): service:search/lineage/ AbstractLineageGraphBuilder.java, LargeGraphStrategy.java, LineageGraphExecutor.java, LineageGraphStrategy.java, LineageStrategySelector.java, MediumGraphStrategy.java, SmallGraphStrategy.java, StreamingGraphStrategy.java
+- 이 파일이 씀 (2): service:search/lineage/ LineageGraphConfiguration.java, LineageProgressTracker.java
+- 쓰는 스키마 (1): schema:api/lineage/ searchLineageRequest.json
+
+## LineageStrategySelector.java
+- 이 파일을 씀 (1): service:search/lineage/ AbstractLineageGraphBuilder.java
+- 이 파일이 씀 (7): service:search/lineage/ LargeGraphStrategy.java, LineageGraphExecutor.java, LineageGraphStrategy.java, LineageQueryContext.java, MediumGraphStrategy.java, SmallGraphStrategy.java, StreamingGraphStrategy.java
+
+## LoggingProgressTracker.java
+- 이 파일을 씀 (1): service:search/lineage/ AbstractLineageGraphBuilder.java
+- 이 파일이 씀 (1): service:search/lineage/ LineageProgressTracker.java
+
+## MediumGraphStrategy.java
+- 이 파일을 씀 (1): service:search/lineage/ LineageStrategySelector.java
+- 이 파일이 씀 (4): service:search/lineage/ LineageGraphExecutor.java, LineageGraphStrategy.java, LineageProgressTracker.java, LineageQueryContext.java
+- 쓰는 스키마 (1): schema:api/lineage/ searchLineageResult.json
+
+## NoOpProgressTracker.java
+- 이 파일을 씀 (1): service:search/lineage/ AbstractLineageGraphBuilder.java
+- 이 파일이 씀 (1): service:search/lineage/ LineageProgressTracker.java
+
+## SmallGraphStrategy.java
+- 이 파일을 씀 (1): service:search/lineage/ LineageStrategySelector.java
+- 이 파일이 씀 (4): service:search/lineage/ LineageGraphExecutor.java, LineageGraphStrategy.java, LineageProgressTracker.java, LineageQueryContext.java
+- 쓰는 스키마 (1): schema:api/lineage/ searchLineageResult.json
+
+## StreamingGraphStrategy.java
+- 이 파일을 씀 (1): service:search/lineage/ LineageStrategySelector.java
+- 이 파일이 씀 (5): service:search/lineage/ LineageGraphConfiguration.java, LineageGraphExecutor.java, LineageGraphStrategy.java, LineageProgressTracker.java, LineageQueryContext.java
+- 쓰는 스키마 (1): schema:api/lineage/ searchLineageResult.json

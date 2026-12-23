@@ -1,0 +1,10 @@
+# openmetadata-ui/src/main/resources/ui/src/components/common/NavigationBlocker
+
+(설명 없음)
+
+## NavigationBlocker.interface.ts
+- 이 파일을 씀 (1): ui:components/common/NavigationBlocker/ NavigationBlocker.tsx
+
+## NavigationBlocker.tsx
+- 이 파일을 씀 (11): ui:components/MyData/CustomizableComponents/CustomiseGlossaryTermDetailPage/ CustomiseGlossaryTermDetailPage.tsx; ui:components/MyData/CustomizableComponents/CustomizeMyData/ CustomizeMyData.tsx; ui:pages/AddServicePage/ AddServicePage.component.tsx; ui:pages/CustomizableDataMarketplacePage/ CustomizableDataMarketplacePage.tsx; ui:pages/CustomizableDataProductPage/ CustomizableDataProductPage.tsx; ui:pages/CustomizableDomainPage/ CustomizableDomainPage.tsx; ui:pages/CustomizeDetailsPage/ CustomizeDetailsPage.tsx; ui:pages/EditConnectionFormPage/ EditConnectionFormPage.component.tsx; ui:pages/EmbeddedAddServicePage/ EmbeddedAddServicePage.component.tsx; ui:pages/SettingsAppModePage/ SettingsAppModePage.tsx; ui:pages/SettingsNavigationPage/ SettingsNavigationPage.tsx
+- 이 파일이 씀 (2): ui:components/Modals/UnsavedChangesModal/ UnsavedChangesModal.component.tsx; ui:components/common/NavigationBlocker/ NavigationBlocker.interface.ts

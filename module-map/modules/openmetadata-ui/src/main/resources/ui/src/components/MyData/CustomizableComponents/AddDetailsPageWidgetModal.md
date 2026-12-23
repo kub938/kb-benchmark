@@ -1,0 +1,8 @@
+# openmetadata-ui/src/main/resources/ui/src/components/MyData/CustomizableComponents/AddDetailsPageWidgetModal
+
+(설명 없음)
+
+## AddDetailsPageWidgetModal.tsx
+- 이 파일을 씀 (1): ui:components/Customization/CustomizeTabWidget/ CustomizeTabWidget.tsx
+- 이 파일이 씀 (7): ui:components/MyData/CustomizableComponents/AddWidgetModal/ AddWidgetModal.interface.ts, AddWidgetTabContent.tsx; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolder.tsx; ui:constants/ CustomizeWidgets.constants.ts; ui:enums/ CustomizablePage.enum.ts, common.enum.ts; ui:utils/ CustomizableLandingPagePureUtils.ts
+- 쓰는 스키마 (1): schema:entity/docStore/ document.json

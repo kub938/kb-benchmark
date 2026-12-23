@@ -1,0 +1,13 @@
+# openmetadata-ui/src/main/resources/ui/src/components/Explore/EntitySummaryPanel
+
+(설명 없음)
+
+## EntitySummaryPanel.component.tsx
+- 이 파일을 씀 (11): ui:components/Domain/DomainTabs/DataProductsTab/ DataProductsTab.component.tsx; ui:components/ExploreV1/ ExploreV1.component.tsx; ui:components/OntologyExplorer/ OntologyEntityPanel.tsx; ui:components/Settings/Team/TeamDetails/ TeamDetailsV1.tsx; ui:components/Settings/Users/ Users.component.tsx; ui:components/common/ServiceDocPanel/ ServiceDocPanel.tsx; ui:context/LineageProvider/ LineageProvider.tsx; ui:pages/TagPage/ TagPage.tsx; ui:utils/ DataProductUtils.tsx, DomainUtils.tsx; ui:utils/Glossary/ GlossaryTermUtils.tsx
+- 이 파일이 씀 (46): ui:components/DataAssetSummaryPanelV1/ DataAssetSummaryPanelV1.tsx; ui:components/Entity/EntityRightPanel/ EntityRightPanelVerticalNav.interface.ts, EntityRightPanelVerticalNav.tsx; ui:components/Explore/EntitySummaryPanel/ EntitySummaryPanel.interface.ts; ui:components/Explore/EntitySummaryPanel/CustomPropertiesSection/ index.ts; ui:components/Explore/EntitySummaryPanel/DataQualityTab/ DataQualityTab.tsx; ui:components/Explore/EntitySummaryPanel/LineageTab/ index.ts; ui:components/Lineage/ Lineage.interface.ts; ui:components/SearchedData/ SearchedData.interface.ts; ui:components/common/EntityDetailsSection/ EntityDetailsSection.tsx; ui:components/common/EntityTitleSection/ EntityTitleSection.tsx; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolder.tsx; ui:components/common/Loader/ Loader.tsx; ui:context/PermissionProvider/ PermissionProvider.interface.ts, PermissionProvider.tsx; ui:enums/ common.enum.ts, entity.enum.ts; ui:pages/TasksPage/ TasksPage.interface.ts; ui:rest/ SearchIndexAPI.ts, apiCollectionsAPI.ts, apiEndpointsAPI.ts, chartsAPI.ts, dashboardAPI.ts, dataModelsAPI.ts, dataProductAPI.ts, databaseAPI.ts, domainAPI.ts, driveAPI.ts, glossaryAPI.ts, lineageAPI.ts, metadataTypeAPI.ts, metricsAPI.ts, mlModelAPI.ts, pipelineAPI.ts, storageAPI.ts, storedProceduresAPI.ts, tableAPI.ts, topicsAPI.ts; ui:utils/ EntityLinkUtils.ts, EntityPureUtils.ts, EntityUtilClassBase.ts, PermissionsUtils.ts, RouterUtils.ts, SearchClassBase.ts, ToastUtils.ts, useRequiredParams.ts
+- 쓰는 스키마 (5): schema:entity/ type.json; schema:entity/domains/ dataProduct.json; schema:entity/policies/ policy.json; schema:settings/ settings.json; schema:tests/ testCase.json
+
+## EntitySummaryPanel.interface.ts
+- 이 파일을 씀 (1): ui:components/Explore/EntitySummaryPanel/ EntitySummaryPanel.component.tsx
+- 이 파일이 씀 (3): ui:components/Explore/ ExplorePage.interface.ts; ui:components/SearchedData/ SearchedData.interface.ts; ui:pages/TasksPage/ TasksPage.interface.ts
+- 쓰는 스키마 (2): schema:entity/ type.json; schema:settings/ settings.json

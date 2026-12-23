@@ -1,0 +1,8 @@
+# openmetadata-ui/src/main/resources/ui/src/components/common/CertificationWidget
+
+(설명 없음)
+
+## CertificationWidget.tsx
+- 이 파일을 씀 (1): ui:components/DataAssets/CommonWidgets/ CommonWidgets.tsx
+- 이 파일이 씀 (8): ui:components/Certification/ Certification.component.tsx; ui:components/Customization/GenericProvider/ GenericContext.ts; ui:components/common/CertificationTag/ CertificationTag.tsx; ui:components/common/WidgetActionButton/ WidgetActionButton.tsx; ui:components/common/WidgetCard/ WidgetCard.tsx; ui:utils/ PermissionsUtils.ts, TagsPureUtils.ts, ToastUtils.ts
+- 쓰는 스키마 (3): schema:entity/classification/ tag.json; schema:entity/domains/ domain.json; schema:entity/policies/ policy.json

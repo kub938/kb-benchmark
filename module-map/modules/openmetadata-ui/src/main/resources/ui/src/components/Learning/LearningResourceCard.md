@@ -1,0 +1,11 @@
+# openmetadata-ui/src/main/resources/ui/src/components/Learning/LearningResourceCard
+
+(설명 없음)
+
+## LearningResourceCard.component.tsx
+- 이 파일을 씀 (2): ui:components/Learning/LearningDrawer/ LearningDrawer.component.tsx; ui:pages/LearningResourcesPage/ LearningResourcesPage.tsx
+- 이 파일이 씀 (9): ui-core:components/application/popover/ popover.tsx; ui-core:components/base/badges/ badge-types.ts, badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/foundations/ typography.tsx; ui:components/Learning/ Learning.interface.ts; ui:components/Learning/LearningResourceCard/ LearningResourceCard.interface.ts; ui:constants/ Learning.constants.ts
+
+## LearningResourceCard.interface.ts
+- 이 파일을 씀 (1): ui:components/Learning/LearningResourceCard/ LearningResourceCard.component.tsx
+- 이 파일이 씀 (1): ui:rest/ learningResourceAPI.ts

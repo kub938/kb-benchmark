@@ -1,0 +1,10 @@
+# openmetadata-ui-core-components/src/main/resources/ui/src/components/application/file-upload
+
+(설명 없음)
+
+## file-upload.tsx
+- 이 파일을 씀 (7): ui-core:components/ index.ts; ui-core:components/application/form-field/fields/ cover-image-upload-field.tsx; ui:components/BlockEditor/Extensions/image/UploadFile/ UploadFileTab.tsx; ui:components/ContextCenter/UploadDocumentModal/ UploadDocumentModal.component.tsx; ui:components/DataContract/ODCSImportModal/ ODCSImportModal.component.tsx; ui:components/Glossary/ImportOntologyModal/ ImportOntologyModal.component.tsx; ui:components/KnowledgeCenter/AttachmentWidget/ AttachmentWidget.tsx
+- 이 파일이 씀 (6): ui-core:components/application/file-upload/ icons.tsx; ui-core:components/base/buttons/ button-utility.tsx, button.tsx; ui-core:components/base/progress-indicators/ progress-indicators.tsx; ui-core:components/foundations/featured-icon/ featured-icon.tsx; ui-core:utils/ cx.ts
+
+## icons.tsx
+- 이 파일을 씀 (1): ui-core:components/application/file-upload/ file-upload.tsx

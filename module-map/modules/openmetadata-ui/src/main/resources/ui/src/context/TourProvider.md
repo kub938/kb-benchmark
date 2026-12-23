@@ -1,0 +1,7 @@
+# openmetadata-ui/src/main/resources/ui/src/context/TourProvider
+
+(설명 없음)
+
+## TourProvider.tsx
+- 이 파일을 씀 (19): ui:components/AppBar/ Suggestions.tsx; ui:components/AppRouter/ AuthenticatedApp.tsx; ui:components/AppTour/ Tour.tsx; ui:components/DataAssetSummaryPanelV1/ DataAssetSummaryPanelV1.tsx; ui:components/DataAssets/DataAssetsHeader/ DataAssetsHeader.component.tsx; ui:components/Database/Profiler/DataObservability/ DataObservabilityTab.tsx; ui:components/Database/Profiler/DataObservability/TabFilters/ TabFilters.tsx; ui:components/Database/Profiler/TableProfiler/ TableProfilerProvider.tsx; ui:components/Database/SampleDataTable/ SampleDataTable.component.tsx; ui:components/Explore/ExploreTree/ ExploreTree.tsx; ui:components/ExploreV1/ExploreSearchCard/ ExploreSearchCard.tsx; ui:components/GlobalSearchBar/ GlobalSearchBar.tsx; ui:components/MyData/CustomizableComponents/CustomiseLandingPageHeader/ CustomiseSearchBar.tsx; ui:components/NavBar/ NavBar.tsx; ui:components/common/LimitBanner/ LimitBanner.tsx; ui:context/LineageProvider/ LineageProvider.tsx; ui:pages/ExplorePage/ ExplorePageV1.component.tsx; ui:pages/TableDetailsPageV1/ TableDetailsPageV1.tsx; ui:pages/TourPage/ TourPage.component.tsx
+- 이 파일이 씀 (6): ui:components/Explore/ ExplorePage.interface.ts; ui:constants/ constants.ts; ui:enums/ entity.enum.ts, tour.enum.ts; ui:hooks/useCustomLocation/ useCustomLocation.ts; ui:interface/ search.interface.ts

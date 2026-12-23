@@ -1,0 +1,11 @@
+# openmetadata-ui-core-components/src/main/resources/ui/src/components/application/page-header
+
+(설명 없음)
+
+## page-header.tsx
+- 이 파일을 씀 (3): ui-core:components/ index.ts; ui-core:components/application/page-layout/ page-layout.tsx; ui-core:stories/ PageHeader.stories.tsx
+- 이 파일이 씀 (9): ui-core:components/application/breadcrumbs/ breadcrumbs.tsx; ui-core:components/application/page-header/ page-header.types.ts; ui-core:components/application/tabs/ tabs.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/input/ input.tsx; ui-core:components/foundations/ typography.tsx; ui-core:components/foundations/featured-icon/ featured-icon.tsx; ui-core:utils/ cx.ts
+
+## page-header.types.ts
+- 이 파일을 씀 (1): ui-core:components/application/page-header/ page-header.tsx
+- 이 파일이 씀 (2): ui-core:components/application/breadcrumbs/ breadcrumbs.tsx; ui-core:components/base/input/ input.tsx

@@ -1,0 +1,219 @@
+# openmetadata-service/src/main/java/org/openmetadata/service/search
+
+(설명 없음)
+
+## AggregationManagementClient.java
+- 이 파일을 씀 (3): service:search/ SearchClient.java; service:search/elasticsearch/ ElasticSearchAggregationManager.java; service:search/opensearch/ OpenSearchAggregationManager.java
+- 이 파일이 씀 (2): service:search/ SearchAggregation.java; service:security/policyevaluator/ SubjectContext.java
+- 쓰는 스키마 (3): schema:search/ aggregationRequest.json, searchRequest.json; schema:tests/ dataQualityReport.json
+
+## ColumnAggregator.java
+- 이 파일을 씀 (4): service:jdbi3/ ColumnRepository.java; service:resources/columns/ ColumnResource.java; service:search/elasticsearch/ ElasticSearchColumnAggregator.java; service:search/opensearch/ OpenSearchColumnAggregator.java
+- 이 파일이 씀 (1): openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 쓰는 스키마 (1): schema:api/data/ columnGridResponse.json
+
+## ColumnFilterMatcher.java
+- 이 파일을 씀 (3): service:search/ LineagePathPreserver.java; service:search/elasticsearch/ ESLineageGraphBuilder.java; service:search/opensearch/ OSLineageGraphBuilder.java
+- 이 파일이 씀 (2): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:search/ ColumnMetadataCache.java
+- 쓰는 스키마 (2): schema:api/lineage/ esLineageData.json; schema:type/ entityLineage.json
+
+## ColumnMetadataCache.java
+- 이 파일을 씀 (4): service:search/ ColumnFilterMatcher.java, LineagePathPreserver.java; service:search/elasticsearch/ ESLineageGraphBuilder.java; service:search/opensearch/ OSLineageGraphBuilder.java
+- 이 파일이 씀 (1): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java
+
+## ColumnMetadataGrouper.java
+- 이 파일을 씀 (2): service:search/elasticsearch/ ElasticSearchColumnAggregator.java; service:search/opensearch/ OpenSearchColumnAggregator.java
+- 쓰는 스키마 (3): schema:api/data/ columnGridResponse.json; schema:entity/data/ table.json; schema:type/ tagLabel.json
+
+## CustomPropertySearchFields.java
+- 이 파일을 씀 (2): service:search/elasticsearch/ ElasticSearchSourceBuilderFactory.java; service:search/opensearch/ OpenSearchSourceBuilderFactory.java
+
+## DataInsightAggregatorClient.java
+- 이 파일을 씀 (3): service:search/ SearchClient.java; service:search/elasticsearch/ ElasticSearchDataInsightAggregatorManager.java; service:search/opensearch/ OpenSearchDataInsightAggregatorManager.java
+- 쓰는 스키마 (4): schema:dataInsight/ dataInsightChartResult.json; schema:dataInsight/custom/ dataInsightCustomChart.json, dataInsightCustomChartResultList.json; schema:entity/data/ queryCostSearchResult.json
+
+## DefaultInheritedFieldEntitySearch.java
+- 이 파일을 씀 (6): service:jdbi3/ DataProductRepository.java, DomainRepository.java, GlossaryTermRepository.java, TagRepository.java, TeamRepository.java, UserRepository.java
+- 이 파일이 씀 (9): service:search/ InheritedFieldEntitySearch.java, QueryFilterBuilder.java, SearchAggregation.java, SearchAggregationNode.java, SearchClient.java, SearchConstants.java, SearchListFilter.java, SearchRepository.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 쓰는 스키마 (2): schema:search/ searchRequest.json; schema:type/ entityReference.json
+
+## DefaultRecreateHandler.java
+- 이 파일을 씀 (3): service:apps/bundles/searchIndex/ DistributedIndexingStrategy.java; service:apps/bundles/searchIndex/distributed/ DistributedSearchIndexExecutor.java; service:search/ RecreateWithEmbeddings.java
+- 이 파일이 씀 (12): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:apps/bundles/searchIndex/ ReindexingMetrics.java; service:jdbi3/ CollectionDAO.java; service:search/ EntityReindexContext.java, IndexMappingVersionTracker.java, RecreateIndexHandler.java, ReindexContext.java, SearchClient.java, SearchRepository.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java; openmetadata-spec/src/main/java/org/openmetadata/search/ IndexMapping.java
+- 쓰는 스키마 (1): schema:system/ eventPublisherJob.json
+
+## DefaultSearchRepositoryProvider.java
+- 이 파일을 씀 (1): service:search/ SearchRepositoryFactory.java
+- 이 파일이 씀 (2): service:search/ SearchRepository.java, SearchRepositoryProvider.java
+- 쓰는 스키마 (1): schema:configuration/ elasticSearchConfiguration.json
+
+## EntityBuilderConstant.java
+- 이 파일을 씀 (14): service:jdbi3/ DataProductRepository.java, DomainRepository.java, EntityTimeSeriesRepository.java, TeamRepository.java; service:search/ SearchIndexUtils.java; service:search/elasticsearch/ ElasticSearchSearchManager.java, ElasticSearchSourceBuilderFactory.java; service:search/indexes/ ContainerIndex.java, DashboardDataModelIndex.java, QueryIndex.java, SearchIndex.java, TopicIndex.java; service:search/opensearch/ OpenSearchSearchManager.java, OpenSearchSourceBuilderFactory.java
+
+## EntityManagementClient.java
+- 이 파일을 씀 (3): service:search/ SearchClient.java; service:search/elasticsearch/ ElasticSearchEntityManager.java; service:search/opensearch/ OpenSearchEntityManager.java
+- 쓰는 스키마 (3): schema:api/entityRelationship/ searchSchemaEntityRelationshipResult.json; schema:api/lineage/ esLineageData.json; schema:type/ entityReference.json
+
+## EntityReindexContext.java
+- 이 파일을 씀 (6): service:apps/bundles/searchIndex/ EntityReindexContextMapper.java; service:apps/bundles/searchIndex/distributed/ DistributedSearchIndexExecutor.java; service:search/ DefaultRecreateHandler.java, RecreateIndexHandler.java, RecreateWithEmbeddings.java, SearchRepository.java
+
+## GenericClient.java
+- 이 파일을 씀 (3): service:search/ SearchClient.java; service:search/elasticsearch/ ElasticSearchGenericManager.java; service:search/opensearch/ OpenSearchGenericManager.java
+- 이 파일이 씀 (4): service:exception/ CatalogExceptionMessage.java, CustomExceptionMessage.java; service:search/ SearchHealthStatus.java; service:seeding/ SeedDataGate.java
+
+## IndexManagementClient.java
+- 이 파일을 씀 (6): service:apps/bundles/searchIndex/ OrphanedIndexCleaner.java, SearchIndexMetrics.java; service:resources/search/ SearchResource.java; service:search/ SearchClient.java; service:search/elasticsearch/ ElasticSearchIndexManager.java; service:search/opensearch/ OpenSearchIndexManager.java
+- 이 파일이 씀 (1): openmetadata-spec/src/main/java/org/openmetadata/search/ IndexMapping.java
+
+## IndexMappingVersionTracker.java
+- 이 파일을 씀 (3): service:jdbi3/ SystemRepository.java; service:search/ DefaultRecreateHandler.java; service:util/ OpenMetadataOperations.java
+- 이 파일이 씀 (9): service:exception/ IndexMappingHashException.java; service:jdbi3/ CollectionDAO.java, IndexMappingVersionDAO.java; service:search/ SearchFieldLimits.java, SearchIndexSettings.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java, VersionUtils.java; openmetadata-spec/src/main/java/org/openmetadata/search/ IndexMapping.java, IndexMappingLoader.java
+
+## InheritedFieldEntitySearch.java
+- 이 파일을 씀 (8): service:jdbi3/ DataProductRepository.java, DomainRepository.java, GlossaryTermRepository.java, TagRepository.java, TeamRepository.java, UserRepository.java; service:search/ DefaultInheritedFieldEntitySearch.java, QueryFilterBuilder.java
+- 이 파일이 씀 (1): service:search/ SearchConstants.java
+- 쓰는 스키마 (1): schema:type/ entityReference.json
+
+## LineagePathPreserver.java
+- 이 파일을 씀 (3): service:search/elasticsearch/ ESLineageGraphBuilder.java; service:search/lineage/ AbstractLineageGraphBuilder.java; service:search/opensearch/ OSLineageGraphBuilder.java
+- 이 파일이 씀 (3): service:search/ ColumnFilterMatcher.java, ColumnMetadataCache.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 쓰는 스키마 (2): schema:api/lineage/ nodeInformation.json, searchLineageResult.json
+
+## ParseTags.java
+- 이 파일을 씀 (3): service:apps/bundles/insights/workflows/dataAssets/processors/enricher/steps/ TagAndTierSourcesStep.java; service:search/indexes/ ColumnSearchIndex.java, TaggableIndex.java
+- 쓰는 스키마 (1): schema:type/ tagLabel.json
+
+## PropagationDescriptor.java
+- 이 파일을 씀 (7): service:jdbi3/ EntityRepository.java, GlossaryTermRepository.java, KnowledgePageRepository.java, ServiceEntityRepository.java, TableRepository.java, TagRepository.java; service:search/ SearchRepository.java
+
+## QueryFilterBuilder.java
+- 이 파일을 씀 (4): service:jdbi3/ DataProductRepository.java, DomainRepository.java, TeamRepository.java; service:search/ DefaultInheritedFieldEntitySearch.java
+- 이 파일이 씀 (3): service:/ Entity.java; service:search/ InheritedFieldEntitySearch.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+
+## QueryFilterParser.java
+- 이 파일을 씀 (2): service:search/lineage/ AbstractLineageGraphBuilder.java, LineageFilterClassifier.java
+- 이 파일이 씀 (1): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java
+
+## RecreateIndexHandler.java
+- 이 파일을 씀 (5): service:apps/bundles/searchIndex/ DistributedIndexingStrategy.java, DistributedReindexFinalizer.java; service:apps/bundles/searchIndex/distributed/ DistributedSearchIndexExecutor.java; service:search/ DefaultRecreateHandler.java, SearchRepository.java
+- 이 파일이 씀 (2): service:search/ EntityReindexContext.java, ReindexContext.java
+
+## RecreateWithEmbeddings.java
+- 이 파일을 씀 (1): service:search/ SearchRepository.java
+- 이 파일이 씀 (7): service:/ Entity.java; service:search/ DefaultRecreateHandler.java, EntityReindexContext.java, ReindexContext.java, SearchRepository.java; service:search/vector/ OpenSearchVectorService.java; service:search/vector/utils/ AvailableEntityTypes.java
+- 쓰는 스키마 (1): schema:system/ eventPublisherJob.json
+
+## ReindexContext.java
+- 이 파일을 씀 (12): service:apps/bundles/searchIndex/ DistributedIndexingStrategy.java, DistributedReindexFinalizer.java, ElasticSearchBulkSink.java, EntityReindexContextMapper.java, OpenSearchBulkSink.java; service:apps/bundles/searchIndex/distributed/ DistributedJobParticipant.java, DistributedSearchIndexExecutor.java, PartitionWorker.java; service:search/ DefaultRecreateHandler.java, RecreateIndexHandler.java, RecreateWithEmbeddings.java, SearchRepository.java
+
+## SearchAggregation.java
+- 이 파일을 씀 (10): service:jdbi3/ EntityTimeSeriesRepository.java, TestSuiteRepository.java; service:search/ AggregationManagementClient.java, DefaultInheritedFieldEntitySearch.java, SearchIndexUtils.java, SearchRepository.java; service:search/elasticsearch/ ElasticSearchAggregationManager.java, ElasticSearchClient.java; service:search/opensearch/ OpenSearchAggregationManager.java, OpenSearchClient.java
+- 이 파일이 씀 (1): service:search/ SearchAggregationNode.java
+- 쓰는 스키마 (1): schema:tests/ dataQualityReport.json
+
+## SearchAggregationNode.java
+- 이 파일을 씀 (34): service:jdbi3/ EntityTimeSeriesRepository.java; service:search/ DefaultInheritedFieldEntitySearch.java, SearchAggregation.java, SearchIndexUtils.java; service:search/elasticsearch/aggregations/ ElasticAggregations.java, ElasticAggregationsBuilder.java, ElasticAvgAggregations.java, ElasticBucketSelectorAggregations.java, ElasticBucketSortAggregations.java, ElasticCardinalityAggregations.java, ElasticDateHistogramAggregations.java, ElasticFilterAggregations.java, ElasticMaxAggregations.java, ElasticMinAggregations.java, ElasticNestedAggregations.java, ElasticStatsBucketAggregations.java, ElasticTermsAggregations.java, ElasticTopHitsAggregations.java, ElasticValueCountAggregations.java; service:search/opensearch/aggregations/ OpenAggregations.java, OpenAggregationsBuilder.java, OpenAvgAggregations.java, OpenBucketSelectorAggregations.java, OpenBucketSortAggregations.java, OpenCardinalityAggregations.java, OpenDateHistogramAggregations.java, OpenFilterAggregations.java, OpenMaxAggregations.java, OpenMinAggregations.java, OpenNestedAggregations.java, OpenStatsBucketAggregations.java, OpenTermsAggregations.java, OpenTopHitsAggregations.java, OpenValueCountAggregations.java
+
+## SearchClient.java
+- 이 파일을 씀 (40): service:aicontext/ AIContextFinder.java; service:apps/bundles/insights/ DataInsightsReportApp.java; service:apps/bundles/searchIndex/ ElasticSearchIndexSink.java, OpenSearchIndexSink.java, OrphanedIndexCleaner.java, SearchIndexClusterValidator.java; service:jdbi3/ ClassificationRepository.java, ColumnRepository.java, ContainerRepository.java, DataInsightSystemChartRepository.java, GlossaryRepository.java, GlossaryTermRepository.java, LineageRepository.java, TableRepository.java, TestSuiteRepository.java; service:migration/utils/v172/ MigrationUtil.java; service:resources/search/ SearchResource.java; service:resources/testsupport/ TestSupportSearchResource.java; service:search/ DefaultInheritedFieldEntitySearch.java, DefaultRecreateHandler.java, SearchClusterMetrics.java, SearchRepository.java, SearchUtils.java; service:search/elasticsearch/ ESEntityRelationshipGraphBuilder.java, ESLineageGraphBuilder.java, ElasticSearchClient.java, ElasticSearchEntityManager.java, ElasticSearchSearchManager.java, EsUtils.java; service:search/fitness/ SearchClusterFitnessAnalyzer.java, SearchRestProbe.java; service:search/opensearch/ OSEntityRelationshipGraphBuilder.java, OSLineageGraphBuilder.java, OpenSearchClient.java, OpenSearchEntityManager.java, OpenSearchSearchManager.java, OsUtils.java; service:util/ LineageUtil.java, OpenMetadataOperations.java; service:workflows/searchIndex/ ReindexingUtil.java
+- 이 파일이 씀 (10): service:exception/ CatalogExceptionMessage.java, CustomExceptionMessage.java; service:search/ AggregationManagementClient.java, DataInsightAggregatorClient.java, EntityManagementClient.java, GenericClient.java, IndexManagementClient.java, SearchManagementClient.java, SearchSortFilter.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
+- 쓰는 스키마 (8): schema:api/entityRelationship/ searchEntityRelationshipRequest.json, searchEntityRelationshipResult.json; schema:api/lineage/ entityCountLineageRequest.json, lineagePaginationInfo.json, searchLineageRequest.json, searchLineageResult.json; schema:configuration/ elasticSearchConfiguration.json; schema:type/ entityReference.json
+
+## SearchClusterMetrics.java
+- 이 파일을 씀 (6): service:apps/bundles/searchIndex/ ReindexingConfiguration.java; service:apps/bundles/searchIndex/distributed/ DistributedJobParticipant.java; service:search/ SearchIndexRetryWorker.java, SearchRepository.java; service:search/elasticsearch/ ElasticSearchGenericManager.java; service:search/opensearch/ OpenSearchGenericManager.java
+- 이 파일이 씀 (4): service:search/ SearchClient.java, SearchRepository.java; service:search/elasticsearch/ ElasticSearchClient.java; service:search/opensearch/ OpenSearchClient.java
+- 쓰는 스키마 (1): schema:configuration/ elasticSearchConfiguration.json
+
+## SearchConstants.java
+- 이 파일을 씀 (6): service:jdbi3/ ClassificationRepository.java, GlossaryRepository.java, GlossaryTermRepository.java; service:search/ DefaultInheritedFieldEntitySearch.java, InheritedFieldEntitySearch.java, SearchRepository.java
+
+## SearchFieldLimits.java
+- 이 파일을 씀 (6): service:search/ IndexMappingVersionTracker.java, SearchIndexSettings.java, SearchRepository.java; service:search/indexes/ ColumnIndex.java, ColumnSearchIndex.java, SchemaFieldFlattener.java
+- 이 파일이 씀 (1): openmetadata-spec/src/main/java/org/openmetadata/search/ IndexMappingLoader.java
+- 쓰는 스키마 (1): schema:configuration/ elasticSearchConfiguration.json
+
+## SearchHealthStatus.java
+- 이 파일을 씀 (8): service:events/scheduled/ DatabseAndSearchServiceStatusJob.java; service:jdbi3/ SystemRepository.java; service:resources/search/ SearchResource.java; service:search/ GenericClient.java; service:search/elasticsearch/ ElasticSearchClient.java, ElasticSearchGenericManager.java; service:search/opensearch/ OpenSearchClient.java, OpenSearchGenericManager.java
+
+## SearchIndexFactory.java
+- 이 파일을 씀 (1): service:search/ SearchRepository.java
+- 이 파일이 씀 (68): service:/ Entity.java; service:search/indexes/ APICollectionIndex.java, APIEndpointIndex.java, APIServiceIndex.java, AggregatedCostAnalysisReportDataIndex.java, AiApplicationIndex.java, AiFrameworkControlIndex.java, AiGovernanceFrameworkIndex.java, AiGovernancePolicyIndex.java, AuditReportIndex.java, ChartIndex.java, ClassificationIndex.java, ContainerIndex.java, ContextFileIndex.java, ContextMemoryIndex.java, DashboardDataModelIndex.java, DashboardIndex.java, DashboardServiceIndex.java, DataProductIndex.java, DatabaseIndex.java, DatabaseSchemaIndex.java, DatabaseServiceIndex.java, DirectoryIndex.java, DomainIndex.java, DriveServiceIndex.java, EntityReportDataIndex.java, FileIndex.java, FolderIndex.java, GlossaryIndex.java, GlossaryTermIndex.java, IngestionPipelineIndex.java, LlmModelIndex.java, LlmServiceIndex.java, McpExecutionIndex.java, McpServerIndex.java, McpServiceIndex.java, MessagingServiceIndex.java, MetadataServiceIndex.java, MetricIndex.java, MlModelIndex.java, MlModelServiceIndex.java, PageIndex.java, PipelineExecutionIndex.java, PipelineIndex.java, PipelineServiceIndex.java, PromptTemplateIndex.java, QueryCostRecordIndex.java, QueryIndex.java, RawCostAnalysisReportDataIndex.java, SearchEntityIndex.java, SearchIndex.java, SearchServiceIndex.java, SecurityServiceIndex.java, SpreadsheetIndex.java, StorageServiceIndex.java, StoredProcedureIndex.java, TableIndex.java, TagIndex.java, TeamIndex.java, TestCaseIndex.java, TestCaseResolutionStatusIndex.java, TestCaseResultIndex.java, TestSuiteIndex.java, TopicIndex.java, UserIndex.java, WebAnalyticEntityViewReportDataIndex.java, WebAnalyticUserActivityReportDataIndex.java, WorksheetIndex.java
+- 쓰는 스키마 (60): schema:analytics/ reportData.json; schema:entity/ai/ aiApplication.json, aiFrameworkControl.json, aiGovernanceFramework.json, aiGovernancePolicy.json, auditReport.json, llmModel.json, mcpExecution.json, mcpServer.json, promptTemplate.json; schema:entity/classification/ classification.json, tag.json; schema:entity/context/ contextMemory.json; schema:entity/data/ apiCollection.json, apiEndpoint.json, chart.json, container.json, contextFile.json, dashboard.json, dashboardDataModel.json, database.json, databaseSchema.json, directory.json, file.json, folder.json, glossary.json, glossaryTerm.json, metric.json, mlmodel.json, page.json, pipeline.json, query.json, queryCostRecord.json, spreadsheet.json, storedProcedure.json, table.json, topic.json, worksheet.json; schema:entity/domains/ dataProduct.json, domain.json; schema:entity/services/ apiService.json, dashboardService.json, databaseService.json, driveService.json, llmService.json, mcpService.json, messagingService.json, metadataService.json, mlmodelService.json, pipelineService.json, searchService.json, securityService.json, storageService.json; schema:entity/services/ingestionPipelines/ ingestionPipeline.json; schema:entity/teams/ team.json, user.json; schema:tests/ basic.json, testCase.json, testCaseResolutionStatus.json, testSuite.json
+
+## SearchIndexRetryQueue.java
+- 이 파일을 씀 (13): service:events/lifecycle/ EntityLifecycleEventDispatcher.java; service:events/lifecycle/handlers/ SearchIndexHandler.java; service:jdbi3/ DataProductRepository.java, EntityRepository.java, LineageRepository.java, TestSuiteRepository.java; service:resources/apps/ AppResource.java; service:search/ SearchIndexRetryWorker.java, SearchRepository.java; service:search/elasticsearch/ ElasticSearchClient.java, ElasticSearchEntityManager.java; service:search/opensearch/ OpenSearchClient.java, OpenSearchEntityManager.java
+- 이 파일이 씀 (4): service:/ Entity.java; service:jdbi3/ CollectionDAO.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 쓰는 스키마 (1): schema:type/ entityHistory.json
+
+## SearchIndexRetryWorker.java
+- 이 파일을 씀 (1): service:/ OpenMetadataApplication.java
+- 이 파일이 씀 (15): service:/ Entity.java; service:apps/bundles/searchIndex/ BulkSink.java; service:cache/ CacheBundle.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ CollectionDAO.java, EntityRepository.java, TestCaseRepository.java, TestSuiteRepository.java; service:search/ SearchClusterMetrics.java, SearchIndexRetryQueue.java, SearchRepository.java; service:workflows/searchIndex/ ReindexingUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java; openmetadata-spec/src/main/java/org/openmetadata/search/ IndexMapping.java
+- 쓰는 스키마 (5): schema:tests/ testSuite.json; schema:type/ entityHistory.json, entityReference.json, entityRelationship.json, include.json
+
+## SearchIndexSettings.java
+- 이 파일을 씀 (2): service:search/ IndexMappingVersionTracker.java, SearchRepository.java
+- 이 파일이 씀 (2): service:search/ SearchFieldLimits.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+
+## SearchIndexUtils.java
+- 이 파일을 씀 (20): service:apps/bundles/insights/workflows/dataAssets/processors/ DataInsightsEntityEnricherProcessor.java; service:apps/bundles/insights/workflows/dataAssets/processors/enricher/steps/ CustomPropertiesStep.java, DescriptionSourcesStep.java, DescriptionStatsStep.java, TagAndTierSourcesStep.java; service:apps/bundles/searchIndex/ ElasticSearchBulkSink.java, OpenSearchBulkSink.java; service:jdbi3/ EntityRepository.java, TestSuiteRepository.java; service:search/ SearchRepository.java; service:search/elasticsearch/ ElasticSearchAggregationManager.java; service:search/indexes/ ColumnSearchIndex.java, ContainerIndex.java, DashboardDataModelIndex.java, SearchIndex.java, TableIndex.java, TestCaseIndex.java, TestCaseResultIndex.java, WorksheetIndex.java; service:search/opensearch/ OpenSearchAggregationManager.java
+- 이 파일이 씀 (10): service:/ Entity.java, TypeRegistry.java; service:search/ EntityBuilderConstant.java, SearchAggregation.java, SearchAggregationNode.java, SearchUtils.java; service:util/ Utilities.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ ColumnsEntityInterface.java, EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 쓰는 스키마 (7): schema:api/lineage/ esLineageData.json; schema:entity/data/ table.json; schema:tests/ dataQualityReport.json; schema:type/ changeSummaryMap.json, entityHistory.json, entityReference.json, tagLabel.json
+
+## SearchListFilter.java
+- 이 파일을 씀 (17): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ RootCauseAnalysisTool.java; service:jdbi3/ EntityRepository.java, EntityTimeSeriesRepository.java, TestCaseRepository.java, TestCaseResolutionStatusRepository.java, TestCaseResultRepository.java, TestSuiteRepository.java; service:resources/ EntityResource.java, EntityTimeSeriesResource.java; service:resources/context/ ContextMemoryResource.java; service:resources/dqtests/ TestCaseResolutionStatusResource.java, TestCaseResource.java, TestCaseResultResource.java, TestSuiteResource.java; service:resources/knowledge/ KnowledgePageResource.java; service:search/ DefaultInheritedFieldEntitySearch.java, SearchRepository.java
+- 이 파일이 씀 (3): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:jdbi3/ Filter.java
+- 쓰는 스키마 (2): schema:tests/ testDefinition.json; schema:type/ include.json
+
+## SearchManagementClient.java
+- 이 파일을 씀 (3): service:search/ SearchClient.java; service:search/elasticsearch/ ElasticSearchSearchManager.java; service:search/opensearch/ OpenSearchSearchManager.java
+- 이 파일이 씀 (3): service:search/ SearchResultListMapper.java, SearchSortFilter.java; service:security/policyevaluator/ SubjectContext.java
+- 쓰는 스키마 (2): schema:configuration/ searchSettings.json; schema:search/ searchRequest.json
+
+## SearchRankingHelper.java
+- 이 파일을 씀 (4): service:search/elasticsearch/ ElasticSearchSearchManager.java, ElasticSearchSourceBuilderFactory.java; service:search/opensearch/ OpenSearchSearchManager.java, OpenSearchSourceBuilderFactory.java
+- 이 파일이 씀 (2): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 쓰는 스키마 (1): schema:configuration/ searchSettings.json
+
+## SearchRepository.java
+- 이 파일을 씀 (53): service:/ Entity.java, OpenMetadataApplication.java; service:aicontext/ PersonaContextBuilder.java; service:apps/ AbstractNativeApplication.java, ApplicationHandler.java; service:apps/bundles/autoPilot/ AutoPilotApp.java; service:apps/bundles/cache/ CacheWarmupApp.java; service:apps/bundles/dataContracts/ DataContractValidationApp.java; service:apps/bundles/dataRetention/ DataRetention.java; service:apps/bundles/insights/ DataInsightsApp.java, DataInsightsReportApp.java; service:apps/bundles/insights/workflows/dataAssets/ DataAssetsWorkflow.java; service:apps/bundles/mcp/ McpApplication.java; service:apps/bundles/rdf/ RdfIndexApp.java; service:apps/bundles/searchIndex/ DistributedIndexingStrategy.java, ElasticSearchBulkSink.java, OpenSearchBulkSink.java, ReindexingConfiguration.java, ReindexingOrchestrator.java, SearchIndexApp.java, SearchIndexClusterValidator.java, SearchIndexMetrics.java; service:apps/bundles/searchIndex/distributed/ DistributedJobParticipant.java; service:apps/scheduler/ AppScheduler.java, CustomJobFactory.java; service:csv/ CsvImportExportJobHandler.java; service:events/lifecycle/handlers/ SearchIndexHandler.java; service:events/scheduled/ DatabseAndSearchServiceStatusJob.java; service:governance/workflows/elements/triggers/impl/ FetchEntitiesImpl.java; service:jdbi3/ DataProductRepository.java, EntityRepository.java, EntityTimeSeriesRepository.java, SystemRepository.java, UsageRepository.java; service:migration/utils/v172/ MigrationUtil.java; service:rdf/semantic/ SemanticSearchEngine.java; service:resources/apps/ AppResource.java; service:resources/datainsight/ DataInsightChartResource.java; service:resources/search/ SearchResource.java; service:resources/settings/ SettingsCache.java; service:search/ DefaultInheritedFieldEntitySearch.java, DefaultRecreateHandler.java, DefaultSearchRepositoryProvider.java, RecreateWithEmbeddings.java, SearchClusterMetrics.java, SearchIndexRetryWorker.java, SearchRepositoryFactory.java, SearchRepositoryProvider.java; service:search/elasticsearch/ ElasticSearchIndexSink.java; service:search/fitness/ SearchClusterFitnessAnalyzer.java; service:search/opensearch/ OpenSearchIndexSink.java, OsUtils.java; service:util/ OpenMetadataOperations.java
+- 이 파일이 씀 (64): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:apps/bundles/searchIndex/ BulkSink.java, ElasticSearchBulkSink.java, OpenSearchBulkSink.java; service:clients/llm/ LlmConfigHolder.java; service:events/lifecycle/ EntityLifecycleEventDispatcher.java; service:events/lifecycle/handlers/ SearchIndexHandler.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ EntityRepository.java; service:monitoring/ RequestLatencyContext.java; service:resources/settings/ SettingsCache.java; service:search/ EntityReindexContext.java, PropagationDescriptor.java, RecreateIndexHandler.java, RecreateWithEmbeddings.java, ReindexContext.java, SearchAggregation.java, SearchClient.java, SearchClusterMetrics.java, SearchConstants.java, SearchFieldLimits.java, SearchIndexFactory.java, SearchIndexRetryQueue.java, SearchIndexSettings.java, SearchIndexUtils.java, SearchListFilter.java, SearchResultCsvExporter.java, SearchResultListMapper.java, SearchSortFilter.java, SearchUtils.java; service:search/capability/ EntityIndexCapability.java, EntityIndexCapabilityRegistry.java; service:search/elasticsearch/ ElasticSearchClient.java, EsUtils.java; service:search/indexes/ ColumnSearchIndex.java, DocBuildContext.java, PipelineExecutionIndex.java, SearchIndex.java; service:search/lineage/ LineageDomainFilter.java; service:search/nlq/ NLQService.java, NLQServiceFactory.java; service:search/opensearch/ OpenSearchClient.java; service:search/scripts/ SoftDeleteScript.java; service:search/vector/ ElasticSearchVectorService.java, OpenSearchVectorService.java, VectorEmbeddingHandler.java, VectorIndexService.java, VectorSearchQueryBuilder.java; service:search/vector/client/ BedrockEmbeddingClient.java, DjlEmbeddingClient.java, EmbeddingClient.java, GoogleEmbeddingClient.java, OpenAIEmbeddingClient.java; service:security/policyevaluator/ SubjectContext.java; service:seeding/ SeedDataGate.java; service:util/ EntityUtil.java, FullyQualifiedName.java; service:workflows/searchIndex/ ReindexingUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java, EntityTimeSeriesInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java; openmetadata-spec/src/main/java/org/openmetadata/search/ IndexMapping.java, IndexMappingLoader.java
+- 쓰는 스키마 (28): schema:analytics/ reportData.json; schema:api/entityRelationship/ searchEntityRelationshipRequest.json, searchEntityRelationshipResult.json; schema:api/lineage/ entityCountLineageRequest.json, lineagePaginationInfo.json, searchLineageRequest.json, searchLineageResult.json; schema:configuration/ assetCertificationSettings.json, elasticSearchConfiguration.json, llmConfiguration.json, searchSettings.json; schema:dataInsight/ dataInsightChartResult.json; schema:entity/classification/ tag.json; schema:entity/data/ pipeline.json, queryCostSearchResult.json, table.json; schema:search/ aggregationRequest.json, searchRequest.json; schema:settings/ settings.json; schema:system/ eventPublisherJob.json; schema:tests/ dataQualityReport.json, testSuite.json; schema:type/ assetCertification.json, basic.json, entityHistory.json, entityReference.json, tagLabel.json, usageDetails.json
+
+## SearchRepositoryFactory.java
+- 이 파일을 씀 (2): service:/ OpenMetadataApplication.java; service:util/ OpenMetadataOperations.java
+- 이 파일이 씀 (3): service:search/ DefaultSearchRepositoryProvider.java, SearchRepository.java, SearchRepositoryProvider.java
+- 쓰는 스키마 (1): schema:configuration/ elasticSearchConfiguration.json
+
+## SearchRepositoryProvider.java
+- 이 파일을 씀 (2): service:search/ DefaultSearchRepositoryProvider.java, SearchRepositoryFactory.java
+- 이 파일이 씀 (1): service:search/ SearchRepository.java
+- 쓰는 스키마 (1): schema:configuration/ elasticSearchConfiguration.json
+
+## SearchResultCsvExporter.java
+- 이 파일을 씀 (3): service:csv/ CsvImportExportJobHandler.java; service:resources/search/ SearchResource.java; service:search/ SearchRepository.java
+- 이 파일이 씀 (4): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:jdbi3/ RoleRepository.java; service:security/policyevaluator/ SubjectContext.java
+- 쓰는 스키마 (2): schema:search/ searchRequest.json; schema:type/ entityReference.json
+
+## SearchResultListMapper.java
+- 이 파일을 씀 (10): service:aicontext/ PersonaContextBuilder.java; service:governance/workflows/elements/triggers/impl/ FetchEntitiesImpl.java; service:jdbi3/ EntityRepository.java, EntityTimeSeriesRepository.java; service:search/ SearchManagementClient.java, SearchRepository.java; service:search/elasticsearch/ ElasticSearchClient.java, ElasticSearchSearchManager.java; service:search/opensearch/ OpenSearchClient.java, OpenSearchSearchManager.java
+
+## SearchRetriableException.java
+- 이 파일이 씀 (1): service:events/errors/ RetriableException.java
+
+## SearchRetryUtil.java
+- 이 파일을 씀 (2): service:search/elasticsearch/ ElasticSearchEntityManager.java; service:search/opensearch/ OpenSearchEntityManager.java
+
+## SearchSortFilter.java
+- 이 파일을 씀 (22): service:aicontext/ PersonaContextBuilder.java; service:governance/workflows/elements/triggers/impl/ FetchEntitiesImpl.java; service:jdbi3/ EntityRepository.java, EntityTimeSeriesRepository.java, KnowledgePageRepository.java, TestCaseRepository.java, TestSuiteRepository.java; service:resources/ EntityResource.java, EntityTimeSeriesResource.java; service:resources/context/ ContextMemoryResource.java; service:resources/dqtests/ TestCaseResolutionStatusResource.java, TestCaseResource.java, TestCaseResultResource.java, TestSuiteResource.java; service:resources/knowledge/ KnowledgePageResource.java; service:search/ SearchClient.java, SearchManagementClient.java, SearchRepository.java; service:search/elasticsearch/ ElasticSearchClient.java, ElasticSearchSearchManager.java; service:search/opensearch/ OpenSearchClient.java, OpenSearchSearchManager.java
+
+## SearchSourceBuilderFactory.java
+- 이 파일을 씀 (10): service:search/elasticsearch/ ElasticSearchAggregationManager.java, ElasticSearchSearchManager.java, ElasticSearchSourceBuilderFactory.java; service:search/elasticsearch/aggregations/ ElasticTermsAggregations.java, ElasticTopHitsAggregations.java; service:search/opensearch/ OpenSearchAggregationManager.java, OpenSearchSearchManager.java, OpenSearchSourceBuilderFactory.java; service:search/opensearch/aggregations/ OpenTermsAggregations.java, OpenTopHitsAggregations.java
+- 이 파일이 씀 (2): service:/ Entity.java; service:search/ SearchUtils.java
+- 쓰는 스키마 (1): schema:configuration/ searchSettings.json
+
+## SearchUtils.java
+- 이 파일을 씀 (28): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ RootCauseAnalysisTool.java; service:jdbi3/ LineageRepository.java, TestSuiteRepository.java; service:resources/databases/ TableResource.java; service:resources/lineage/ LineageResource.java; service:resources/search/ SearchResource.java, VectorSearchResource.java; service:search/ SearchIndexUtils.java, SearchRepository.java, SearchSourceBuilderFactory.java; service:search/elasticsearch/ ESEntityRelationshipGraphBuilder.java, ESLineageGraphBuilder.java, ElasticSearchAggregationManager.java, ElasticSearchClient.java, ElasticSearchEntityManager.java, ElasticSearchSearchManager.java, ElasticSearchSourceBuilderFactory.java, EsUtils.java; service:search/opensearch/ OSEntityRelationshipGraphBuilder.java, OSLineageGraphBuilder.java, OpenSearchAggregationManager.java, OpenSearchClient.java, OpenSearchEntityManager.java, OpenSearchSearchManager.java, OpenSearchSourceBuilderFactory.java, OsUtils.java; service:search/vector/ ElasticSearchVectorService.java, OpenSearchVectorService.java
+- 이 파일이 씀 (10): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:resources/settings/ SettingsCache.java; service:search/ SearchClient.java; service:search/elasticsearch/ ElasticSearchClient.java; service:search/security/ RBACConditionEvaluator.java; service:security/policyevaluator/ SubjectContext.java; service:util/ FullyQualifiedName.java, SSLUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 쓰는 스키마 (6): schema:api/entityRelationship/ entityRelationshipDirection.json; schema:api/lineage/ esLineageData.json, lineageDirection.json; schema:configuration/ elasticSearchConfiguration.json, searchSettings.json; schema:settings/ settings.json
+
+## SigV4RequestSigningInterceptor.java

@@ -1,0 +1,12 @@
+# openmetadata-ui/src/main/resources/ui/src/components/Alerts/AlertDetails/AlertRecentEventsTab
+
+(설명 없음)
+
+## AlertRecentEventsTab.interface.ts
+- 이 파일을 씀 (2): ui:components/Alerts/AlertDetails/AlertRecentEventsTab/ AlertRecentEventsTab.tsx; ui:utils/Alerts/ AlertsUtilPure.ts
+- 쓰는 스키마 (2): schema:events/ eventSubscription.json; schema:events/api/ typedEvent.json
+
+## AlertRecentEventsTab.tsx
+- 이 파일을 씀 (1): ui:pages/AlertDetailsPage/hooks/ useAlertDetailsPage.tsx
+- 이 파일이 씀 (17): ui-core:components/application/empty-placeholder/ empty-placeholder.tsx; ui-core:components/base/box/ box.tsx; ui:components/Alerts/AlertDetails/AlertRecentEventsTab/ AlertRecentEventsTab.interface.ts; ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/Database/SchemaEditor/ SchemaEditor.tsx; ui:components/common/NextPreviousWithOffset/ NextPreviousWithOffset.interface.ts, NextPreviousWithOffset.tsx; ui:enums/ Alerts.enum.ts, codemirror.enum.ts; ui:hooks/paging/ usePaging.ts; ui:rest/ alertsAPI.ts; ui:utils/ EntityNameUtils.ts, SearchClassBase.ts, ToastUtils.ts; ui:utils/Alerts/ AlertsUtil.tsx, AlertsUtilPure.ts; ui:utils/date-time/ DateTimeUtils.ts
+- 쓰는 스키마 (1): schema:events/api/ typedEvent.json

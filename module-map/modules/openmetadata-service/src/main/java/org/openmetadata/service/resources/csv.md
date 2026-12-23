@@ -1,0 +1,14 @@
+# openmetadata-service/src/main/java/org/openmetadata/service/resources/csv
+
+(설명 없음)
+
+## CsvAsyncJobResource.java
+- 이 파일을 씀 (1): service:/ OpenMetadataApplication.java
+- 이 파일이 씀 (7): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:csv/ CsvAsyncJob.java, CsvAsyncJobManager.java, CsvExportPayload.java, CsvExportSpool.java; service:security/ DefaultAuthorizer.java; service:security/policyevaluator/ SubjectContext.java
+- API (1): ui:rest/ csvAPI.ts
+
+## CsvDocumentationResource.java
+- 이 파일을 씀 (1): service:/ OpenMetadataApplication.java
+- 이 파일이 씀 (2): openmetadata-service/src/main/java/org/openmetadata/csv/ EntityCsv.java; service:security/ DefaultAuthorizer.java
+- 쓰는 스키마 (1): schema:type/ csvDocumentation.json
+- API (1): ui:rest/ csvAPI.ts

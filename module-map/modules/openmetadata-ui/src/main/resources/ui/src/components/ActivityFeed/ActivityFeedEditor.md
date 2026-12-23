@@ -1,0 +1,17 @@
+# openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedEditor
+
+(설명 없음)
+
+## ActivityFeedEditor.tsx
+- 이 파일을 씀 (5): ui:components/ActivityFeed/ActivityFeedCard/FeedCardBody/ FeedCardBody.tsx, FeedCardBodyNew.tsx; ui:components/ActivityFeed/ActivityThreadPanel/ ActivityThread.tsx, ActivityThreadList.tsx, ActivityThreadPanelBody.tsx
+- 이 파일이 씀 (6): ui:components/ActivityFeed/ActivityFeedEditor/ KeyHelp.tsx, SendButton.tsx; ui:components/ActivityFeed/FeedEditor/ FeedEditor.tsx; ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/common/RichTextEditor/ RichTextEditor.interface.ts; ui:utils/ FeedUtilsPure.ts
+
+## ActivityFeedEditorNew.tsx
+- 이 파일을 씀 (3): ui:components/ActivityFeed/ActivityFeedCardNew/ ActivityFeedcardNew.component.tsx, CommentCard.component.tsx; ui:components/Entity/Task/TaskTab/ TaskTabNew.component.tsx
+- 이 파일이 씀 (6): ui:components/ActivityFeed/ActivityFeedEditor/ KeyHelp.tsx, SendButton.tsx; ui:components/ActivityFeed/FeedEditor/ FeedEditor.tsx; ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/common/RichTextEditor/ RichTextEditor.interface.ts; ui:utils/ FeedUtilsPure.ts
+
+## KeyHelp.tsx
+- 이 파일을 씀 (2): ui:components/ActivityFeed/ActivityFeedEditor/ ActivityFeedEditor.tsx, ActivityFeedEditorNew.tsx
+
+## SendButton.tsx
+- 이 파일을 씀 (2): ui:components/ActivityFeed/ActivityFeedEditor/ ActivityFeedEditor.tsx, ActivityFeedEditorNew.tsx

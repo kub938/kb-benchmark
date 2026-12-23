@@ -1,0 +1,7 @@
+# openmetadata-ui-core-components/src/main/resources/ui/src/components/application/tabs
+
+(설명 없음)
+
+## tabs.tsx
+- 이 파일을 씀 (17): ui-core:components/ index.ts; ui-core:components/application/form-field/fields/ icon-picker-field.tsx; ui-core:components/application/page-header/ page-header.tsx; ui:components/BlockEditor/Extensions/File/ FileNodeView.tsx; ui:components/ContextCenter/ArticleDetailHeader/ ArticleDetailHeader.component.tsx; ui:components/DataQuality/TestSuite/TestSuiteList/ TestSuiteListPanel.component.tsx; ui:components/Database/Profiler/DataObservability/ DataObservabilityTab.tsx; ui:components/Database/Profiler/TableProfiler/QualityTab/ QualityTab.component.tsx; ui:components/Entity/EntityLineage/ CustomControls.component.tsx; ui:components/OntologyExplorer/ OntologyExplorer.tsx; ui:components/Settings/Persona/PersonaAIContext/ContextPreviewModal/ ContextPreviewModal.component.tsx; ui:components/Settings/Services/Ingestion/ Ingestion.component.tsx; ui:components/common/EntityDetailHeader/ EntityDetailHeader.component.tsx; ui:pages/ContextCenterPage/ContextCenterArchivePage/ ContextCenterArchivePage.tsx; ui:pages/ContextCenterPage/ContextCenterMemoriesPage/ ContextCenterMemoriesPage.tsx; ui:pages/Persona/PersonaDetailsPage/ PersonaDetailsPage.tsx; ui:pages/WorkflowDefinitions/WorkflowBuilder/ WorkflowBuilder.tsx
+- 이 파일이 씀 (4): ui-core:components/base/badges/ badge-types.ts, badges.tsx; ui-core:utils/ cx.ts, tailwindClasses.ts

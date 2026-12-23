@@ -1,0 +1,8 @@
+# openmetadata-ui/src/main/resources/ui/src/components/common/EntityImport/ImportStatus
+
+(설명 없음)
+
+## ImportStatus.component.tsx
+- 이 파일을 씀 (3): ui:components/BulkEditEntity/ BulkEditEntity.component.tsx; ui:components/common/EntityImport/ EntityImport.component.tsx; ui:pages/EntityImport/BulkEntityImportPage/ BulkEntityImportPage.tsx
+- 이 파일이 씀 (1): ui-core:components/base/badges/ badges.tsx
+- 쓰는 스키마 (1): schema:type/ csvImportResult.json

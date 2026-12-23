@@ -1,0 +1,100 @@
+# 기능 영역
+
+영역마다 `areas/<영역>.md` 에 모듈(폴더)별 설명이 있다.
+경로 앞의 service:, ui:, ui-core:, schema: 는 줄인 표시다. 고를 때 이대로 적으면 된다.
+
+- **access-users-teams** (모듈 38개): 정책, 역할, 팀, 사용자 관리 화면. PoliciesListPage, RolesListPage, TeamsPage, UserPage 등이 접근 권한과 소속을 다룬다.
+- **ai-context-mcp** (모듈 34개): ui:components/ContextCenter/ArchiveView, ui:components/ContextCenter/ArticleDetailHeader, ui:components/ContextCenter/ArticleVersionHeader, ui:components/ContextCenter/ContextCenterHeader, ui:components/ContextCenter/ContextKnowledgePillarCard, ui:components/ContextCenter/ContextSimplePillarCard
+- **ai-mcp-context** (모듈 25개): AI agents and governance, the MCP server, context memory, prompts, LLM clients.
+- **alerts-notifications** (모듈 25개): ui:components/Alerts/AlertDetails/AlertConfigDetails, ui:components/Alerts/AlertDetails/AlertDiagnosticInfo, ui:components/Alerts/AlertDetails/AlertRecentEventsTab, ui:components/Alerts/AlertFormSourceItem, ui:components/Alerts/DestinationFormItem, ui:components/Alerts/DestinationFormItem/DestinationSelectItem
+- **apis** (모듈 3개): API collections and endpoints.
+- **apps-jobs** (모듈 43개): Applications, the app scheduler and marketplace, background jobs.
+- **audit** (모듈 3개): Audit logs.
+- **auth-sso** (모듈 22개): 비밀번호 재설정, SAML 콜백, 회원가입 화면. ResetPassword, SamlCallback, SignUpPage 가 로그인 전후 인증을 처리한다.
+- **bulk-csv** (모듈 5개): CSV import/export and bulk asset operations.
+- **bulk-import-export** (모듈 10개): ui:components/BulkEditEntity, ui:components/UploadFile, ui:components/common/EntityImport, ui:components/common/EntityImport/CsvCellPreview, ui:components/common/EntityImport/CsvJobsTray, ui:components/common/EntityImport/CsvWorkflowHeader
+- **cache** (모듈 4개): The entity and search caches, Redis.
+- **certification** (모듈 2개): Certification of assets.
+- **columns** (모듈 2개): Column-level operations across assets.
+- **core** (모듈 25개): The entity framework and server wiring every entity goes through: a change here can break any IT, so it runs the full suite.
+- **dashboards-charts** (모듈 4개): Dashboards, charts, dashboard data models.
+- **data-assets** (모듈 160개): 테이블, 토픽, 검색 인덱스, 저장 프로시저, 서비스 등 데이터 자산의 상세·버전 화면. TableDetailsPageV1, TopicDetailsPage 등이 있다.
+- **data-contracts** (모듈 23개): Data contracts and their validation.
+- **data-insights** (모듈 36개): Data insights, KPIs, report data, web analytics.
+- **data-marketplace** (모듈 8개): ui:components/DataMarketplace/AnnouncementsWidgetV2, ui:components/DataMarketplace/MarketplaceDataProductsWidget, ui:components/DataMarketplace/MarketplaceDomainsWidget, ui:components/DataMarketplace/MarketplaceGreetingBanner, ui:components/DataMarketplace/MarketplaceItemCard, ui:components/DataMarketplace/MarketplaceSearchBar
+- **data-quality** (모듈 5개): Test cases, suites, definitions, results, incidents, profiles.
+- **data-quality-observability** (모듈 47개): 프로파일러 설정, 테스트 케이스 버전, 테스트 라이브러리, 테스트 스위트 화면. ProfilerConfigurationPage, TestLibraryPage 등이 있다.
+- **databases** (모듈 3개): Databases, schemas, tables, stored procedures.
+- **discovery-search** (모듈 35개): 검색 설정 화면 SearchSettingsPage. 엔티티별 검색 설정 상태를 EntitySearchSettingsState 로 다룬다.
+- **domains** (모듈 2개): Domains and data products.
+- **domains-data-products** (모듈 29개): ui:components/DataProduct, ui:components/DataProduct/hooks, ui:components/DataProducts/DataProductDomainWidget, ui:components/DataProducts/DataProductMetadataModal, ui:components/DataProducts/DataProductsContainer, ui:components/DataProducts/DataProductsDetailsPage
+- **drives-attachments** (모듈 5개): Drives, files, folders, spreadsheets, attachments.
+- **events-notifications** (모듈 15개): Change events, event subscriptions, alerts, notification templates and channels, email.
+- **feeds-tasks-activity** (모듈 9개): Feeds, threads, tasks, announcements, activity, conversations, suggestions, websockets.
+- **glossary-classification** (모듈 24개): 분류(Classification)와 태그를 관리하는 TagsPage 와 단일 태그 상세 화면 TagPage.
+- **glossary-tags** (모듈 4개): Glossaries, glossary terms, tags, classifications, recognizers.
+- **governance** (모듈 24개): Governance workflows, approvals, intake forms, rules.
+- **governance-workflows** (모듈 11개): 워크플로 정의의 목록 WorkflowsPage, 상세 WorkflowDetails, 시각 편집기 WorkflowBuilder 화면.
+- **ingestion-pipelines** (모듈 17개): Ingestion pipelines, pipeline service clients, test connections, automations, ingestion logs.
+- **k8s** (모듈 7개): The Kubernetes operator and the k8s pipeline client.
+- **knowledge-docstore** (모듈 4개): Knowledge pages, the document store, learning resources.
+- **lineage** (모듈 23개): Lineage, column lineage, OpenLineage.
+- **messaging-pipelines-storage** (모듈 5개): Topics, pipelines, containers and search-index entities.
+- **metrics** (모듈 11개): ui:components/Metric/MetricDetails, ui:components/Metric/MetricDimensions, ui:components/Metric/MetricExpression, ui:components/Metric/MetricHeaderInfo, ui:components/Metric/MetricMeasures, ui:components/Metric/MetricSemanticList
+- **migrations-seed-data** (모듈 150개): Schema migrations, seed data and the operations CLI.
+- **ml-models** (모듈 3개): ML models.
+- **ontology-rdf** (모듈 3개): ui:components/OntologyExplorer, ui:components/OntologyExplorer/hooks, ui:components/OntologyExplorer/utils
+- **openmetadata-clients** (모듈 6개): Java 클라이언트. OpenMetadata 게이트웨이, ElasticSearchApi, 인증 제공자 OpenMetadataAuthenticationProvider 와 인증 모델을 담는다.
+- **openmetadata-service** (모듈 25개): service:drive, service:formatter/decorators, service:formatter/entity, service:formatter/factory, service:formatter/field, service:formatter/util
+- **openmetadata-ui** (모듈 1개): openmetadata-ui/src/main/resources/ui
+- **openmetadata-ui-core-components** (모듈 1개): openmetadata-ui-core-components/src/main/resources/ui
+- **platform-settings-shell** (모듈 146개): 앱 모드 설정 SettingsAppModePage, 내비게이션 설정 SettingsNavigationPage, API 문서 SwaggerPage 등 설정 셸 화면.
+- **queries-usage-metrics** (모듈 4개): Queries, usage, metrics.
+- **rdf** (모듈 10개): The RDF store, SPARQL, linked data.
+- **sdk** (모듈 49개): The Java SDK the ITs call the server through. The ITs that name a changed SDK class, directly or through other SDK classes, cover it.
+- **search** (모듈 42개): Search: indexing, index mappings and documents, queries and ranking, the ES/OS clients, vector search, reindexing.
+- **secrets** (모듈 6개): Secrets managers and the encrypted connection fields they protect.
+- **security** (모듈 19개): Authentication, authorization, policies, roles, bots, tokens, SCIM.
+- **services** (모듈 17개): Service entities and their connection schemas.
+- **services-ingestion-agents** (모듈 62개): 서비스 목록 화면 ServicesPage 와 서비스 상세 화면 ServiceDetailsPage. 서비스 종류별 목록과 상세를 보여 준다.
+- **shared-utilities** (모듈 10개): Helpers with no area of their own. The ITs that name them, their callers' areas and the smoke set cover a change.
+- **system-config** (모듈 15개): Configuration, settings, system and health endpoints, limits, monitoring, logging.
+- **tasks-activity** (모듈 57개): 태스크 화면. 설명·태그 요청과 변경 제안 페이지, EntityTasks, 태스크 폼 설정 TaskFormSettingsPage, DiffView 를 포함한다.
+- **teams-users** (모듈 3개): Users, teams, personas.
+- **types-custom-properties** (모듈 3개): Entity types and custom properties.
+- **ui** (모듈 1개): ui:
+- **ui-components-AlertBar** (모듈 1개): ui:components/AlertBar
+- **ui-components-AppTour** (모듈 1개): ui:components/AppTour
+- **ui-components-Certification** (모듈 1개): ui:components/Certification
+- **ui-components-CopyLinkButton** (모듈 1개): ui:components/CopyLinkButton
+- **ui-components-KnowledgeGraph3D** (모듈 1개): ui:components/KnowledgeGraph3D
+- **ui-components-Layout** (모듈 1개): ui:components/Layout/CarouselLayout
+- **ui-components-Modals** (모듈 20개): ui:components/Modals, ui:components/Modals/AnnouncementModal, ui:components/Modals/ChangeParentHierarchy, ui:components/Modals/ConfirmationModal, ui:components/Modals/DeployIngestionLoaderModal, ui:components/Modals/EntityNameModal
+- **ui-components-PageHeader** (모듈 1개): ui:components/PageHeader
+- **ui-components-PageLayoutV1** (모듈 1개): ui:components/PageLayoutV1
+- **ui-components-PaginationComponent** (모듈 1개): ui:components/PaginationComponent
+- **ui-components-Visualisations** (모듈 1개): ui:components/Visualisations/Chart
+- **ui-components-common** (모듈 176개): ui:components/common, ui:components/common/AsyncSelect, ui:components/common/AsyncSelectList, ui:components/common/AvatarCarousel, ui:components/common/AvatarCarouselItem, ui:components/common/AvatarComponent
+- **ui-constants** (모듈 1개): ui:constants
+- **ui-context** (모듈 7개): ui:context/AntDConfigProvider, ui:context/AsyncDeleteProvider, ui:context/LimitsProvider, ui:context/LineageProvider, ui:context/TourProvider, ui:context/UntitledUIThemeProvider
+- **ui-contexts** (모듈 1개): ui:contexts
+- **ui-core** (모듈 1개): ui-core:
+- **ui-core-colors** (모듈 1개): ui-core:colors
+- **ui-core-components** (모듈 54개): ui-core:components, ui-core:components/application/accordion, ui-core:components/application/app-navigation, ui-core:components/application/app-navigation/base-components, ui-core:components/application/breadcrumbs, ui-core:components/application/date-picker
+- **ui-core-constants** (모듈 1개): ui-core:constants
+- **ui-core-hooks** (모듈 1개): ui-core:hooks
+- **ui-core-i18n** (모듈 1개): ui-core:i18n
+- **ui-core-locale** (모듈 1개): ui-core:locale
+- **ui-core-stories** (모듈 1개): ui-core:stories
+- **ui-core-types** (모듈 1개): ui-core:types
+- **ui-core-utils** (모듈 1개): ui-core:utils
+- **ui-enums** (모듈 1개): ui:enums
+- **ui-hoc** (모듈 1개): ui:hoc
+- **ui-hooks** (모듈 8개): ui:hooks, ui:hooks/AbortController, ui:hooks/LocationSearch, ui:hooks/currentUserStore, ui:hooks/paging, ui:hooks/popover
+- **ui-interface** (모듈 1개): ui:interface
+- **ui-pages** (모듈 10개): UI 의 페이지 화면 영역 중 제품 투어를 안내하는 TourPage 를 담는다.
+- **ui-rest** (모듈 2개): 서버 REST API 를 부르는 UI 클라이언트 함수와, FQN 으로 엔티티를 조회하는 react-query 키·함수 모음.
+- **ui-services** (모듈 1개): UI 서비스 계층. WorkflowValidationService 가 워크플로를 저장하기 전에 검증하고 테스트한다.
+- **ui-styles** (모듈 1개): UI 스타일 유틸리티. colorPallet.ts 의 generatePalette 가 색상 팔레트를 만든다.
+- **ui-types** (모듈 1개): UI 공통 타입 정의. AuditLogEntry, GraphEdge, Suggestion 인터페이스를 담는다.
+- **ui-utils** (모듈 46개): ui:utils, ui:utils/APICollection, ui:utils/APIEndpoints, ui:utils/Alerts, ui:utils/Assets, ui:utils/Auth/TokenService

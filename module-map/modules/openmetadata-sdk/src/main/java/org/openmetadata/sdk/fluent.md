@@ -1,0 +1,226 @@
+# openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent
+
+엔티티별 fluent API. Tables, Databases, Glossaries, Pipelines, DataContracts, Pages, Apps 등 create, find, list 와 CSV 내보내기 및 가져오기를 제공한다.
+
+## AIApplications.java
+- 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
+- 쓰는 스키마 (3): schema:api/ai/ createAIApplication.json; schema:entity/ai/ aiApplication.json; schema:type/ entityReference.json
+
+## AIGovernancePolicies.java
+- 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
+- 쓰는 스키마 (3): schema:api/ai/ createAIGovernancePolicy.json; schema:entity/ai/ aiGovernancePolicy.json; schema:type/ entityReference.json
+
+## Announcements.java
+- 이 파일이 씀 (3): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/models/ ListParams.java, ListResponse.java
+- 쓰는 스키마 (3): schema:api/feed/ createAnnouncement.json; schema:entity/feed/ announcement.json; schema:type/ entityHistory.json
+
+## Apps.java
+- 이 파일이 씀 (2): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/network/ HttpMethod.java
+- 쓰는 스키마 (3): schema:entity/applications/ app.json, createAppRequest.json; schema:type/ entityReference.json
+
+## Charts.java
+- 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
+- 쓰는 스키마 (2): schema:api/data/ createChart.json; schema:entity/data/ chart.json
+
+## Classifications.java
+- 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
+- 쓰는 스키마 (2): schema:api/classification/ createClassification.json; schema:entity/classification/ classification.json
+
+## Columns.java
+- 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
+- 쓰는 스키마 (2): schema:entity/data/ table.json; schema:type/ tagLabel.json
+
+## Containers.java
+- 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
+- 쓰는 스키마 (3): schema:api/data/ createContainer.json; schema:entity/data/ container.json; schema:type/ entityReference.json
+
+## ContextFiles.java
+- 이 파일이 씀 (3): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/models/ ListParams.java, ListResponse.java
+- 쓰는 스키마 (3): schema:api/data/ createContextFile.json; schema:entity/data/ contextFile.json; schema:type/ entityReference.json
+
+## CustomProperties.java
+- 이 파일이 씀 (3): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/ Glossaries.java, Tables.java
+- 쓰는 스키마 (1): schema:entity/data/ table.json
+
+## DashboardDataModels.java
+- 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
+- 쓰는 스키마 (3): schema:api/data/ createDashboardDataModel.json; schema:entity/data/ dashboardDataModel.json, table.json
+
+## DashboardServices.java
+- 이 파일이 씀 (3): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/builders/ DashboardServiceBuilder.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/request/ DeleteRequest.java
+- 쓰는 스키마 (2): schema:api/services/ createDashboardService.json; schema:entity/services/ dashboardService.json
+
+## Dashboards.java
+- 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
+- 쓰는 스키마 (2): schema:api/data/ createDashboard.json; schema:entity/data/ dashboard.json
+
+## DataContracts.java
+- 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
+- 쓰는 스키마 (8): schema:api/data/ createDataContract.json; schema:entity/data/ dataContract.json, table.json; schema:entity/datacontract/ dataContractResult.json; schema:type/ basic.json, contractExecutionStatus.json, entityReference.json, status.json
+
+## DataProducts.java
+- 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
+- 쓰는 스키마 (2): schema:api/domains/ createDataProduct.json; schema:entity/domains/ dataProduct.json
+
+## DatabaseSchemas.java
+- 이 파일이 씀 (2): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/collections/ DatabaseSchemaCollection.java
+- 쓰는 스키마 (4): schema:api/data/ createDatabaseSchema.json; schema:entity/data/ databaseSchema.json; schema:type/ entityReference.json, tagLabel.json
+
+## DatabaseServices.java
+- 이 파일이 씀 (3): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/builders/ DatabaseServiceBuilder.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/request/ DeleteRequest.java
+- 쓰는 스키마 (7): schema:api/services/ createDatabaseService.json; schema:entity/services/ databaseService.json; schema:entity/services/connections/database/ bigQueryConnection.json, mysqlConnection.json, postgresConnection.json, redshiftConnection.json, snowflakeConnection.json
+
+## Databases.java
+- 이 파일을 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/examples/ PureFluentAPIExample.java
+- 이 파일이 씀 (2): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/collections/ DatabaseCollection.java
+- 쓰는 스키마 (4): schema:api/data/ createDatabase.json; schema:entity/data/ database.json; schema:type/ entityReference.json, tagLabel.json
+
+## Directories.java
+- 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
+- 쓰는 스키마 (3): schema:api/data/ createDirectory.json; schema:entity/data/ directory.json; schema:type/ entityReference.json
+
+## Domains.java
+- 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
+- 쓰는 스키마 (2): schema:api/domains/ createDomain.json; schema:entity/domains/ domain.json
+
+## Files.java
+- 이 파일을 씀 (4): openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/ Glossaries.java, Metrics.java, StoredProcedures.java, Tables.java
+- 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
+- 쓰는 스키마 (4): schema:api/data/ createFile.json; schema:entity/data/ file.json, table.json; schema:type/ entityReference.json
+
+## Folders.java
+- 이 파일이 씀 (3): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/models/ ListParams.java, ListResponse.java
+- 쓰는 스키마 (3): schema:api/data/ createFolder.json; schema:entity/data/ folder.json; schema:type/ entityReference.json
+
+## Glossaries.java
+- 이 파일을 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/ CustomProperties.java
+- 이 파일이 씀 (3): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/ Files.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/collections/ GlossaryCollection.java
+- 쓰는 스키마 (4): schema:api/data/ createGlossary.json; schema:entity/data/ glossary.json; schema:type/ basic.json, csvImportResult.json
+
+## GlossaryRelationTypes.java
+- 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
+- 쓰는 스키마 (1): schema:configuration/ glossaryTermRelationSettings.json
+
+## GlossaryTerms.java
+- 이 파일이 씀 (2): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/collections/ GlossaryTermCollection.java
+- 쓰는 스키마 (3): schema:api/data/ createGlossaryTerm.json; schema:entity/data/ glossaryTerm.json; schema:type/ tagLabel.json
+
+## LLMServices.java
+- 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
+- 쓰는 스키마 (3): schema:api/services/ createLLMService.json; schema:entity/services/ llmService.json; schema:type/ entityReference.json
+
+## LineageAPI.java
+- 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
+
+## McpServers.java
+- 이 파일이 씀 (2): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/models/ ListParams.java
+- 쓰는 스키마 (3): schema:api/ai/ createMcpServer.json; schema:entity/ai/ mcpServer.json; schema:type/ entityReference.json
+
+## MessagingServices.java
+- 이 파일이 씀 (3): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/builders/ MessagingServiceBuilder.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/request/ DeleteRequest.java
+- 쓰는 스키마 (2): schema:api/services/ createMessagingService.json; schema:entity/services/ messagingService.json
+
+## Metrics.java
+- 이 파일이 씀 (2): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/ Files.java
+- 쓰는 스키마 (2): schema:api/data/ createMetric.json; schema:entity/data/ metric.json
+
+## MlModelServices.java
+- 이 파일이 씀 (3): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/builders/ MlModelServiceBuilder.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/request/ DeleteRequest.java
+- 쓰는 스키마 (2): schema:api/services/ createMlModelService.json; schema:entity/services/ mlmodelService.json
+
+## MlModels.java
+- 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
+- 쓰는 스키마 (2): schema:api/data/ createMlModel.json; schema:entity/data/ mlmodel.json
+
+## OpenLineage.java
+- 이 파일이 씀 (4): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions/ OpenMetadataException.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/network/ HttpMethod.java, RequestOptions.java
+
+## Pages.java
+- 이 파일이 씀 (3): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/models/ ListParams.java, ListResponse.java
+- 쓰는 스키마 (5): schema:api/ voteRequest.json; schema:api/data/ createPage.json; schema:entity/data/ page.json; schema:type/ changeEvent.json, entityReference.json
+
+## Personas.java
+- 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
+- 쓰는 스키마 (2): schema:api/teams/ createPersona.json; schema:entity/teams/ persona.json
+
+## PipelineServices.java
+- 이 파일이 씀 (3): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/builders/ PipelineServiceBuilder.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/request/ DeleteRequest.java
+- 쓰는 스키마 (2): schema:api/services/ createPipelineService.json; schema:entity/services/ pipelineService.json
+
+## Pipelines.java
+- 이 파일이 씀 (2): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/models/ ListResponse.java
+- 쓰는 스키마 (2): schema:api/data/ createPipeline.json; schema:entity/data/ pipeline.json
+
+## PromptTemplates.java
+- 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
+- 쓰는 스키마 (3): schema:api/ai/ createPromptTemplate.json; schema:entity/ai/ promptTemplate.json; schema:type/ entityReference.json
+
+## Queries.java
+- 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
+- 쓰는 스키마 (2): schema:api/data/ createQuery.json; schema:entity/data/ query.json
+
+## Roles.java
+- 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
+- 쓰는 스키마 (2): schema:api/teams/ createRole.json; schema:entity/teams/ role.json
+
+## SearchAPI.java
+- 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
+
+## SearchIndexes.java
+- 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
+- 쓰는 스키마 (2): schema:api/data/ createSearchIndex.json; schema:entity/data/ searchIndex.json
+
+## Spreadsheets.java
+- 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
+- 쓰는 스키마 (3): schema:api/data/ createSpreadsheet.json; schema:entity/data/ spreadsheet.json; schema:type/ entityReference.json
+
+## StorageServices.java
+- 이 파일이 씀 (3): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/builders/ StorageServiceBuilder.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/request/ DeleteRequest.java
+- 쓰는 스키마 (2): schema:api/services/ createStorageService.json; schema:entity/services/ storageService.json
+
+## StoredProcedures.java
+- 이 파일이 씀 (2): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/ Files.java
+- 쓰는 스키마 (2): schema:api/data/ createStoredProcedure.json; schema:entity/data/ storedProcedure.json
+
+## Tables.java
+- 이 파일을 씀 (3): openmetadata-sdk/src/main/java/org/openmetadata/sdk/examples/ PureFluentAPIExample.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/ CustomProperties.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/wrappers/ FluentTable.java
+- 이 파일이 씀 (2): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/ Files.java
+- 쓰는 스키마 (5): schema:api/data/ createTable.json; schema:entity/data/ table.json; schema:tests/ customMetric.json; schema:type/ entityReference.json, tagLabel.json
+
+## Tags.java
+- 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
+- 쓰는 스키마 (2): schema:api/classification/ createTag.json; schema:entity/classification/ tag.json
+
+## TaskFormSchemas.java
+- 이 파일이 씀 (3): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/models/ ListParams.java, ListResponse.java
+- 쓰는 스키마 (2): schema:entity/feed/ taskFormSchema.json; schema:type/ entityHistory.json
+
+## Tasks.java
+- 이 파일이 씀 (3): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/models/ ListParams.java, ListResponse.java
+- 쓰는 스키마 (6): schema:api/tasks/ createTask.json, createTaskComment.json, resolveTask.json; schema:entity/tasks/ task.json; schema:type/ dataAccessRequestPayload.json, entityHistory.json
+
+## Teams.java
+- 이 파일을 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/examples/ PureFluentAPIExample.java
+- 이 파일이 씀 (2): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/collections/ TeamCollection.java
+- 쓰는 스키마 (2): schema:api/teams/ createTeam.json; schema:entity/teams/ team.json
+
+## TestCases.java
+- 이 파일이 씀 (3): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/models/ ListParams.java, ListResponse.java
+- 쓰는 스키마 (4): schema:api/tests/ createTestCase.json; schema:entity/data/ table.json; schema:tests/ testCase.json; schema:type/ entityReference.json
+
+## Topics.java
+- 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
+- 쓰는 스키마 (2): schema:api/data/ createTopic.json; schema:entity/data/ topic.json
+
+## Usage.java
+- 이 파일이 씀 (2): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/network/ HttpMethod.java
+- 쓰는 스키마 (2): schema:type/ dailyCount.json, entityUsage.json
+
+## Users.java
+- 이 파일을 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/examples/ PureFluentAPIExample.java
+- 이 파일이 씀 (2): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/collections/ UserCollection.java
+- 쓰는 스키마 (4): schema:api/teams/ createUser.json; schema:auth/ generateToken.json, jwtAuth.json; schema:entity/teams/ user.json
+
+## Worksheets.java
+- 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
+- 쓰는 스키마 (3): schema:api/data/ createWorksheet.json; schema:entity/data/ worksheet.json; schema:type/ entityReference.json

@@ -1,0 +1,11 @@
+# openmetadata-ui/src/main/resources/ui/src/components/KnowledgeCenter/KnowledgePageDetailComponent
+
+(설명 없음)
+
+## KnowledgePageDetailComponent.tsx
+- 이 파일을 씀 (1): ui:pages/ContextCenterPage/ContextCenterArticlesPage/ ContextCenterArticlesPage.tsx
+- 이 파일이 씀 (43): ui:components/ActivityFeed/ActivityFeedProvider/ ActivityFeedProvider.tsx; ui:components/ActivityFeed/ActivityFeedTab/ ActivityFeedTab.component.tsx, ActivityFeedTab.interface.ts; ui:components/ActivityFeed/ActivityThreadPanel/ ActivityThreadPanel.tsx; ui:components/BlockEditor/ BlockEditor.interface.ts, BlockEditor.tsx; ui:components/Customization/GenericProvider/ GenericProvider.tsx; ui:components/Database/TableQueries/ TableQueries.interface.ts; ui:components/Entity/Voting/ voting.interface.ts; ui:components/KnowledgeCenter/KnowledgePageDetailComponent/ KnowledgePageDetailSkeleton.tsx; ui:components/KnowledgeCenter/KnowledgePageDetailRightPanel/ KnowledgePageDetailRightPanel.tsx; ui:components/KnowledgeCenter/TitleComponent/ TitleComponent.tsx; ui:components/common/EntityDescription/EntityAttachmentProvider/ EntityAttachmentProvider.tsx; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolder.tsx; ui:components/common/TabsLabel/ TabsLabel.component.tsx; ui:constants/ Customize.constants.ts, KnowledgeCenter.constant.ts, constants.ts, entity.constants.ts; ui:context/PermissionProvider/ PermissionProvider.interface.ts, PermissionProvider.tsx; ui:enums/ common.enum.ts, entity.enum.ts; ui:hooks/ useApplicationStore.ts, useArticleDraftStore.ts; ui:hooks/currentUserStore/ useCurrentUserStore.ts; ui:hooks/useCustomLocation/ useCustomLocation.ts; ui:interface/ feed.interface.ts, knowledge-center.interface.ts; ui:rest/ feedsAPI.ts, knowledgeCenterAPI.ts; ui:utils/ BlockEditorPureUtils.ts, ContextCenterClassBase.ts, FeedUtilsPure.ts, KnowledgePagePureUtils.ts, KnowledgePageUtils.tsx, PermissionsUtils.ts, TablePureUtils.ts, TagClassBase.ts, TagsPureUtils.ts, ToastUtils.ts, useRequiredParams.ts; ui:utils/i18next/ LocalUtil.tsx
+- 쓰는 스키마 (2): schema:api/feed/ createThread.json; schema:type/ tagLabel.json
+
+## KnowledgePageDetailSkeleton.tsx
+- 이 파일을 씀 (1): ui:components/KnowledgeCenter/KnowledgePageDetailComponent/ KnowledgePageDetailComponent.tsx

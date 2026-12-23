@@ -1,0 +1,8 @@
+# openmetadata-ui/src/main/resources/ui/src/components/KnowledgeCenter/KnowledgePageListRightPanel
+
+(설명 없음)
+
+## KnowledgePageListRightPanel.tsx
+- 이 파일을 씀 (1): ui:components/KnowledgeCenter/KnowledgePageListComponent/ KnowledgePageListComponent.tsx
+- 이 파일이 씀 (18): ui-core:components/base/box/ box.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/foundations/ typography.tsx; ui:components/KnowledgeCenter/BookMarkWidget/ BookMarkWidget.tsx; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolder.tsx; ui:components/common/Loader/ Loader.tsx; ui:components/common/WidgetCard/ WidgetCard.tsx; ui:constants/ char.constants.ts, constants.ts; ui:context/PermissionProvider/ PermissionProvider.interface.ts; ui:enums/ common.enum.ts, entity.enum.ts; ui:hooks/currentUserStore/ useCurrentUserStore.ts; ui:interface/ knowledge-center.interface.ts; ui:rest/ knowledgeCenterAPI.ts, tagAPI.ts; ui:utils/ KnowledgePageUtils.tsx, ToastUtils.ts
+- 쓰는 스키마 (1): schema:entity/classification/ tag.json

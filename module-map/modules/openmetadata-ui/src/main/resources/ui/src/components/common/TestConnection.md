@@ -1,0 +1,13 @@
+# openmetadata-ui/src/main/resources/ui/src/components/common/TestConnection
+
+(설명 없음)
+
+## TestConnection.interface.ts
+- 이 파일을 씀 (1): ui:components/common/TestConnection/ TestConnection.tsx
+- 이 파일이 씀 (2): ui:enums/ service.enum.ts; ui:interface/ service.interface.ts
+- 쓰는 스키마 (1): schema:entity/automations/ workflow.json
+
+## TestConnection.tsx
+- 이 파일을 씀 (3): ui:components/Settings/Services/ServiceConfig/ ConnectionConfigForm.tsx, EmbeddedConnectionConfigForm.tsx; ui:pages/ServiceDetailsPage/ ServiceDetailsPage.tsx
+- 이 파일이 씀 (17): ui-core:components/base/alert/ alert.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui:components/common/Loader/ Loader.tsx; ui:components/common/TestConnection/ TestConnection.interface.ts; ui:components/common/TestConnection/TestConnectionModal/ TestConnectionModal.tsx; ui:constants/ Services.constant.ts, docs.constants.ts; ui:context/AirflowStatusProvider/ AirflowStatusProvider.tsx; ui:hooks/AbortController/ useAbortController.ts; ui:interface/ service.interface.ts; ui:rest/ workflowAPI.ts; ui:utils/ JSONSchemaFormUtils.ts, ServiceConnectionUtils.ts, ServicePureUtils.ts, StringUtils.ts; ui:utils/i18next/ LocalUtil.tsx
+- 쓰는 스키마 (4): schema:api/automations/ createWorkflow.json; schema:entity/automations/ testServiceConnection.json, workflow.json; schema:entity/services/connections/ testConnectionDefinition.json

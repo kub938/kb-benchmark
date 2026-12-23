@@ -1,0 +1,16 @@
+# openmetadata-service/src/main/java/org/openmetadata/service/clients/pipeline
+
+(설명 없음)
+
+## MeteredPipelineServiceClient.java
+- 이 파일을 씀 (1): service:clients/pipeline/ PipelineServiceClientFactory.java
+- 이 파일이 씀 (3): openmetadata-spec/src/main/java/org/openmetadata/schema/ ServiceEntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/sdk/ PipelineServiceClientInterface.java; openmetadata-spec/src/main/java/org/openmetadata/sdk/exception/ PipelineServiceClientException.java
+- 쓰는 스키마 (5): schema:entity/applications/ app.json; schema:entity/applications/marketplace/ appMarketPlaceDefinition.json; schema:entity/automations/ workflow.json; schema:entity/services/ingestionPipelines/ ingestionPipeline.json, pipelineServiceClientResponse.json
+
+## PipelineServiceAPIClientConfig.java
+- 이 파일을 씀 (1): service:resources/system/ ConfigResource.java
+
+## PipelineServiceClientFactory.java
+- 이 파일을 씀 (10): service:events/scheduled/ EventSubscriptionScheduler.java; service:governance/workflows/ WorkflowHandler.java; service:migration/api/ MigrationProcessImpl.java; service:resources/apps/ AppMarketPlaceResource.java, AppResource.java; service:resources/automations/ WorkflowResource.java; service:resources/data/ DataContractResource.java; service:resources/services/ingestionpipelines/ IngestionPipelineResource.java; service:resources/system/ SystemResource.java; service:util/ OpenMetadataOperations.java
+- 이 파일이 씀 (5): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:clients/pipeline/ MeteredPipelineServiceClient.java; openmetadata-spec/src/main/java/org/openmetadata/sdk/ PipelineServiceClientInterface.java; openmetadata-spec/src/main/java/org/openmetadata/sdk/exception/ PipelineServiceClientException.java; openmetadata-spec/src/main/java/org/openmetadata/service/clients/pipeline/ PipelineServiceClient.java
+- 쓰는 스키마 (1): schema:configuration/ pipelineServiceClientConfiguration.json

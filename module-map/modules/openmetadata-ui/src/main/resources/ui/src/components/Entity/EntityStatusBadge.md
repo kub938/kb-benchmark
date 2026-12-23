@@ -1,0 +1,8 @@
+# openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityStatusBadge
+
+(설명 없음)
+
+## EntityStatusBadge.component.tsx
+- 이 파일을 씀 (6): ui:components/ContextCenter/ArticleDetailHeader/ ArticleDetailHeader.component.tsx; ui:components/DataAssets/DataAssetsHeader/ DataAssetsHeader.component.tsx; ui:components/DataProducts/DataProductsDetailsPage/ DataProductsDetailsPage.component.tsx; ui:components/ExploreV1/ExploreSearchCard/ ExploreSearchCard.tsx; ui:components/Glossary/GlossaryHeader/ GlossaryHeader.component.tsx; ui:pages/TagPage/ TagPage.tsx
+- 이 파일이 씀 (2): ui:components/common/StatusBadge/ StatusBadge.component.tsx; ui:utils/ EntityStatusUtils.ts
+- 쓰는 스키마 (1): schema:entity/data/ glossaryTerm.json

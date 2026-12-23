@@ -1,0 +1,12 @@
+# openmetadata-ui/src/main/resources/ui/src/components/DataQuality/IncidentManager/FailedTestCaseSampleData
+
+(설명 없음)
+
+## FailedTestCaseSampleData.component.tsx
+- 이 파일을 씀 (1): ui:components/DataQuality/IncidentManager/TestCaseResultTab/ TestCaseResultTabClassBase.ts
+- 이 파일이 씀 (18): ui-core:/ index.ts; ui-core:components/foundations/ typography.tsx; ui:components/DataQuality/IncidentManager/FailedTestCaseSampleData/ FailedTestCaseSampleData.interface.ts; ui:components/Database/SampleDataTable/ RowData.tsx, SampleData.interface.ts; ui:components/common/DeleteModal/ DeleteModal.tsx; ui:components/common/Loader/ Loader.tsx; ui:components/common/ManageButtonContentItem/ ManageButtonContentItem.component.tsx; ui:context/PermissionProvider/ PermissionProvider.interface.ts, PermissionProvider.tsx; ui:enums/ Axios.enum.ts; ui:pages/IncidentManager/ IncidentManager.interface.ts; ui:rest/ testAPI.ts; ui:utils/ EntityDisplayPureUtils.tsx, EntityPureUtils.ts, ObservabilityRouterClassBase.ts, PermissionsUtils.ts, ToastUtils.ts
+- 쓰는 스키마 (2): schema:entity/policies/ policy.json; schema:tests/ testCase.json
+
+## FailedTestCaseSampleData.interface.ts
+- 이 파일을 씀 (1): ui:components/DataQuality/IncidentManager/FailedTestCaseSampleData/ FailedTestCaseSampleData.component.tsx
+- 쓰는 스키마 (1): schema:tests/ testCase.json

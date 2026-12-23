@@ -1,0 +1,15 @@
+# openmetadata-service/src/main/java/org/openmetadata/service/notifications/template/handlebars
+
+(설명 없음)
+
+## HandlebarsHelper.java
+- 이 파일을 씀 (26): service:notifications/template/handlebars/ HandlebarsNotificationTemplateProcessor.java, HandlebarsProvider.java; service:notifications/template/handlebars/helpers/ AndHelper.java, BuildEntityUrlHelper.java, CamelCaseToTitleHelper.java, EndsWithHelper.java, EqHelper.java, FilterHelper.java, FormatDateHelper.java, GroupEventChangesHelper.java, GtHelper.java, HasFieldInChangesHelper.java, LengthHelper.java, LimitHelper.java, MathHelper.java, NotHelper.java, OrHelper.java, ParseEntityLinkHelper.java, PluckHelper.java, ProcessMentionsHelper.java, RenderTableSampleHelper.java, ResolveDomainHelper.java, SplitHelper.java, StartsWithHelper.java, TextDiffHelper.java, TruncateHelper.java
+
+## HandlebarsNotificationTemplateProcessor.java
+- 이 파일을 씀 (3): service:jdbi3/ NotificationTemplateRepository.java; service:notifications/ HandlebarsNotificationMessageEngine.java; service:notifications/channels/email/ EmailHtmlRenderer.java
+- 이 파일이 씀 (3): service:notifications/template/ NotificationTemplateProcessor.java; service:notifications/template/handlebars/ HandlebarsHelper.java, HandlebarsProvider.java
+- 쓰는 스키마 (2): schema:api/events/ notificationTemplateValidationRequest.json, notificationTemplateValidationResponse.json
+
+## HandlebarsProvider.java
+- 이 파일을 씀 (1): service:notifications/template/handlebars/ HandlebarsNotificationTemplateProcessor.java
+- 이 파일이 씀 (25): service:notifications/template/handlebars/ HandlebarsHelper.java; service:notifications/template/handlebars/helpers/ AndHelper.java, BuildEntityUrlHelper.java, CamelCaseToTitleHelper.java, EndsWithHelper.java, EqHelper.java, FilterHelper.java, FormatDateHelper.java, GroupEventChangesHelper.java, GtHelper.java, HasFieldInChangesHelper.java, LengthHelper.java, LimitHelper.java, MathHelper.java, NotHelper.java, OrHelper.java, ParseEntityLinkHelper.java, PluckHelper.java, ProcessMentionsHelper.java, RenderTableSampleHelper.java, ResolveDomainHelper.java, SplitHelper.java, StartsWithHelper.java, TextDiffHelper.java, TruncateHelper.java

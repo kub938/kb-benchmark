@@ -1,0 +1,7 @@
+# openmetadata-ui/src/main/resources/ui/src/contexts
+
+(설명 없음)
+
+## WorkflowModeContext.tsx
+- 이 파일을 씀 (22): ui:components/WorkflowDefinitions/WorkflowBuilder/ EmptyCanvasMessage.tsx, ModeAwareFormField.tsx, NodeConfigSidebar.tsx, StraightEdge.tsx, WorkflowCanvas.tsx, WorkflowControls.tsx, WorkflowHeader.tsx; ui:components/WorkflowDefinitions/WorkflowBuilder/forms/ CronExpressionBuilder.tsx, DataAssetFiltersSection.tsx, DataAssetFormSection.tsx, DataCompletenessForm.tsx, EventTriggerFilterSection.tsx, FormActionButtons.tsx, MetadataFormSection.tsx, QueryBuilderSection.tsx, SetActionForm.tsx, SinkTaskForm.tsx, TriggerConfigSection.tsx, UserApprovalForm.tsx; ui:components/WorkflowDefinitions/WorkflowBuilder/forms/ConditionBuilder/ ConditionBuilder.tsx; ui:hooks/ useWorkflowActions.ts; ui:pages/WorkflowDefinitions/WorkflowBuilder/ WorkflowBuilder.tsx
+- 이 파일이 씀 (1): ui:hooks/ useWorkflowMode.ts

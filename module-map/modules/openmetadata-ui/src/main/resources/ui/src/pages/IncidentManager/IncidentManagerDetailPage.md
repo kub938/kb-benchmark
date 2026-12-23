@@ -1,0 +1,39 @@
+# openmetadata-ui/src/main/resources/ui/src/pages/IncidentManager/IncidentManagerDetailPage
+
+(설명 없음)
+
+## IncidentManagerDetailPage.constants.ts
+- 이 파일을 씀 (2): ui:pages/IncidentManager/IncidentManagerDetailPage/ IncidentManagerDetailPage.tsx, IncidentManagerDetailPage.utils.ts
+
+## IncidentManagerDetailPage.tsx
+- 이 파일을 씀 (2): ui:components/AppRouter/ AuthenticatedAppRouter.tsx; ui:pages/TestCaseVersionPage/ TestCaseVersionPage.tsx
+- 이 파일이 씀 (30): ui-core:components/base/box/ box.tsx; ui:components/AppRouter/ withActivityFeed.tsx; ui:components/DataAssets/DataAssetsHeader/ StatItem.component.tsx; ui:components/DataQuality/AddDataQualityTest/components/ TestCaseFormDrawer.tsx; ui:components/DataQuality/IncidentManager/IncidentManagerPageHeader/ IncidentManagerPageHeader.component.tsx, TestCaseLastRunBanner.component.tsx, useTestCaseIncidentHeader.ts; ui:components/Entity/EntityVersionTimeLine/ EntityVersionTimeLine.tsx; ui:components/PageLayoutV1/ PageLayoutV1.tsx; ui:components/common/Badge/ Badge.component.tsx; ui:components/common/EntityPageInfos/ManageButton/ ManageButton.tsx; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolder.tsx; ui:components/common/HeaderBreadcrumb/ HeaderBreadcrumb.component.tsx; ui:components/common/Loader/ Loader.tsx; ui:components/common/TitleBreadcrumb/ TitleBreadcrumb.interface.ts; ui:enums/ common.enum.ts, entity.enum.ts, service.enum.ts; ui:hooks/ useClipBoard.ts; ui:hooks/useCustomLocation/ useCustomLocation.ts; ui:pages/IncidentManager/ IncidentManager.interface.ts; ui:pages/IncidentManager/IncidentManagerDetailPage/ IncidentManagerDetailPage.constants.ts, IncidentManagerDetailPage.utils.ts, TestCaseHeaderTitle.component.tsx, TestCaseTabBarExtraContent.component.tsx, useTestCaseDetailPage.tsx; ui:utils/ FeedUtilsPure.ts, Fqn.ts, ObservabilityRouterClassBase.ts, RouterUtils.ts
+
+## IncidentManagerDetailPage.utils.ts
+- 이 파일을 씀 (1): ui:pages/IncidentManager/IncidentManagerDetailPage/ IncidentManagerDetailPage.tsx
+- 이 파일이 씀 (6): ui:pages/IncidentManager/ IncidentManager.interface.ts; ui:pages/IncidentManager/IncidentManagerDetailPage/ IncidentManagerDetailPage.constants.ts, useTestCaseDetailPage.tsx; ui:rest/ ingestionPipelineAPI.ts; ui:utils/ CronUtils.ts, EntityNameUtils.ts
+- 쓰는 스키마 (2): schema:entity/services/ingestionPipelines/ ingestionPipeline.json; schema:tests/ testCase.json
+
+## TestCaseClassBase.ts
+- 이 파일을 씀 (5): ui:components/DataQuality/AddDataQualityTest/components/ TestCaseFormBody.tsx, TestCaseFormDrawer.tsx, transformTestCaseFormData.ts; ui:components/DataQuality/IncidentManager/TestCaseResultTab/ TestCaseResultTab.component.tsx; ui:pages/IncidentManager/IncidentManagerDetailPage/ useTestCaseDetailPage.tsx
+- 이 파일이 씀 (13): ui-core:components/application/form-field/ form-field.types.ts; ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/DataQuality/AddDataQualityTest/ AddDataQualityTest.interface.ts; ui:components/DataQuality/IncidentManager/DimensionalityTab/ DimensionalityTab.tsx; ui:components/DataQuality/IncidentManager/SqlQueryTab/ SqlQueryTab.component.tsx; ui:components/DataQuality/IncidentManager/TestCaseIncidentTab/ TestCaseIncidentTab.component.tsx; ui:components/DataQuality/IncidentManager/TestCaseResultTab/ TestCaseResultTab.component.tsx; ui:components/common/TabsLabel/ TabsLabel.component.tsx, TabsLabel.interface.ts; ui:enums/ entity.enum.ts; ui:pages/IncidentManager/ IncidentManager.interface.ts; ui:utils/DataQuality/ DataQualityPureUtils.ts; ui:utils/i18next/ LocalUtil.tsx
+- 쓰는 스키마 (2): schema:api/tests/ createTestCase.json; schema:tests/ testDefinition.json
+
+## TestCaseHeaderTitle.component.tsx
+- 이 파일을 씀 (1): ui:pages/IncidentManager/IncidentManagerDetailPage/ IncidentManagerDetailPage.tsx
+- 이 파일이 씀 (6): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui-core:components/foundations/ typography.tsx; ui:pages/IncidentManager/IncidentManagerDetailPage/ useTestCaseDetailPage.tsx; ui:utils/ StringUtils.ts
+- 쓰는 스키마 (1): schema:tests/ testCase.json
+
+## TestCaseTabBarExtraContent.component.tsx
+- 이 파일을 씀 (1): ui:pages/IncidentManager/IncidentManagerDetailPage/ IncidentManagerDetailPage.tsx
+- 이 파일이 씀 (2): ui:components/common/IconButtons/ EditIconButton.tsx; ui:pages/IncidentManager/IncidentManagerDetailPage/ useTestCaseDetailPage.tsx
+
+## useTestCase.store.ts
+- 이 파일을 씀 (9): ui:components/DataQuality/IncidentManager/DimensionalityTab/ DimensionalityTab.tsx; ui:components/DataQuality/IncidentManager/IncidentManagerPageHeader/ useTestCaseIncidentHeader.ts; ui:components/DataQuality/IncidentManager/SqlQueryTab/ SqlQueryTab.component.tsx; ui:components/DataQuality/IncidentManager/SqlQueryTab/AddSqlQueryFormModal/ AddSqlQueryFormModal.component.tsx; ui:components/DataQuality/IncidentManager/TestCaseIncidentTab/ TestCaseIncidentTab.component.tsx; ui:components/DataQuality/IncidentManager/TestCaseResultTab/ useTestCaseResultTab.tsx; ui:components/Database/Profiler/TestSummary/ TestSummaryGraph.tsx; ui:pages/IncidentManager/IncidentManagerDetailPage/ useTestCaseDetailPage.tsx; ui:pages/TableDetailsPageV1/ TableDetailsPageV1.tsx
+- 이 파일이 씀 (2): ui:components/Lineage/ Lineage.interface.ts; ui:context/PermissionProvider/ PermissionProvider.interface.ts
+- 쓰는 스키마 (1): schema:tests/ testCase.json
+
+## useTestCaseDetailPage.tsx
+- 이 파일을 씀 (4): ui:pages/IncidentManager/IncidentManagerDetailPage/ IncidentManagerDetailPage.tsx, IncidentManagerDetailPage.utils.ts, TestCaseHeaderTitle.component.tsx, TestCaseTabBarExtraContent.component.tsx
+- 이 파일이 씀 (20): ui:components/Modals/EntityNameModal/ EntityNameModal.interface.ts; ui:components/common/ManageButtonContentItem/ ManageButtonContentItem.component.tsx; ui:constants/ Feeds.constants.ts, entity.constants.ts; ui:context/PermissionProvider/ PermissionProvider.interface.ts, PermissionProvider.tsx; ui:enums/ entity.enum.ts; ui:hooks/ useFqn.ts; ui:hooks/useCustomLocation/ useCustomLocation.ts; ui:interface/ feed.interface.ts; ui:pages/IncidentManager/ IncidentManager.interface.ts; ui:pages/IncidentManager/IncidentManagerDetailPage/ TestCaseClassBase.ts, useTestCase.store.ts; ui:rest/ testAPI.ts; ui:rest/queries/ incidentManagerQuery.ts; ui:utils/ EntityVersionUtilsPure.ts, FeedUtilsPure.ts, ObservabilityRouterClassBase.ts, ToastUtils.ts, useRequiredParams.ts
+- 쓰는 스키마 (2): schema:tests/ testCase.json; schema:type/ entityHistory.json

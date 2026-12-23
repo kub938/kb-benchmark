@@ -1,0 +1,79 @@
+# openmetadata-service/src/main/java/org/openmetadata/service/apps/bundles/searchIndex/distributed
+
+(설명 없음)
+
+## DistributedJobContext.java
+- 이 파일을 씀 (3): service:apps/bundles/searchIndex/distributed/ DistributedJobStatsAggregator.java, DistributedSearchIndexExecutor.java; service:apps/bundles/searchIndex/listeners/ QuartzProgressListener.java
+- 이 파일이 씀 (2): service:apps/bundles/searchIndex/ ReindexingJobContext.java; service:apps/bundles/searchIndex/distributed/ SearchIndexJob.java
+
+## DistributedJobNotifier.java
+- 이 파일을 씀 (4): service:apps/bundles/searchIndex/distributed/ DistributedJobNotifierFactory.java, DistributedJobParticipant.java, DistributedSearchIndexExecutor.java, PollingJobNotifier.java
+
+## DistributedJobNotifierFactory.java
+- 이 파일을 씀 (1): service:apps/bundles/searchIndex/distributed/ DistributedJobParticipant.java
+- 이 파일이 씀 (3): service:apps/bundles/searchIndex/distributed/ DistributedJobNotifier.java, PollingJobNotifier.java; service:jdbi3/ CollectionDAO.java
+
+## DistributedJobParticipant.java
+- 이 파일을 씀 (1): service:/ OpenMetadataApplication.java
+- 이 파일이 씀 (21): service:/ Entity.java; service:apps/bundles/searchIndex/ BulkSink.java, IndexingFailureRecorder.java; service:apps/bundles/searchIndex/distributed/ DistributedJobNotifier.java, DistributedJobNotifierFactory.java, DistributedJobStatsAggregator.java, DistributedSearchIndexCoordinator.java, DistributedSearchIndexExecutor.java, IndexJobStatus.java, OrphanJobMonitor.java, PartitionStatus.java, PartitionWorker.java, PollingJobNotifier.java, SearchIndexJob.java, SearchIndexPartition.java; service:jdbi3/ AppRepository.java, CollectionDAO.java; service:search/ ReindexContext.java, SearchClusterMetrics.java, SearchRepository.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 쓰는 스키마 (2): schema:entity/applications/ app.json, appRunRecord.json
+
+## DistributedJobStatsAggregator.java
+- 이 파일을 씀 (2): service:apps/bundles/searchIndex/distributed/ DistributedJobParticipant.java, DistributedSearchIndexExecutor.java
+- 이 파일이 씀 (12): service:/ Entity.java; service:apps/bundles/searchIndex/ BulkSink.java, ReindexingJobContext.java, ReindexingProgressListener.java; service:apps/bundles/searchIndex/distributed/ DistributedJobContext.java, DistributedSearchIndexCoordinator.java, IndexJobStatus.java, SearchIndexJob.java; service:apps/scheduler/ OmAppJobListener.java; service:jdbi3/ CollectionDAO.java; service:socket/ WebSocketManager.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 쓰는 스키마 (4): schema:entity/applications/ app.json, appExtension.json, appRunRecord.json; schema:system/ eventPublisherJob.json
+
+## DistributedSearchIndexCoordinator.java
+- 이 파일을 씀 (6): service:apps/bundles/searchIndex/ SearchIndexApp.java; service:apps/bundles/searchIndex/distributed/ DistributedJobParticipant.java, DistributedJobStatsAggregator.java, DistributedSearchIndexExecutor.java, JobRecoveryManager.java, PartitionWorker.java
+- 이 파일이 씀 (15): service:/ Entity.java; service:apps/bundles/searchIndex/ ReindexingConfiguration.java, SearchIndexEntityTypes.java; service:apps/bundles/searchIndex/distributed/ EntityCompletionTracker.java, IndexJobStatus.java, PartitionCalculator.java, PartitionStatus.java, SearchIndexJob.java, SearchIndexPartition.java, ServerIdentityResolver.java; service:jdbi3/ CollectionDAO.java, EntityRepository.java, ListFilter.java; service:util/ RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 쓰는 스키마 (1): schema:system/ eventPublisherJob.json
+
+## DistributedSearchIndexExecutor.java
+- 이 파일을 씀 (2): service:apps/bundles/searchIndex/ DistributedIndexingStrategy.java; service:apps/bundles/searchIndex/distributed/ DistributedJobParticipant.java
+- 이 파일이 씀 (30): service:/ Entity.java; service:apps/bundles/searchIndex/ BulkSink.java, CompositeProgressListener.java, ElasticSearchBulkSink.java, EntityReindexContextMapper.java, IndexingFailureRecorder.java, OpenSearchBulkSink.java, ReindexingConfiguration.java, ReindexingJobContext.java, ReindexingMetrics.java, ReindexingProgressListener.java; service:apps/bundles/searchIndex/distributed/ DistributedJobContext.java, DistributedJobNotifier.java, DistributedJobStatsAggregator.java, DistributedSearchIndexCoordinator.java, EntityCompletionTracker.java, IndexJobStatus.java, JobRecoveryManager.java, PartitionCalculator.java, PartitionStatus.java, PartitionWorker.java, SearchIndexJob.java, SearchIndexPartition.java, ServerIdentityResolver.java; service:jdbi3/ CollectionDAO.java, EntityRepository.java; service:search/ DefaultRecreateHandler.java, EntityReindexContext.java, RecreateIndexHandler.java, ReindexContext.java
+- 쓰는 스키마 (1): schema:system/ eventPublisherJob.json
+
+## EntityCompletionTracker.java
+- 이 파일을 씀 (2): service:apps/bundles/searchIndex/distributed/ DistributedSearchIndexCoordinator.java, DistributedSearchIndexExecutor.java
+- 이 파일이 씀 (2): service:apps/bundles/searchIndex/distributed/ PartitionStatus.java, SearchIndexPartition.java
+
+## IndexJobStatus.java
+- 이 파일을 씀 (11): service:apps/bundles/rdf/distributed/ DistributedRdfIndexCoordinator.java, DistributedRdfIndexExecutor.java, RdfDistributedJobParticipant.java, RdfIndexJob.java; service:apps/bundles/searchIndex/ SearchIndexApp.java; service:apps/bundles/searchIndex/distributed/ DistributedJobParticipant.java, DistributedJobStatsAggregator.java, DistributedSearchIndexCoordinator.java, DistributedSearchIndexExecutor.java, JobRecoveryManager.java, SearchIndexJob.java
+
+## JobRecoveryManager.java
+- 이 파일을 씀 (2): service:apps/bundles/searchIndex/distributed/ DistributedSearchIndexExecutor.java, OrphanJobMonitor.java
+- 이 파일이 씀 (8): service:apps/bundles/searchIndex/distributed/ DistributedSearchIndexCoordinator.java, IndexJobStatus.java, PartitionCalculator.java, PartitionStatus.java, SearchIndexJob.java, SearchIndexPartition.java, ServerIdentityResolver.java; service:jdbi3/ CollectionDAO.java
+
+## OrphanJobMonitor.java
+- 이 파일을 씀 (1): service:apps/bundles/searchIndex/distributed/ DistributedJobParticipant.java
+- 이 파일이 씀 (2): service:apps/bundles/searchIndex/distributed/ JobRecoveryManager.java; service:jdbi3/ CollectionDAO.java
+
+## PartitionCalculator.java
+- 이 파일을 씀 (3): service:apps/bundles/searchIndex/distributed/ DistributedSearchIndexCoordinator.java, DistributedSearchIndexExecutor.java, JobRecoveryManager.java
+- 이 파일이 씀 (10): service:/ Entity.java; service:apps/bundles/searchIndex/ EntityPriority.java, ReindexingConfiguration.java, SearchIndexEntityTypes.java; service:apps/bundles/searchIndex/distributed/ PartitionStatus.java, SearchIndexPartition.java; service:jdbi3/ EntityRepository.java, EntityTimeSeriesRepository.java, ListFilter.java; service:util/ FullyQualifiedName.java
+- 쓰는 스키마 (1): schema:type/ include.json
+
+## PartitionStatus.java
+- 이 파일을 씀 (12): service:apps/bundles/rdf/distributed/ DistributedRdfIndexCoordinator.java, RdfEntityCompletionTracker.java, RdfIndexPartition.java, RdfPartitionCalculator.java; service:apps/bundles/searchIndex/distributed/ DistributedJobParticipant.java, DistributedSearchIndexCoordinator.java, DistributedSearchIndexExecutor.java, EntityCompletionTracker.java, JobRecoveryManager.java, PartitionCalculator.java, PartitionWorker.java, SearchIndexPartition.java
+
+## PartitionWorker.java
+- 이 파일을 씀 (2): service:apps/bundles/searchIndex/distributed/ DistributedJobParticipant.java, DistributedSearchIndexExecutor.java
+- 이 파일이 씀 (24): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:apps/bundles/searchIndex/ BulkSink.java, HeapBackpressure.java, IndexingFailureRecorder.java, ReindexingConfiguration.java, SearchIndexEntityTypes.java; service:apps/bundles/searchIndex/distributed/ DistributedSearchIndexCoordinator.java, PartitionStatus.java, SearchIndexPartition.java, ServerIdentityResolver.java; service:apps/bundles/searchIndex/stats/ StageStatsTracker.java; service:cache/ EntityCacheBypass.java; service:exception/ SearchIndexException.java; service:jdbi3/ EntityRepository.java, ListFilter.java; service:search/ ReindexContext.java; service:util/ RestUtil.java; service:workflows/searchIndex/ PaginatedEntitiesSource.java, PaginatedEntityTimeSeriesSource.java, ReindexingUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java, EntityTimeSeriesInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
+- 쓰는 스키마 (1): schema:system/ entityError.json
+
+## PollingJobNotifier.java
+- 이 파일을 씀 (2): service:apps/bundles/searchIndex/distributed/ DistributedJobNotifierFactory.java, DistributedJobParticipant.java
+- 이 파일이 씀 (2): service:apps/bundles/searchIndex/distributed/ DistributedJobNotifier.java; service:jdbi3/ CollectionDAO.java
+
+## SearchIndexJob.java
+- 이 파일을 씀 (9): service:apps/bundles/searchIndex/ DistributedIndexingStrategy.java, DistributedReindexFinalizer.java, DistributedReindexStatsMapper.java; service:apps/bundles/searchIndex/distributed/ DistributedJobContext.java, DistributedJobParticipant.java, DistributedJobStatsAggregator.java, DistributedSearchIndexCoordinator.java, DistributedSearchIndexExecutor.java, JobRecoveryManager.java
+- 이 파일이 씀 (1): service:apps/bundles/searchIndex/distributed/ IndexJobStatus.java
+- 쓰는 스키마 (1): schema:system/ eventPublisherJob.json
+
+## SearchIndexPartition.java
+- 이 파일을 씀 (7): service:apps/bundles/searchIndex/distributed/ DistributedJobParticipant.java, DistributedSearchIndexCoordinator.java, DistributedSearchIndexExecutor.java, EntityCompletionTracker.java, JobRecoveryManager.java, PartitionCalculator.java, PartitionWorker.java
+- 이 파일이 씀 (1): service:apps/bundles/searchIndex/distributed/ PartitionStatus.java
+
+## ServerIdentityResolver.java
+- 이 파일을 씀 (11): service:/ OpenMetadataApplication.java; service:apps/bundles/insights/ DataInsightsApp.java; service:apps/bundles/rdf/distributed/ DistributedRdfIndexCoordinator.java, DistributedRdfIndexExecutor.java, RdfDistributedJobParticipant.java; service:apps/bundles/searchIndex/distributed/ DistributedSearchIndexCoordinator.java, DistributedSearchIndexExecutor.java, JobRecoveryManager.java, PartitionWorker.java; service:apps/scheduler/ OmAppJobListener.java; service:resources/ai/ AuditPackGenerator.java
+- 이 파일이 씀 (1): service:apps/scheduler/ AppScheduler.java

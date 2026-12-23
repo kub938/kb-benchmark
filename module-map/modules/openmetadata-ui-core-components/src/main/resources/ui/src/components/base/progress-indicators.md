@@ -1,0 +1,14 @@
+# openmetadata-ui-core-components/src/main/resources/ui/src/components/base/progress-indicators
+
+(설명 없음)
+
+## progress-circles.tsx
+- 이 파일을 씀 (1): ui-core:components/ index.ts
+- 이 파일이 씀 (1): ui-core:utils/ cx.ts
+
+## progress-indicators.tsx
+- 이 파일을 씀 (8): ui-core:components/ index.ts; ui-core:components/application/file-upload/ file-upload.tsx; ui-core:stories/ ProgressIndicators.stories.tsx; ui:components/Entity/EntityExportModalProvider/ EntityExportModal.component.tsx; ui:components/ServiceAgents/components/ DeploymentSummaryCard.component.tsx; ui:components/ServiceAgents/components/shared/ ProgressBar.component.tsx; ui:components/common/TestConnection/TestConnectionModal/ TestConnectionModal.tsx; ui:pages/EntityImport/BulkEntityImportPage/ BulkEntityImportPage.tsx
+- 이 파일이 씀 (1): ui-core:utils/ cx.ts
+
+## simple-circle.tsx
+- 이 파일을 씀 (1): ui-core:components/ index.ts

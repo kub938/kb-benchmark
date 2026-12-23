@@ -1,0 +1,7 @@
+# openmetadata-ui-core-components/src/main/resources/ui/src/components/foundations/featured-icon
+
+(설명 없음)
+
+## featured-icon.tsx
+- 이 파일을 씀 (20): ui-core:components/ index.ts; ui-core:components/application/file-upload/ file-upload.tsx; ui-core:components/application/page-header/ page-header.tsx; ui-core:components/application/progress-steps/ progress-steps.tsx; ui-core:components/base/alert/ alert.tsx; ui-core:stories/ FeaturedIcon.stories.tsx, Modal.stories.tsx; ui:components/ContextCenter/ContextKnowledgePillarCard/ ContextKnowledgePillarCard.component.tsx; ui:components/ContextCenter/ContextSimplePillarCard/ ContextSimplePillarCard.component.tsx; ui:components/DataAssets/AssetHealthWidget/ AssetHealthRowItem.component.tsx; ui:components/DataQuality/IncidentManager/IncidentManagerPageHeader/ LastRunBannerLayout.component.tsx; ui:components/Settings/Persona/PersonaAIContext/ PersonaAIContext.component.tsx; ui:components/Settings/Services/ServiceConfig/ FilterSectionCard.tsx; ui:components/common/DeleteModal/ DeleteModal.tsx; ui:components/common/DeleteWidget/ DeleteEntityModal.tsx; ui:components/common/EntityDetailHeader/ EntityDetailHeader.component.tsx; ui:components/common/NavigationGuardModal/ NavigationGuardModal.tsx; ui:components/common/atoms/drawer/ AiFormModal.tsx; ui:components/common/atoms/navigation/ usePageHeader.tsx; ui:pages/Persona/PersonaDetailsPage/ PersonaDetailsPage.tsx
+- 이 파일이 씀 (2): ui-core:utils/ cx.ts, is-react-component.ts

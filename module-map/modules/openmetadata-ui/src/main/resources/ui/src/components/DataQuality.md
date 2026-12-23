@@ -1,0 +1,8 @@
+# openmetadata-ui/src/main/resources/ui/src/components/DataQuality
+
+(설명 없음)
+
+## DataQuality.interface.ts
+- 이 파일을 씀 (17): ui:components/DataQuality/ChartWidgets/DataAssetsCoveragePieChartWidget/ DataAssetsCoveragePieChartWidget.component.tsx; ui:components/DataQuality/ChartWidgets/DataStatisticWidget/ DataStatisticWidget.component.tsx; ui:components/DataQuality/ChartWidgets/EntityHealthStatusPieChartWidget/ EntityHealthStatusPieChartWidget.component.tsx; ui:components/DataQuality/ChartWidgets/IncidentTimeChartWidget/ IncidentTimeChartWidget.component.tsx; ui:components/DataQuality/ChartWidgets/IncidentTypeAreaChartWidget/ IncidentTypeAreaChartWidget.component.tsx; ui:components/DataQuality/ChartWidgets/StatusByDimensionCardWidget/ StatusByDimensionCardWidget.component.tsx; ui:components/DataQuality/ChartWidgets/TestCaseStatusAreaChartWidget/ TestCaseStatusAreaChartWidget.component.tsx; ui:components/DataQuality/ChartWidgets/TestCaseStatusPieChartWidget/ TestCaseStatusPieChartWidget.component.tsx; ui:components/DataQuality/DataQualityDashboard/ DqDashboardSectionContent.component.tsx; ui:components/DataQuality/TestCases/ TestCases.component.tsx, useTestCaseFilters.ts, useTestCaseList.ts; ui:components/DataQuality/TestSuite/TestSuiteList/ useTestSuiteFilters.ts; ui:constants/ profiler.constant.ts; ui:pages/DataQuality/ DataQualityProvider.tsx; ui:rest/ dataQualityDashboardAPI.ts; ui:utils/DataQuality/ DataQualityPureUtils.ts
+- 이 파일이 씀 (3): ui:components/Visualisations/Chart/ Chart.interface.ts; ui:enums/ TestSuite.enum.ts; ui:pages/DataQuality/ DataQualityPage.interface.ts
+- 쓰는 스키마 (3): schema:tests/ testCase.json, testCaseResolutionStatus.json, testDefinition.json

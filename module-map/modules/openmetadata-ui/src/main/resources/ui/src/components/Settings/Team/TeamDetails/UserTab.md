@@ -1,0 +1,13 @@
+# openmetadata-ui/src/main/resources/ui/src/components/Settings/Team/TeamDetails/UserTab
+
+(설명 없음)
+
+## UserTab.component.tsx
+- 이 파일을 씀 (1): ui:components/Settings/Team/TeamDetails/ TeamDetailsV1.tsx
+- 이 파일이 씀 (26): ui:components/Entity/EntityExportModalProvider/ EntityExportModalProvider.component.tsx; ui:components/Settings/Team/TeamDetails/UserTab/ UserTab.interface.ts; ui:components/common/EntityPageInfos/ManageButton/ ManageButton.tsx; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolder.tsx, FilterTablePlaceHolder.tsx; ui:components/common/ManageButtonContentItem/ ManageButtonContentItem.component.tsx; ui:components/common/NextPrevious/ NextPrevious.interface.ts; ui:components/common/Table/ Table.tsx; ui:components/common/UserSelectableList/ UserSelectableList.component.tsx; ui:constants/ Export.constants.ts, GlobalSettings.constants.ts, constants.ts; ui:enums/ common.enum.ts, entity.enum.ts, search.enum.ts; ui:hooks/paging/ usePaging.ts; ui:pages/TeamsPage/ImportTeamsPage/ ImportTeamsPage.interface.ts; ui:rest/ searchAPI.ts, teamsAPI.ts, userAPI.ts; ui:utils/ APIUtils.ts, EntityNameUtils.ts, EntityReferenceUtils.ts, RouterUtils.ts, SearchPureUtils.ts, Users.util.tsx
+- 쓰는 스키마 (4): schema:entity/ type.json; schema:entity/teams/ team.json, user.json; schema:type/ paging.json
+
+## UserTab.interface.ts
+- 이 파일을 씀 (1): ui:components/Settings/Team/TeamDetails/UserTab/ UserTab.component.tsx
+- 이 파일이 씀 (1): ui:context/PermissionProvider/ PermissionProvider.interface.ts
+- 쓰는 스키마 (2): schema:entity/teams/ team.json; schema:type/ entityReference.json

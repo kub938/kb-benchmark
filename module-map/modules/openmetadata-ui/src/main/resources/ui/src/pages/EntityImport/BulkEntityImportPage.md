@@ -1,0 +1,12 @@
+# openmetadata-ui/src/main/resources/ui/src/pages/EntityImport/BulkEntityImportPage
+
+(설명 없음)
+
+## BulkEntityImportPage.interface.ts
+- 이 파일을 씀 (8): ui:components/BulkEditEntity/ BulkEditEntity.interface.ts; ui:components/common/EntityImport/ EntityImport.component.tsx, EntityImport.interface.ts; ui:pages/EntityImport/BulkEntityImportPage/ BulkEntityImportPage.tsx; ui:pages/MetricsPage/MetricListPage/ MetricListPage.tsx; ui:rest/ importExportAPI.ts, teamsAPI.ts, testAPI.ts
+- 쓰는 스키마 (2): schema:entity/data/ metric.json; schema:type/ csvImportResult.json
+
+## BulkEntityImportPage.tsx
+- 이 파일을 씀 (1): ui:components/AppRouter/ EntityImportRouter.tsx
+- 이 파일이 씀 (42): ui-core:components/application/modals/ modal.tsx; ui-core:components/base/alert/ alert.tsx; ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/progress-indicators/ progress-indicators.tsx; ui-core:components/foundations/ typography.tsx; ui:components/BulkEditEntity/ BulkEditEntity.component.tsx; ui:components/DataAssets/DataAssetsHeader/ DataAssetsHeader.interface.ts; ui:components/Database/Profiler/ProfilerDashboard/ profilerDashboard.interface.ts; ui:components/PageLayoutV1/ PageLayoutV1.tsx; ui:components/UploadFile/ UploadFile.tsx; ui:components/common/Banner/ Banner.tsx; ui:components/common/DataGrid/ LazyDataGrid.tsx; ui:components/common/EntityImport/CsvJobsTray/ CsvJobsTray.constants.ts; ui:components/common/EntityImport/CsvWorkflowHeader/ CsvWorkflowHeader.component.tsx; ui:components/common/EntityImport/ImportStatus/ ImportStatus.component.tsx; ui:components/common/EntityImport/OperationCell/ OperationCell.component.tsx; ui:components/common/TitleBreadcrumb/ TitleBreadcrumb.interface.ts; ui:constants/ BulkImport.constant.ts, char.constants.ts, constants.ts; ui:context/WebSocketProvider/ WebSocketProvider.tsx; ui:enums/ entity.enum.ts; ui:hooks/ useEntityRules.ts, useFqn.ts, useGridEditController.ts; ui:pages/DataQuality/ DataQualityPage.interface.ts; ui:pages/EntityImport/BulkEntityImportPage/ BulkEntityImportPage.interface.ts; ui:rest/ csvAPI.ts; ui:utils/ EntityUtilClassBase.ts, ObservabilityRouterClassBase.ts, RouterUtils.ts, ToastUtils.ts, useRequiredParams.ts; ui:utils/CSV/ CSV.utils.tsx, CSVPureUtils.ts, CSVUtilsClassBase.tsx, EntityBulkEditConfigClassBase.ts; ui:utils/EntityBulkEdit/ EntityBulkEditUtils.tsx; ui:utils/EntityImport/ EntityImportUtils.ts; ui:utils/Export/ ExportUtils.ts
+- 쓰는 스키마 (1): schema:type/ csvImportResult.json

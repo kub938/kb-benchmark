@@ -1,0 +1,30 @@
+# openmetadata-service/src/main/java/org/openmetadata/service/resources/tags
+
+(설명 없음)
+
+## ClassificationMapper.java
+- 이 파일을 씀 (3): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ CreateClassificationTool.java; service:resources/tags/ ClassificationResource.java, TagResource.java
+- 이 파일이 씀 (1): service:mapper/ EntityMapper.java
+- 쓰는 스키마 (2): schema:api/classification/ createClassification.json; schema:entity/classification/ classification.json
+
+## ClassificationResource.java
+- 이 파일을 씀 (1): service:jdbi3/ ClassificationRepository.java
+- 이 파일이 씀 (10): service:/ Entity.java; service:jdbi3/ ClassificationRepository.java, ListFilter.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/tags/ ClassificationMapper.java, TagResource.java; service:security/ Authorizer.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
+- 쓰는 스키마 (6): schema:api/classification/ createClassification.json; schema:api/data/ restoreEntity.json; schema:entity/classification/ classification.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:type/ entityHistory.json, include.json
+- API (1): ui:rest/ tagAPI.ts
+
+## TagLabelUtil.java
+- 이 파일을 씀 (20): openmetadata-service/src/main/java/org/openmetadata/csv/ EntityCsv.java; service:/ Entity.java; service:jdbi3/ APIEndpointRepository.java, CollectionDAO.java, ColumnRepository.java, ContainerRepository.java, DashboardDataModelRepository.java, EntityRepository.java, GlossaryTermRepository.java, MlModelRepository.java, PipelineRepository.java, SearchIndexRepository.java, TableRepository.java, TagRepository.java, TestCaseRepository.java, TopicRepository.java; service:resources/feeds/ SuggestionMapper.java; service:security/policyevaluator/ CreateResourceContext.java; service:util/ EntityFieldUtils.java, LineageUtil.java
+- 이 파일이 씀 (6): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:exception/ CatalogExceptionMessage.java; service:jdbi3/ CollectionDAO.java; service:util/ EntityUtil.java, FullyQualifiedName.java
+- 쓰는 스키마 (6): schema:entity/classification/ classification.json, tag.json; schema:entity/data/ glossary.json, glossaryTerm.json; schema:type/ include.json, tagLabel.json
+
+## TagMapper.java
+- 이 파일을 씀 (2): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ CreateTagTool.java; service:resources/tags/ TagResource.java
+- 이 파일이 씀 (3): service:/ Entity.java; service:mapper/ EntityMapper.java; service:util/ EntityUtil.java
+- 쓰는 스키마 (2): schema:api/classification/ createTag.json; schema:entity/classification/ tag.json
+
+## TagResource.java
+- 이 파일을 씀 (2): service:jdbi3/ TagRepository.java; service:resources/tags/ ClassificationResource.java
+- 이 파일이 씀 (18): service:/ Entity.java, OpenMetadataApplicationConfig.java; service:jdbi3/ ClassificationRepository.java, EntityRepository.java, ListFilter.java, RecognizerFeedbackRepository.java, TagRepository.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/tags/ ClassificationMapper.java, TagMapper.java; service:security/ Authorizer.java; service:security/policyevaluator/ OperationContext.java, ResourceContextInterface.java; service:seeding/ SeedDataGate.java; service:util/ EntityUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
+- 쓰는 스키마 (13): schema:api/ addTagToAssetsRequest.json; schema:api/classification/ createTag.json, loadTags.json; schema:api/data/ restoreEntity.json; schema:entity/classification/ classification.json, tag.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:type/ bulkOperationResult.json, changeEvent.json, entityHistory.json, include.json, recognizer.json, recognizerFeedback.json
+- API (1): ui:rest/ tagAPI.ts

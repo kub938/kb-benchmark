@@ -1,0 +1,8 @@
+# openmetadata-mcp/src/main/java/org/openmetadata/mcp/server/auth/provider
+
+UserSSOOAuthProvider. 사용자 SSO 와 Basic 인증을 지원하는 MCP OAuth 제공자로, 클라이언트 등록, authorize, 대기 중 인가 요청 처리를 맡는다.
+
+## UserSSOOAuthProvider.java
+- 이 파일을 씀 (2): openmetadata-mcp/src/main/java/org/openmetadata/mcp/server/auth/handlers/ BasicAuthLoginServlet.java, McpCallbackServlet.java
+- 이 파일이 씀 (26): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/auth/ AccessToken.java, AuthorizationCode.java, AuthorizationParams.java, OAuthAuthorizationServerProvider.java, OAuthClientInformation.java, OAuthToken.java, RefreshToken.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/auth/exception/ AuthorizeException.java, RegistrationException.java, TokenException.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/server/auth/handlers/ RevocationHandler.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/server/auth/repository/ McpPendingAuthRequestRepository.java, OAuthAuthorizationCodeRepository.java, OAuthClientRepository.java, OAuthTokenRepository.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/server/auth/util/ UriUtils.java; service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:jdbi3/oauth/ OAuthRecords.java; service:security/ AuthenticationCodeFlowHandler.java; service:security/auth/ AuthenticatorHandler.java, SamlAuthServletHandler.java, SecurityConfigurationManager.java; service:security/jwt/ JWTTokenGenerator.java; service:util/ UserUtil.java
+- 쓰는 스키마 (5): schema:auth/ jwtAuth.json, serviceTokenEnum.json; schema:entity/services/connections/metadata/ openMetadataConnection.json; schema:entity/teams/ user.json; schema:type/ include.json

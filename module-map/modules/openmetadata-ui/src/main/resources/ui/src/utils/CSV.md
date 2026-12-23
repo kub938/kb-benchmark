@@ -1,0 +1,28 @@
+# openmetadata-ui/src/main/resources/ui/src/utils/CSV
+
+(설명 없음)
+
+## CSV.utils.tsx
+- 이 파일을 씀 (4): ui:components/Entity/EntityVersionTimeLine/BulkImportVersionSummary/ BulkImportVersionSummary.component.tsx; ui:pages/EntityImport/BulkEntityImportPage/ BulkEntityImportPage.tsx; ui:utils/CSV/ CSVUtilsClassBase.tsx, MetricBulkEditListing.ts
+- 이 파일이 씀 (11): ui-core:components/base/tooltip/ tooltip.tsx; ui:components/common/EntityImport/CsvCellPreview/ CsvCellPreview.component.tsx; ui:components/common/EntityImport/OperationCell/ OperationCell.interface.ts; ui:components/common/RichTextEditor/ RichTextEditorPreviewerV1.tsx; ui:constants/ char.constants.ts; ui:enums/ entity.enum.ts; ui:rest/ csvAPI.ts; ui:utils/CSV/ CSVPureUtils.ts, CSVUtilsClassBase.tsx, EntityBulkEditConfigClassBase.ts; ui:utils/i18next/ LocalUtil.tsx
+- 쓰는 스키마 (3): schema:entity/ type.json; schema:entity/data/ metric.json; schema:type/ csvImportResult.json
+
+## CSVPureUtils.ts
+- 이 파일을 씀 (8): ui:components/Entity/EntityVersionTimeLine/BulkImportVersionSummary/ BulkImportVersionSummary.component.tsx; ui:components/Modals/ModalWithCustomProperty/ ModalWithCustomPropertyEditor.component.tsx; ui:components/SettingsSso/SSOConfigurationForm/ SsoConfigurationFormArrayFieldTemplate.tsx; ui:components/common/Form/JSONSchema/JSONSchemaTemplate/ WorkflowArrayFieldTemplate.tsx; ui:components/common/FormBuilderV1/fields/ CoreArrayField.tsx; ui:pages/EntityImport/BulkEntityImportPage/ BulkEntityImportPage.tsx; ui:utils/CSV/ CSV.utils.tsx, CSVUtilsClassBase.tsx
+- 이 파일이 씀 (6): ui:components/Modals/ModalWithCustomProperty/ ModalWithMarkdownEditor.interface.ts; ui:components/common/CustomPropertyTable/ CustomPropertyTable.interface.ts; ui:constants/ CustomProperty.constants.ts, regex.constants.ts; ui:enums/ entity.enum.ts; ui:utils/ StringUtils.ts
+- 쓰는 스키마 (1): schema:entity/ type.json
+
+## CSVUtilsClassBase.tsx
+- 이 파일을 씀 (2): ui:pages/EntityImport/BulkEntityImportPage/ BulkEntityImportPage.tsx; ui:utils/CSV/ CSV.utils.tsx
+- 이 파일이 씀 (42): ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/Certification/ Certification.component.tsx; ui:components/DataAssets/DataAssetAsyncSelectList/ DataAssetAsyncSelectList.interface.ts, DataAssetAsyncSelectList.tsx; ui:components/Modals/ModalWithCustomProperty/ ModalWithCustomPropertyEditor.component.tsx, ModalWithMarkdownEditor.interface.ts; ui:components/Modals/ModalWithMarkdownEditor/ ModalWithMarkdownEditor.tsx; ui:components/Modals/SchemaModal/ SchemaModal.tsx; ui:components/common/AsyncSelectList/ TreeAsyncSelectList.tsx; ui:components/common/DataGrid/ LazyDataGrid.tsx; ui:components/common/DomainSelectableList/ DomainSelectableList.component.tsx; ui:components/common/EntityImport/CsvCellPreview/ CsvCellPreview.component.tsx; ui:components/common/EntityImport/ExpressionCodeCell/ ExpressionCodeCell.component.tsx; ui:components/common/FocusTrap/ FocusTrapWithContainer.tsx; ui:components/common/InlineEdit/ InlineEdit.component.tsx; ui:components/common/KeyDownStopPropagationWrapper/ KeyDownStopPropagationWrapper.tsx; ui:components/common/TierCard/ TierCard.tsx; ui:components/common/UserTeamSelectableList/ UserTeamSelectableList.component.tsx; ui:components/common/ValueRendererOnEditCell/ ValueRendererOnEditCell.tsx; ui:constants/ BulkImport.constant.ts, constants.ts; ui:enums/ codemirror.enum.ts, entity.enum.ts, search.enum.ts; ui:pages/TasksPage/shared/ TagSuggestion.tsx; ui:rest/ dataProductAPI.ts, domainAPI.ts, glossaryAPI.ts, metadataTypeAPI.ts, metricsAPI.ts, searchAPI.ts, tagAPI.ts; ui:utils/ APIUtils.ts, CustomProperty.utils.ts, EntityNameUtils.ts, Fqn.ts, SearchPureUtils.ts, StringUtils.ts; ui:utils/CSV/ CSV.utils.tsx, CSVPureUtils.ts, EntityBulkEditConfigClassBase.ts; ui:utils/i18next/ LocalUtil.tsx
+- 쓰는 스키마 (4): schema:entity/ type.json; schema:entity/classification/ tag.json; schema:entity/data/ metric.json; schema:type/ tagLabel.json
+
+## EntityBulkEditConfigClassBase.ts
+- 이 파일을 씀 (5): ui:components/BulkEditEntity/ BulkEditEntity.component.tsx; ui:pages/EntityImport/BulkEntityImportPage/ BulkEntityImportPage.tsx; ui:utils/CSV/ CSV.utils.tsx, CSVUtilsClassBase.tsx, MetricBulkEditListing.ts
+- 이 파일이 씀 (3): ui:enums/ entity.enum.ts; ui:rest/ csvAPI.ts; ui:utils/CSV/ MetricBulkEditListing.ts
+- 쓰는 스키마 (1): schema:entity/data/ metric.json
+
+## MetricBulkEditListing.ts
+- 이 파일을 씀 (1): ui:utils/CSV/ EntityBulkEditConfigClassBase.ts
+- 이 파일이 씀 (3): ui:rest/ metricsAPI.ts; ui:utils/CSV/ CSV.utils.tsx, EntityBulkEditConfigClassBase.ts
+- 쓰는 스키마 (2): schema:entity/data/ metric.json; schema:type/ include.json

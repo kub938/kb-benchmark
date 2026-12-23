@@ -1,0 +1,12 @@
+# openmetadata-ui/src/main/resources/ui/src/components/ServiceInsights/AgentsStatusWidget
+
+(설명 없음)
+
+## AgentsStatusWidget.interface.ts
+- 이 파일을 씀 (5): ui:components/ServiceInsights/ ServiceInsightsTab.tsx; ui:components/ServiceInsights/AgentsStatusWidget/ AgentsStatusWidget.tsx; ui:utils/ AgentsStatusWidgetPureUtils.ts, AgentsStatusWidgetUtils.tsx, ServiceInsightsWidgets.tsx
+- 이 파일이 씀 (2): ui:components/ServiceInsights/ ServiceInsightsTab.interface.ts; ui:enums/ ServiceInsights.enum.ts
+- 쓰는 스키마 (1): schema:governance/workflows/ workflowInstance.json
+
+## AgentsStatusWidget.tsx
+- 이 파일을 씀 (1): ui:utils/ ServiceInsightsWidgets.tsx
+- 이 파일이 씀 (5): ui:components/ServiceInsights/AgentsStatusWidget/ AgentsStatusWidget.interface.ts; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolder.tsx; ui:enums/ common.enum.ts; ui:utils/ AgentsStatusWidgetPureUtils.ts, AgentsStatusWidgetUtils.tsx

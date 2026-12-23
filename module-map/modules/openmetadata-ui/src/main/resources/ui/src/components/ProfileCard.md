@@ -1,0 +1,8 @@
+# openmetadata-ui/src/main/resources/ui/src/components/ProfileCard
+
+(설명 없음)
+
+## ProfileSectionUserDetailsCard.component.tsx
+- 이 파일을 씀 (1): ui:components/Settings/Users/ Users.component.tsx
+- 이 파일이 씀 (14): ui:components/Modals/ProfileEditModal/ ProfileEditModal.tsx; ui:components/Settings/Users/ ChangePasswordForm.tsx; ui:components/common/DeleteWidget/ DeleteEntityModal.tsx; ui:components/common/PopOverCard/ UserPopOverCard.tsx; ui:components/common/ProfilePicture/ ProfilePicture.tsx; ui:constants/ constants.ts; ui:enums/ entity.enum.ts; ui:hooks/ authHooks.ts, useApplicationStore.ts, useFqn.ts; ui:rest/ auth-API.ts; ui:utils/ EntityNameUtils.ts, ToastUtils.ts, UsersPureUtils.ts
+- 쓰는 스키마 (3): schema:auth/ changePasswordRequest.json; schema:entity/teams/ user.json; schema:settings/ settings.json

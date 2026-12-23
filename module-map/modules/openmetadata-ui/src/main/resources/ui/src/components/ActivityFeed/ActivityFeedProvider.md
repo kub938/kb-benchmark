@@ -1,0 +1,13 @@
+# openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedProvider
+
+(설명 없음)
+
+## ActivityFeedProvider.tsx
+- 이 파일을 씀 (24): ui:components/ActivityFeed/ActivityFeedCardNew/ ActivityFeedcardNew.component.tsx, CommentCard.component.tsx; ui:components/ActivityFeed/ActivityFeedCardV2/FeedCardFooter/ ActivityEventFooter.tsx, FeedCardFooterNew.tsx; ui:components/ActivityFeed/ActivityFeedDrawer/ ActivityFeedDrawer.tsx; ui:components/ActivityFeed/ActivityFeedTab/ ActivityFeedTab.component.tsx; ui:components/ActivityFeed/ActivityThreadPanel/ ActivityThreadPanelBody.tsx; ui:components/ActivityFeed/Shared/ ActivityFeedActions.tsx; ui:components/ActivityFeed/TaskFeedCard/ TaskFeedCard.component.tsx, TaskFeedCardFromTask.component.tsx, TaskFeedCardNew.component.tsx; ui:components/AppRouter/ withActivityFeed.tsx; ui:components/Customization/GenericProvider/ GenericProvider.tsx; ui:components/DataQuality/IncidentManager/IncidentManagerPageHeader/ useTestCaseIncidentHeader.ts; ui:components/DataQuality/IncidentManager/TestCaseIncidentTab/ TestCaseIncidentTab.component.tsx; ui:components/Database/Profiler/TestSummary/ TestSummaryGraph.tsx; ui:components/Entity/Task/TaskTab/ TaskTabNew.component.tsx; ui:components/Entity/Task/TaskTabIncidentManagerHeader/ TaskTabIncidentManagerHeader.component.tsx, TasktabIncidentManagerHeaderNewFromTask.tsx; ui:components/KnowledgeCenter/KnowledgePageDetailComponent/ KnowledgePageDetailComponent.tsx; ui:components/MyData/FeedWidget/ FeedWidget.component.tsx; ui:components/MyData/Widgets/MyTaskWidget/ MyTaskWidget.tsx; ui:components/Settings/Users/ Users.component.tsx; ui:utils/ DataProductUtils.tsx
+- 이 파일이 씀 (16): ui:components/ActivityFeed/ActivityFeedDrawer/ ActivityFeedDrawer.tsx; ui:components/ActivityFeed/ActivityFeedProvider/ ActivityFeedProviderContext.interface.ts; ui:components/AppRouter/ withSuspenseFallback.tsx; ui:constants/ Feeds.constants.ts, constants.ts; ui:enums/ entity.enum.ts, mydata.enum.ts, reactions.enum.ts; ui:hooks/ useApplicationStore.ts, useDomainStore.ts; ui:rest/ feedsAPI.ts, incidentManagerAPI.ts, tasksAPI.ts; ui:utils/ EntityPureUtils.ts, FeedUtilsPure.ts, ToastUtils.ts
+- 쓰는 스키마 (5): schema:entity/activity/ activityEvent.json; schema:entity/feed/ thread.json; schema:tests/ testCaseResolutionStatus.json; schema:type/ paging.json, reaction.json
+
+## ActivityFeedProviderContext.interface.ts
+- 이 파일을 씀 (1): ui:components/ActivityFeed/ActivityFeedProvider/ ActivityFeedProvider.tsx
+- 이 파일이 씀 (5): ui:enums/ entity.enum.ts, mydata.enum.ts, reactions.enum.ts; ui:rest/ feedsAPI.ts, tasksAPI.ts
+- 쓰는 스키마 (5): schema:entity/activity/ activityEvent.json; schema:entity/feed/ thread.json; schema:tests/ testCaseResolutionStatus.json; schema:type/ paging.json, reaction.json
