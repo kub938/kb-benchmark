@@ -1,0 +1,73 @@
+{
+ "케이스": "c5",
+ "회차": 1,
+ "성공": true,
+ "name": "result-map-c5-r1",
+ "issue": "11",
+ "code_sha": "de461e98f7620b2652b9d1bc1e143903c86e4c61",
+ "토큰": 1447739,
+ "토큰 구성": {
+  "inputTokens": 1453,
+  "cacheCreationInputTokens": 112578,
+  "cacheReadInputTokens": 1157927,
+  "outputTokens": 27171
+ },
+ "비용(달러)": 0.9689,
+ "시간(초)": 179.3,
+ "도구 호출 수": 48,
+ "도구별": {
+  "Read": 17,
+  "Glob": 2,
+  "Grep": 17,
+  "Write": 4
+ },
+ "KB 사용 횟수": 0,
+ "막힌 도구": [],
+ "모델": "claude-sonnet-5-5",
+ "버전": "2.1.345",
+ "정상 종료": true,
+ "고른 모듈": [
+  "openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedTab",
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3",
+  "openmetadata-service/src/main/java/org/openmetadata/service/resources/tasks",
+  "openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedList",
+  "openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedProvider",
+  "openmetadata-ui/src/main/resources/ui/src/rest",
+  "openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/TaskFeedCard",
+  "openmetadata-ui/src/main/resources/ui/src/pages/TasksPage",
+  "openmetadata-service/src/main/java/org/openmetadata/service/tasks",
+  "openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedPanel"
+ ],
+ "고른 모듈의 정답": 4,
+ "후보의 정답": 5,
+ "읽은 정답": 4,
+ "후보 수": 417,
+ "설명 붙은 후보": 1,
+ "새 파일 설명": 6,
+ "고친 파일 설명": 0,
+ "버린 파일 설명": 1,
+ "고친 모듈 설명": 0,
+ "그대로 둔 모듈 설명": 1,
+ "고르기 토큰": 148610,
+ "고르기 비용(달러)": 0.1339,
+ "고르기 시간(초)": 17.1,
+ "고르기 도구 호출 수": 8,
+ "관계도 준비(초)": 3.5,
+ "KB 생성(초)": "",
+ "정답 파일 수": 6,
+ "예측 파일 수": 5,
+ "적중 파일 수": 3,
+ "정답 적중률": 0.5,
+ "예측 적중률": 0.6,
+ "상위3 적중": 3,
+ "모듈 적중률": 0.6,
+ "놓친 파일": [
+  "openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedList/TaskListV1.component.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedTab/ActivityFeedTab.interface.ts",
+  "openmetadata-ui/src/main/resources/ui/src/components/DataQuality/IncidentManager/TestCaseIncidentTab/TestCaseIncidentTab.component.tsx"
+ ],
+ "정답 외 예측": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/resources/tasks/TaskResource.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TaskRepository.java"
+ ]
+}

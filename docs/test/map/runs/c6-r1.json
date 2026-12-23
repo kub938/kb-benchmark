@@ -1,0 +1,72 @@
+{
+ "케이스": "c6",
+ "회차": 1,
+ "성공": true,
+ "name": "result-map-c6-r1",
+ "issue": "12",
+ "code_sha": "6a1b1d95f2abaaae4291456080ba1814a6b84976",
+ "토큰": 1236280,
+ "토큰 구성": {
+  "inputTokens": 1451,
+  "cacheCreationInputTokens": 96122,
+  "cacheReadInputTokens": 966929,
+  "outputTokens": 22754
+ },
+ "비용(달러)": 0.8438,
+ "시간(초)": 156.0,
+ "도구 호출 수": 42,
+ "도구별": {
+  "Read": 17,
+  "Glob": 2,
+  "Grep": 11,
+  "Write": 4
+ },
+ "KB 사용 횟수": 0,
+ "막힌 도구": [],
+ "모델": "claude-sonnet-5-5",
+ "버전": "2.1.345",
+ "정상 종료": true,
+ "고른 모듈": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/security",
+  "openmetadata-service/src/main/java/org/openmetadata/service/util",
+  "openmetadata-service/src/main/java/org/openmetadata/service/resources/teams",
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3",
+  "openmetadata-service/src/main/java/org/openmetadata/service/security/auth",
+  "openmetadata-service/src/main/java/org/openmetadata/service/security/session",
+  "openmetadata-service/src/main/java/org/openmetadata/service/security/jwt",
+  "openmetadata-service/src/main/java/org/openmetadata/service/auth"
+ ],
+ "고른 모듈의 정답": 3,
+ "후보의 정답": 3,
+ "읽은 정답": 3,
+ "후보 수": 424,
+ "설명 붙은 후보": 4,
+ "새 파일 설명": 3,
+ "고친 파일 설명": 0,
+ "버린 파일 설명": 0,
+ "고친 모듈 설명": 1,
+ "그대로 둔 모듈 설명": 23,
+ "고르기 토큰": 149024,
+ "고르기 비용(달러)": 0.1364,
+ "고르기 시간(초)": 16.6,
+ "고르기 도구 호출 수": 8,
+ "관계도 준비(초)": 4.7,
+ "KB 생성(초)": "",
+ "정답 파일 수": 5,
+ "예측 파일 수": 7,
+ "적중 파일 수": 3,
+ "정답 적중률": 0.6,
+ "예측 적중률": 0.4286,
+ "상위3 적중": 2,
+ "모듈 적중률": 0.5,
+ "놓친 파일": [
+  "openmetadata-ui/src/main/resources/ui/src/components/Auth/AuthProviders/AuthProvider.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/utils/AuthProvider.util.ts"
+ ],
+ "정답 외 예측": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/security/SecurityUtil.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/util/UserUtil.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/security/auth/TestLoginService.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/security/EmailFirstUserProvisioner.java"
+ ]
+}
