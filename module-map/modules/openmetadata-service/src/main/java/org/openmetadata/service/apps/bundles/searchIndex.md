@@ -27,7 +27,7 @@
 
 ## DistributedReindexStatsMapper.java
 - 이 파일을 씀 (1): service:apps/bundles/searchIndex/ DistributedIndexingStrategy.java
-- 이 파일이 씀 (5): service:/ Entity.java; service:apps/bundles/searchIndex/ Stats.java, StatsReconciler.java; service:apps/bundles/searchIndex/distributed/ SearchIndexJob.java; service:jdbi3/ CollectionDAO.java
+- 이 파일이 씀 (6): service:/ Entity.java; service:apps/bundles/searchIndex/ Stats.java, StatsReconciler.java; service:apps/bundles/searchIndex/distributed/ SearchIndexJob.java; service:jdbi3/ CollectionDAO.java, SearchReindexDAOs.java
 - 쓰는 스키마 (1): schema:system/ eventPublisherJob.json
 
 ## ElasticSearchBulkSink.java
@@ -42,7 +42,7 @@
 - 짝 구현 (1): service:apps/bundles/searchIndex/ OpenSearchIndexSink.java
 
 ## EntityPriority.java
-- 이 파일을 씀 (3): service:apps/bundles/rdf/distributed/ RdfPartitionCalculator.java; service:apps/bundles/searchIndex/ DistributedIndexingStrategy.java; service:apps/bundles/searchIndex/distributed/ PartitionCalculator.java
+- 이 파일을 씀 (2): service:apps/bundles/searchIndex/ DistributedIndexingStrategy.java; service:apps/bundles/searchIndex/distributed/ PartitionCalculator.java
 
 ## EntityReindexContextMapper.java
 - 이 파일을 씀 (2): service:apps/bundles/searchIndex/ DistributedReindexFinalizer.java; service:apps/bundles/searchIndex/distributed/ DistributedSearchIndexExecutor.java
@@ -58,7 +58,7 @@
 
 ## IndexingFailureRecorder.java
 - 이 파일을 씀 (6): service:apps/bundles/searchIndex/ BulkSink.java, ElasticSearchBulkSink.java, OpenSearchBulkSink.java; service:apps/bundles/searchIndex/distributed/ DistributedJobParticipant.java, DistributedSearchIndexExecutor.java, PartitionWorker.java
-- 이 파일이 씀 (1): service:jdbi3/ CollectionDAO.java
+- 이 파일이 씀 (2): service:jdbi3/ CollectionDAO.java, SearchReindexDAOs.java
 
 ## InsufficientClusterCapacityException.java
 - 이 파일을 씀 (1): service:apps/bundles/searchIndex/ SearchIndexClusterValidator.java
@@ -80,8 +80,8 @@
 - 쓰는 스키마 (2): schema:entity/applications/ appRunRecord.json; schema:system/ eventPublisherJob.json
 
 ## OrphanedIndexCleaner.java
-- 이 파일을 씀 (4): service:apps/bundles/searchIndex/ ReindexingOrchestrator.java, SearchIndexMetrics.java; service:jdbi3/ SystemRepository.java; service:resources/search/ SearchResource.java
-- 이 파일이 씀 (2): service:search/ IndexManagementClient.java, SearchClient.java
+- 이 파일을 씀 (5): service:apps/bundles/searchIndex/ ReindexingOrchestrator.java, SearchIndexMetrics.java; service:jdbi3/ SystemRepository.java; service:resources/search/ SearchResource.java; service:util/ OpenMetadataOperations.java
+- 이 파일이 씀 (4): service:search/ IndexManagementClient.java, SearchClient.java, SearchRepository.java; openmetadata-spec/src/main/java/org/openmetadata/search/ IndexMapping.java
 
 ## QuartzJobContext.java
 - 이 파일을 씀 (1): service:apps/bundles/searchIndex/ QuartzOrchestratorContext.java
@@ -121,7 +121,7 @@
 
 ## SearchIndexApp.java
 - 이 파일을 씀 (1): service:apps/bundles/searchIndex/ ReindexingOrchestrator.java
-- 이 파일이 씀 (12): service:apps/ AbstractNativeApplication.java; service:apps/bundles/searchIndex/ OrchestratorContext.java, QuartzOrchestratorContext.java, ReindexingOrchestrator.java, SearchIndexAppConfigSanitizer.java; service:apps/bundles/searchIndex/distributed/ DistributedSearchIndexCoordinator.java, IndexJobStatus.java; service:exception/ AppException.java; service:jdbi3/ AppRepository.java, CollectionDAO.java; service:search/ SearchRepository.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (13): service:apps/ AbstractNativeApplication.java; service:apps/bundles/searchIndex/ OrchestratorContext.java, QuartzOrchestratorContext.java, ReindexingOrchestrator.java, SearchIndexAppConfigSanitizer.java; service:apps/bundles/searchIndex/distributed/ DistributedSearchIndexCoordinator.java, IndexJobStatus.java; service:exception/ AppException.java; service:jdbi3/ AppRepository.java, CollectionDAO.java, SearchReindexDAOs.java; service:search/ SearchRepository.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (3): schema:entity/applications/ app.json, appRunRecord.json; schema:system/ eventPublisherJob.json
 
 ## SearchIndexAppConfigSanitizer.java

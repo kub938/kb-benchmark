@@ -4,18 +4,18 @@
 
 ## TeamHierarchyNameCell.tsx
 - 이 파일을 씀 (1): ui:components/Settings/Team/TeamDetails/ TeamHierarchy.tsx
-- 이 파일이 씀 (4): ui:utils/ EntityNameUtils.ts, EntitySearchUtils.tsx, RouterUtils.ts, StringUtils.ts
+- 이 파일이 씀 (3): ui:utils/ EntityNameUtils.ts, EntitySearchUtils.tsx, RouterUtils.ts
 - 쓰는 스키마 (1): schema:entity/teams/ team.json
 
 ## TeamsHeadingLabel.component.tsx
 - 이 파일을 씀 (1): ui:components/Settings/Team/TeamDetails/ TeamDetailsV1.tsx
-- 이 파일이 씀 (7): ui:components/Settings/Team/TeamDetails/ team.interface.ts; ui:constants/ constants.ts; ui:hooks/ authHooks.ts, useApplicationStore.ts; ui:utils/ EntityNameUtils.ts, EntityPermissionUtils.ts, ToastUtils.ts
+- 이 파일이 씀 (8): ui:components/Settings/Team/TeamDetails/ team.interface.ts; ui:constants/ constants.ts; ui:hooks/ authHooks.ts, useApplicationStore.ts; ui:utils/ EntityNameUtils.ts, EntityPermissionUtils.ts, PermissionDerivation.ts, ToastUtils.ts
 - 쓰는 스키마 (1): schema:entity/teams/ team.json
 
 ## TeamsInfo.component.tsx
 - 이 파일을 씀 (1): ui:components/Settings/Team/TeamDetails/ TeamDetailsV1.tsx
-- 이 파일이 씀 (16): ui-core:components/foundations/ typography.tsx; ui:components/MyData/Persona/PersonaSelectableList/ PersonaSelectableList.component.tsx; ui:components/Settings/Team/TeamDetails/ team.interface.ts; ui:components/Settings/Team/TeamDetails/TeamsHeaderSection/ TeamsSubscription.component.tsx; ui:components/common/DomainLabel/ DomainLabel.component.tsx; ui:components/common/OwnerLabel/ OwnerLabel.component.tsx; ui:components/common/TeamTypeSelect/ TeamTypeSelect.component.tsx; ui:constants/ constants.ts, regex.constants.ts; ui:enums/ entity.enum.ts; ui:hooks/ useApplicationStore.ts, useEntityRules.ts; ui:utils/ EntityNameUtils.ts, EntityUtilClassBase.ts, PermissionsUtils.ts, ToastUtils.ts
-- 쓰는 스키마 (3): schema:entity/ type.json; schema:entity/policies/ policy.json; schema:entity/teams/ team.json
+- 이 파일이 씀 (17): ui-core:components/application/owner/ owner.tsx; ui-core:components/foundations/ typography.tsx; ui:components/MyData/Persona/PersonaSelectableList/ PersonaSelectableList.component.tsx; ui:components/Settings/Team/TeamDetails/ team.interface.ts; ui:components/Settings/Team/TeamDetails/TeamsHeaderSection/ TeamsSubscription.component.tsx; ui:components/common/DomainLabel/ DomainLabel.component.tsx; ui:components/common/TeamTypeSelect/ TeamTypeSelect.component.tsx; ui:components/common/UserTeamSelectableList/ UserTeamSelectableList.component.tsx; ui:constants/ constants.ts, regex.constants.ts; ui:enums/ entity.enum.ts; ui:hooks/ useApplicationStore.ts, useEntityRules.ts; ui:utils/ EntityNameUtils.ts, EntityUtilClassBase.ts, PermissionDerivation.ts, ToastUtils.ts
+- 쓰는 스키마 (2): schema:entity/ type.json; schema:entity/teams/ team.json
 
 ## TeamsSubscription.component.tsx
 - 이 파일을 씀 (1): ui:components/Settings/Team/TeamDetails/TeamsHeaderSection/ TeamsInfo.component.tsx

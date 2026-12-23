@@ -13,5 +13,5 @@
 
 ## RBACConditionEvaluator.java
 - 이 파일을 씀 (7): service:search/ SearchUtils.java; service:search/elasticsearch/ ElasticSearchAggregationManager.java, ElasticSearchClient.java, ElasticSearchSearchManager.java; service:search/opensearch/ OpenSearchAggregationManager.java, OpenSearchClient.java, OpenSearchSearchManager.java
-- 이 파일이 씀 (7): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:search/queries/ OMQueryBuilder.java, QueryBuilderFactory.java; service:search/security/ ConditionCollector.java; service:security/policyevaluator/ CompiledRule.java, SubjectContext.java
+- 이 파일이 씀 (8): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:search/queries/ OMQueryBuilder.java, QueryBuilderFactory.java; service:search/security/ ConditionCollector.java; service:security/policyevaluator/ CompiledRule.java, ServiceAttributeResolver.java, SubjectContext.java
 - 쓰는 스키마 (4): schema:entity/policies/accessControl/ resourceDescriptor.json, rule.json; schema:entity/teams/ user.json; schema:type/ entityReference.json

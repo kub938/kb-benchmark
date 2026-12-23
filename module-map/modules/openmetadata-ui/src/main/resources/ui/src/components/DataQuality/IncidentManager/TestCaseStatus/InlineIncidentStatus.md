@@ -4,7 +4,7 @@
 
 ## ChipTrigger.component.tsx
 - 이 파일을 씀 (2): ui:components/DataQuality/IncidentManager/Severity/ InlineSeverity.component.tsx; ui:components/DataQuality/IncidentManager/TestCaseStatus/ InlineTestCaseIncidentStatus.component.tsx
-- 이 파일이 씀 (1): ui-core:components/base/buttons/ button.tsx
+- 이 파일이 씀 (2): ui-core:components/base/buttons/ button.tsx; ui-core:components/base/tooltip/ tooltip.tsx
 
 ## FailureReasonChipGroup.component.tsx
 - 이 파일을 씀 (1): ui:components/DataQuality/IncidentManager/TestCaseStatus/ InlineTestCaseIncidentStatus.component.tsx

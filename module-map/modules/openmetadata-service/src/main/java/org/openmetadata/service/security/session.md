@@ -44,5 +44,5 @@
 - 이 파일을 씀 (2): service:security/session/ SessionService.java, UserSession.java
 
 ## UserSession.java
-- 이 파일을 씀 (12): service:jdbi3/ CollectionDAO.java, SessionRepository.java; service:security/ AuthenticationCodeFlowHandler.java, JwtFilter.java; service:security/auth/ BasicAuthServletHandler.java, LdapAuthServletHandler.java, SamlAuthServletHandler.java; service:security/session/ JdbcSessionStore.java, RedisSessionStore.java, SessionService.java, SessionStore.java; service:socket/ SocketAddressFilter.java
+- 이 파일을 씀 (12): service:jdbi3/ SessionRepository.java, SystemTokenDAOs.java; service:security/ AuthenticationCodeFlowHandler.java, JwtFilter.java; service:security/auth/ BasicAuthServletHandler.java, LdapAuthServletHandler.java, SamlAuthServletHandler.java; service:security/session/ JdbcSessionStore.java, RedisSessionStore.java, SessionService.java, SessionStore.java; service:socket/ SocketAddressFilter.java
 - 이 파일이 씀 (2): service:security/session/ SessionStatus.java, SessionType.java

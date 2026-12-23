@@ -7,4 +7,5 @@
 ## ui-core:utils
 공용 유틸리티. 클래스 이름을 합치는 cx, sortCx, React 컴포넌트 종류를 판별하는 isReactComponent 류, fontSizeClass 매핑이 있다.
 - 파일 4개
-- 이어진 모듈: ui-core:components/base/buttons, ui-core:components/base/select, ui-core:components/application/date-picker, ui-core:components/base/input
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(is-react-component.ts); 이름은 그대로
+- 이어진 모듈: ui-core:components/base/buttons, ui-core:components/base/select, ui-core:components/application/tag, ui-core:components/application/date-picker

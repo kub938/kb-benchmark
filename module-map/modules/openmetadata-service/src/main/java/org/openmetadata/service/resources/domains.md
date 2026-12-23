@@ -3,7 +3,7 @@
 도메인과 데이터 제품 REST API. DomainResource 와 DataProductResource 가 목록·조회·생성·수정과 자산 일괄 추가·제거(bulkAddAssets)를 처리한다.
 
 ## DataProductMapper.java
-- 이 파일을 씀 (2): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ CreateDataProductTool.java; service:resources/domains/ DataProductResource.java
+- 이 파일을 씀 (1): service:resources/domains/ DataProductResource.java
 - 이 파일이 씀 (3): service:/ Entity.java; service:mapper/ EntityMapper.java; service:util/ EntityUtil.java
 - 쓰는 스키마 (2): schema:api/domains/ createDataProduct.json; schema:entity/domains/ dataProduct.json
 
@@ -14,7 +14,7 @@
 - API (1): ui:rest/ dataProductAPI.ts
 
 ## DomainMapper.java
-- 이 파일을 씀 (2): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ CreateDomainTool.java; service:resources/domains/ DomainResource.java
+- 이 파일을 씀 (1): service:resources/domains/ DomainResource.java
 - 이 파일이 씀 (3): service:/ Entity.java; service:mapper/ EntityMapper.java; service:util/ EntityUtil.java
 - 쓰는 스키마 (3): schema:api/domains/ createDomain.json; schema:entity/domains/ domain.json; schema:type/ include.json
 

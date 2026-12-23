@@ -99,11 +99,11 @@ SDK 의 엔티티별 유창한 API. Tables, Databases, Glossaries, Domains, Data
 
 ## GlossaryRelationTypes.java
 - 이 파일이 씀 (2): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/system/ SystemSettingsService.java
-- 쓰는 스키마 (1): schema:configuration/ glossaryTermRelationSettings.json
+- 쓰는 스키마 (2): schema:configuration/ glossaryTermRelationSettings.json; schema:type/ relationshipTypeUsage.json
 
 ## GlossaryTerms.java
 - 이 파일이 씀 (7): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/collections/ GlossaryTermCollection.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/common/ EntityRestorer.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/models/ ListParams.java, ListResponse.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/ EntityServiceBase.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/glossary/ GlossaryTermService.java
-- 쓰는 스키마 (3): schema:api/data/ createGlossaryTerm.json; schema:entity/data/ glossaryTerm.json; schema:type/ tagLabel.json
+- 쓰는 스키마 (4): schema:api/data/ createGlossaryTerm.json, glossaryTermRelationGraph.json; schema:entity/data/ glossaryTerm.json; schema:type/ tagLabel.json
 
 ## LLMServices.java
 - 이 파일이 씀 (6): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/common/ EntityRestorer.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/models/ ListParams.java, ListResponse.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/ EntityServiceBase.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/services/ LLMServiceService.java

@@ -19,8 +19,7 @@
 - 이 파일이 씀 (1): service:governance/workflows/elements/nodes/userTask/ CreateTask.java
 
 ## CreateRecognizerFeedbackApprovalTaskImpl.java
-- 이 파일이 씀 (11): service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:governance/workflows/ Workflow.java, WorkflowHandler.java, WorkflowVariableHandler.java; service:jdbi3/ CollectionDAO.java, FeedRepository.java; service:resources/feeds/ FeedMapper.java, MessageParser.java; service:util/ WebsocketNotificationHandler.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
-- 쓰는 스키마 (9): schema:entity/classification/ tag.json; schema:entity/feed/ thread.json; schema:type/ changeEvent.json, changeEventType.json, entityReference.json, include.json, recognizerFeedback.json, tagLabel.json, tagLabelRecognizerMetadata.json
+- 이 파일이 씀 (1): service:governance/workflows/elements/nodes/userTask/ CreateTask.java
 
 ## ExpireOnTimerImpl.java
 - 이 파일을 씀 (1): service:governance/workflows/elements/nodes/userTask/ UserApprovalTask.java

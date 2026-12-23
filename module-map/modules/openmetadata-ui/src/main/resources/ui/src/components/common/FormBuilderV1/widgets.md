@@ -12,7 +12,7 @@ FormBuilderV1 의 입력, 비밀번호, 체크박스, 라디오, 선택, 텍스�
 
 ## CorePasswordWidget.tsx
 - 이 파일을 씀 (2): ui:components/Settings/Services/Ingestion/IngestionWorkflowForm/ IngestionWorkflowForm.tsx; ui:components/common/FormBuilderV1/ FormBuilderV1.tsx
-- 이 파일이 씀 (2): ui-core:components/base/input/ password-input.tsx; ui:components/common/FormBuilderV1/widgets/ coreWidgetUtils.ts
+- 이 파일이 씀 (6): ui-core:components/application/credential-file-input/ credential-file-input.tsx; ui-core:components/base/input/ password-input.tsx; ui:components/common/FormBuilderV1/widgets/ coreWidgetUtils.ts; ui:constants/ regex.constants.ts; ui:enums/ CredentialFileField.enum.ts; ui:utils/ CredentialFileField.utils.ts
 
 ## CoreRadioWidget.tsx
 - 이 파일을 씀 (2): ui:components/Settings/Services/Ingestion/IngestionWorkflowForm/ IngestionWorkflowForm.tsx; ui:components/common/FormBuilderV1/ FormBuilderV1.tsx

@@ -9,5 +9,5 @@ CSV 로 엔티티를 가져오는 EntityImport 컴포넌트. 파일 업로드와
 
 ## EntityImport.interface.ts
 - 이 파일을 씀 (1): ui:components/common/EntityImport/ EntityImport.component.tsx
-- 이 파일이 씀 (1): ui:pages/EntityImport/BulkEntityImportPage/ BulkEntityImportPage.interface.ts
+- 이 파일이 씀 (1): ui:interface/entity/ csv.interface.ts
 - 쓰는 스키마 (1): schema:type/ csvImportResult.json

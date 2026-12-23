@@ -1,6 +1,6 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/tasks
 
-작업(Task) 처리 보조 모듈. TaskWorkflowHandler 가 워크플로 전이와 해결을 적용하고 TaskFieldValidator 와 TaskFormSchemaValidator 가 검증하며 SuggestionHandler 가 제안을 엔티티에 반영하고 TaskIdGenerator 가 ID 를 만든다.
+Task 엔티티의 워크플로 처리. TaskWorkflowHandler, TaskFieldValidator, TaskFormSchemaValidator, SuggestionHandler(제안 적용), TaskIdGenerator, 담당자 정리 로직을 맡는다.
 
 ## IncidentWorkflowStages.java
 - 이 파일을 씀 (2): service:events/lifecycle/handlers/ IncidentTcrsSyncHandler.java; service:jdbi3/ TestCaseResolutionStatusRepository.java
@@ -8,6 +8,11 @@
 ## SuggestionHandler.java
 - 이 파일이 씀 (5): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:jdbi3/ EntityRepository.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (4): schema:entity/tasks/ task.json; schema:type/ entityReference.json, suggestionPayload.json, tagLabel.json
+
+## TaskAssigneeCleanup.java
+- 이 파일을 씀 (2): service:jdbi3/ TeamRepository.java, UserRepository.java
+- 이 파일이 씀 (4): service:/ Entity.java; service:jdbi3/ TaskRepository.java, EntityRepository.java; service:util/ EntityUtil.java
+- 쓰는 스키마 (4): schema:entity/tasks/ task.json; schema:type/ entityReference.json, entityRelationship.json, include.json
 
 ## TaskFieldValidator.java
 - 이 파일을 씀 (1): service:jdbi3/ TaskRepository.java
@@ -29,7 +34,7 @@
 
 ## TaskWorkflowHandler.java
 - 이 파일을 씀 (3): service:jdbi3/ TaskRepository.java, TestCaseResultRepository.java; service:tasks/ TaskFieldValidator.java
-- 이 파일이 씀 (17): service:/ Entity.java; service:events/ ChangeEventHandler.java; service:exception/ TaskStateConflictException.java; service:formatter/util/ FormatterUtil.java; service:governance/workflows/ Workflow.java, WorkflowEventConsumer.java, WorkflowHandler.java; service:jdbi3/ EntityRepository.java, TaskRepository.java; service:tasks/ TaskFormExecutionResolver.java, TaskWorkflowLifecycleResolver.java; service:util/ EntityFieldUtils.java, FieldPathUtils.java, FullyQualifiedName.java, RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (18): service:/ Entity.java; service:events/ ChangeEventHandler.java; service:exception/ TaskStateConflictException.java; service:formatter/util/ FormatterUtil.java; service:governance/workflows/ Workflow.java, WorkflowEventConsumer.java, WorkflowHandler.java; service:jdbi3/ EntityRepository.java, TaskRepository.java; service:rdf/ RdfUpdater.java; service:tasks/ TaskFormExecutionResolver.java, TaskWorkflowLifecycleResolver.java; service:util/ EntityFieldUtils.java, FieldPathUtils.java, FullyQualifiedName.java, RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (9): schema:entity/tasks/ task.json; schema:governance/workflows/ workflowDefinition.json; schema:governance/workflows/elements/ edge.json; schema:type/ changeEvent.json, changeEventType.json, changeSummaryMap.json, entityReference.json, include.json, tagLabel.json
 
 ## TaskWorkflowLifecycleResolver.java

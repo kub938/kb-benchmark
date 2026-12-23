@@ -19,5 +19,5 @@
 - 이 파일이 씀 (2): ui-core:components/base/badges/ badges.tsx; ui-core:utils/ cx.ts
 
 ## nav-list.tsx
-- 이 파일을 씀 (3): ui-core:components/ index.ts; ui-core:stories/ AppNavigation.stories.tsx; ui:components/Sidebar/ Sidebar.component.tsx
+- 이 파일을 씀 (5): ui-core:components/ index.ts; ui-core:stories/ AppNavigation.stories.tsx; ui:components/Sidebar/ Sidebar.component.tsx; ui:pages/Glossary/GlossaryLeftPanel/ GlossaryLeftPanel.component.tsx; ui:pages/TagsPage/ TagsPage.tsx
 - 이 파일이 씀 (3): ui-core:components/application/app-navigation/ config.ts; ui-core:components/application/app-navigation/base-components/ nav-item.tsx; ui-core:utils/ cx.ts

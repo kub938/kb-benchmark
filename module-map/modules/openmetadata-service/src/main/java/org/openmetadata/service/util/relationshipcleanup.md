@@ -4,7 +4,7 @@
 
 ## BatchEntityExistenceResolver.java
 - 이 파일을 씀 (1): service:util/ EntityRelationshipCleanup.java
-- 이 파일이 씀 (8): service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ CollectionDAO.java, EntityDAO.java, EntityRepository.java, EntityTimeSeriesRepository.java, FeedRepository.java; service:util/relationshipcleanup/ RelationshipValidator.java
+- 이 파일이 씀 (6): service:/ Entity.java; service:jdbi3/ CollectionDAO.java, EntityDAO.java, EntityRepository.java, EntityTimeSeriesRepository.java; service:util/relationshipcleanup/ RelationshipValidator.java
 
 ## DefaultRelationshipValidator.java
 - 이 파일을 씀 (2): service:util/ EntityRelationshipCleanup.java; service:util/relationshipcleanup/ LineageRelationshipValidator.java

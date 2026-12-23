@@ -4,4 +4,4 @@
 
 ## ArticleVersionHeader.component.tsx
 - 이 파일을 씀 (1): ui:pages/ContextCenterPage/ContextCenterArticlesPage/ ContextCenterArticlesPage.tsx
-- 이 파일이 씀 (7): ui-core:components/base/card/ card.tsx; ui-core:components/base/skeleton/ skeleton.tsx; ui:components/common/HeaderBreadcrumb/ HeaderBreadcrumb.component.tsx; ui:components/common/HeaderShell/ HeaderShell.component.tsx; ui:interface/ knowledge-center.interface.ts; ui:utils/ ContextCenterClassBase.ts, KnowledgePagePureUtils.ts
+- 이 파일이 씀 (9): ui-core:components/application/page-layout/ page-layout.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/skeleton/ skeleton.tsx; ui:components/common/HeaderBreadcrumb/ HeaderBreadcrumb.component.tsx; ui:hooks/ useAppMode.ts; ui:interface/ knowledge-center.interface.ts; ui:utils/ ContextCenterClassBase.ts, ContextCenterPureUtils.ts, KnowledgePagePureUtils.ts

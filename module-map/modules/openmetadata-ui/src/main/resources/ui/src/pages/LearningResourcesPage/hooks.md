@@ -8,7 +8,7 @@
 
 ## useLearningResourceFilters.tsx
 - 이 파일을 씀 (2): ui:pages/LearningResourcesPage/ LearningResourcesPage.tsx; ui:pages/LearningResourcesPage/hooks/ useLearningResources.ts
-- 이 파일이 씀 (9): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx, button.tsx; ui-core:components/foundations/ typography.tsx; ui:components/SearchDropdown/ SearchDropdown.interface.ts, SearchDropdown.tsx; ui:constants/ Learning.constants.ts; ui:utils/i18next/ LocalUtil.tsx
+- 이 파일이 씀 (9): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx, button.tsx; ui-core:components/foundations/ typography.tsx; ui:components/SearchDropdown/ SearchDropdown.interface.ts; ui:components/common/FilterSelectDropdown/ FilterSelectDropdown.tsx; ui:constants/ Learning.constants.ts; ui:utils/i18next/ LocalUtil.tsx
 
 ## useLearningResources.ts
 - 이 파일을 씀 (1): ui:pages/LearningResourcesPage/ LearningResourcesPage.tsx

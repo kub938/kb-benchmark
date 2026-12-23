@@ -20,4 +20,4 @@
 
 ## TableTypePropertyView.tsx
 - 이 파일을 씀 (2): ui:components/common/CustomPropertyTable/ PropertyValue.tsx; ui:components/common/CustomPropertyTable/TableTypeProperty/ EditTableTypePropertyModal.tsx
-- 이 파일이 씀 (2): ui:components/common/Table/ Table.tsx; ui:constants/ constants.ts
+- 이 파일이 씀 (2): ui:components/common/Table/ TableV2.tsx; ui:constants/ constants.ts

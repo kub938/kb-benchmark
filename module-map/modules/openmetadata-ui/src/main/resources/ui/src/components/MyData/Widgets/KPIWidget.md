@@ -4,7 +4,7 @@
 
 ## KPIWidget.component.tsx
 - 이 파일을 씀 (1): ui:utils/ CustomizeMyDataPageWidgetUtils.tsx
-- 이 파일이 씀 (16): ui:components/MyData/Widgets/Common/WidgetEmptyState/ WidgetEmptyState.tsx; ui:components/MyData/Widgets/Common/WidgetHeader/ WidgetHeader.tsx; ui:components/MyData/Widgets/Common/WidgetWrapper/ WidgetWrapper.tsx; ui:components/MyData/Widgets/KPIWidget/ KPIWidget.interface.ts; ui:components/MyData/Widgets/KPIWidget/KPILegend/ KPILegend.tsx; ui:constants/ Widgets.constant.ts, constants.ts; ui:enums/ common.enum.ts, entity.enum.ts; ui:interface/ data-insight.interface.ts; ui:rest/ DataInsightAPI.ts, KpiAPI.ts; ui:utils/ DataInsightChartUtils.tsx, ToastUtils.ts; ui:utils/KPI/ KPIUtils.ts; ui:utils/date-time/ DateTimeUtils.ts
+- 이 파일이 씀 (16): ui:components/MyData/Widgets/Common/WidgetEmptyState/ WidgetEmptyState.tsx; ui:components/MyData/Widgets/Common/WidgetHeader/ WidgetHeader.tsx; ui:components/MyData/Widgets/Common/WidgetWrapper/ WidgetWrapper.tsx; ui:components/MyData/Widgets/KPIWidget/ KPIWidget.interface.ts; ui:components/MyData/Widgets/KPIWidget/KPILegend/ KPILegend.tsx; ui:constants/ constants.ts; ui:enums/ common.enum.ts, entity.enum.ts; ui:hooks/insights/ useDataInsightChartColors.ts; ui:interface/ data-insight.interface.ts; ui:rest/ DataInsightAPI.ts, KpiAPI.ts; ui:utils/ DataInsightChartUtils.tsx, ToastUtils.ts; ui:utils/KPI/ KPIUtils.ts; ui:utils/date-time/ DateTimeUtils.ts
 - 쓰는 스키마 (1): schema:dataInsight/kpi/ kpi.json
 
 ## KPIWidget.interface.ts

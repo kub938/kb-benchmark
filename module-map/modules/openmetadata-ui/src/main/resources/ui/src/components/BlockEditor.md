@@ -8,7 +8,7 @@
 
 ## BlockEditor.tsx
 - 이 파일을 씀 (7): ui:components/DataContract/ContractTermOfService/ ContractTermsOfService.component.tsx; ui:components/KnowledgeCenter/KnowledgePageDetailComponent/ KnowledgePageDetailComponent.tsx; ui:components/KnowledgeCenter/KnowledgePageVersion/ KnowledgePageVersion.tsx; ui:components/common/RichTextEditor/ RichTextEditor.tsx, RichTextEditorPreviewNew.tsx, RichTextEditorPreviewerV1.tsx, TaskDescriptionPreviewer.tsx
-- 이 파일이 씀 (11): ui:components/BlockEditor/ BlockEditor.interface.ts, EditorSlots.tsx; ui:components/BlockEditor/BarMenu/ BarMenu.tsx; ui:components/BlockEditor/Extensions/slash-command/ index.ts; ui:components/BlockEditor/hooks/ useCustomEditor.ts; ui:components/common/Banner/ Banner.tsx; ui:components/common/EntityDescription/EntityAttachmentProvider/ EntityAttachmentProvider.tsx; ui:constants/ BlockEditor.constants.ts; ui:utils/ BlockEditorExtensionsClassBase.ts, BlockEditorPureUtils.ts, BlockEditorUtils.ts
+- 이 파일이 씀 (11): ui:components/BlockEditor/ BlockEditor.interface.ts, EditorSlots.tsx; ui:components/BlockEditor/BarMenu/ BarMenu.tsx; ui:components/BlockEditor/Extensions/slash-command/ slashCommand.ts; ui:components/BlockEditor/hooks/ useCustomEditor.ts; ui:components/common/Banner/ Banner.tsx; ui:components/common/EntityDescription/EntityAttachmentProvider/ EntityAttachmentProvider.tsx; ui:constants/ BlockEditor.constants.ts; ui:utils/ BlockEditorExtensionsClassBase.ts, BlockEditorPureUtils.ts, BlockEditorUtils.ts
 
 ## EditorSlots.tsx
 - 이 파일을 씀 (1): ui:components/BlockEditor/ BlockEditor.tsx

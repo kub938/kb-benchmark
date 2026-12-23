@@ -1,6 +1,6 @@
 # openmetadata-ui/src/main/resources/ui/src/components/Alerts/DestinationFormItem/DestinationSelectItem
 
-알림 대상 종류를 고르는 항목 DestinationSelectItem 컴포넌트와 DestinationSelectItemProps 타입.
+알림 대상 유형을 고르는 DestinationSelectItem. buildGroupedOptions로 대상 옵션을 그룹으로 묶어 보여 준다.
 
 ## DestinationSelectItem.interface.ts
 - 이 파일을 씀 (1): ui:components/Alerts/DestinationFormItem/DestinationSelectItem/ DestinationSelectItem.tsx
@@ -8,5 +8,9 @@
 
 ## DestinationSelectItem.tsx
 - 이 파일을 씀 (1): ui:components/Alerts/DestinationFormItem/ DestinationFormItem.component.tsx
-- 이 파일이 씀 (9): ui:components/Alerts/DestinationFormItem/DestinationSelectItem/ DestinationSelectItem.interface.ts; ui:constants/ Alerts.constants.tsx, constants.ts; ui:hooks/ useFqn.ts; ui:pages/AddObservabilityPage/ AddObservabilityPage.interface.ts; ui:utils/ ObservabilityUtils.tsx; ui:utils/Alerts/ AlertsUtil.tsx, AlertsUtilPure.ts; ui:utils/i18next/ LocalUtil.tsx
-- 쓰는 스키마 (2): schema:events/ eventSubscription.json; schema:events/api/ createEventSubscription.json
+- 이 파일이 씀 (12): ui-core:/ index.ts; ui-core:components/base/alert/ alert.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/grid/ grid.tsx; ui-core:components/base/input/ input.tsx; ui-core:components/base/toggle/ toggle.tsx; ui:components/Alerts/DestinationFormItem/DestinationSelectItem/ DestinationSelectItem.interface.ts, DestinationSelectItem.utils.ts; ui:components/Alerts/DestinationFormItem/DestinationSelectItem/DestinationConfigField/ DestinationConfigField.tsx; ui:utils/ ObservabilityUtils.tsx; ui:utils/Alerts/ AlertsUtil.tsx, AlertsUtilPure.ts
+- 쓰는 스키마 (1): schema:events/ eventSubscription.json
+
+## DestinationSelectItem.utils.ts
+- 이 파일을 씀 (1): ui:components/Alerts/DestinationFormItem/DestinationSelectItem/ DestinationSelectItem.tsx
+- 이 파일이 씀 (4): ui-core:components/base/select/ select.tsx; ui:constants/ Alerts.constants.tsx; ui:utils/ ObservabilityUtils.tsx; ui:utils/Alerts/ AlertsUtilPure.ts

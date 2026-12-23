@@ -9,7 +9,7 @@
 
 ## TestCaseIncidentManagerStatus.component.tsx
 - 이 파일을 씀 (3): ui:components/DataQuality/IncidentManager/IncidentManagerPageHeader/ IncidentManagerPageHeader.component.tsx; ui:components/Database/Profiler/DataQualityTab/ DataQualityTab.tsx; ui:components/IncidentManager/ IncidentManagerTable.component.tsx
-- 이 파일이 씀 (13): ui-core:components/foundations/ typography.tsx; ui:components/DataQuality/IncidentManager/TestCaseStatus/ InlineTestCaseIncidentStatus.component.tsx, TestCaseIncidentManagerStatus.interface.ts; ui:components/DataQuality/TestCaseStatusModal/ TestCaseStatusModal.component.tsx; ui:components/common/Badge/ Badge.component.tsx; ui:components/common/IconButtons/ EditIconButton.tsx; ui:constants/ TestSuite.constant.ts, constants.ts; ui:context/PermissionProvider/ PermissionProvider.interface.ts, PermissionProvider.tsx; ui:utils/ EntityNameUtils.ts, PermissionsUtils.ts; ui:utils/date-time/ DateTimeUtils.ts
+- 이 파일이 씀 (13): ui-core:components/foundations/ typography.tsx; ui:components/DataQuality/IncidentManager/TestCaseStatus/ InlineTestCaseIncidentStatus.component.tsx, TestCaseIncidentManagerStatus.interface.ts; ui:components/DataQuality/TestCaseStatusModal/ TestCaseStatusModal.component.tsx; ui:components/common/Badge/ Badge.component.tsx; ui:components/common/IconButtons/ EditIconButton.tsx; ui:constants/ TestSuite.constant.ts, constants.ts; ui:context/PermissionProvider/ PermissionProvider.tsx; ui:enums/ permissions.enum.ts; ui:utils/ EntityNameUtils.ts, PermissionsUtils.ts; ui:utils/date-time/ DateTimeUtils.ts
 - 쓰는 스키마 (1): schema:entity/policies/ policy.json
 
 ## TestCaseIncidentManagerStatus.interface.ts

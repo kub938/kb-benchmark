@@ -8,4 +8,4 @@
 
 ## CommonEntitySummaryInfo.tsx
 - 이 파일을 씀 (1): ui:components/KnowledgeCenter/KnowledgePageSummary/ KnowledgePageSummary.tsx
-- 이 파일이 씀 (2): ui:components/Explore/EntitySummaryPanel/CommonEntitySummaryInfo/ CommonEntitySummaryInfo.interface.ts; ui:constants/ constants.ts
+- 이 파일이 씀 (3): ui:components/Explore/EntitySummaryPanel/CommonEntitySummaryInfo/ CommonEntitySummaryInfo.interface.ts; ui:constants/ constants.ts; ui:utils/ StringUtils.ts

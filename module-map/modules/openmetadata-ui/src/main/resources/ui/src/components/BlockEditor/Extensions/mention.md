@@ -1,13 +1,13 @@
 # openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/Extensions/mention
 
-블록 에디터의 @멘션 확장. Mention 과 mentionSuggestion 이 사용자와 엔티티 제안을 띄우고 MentionList 가 목록을 그린다.
+블록 에디터의 멘션 확장. Mention 노드, mentionSuggestion, MentionList 로 @ 입력 시 사용자·팀 제안 목록을 띄운다.
+
+## Mention.ts
+- 이 파일을 씀 (1): ui:utils/ BlockEditorExtensionsClassBase.ts
 
 ## MentionList.tsx
 - 이 파일을 씀 (1): ui:components/BlockEditor/Extensions/mention/ mentionSuggestions.ts
 - 이 파일이 씀 (3): ui:components/BlockEditor/ BlockEditor.interface.ts; ui:components/common/ProfilePicture/ ProfilePicture.tsx; ui:utils/ BlockEditorPureUtils.ts
-
-## index.ts
-- 이 파일을 씀 (1): ui:utils/ BlockEditorExtensionsClassBase.ts
 
 ## mentionSuggestions.ts
 - 이 파일을 씀 (1): ui:utils/ BlockEditorExtensionsClassBase.ts

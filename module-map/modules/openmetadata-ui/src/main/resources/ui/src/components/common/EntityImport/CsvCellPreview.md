@@ -4,4 +4,4 @@ CSV 가져오기 미리보기에서 셀 값을 보여 주는 CsvCellPreview 컴�
 
 ## CsvCellPreview.component.tsx
 - 이 파일을 씀 (2): ui:utils/CSV/ CSV.utils.tsx, CSVUtilsClassBase.tsx
-- 이 파일이 씀 (4): ui:constants/ regex.constants.ts; ui:utils/ ColorUtils.ts, Fqn.ts, StringUtils.ts
+- 이 파일이 씀 (5): ui-core:components/base/tooltip/ tooltip.tsx; ui:constants/ regex.constants.ts; ui:utils/ ColorUtils.ts, Fqn.ts, StringUtils.ts

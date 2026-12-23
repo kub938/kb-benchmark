@@ -4,10 +4,10 @@
 
 ## TestDefinitionList.component.tsx
 - 이 파일을 씀 (1): ui:pages/TestLibrary/ TestLibraryPage.tsx
-- 이 파일이 씀 (13): ui:components/Learning/LearningIcon/ LearningIcon.component.tsx; ui:components/TestLibrary/TestDefinitionForm/ TestDefinitionForm.component.tsx; ui:components/TestLibrary/TestDefinitionList/ TestDefinitionTable.component.tsx, useTestDefinitionListPage.ts; ui:components/common/DeleteModal/ DeleteModal.tsx; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolder.tsx; ui:components/common/atoms/filters/ useFilterSelection.tsx, useQuickFiltersWithComponent.tsx; ui:constants/ Learning.constants.ts, TestDefinition.constants.ts; ui:enums/ common.enum.ts, search.enum.ts; ui:utils/ EntityNameUtils.ts
+- 이 파일이 씀 (15): ui-core:components/base/input/ input.tsx; ui:components/Learning/LearningIcon/ LearningIcon.component.tsx; ui:components/TestLibrary/TestDefinitionForm/ TestDefinitionForm.component.tsx; ui:components/TestLibrary/TestDefinitionList/ TestDefinitionTable.component.tsx, useTestDefinitionListPage.ts; ui:components/common/DeleteModal/ DeleteModal.tsx; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolder.tsx; ui:components/common/atoms/filters/ useFilterSelection.tsx, useQuickFiltersWithComponent.tsx; ui:components/common/atoms/navigation/ useListSearchInput.tsx; ui:constants/ Learning.constants.ts, TestDefinition.constants.ts; ui:enums/ common.enum.ts, search.enum.ts; ui:utils/ EntityNameUtils.ts
 
 ## TestDefinitionTable.component.tsx
-- 이 파일을 씀 (1): ui:components/TestLibrary/TestDefinitionList/ TestDefinitionList.component.tsx
+- 이 파일을 씀 (2): ui:components/TestLibrary/TestDefinitionList/ TestDefinitionList.component.tsx; ui:components/observability/TestLibrary/ TestLibraryPage.tsx
 - 이 파일이 씀 (9): ui-core:/ index.ts; ui-core:components/application/empty-placeholder/ empty-placeholder.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/skeleton/ skeleton.tsx; ui:components/TestLibrary/TestDefinitionList/ TestDefinitionTable.interface.ts; ui:components/common/NextPrevious/ NextPrevious.tsx; ui:components/common/RichTextEditor/ RichTextEditorPreviewNew.tsx; ui:utils/ EntityNameUtils.ts, TestDefinitionUtils.ts
 - 쓰는 스키마 (3): schema:entity/ bot.json; schema:entity/policies/ policy.json; schema:tests/ testDefinition.json
 
@@ -26,8 +26,8 @@
 - 이 파일이 씀 (6): ui:components/Explore/ ExplorePage.interface.ts; ui:constants/ TestDefinition.constants.ts, constants.ts; ui:hooks/ useTableFilters.ts; ui:hooks/paging/ usePaging.ts; ui:utils/ TestDefinitionUtils.ts
 
 ## useTestDefinitionListPage.ts
-- 이 파일을 씀 (1): ui:components/TestLibrary/TestDefinitionList/ TestDefinitionList.component.tsx
-- 이 파일이 씀 (7): ui:components/TestLibrary/TestDefinitionList/ useTestDefinitionData.ts, useTestDefinitionFilters.ts, useTestDefinitionModals.ts, useTestDefinitionRowPermissions.ts; ui:components/common/NextPrevious/ NextPrevious.interface.ts; ui:constants/ constants.ts; ui:hooks/paging/ usePaging.ts
+- 이 파일을 씀 (2): ui:components/TestLibrary/TestDefinitionList/ TestDefinitionList.component.tsx; ui:components/observability/TestLibrary/ TestLibraryPage.tsx
+- 이 파일이 씀 (8): ui:components/TestLibrary/TestDefinitionList/ useTestDefinitionData.ts, useTestDefinitionFilters.ts, useTestDefinitionModals.ts, useTestDefinitionRowPermissions.ts; ui:components/common/NextPrevious/ NextPrevious.interface.ts; ui:constants/ TestDefinition.constants.ts, constants.ts; ui:hooks/paging/ usePaging.ts
 
 ## useTestDefinitionModals.ts
 - 이 파일을 씀 (1): ui:components/TestLibrary/TestDefinitionList/ useTestDefinitionListPage.ts
@@ -36,5 +36,5 @@
 
 ## useTestDefinitionRowPermissions.ts
 - 이 파일을 씀 (1): ui:components/TestLibrary/TestDefinitionList/ useTestDefinitionListPage.ts
-- 이 파일이 씀 (4): ui:context/PermissionProvider/ PermissionProvider.interface.ts, PermissionProvider.tsx; ui:utils/ PermissionsUtils.ts, ToastUtils.ts
+- 이 파일이 씀 (5): ui:context/PermissionProvider/ PermissionProvider.interface.ts, PermissionProvider.tsx; ui:enums/ permissions.enum.ts; ui:hooks/useEntityPermissions/ useBulkEntityPermissions.ts; ui:utils/ PermissionsUtils.ts
 - 쓰는 스키마 (2): schema:entity/policies/ policy.json; schema:tests/ testDefinition.json

@@ -7,11 +7,12 @@ Audit logs.
 ## service:audit
 변경 이벤트를 audit_log 테이블에 기록하고 조회하는 감사 로그. AuditLogConsumer 가 change_event 를 읽어 저장하고 AuditLogRepository 가 조회와 내보내기를 맡는다.
 - 파일 5개
-- 이어진 모듈: schema:type, service:, service:jdbi3, service:security/auth
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AuditLogConsumer.java, AuditLogRepository.java); 새 이름: lookupIsBot, resolveMissingFqn, isAuthEvent, appendEq
+- 이어진 모듈: schema:type, service:jdbi3, service:, service:security/auth
 
 ## service:jdbi3
-엔티티별 Repository 와 CollectionDAO 로 DB 에 저장하고 조회한다. EntityRepository 를 상속해 테이블, 용어집, 태그, 사용자, 테스트, 워크플로 등 모든 엔티티를 다룬다.
-- 이 영역의 파일 1개 (폴더 전체 142개): AuditReportRepository.java
+JDBI 기반 저장소 계층. EntityRepository 를 상속한 엔티티별 Repository 와 CollectionDAO 및 도메인별 DAO 가 DB 저장, 관계, 필드 채우기를 맡는다.
+- 이 영역의 파일 1개 (폴더 전체 175개): AuditReportRepository.java
 - 이어진 모듈: service:resources/ai, service:, service:util, schema:entity/ai
 
 ## service:resources/audit

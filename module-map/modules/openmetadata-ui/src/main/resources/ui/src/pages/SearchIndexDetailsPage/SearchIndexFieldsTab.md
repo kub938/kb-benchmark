@@ -4,5 +4,5 @@
 
 ## SearchIndexFieldsTab.tsx
 - 이 파일을 씀 (2): ui:utils/ SearchIndexUtils.tsx; ui:utils/GenericWidget/ GenericWidgetUtils.tsx
-- 이 파일이 씀 (6): ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/Customization/GenericProvider/ GenericContext.ts; ui:components/common/Skeleton/EntityDetailWidgetSkeleton/ EntityDetailWidgetSkeleton.component.tsx; ui:hooks/ useFqn.ts; ui:pages/SearchIndexDetailsPage/SearchIndexFieldsTable/ SearchIndexFieldsTable.tsx; ui:utils/ TablePureUtils.ts
+- 이 파일이 씀 (7): ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/Customization/GenericProvider/ GenericContext.ts; ui:components/common/Skeleton/EntityDetailWidgetSkeleton/ EntityDetailWidgetSkeleton.component.tsx; ui:hooks/ useFqn.ts; ui:pages/SearchIndexDetailsPage/SearchIndexFieldsTable/ SearchIndexFieldsTable.tsx; ui:utils/ PermissionDerivation.ts, TablePureUtils.ts
 - 쓰는 스키마 (1): schema:entity/data/ searchIndex.json

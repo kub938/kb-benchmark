@@ -8,5 +8,5 @@
 
 ## TableTags.interface.ts
 - 이 파일을 씀 (2): ui:components/Database/TableTags/ TableTags.component.tsx; ui:utils/TableTags/ TableTags.utils.tsx
-- 이 파일이 씀 (2): ui:enums/ entity.enum.ts; ui:pages/DashboardDetailsPage/ DashboardDetailsPage.component.tsx
+- 이 파일이 씀 (2): ui:enums/ entity.enum.ts; ui:interface/entity/ chart.interface.ts
 - 쓰는 스키마 (5): schema:entity/data/ mlmodel.json, pipeline.json, table.json, topic.json; schema:type/ tagLabel.json
