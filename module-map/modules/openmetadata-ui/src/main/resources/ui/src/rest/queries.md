@@ -1,6 +1,6 @@
 # openmetadata-ui/src/main/resources/ui/src/rest/queries
 
-엔티티를 FQN 으로 조회하는 react-query 키, 쿼리 함수, prefetch 모음. 테이블, 대시보드, 용어집, 도메인, 태그 등의 기본 조회 필드를 정한다.
+엔티티를 FQN 으로 가져오는 React Query 공용 코드. 테이블, 대시보드, 용어집, 태그, 도메인 등의 queryKey, queryFn, prefetch 함수가 있다.
 
 ## apiCollectionQuery.ts
 - 이 파일을 씀 (1): ui:pages/APICollectionPage/ APICollectionPage.tsx
@@ -48,8 +48,8 @@
 - 쓰는 스키마 (2): schema:entity/data/ databaseSchema.json; schema:type/ include.json
 
 ## docStoreQuery.ts
-- 이 파일을 씀 (5): ui:hooks/ useCustomPages.ts, useResolvedAppMode.ts; ui:pages/CustomizablePage/ CustomizablePage.tsx; ui:pages/DataMarketplacePage/ DataMarketplacePage.component.tsx; ui:pages/MyDataPage/ MyDataPage.component.tsx
-- 이 파일이 씀 (3): ui:constants/ char.constants.ts; ui:enums/ entity.enum.ts; ui:rest/ DocStoreAPI.ts
+- 이 파일을 씀 (5): ui:components/Auth/AuthProviders/ AuthProvider.tsx; ui:hooks/ useCustomPages.ts; ui:pages/CustomizablePage/ CustomizablePage.tsx; ui:pages/DataMarketplacePage/ DataMarketplacePage.component.tsx; ui:pages/MyDataPage/ MyDataPage.component.tsx
+- 이 파일이 씀 (4): ui:constants/ char.constants.ts; ui:enums/ entity.enum.ts; ui:rest/ DocStoreAPI.ts; ui:utils/CustomizePage/ PersonaPage.utils.ts
 - 쓰는 스키마 (1): schema:entity/docStore/ document.json
 
 ## domainQuery.ts
@@ -69,7 +69,7 @@
 ## incidentManagerQuery.ts
 - 이 파일을 씀 (1): ui:pages/IncidentManager/IncidentManagerDetailPage/ useTestCaseDetailPage.tsx
 - 이 파일이 씀 (2): ui:enums/ entity.enum.ts; ui:rest/ testAPI.ts
-- 쓰는 스키마 (1): schema:tests/ testCase.json
+- 쓰는 스키마 (2): schema:tests/ testCase.json; schema:type/ include.json
 
 ## metricQuery.ts
 - 이 파일을 씀 (1): ui:pages/MetricsPage/MetricDetailsPage/ MetricDetailsPage.tsx
@@ -105,6 +105,11 @@
 - 이 파일을 씀 (1): ui:pages/TagPage/ TagPage.tsx
 - 이 파일이 씀 (2): ui:enums/ entity.enum.ts; ui:rest/ tagAPI.ts
 - 쓰는 스키마 (1): schema:entity/classification/ tag.json
+
+## testSuiteQuery.ts
+- 이 파일을 씀 (1): ui:pages/TestSuiteDetailsPage/hooks/ useTestSuiteDetailsPage.tsx
+- 이 파일이 씀 (3): ui:enums/ entity.enum.ts; ui:rest/ ingestionPipelineAPI.ts, testAPI.ts
+- 쓰는 스키마 (2): schema:entity/services/ingestionPipelines/ ingestionPipeline.json; schema:type/ include.json
 
 ## topicQuery.ts
 - 이 파일을 씀 (2): ui:components/ExploreV1/ExploreSearchCard/ ExploreSearchCard.tsx; ui:pages/TopicDetails/ TopicDetailsPage.component.tsx

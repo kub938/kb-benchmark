@@ -7,4 +7,5 @@
 ## ui:contexts
 워크플로 빌더의 편집/조회 모드를 공유하는 WorkflowModeProvider 와 useWorkflowModeContext 훅.
 - 파일 1개
-- 이어진 모듈: ui:components/WorkflowDefinitions/WorkflowBuilder/forms, ui:components/WorkflowDefinitions/WorkflowBuilder, ui:hooks, ui:components/WorkflowDefinitions/WorkflowBuilder/forms/ConditionBuilder
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(WorkflowModeContext.tsx); 이름은 그대로
+- 이어진 모듈: ui:components/WorkflowDefinitions/WorkflowBuilder/forms, ui:components/WorkflowDefinitions/WorkflowBuilder, ui:hooks, schema:governance/workflows

@@ -9,9 +9,9 @@
 
 ## FeedCardFooter.interface.ts
 - 이 파일을 씀 (1): ui:components/ActivityFeed/ActivityFeedCardV2/FeedCardFooter/ FeedCardFooterNew.tsx
-- 쓰는 스키마 (1): schema:entity/feed/ thread.json
+- 쓰는 스키마 (1): schema:entity/feed/ conversation.json
 
 ## FeedCardFooterNew.tsx
-- 이 파일을 씀 (2): ui:components/ActivityFeed/ActivityFeedCardNew/ ActivityFeedcardNew.component.tsx, CommentCard.component.tsx
-- 이 파일이 씀 (6): ui:components/ActivityFeed/ActivityFeedCardV2/FeedCardFooter/ FeedCardFooter.interface.ts; ui:components/ActivityFeed/ActivityFeedProvider/ ActivityFeedProvider.tsx; ui:components/ActivityFeed/Reactions/ Reactions.tsx; ui:components/common/PopOverCard/ UserPopOverCard.tsx; ui:components/common/ProfilePicture/ ProfilePicture.tsx; ui:enums/ reactions.enum.ts
+- 이 파일을 씀 (1): ui:components/ActivityFeed/ActivityFeedCardNew/ ActivityFeedcardNew.component.tsx
+- 이 파일이 씀 (7): ui-core:components/base/avatar/ avatar-stack.tsx; ui:components/ActivityFeed/ActivityFeedCardV2/FeedCardFooter/ FeedCardFooter.interface.ts; ui:components/ActivityFeed/ActivityFeedProvider/ ActivityFeedProvider.tsx; ui:components/ActivityFeed/Reactions/ Reactions.tsx; ui:components/common/PopOverCard/ UserPopOverCard.tsx; ui:components/common/ProfilePicture/ ProfilePicture.tsx; ui:enums/ reactions.enum.ts
 - 쓰는 스키마 (1): schema:type/ reaction.json

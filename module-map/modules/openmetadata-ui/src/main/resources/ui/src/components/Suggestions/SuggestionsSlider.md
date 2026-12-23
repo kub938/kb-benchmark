@@ -4,4 +4,4 @@
 
 ## SuggestionsSlider.tsx
 - 이 파일을 씀 (1): ui:components/common/EntityDescription/ Description.tsx
-- 이 파일이 씀 (4): ui:components/Suggestions/SuggestionsProvider/ SuggestionsProvider.interface.ts, SuggestionsProvider.tsx; ui:components/common/AvatarCarousel/ AvatarCarousel.tsx; ui:types/ taskSuggestion.ts
+- 이 파일이 씀 (6): ui:components/Customization/GenericProvider/ GenericContext.ts; ui:components/Suggestions/SuggestionsProvider/ SuggestionsProvider.tsx; ui:components/common/AvatarCarousel/ AvatarCarousel.tsx; ui:enums/ Suggestion.enum.ts; ui:types/ taskSuggestion.ts; ui:utils/ PermissionDerivation.ts

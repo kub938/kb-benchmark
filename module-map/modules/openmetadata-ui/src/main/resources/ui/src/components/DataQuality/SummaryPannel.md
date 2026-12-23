@@ -7,14 +7,14 @@
 - 이 파일이 씀 (4): ui:components/DataQuality/SummaryPannel/ SummaryPanel.interface.ts, useTestSummaryCards.ts; ui:components/DataQuality/SummaryPannel/SummaryPieChartCard/ SummaryPieChartCard.component.tsx; ui:constants/ Color.constants.ts
 
 ## SummaryDonut.component.tsx
-- 이 파일을 씀 (1): ui:components/DataQuality/SummaryPannel/SummaryPieChartCard/ SummaryPieChartCard.component.tsx
-- 이 파일이 씀 (2): ui:components/DataQuality/SummaryPannel/ SummaryPanel.interface.ts; ui:constants/ Color.constants.ts
+- 이 파일을 씀 (2): ui:components/DataQuality/SummaryPannel/SummaryPieChartCard/ SummaryPieChartCard.component.tsx; ui:components/observability/DataQuality/ DqSummaryPanel.tsx
+- 이 파일이 씀 (2): ui:components/DataQuality/SummaryPannel/ SummaryPanel.interface.ts; ui:hooks/ useChartColors.ts
 
 ## SummaryPanel.interface.ts
-- 이 파일을 씀 (4): ui:components/DataQuality/SummaryPannel/ PieChartSummaryPanel.component.tsx, SummaryDonut.component.tsx, useTestSummaryCards.ts; ui:components/DataQuality/SummaryPannel/SummaryPieChartCard/ SummaryPieChartCard.component.tsx
+- 이 파일을 씀 (6): ui:components/DataQuality/SummaryPannel/ PieChartSummaryPanel.component.tsx, SummaryDonut.component.tsx, useTestSummaryCards.ts; ui:components/DataQuality/SummaryPannel/SummaryPieChartCard/ SummaryPieChartCard.component.tsx; ui:components/observability/DataQuality/ DqSummaryPanel.constants.ts, DqSummaryPanel.tsx
 - 쓰는 스키마 (1): schema:tests/ testSuite.json
 
 ## useTestSummaryCards.ts
-- 이 파일을 씀 (1): ui:components/DataQuality/SummaryPannel/ PieChartSummaryPanel.component.tsx
+- 이 파일을 씀 (2): ui:components/DataQuality/SummaryPannel/ PieChartSummaryPanel.component.tsx; ui:components/observability/DataQuality/ DqSummaryPanel.tsx
 - 이 파일이 씀 (2): ui:components/DataQuality/SummaryPannel/ SummaryPanel.interface.ts; ui:utils/ NumberUtils.ts
 - 쓰는 스키마 (1): schema:tests/ testSuite.json

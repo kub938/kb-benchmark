@@ -8,7 +8,7 @@
 
 ## DataQualityPureUtils.ts
 - 이 파일을 씀 (14): ui:components/DataQuality/AddDataQualityTest/components/ TestCaseFormBody.tsx, TestCaseFormDrawer.tsx; ui:components/DataQuality/AddTestCaseList/ AddTestCaseList.component.tsx; ui:components/DataQuality/ChartWidgets/EntityHealthStatusPieChartWidget/ EntityHealthStatusPieChartWidget.component.tsx; ui:components/DataQuality/ChartWidgets/StatusByDimensionCardWidget/ StatusByDimensionCardWidget.component.tsx; ui:components/DataQuality/ChartWidgets/TestCaseStatusPieChartWidget/ TestCaseStatusPieChartWidget.component.tsx; ui:components/DataQuality/DataQualityDashboard/ DqDashboardSectionContent.component.tsx; ui:components/DataQuality/TestCases/ useTestCaseList.ts; ui:components/Database/ColumnDetailPanel/ ColumnDetailPanel.component.tsx; ui:components/Database/Profiler/TableProfiler/ TableProfiler.interface.ts, TableProfilerProvider.tsx; ui:pages/DataQuality/ DataQualityProvider.tsx; ui:pages/IncidentManager/IncidentManagerDetailPage/ TestCaseClassBase.ts; ui:rest/ dataQualityDashboardAPI.ts
-- 이 파일이 씀 (17): ui:components/DataQuality/ DataQuality.interface.ts; ui:components/DataQuality/AddDataQualityTest/ AddDataQualityTest.interface.ts; ui:components/DataQuality/ChartWidgets/StatusCardWidget/ StatusCardWidget.interface.ts; ui:components/SearchDropdown/ SearchDropdown.interface.ts; ui:constants/ DataQuality.constants.ts, profiler.constant.ts; ui:enums/ TestSuite.enum.ts; ui:interface/ search.interface.ts; ui:pages/DataQuality/ DataQualityPage.interface.ts; ui:rest/ testAPI.ts; ui:utils/ DatePickerMenuUtils.tsx, EntityLink.ts, EntityPureUtils.ts, FeedUtilsPure.ts, RouterUtils.ts, TablePureUtils.ts; ui:utils/date-time/ DateTimeUtils.ts
+- 이 파일이 씀 (20): ui:components/DataQuality/ DataQuality.interface.ts; ui:components/DataQuality/AddDataQualityTest/ AddDataQualityTest.interface.ts; ui:components/DataQuality/ChartWidgets/StatusCardWidget/ StatusCardWidget.interface.ts; ui:components/SearchDropdown/ SearchDropdown.interface.ts; ui:constants/ DataQuality.constants.ts, DataQualityDimension.constants.ts, profiler.constant.ts; ui:enums/ DataQuality.enum.ts, TestSuite.enum.ts; ui:interface/ search.interface.ts; ui:interface/observability/ dataQuality.interface.ts; ui:pages/DataQuality/ DataQualityPage.interface.ts; ui:rest/ testAPI.ts; ui:utils/ DatePickerMenuUtils.tsx, EntityLink.ts, EntityPureUtils.ts, FeedUtilsPure.ts, RouterUtils.ts, TablePureUtils.ts; ui:utils/date-time/ DateTimeUtils.ts
 - 쓰는 스키마 (6): schema:api/tests/ createTestCase.json; schema:entity/data/ table.json; schema:entity/feed/ testCaseResult.json; schema:tests/ dataQualityReport.json, testCase.json, testDefinition.json
 
 ## DataQualityUtils.tsx
@@ -16,7 +16,7 @@
 - 이 파일이 씀 (3): ui:components/common/SelectionCardGroup/ SelectionCardGroup.interface.ts; ui:constants/ constants.ts; ui:enums/ TestSuite.enum.ts
 
 ## FormFieldDocs.ts
-- 이 파일을 씀 (2): ui:components/DataQuality/AddDataQualityTest/components/ TestCaseFormBody.tsx; ui:components/TestLibrary/TestDefinitionForm/ TestDefinitionFormBody.tsx
+- 이 파일을 씀 (3): ui:components/DataQuality/AddDataQualityTest/components/ TestCaseFormBody.tsx; ui:components/TestLibrary/TestDefinitionForm/ TestDefinitionFormBody.tsx; ui:components/observability/Alerts/ AlertAiFormFields.component.tsx
 - 이 파일이 씀 (2): ui:rest/ miscAPI.ts; ui:utils/i18next/ LocalUtil.interface.ts
 
 ## FormHintDocUtils.ts
@@ -32,6 +32,6 @@
 - 이 파일이 씀 (2): ui:constants/ appMode.constants.ts; ui:hooks/ useAppMode.ts
 
 ## TestSummaryGraphUtils.ts
-- 이 파일을 씀 (2): ui:components/Database/Profiler/TestSummary/ TestSummaryGraph.tsx; ui:components/Database/Profiler/TestSummaryCustomTooltip/ TestSummaryCustomTooltip.component.tsx
+- 이 파일을 씀 (4): ui:components/Database/Profiler/TestSummary/ TestSummary.utils.ts, TestSummaryGraph.tsx, TestSummaryStatusKey.tsx; ui:components/Database/Profiler/TestSummaryCustomTooltip/ TestSummaryCustomTooltip.component.tsx
 - 이 파일이 씀 (7): ui:components/Database/Profiler/ProfilerDashboard/ profilerDashboard.interface.ts; ui:constants/ Color.constants.ts, profiler.constant.ts; ui:utils/ ChartUtils.tsx, DataInsightPureUtils.ts, TaskNavigationUtils.ts; ui:utils/date-time/ DateTimeUtils.ts
-- 쓰는 스키마 (3): schema:entity/feed/ thread.json; schema:entity/tasks/ task.json; schema:tests/ testCase.json
+- 쓰는 스키마 (2): schema:entity/tasks/ task.json; schema:tests/ testCase.json

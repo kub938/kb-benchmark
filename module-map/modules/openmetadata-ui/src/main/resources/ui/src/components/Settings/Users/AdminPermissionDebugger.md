@@ -8,5 +8,5 @@
 - 쓰는 스키마 (1): schema:entity/policies/accessControl/ resourcePermission.json
 
 ## AdminPermissionDebugger.constants.ts
-- 이 파일을 씀 (1): ui:components/Settings/Users/AdminPermissionDebugger/ AdminPermissionDebugger.component.tsx
+- 이 파일을 씀 (2): ui:components/Settings/Users/AdminPermissionDebugger/ AdminPermissionDebugger.component.tsx; ui:components/discovery/personal-space/Profile/tabs/access-control/ AccessControl.constants.ts
 - 쓰는 스키마 (1): schema:entity/policies/accessControl/ resourcePermission.json

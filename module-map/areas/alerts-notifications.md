@@ -18,6 +18,7 @@
 ## ui:components/Alerts/AlertDetails/AlertRecentEventsTab
 알림 상세의 최근 이벤트 탭. AlertRecentEventsTab 이 AlertEventDetailsToDisplay 형태로 이벤트를 보여준다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AlertRecentEventsTab.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:utils/Alerts, schema:events/api, ui:components/common/NextPreviousWithOffset
 
 ## ui:components/Alerts/AlertFormSourceItem
@@ -26,39 +27,25 @@
 - 이어진 모듈: ui:components/Alerts/AlertDetails/AlertConfigDetails, ui:components/common/FormCardSection, ui:hooks, ui:pages/AddNotificationPage
 
 ## ui:components/Alerts/DestinationFormItem
-알림 폼의 대상(destination) 입력 항목. DestinationFormItem 컴포넌트와 DestinationFormItemProps 타입을 담는다.
-- 파일 2개
-- 이어진 모듈: ui:utils/Alerts, schema:events, schema:events/api, ui:components/Alerts/AlertDetails/AlertConfigDetails
+알림(Alert) 설정의 대상(Destination) 입력 항목. 외부 대상 유형 판별(hasExternalDestination), 테스트 가능 대상 추출, 폼 필드 등록·검증 브리지가 있다.
+- 파일 5개
+- 이어진 모듈: ui:components/discovery/personal-space/Profile/tabs/notification, ui:constants, ui:pages/AddObservabilityPage, schema:events
 
 ## ui:components/Alerts/DestinationFormItem/DestinationSelectItem
-알림 대상 종류를 고르는 항목 DestinationSelectItem 컴포넌트와 DestinationSelectItemProps 타입.
+알림 대상 유형을 고르는 DestinationSelectItem. buildGroupedOptions로 대상 옵션을 그룹으로 묶어 보여 준다.
+- 파일 3개
+- 이어진 모듈: ui:utils/Alerts, schema:events, ui:utils, ui-core:
+
+## ui:components/Alerts/DestinationFormItem/DestinationSelectItem/DestinationConfigField
+알림 대상별 설정 입력 DestinationConfigField. isValidEmailAddress로 이메일을 검증하고 펼쳐진 설정 키를 계산한다.
 - 파일 2개
-- 이어진 모듈: schema:events, ui:constants, ui:utils/Alerts, schema:events/api
+- 이어진 모듈: ui-core:components/base/input, ui:constants, schema:events, ui-core:
 
 ## ui:components/Alerts/DestinationFormItem/TeamAndUserSelectItem
 알림(Alert) 대상 폼에서 팀과 사용자를 고르는 선택 항목 컴포넌트. TeamAndUserSelectItem 과 TeamAndUserSelectItemProps 를 정의한다.
 - 파일 2개
-- 이어진 모듈: ui:components/common/AsyncSelectList, schema:events, ui:components/common/Loader, ui:constants
-
-## ui:components/Alerts/DestinationFormItemV2
-알림 대상(Destination) 설정 폼의 V2 항목 컴포넌트. DestinationFormItemV2 가 대상 선택과 설정 필드를 묶어 보여 준다.
-- 파일 2개
-- 이어진 모듈: ui-core:components/base/buttons, ui-core:components/base/card, ui-core:components/base/divider, ui-core:components/base/grid
-
-## ui:components/Alerts/DestinationFormItemV2/DestinationSelectItemV2
-알림 폼 V2에서 알림 대상 유형(Slack, 이메일 등)을 고르는 DestinationSelectItemV2 컴포넌트. 선택한 유형에 맞는 설정 필드를 연결한다.
-- 파일 2개
-- 이어진 모듈: schema:events, ui:utils/Alerts, ui-core:, ui-core:components/base/alert
-
-## ui:components/Alerts/DestinationFormItemV2/DestinationSelectItemV2/DestinationConfigField
-알림 대상 V2에서 선택한 대상 유형별 설정 값(엔드포인트, 수신자 등)을 입력받는 DestinationConfigField 컴포넌트.
-- 파일 1개
-- 이어진 모듈: ui-core:components/base/input, schema:events, ui-core:, ui-core:components/application/accordion
-
-## ui:components/Alerts/DestinationFormItemV2/TeamAndUserSelectItemV2
-알림 폼 V2에서 수신할 팀과 사용자를 고르는 TeamAndUserSelectItemV2 컴포넌트와 TeamAndUserSelectItemV2Props 타입.
-- 파일 2개
-- 이어진 모듈: ui:components/common/AsyncSelectList, ui-core:components/base/badges, ui-core:components/base/checkbox, ui-core:components/base/input
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(TeamAndUserSelectItem.interface.ts, TeamAndUserSelectItem.tsx); 이름은 그대로
+- 이어진 모듈: ui:components/common/AsyncSelectList, ui-core:components/application/popover, ui-core:components/base/badges, ui-core:components/base/checkbox
 
 ## ui:components/Alerts/FQNListSelect
 알림 필터에서 엔티티 FQN 목록을 고르는 FQNListSelect 컴포넌트. resolveWildcardFqns 가 와일드카드가 든 FQN 을 실제 FQN 으로 풀어 준다.
@@ -84,49 +71,57 @@
 ## ui:pages/AddObservabilityPage
 관측성(Observability) 알림을 추가하는 AddObservabilityPage. 리소스 설명자 변환 유틸과 폼 관련 타입을 포함한다.
 - 파일 3개
-- 이어진 모듈: ui:pages/AddObservabilityPage/hooks, schema:events, ui:pages/AddObservabilityPage/components, ui:utils
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AddObservabilityPage.interface.ts, ObservabilityAlertForm.utils.ts); 새 이름: UseAlertFormDataOptions, UseAlertFormDataReturn; 없어진 이름: ModifiedWebhookConfig, ModifiedDestination, ModifiedEventSubscription, ModifiedCreateEventSubscription
+- 이어진 모듈: ui:components/observability/Alerts, ui:pages/AddObservabilityPage/hooks, schema:events, ui:pages/AddObservabilityPage/components
 
 ## ui:pages/AddObservabilityPage/components
 관측성 알림 생성 폼 컴포넌트 ObservabilityAlertForm 과 입력 필드 묶음 ObservabilityAlertFormFields.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ObservabilityAlertFormFields.tsx); 이름은 그대로
 - 이어진 모듈: ui:pages/AddObservabilityPage, ui:constants, schema:entity/events, schema:events
 
 ## ui:pages/AddObservabilityPage/hooks
-관측성 알림 폼의 상태, 대상 리소스 목록, 알림 템플릿을 다루는 useObservabilityAlertForm, useObservabilityAlertResources, useObservabilityAlertTemplates 훅.
-- 파일 3개
-- 이어진 모듈: ui:pages/AddObservabilityPage, ui:utils, ui:rest, ui:context/PermissionProvider
+관찰성 알림 추가 페이지의 폼 훅. useAlertFormData, useAlertResources, useObservabilityAlertForm 이 알림 소스, 템플릿, 저장을 처리한다.
+- 파일 5개
+- 이어진 모듈: ui:pages/AddObservabilityPage, ui:utils, ui:rest, schema:events
 
 ## ui:pages/AlertDetailsPage
 알림(Alert) 상세 페이지 AlertDetailsPage. 설정, 최근 이벤트 등 탭과 AlertDetailsPageProps 를 정의한다.
 - 파일 2개
-- 이어진 모듈: ui:pages/AlertDetailsPage/hooks, ui:components/AppRouter, ui:enums, ui:pages/AlertDetailsPage/components
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AlertDetailsPage.interface.ts); 없어진 이름: AlertDetailsPermissions
+- 이어진 모듈: ui:components/AppRouter, ui:pages/AlertDetailsPage/components, ui:pages/AlertDetailsPage/hooks, ui:components/PageLayoutV1
 
 ## ui:pages/AlertDetailsPage/components
 알림 상세 화면의 본문을 그리는 AlertDetailsContent 컴포넌트.
 - 파일 1개
-- 이어진 모듈: ui:pages/AlertDetailsPage, schema:events, ui:components/Entity/EntityHeaderTitle, ui:components/common/DeleteModal
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AlertDetailsContent.tsx); 이름은 그대로
+- 이어진 모듈: ui:enums, ui:pages/AlertDetailsPage, schema:events, ui-core:components/application/owner
 
 ## ui:pages/AlertDetailsPage/hooks
-알림 상세 페이지의 데이터 조회와 상태를 맡는 useAlertDetailsPage, 권한 계산을 맡는 useAlertDetailsPermissions 훅.
-- 파일 2개
-- 이어진 모듈: ui:utils, ui:pages/AlertDetailsPage, ui:constants, ui:context/PermissionProvider
+알림 상세 페이지의 상태와 동작을 묶은 useAlertDetailsPage 훅.
+- 파일 1개
+- 이어진 모듈: ui:enums, ui:pages/AlertDetailsPage, ui:components/Alerts/AlertDetails/AlertConfigDetails, ui:components/Alerts/AlertDetails/AlertDiagnosticInfo
 
 ## ui:pages/NotificationListPage
 알림 목록 페이지. NotificationListPage.tsx 가 사용자의 알림을 목록으로 보여준다.
 - 파일 1개
-- 이어진 모듈: ui:constants, ui:utils, ui:components/common/TitleBreadcrumb, ui:context/PermissionProvider
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(NotificationListPage.tsx); 이름은 그대로
+- 이어진 모듈: ui:utils, ui:constants, ui:enums, ui:components/common/TitleBreadcrumb
 
 ## ui:pages/ObservabilityAlertsPage
 관측성 알림 페이지. ObservabilityAlertsPage.tsx 가 알림 목록 화면을 구성하고, 상수와 utils 가 표 열 배치 클래스를 정한다.
 - 파일 4개
-- 이어진 모듈: ui:pages/ObservabilityAlertsPage/components, ui:pages/ObservabilityAlertsPage/hooks, schema:events, schema:type
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ObservabilityAlertsPage.interface.ts); 이름은 그대로
+- 이어진 모듈: ui:pages/ObservabilityAlertsPage/components, ui:components/observability/Alerts, ui:pages/ObservabilityAlertsPage/hooks, schema:events
 
 ## ui:pages/ObservabilityAlertsPage/components
 관측성 알림 목록의 구성 요소. ObservabilityAlertsHeader, ObservabilityAlertsTable, ObservabilityAlertActions 가 머리말·표·행 작업을 그린다.
 - 파일 3개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ObservabilityAlertsTable.tsx); 이름은 그대로
 - 이어진 모듈: ui:pages/ObservabilityAlertsPage, schema:events, ui:constants, ui:utils
 
 ## ui:pages/ObservabilityAlertsPage/hooks
 관측성 알림 페이지용 훅. useObservabilityAlerts 가 알림 목록 조회와 권한, 삭제 같은 상태와 동작을 제공한다.
 - 파일 1개
-- 이어진 모듈: ui:pages/ObservabilityAlertsPage, ui:context/PermissionProvider, ui:utils, schema:events
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(useObservabilityAlerts.ts); 이름은 그대로
+- 이어진 모듈: ui:pages/ObservabilityAlertsPage, ui:utils, ui:context/PermissionProvider, schema:events

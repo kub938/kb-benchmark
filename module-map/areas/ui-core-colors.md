@@ -7,4 +7,5 @@
 ## ui-core:colors
 테마 색상 유틸. colorValidation이 hex 색상 검증과 WCAG AA 대비를 계산하고 defaultColors, entityPalette가 기본 색상과 엔티티별 색상을 제공한다.
 - 파일 4개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(entityPalette.ts); 새 이름: EntityPaletteColor, ENTITY_PALETTE, getEntityPalettePresentationColor
 - 이어진 모듈: ui-core:components/application/form-field/fields, ui-core:

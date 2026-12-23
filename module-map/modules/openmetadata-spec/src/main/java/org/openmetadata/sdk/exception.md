@@ -22,7 +22,7 @@ SDK 예외 클래스 모음. WebServiceException을 바탕으로 검색, CSV 내
 - 이 파일이 씀 (1): openmetadata-spec/src/main/java/org/openmetadata/sdk/exception/ WebServiceException.java
 
 ## IngestionRunnerUnavailableException.java
-- 이 파일을 씀 (1): service:jdbi3/ IngestionPipelineRepository.java
+- 이 파일을 씀 (2): service:clients/pipeline/airflow/ AirflowRESTClient.java; service:jdbi3/ IngestionPipelineRepository.java
 - 이 파일이 씀 (1): openmetadata-spec/src/main/java/org/openmetadata/sdk/exception/ PipelineServiceClientException.java
 
 ## PipelineServiceClientException.java
@@ -37,7 +37,7 @@ SDK 예외 클래스 모음. WebServiceException을 바탕으로 검색, CSV 내
 - 이 파일을 씀 (1): service:util/ SchemaFieldExtractor.java
 
 ## SearchException.java
-- 이 파일을 씀 (8): service:search/elasticsearch/ ElasticSearchAggregationManager.java, ElasticSearchEntityManager.java, ElasticSearchSearchManager.java, EsUtils.java; service:search/opensearch/ OpenSearchAggregationManager.java, OpenSearchEntityManager.java, OpenSearchSearchManager.java, OsUtils.java
+- 이 파일을 씀 (11): service:search/ QueryFilterShape.java, SearchEngineErrors.java, SearchShardFailures.java; service:search/elasticsearch/ ElasticSearchAggregationManager.java, ElasticSearchEntityManager.java, ElasticSearchSearchManager.java, EsUtils.java; service:search/opensearch/ OpenSearchAggregationManager.java, OpenSearchEntityManager.java, OpenSearchSearchManager.java, OsUtils.java
 - 이 파일이 씀 (1): openmetadata-spec/src/main/java/org/openmetadata/sdk/exception/ WebServiceException.java
 
 ## SearchIndexNotFoundException.java
@@ -53,4 +53,4 @@ SDK 예외 클래스 모음. WebServiceException을 바탕으로 검색, CSV 내
 - 이 파일이 씀 (1): openmetadata-spec/src/main/java/org/openmetadata/sdk/exception/ WebServiceException.java
 
 ## WebServiceException.java
-- 이 파일을 씀 (34): service:apps/ AppException.java; service:clients/pipeline/ MeteredPipelineServiceClient.java; service:exception/ AppException.java, BadRequestException.java, BulkLimitException.java, CatalogGenericExceptionMapper.java, CustomExceptionMessage.java, DataContractValidationException.java, EntityLockedException.java, EntityMaskException.java, EntityNotFoundException.java, IncidentManagerException.java, IngestionPipelineDeploymentException.java, InvalidServiceConnectionException.java, LimitsException.java, ReflectionException.java, SecretsManagerException.java, SystemSettingsException.java, TaskStateConflictException.java, UnhandledServerException.java; service:migration/ MigrationValidationClientException.java; service:security/ SecurityUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/exception/ JsonParsingException.java; openmetadata-spec/src/main/java/org/openmetadata/sdk/exception/ AssetServiceException.java, AttachmentException.java, CSVExportException.java, EntitySpecViolationException.java, EntityUpdateException.java, PipelineServiceClientException.java, PipelineServiceVersionException.java, SearchException.java, SearchIndexNotFoundException.java, SuggestionException.java, UserCreationException.java
+- 이 파일을 씀 (36): service:apps/ AppException.java; service:clients/pipeline/ MeteredPipelineServiceClient.java; service:exception/ AppException.java, BadRequestException.java, BulkLimitException.java, CatalogGenericExceptionMapper.java, CustomExceptionMessage.java, DataContractValidationException.java, EntityLockedException.java, EntityMaskException.java, EntityNotFoundException.java, IncidentManagerException.java, IngestionPipelineDeploymentException.java, InvalidServiceConnectionException.java, LimitsException.java, ReflectionException.java, SecretsManagerException.java, SystemSettingsException.java, TaskStateConflictException.java, UnhandledServerException.java; service:migration/ MigrationValidationClientException.java; service:ontology/ OntologyChangeApplicationService.java; service:secrets/ SecretsManager.java; service:security/ SecurityUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/exception/ JsonParsingException.java; openmetadata-spec/src/main/java/org/openmetadata/sdk/exception/ AssetServiceException.java, AttachmentException.java, CSVExportException.java, EntitySpecViolationException.java, EntityUpdateException.java, PipelineServiceClientException.java, PipelineServiceVersionException.java, SearchException.java, SearchIndexNotFoundException.java, SuggestionException.java, UserCreationException.java

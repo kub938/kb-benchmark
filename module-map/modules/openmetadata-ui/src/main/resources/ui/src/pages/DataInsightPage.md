@@ -13,7 +13,7 @@
 
 ## DataInsightPage.component.tsx
 - 이 파일을 씀 (1): ui:components/AppRouter/ AuthenticatedAppRouter.tsx
-- 이 파일이 씀 (16): ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolder.tsx; ui:components/common/ResizablePanels/ ResizableLeftPanels.tsx; ui:constants/ DataInsight.constants.ts, Learning.constants.ts; ui:context/PermissionProvider/ PermissionProvider.interface.ts, PermissionProvider.tsx; ui:enums/ DataInsight.enum.ts, common.enum.ts; ui:hoc/ withPageLayout.tsx; ui:interface/ data-insight.interface.ts; ui:pages/DataInsightPage/ DataInsightClassBase.ts, DataInsightProvider.tsx; ui:pages/DataInsightPage/DataInsightHeader/ DataInsightHeader.component.tsx; ui:utils/ DataInsightPureUtils.ts, PermissionsUtils.ts, useRequiredParams.ts
+- 이 파일이 씀 (16): ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolder.tsx; ui:components/common/ResizablePanels/ ResizableLeftPanels.tsx; ui:constants/ DataInsight.constants.ts, Learning.constants.ts; ui:context/PermissionProvider/ PermissionProvider.tsx; ui:enums/ DataInsight.enum.ts, common.enum.ts, permissions.enum.ts; ui:hoc/ withPageLayout.tsx; ui:interface/ data-insight.interface.ts; ui:pages/DataInsightPage/ DataInsightClassBase.ts, DataInsightProvider.tsx; ui:pages/DataInsightPage/DataInsightHeader/ DataInsightHeader.component.tsx; ui:utils/ DataInsightPureUtils.ts, PermissionsUtils.ts, useRequiredParams.ts
 - 쓰는 스키마 (2): schema:dataInsight/ dataInsightChartResult.json; schema:entity/policies/ policy.json
 
 ## DataInsightProvider.tsx
@@ -23,5 +23,5 @@
 
 ## KPIList.tsx
 - 이 파일을 씀 (1): ui:pages/DataInsightPage/ DataInsightClassBase.ts
-- 이 파일이 씀 (18): ui:components/DataInsight/ EmptyGraphPlaceholder.tsx; ui:components/common/DeleteModal/ DeleteModal.tsx; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolder.tsx; ui:components/common/NextPrevious/ NextPrevious.interface.ts; ui:components/common/Table/ Table.tsx; ui:constants/ constants.ts; ui:context/PermissionProvider/ PermissionProvider.interface.ts, PermissionProvider.tsx; ui:enums/ common.enum.ts, entity.enum.ts; ui:hooks/ useApplicationStore.ts; ui:rest/ KpiAPI.ts; ui:utils/ EntityNameUtils.ts, PermissionsUtils.ts, RouterUtils.ts, TableColumn.util.tsx; ui:utils/DeleteWidget/ DeleteWidgetUtils.ts; ui:utils/date-time/ DateTimeUtils.ts
+- 이 파일이 씀 (19): ui:components/DataInsight/ EmptyGraphPlaceholder.tsx; ui:components/common/DeleteModal/ DeleteModal.tsx; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolder.tsx; ui:components/common/NextPrevious/ NextPrevious.interface.ts; ui:components/common/Table/ Table.interface.ts, TableV2.tsx; ui:constants/ constants.ts; ui:context/PermissionProvider/ PermissionProvider.tsx; ui:enums/ common.enum.ts, entity.enum.ts, permissions.enum.ts; ui:hooks/ useApplicationStore.ts; ui:rest/ KpiAPI.ts; ui:utils/ EntityNameUtils.ts, PermissionsUtils.ts, RouterUtils.ts, TableColumn.util.tsx; ui:utils/DeleteWidget/ DeleteWidgetUtils.ts; ui:utils/date-time/ DateTimeUtils.ts
 - 쓰는 스키마 (3): schema:dataInsight/kpi/ kpi.json; schema:entity/policies/ policy.json; schema:type/ paging.json

@@ -3,7 +3,7 @@
 인시던트 관리 목록 페이지. IncidentManagerPage 가 테스트 케이스 인시던트 목록을 보여주고, TestCasePageTabs 로 탭을 구분한다.
 
 ## IncidentManager.interface.ts
-- 이 파일을 씀 (14): ui:components/DataQuality/IncidentManager/FailedTestCaseSampleData/ FailedTestCaseSampleData.component.tsx; ui:components/Database/Profiler/DataQualityTab/ DataQualityTab.tsx; ui:components/IncidentManager/ IncidentManagerTable.component.tsx, useIncidentActions.ts, useIncidentFilters.ts, useIncidentList.ts, useIncidentRowPermissions.ts; ui:pages/IncidentManager/IncidentManagerDetailPage/ IncidentManagerDetailPage.tsx, IncidentManagerDetailPage.utils.ts, TestCaseClassBase.ts, useTestCaseDetailPage.tsx; ui:utils/ ObservabilityRouterClassBase.ts, RouterUtils.ts, TaskNavigationUtils.ts
+- 이 파일을 씀 (16): ui:components/DataQuality/IncidentManager/FailedTestCaseSampleData/ FailedTestCaseSampleData.component.tsx; ui:components/Database/Profiler/DataQualityTab/ DataQualityTab.tsx; ui:components/IncidentManager/ IncidentManagerTable.component.tsx, useIncidentActions.ts, useIncidentFilters.ts, useIncidentList.ts, useIncidentRowPermissions.ts; ui:components/discovery/personal-space/InboxPage/components/ TaskDetailPanel.tsx; ui:components/observability/TestCaseDetail/ TestCaseDetail.tsx; ui:pages/IncidentManager/IncidentManagerDetailPage/ IncidentManagerDetailPage.tsx, IncidentManagerDetailPage.utils.ts, TestCaseClassBase.ts, useTestCaseDetailPage.tsx; ui:utils/ ObservabilityRouterClassBase.ts, RouterUtils.ts, TaskNavigationUtils.ts
 - 쓰는 스키마 (1): schema:tests/ testCaseResolutionStatus.json
 
 ## IncidentManagerClassBase.ts

@@ -7,6 +7,7 @@ The entity and search caches, Redis.
 ## service:cache
 Redis 기반 엔티티, 관계, 태그, 검색, 리니지 캐시와 무효화를 맡는다. CacheBundle, CachedEntityDao, CachedSearchLayer, RedisCacheProvider, CacheInvalidationPubSub 가 있다.
 - 파일 22개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 5개 바뀜(BundleWarmupBatcher.java, CacheBundle.java, CacheKeys.java, CachedEntityDao.java, Invalidatable.java); 새 이름: credentialState, credentialMutationLock, EntityKey, invalidateEntities, cacheKeysOf
 - 이어진 모듈: service:jdbi3, schema:type, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, service:aicontext
 
 ## service:config
@@ -20,6 +21,6 @@ Redis 기반 엔티티, 관계, 태그, 검색, 리니지 캐시와 무효화를
 - 이어진 모듈: common/src/main/java/org/openmetadata/common/utils, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
 
 ## service:util
-서버 공통 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, AsyncService, JsonPatchUtils, DescriptionSanitizer, 고아 데이터 정리, CSV 가져오기·내보내기 메시지 모델을 담는다.
-- 이 영역의 파일 1개 (폴더 전체 85개): RequestEntityCache.java
-- 이어진 모듈: service:jdbi3, service:drive, service:monitoring, service:resources/filters
+서버 공용 유틸리티 모음. EntityUtil, FullyQualifiedName, EntityETag, DescriptionSanitizer, AsyncService, 고아 관계 정리, CSV 가져오기·내보내기 메시지, 외부 URL 정책 등이 있다.
+- 이 영역의 파일 1개 (폴더 전체 90개): RequestEntityCache.java
+- 이어진 모듈: service:jdbi3, service:context/center, service:monitoring, service:resources/filters

@@ -16,7 +16,7 @@
 
 ## LogViewerToolbarToggle.component.tsx
 - 이 파일을 씀 (1): ui:components/common/LogViewerModal/ LogViewerModal.component.tsx
-- 이 파일이 씀 (2): ui-core:components/base/tooltip/ tooltip.tsx; ui:components/common/LogViewerModal/ LogViewerToolbarToggle.interface.ts
+- 이 파일이 씀 (2): ui-core:components/base/buttons/ button.tsx; ui:components/common/LogViewerModal/ LogViewerToolbarToggle.interface.ts
 
 ## LogViewerToolbarToggle.interface.ts
 - 이 파일을 씀 (1): ui:components/common/LogViewerModal/ LogViewerToolbarToggle.component.tsx
@@ -30,6 +30,4 @@
 - 이 파일이 씀 (2): ui:components/common/LogViewerModal/ LogViewerModal.interface.ts, LogViewerModal.utils.tsx
 
 ## useLogStream.ts
-- 이 파일을 씀 (1): ui:hooks/ useIngestionLogSource.ts
-- 이 파일이 씀 (4): ui:utils/ HistoryUtils.ts, SseStreamUtils.ts, StringUtils.ts, SwTokenStorageUtils.ts
-- 쓰는 스키마 (1): schema:entity/services/ingestionPipelines/ logStreamEvent.json
+- 이 파일이 씀 (1): ui:hooks/ useLogStream.ts

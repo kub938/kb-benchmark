@@ -7,16 +7,19 @@ CSV import/export and bulk asset operations.
 ## openmetadata-service/src/main/java/org/openmetadata/csv
 엔티티 CSV 내보내기·가져오기 모듈. EntityCsv 가 importCsv, exportCsv 를 맡고, CsvUtil 이 필드 변환을 돕고, 진행 상황 콜백 인터페이스를 둔다.
 - 파일 4개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(EntityCsv.java); 이름은 그대로
 - 이어진 모듈: service:jdbi3, schema:type, service:util, schema:entity/data
 
 ## service:csv
 CSV 가져오기와 내보내기 비동기 작업. CsvAsyncJobManager 가 작업을 만들고 CsvImportExportJobHandler 가 실행하며 CsvExportPayload 와 CsvExportSpool 이 결과를 저장한다.
 - 파일 10개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(CsvAsyncJobManager.java); 이름은 그대로
 - 이어진 모듈: service:jobs, service:resources/audit, schema:type, service:
 
 ## service:jobs
 백그라운드 작업 실행기. GenericBackgroundWorker 가 background_jobs 를 가져와 JobHandler 로 실행하고 BackgroundJobCleanupScheduler 가 오래된 작업을 정리한다.
 - 파일 8개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(BackgroundJobCleanupScheduler.java, GenericBackgroundWorker.java, JobDAO.java); 없어진 이름: runCleanupSafely
 - 이어진 모듈: service:, schema:jobs, service:csv, service:jdbi3
 
 ## service:resources/csv
@@ -25,6 +28,6 @@ CSV 가져오기·내보내기 비동기 작업 API. CsvAsyncJobResource 가 작
 - 이어진 모듈: service:csv, service:, service:security, ui:rest
 
 ## service:util
-서버 공통 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, AsyncService, JsonPatchUtils, DescriptionSanitizer, 고아 데이터 정리, CSV 가져오기·내보내기 메시지 모델을 담는다.
-- 이 영역의 파일 6개 (폴더 전체 85개): BulkAssetsOperationMessage.java, BulkAssetsOperationResponse.java, CSVExportMessage.java, CSVExportResponse.java, CSVImportMessage.java, CSVImportResponse.java
+서버 공용 유틸리티 모음. EntityUtil, FullyQualifiedName, EntityETag, DescriptionSanitizer, AsyncService, 고아 관계 정리, CSV 가져오기·내보내기 메시지, 외부 URL 정책 등이 있다.
+- 이 영역의 파일 6개 (폴더 전체 90개): BulkAssetsOperationMessage.java, BulkAssetsOperationResponse.java, CSVExportMessage.java, CSVExportResponse.java, CSVImportMessage.java, CSVImportResponse.java
 - 이어진 모듈: service:resources, service:csv, service:resources/databases, service:resources/teams

@@ -24,12 +24,12 @@ Anthropic, OpenAI, Bedrock, Google Gemini 에 대한 LLM 채팅 완성 클라이
 - 쓰는 스키마 (1): schema:configuration/ llmConfiguration.json
 
 ## LLMClientHolder.java
-- 이 파일을 씀 (1): service:/ OpenMetadataApplication.java
+- 이 파일을 씀 (6): service:/ OpenMetadataApplication.java; service:context/center/ ContextFileProcessingService.java, LlmAiProvider.java; service:jdbi3/ KnowledgePageRepository.java; service:resources/ontology/ OntologyAiResource.java; service:resources/rdf/ RdfResource.java
 - 이 파일이 씀 (3): service:llm/ LLMCompletionClient.java, LLMCompletionClientFactory.java, NoopCompletionClient.java
 - 쓰는 스키마 (1): schema:configuration/ llmConfiguration.json
 
 ## LLMCompletionClient.java
-- 이 파일을 씀 (7): service:llm/ AnthropicCompletionClient.java, BedrockCompletionClient.java, GoogleCompletionClient.java, LLMClientHolder.java, LLMCompletionClientFactory.java, NoopCompletionClient.java, OpenAICompletionClient.java
+- 이 파일을 씀 (9): service:context/center/ ContextMemoryExtractor.java; service:llm/ AnthropicCompletionClient.java, BedrockCompletionClient.java, GoogleCompletionClient.java, LLMClientHolder.java, LLMCompletionClientFactory.java, NoopCompletionClient.java, OpenAICompletionClient.java; service:ontology/ LlmOntologyAiCompletionGateway.java
 - 이 파일이 씀 (3): service:llm/ CompletionOptions.java, CompletionResult.java, LLMCompletionException.java
 - 쓰는 스키마 (1): schema:configuration/ llmConfiguration.json
 
@@ -39,7 +39,7 @@ Anthropic, OpenAI, Bedrock, Google Gemini 에 대한 LLM 채팅 완성 클라이
 - 쓰는 스키마 (1): schema:configuration/ llmConfiguration.json
 
 ## LLMCompletionException.java
-- 이 파일을 씀 (5): service:llm/ AnthropicCompletionClient.java, BedrockCompletionClient.java, GoogleCompletionClient.java, LLMCompletionClient.java, OpenAICompletionClient.java
+- 이 파일을 씀 (6): service:context/center/ ContextMemoryExtractor.java; service:llm/ AnthropicCompletionClient.java, BedrockCompletionClient.java, GoogleCompletionClient.java, LLMCompletionClient.java, OpenAICompletionClient.java
 
 ## NoopCompletionClient.java
 - 이 파일을 씀 (2): service:llm/ LLMClientHolder.java, LLMCompletionClientFactory.java

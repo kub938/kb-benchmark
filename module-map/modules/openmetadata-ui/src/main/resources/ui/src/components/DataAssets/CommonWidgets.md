@@ -1,8 +1,25 @@
 # openmetadata-ui/src/main/resources/ui/src/components/DataAssets/CommonWidgets
 
-엔티티 상세 페이지에서 공통으로 쓰는 위젯을 렌더링하는 CommonWidgets. 태그 등을 고쳐 엔티티 데이터를 갱신한다.
+데이터 자산 상세 페이지 공통 우측 위젯. CommonWidgets 디스패처, 위젯 레지스트리, resolveWidgetKey, 태그·설명 갱신 훅(useTagsUpdateHandler)이 있다.
+
+## CommonWidgets.hooks.tsx
+- 이 파일을 씀 (3): ui:components/DataAssets/CommonWidgets/widgets/ DescriptionWidget.tsx, GlossaryWidget.tsx, TagsWidget.tsx
+- 이 파일이 씀 (10): ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/Customization/GenericProvider/ GenericContext.ts; ui:components/DataAssets/CommonWidgets/ CommonWidgets.types.ts; ui:components/Glossary/GlossaryUpdateConfirmationModal/ GlossaryUpdateConfirmationModal.tsx; ui:constants/ Feeds.constants.ts; ui:enums/ entity.enum.ts; ui:utils/ EntityVersionUtils.interface.ts, EntityVersionUtilsPure.ts, TablePureUtils.ts, TagsPureUtils.ts
+- 쓰는 스키마 (2): schema:entity/data/ glossaryTerm.json; schema:type/ tagLabel.json
+
+## CommonWidgets.registry.ts
+- 이 파일을 씀 (1): ui:components/DataAssets/CommonWidgets/ CommonWidgets.tsx
+- 이 파일이 씀 (15): ui:components/DataAssets/CommonWidgets/ CommonWidgets.types.ts, CommonWidgets.utils.ts; ui:components/DataAssets/CommonWidgets/widgets/ CertificationWidget.tsx, CustomPropertiesWidget.tsx, DataProductsWidget.tsx, DescriptionWidget.tsx, DomainWidget.tsx, ExpertsWidget.tsx, GlossaryWidget.tsx, LeftPanelWidget.tsx, OwnerWidget.tsx, ReviewerWidget.tsx, TagsWidget.tsx, TierWidget.tsx; ui:enums/ CustomizeDetailPage.enum.ts
 
 ## CommonWidgets.tsx
 - 이 파일을 씀 (24): ui:utils/ ChartDetailsUtils.tsx, ContainerDetailUtils.tsx, DashboardDataModelUtils.tsx, DashboardDetailsUtils.tsx, DataProductUtils.tsx, DatabaseSchemaTabsUtils.tsx, DirectoryDetailsUtils.tsx, DomainUtils.tsx, FileDetailsUtils.tsx, GlossaryUtils.tsx, LazyTagComponents.tsx, MlModelDetailsUtils.tsx, PipelineDetailsUtils.tsx, SearchIndexUtils.tsx, SpreadsheetDetailsUtils.tsx, StoredProceduresUtils.tsx, TableTabsUtils.tsx, TopicDetailsUtils.tsx, WorksheetDetailsUtils.tsx; ui:utils/APICollection/ APICollectionUtils.tsx; ui:utils/APIEndpoints/ APIEndpointUtils.tsx; ui:utils/Database/ DatabaseTabsUtils.tsx; ui:utils/GlossaryTerm/ GlossaryTermWidgetUtils.tsx; ui:utils/MetricEntityUtils/ MetricUtils.tsx
-- 이 파일이 씀 (30): ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/Customization/GenericProvider/ GenericContext.ts; ui:components/Customization/GenericTab/ LeftPanelContainer.tsx; ui:components/DataAssets/DomainLabelV2/ DomainLabelV2.tsx; ui:components/DataAssets/OwnerLabelV2/ OwnerLabelV2.tsx; ui:components/DataAssets/ReviewerLabelV2/ ReviewerLabelV2.tsx; ui:components/DataProducts/DataProductsContainer/ DataProductsContainer.component.tsx; ui:components/Domain/DomainExpertsWidget/ DomainExpertWidget.tsx; ui:components/Glossary/GlossaryUpdateConfirmationModal/ GlossaryUpdateConfirmationModal.tsx; ui:components/Tag/TagsContainerV2/ TagsContainerV2.tsx; ui:components/Tag/TagsViewer/ TagsViewer.interface.ts; ui:components/common/CertificationWidget/ CertificationWidget.tsx; ui:components/common/CustomPropertyTable/ CustomPropertyTable.interface.ts, CustomPropertyTable.tsx; ui:components/common/EntityDescription/ Description.tsx; ui:components/common/Skeleton/EntityDetailWidgetSkeleton/ EntityDetailWidgetSkeleton.component.tsx; ui:components/common/TierWidget/ TierWidget.tsx; ui:constants/ Customize.constants.ts, Feeds.constants.ts; ui:enums/ CustomizeDetailPage.enum.ts, entity.enum.ts; ui:pages/CustomizablePage/ CustomizablePage.interface.ts; ui:utils/ EntityNameUtils.ts, EntityReferenceUtils.ts, EntityVersionUtils.interface.ts, EntityVersionUtilsPure.ts, PermissionsUtils.ts, TablePureUtils.ts, TagsPureUtils.ts; ui:utils/CommonWidget/ CommonWidgetClassBase.ts
-- 쓰는 스키마 (16): schema:entity/ type.json; schema:entity/data/ dashboard.json, dashboardDataModel.json, directory.json, glossary.json, glossaryTerm.json, mlmodel.json, pipeline.json, searchIndex.json, spreadsheet.json, storedProcedure.json, table.json, topic.json; schema:entity/domains/ dataProduct.json; schema:entity/policies/ policy.json; schema:type/ tagLabel.json
+- 이 파일이 씀 (5): ui:components/DataAssets/CommonWidgets/ CommonWidgets.registry.ts, CommonWidgets.utils.ts; ui:enums/ entity.enum.ts; ui:interface/ customization.interface.ts; ui:utils/CommonWidget/ CommonWidgetClassBase.ts
+
+## CommonWidgets.types.ts
+- 이 파일을 씀 (14): ui:components/DataAssets/CommonWidgets/ CommonWidgets.hooks.tsx, CommonWidgets.registry.ts; ui:components/DataAssets/CommonWidgets/widgets/ CertificationWidget.tsx, CustomPropertiesWidget.tsx, DataProductsWidget.tsx, DescriptionWidget.tsx, DomainWidget.tsx, ExpertsWidget.tsx, GlossaryWidget.tsx, LeftPanelWidget.tsx, OwnerWidget.tsx, ReviewerWidget.tsx, TagsWidget.tsx, TierWidget.tsx
+- 이 파일이 씀 (2): ui:enums/ entity.enum.ts; ui:interface/ customization.interface.ts
+- 쓰는 스키마 (2): schema:entity/ type.json; schema:entity/data/ table.json
+
+## CommonWidgets.utils.ts
+- 이 파일을 씀 (2): ui:components/DataAssets/CommonWidgets/ CommonWidgets.registry.ts, CommonWidgets.tsx
+- 이 파일이 씀 (1): ui:enums/ CustomizeDetailPage.enum.ts

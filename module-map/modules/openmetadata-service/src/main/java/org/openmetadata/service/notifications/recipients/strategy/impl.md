@@ -10,27 +10,27 @@
 ## AssigneeRecipientResolver.java
 - 이 파일을 씀 (1): service:notifications/recipients/ RecipientResolver.java
 - 이 파일이 씀 (7): service:/ Entity.java; service:events/subscription/ AlertsRuleEvaluator.java; service:notifications/recipients/context/ Recipient.java; service:notifications/recipients/strategy/ RecipientResolutionStrategy.java; service:notifications/recipients/strategy/impl/ TeamRecipientResolver.java, UserRecipientResolver.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ SubscriptionAction.java
-- 쓰는 스키마 (6): schema:entity/feed/ thread.json; schema:entity/tasks/ task.json; schema:events/ eventSubscription.json; schema:type/ changeEvent.json, entityReference.json, include.json
+- 쓰는 스키마 (5): schema:entity/tasks/ task.json; schema:events/ eventSubscription.json; schema:type/ changeEvent.json, entityReference.json, include.json
 
 ## ExternalRecipientResolver.java
 - 이 파일을 씀 (1): service:notifications/recipients/ RecipientResolver.java
-- 이 파일이 씀 (6): service:notifications/recipients/context/ EmailRecipient.java, Recipient.java, WebhookRecipient.java; service:notifications/recipients/strategy/ RecipientResolutionStrategy.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ SubscriptionAction.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (7): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:notifications/recipients/context/ EmailRecipient.java, Recipient.java, WebhookRecipient.java; service:notifications/recipients/strategy/ RecipientResolutionStrategy.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ SubscriptionAction.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (3): schema:entity/events/ webhook.json; schema:events/ eventSubscription.json; schema:type/ changeEvent.json
 
 ## FollowerRecipientResolver.java
 - 이 파일을 씀 (1): service:notifications/recipients/ RecipientResolver.java
 - 이 파일이 씀 (8): service:/ Entity.java; service:events/subscription/ AlertsRuleEvaluator.java; service:notifications/recipients/context/ Recipient.java; service:notifications/recipients/strategy/ RecipientResolutionStrategy.java; service:notifications/recipients/strategy/impl/ TeamRecipientResolver.java, UserRecipientResolver.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java, SubscriptionAction.java
-- 쓰는 스키마 (5): schema:entity/feed/ thread.json; schema:events/ eventSubscription.json; schema:type/ changeEvent.json, entityReference.json, include.json
+- 쓰는 스키마 (5): schema:entity/feed/ conversation.json; schema:events/ eventSubscription.json; schema:type/ changeEvent.json, entityReference.json, include.json
 
 ## MentionRecipientResolver.java
 - 이 파일을 씀 (1): service:notifications/recipients/ RecipientResolver.java
 - 이 파일이 씀 (6): service:/ Entity.java; service:events/subscription/ AlertsRuleEvaluator.java; service:notifications/recipients/context/ Recipient.java; service:notifications/recipients/strategy/ RecipientResolutionStrategy.java; service:resources/feeds/ MessageParser.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ SubscriptionAction.java
-- 쓰는 스키마 (8): schema:entity/feed/ announcement.json, thread.json; schema:entity/tasks/ task.json; schema:entity/teams/ team.json, user.json; schema:events/ eventSubscription.json; schema:type/ changeEvent.json, include.json
+- 쓰는 스키마 (9): schema:entity/feed/ announcement.json, conversation.json, conversationReply.json; schema:entity/tasks/ task.json; schema:entity/teams/ team.json, user.json; schema:events/ eventSubscription.json; schema:type/ changeEvent.json, include.json
 
 ## OwnerRecipientResolver.java
 - 이 파일을 씀 (1): service:notifications/recipients/ RecipientResolver.java
 - 이 파일이 씀 (8): service:/ Entity.java; service:events/subscription/ AlertsRuleEvaluator.java; service:notifications/recipients/context/ Recipient.java; service:notifications/recipients/strategy/ RecipientResolutionStrategy.java; service:notifications/recipients/strategy/impl/ TeamRecipientResolver.java, UserRecipientResolver.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java, SubscriptionAction.java
-- 쓰는 스키마 (6): schema:entity/feed/ thread.json; schema:entity/teams/ user.json; schema:events/ eventSubscription.json; schema:type/ changeEvent.json, entityReference.json, include.json
+- 쓰는 스키마 (5): schema:entity/feed/ conversation.json; schema:events/ eventSubscription.json; schema:type/ changeEvent.json, entityReference.json, include.json
 
 ## TeamRecipientResolver.java
 - 이 파일을 씀 (4): service:notifications/recipients/ RecipientResolver.java; service:notifications/recipients/strategy/impl/ AssigneeRecipientResolver.java, FollowerRecipientResolver.java, OwnerRecipientResolver.java

@@ -7,7 +7,7 @@
 - 이 파일이 씀 (1): ui-core:utils/ cx.ts
 
 ## progress-indicators.tsx
-- 이 파일을 씀 (8): ui-core:components/ index.ts; ui-core:components/application/file-upload/ file-upload.tsx; ui-core:stories/ ProgressIndicators.stories.tsx; ui:components/Entity/EntityExportModalProvider/ EntityExportModal.component.tsx; ui:components/ServiceAgents/components/ DeploymentSummaryCard.component.tsx; ui:components/ServiceAgents/components/shared/ ProgressBar.component.tsx; ui:components/common/TestConnection/TestConnectionModal/ TestConnectionModal.tsx; ui:pages/EntityImport/BulkEntityImportPage/ BulkEntityImportPage.tsx
+- 이 파일을 씀 (10): ui-core:components/ index.ts; ui-core:components/application/file-upload/ file-upload.tsx; ui-core:stories/ ProgressIndicators.stories.tsx; ui:components/Entity/EntityExportModalProvider/ EntityExportModal.component.tsx; ui:components/OntologyExplorer/ OntologyBulkJobsPanel.tsx; ui:components/ServiceAgents/components/ DeploymentSummaryCard.component.tsx; ui:components/ServiceAgents/components/shared/ ProgressBar.component.tsx; ui:components/common/TestConnection/TestConnectionModal/ TestConnectionModal.tsx; ui:components/discovery/personal-space/Profile/tabs/access-control/ AccessControlAuditLogsPanel.tsx; ui:pages/EntityImport/BulkEntityImportPage/ BulkEntityImportPage.tsx
 - 이 파일이 씀 (1): ui-core:utils/ cx.ts
 
 ## simple-circle.tsx

@@ -4,4 +4,4 @@
 
 ## GithubStarCard.component.tsx
 - 이 파일을 씀 (1): ui:components/NavBar/ PopupAlertClassBase.ts
-- 이 파일이 씀 (7): ui:constants/ constants.ts, docs.constants.ts; ui:hooks/ useApplicationStore.ts; ui:hooks/useCustomLocation/ useCustomLocation.ts; ui:rest/ commonAPI.ts; ui:utils/ WhatsNewModal.util.ts; ui:utils/Version/ Version.ts
+- 이 파일이 씀 (8): ui:constants/ constants.ts, docs.constants.ts; ui:hooks/ useApplicationStore.ts; ui:hooks/useCustomLocation/ useCustomLocation.ts; ui:rest/ commonAPI.ts; ui:utils/ RouterUtils.ts, WhatsNewModal.util.ts; ui:utils/Version/ Version.ts

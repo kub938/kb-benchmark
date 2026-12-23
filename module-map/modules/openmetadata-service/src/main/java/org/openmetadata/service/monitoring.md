@@ -1,12 +1,13 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/monitoring
 
-Micrometer/Prometheus 기반 모니터링 모듈. 요청 지연 시간 RequestLatencyContext, JDBI 쿼리 지표 JdbiMetricsPlugin, Jetty 지표, 수집 진행 상황 IngestionProgressTracker, 사용자 지표 서블릿이 있다.
+서버 모니터링과 메트릭. MicrometerBundle, OpenMetadataMetrics, RequestLatencyContext 가 요청 지연과 DB·검색 지표를 수집하고 IngestionProgressTracker 가 수집 진행을 추적한다.
 
 ## EventMonitorConfiguration.java
 - 이 파일을 씀 (4): service:/ OpenMetadataApplication.java, OpenMetadataApplicationConfig.java; service:events/scheduled/ ServicesStatusJobHandler.java; service:monitoring/ MicrometerBundle.java
 - 쓰는 스키마 (1): schema:monitoring/ eventMonitorProvider.json
 
 ## IngestionProgressTracker.java
+- 설명: 수집 진행 업데이트를 파이프라인·서비스별로 보관하고 리스너에 전달한다. routeToService 가 serviceActiveRuns 에 마지막 이벤트를 저장하고 PIPELINE_COMPLETE/ERROR 일 때만 지운다. ServiceProgressStreamer 가 연결 시 getActiveRunSnapshots 로 재전송한다.
 - 이 파일을 씀 (4): service:jdbi3/ IngestionPipelineRepository.java; service:monitoring/ MicrometerBundle.java, ServiceProgressStreamer.java; service:resources/services/ingestionpipelines/ IngestionPipelineResource.java
 - 이 파일이 씀 (2): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:util/ FullyQualifiedName.java
 - 쓰는 스키마 (4): schema:entity/services/ingestionPipelines/ ingestionPipeline.json, operationMetrics.json, progressUpdate.json, serviceProgressEvent.json
@@ -41,14 +42,17 @@ Micrometer/Prometheus 기반 모니터링 모듈. 요청 지연 시간 RequestLa
 
 ## MicrometerBundle.java
 - 이 파일을 씀 (1): service:resources/services/ingestionpipelines/ IngestionPipelineResource.java
-- 이 파일이 씀 (10): service:/ OpenMetadataApplicationConfig.java; service:apps/bundles/searchIndex/ ReindexingMetrics.java; service:monitoring/ EventMonitorConfiguration.java, IngestionProgressTracker.java, LatencyPhaseFilter.java, MetricsRequestFilter.java, OpenMetadataMetrics.java, RequestLatencyContext.java, StreamableLogsMetrics.java, UserMetricsServlet.java
+- 이 파일이 씀 (11): service:/ OpenMetadataApplicationConfig.java; service:apps/bundles/searchIndex/ ReindexingMetrics.java; service:monitoring/ EventMonitorConfiguration.java, IngestionProgressTracker.java, LatencyPhaseFilter.java, MetricsRequestFilter.java, OntologyMetrics.java, OpenMetadataMetrics.java, RequestLatencyContext.java, StreamableLogsMetrics.java, UserMetricsServlet.java
+
+## OntologyMetrics.java
+- 이 파일을 씀 (10): service:apps/bundles/rdf/ RdfIndexApp.java; service:monitoring/ MicrometerBundle.java; service:ontology/ OntologyAiService.java, OntologyEditLeasePolicy.java, OntologyPackInstaller.java; service:rdf/ GlossaryRdfImporter.java, OntologySparqlQueryValidator.java, RdfLiveWriteStore.java, RdfLiveWriter.java; service:rdf/inference/ InferenceMaterializer.java
 
 ## OpenMetadataMetrics.java
 - 이 파일을 씀 (3): service:monitoring/ JdbiMetricsPlugin.java, MetricsRequestFilter.java, MicrometerBundle.java
 - 이 파일이 씀 (1): service:monitoring/ MetricUtils.java
 
 ## RequestLatencyContext.java
-- 이 파일을 씀 (22): service:jdbi3/ ContainerRepository.java, EntityRepository.java, TableRepository.java; service:monitoring/ LatencyPhaseFilter.java, MetricsRequestFilter.java, MicrometerBundle.java; service:rdf/ RdfUpdater.java; service:resources/ EntityResource.java; service:resources/filters/ ETagResponseFilter.java; service:search/ SearchRepository.java; service:search/elasticsearch/ ElasticSearchAggregationManager.java, ElasticSearchDataInsightAggregatorManager.java, ElasticSearchSearchManager.java, EsUtils.java; service:search/opensearch/ OpenSearchAggregationManager.java, OpenSearchDataInsightAggregatorManager.java, OpenSearchSearchManager.java, OsUtils.java; service:security/ DefaultAuthorizer.java, JwtFilter.java; service:util/ RequestEntityCache.java; service:util/jdbi/ OMSqlLogger.java
+- 이 파일을 씀 (23): service:jdbi3/ ContainerRepository.java, EntityRepository.java, TableRepository.java; service:lineage/ LineageSceneTasks.java; service:monitoring/ LatencyPhaseFilter.java, MetricsRequestFilter.java, MicrometerBundle.java; service:rdf/ RdfLiveWriter.java; service:resources/ EntityResource.java; service:resources/filters/ ETagResponseFilter.java; service:search/ SearchRepository.java; service:search/elasticsearch/ ElasticSearchAggregationManager.java, ElasticSearchDataInsightAggregatorManager.java, ElasticSearchSearchManager.java, EsUtils.java; service:search/opensearch/ OpenSearchAggregationManager.java, OpenSearchDataInsightAggregatorManager.java, OpenSearchSearchManager.java, OsUtils.java; service:security/ DefaultAuthorizer.java, JwtFilter.java; service:util/ RequestEntityCache.java; service:util/jdbi/ OMSqlLogger.java
 - 이 파일이 씀 (1): service:monitoring/ MetricUtils.java
 
 ## RequestMetricsFilter.java
@@ -65,5 +69,5 @@ Micrometer/Prometheus 기반 모니터링 모듈. 요청 지연 시간 RequestLa
 
 ## UserMetricsServlet.java
 - 이 파일을 씀 (2): service:/ OpenMetadataApplication.java; service:monitoring/ MicrometerBundle.java
-- 이 파일이 씀 (8): service:/ Entity.java; service:jdbi3/ CollectionDAO.java, ListFilter.java, UserRepository.java, EntityRepository.java; service:util/ EntityUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java, ResultList.java
+- 이 파일이 씀 (9): service:/ Entity.java; service:jdbi3/ CollectionDAO.java, ListFilter.java, UserRepository.java, AccessControlDAOs.java, EntityRepository.java; service:util/ EntityUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java, ResultList.java
 - 쓰는 스키마 (1): schema:entity/teams/ user.json
