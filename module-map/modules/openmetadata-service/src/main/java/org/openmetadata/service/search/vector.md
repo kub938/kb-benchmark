@@ -1,11 +1,16 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/search/vector
 
-벡터 검색과 임베딩 색인. VectorIndexService, ElasticSearchVectorService, OpenSearchVectorService 와 ChunkSetStore, VectorDocBuilder, VectorSearchQueryBuilder 가 청크를 만들고 k-NN 질의를 한다.
+벡터 검색 인덱스. 청크 문서의 저장·삭제·정리(ChunkSetStore, ChunkSetHeal), 엔티티별 본문 추출, OpenSearch/Elasticsearch kNN 검색과 RBAC·메모리 접근 필터를 맡는다.
 
 ## AbstractVectorIndexService.java
 - 이 파일을 씀 (3): service:search/vector/ ChunkSetStore.java, ElasticSearchVectorService.java, OpenSearchVectorService.java
 - 이 파일이 씀 (28): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:events/lifecycle/ EntityLifecycleEventDispatcher.java; service:search/ OntologyChunkIndex.java, OntologyTermSearch.java, SearchAccessDecision.java, SearchUtils.java; service:search/indexes/ ContextMemoryIndex.java; service:search/vector/ ChunkIndexCleanup.java, ChunkSetHeal.java, ChunkSetStore.java, ChunkSetsDelete.java, DeletedEntityChunkSweep.java, StoredEmbeddingReuse.java, VectorDocBuilder.java, VectorEmbeddingHandler.java, VectorIndexService.java, VectorMemoryAdmission.java, VectorSearchMemoryAccess.java, VectorSearchParameters.java, VectorSearchQueryBuilder.java, VectorSearchRbacFilter.java; service:search/vector/client/ EmbeddingClient.java, EmbeddingUnavailableException.java; service:search/vector/utils/ DTOs.java, EmbeddedEntityTypes.java; service:security/policyevaluator/ SubjectContext.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java
 - 쓰는 스키마 (1): schema:entity/context/ contextMemory.json
+
+## ChildChunkAccessRefresh.java
+- 이 파일을 씀 (3): service:search/ SearchIndexRetryWorker.java, SearchRepository.java; service:search/vector/ ScrolledChildPages.java
+- 이 파일이 씀 (10): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:events/lifecycle/ EntityLifecycleEventDispatcher.java; service:jdbi3/ EntityRepository.java; service:search/vector/ ScrolledChildPages.java, VectorIndexService.java; service:search/vector/utils/ EmbeddedEntityTypes.java; service:util/ EntityUtil.java; service:workflows/searchIndex/ ReindexingUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java
+- 쓰는 스키마 (3): schema:type/ entityHistory.json, entityReference.json, include.json
 
 ## ChunkIndexCleanup.java
 - 이 파일을 씀 (4): service:search/vector/ AbstractVectorIndexService.java, ChunkSetHealRunner.java, ElasticSearchVectorService.java, OpenSearchVectorService.java
@@ -71,6 +76,11 @@
 - 이 파일이 씀 (2): service:/ Entity.java; service:search/vector/ VectorIndexService.java
 - 쓰는 스키마 (2): schema:type/ entityReference.json, include.json
 
+## ScrolledChildPages.java
+- 이 파일을 씀 (1): service:search/vector/ ChildChunkAccessRefresh.java
+- 이 파일이 씀 (2): service:search/vector/ ChildChunkAccessRefresh.java, VectorIndexService.java
+- 쓰는 스키마 (1): schema:type/ entityReference.json
+
 ## StoredEmbeddingReuse.java
 - 이 파일을 씀 (3): service:apps/bundles/searchIndex/ EmbeddingEnricher.java; service:search/ OntologyTermBulkWrite.java; service:search/vector/ AbstractVectorIndexService.java
 
@@ -99,7 +109,7 @@
 - 쓰는 스키마 (3): schema:type/ changeEventType.json, entityHistory.json, entityReference.json
 
 ## VectorIndexService.java
-- 이 파일을 씀 (24): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ CompanyContextTool.java, SemanticSearchTool.java; service:aicontext/ AIContextBuilder.java, AIContextFinder.java; service:apps/bundles/searchIndex/ EmbeddingEnricher.java, MissedChunks.java; service:apps/bundles/searchIndex/distributed/ DistributedJobParticipant.java; service:context/center/ ContextFilePassageService.java, ContextFileProcessingService.java, SemanticMemoryDuplicateFinder.java; service:resources/search/ VectorSearchResource.java; service:search/ OntologyTermBulkWrite.java, RecreateWithEmbeddings.java, SearchIndexRetryWorker.java, SearchRepository.java; service:search/vector/ AbstractVectorIndexService.java, ChunkIndexCleanup.java, ChunkSetHeal.java, ChunkSetHealRunner.java, DeletedEntityChunkSweep.java, RepositoryLiveEntities.java, VectorEmbeddingHandler.java, VectorSearchMemoryAccess.java; service:util/ OpenMetadataOperations.java
+- 이 파일을 씀 (26): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ CompanyContextTool.java, SemanticSearchTool.java; service:aicontext/ AIContextBuilder.java, AIContextFinder.java; service:apps/bundles/searchIndex/ EmbeddingEnricher.java, MissedChunks.java; service:apps/bundles/searchIndex/distributed/ DistributedJobParticipant.java; service:context/center/ ContextFilePassageService.java, ContextFileProcessingService.java, SemanticMemoryDuplicateFinder.java; service:resources/search/ VectorSearchResource.java; service:search/ OntologyTermBulkWrite.java, RecreateWithEmbeddings.java, SearchIndexRetryWorker.java, SearchRepository.java; service:search/vector/ AbstractVectorIndexService.java, ChildChunkAccessRefresh.java, ChunkIndexCleanup.java, ChunkSetHeal.java, ChunkSetHealRunner.java, DeletedEntityChunkSweep.java, RepositoryLiveEntities.java, ScrolledChildPages.java, VectorEmbeddingHandler.java, VectorSearchMemoryAccess.java; service:util/ OpenMetadataOperations.java
 - 이 파일이 씀 (7): service:/ Entity.java; service:search/ SearchAccessDecision.java; service:search/vector/ VectorSearchParameters.java; service:search/vector/client/ EmbeddingClient.java; service:search/vector/utils/ DTOs.java; service:security/policyevaluator/ SubjectContext.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java
 
 ## VectorMemoryAdmission.java

@@ -524,13 +524,11 @@ UI 리니지 정보 드로어. EdgeInfoDrawer 가 리니지 엣지의 개요를 
 ## ui:components/Entity/EntityLineage
 엔티티 리니지 캔버스. CustomNodeV1 이 노드를, CanvasEdgeRenderer 가 엣지를, CustomControls 가 조작 버튼을 그리며 LineageConfigModal 과 LineageTimeFilter 가 깊이와 시간 범위 설정을 받는다.
 - 파일 11개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 6개 바뀜(CanvasButtonPopover.component.tsx, CanvasEdgeRenderer.component.tsx, CustomControls.component.tsx, CustomNode.utils.tsx, CustomNodeV1.component.tsx, LineageNodeLabelV1.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui-core:icons, ui:hooks, ui-core:components/base/buttons
 
 ## ui:components/Entity/EntityLineage/AppPipelineModel
 리니지 엣지에 파이프라인을 연결하는 모달. AddPipeLineModal 이 엣지에 붙일 파이프라인을 선택해 추가한다.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AddPipeLineModal.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:components/common/EmptyPlaceholder, ui:enums, schema:entity
 
 ## ui:components/Entity/EntityLineage/ArchitectureLayerTag
@@ -541,19 +539,16 @@ UI 리니지 정보 드로어. EdgeInfoDrawer 가 리니지 엣지의 개요를 
 ## ui:components/Entity/EntityLineage/LineageControlButtons
 리니지 화면의 줌과 보기 제어 버튼 모음. LineageControlButtons 컴포넌트가 담당한다.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(LineageControlButtons.tsx); 이름은 그대로
 - 이어진 모듈: ui-core:icons, ui-core:components/base/box, ui-core:components/base/buttons, ui-core:components/base/card
 
 ## ui:components/Entity/EntityLineage/LineageLayers
 리니지 화면의 레이어 선택 컨트롤. LineageLayers 가 LineageLayersProps 로 컬럼 레벨, 도메인 등 표시 레이어 전환을 제공한다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(LineageLayers.interface.ts, LineageLayers.tsx); 이름은 그대로
 - 이어진 모듈: ui-core:icons, schema:api/lineage, ui:enums, ui:hooks/lineage
 
 ## ui:components/Entity/EntityLineage/LineageSearchSelect
 리니지 화면의 노드 검색 선택 컴포넌트. LineageSearchSelect 가 입력어에 맞는 옵션을 고르고 getVisibleOptions 가 보일 옵션을 정한다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(LineageSearchSelect.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:constants, ui:hooks, ui:utils/Lineage
 
 ## ui:components/Entity/EntityLineage/LoadMoreNode
@@ -564,13 +559,11 @@ UI 리니지 정보 드로어. EdgeInfoDrawer 가 리니지 엣지의 개요를 
 ## ui:components/Entity/EntityLineage/NodeChildren
 리니지 노드 안의 컬럼 목록을 보여주는 NodeChildren 과 VirtualColumnList. 컬럼을 가상 스크롤로 그리고 EntityChildren 타입을 정의한다.
 - 파일 3개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(NodeChildren.component.tsx, NodeChildren.interface.ts, VirtualColumnList.component.tsx); 없어진 이름: EntityChildrenItem, EntityChildren, Flatten
 - 이어진 모듈: ui:utils, ui-core:icons, ui:components/Entity/EntityLineage, ui:interface
 
 ## ui:components/Entity/EntityLineage/TestSuiteSummaryWidget
 리니지 노드에서 테스트 스위트의 데이터 품질 테스트 결과를 요약해 보여주는 TestSuiteSummaryWidget 컴포넌트.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(TestSuiteSummaryWidget.component.tsx); 이름은 그대로
 - 이어진 모듈: ui:components/Entity/EntityLineage, schema:tests, ui-core:components/base/skeleton
 
 ## ui:components/Entity/EntityPageTitle

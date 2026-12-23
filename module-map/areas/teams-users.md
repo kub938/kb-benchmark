@@ -12,7 +12,7 @@ JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Tabl
 ## service:resources/teams
 팀, 사용자, 역할, 페르소나 엔티티의 REST API 와 Mapper. TeamGrantAuthorizer 가 팀에 역할과 정책을 추가하는 권한을 검사하고 UserResource 가 사용자 목록, 토큰, 자격증명 제거를 처리한다.
 - 파일 9개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(UserResource.java); 새 이름: ActiveSessionList, listActiveSessions, revokeActiveSession, revokeActiveSessions, activeSessionsOf, currentUserId, sessionServiceOf, currentSessionIdOf, sessionIdOfBearerToken, changedToken, redeployPipelinesOfBot
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(TeamMapper.java, UserResource.java); 새 이름: ActiveSessionList, listActiveSessions, revokeActiveSession, revokeActiveSessions, activeSessionsOf, currentUserId, sessionServiceOf, currentSessionIdOf, sessionIdOfBearerToken, changedToken, redeployPipelinesOfBot
 - 이어진 모듈: schema:type, service:security, service:jdbi3, schema:auth
 
 ## service:util

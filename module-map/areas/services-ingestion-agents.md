@@ -333,6 +333,7 @@ Connections 앱 모듈. connectionsModule 과 CONNECTIONS_ROUTES 가 /service/<�
 ## ui:components/integration/ConnectionServiceDetailsPage
 연결 서비스 상세 페이지 ConnectionServiceDetailsPage. 데이터 자산, 에이전트, 파일·스프레드시트 탭, AutoPilot 버튼, 팔로우 버튼, 자산 개수 훅을 둔다.
 - 파일 13개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(ConnectionServiceDetailsPage.tsx, ServiceFollowButton.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:rest, ui:enums, ui:constants
 
 ## ui:components/integration/ConnectionServiceDetailsPage/DataAssetHeaderDetailsRow

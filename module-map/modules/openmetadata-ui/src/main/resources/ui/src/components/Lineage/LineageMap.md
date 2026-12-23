@@ -1,6 +1,6 @@
 # openmetadata-ui/src/main/resources/ui/src/components/Lineage/LineageMap
 
-리니지 맵(LineageMap) 화면. 장면 캐시 키, 경로 강조(buildLineagePathHighlightIndex), 편집용 엣지 변환(toFlowEdge, buildConnectPayload), LineageSceneCache 를 다룬다.
+리니지 맵(LineageMap) 화면. 장면 캐시(LineageSceneCache)와 경로 강조, 렌즈 전환(getLensChangeRequest)과 드릴다운 경로 표시(getDrilledRootBreadcrumb), 빈 장면 안내(getLineageMapEmptyState), 노드 개수 표시를 다룬다.
 
 ## LineageMap.component.tsx
 - 이 파일을 씀 (1): ui:components/Lineage/ Lineage.component.tsx

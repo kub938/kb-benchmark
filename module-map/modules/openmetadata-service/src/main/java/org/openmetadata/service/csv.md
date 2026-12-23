@@ -38,7 +38,7 @@ CSV 가져오기와 내보내기 비동기 작업. CsvAsyncJobManager 가 작업
 ## CsvImportExportJobHandler.java
 - 이 파일을 씀 (2): service:/ OpenMetadataApplication.java; service:csv/ CsvAsyncJobManager.java
 - 이 파일이 씀 (27): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; openmetadata-service/src/main/java/org/openmetadata/csv/ CsvExportProgressCallback.java, CsvImportProgressCallback.java; service:/ Entity.java; service:audit/ AuditLogRepository.java; service:csv/ BulkImportVersioning.java, CsvAsyncJob.java, CsvAsyncJobArgs.java, CsvAsyncJobManager.java, CsvExportPayload.java, CsvJobCancelledException.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ EntityRepository.java, LineageRepository.java, TestCaseRepository.java; service:jobs/ BackgroundJobException.java, JobHandler.java; service:search/ SearchRepository.java, SearchResultCsvExporter.java; service:security/ ImpersonationContext.java; service:security/policyevaluator/ SubjectContext.java; service:socket/ WebSocketManager.java; service:util/ CSVExportMessage.java, CSVImportMessage.java, FullyQualifiedName.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
-- 쓰는 스키마 (5): schema:entity/teams/ user.json; schema:jobs/ backgroundJob.json; schema:search/ searchRequest.json; schema:type/ basic.json, csvImportResult.json
+- 쓰는 스키마 (6): schema:entity/teams/ user.json; schema:jobs/ backgroundJob.json; schema:search/ searchRequest.json; schema:type/ basic.json, csvImportResult.json, include.json
 
 ## CsvJobCancelledException.java
 - 이 파일을 씀 (2): service:csv/ CsvAsyncJobManager.java, CsvImportExportJobHandler.java

@@ -7,6 +7,7 @@ Helpers with no area of their own. The ITs that name them, their callers' areas 
 ## service:
 서버 핵심 모듈. OpenMetadataApplication 이 서비스를 기동하고, Entity 가 저장소를 등록하며, TypeRegistry 가 사용자 정의 속성 스키마를, ResourceRegistry 가 리소스 권한을 관리한다.
 - 이 영역의 파일 1개 (폴더 전체 10개): FunctionList.java
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(OpenMetadataApplication.java); 새 이름: closeChildChunkAccessRefresh
 - 이어진 모듈: service:resources/policies, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, schema:type
 
 ## service:util

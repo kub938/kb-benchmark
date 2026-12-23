@@ -50,7 +50,7 @@
 - **openmetadata-service** (모듈 3개): 서버의 엔티티 Repository 와 REST 리소스, 알림 메시지 포매터, 수신자 결정, 템플릿 처리를 담은 영역.
 - **openmetadata-ui** (모듈 2개): UI 프로젝트의 Vite 빌드 설정과 Playwright 테스트 설정을 담은 영역.
 - **openmetadata-ui-core-components** (모듈 1개): UI 에서 공용으로 쓰는 코어 컴포넌트 라이브러리 패키지 영역.
-- **platform-settings-shell** (모듈 200개): 상단 앱 바와 검색 제안, 상세 페이지 커스터마이징, 설정 화면 같은 플랫폼 공통 UI 셸 영역.
+- **platform-settings-shell** (모듈 201개): 상단 앱 바와 검색 제안, 상세 페이지 커스터마이징, 설정 화면 같은 플랫폼 공통 UI 셸 영역.
 - **queries-usage-metrics** (모듈 4개): Queries, usage, metrics.
 - **rdf** (모듈 18개): The RDF store, SPARQL, linked data.
 - **sdk** (모듈 50개): The Java SDK the ITs call the server through. The ITs that name a changed SDK class, directly or through other SDK classes, cover it.

@@ -7,6 +7,7 @@
 ## ui:rest
 서버 REST API 클라이언트 모듈. KpiAPI, tasksAPI, activityAPI, glossaryAPI, tableAPI, lineageAPI, userAPI 등 엔티티별 호출 함수와 axios 인터셉터를 둔다.
 - 파일 95개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(lineageAPI.ts, serviceAPI.ts); 이름은 그대로
 - 이어진 모듈: ui:utils, schema:type, schema:api/data, ui:interface
 
 ## ui:rest/queries

@@ -88,6 +88,7 @@ Anthropic, OpenAI, Bedrock, Google Gemini 에 대한 LLM 채팅 완성 클라이
 ## service:search/elasticsearch
 Elasticsearch 구현. ElasticSearchClient 와 SearchManager, EntityManager, IndexManager, ColumnAggregator, ESLineageGraphBuilder 가 검색, 색인, 집계, 리니지 그래프를 처리한다.
 - 파일 24개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(ESLineageGraphBuilder.java, ElasticSearchClient.java, ElasticSearchSearchManager.java); 새 이름: fetchRootByKey, rootCandidates, searchLineageByEntityCountFromRoot
 - 이어진 모듈: service:search, service:search/opensearch, service:search/security, service:search/elasticsearch/dataInsightAggregators
 
 ## service:search/elasticsearch/aggregations
@@ -121,7 +122,7 @@ Elasticsearch 타입드 쿼리 빌더. ElasticQueryBuilder 와 ElasticQueryBuild
 ## service:search/lineage
 검색 기반 리니지 그래프 생성. Small, Medium, Large, Streaming 전략과 LineageGraphCache, LineageDomainFilter, SearchLineagePermissionFilter 로 크기와 권한에 맞게 만든다.
 - 파일 23개
-- 이어진 모듈: schema:api/lineage, service:search, service:search/elasticsearch, service:search/opensearch
+- 이어진 모듈: schema:api/lineage, service:search/elasticsearch, service:search/opensearch, service:search
 
 ## service:search/models
 컬럼과 스키마 필드를 평탄화해 검색 문서에 담는 데이터 모델 FlattenColumn 과 FlattenSchemaField.
@@ -136,6 +137,7 @@ Elasticsearch 타입드 쿼리 빌더. ElasticQueryBuilder 와 ElasticQueryBuild
 ## service:search/opensearch
 OpenSearch 구현. OpenSearchClient 와 SearchManager, EntityManager, IndexManager, ColumnAggregator, OSLineageGraphBuilder 가 검색, 색인, 집계, 리니지 그래프를 처리한다.
 - 파일 24개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(OSLineageGraphBuilder.java, OpenSearchClient.java, OpenSearchSearchManager.java); 새 이름: fetchRootByKey, rootCandidates, searchLineageByEntityCountFromRoot
 - 이어진 모듈: service:search, service:search/elasticsearch, service:search/security, service:search/opensearch/dataInsightAggregator
 
 ## service:search/opensearch/aggregations
@@ -177,9 +179,9 @@ OpenSearch 타입드 쿼리 빌더. OpenSearchQueryBuilder 와 OpenSearchQueryBu
 - 이어진 모듈: service:search/capability, openmetadata-spec/src/main/java/org/openmetadata/search
 
 ## service:search/vector
-벡터 검색과 임베딩 색인. VectorIndexService, ElasticSearchVectorService, OpenSearchVectorService 와 ChunkSetStore, VectorDocBuilder, VectorSearchQueryBuilder 가 청크를 만들고 k-NN 질의를 한다.
-- 파일 27개
-- 이어진 모듈: service:search, schema:type, service:jdbi3, schema:entity/data
+벡터 검색 인덱스. 청크 문서의 저장·삭제·정리(ChunkSetStore, ChunkSetHeal), 엔티티별 본문 추출, OpenSearch/Elasticsearch kNN 검색과 RBAC·메모리 접근 필터를 맡는다.
+- 파일 29개
+- 이어진 모듈: service:search, schema:type, service:jdbi3, service:
 
 ## service:search/vector/client
 임베딩 제공자 클라이언트. EmbeddingClient 기반 위에 Bedrock, OpenAI, Google, Vertex AI, DJL 구현이 있고 서킷 브레이커와 토큰 사용량 보고, EmbeddingUnavailableException 을 둔다.

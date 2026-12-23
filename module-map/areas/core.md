@@ -22,11 +22,13 @@ JSON 스키마에서 생성되는 Java 클래스에 Deprecated, ExposedField, Ma
 ## service:
 서버 핵심 모듈. OpenMetadataApplication 이 서비스를 기동하고, Entity 가 저장소를 등록하며, TypeRegistry 가 사용자 정의 속성 스키마를, ResourceRegistry 가 리소스 권한을 관리한다.
 - 이 영역의 파일 9개 (폴더 전체 10개): Entity.java, FunctionList.java, JsonPatchMessageBodyReader.java, JsonPatchProvider.java, OpenMetadataApplication.java, OpenMetadataApplicationConfig.java, OpenMetadataApplicationConfigHolder.java, ResourceRegistry.java, TypeRegistry.java
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(OpenMetadataApplication.java); 새 이름: closeChildChunkAccessRefresh
 - 이어진 모듈: service:jdbi3, service:search/indexes, service:util, service:ontology
 
 ## service:exception
 서버 예외 클래스와 응답 매퍼. EntityNotFoundException, BadRequestException 같은 예외와 CatalogExceptionMessage 오류 문구, CatalogGenericExceptionMapper 가 HTTP 응답을 만든다.
 - 파일 38개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(CatalogExceptionMessage.java); 새 이름: columnInTableEntityLink
 - 이어진 모듈: service:jdbi3, service:ontology, service:util, openmetadata-spec/src/main/java/org/openmetadata/sdk/exception
 
 ## service:initialization

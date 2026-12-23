@@ -440,6 +440,11 @@ MCP 애플리케이션 설정 화면. McpApplicationConfiguration 이 useMcpConf
 - 파일 1개
 - 이어진 모듈: ui:components/AppRouter, ui:components/Settings/Applications/ApplicationsProvider, ui:components/Settings/Applications/AppDetails, ui:components/discovery/context-center
 
+## ui:components/Settings/ArchitectureLayersEditor
+리니지 설정 화면의 아키텍처 레이어 편집기 컴포넌트. ArchitectureLayersEditor 가 레이어별 입력과 저장 시도 후 오류 표시를 다룬다.
+- 파일 1개
+- 이어진 모듈: ui-core:icons, ui-core:components/base/buttons, ui:components/discovery/personal-space/Profile/tabs/platform-settings, ui:utils/Lineage
+
 ## ui:components/Settings/Bot/BotDetails
 봇(Bot) 상세 화면. BotDetails 가 봇 정보를 보여 주고 AuthMechanism 과 AuthMechanismForm 이 봇 인증 토큰과 방식을 관리한다.
 - 파일 4개
@@ -893,7 +898,7 @@ Permissions 탭의 섹션 컴포넌트. MembershipSection, DirectRolesSection, T
 ## ui:components/discovery/personal-space/Profile/tabs/platform-settings
 플랫폼 설정 페이지. 이메일, 로그인, 테마, 로고, 시간 형식, 프로파일러, 데이터 품질 차원, 리니지, 테이블 스키마, 학습 리소스, 헬스 체크 설정의 조회 화면과 편집 폼을 담는다.
 - 파일 48개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(LineageSettings.tsx, LogoUrlField.tsx, PlatformSettingsLanding.tsx, SettingsFormLayout.tsx); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 5개 바뀜(LineageSettings.tsx, LineageSettingsForm.tsx, LogoUrlField.tsx, PlatformSettingsLanding.tsx, SettingsFormLayout.tsx); 이름은 그대로
 - 이어진 모듈: ui-core:icons, ui:utils, ui:rest, ui-core:components/base/box
 
 ## ui:components/discovery/personal-space/Profile/tabs/platform-settings/search
