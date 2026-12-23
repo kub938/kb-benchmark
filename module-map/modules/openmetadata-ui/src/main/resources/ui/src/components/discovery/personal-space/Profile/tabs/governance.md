@@ -33,7 +33,7 @@
 
 ## GovernanceLanding.tsx
 - 이 파일을 씀 (1): ui:components/discovery/personal-space/Profile/tabs/governance/ GovernancePanel.tsx
-- 이 파일이 씀 (8): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ IntakeForms.tsx, KnowledgePanels.tsx; ui:components/discovery/personal-space/Profile/components/ LandingIcon.constants.ts; ui:components/discovery/personal-space/Profile/tabs/governance/ Governance.types.ts
+- 이 파일이 씀 (8): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ IntakeForms.tsx, KnowledgePanels.tsx; ui:components/discovery/personal-space/Profile/tabs/governance/ Governance.types.ts; ui:constants/ LandingIcon.constants.ts
 
 ## GovernancePanel.tsx
 - 이 파일을 씀 (1): ui:components/discovery/personal-space/Profile/ profileNavConfig.tsx

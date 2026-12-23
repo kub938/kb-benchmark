@@ -18,7 +18,7 @@
 - **columns** (모듈 2개): Column-level operations across assets.
 - **core** (모듈 25개): The entity framework and server wiring every entity goes through: a change here can break any IT, so it runs the full suite.
 - **dashboards-charts** (모듈 4개): Dashboards, charts, dashboard data models.
-- **data-assets** (모듈 169개): 테이블, 대시보드, 파이프라인, 컨테이너 같은 데이터 자산의 상세 화면과 공통 위젯, 규칙을 다루는 UI 영역.
+- **data-assets** (모듈 170개): 테이블, 대시보드, 파이프라인, 컨테이너 같은 데이터 자산의 상세 화면과 공통 위젯, 규칙을 다루는 UI 영역.
 - **data-contracts** (모듈 29개): Data contracts and their validation.
 - **data-insights** (모듈 37개): Data insights, KPIs, report data, web analytics.
 - **data-marketplace** (모듈 16개): 데이터 마켓플레이스의 개요, 검색, 도메인과 데이터 프로덕트 목록 위젯을 다루는 UI 영역.
@@ -41,7 +41,7 @@
 - **lineage** (모듈 33개): Lineage, column lineage, OpenLineage.
 - **messaging-pipelines-storage** (모듈 5개): Topics, pipelines, containers and search-index entities.
 - **metrics** (모듈 15개): 메트릭 엔티티의 생성 폼, 자산 탭, 커스텀 속성 값 등 메트릭 상세 화면을 다루는 UI 영역.
-- **migrations-seed-data** (모듈 188개): Schema migrations, seed data and the operations CLI.
+- **migrations-seed-data** (모듈 191개): Schema migrations, seed data and the operations CLI.
 - **ml-models** (모듈 3개): ML models.
 - **ontology** (모듈 4개): Ontology, relationship types.
 - **ontology-packs** (모듈 2개): Bundled ontology packs: their content, the importer that plans them and the job that installs them. Selects the pack install and subclass ITs; every pack's plan is pinned by BundledOntologyPackImportTest.
@@ -94,7 +94,7 @@
 - **ui-core-utils** (모듈 1개): 코어 패키지에서 공용으로 쓰는 유틸 함수 영역.
 - **ui-enums** (모듈 1개): UI 에서 쓰는 열거형(enum) 정의 영역.
 - **ui-hoc** (모듈 1개): 컴포넌트를 감싸 기능을 더하는 고차 컴포넌트(HOC) 영역.
-- **ui-hooks** (모듈 18개): UI 에서 공용으로 쓰는 React 훅 모음 영역.
+- **ui-hooks** (모듈 19개): UI 에서 공용으로 쓰는 React 훅 모음 영역.
 - **ui-interface** (모듈 9개): UI 에서 쓰는 TypeScript 인터페이스 정의 영역.
 - **ui-pages** (모듈 5개): 라우트에 연결되는 페이지 컴포넌트 모음 영역.
 - **ui-rest** (모듈 2개): 서버 REST API 를 호출하는 UI 의 요청 함수 영역.

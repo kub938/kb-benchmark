@@ -141,9 +141,8 @@ AvatarCarousel 안에서 아바타 하나를 그리는 AvatarCarouselItem 컴포
 - 이어진 모듈: ui:components/common/CustomPropertyTable/CustomPropertyCard/renderers, ui-core:icons, ui:components/common/CustomPropertyTable/CustomPropertiesWidget, ui:components/discovery/personal-space/Profile/customProperties
 
 ## ui:components/common/CustomPropertyTable/CustomPropertyCard/renderers
-커스텀 속성 타입별 값 렌더러와 편집기. 날짜, 시간 간격, 엔티티 참조, 열거형, 하이퍼링크, 마크다운, SQL, 텍스트, 테이블 타입의 보기·편집 화면을 맡는다.
-- 파일 15개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 10개 바뀜(DatePropertyValue.tsx, EntityReferencePropertyValue.tsx, EnumPropertyValue.tsx, HyperlinkPropertyValue.tsx, MarkdownPropertyValue.tsx, SqlPropertyValue.tsx 외 4개); 이름은 그대로
+커스텀 속성 카드의 유형별 값 렌더러. 날짜, 엔티티 참조, enum, 하이퍼링크, 마크다운, SQL, 테이블, 텍스트, 시간 간격 속성을 표시하고 편집한다.
+- 파일 16개
 - 이어진 모듈: ui:components/common/CustomPropertyTable/CustomPropertyCard, ui:utils, ui:hooks/common, ui-core:components/base/box
 
 ## ui:components/common/CustomPropertyTable/TableTypeProperty
@@ -637,9 +636,8 @@ SQL 쿼리 내용을 읽기 전용으로 보여 주는 QueryViewer 컴포넌트.
 - 이어진 모듈: ui-core:components/base/buttons, ui-core:components/base/card, ui-core:icons, ui:components/common/DocumentTitle
 
 ## ui:components/common/RichTextEditor
-마크다운 서식 입력 에디터 RichTextEditor 와 미리보기 컴포넌트 모음. RichTextEditorPreviewerV1 은 더보기 상태에 따라 내용을 줄여 보이고 TaskDescriptionPreviewer 는 태스크 설명을 보여 준다.
-- 파일 5개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 5개 바뀜(RichTextEditor.interface.ts, RichTextEditor.tsx, RichTextEditorPreviewNew.tsx, RichTextEditorPreviewerV1.tsx, TaskDescriptionPreviewer.tsx); 이름은 그대로
+리치 텍스트 편집기와 미리보기 컴포넌트. RichTextEditor, RichTextEditorBlock, RichTextEditorPreviewerV1, TaskDescriptionPreviewer 가 설명 문서를 편집하고 보여 준다.
+- 파일 6개
 - 이어진 모듈: ui:components/discovery/personal-space/Profile/tabs/access-control, ui:components/discovery/personal-space/Profile/tabs/members, ui:pages/TasksPage/shared, ui:utils
 
 ## ui:components/common/RolesCard

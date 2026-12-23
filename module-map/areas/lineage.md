@@ -27,8 +27,8 @@ OpenLineage 이벤트 수집. OpenLineageMapper 가 이벤트를 계보 간선�
 - 이어진 모듈: schema:api/lineage, service:security/policyevaluator, service:openlineage, schema:type
 
 ## service:search
-검색 계층의 공통 인터페이스와 유틸리티. SearchRepository, SearchClient, 인덱스 재생성(DefaultRecreateHandler), 컬럼 집계(ColumnAggregator), 쿼리 필터 파싱과 검증(QueryFilterParser), 상속 필드 전파를 담는다.
-- 이 영역의 파일 2개 (폴더 전체 68개): ColumnLineageReconciler.java, LineagePathPreserver.java
+검색 엔진 계층. SearchRepository 와 클라이언트 인터페이스, 컬럼 그리드 집계(ColumnAggregator), 쿼리 필터 파서(QueryFilterParser), 인덱스 재생성(DefaultRecreateHandler), 상속 필드 전파, 온톨로지 용어 검색을 다룬다.
+- 이 영역의 파일 2개 (폴더 전체 70개): ColumnLineageReconciler.java, LineagePathPreserver.java
 - 이어진 모듈: service:search/elasticsearch, service:search/opensearch, schema:api/lineage, service:search/lineage
 
 ## service:search/lineage
@@ -184,6 +184,6 @@ AI 사이드바에서 메인 Lineage 페이지로 들어가는 lineageModule.
 - 이어진 모듈: ui:utils, ui-core:icons, ui:components/common/EmptyPlaceholder, ui:enums
 
 ## ui:utils
-UI 공용 유틸리티 모음. 엔티티별 상세·요약 유틸, 고급 검색, 리니지 캔버스, 알림, 인증 설정, 블록 에디터, 컨텍스트 센터, 글로서리, 인제스천 등의 헬퍼와 ClassBase 를 담는다.
-- 이 영역의 파일 1개 (폴더 전체 340개): EntityLineageUtils.tsx
+UI 공용 유틸리티 함수 모음. 고급 검색, 에이전트 상태, 알림, 앱, 블록 에디터, 캔버스, 컬럼 업데이트, 컨텍스트 센터, 엔티티 표시와 계보, FQN 등 화면 전반의 헬퍼를 담는다.
+- 이 영역의 파일 1개 (폴더 전체 342개): EntityLineageUtils.tsx
 - 이어진 모듈: ui:components/Entity/EntityLineage, ui:components/Entity/EntityLineage/LoadMoreNode, ui:components/Lineage/EntityLineageCanvas

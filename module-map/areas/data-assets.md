@@ -110,7 +110,7 @@ API 엔드포인트의 버전 기록 화면. APIEndpointVersion 컴포넌트가 
 자산 상세의 건강 상태 위젯 AssetHealthWidget. useAssetHealth 와 utils 가 파이프라인, 데이터 품질, 관측성, 계약 상태 행과 헤더를 만든다.
 - 파일 6개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 5개 바뀜(AssetHealthRowItem.component.tsx, AssetHealthWidget.component.tsx, AssetHealthWidget.constant.ts, AssetHealthWidget.utils.ts, useAssetHealth.ts); 이름은 그대로
-- 이어진 모듈: ui-core:icons, schema:entity/data, ui:rest, schema:entity/services/ingestionPipelines
+- 이어진 모듈: ui-core:icons, schema:entity/data, schema:entity/services/ingestionPipelines, ui:enums
 
 ## ui:components/DataAssets/AssetsSelectionModal
 자산을 골라 다른 엔티티에 연결하는 AssetSelectionModal 과 AssetSelectionDrawer. useAssetSelectionState 가 선택 상태를 관리하고 Footer 가 확인 동작을 맡는다.
@@ -145,6 +145,7 @@ API 엔드포인트의 버전 기록 화면. APIEndpointVersion 컴포넌트가 
 ## ui:components/DataAssets/DataAssetsHeader
 데이터 자산 상세 페이지 상단의 DataAssetsHeader. 자산 이름, 소유자, 도메인, 팔로우(FollowStarIcon), 통계 항목(StatItem)을 보여 주고 자산 유형별 타입을 정의한다.
 - 파일 7개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(DataAssetsHeader.component.tsx, DataAssetsHeader.interface.ts); 이름은 그대로
 - 이어진 모듈: schema:entity/data, ui:utils, ui-core:icons, schema:entity/services
 
 ## ui:components/DataAssets/DataAssetsVersionHeader
@@ -157,6 +158,11 @@ API 엔드포인트의 버전 기록 화면. APIEndpointVersion 컴포넌트가 
 도메인에 자산을 옮길 때 사전 실행 결과를 보여 주는 DomainAssetDryRunModal.
 - 파일 2개
 - 이어진 모듈: schema:type, ui:utils, ui-core:components/application/modals, ui-core:components/base/alert
+
+## ui:components/DataAssets/EntityHeaderProperties
+엔티티 상세 헤더에 표시할 커스텀 속성 UI. EntityHeaderProperties, CustomizeEntityHeaderPanel, HeaderCustomPropertyEditor 와 useHeaderCustomProperties 훅이 고정할 속성을 고르고 편집한다.
+- 파일 6개
+- 이어진 모듈: ui-core:icons, ui:utils, ui-core:components/base/buttons, ui:components/DataAssets/DataAssetsHeader
 
 ## ui:components/DataAssets/ReviewerLabelV2
 엔티티의 리뷰어를 표시하고 바꾸는 ReviewerLabelV2 컴포넌트.
@@ -309,8 +315,8 @@ API 엔드포인트의 버전 기록 화면. APIEndpointVersion 컴포넌트가 
 ## ui:components/Database/RetentionPeriod
 데이터베이스 엔티티의 보존 기간(Retention Period)을 보여주고 수정하는 컴포넌트. RetentionPeriodProps 를 받는다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(RetentionPeriod.component.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:components/base/buttons, ui-core:components/application/modals, ui-core:components/base/alert, ui-core:components/base/input
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(RetentionPeriod.component.tsx, RetentionPeriod.interface.ts); 새 이름: isValidRetentionPeriod, formatRetentionPeriod
+- 이어진 모듈: ui-core:components/application/modals, ui-core:components/base/alert, ui-core:components/base/buttons, ui-core:components/base/input
 
 ## ui:components/Database/SampleDataTable
 테이블 샘플 데이터를 표로 보여주는 모듈. SampleDataTable 컴포넌트와 RowData 셀, CSV 내보내기용 buildSampleDataCSVContent 를 가진다.
@@ -328,7 +334,7 @@ API 엔드포인트의 버전 기록 화면. APIEndpointVersion 컴포넌트가 
 SQL 등 스키마와 코드를 보여주고 편집하는 에디터. SchemaEditor 가 CodeEditor 를 감싸며 Mode 와 SchemaEditorProps 를 쓴다.
 - 파일 3개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(CodeEditor.tsx, SchemaEditor.interface.ts, SchemaEditor.tsx); 없어진 이름: Mode
-- 이어진 모듈: ui:interface, ui:components/Modals/SchemaModal, ui:components/common/CopyButton, ui:constants
+- 이어진 모듈: ui:interface, ui:components/Modals/SchemaModal, ui:components/common/CopyButton, ui:components/common/CustomPropertyTable/CustomPropertyCard/renderers
 
 ## ui:components/Database/SchemaTable
 테이블 스키마 탭의 SchemaTable. 컬럼 목록을 표로 그리고 설명과 태그 수정, 컬럼 커스텀 속성 셀(ColumnCustomPropertyCell)을 제공한다.

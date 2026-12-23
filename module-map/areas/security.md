@@ -32,7 +32,6 @@ OAuth 2.0 클라이언트, 인가 코드, 액세스와 리프레시 토큰, MCP 
 ## service:resources/bots
 봇 계정 REST API. BotResource 가 봇의 목록·조회·생성·수정·삭제를 처리하고, BotMapper 가 봇과 연결된 사용자 관계를 확인해 엔티티로 변환한다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(BotMapper.java, BotResource.java); 새 이름: toSeededBotUser
 - 이어진 모듈: service:jdbi3, schema:type, service:, service:security
 
 ## service:resources/permissions
@@ -43,13 +42,11 @@ PermissionsResource 가 사용자 권한 API 를 제공한다. 리소스별 권�
 ## service:resources/policies
 정책 REST API. PolicyResource 가 정책의 목록·조회·생성·수정과 정책 리소스 설명자, 조건 함수 목록(listPolicyFunctions)을 제공하고 기본 정책을 적재한다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(PolicyResource.java); 없어진 이름: upgrade
 - 이어진 모듈: service:, schema:type, service:jdbi3, service:resources
 
 ## service:resources/scim
 ScimResource 가 SCIM 2.0 프로비저닝 API 를 제공한다. 사용자와 그룹의 목록·생성·수정·삭제·패치를 처리하고 ServiceProviderConfig 와 SCIM 활성 여부를 확인한다.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ScimResource.java); 이름은 그대로
 - 이어진 모듈: schema:api/scim, service:security, service:security/policyevaluator, schema:type
 
 ## service:scim
@@ -63,8 +60,8 @@ ScimProvisioningService 의 기본 구현 DefaultScimProvisioningService. 사용
 - 이어진 모듈: schema:api/scim, service:scim
 
 ## service:security
-서버 인증과 인가의 핵심. JwtFilter 와 JwtIdentityResolver 가 토큰에서 사용자를 확인하고 DefaultAuthorizer 가 권한을 판정한다. OIDC 코드 흐름 핸들러, 로그인 서블릿, 가장(Impersonation) 인가가 있다.
-- 파일 65개
+서버 인증과 인가. JwtFilter, DefaultAuthorizer, 인증 코드 흐름(AuthenticationCodeFlowHandler), 로그인 서블릿, 가장(Impersonation) 인가, 활성 도메인·Persona 컨텍스트, 키셋 조회를 맡는다.
+- 파일 66개
 - 이어진 모듈: service:jdbi3, openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools, service:security/auth, service:security/policyevaluator
 
 ## service:security/auth
@@ -103,9 +100,9 @@ SAML 로그인 서블릿. 로그인, 로그아웃, ACS(SamlAssertionConsumerServ
 - 이어진 모듈: service:security, service:security/auth, service:, common/src/main/java/org/openmetadata/common/utils
 
 ## service:security/session
-로그인 세션 저장. SessionService 가 세션을 만들고 갱신하고 폐기하며 JdbcSessionStore 와 RedisSessionStore 가 UserSession 을 저장한다. SessionCookieUtil 이 세션 쿠키를 읽고 쓴다.
-- 파일 14개
-- 이어진 모듈: service:security/auth, service:security, service:socket, service:jdbi3
+로그인 세션 저장소. SessionService 가 UserSession 을 만들고 갱신하며, JdbcSessionStore 와 RedisSessionStore 가 저장하고 SessionCookieUtil 이 세션 쿠키를 다룬다.
+- 파일 16개
+- 이어진 모듈: service:security/auth, service:security, service:socket, common/src/main/java/org/openmetadata/common/utils
 
 ## service:util
 서버 공용 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, DescriptionSanitizer, AsyncService, EmailUtil 외에 엔티티 관계 정리, 파티션 관리, CSV 내보내기와 가져오기 메시지 모델이 있다.

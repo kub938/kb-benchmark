@@ -249,7 +249,7 @@
 ## ui:components/IncidentManager
 인시던트 관리자 목록 화면(IncidentManager). 목록 조회, URL 필터, 담당자 옵션, 행별 권한, 심각도·상태·담당자 변경을 각각 훅으로 나눠 맡는다.
 - 파일 10개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 7개 바뀜(IncidentManager.component.tsx, IncidentManagerTable.component.tsx, useIncidentActions.ts, useIncidentFilterOptions.ts, useIncidentFilters.ts, useIncidentList.ts 외 1개); 새 이름: useIncidentAssignees
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 8개 바뀜(IncidentManager.component.tsx, IncidentManagerTable.component.tsx, useIncidentActions.ts, useIncidentFilterOptions.ts, useIncidentFilters.ts, useIncidentList.ts 외 2개); 새 이름: useIncidentAssignees
 - 이어진 모듈: ui:utils, ui:rest, ui:constants, schema:tests
 
 ## ui:components/TestLibrary/TestDefinitionDetailsPanel
@@ -309,7 +309,7 @@ Data Quality 대시보드 탭 DataQualityDashboard. 필터 막대(DqFilterBar), 
 인시던트 매니저 페이지. IncidentManagerPage 와 IncidentManagerPageWidgets 가 인시던트 목록과 위젯을 구성한다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(IncidentManagerPage.tsx, IncidentManagerPageWidgets.tsx); 이름은 그대로
-- 이어진 모듈: ui:constants, ui:components/observability, ui:utils, schema:entity/policies
+- 이어진 모듈: ui:constants, ui:components/observability/IncidentManager/IncidentGroups, ui:components/observability, ui:utils
 
 ## ui:components/observability/IncidentManager/IncidentGroups
 인시던트 관리의 그룹 보기. 차원별로 묶은 IncidentGroupsView, 그룹 상세·드로어, 필터, 추세 스파크라인, 상태 일괄 변경(useIncidentGroupBulkUpdate)과 실패 모달을 맡는다.

@@ -85,7 +85,8 @@ MCP HTTP 전송 계층. HttpServletStatelessServerTransport 가 JSON-RPC 요청�
 ## openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools
 MCP 도구 구현 모음. 엔티티 조회 GetEntityTool, 생성 CreateEntityTool, 패치 PatchEntityTool, 검색 SearchMetadataTool, 리니지 GetLineageTool, SPARQL·RDF 그래프 도구와 컨텍스트 도구를 담는다.
 - 파일 44개
-- 이어진 모듈: service:security, schema:type, openmetadata-mcp/src/main/java/org/openmetadata/mcp/util, service:security/policyevaluator
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 5개 바뀜(CommonUtils.java, GetConceptContextTool.java, GetEntityTool.java, McpResponseUtils.java, SearchMetadataTool.java); 새 이름: readEntityDetailsForCaller, readVisibleEntity, maskSecretsForCaller
+- 이어진 모듈: service:security, schema:type, service:security/policyevaluator, openmetadata-mcp/src/main/java/org/openmetadata/mcp/util
 
 ## openmetadata-mcp/src/main/java/org/openmetadata/mcp/usage
 MCP 도구 호출을 한 건씩 DB 에 기록하는 McpUsageRecorder. record 가 실패해도 도구 실행에는 영향을 주지 않는다.
@@ -96,12 +97,12 @@ MCP 도구 호출을 한 건씩 DB 에 기록하는 McpUsageRecorder. record 가
 ## openmetadata-mcp/src/main/java/org/openmetadata/mcp/util
 MCP 도구 공용 유틸. McpParams 인자 변환, McpResponseTrim 과 ResponseBudget 응답 크기 제한, PageCursor 커서 인코딩, VectorPagingContract 벡터 검색 페이징.
 - 파일 5개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(McpParams.java, McpResponseTrim.java, ResponseBudget.java, VectorPagingContract.java); 새 이름: getString, getStringList, maxResponseChars, slimRef, inheritedSuffix, unquoteSegment, slimRefs, slimTag, slimCertification, expirySuffix, expiryOf, cappedMetricExpression 외 4개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(McpParams.java, McpResponseTrim.java, ResponseBudget.java, VectorPagingContract.java); 새 이름: getString, getStringList, maxResponseChars, slimRef, inheritedSuffix, unquoteSegment, slimRefs, slimTag, slimCertification, expirySuffix, expiryOf, slimLifeCycle 외 6개
 - 이어진 모듈: openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, service:search/vector/utils, service:security/auth
 
 ## service:aicontext
-AI 에이전트용 컨텍스트 생성. AIContextBuilder 가 자산의 용어와 지식을 모으고, AIContextFinder 가 질문으로 검색하며, 페르소나 컨텍스트의 캐시와 마크다운 렌더링을 담당한다.
-- 파일 19개
+데이터 자산과 Persona 의 AI Context 를 조립해 마크다운으로 렌더링한다. AIContextBuilder, AIContextFinder, PersonaContextBuilder, PersonaContextCache 가 용어집·아티클·지표 지식과 권한 필터를 다룬다.
+- 파일 20개
 - 이어진 모듈: schema:type, schema:entity/data, service:jdbi3, openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools
 
 ## service:clients/llm
@@ -112,6 +113,7 @@ openmetadata.yaml 에서 읽은 LLM 설정을 보관하는 LlmConfigHolder. 다�
 ## service:context/center
 Context Center 의 지식 조각 추출. 업로드 파일과 문서에서 텍스트를 뽑아 LLM 으로 ContextMemory 를 만들고, 중복 판별과 재조정, 출처 문서 보관, 공유 범위 변경 시 메모리 처리를 맡는다.
 - 파일 32개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(MemorySourceLifecycle.java); 새 이름: reindexRefusedMemoriesAfterSourceDelete
 - 이어진 모듈: service:jdbi3, schema:type, schema:entity/context, service:
 
 ## service:context/entity

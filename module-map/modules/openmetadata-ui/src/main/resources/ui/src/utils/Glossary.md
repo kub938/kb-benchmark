@@ -4,7 +4,7 @@
 
 ## GlossaryTermClassBase.ts
 - 이 파일을 씀 (2): ui:components/Glossary/GlossaryTerms/ GlossaryTermsV1.component.tsx; ui:utils/Glossary/ GlossaryTermUtils.tsx
-- 이 파일이 씀 (11): ui:components/DataQuality/DataQualityDashboard/ DataQualityDashboard.component.tsx; ui:components/Explore/ ExplorePage.interface.ts; ui:components/Glossary/GlossaryTerms/tabs/ AssetsTabs.component.tsx; ui:components/common/TabsLabel/ TabsLabel.component.tsx, TabsLabel.interface.ts; ui:context/PermissionProvider/ PermissionProvider.interface.ts; ui:enums/ entity.enum.ts; ui:interface/ feed.interface.ts; ui:utils/CustomizePage/ CustomizePagePureUtils.ts; ui:utils/Glossary/ GlossaryTermUtils.tsx; ui:utils/i18next/ LocalUtil.tsx
+- 이 파일이 씀 (11): ui:components/Explore/ ExplorePage.interface.ts; ui:components/Glossary/GlossaryTerms/tabs/ AssetsTabs.component.tsx; ui:components/common/TabsLabel/ TabsLabel.component.tsx, TabsLabel.interface.ts; ui:context/PermissionProvider/ PermissionProvider.interface.ts; ui:enums/ entity.enum.ts; ui:interface/ feed.interface.ts; ui:utils/CustomizePage/ CustomizePagePureUtils.ts; ui:utils/Domain/ LazyDomainComponents.tsx; ui:utils/Glossary/ GlossaryTermUtils.tsx; ui:utils/i18next/ LocalUtil.tsx
 - 쓰는 스키마 (2): schema:entity/data/ glossaryTerm.json; schema:system/ui/ uiCustomization.json
 
 ## GlossaryTermUtils.tsx

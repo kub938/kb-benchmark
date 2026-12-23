@@ -28,11 +28,13 @@ Elasticsearch 구현체. ElasticSearchClient 와 검색, 인덱스, 엔티티, �
 - 짝 구현 (1): service:search/opensearch/ OpenSearchQueryBuilder.java
 
 ## ElasticRbacQueries.java
+- 설명: 쿼리에 호출자의 접근 정책을 AND 하는 헬퍼. withAccessPolicies 가 감사 리포트 가시성 필터를 붙이고, shouldApplyRbacConditions 가 참이면 RBACConditionEvaluator 결과를 filter 로 얹으며 결과가 null 이면 match_none 으로 닫는다.
 - 이 파일을 씀 (5): service:search/elasticsearch/ ElasticSearchAggregationManager.java, ElasticSearchClient.java, ElasticSearchColumnAggregator.java, ElasticSearchDataInsightAggregatorManager.java, ElasticSearchSearchManager.java
 - 이 파일이 씀 (7): service:search/ SearchUtils.java; service:search/elasticsearch/queries/ ElasticQueryBuilder.java, ElasticQueryBuilderFactory.java; service:search/queries/ OMQueryBuilder.java; service:search/security/ AuditReportSearchVisibility.java, RBACConditionEvaluator.java; service:security/policyevaluator/ SubjectContext.java
 - 짝 구현 (1): service:search/opensearch/ OpenSearchRbacQueries.java
 
 ## ElasticSearchAggregationManager.java
+- 설명: Elasticsearch 집계 실행기. aggregate 와 genericAggregation 이 subjectContext 가 있으면 applyRbacQuery(ElasticRbacQueries.withAccessPolicies)로 RBAC 를 AND 하고, null 이면 RBAC 를 붙이지 않는다. 같은 구조가 OpenSearchAggregationManager 에 있다.
 - 이 파일을 씀 (1): service:search/elasticsearch/ ElasticSearchClient.java
 - 이 파일이 씀 (25): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:monitoring/ RequestLatencyContext.java; service:resources/settings/ SettingsCache.java; service:search/ AggregationManagementClient.java, SearchAggregation.java, SearchIndexUtils.java, SearchSourceBuilderFactory.java, SearchUtils.java; service:search/elasticsearch/ ElasticRbacQueries.java, ElasticSearchRequestBuilder.java, ElasticSearchSourceBuilderFactory.java, EsUtils.java; service:search/elasticsearch/aggregations/ ElasticAggregationsBuilder.java; service:search/elasticsearch/queries/ ElasticQueryBuilder.java, ElasticQueryBuilderFactory.java; service:search/queries/ OMQueryBuilder.java; service:search/security/ AuditReportSearchVisibility.java, ContextMemoryAnchorPins.java, ContextMemorySearchVisibility.java, PrivateSearchFields.java, RBACConditionEvaluator.java; service:security/policyevaluator/ SubjectContext.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java; openmetadata-spec/src/main/java/org/openmetadata/sdk/exception/ SearchException.java
 - 쓰는 스키마 (4): schema:configuration/ searchSettings.json; schema:search/ aggregationRequest.json; schema:settings/ settings.json; schema:tests/ dataQualityReport.json

@@ -28,7 +28,7 @@ SPARQL 질의 콘솔. SparqlQueryConsole 이 편집기, 형식과 추론 옵션,
 ## ui:components/discovery/knowledge-graph
 지식 그래프 화면 KnowledgeGraph. 그래프 밴드, 도구 모음, 범례, 푸터, 노드·그룹 인스펙터, 상세 표(KnowledgeGraphDetails), 관계 묶음 문장과 빈 상태를 담당한다.
 - 파일 21개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 6개 바뀜(KnowledgeGraphDetailButtons.tsx, KnowledgeGraphDetails.tsx, KnowledgeGraphInspectorParts.tsx, KnowledgeGraphOverlays.tsx, KnowledgeGraphToolbar.tsx, KnowledgeGraphViewControls.tsx); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 7개 바뀜(KnowledgeGraph.tsx, KnowledgeGraphDetailButtons.tsx, KnowledgeGraphDetails.tsx, KnowledgeGraphInspectorParts.tsx, KnowledgeGraphOverlays.tsx, KnowledgeGraphToolbar.tsx 외 1개); 이름은 그대로
 - 이어진 모듈: ui:utils/discovery/knowledge-graph, ui-core:icons, ui-core:components/base/buttons, ui-core:components/foundations
 
 ## ui:components/discovery/knowledge-graph/GraphElements

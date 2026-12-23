@@ -16,11 +16,12 @@
 
 ## ProfileDetailsPanel.tsx
 - 이 파일을 씀 (2): ui:components/discovery/personal-space/Profile/ OwnProfile.tsx; ui:components/discovery/personal-space/Profile/tabs/members/ UserDetailTabContent.tsx
-- 이 파일이 씀 (20): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Check.tsx; ui:components/common/ProfilePicture/ ProfilePicture.tsx; ui:components/discovery/personal-space/Profile/ ProfileDetailsPanel.utils.ts; ui:components/discovery/personal-space/Profile/components/ ChangePasswordRow.tsx, DefaultPersonaRow.tsx, DomainsRow.tsx, PersonaRow.tsx, PreferredNameRow.tsx, RowSkeleton.tsx, SettingsSection.tsx, UserDescriptionRow.tsx; ui:components/discovery/personal-space/Profile/customProperties/ UserCustomPropertiesSection.tsx; ui:hooks/ authHooks.ts, useApplicationStore.ts; ui:hooks/discovery/personal-space/ useUserProfile.ts; ui:utils/ EntityNameUtils.ts, UsersPureUtils.ts
+- 이 파일이 씀 (23): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Check.tsx; ui:components/Settings/Applications/ApplicationsProvider/ ApplicationsProvider.tsx; ui:components/common/ProfilePicture/ ProfilePicture.tsx; ui:components/discovery/personal-space/Profile/ ProfileDetailsPanel.utils.ts; ui:components/discovery/personal-space/Profile/components/ ChangePasswordRow.tsx, DefaultPersonaRow.tsx, DomainsRow.tsx, PersonaRow.tsx, PreferredNameRow.tsx, RowSkeleton.tsx, SettingsSection.tsx, UserDescriptionRow.tsx; ui:components/discovery/personal-space/Profile/customProperties/ UserCustomPropertiesSection.tsx; ui:hooks/ authHooks.ts, useApplicationStore.ts; ui:hooks/discovery/personal-space/ useUserProfile.ts; ui:utils/ EntityNameUtils.ts, ExtensionPointTypes.ts, UsersPureUtils.ts, extensionPoints.ts
 - 쓰는 스키마 (1): schema:entity/teams/ user.json
 
 ## ProfileDetailsPanel.utils.ts
 - 이 파일을 씀 (1): ui:components/discovery/personal-space/Profile/ ProfileDetailsPanel.tsx
+- 이 파일이 씀 (1): ui:utils/ ExtensionPointTypes.ts
 - 쓰는 스키마 (1): schema:settings/ settings.json
 
 ## ProfilePage.tsx

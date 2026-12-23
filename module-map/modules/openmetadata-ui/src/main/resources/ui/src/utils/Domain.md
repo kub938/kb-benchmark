@@ -12,5 +12,5 @@
 - 쓰는 스키마 (1): schema:type/ bulkOperationResult.json
 
 ## LazyDomainComponents.tsx
-- 이 파일을 씀 (1): ui:utils/Domain/ DomainClassBase.ts
+- 이 파일을 씀 (4): ui:pages/TagPage/ TagPage.tsx; ui:utils/ DataProductUtils.tsx; ui:utils/Domain/ DomainClassBase.ts; ui:utils/Glossary/ GlossaryTermClassBase.ts
 - 이 파일이 씀 (2): ui:components/DataQuality/DataQualityDashboard/ DataQualityDashboard.component.tsx; ui:components/common/Loader/ Loader.tsx

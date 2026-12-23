@@ -52,7 +52,7 @@
 
 ## WorkflowHeader.tsx
 - 이 파일을 씀 (1): ui:pages/WorkflowDefinitions/WorkflowBuilder/ WorkflowBuilder.tsx
-- 이 파일이 씀 (17): ui-core:components/application/modals/ modal.tsx; ui-core:components/application/page-layout/ page-layout.tsx; ui-core:components/base/badges/ badges.tsx; ui-core:components/base/buttons/ button-utility.tsx, button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/dropdown/ dropdown.tsx; ui-core:components/base/input/ input.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui-core:components/foundations/ typography.tsx; ui-core:components/foundations/featured-icon/ featured-icon.tsx; ui-core:icons/ DotsVertical.tsx, Edit01.tsx; ui:components/WorkflowDefinitions/WorkflowBuilder/ WorkflowControls.tsx; ui:contexts/ WorkflowModeContext.tsx; ui:interface/ workflow-builder-components.interface.ts; ui:utils/ ToastUtils.ts
+- 이 파일이 씀 (18): ui-core:components/application/modals/ modal.tsx; ui-core:components/application/page-layout/ page-layout.tsx; ui-core:components/base/badges/ badges.tsx; ui-core:components/base/buttons/ button-utility.tsx, button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/dropdown/ dropdown.tsx; ui-core:components/base/input/ input.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui-core:components/foundations/ typography.tsx; ui-core:components/foundations/featured-icon/ featured-icon.tsx; ui-core:icons/ DotsVertical.tsx, Edit01.tsx, Workflow.tsx; ui:components/WorkflowDefinitions/WorkflowBuilder/ WorkflowControls.tsx; ui:contexts/ WorkflowModeContext.tsx; ui:interface/ workflow-builder-components.interface.ts; ui:utils/ ToastUtils.ts
 
 ## WorkflowSidebar.tsx
 - 이 파일을 씀 (1): ui:pages/WorkflowDefinitions/WorkflowBuilder/ WorkflowBuilder.tsx

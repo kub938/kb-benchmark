@@ -145,7 +145,7 @@ UI 공용 훅 모음. 권한·인증, 앱 모드(useAppMode), FQN, 리니지 저
 - 이 파일이 씀 (2): ui:context/RuleEnforcementProvider/ RuleEnforcementProvider.tsx; ui:enums/ entity.enum.ts
 
 ## useEntityTypeCustomProperties.ts
-- 이 파일을 씀 (6): ui:components/MyData/CustomizableComponents/AddDetailsPageWidgetModal/ AddCustomPropertiesWidgetTabContent.tsx; ui:components/common/CustomPropertyTable/ CustomPropertyTable.tsx; ui:components/common/CustomPropertyTable/CustomPropertiesWidget/ CustomPropertiesTabLayoutSection.tsx, CustomPropertiesWidgetSettingsForm.tsx, useCustomPropertiesWidgetItems.ts; ui:hooks/discovery/personal-space/ useCustomPropertyEditor.ts
+- 이 파일을 씀 (7): ui:components/DataAssets/EntityHeaderProperties/ useHeaderCustomProperties.tsx; ui:components/MyData/CustomizableComponents/AddDetailsPageWidgetModal/ AddCustomPropertiesWidgetTabContent.tsx; ui:components/common/CustomPropertyTable/ CustomPropertyTable.tsx; ui:components/common/CustomPropertyTable/CustomPropertiesWidget/ CustomPropertiesTabLayoutSection.tsx, CustomPropertiesWidgetSettingsForm.tsx, useCustomPropertiesWidgetItems.ts; ui:hooks/discovery/personal-space/ useCustomPropertyEditor.ts
 - 이 파일이 씀 (1): ui:rest/queries/ typeQuery.ts
 - 쓰는 스키마 (1): schema:type/ customProperty.json
 

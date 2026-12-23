@@ -121,7 +121,7 @@ Context Center 의 지식 조각 추출. 업로드 파일과 문서에서 텍스
 
 ## MemorySourceLifecycle.java
 - 이 파일을 씀 (4): service:context/center/ MemorySourceSharing.java; service:jdbi3/ ContextFileRepository.java, ContextMemoryRepository.java, KnowledgePageRepository.java
-- 이 파일이 씀 (14): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:context/center/ ArchivedWithSources.java, MemoryCopy.java, MemoryLinkWrites.java, MemoryReviewHolds.java, MemorySourceDisclosure.java, SourceReaders.java; service:jdbi3/ CollectionDAO.java, ContextMemoryRepository.java, EntityRepository.java; service:resources/context/ ContextMemoryWriteAccess.java; service:util/ FreshReadScope.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (15): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:context/center/ ArchivedWithSources.java, MemoryCopy.java, MemoryLinkWrites.java, MemoryReviewHolds.java, MemorySourceDisclosure.java, SourceReaders.java; service:jdbi3/ CollectionDAO.java, ContextMemoryRepository.java, EntityRepository.java; service:resources/context/ ContextMemoryWriteAccess.java; service:util/ FreshReadScope.java, PostCommitActionQueue.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (6): schema:entity/context/ contextMemory.json, contextMemoryStatus.json; schema:entity/data/ contextFile.json; schema:type/ entityReference.json, entityRelationship.json, include.json
 
 ## MemorySourceSharing.java

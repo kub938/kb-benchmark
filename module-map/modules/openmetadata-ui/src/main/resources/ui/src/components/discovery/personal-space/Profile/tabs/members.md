@@ -46,7 +46,7 @@
 
 ## MembersLanding.tsx
 - 이 파일을 씀 (1): ui:components/discovery/personal-space/Profile/tabs/members/ MembersPanel.tsx
-- 이 파일이 씀 (13): ui-core:components/base/box/ box.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Users01.tsx; ui:components/Settings/Applications/ApplicationsProvider/ ApplicationsProvider.tsx; ui:components/discovery/personal-space/Profile/components/ LandingIcon.constants.ts; ui:components/discovery/personal-space/Profile/tabs/members/ Members.constants.ts, Members.types.ts, Members.utils.ts; ui:context/PermissionProvider/ PermissionProvider.tsx; ui:hooks/ authHooks.ts; ui:utils/ ExtensionPointTypes.ts, extensionPoints.ts
+- 이 파일이 씀 (13): ui-core:components/base/box/ box.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Users01.tsx; ui:components/Settings/Applications/ApplicationsProvider/ ApplicationsProvider.tsx; ui:components/discovery/personal-space/Profile/tabs/members/ Members.constants.ts, Members.types.ts, Members.utils.ts; ui:constants/ LandingIcon.constants.ts; ui:context/PermissionProvider/ PermissionProvider.tsx; ui:hooks/ authHooks.ts; ui:utils/ ExtensionPointTypes.ts, extensionPoints.ts
 
 ## MembersOnlineUsersPanel.tsx
 - 이 파일을 씀 (1): ui:components/discovery/personal-space/Profile/tabs/members/ MembersPanel.tsx

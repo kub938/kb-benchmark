@@ -169,7 +169,7 @@
 정책 상세·규칙 페이지. PoliciesDetailPage 와 PoliciesDetailsList 가 규칙 목록을 보이고, AddRulePage, EditRulePage 가 규칙을 추가하고 수정한다.
 - 파일 4개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(AddRulePage.tsx, EditRulePage.tsx, PoliciesDetailPage.tsx, PoliciesDetailsList.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui-core:components/base/buttons, ui:constants, ui-core:icons
+- 이어진 모듈: ui:utils, ui-core:components/base/buttons, ui-core:icons, ui:constants
 
 ## ui:pages/PoliciesPage/PoliciesListPage
 정책(Policy) 목록 화면 PoliciesListPage. 정책을 표로 보여 주고 추가, 삭제 같은 관리 동작을 연결한다.
@@ -193,7 +193,7 @@
 역할 상세 화면 RolesDetailPage 와 목록 컴포넌트 RolesDetailPageList. 역할에 연결된 정책, 팀, 사용자를 탭으로 보여 주고 수정한다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(RolesDetailPage.tsx, RolesDetailPageList.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:rest, schema:type, ui-core:components/base/buttons
+- 이어진 모듈: ui:utils, ui-core:icons, ui:rest, schema:type
 
 ## ui:pages/RolesPage/RolesListPage
 역할(Role) 목록 화면 RolesListPage. 역할을 표로 나열하고 새 역할 추가와 삭제 동작을 연결한다.

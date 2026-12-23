@@ -213,6 +213,7 @@ Task 데이터로 만든 피드 카드 TaskFeedCardFromTask. 작업 요청을 �
 ## ui:components/BlockEditor/Extensions/image/UploadFile
 이미지 팝업에서 파일을 올리는 UploadFileTab 컴포넌트.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(UploadFileTab.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:components/BlockEditor/Extensions/image, schema:attachments, ui-core:components/application/file-upload
 
 ## ui:components/BlockEditor/Extensions/mention

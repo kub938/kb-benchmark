@@ -1,6 +1,6 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/resources/dqtests
 
-데이터 품질 REST 리소스. TestCaseResource, TestSuiteResource, TestDefinitionResource, TestCaseResultResource, TestCaseResolutionStatusResource 와 DataQualityDimensionResource 와 Mapper 를 담는다.
+데이터 품질 REST 리소스. TestCaseResource, TestSuiteResource, TestCaseResultResource, TestCaseResolutionStatusResource 등이 테스트 케이스와 결과를 다루며, 조회 권한(withViewableTests, mayViewTestsOf)과 대상 엔티티 기준 접근 확인을 거쳐 응답한다.
 
 ## DataQualityDimensionMapper.java
 - 이 파일을 씀 (1): service:resources/dqtests/ DataQualityDimensionResource.java
@@ -73,7 +73,7 @@
 - 쓰는 스키마 (4): schema:api/tests/ createTestSuite.json; schema:entity/data/ table.json; schema:tests/ testSuite.json; schema:type/ entityReference.json
 
 ## TestSuiteResource.java
-- 설명: 테스트 스위트 REST API. /search/list 가 q 를 검증 없이 repository.listFromSearchWithOffset 에 넘긴다. owner 는 사용자나 팀 ID 로 풀어 필터에 넣는다. (⚠ 이 설명을 쓴 뒤 코드가 바뀜)
+- 설명: 테스트 스위트 REST API. /dataQualityReport 와 /batch 는 SubjectContext 를 만들어 저장소에 넘기고, 폐기 예정 /executionSummary 는 목록 권한만 확인한 뒤 subject 없이 repository.getTestSummary 를 부른다.
 - 이 파일을 씀 (1): service:jdbi3/ TestSuiteRepository.java
 - 이 파일이 씀 (23): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:jdbi3/ ListFilter.java, TestSuiteRepository.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/dqtests/ TestSuiteMapper.java; service:search/ SearchListFilter.java, SearchSortFilter.java; service:security/ AuthRequest.java, AuthorizationLogic.java, Authorizer.java, DefaultAuthorizer.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java, ResourceContextInterface.java, SubjectContext.java; service:util/ EntityUtil.java, FullyQualifiedName.java, RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
 - 쓰는 스키마 (11): schema:api/data/ restoreEntity.json; schema:api/tests/ createTestSuite.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:tests/ basic.json, dataQualityReport.json, dataQualityReportBatchRequest.json, dataQualityReportBatchResponse.json, testSuite.json; schema:type/ entityHistory.json, entityReference.json, include.json

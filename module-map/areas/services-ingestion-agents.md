@@ -79,6 +79,7 @@
 ## ui:components/Settings/Applications/AppLogo
 애플리케이션 로고를 그리는 AppLogo 컴포넌트. 앱 카드와 상세 화면에서 쓰인다.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AppLogo.component.tsx); 이름은 그대로
 - 이어진 모듈: ui:components/Settings/Applications/AppDetails, ui:components/Settings/Applications/AppInstallVerifyCard, ui:components/Settings/Applications/ApplicationCard, ui:components/Settings/Applications/MarketPlaceAppDetails
 
 ## ui:components/Settings/Applications/AppLogsViewer
@@ -332,6 +333,7 @@ Connections 앱 모듈. connectionsModule 과 CONNECTIONS_ROUTES 가 /service/<�
 ## ui:components/integration/ConnectionServiceDetailsPage
 연결 서비스 상세 페이지. 데이터 자산 탭, 에이전트 탭, 파일·스프레드시트 탭, AutoPilot 실행·팔로우 버튼, 브레드크럼, 하위 자산 개수 조회를 담당한다.
 - 파일 14개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(ServiceAgentsTab.tsx, useServiceAgents.ts); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:rest, ui:enums, ui:constants
 
 ## ui:components/integration/ConnectionServiceDetailsPage/DataAssetHeaderDetailsRow

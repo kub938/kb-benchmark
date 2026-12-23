@@ -7,6 +7,7 @@ Audit logs.
 ## service:audit
 감사 로그 기록과 조회. AuditLogConsumer 가 change_event 를 audit_log 로 옮기고, AuditLogRepository 가 로그를 쓰고 검색, 내보내기하며, AppAuditProjection 이 앱 변경을 정리한다.
 - 파일 7개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AuditLogRepository.java); 새 이름: addFieldValue
 - 이어진 모듈: schema:type, service:jdbi3, service:, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
 
 ## service:jdbi3

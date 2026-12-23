@@ -1,6 +1,6 @@
 # openmetadata-ui/src/main/resources/ui/src/components/common/CustomPropertyTable/CustomPropertyCard/renderers
 
-커스텀 속성 타입별 값 렌더러와 편집기. 날짜, 시간 간격, 엔티티 참조, 열거형, 하이퍼링크, 마크다운, SQL, 텍스트, 테이블 타입의 보기·편집 화면을 맡는다.
+커스텀 속성 카드의 유형별 값 렌더러. 날짜, 엔티티 참조, enum, 하이퍼링크, 마크다운, SQL, 테이블, 텍스트, 시간 간격 속성을 표시하고 편집한다.
 
 ## DatePropertyValue.interface.ts
 - 이 파일을 씀 (1): ui:components/common/CustomPropertyTable/CustomPropertyCard/renderers/ DatePropertyValue.tsx
@@ -34,9 +34,13 @@
 - 이 파일을 씀 (1): ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyRenderers.ts
 - 이 파일이 씀 (5): ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyCard.interface.ts; ui:components/common/RichTextEditor/ RichTextEditor.tsx, RichTextEditorPreviewerV1.tsx; ui:hooks/common/ useReportDirty.ts
 
+## SqlPropertyEdit.tsx
+- 이 파일을 씀 (1): ui:components/common/CustomPropertyTable/CustomPropertyCard/renderers/ SqlPropertyValue.tsx
+- 이 파일이 씀 (6): ui-core:components/base/box/ box.tsx; ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/Database/SchemaEditor/ SchemaEditor.tsx; ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyCard.interface.ts; ui:enums/ codemirror.enum.ts; ui:hooks/common/ useReportDirty.ts
+
 ## SqlPropertyValue.tsx
 - 이 파일을 씀 (1): ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyRenderers.ts
-- 이 파일이 씀 (6): ui-core:components/base/box/ box.tsx; ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/Database/SchemaEditor/ SchemaEditor.tsx; ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyCard.interface.ts; ui:enums/ codemirror.enum.ts; ui:hooks/common/ useReportDirty.ts
+- 이 파일이 씀 (5): ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/Database/SchemaEditor/ SchemaEditor.tsx; ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyCard.interface.ts; ui:components/common/CustomPropertyTable/CustomPropertyCard/renderers/ SqlPropertyEdit.tsx; ui:enums/ codemirror.enum.ts
 
 ## TablePropertyValue.interface.ts
 - 이 파일을 씀 (1): ui:components/common/CustomPropertyTable/CustomPropertyCard/renderers/ TablePropertyValue.tsx

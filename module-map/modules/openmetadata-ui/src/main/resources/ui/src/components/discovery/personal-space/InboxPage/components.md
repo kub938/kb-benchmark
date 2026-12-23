@@ -127,7 +127,7 @@ Inbox 화면 컴포넌트. ActivityFeedItem, ActivityToolbar, 태스크 목록 �
 
 ## TaskTransitionFormModal.tsx
 - 이 파일을 씀 (1): ui:components/discovery/personal-space/InboxPage/components/ TaskDetailPanel.tsx
-- 이 파일이 씀 (9): ui-core:components/application/modals/ modal.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/foundations/ typography.tsx; ui:components/common/Loader/ Loader.tsx; ui:pages/TasksPage/shared/ TaskPayloadSchemaFields.tsx; ui:rest/ taskFormSchemasAPI.ts, tasksAPI.ts; ui:utils/ BlockEditorPureUtils.ts, TaskFormSchemaUtils.ts
+- 이 파일이 씀 (8): ui-core:components/application/modals/ modal.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/foundations/ typography.tsx; ui:components/common/Loader/ Loader.tsx; ui:pages/TasksPage/shared/ TaskPayloadSchemaFields.tsx; ui:rest/ taskFormSchemasAPI.ts, tasksAPI.ts; ui:utils/ TaskFormSchemaUtils.ts
 - 쓰는 스키마 (1): schema:entity/tasks/ task.json
 
 ## TaskTypeIcon.tsx

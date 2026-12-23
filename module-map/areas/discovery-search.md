@@ -11,9 +11,8 @@ Explore 페이지의 고급 검색 모달, 빠른 필터(ExploreQuickFilters), �
 - 이어진 모듈: schema:entity/data, ui:utils, schema:entity/services, ui:enums
 
 ## ui:components/Explore/AdvanceSearchProvider
-탐색 화면의 고급 검색 쿼리 빌더 상태를 제공하는 AdvanceSearchProvider 컨텍스트와 useAdvanceSearch 훅.
-- 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AdvanceSearchProvider.component.tsx, AdvanceSearchProvider.interface.ts); 이름은 그대로
+탐색(Explore) 화면의 고급 검색 컨텍스트. AdvanceSearchProvider 컴포넌트와 useAdvanceSearch 훅이 고급 검색 조건과 커스텀 속성 enum 설정을 제공한다.
+- 파일 3개
 - 이어진 모듈: ui:utils, ui:components/WorkflowDefinitions/WorkflowBuilder/forms, ui:components/Explore, ui:utils/queryBuilder
 
 ## ui:components/Explore/AppliedFilterText
