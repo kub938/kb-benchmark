@@ -1,0 +1,63 @@
+{
+ "케이스": "c1",
+ "회차": 3,
+ "성공": true,
+ "name": "result-nokb2-c1-r3",
+ "issue": "7",
+ "code_sha": "e94280f16e42acb7499d5ec7c62777f629a5e46c",
+ "토큰": 1333807,
+ "토큰 구성": {
+  "inputTokens": 1395,
+  "cacheCreationInputTokens": 92676,
+  "cacheReadInputTokens": 1213622,
+  "outputTokens": 26114
+ },
+ "비용(달러)": 0.7503,
+ "시간(초)": 166.3,
+ "도구 호출 수": 51,
+ "도구별": {
+  "Read": 19,
+  "Glob": 2,
+  "Grep": 27,
+  "Write": 3
+ },
+ "KB 사용 횟수": 0,
+ "막힌 도구": [],
+ "모델": "claude-sonnet-5-5",
+ "버전": "2.1.345",
+ "정상 종료": true,
+ "KB 생성(초)": "",
+ "정답 파일 수": 13,
+ "예측 파일 수": 13,
+ "적중 파일 수": 2,
+ "정답 적중률": 0.1538,
+ "예측 적중률": 0.1538,
+ "상위3 적중": 2,
+ "모듈 적중률": 0.3333,
+ "놓친 파일": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/GovernanceDAOs.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/queries/ElasticQueryBuilder.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/queries/ElasticQueryBuilderFactory.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchSearchManager.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/queries/OpenSearchQueryBuilder.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/queries/OpenSearchQueryBuilderFactory.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/queries/QueryBuilderFactory.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/util/EntityUtil.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/util/PerRequestContextCleaner.java",
+  "openmetadata-ui/src/main/resources/ui/src/utils/DataQuality/DataQualityPureUtils.ts",
+  "openmetadata-ui/src/main/resources/ui/src/utils/DomainFilterUtils.ts"
+ ],
+ "정답 외 예측": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/SubjectContext.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchAggregationManager.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchAggregationManager.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchRbacQueries.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/resources/dqtests/TestSuiteResource.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/resources/EntityResource.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/TestCaseIndex.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/DomainAccessFilter.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/SearchUtils.java",
+  "openmetadata-ui/src/main/resources/ui/src/hooks/useDataQualitySummary.ts"
+ ]
+}

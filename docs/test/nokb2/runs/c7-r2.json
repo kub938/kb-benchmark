@@ -1,0 +1,47 @@
+{
+ "케이스": "c7",
+ "회차": 2,
+ "성공": true,
+ "name": "result-nokb2-c7-r2",
+ "issue": "13",
+ "code_sha": "44b189c37e79a76063ed4239d0e82ce2b03fea4b",
+ "토큰": 430395,
+ "토큰 구성": {
+  "inputTokens": 1376,
+  "cacheCreationInputTokens": 54737,
+  "cacheReadInputTokens": 355937,
+  "outputTokens": 18345
+ },
+ "비용(달러)": 0.4358,
+ "시간(초)": 105.3,
+ "도구 호출 수": 25,
+ "도구별": {
+  "Read": 11,
+  "Glob": 1,
+  "Grep": 10,
+  "Write": 3
+ },
+ "KB 사용 횟수": 0,
+ "막힌 도구": [],
+ "모델": "claude-sonnet-5-5",
+ "버전": "2.1.345",
+ "정상 종료": true,
+ "KB 생성(초)": "",
+ "정답 파일 수": 6,
+ "예측 파일 수": 6,
+ "적중 파일 수": 3,
+ "정답 적중률": 0.5,
+ "예측 적중률": 0.5,
+ "상위3 적중": 3,
+ "모듈 적중률": 0.6,
+ "놓친 파일": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/DomainRepository.java",
+  "openmetadata-ui/src/main/resources/ui/src/interface/queryFilter.interface.ts",
+  "openmetadata-ui/src/main/resources/ui/src/rest/dataProductAPI.ts"
+ ],
+ "정답 외 예측": [
+  "openmetadata-ui/src/main/resources/ui/src/components/DataProducts/DataProductsContainer/DataProductsContainer.component.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/components/DataProducts/DataProductsDetailsPage/DataProductsDetailsPage.component.tsx",
+  "openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/DataProductResourceIT.java"
+ ]
+}
