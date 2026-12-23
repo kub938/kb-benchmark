@@ -11,21 +11,21 @@ Drives, files, folders, spreadsheets, attachments.
 - 이어진 모듈: schema:attachments, service:jdbi3, service:resources/drive, service:config
 
 ## service:jdbi3
-엔티티 저장소 계층. EntityRepository 와 엔티티별 Repository, CollectionDAO 와 DAO 인터페이스가 DB 조회와 저장을 맡고, 태그 적용과 컬럼, 활동 스트림, 리니지, 컨텍스트 메모리를 처리한다.
-- 이 영역의 파일 7개 (폴더 전체 211개): ContextFileContentRepository.java, ContextFileRepository.java, DirectoryRepository.java, FileRepository.java, FolderRepository.java, SpreadsheetRepository.java, WorksheetRepository.java
+JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Table, Glossary, Metric, ContextMemory 등), CollectionDAO, ListFilter 가 엔터티 저장과 조회를 맡는다.
+- 이 영역의 파일 7개 (폴더 전체 217개): ContextFileContentRepository.java, ContextFileRepository.java, DirectoryRepository.java, FileRepository.java, FolderRepository.java, SpreadsheetRepository.java, WorksheetRepository.java
 - 이어진 모듈: schema:type, schema:entity/data, service:util, openmetadata-service/src/main/java/org/openmetadata/csv
 
 ## service:resources/attachments
 AttachmentResource 가 첨부 파일 업로드, 다운로드, 삭제와 FQN 별 목록 조회를 처리한다. 정렬과 페이지 나누기, 파일 크기 표시를 포함한다.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AttachmentResource.java); 새 이름: authorizeViewOfAttachedEntity
-- 이어진 모듈: service:security/policyevaluator, service:attachments, service:jdbi3, openmetadata-spec/src/main/java/org/openmetadata/sdk/exception
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AttachmentResource.java); 새 이름: authorizeViewOfAttachedEntity, requireObjectStorage
+- 이어진 모듈: service:attachments, service:security/policyevaluator, service:jdbi3, openmetadata-spec/src/main/java/org/openmetadata/sdk/exception
 
 ## service:resources/drive
 Context Center 파일과 폴더 REST API. ContextFileResource와 FolderResource가 업로드, 이동, 일괄 삭제·다운로드를 처리하고 ContextFileVisibility가 공유 설정에 따라 가시성을 제한한다.
 - 파일 6개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 5개 바뀜(ContextFileMapper.java, ContextFileResource.java, ContextFileUploadSupport.java, ContextFileVisibility.java, FolderResource.java); 새 이름: readableOnly, visibleCount, requestExtraction, retainReadableHistory, currentFiles, decodeMultipartFileName, isUtf8DecodingCandidate, decodeUtf8OrKeep, visibleTo, seesEveryFile, retainVisibleNow, viewFilteredReferenceFields 외 4개
-- 이어진 모듈: service:jdbi3, schema:entity/data, service:util, schema:api/data
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 5개 바뀜(ContextFileMapper.java, ContextFileResource.java, ContextFileUploadSupport.java, ContextFileVisibility.java, FolderResource.java); 새 이름: viewFilteredReferenceFields, readableOnly, visibleCount, searchPassages, readPassage, requestExtraction, listRow, addRelatedEntities, removeRelatedEntities, authorizeRelatedEntitiesChange, retainReadableHistory, currentFiles 외 11개
+- 이어진 모듈: service:jdbi3, schema:entity/data, schema:api/data, service:context/center
 
 ## service:resources/drives
 드라이브 자산 REST API. DirectoryResource, FileResource, SpreadsheetResource, WorksheetResource 가 목록·조회·일괄 생성과 갱신·삭제·복원을 처리한다.

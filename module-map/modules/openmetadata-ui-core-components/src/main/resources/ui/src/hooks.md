@@ -8,7 +8,7 @@ UI 코어 컴포넌트의 React 훅. useBreakpoint 가 Tailwind 화면 크기를
 ## use-clipboard.ts
 
 ## use-overflow-edges.ts
-- 이 파일을 씀 (3): ui-core:/ index.ts; ui-core:components/application/scroll-shadow/ scroll-shadow.tsx; ui-core:components/application/tabs/ tabs.tsx
+- 이 파일을 씀 (4): ui-core:/ index.ts; ui-core:components/application/scroll-shadow/ scroll-shadow.tsx; ui-core:components/application/slideout-menus/ slideout-menu.tsx; ui-core:components/application/tabs/ tabs.tsx
 
 ## use-resize-observer.ts
 - 이 파일을 씀 (4): ui-core:components/application/modals/ modal.tsx; ui-core:components/base/autocomplete/ autocomplete.tsx; ui-core:components/base/select/ multi-select.tsx; ui-core:components/base/slider/ slider.tsx

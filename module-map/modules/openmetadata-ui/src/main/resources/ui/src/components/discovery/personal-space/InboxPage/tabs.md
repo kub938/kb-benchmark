@@ -9,5 +9,5 @@
 
 ## TasksTab.tsx
 - 이 파일을 씀 (3): ui:components/discovery/personal-space/InboxPage/ InboxContent.tsx; ui:components/discovery/personal-space/Profile/tabs/members/ UserDetailTabContent.tsx; ui:utils/ GlossaryUtils.tsx
-- 이 파일이 씀 (7): ui-core:components/application/tabs/ tabs.tsx; ui-core:components/base/box/ box.tsx; ui:components/discovery/personal-space/InboxPage/ taskScope.utils.ts, useTaskQueue.ts; ui:components/discovery/personal-space/InboxPage/components/ InboxTaskListToolbar.tsx, TaskQueueBody.tsx; ui:hooks/discovery/personal-space/ useViewedUserFirstName.ts
+- 이 파일이 씀 (8): ui-core:components/application/tabs/ tabs.tsx; ui-core:components/base/box/ box.tsx; ui:components/discovery/personal-space/InboxPage/ taskScope.utils.ts, useTaskQueue.ts; ui:components/discovery/personal-space/InboxPage/components/ InboxTaskListToolbar.tsx, TaskQueueBody.tsx; ui:hooks/discovery/personal-space/ useViewedUserFirstName.ts; ui:rest/ tasksAPI.ts
 - 쓰는 스키마 (1): schema:entity/teams/ user.json

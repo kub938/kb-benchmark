@@ -15,9 +15,8 @@ Configuration, settings, system and health endpoints, limits, monitoring, loggin
 - 이 영역의 파일 1개 (폴더 전체 10개): OpenMetadataServerHealthCheck.java
 
 ## service:config
-서버 설정 클래스와 보안 헤더. AlertingConfiguration, CacheConfiguration, S3Configuration 등 설정 모델과 OMWebBundle, ReferrerPolicyHeaderFactory 가 HTTP 헤더를 설정한다.
-- 파일 13개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AlertingConfiguration.java); 이름은 그대로
+서버 설정 클래스 모음. AlertingConfiguration, BulkOperationConfiguration, CacheConfiguration, S3Configuration, AzureConfiguration 과 웹 보안 헤더 설정 OMWebBundle 이 있다.
+- 파일 14개
 - 이어진 모듈: service:, service:config/web, service:attachments, service:jdbi3
 
 ## service:config/source
@@ -32,8 +31,8 @@ HTTP 보안 헤더와 CORS 설정. CspHeaderFactory, HstsHeaderFactory, FrameOpt
 - 이어진 모듈: service:config, service:socket, service:exception, service:security
 
 ## service:jdbi3
-엔티티 저장소 계층. EntityRepository 와 엔티티별 Repository, CollectionDAO 와 DAO 인터페이스가 DB 조회와 저장을 맡고, 태그 적용과 컬럼, 활동 스트림, 리니지, 컨텍스트 메모리를 처리한다.
-- 이 영역의 파일 4개 (폴더 전체 211개): StoredSecurityConfiguration.java, SystemRepository.java, SystemSettingItemPatch.java, SystemTokenDAOs.java
+JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Table, Glossary, Metric, ContextMemory 등), CollectionDAO, ListFilter 가 엔터티 저장과 조회를 맡는다.
+- 이 영역의 파일 4개 (폴더 전체 217개): StoredSecurityConfiguration.java, SystemRepository.java, SystemSettingItemPatch.java, SystemTokenDAOs.java
 - 이어진 모듈: schema:configuration, service:config/source, service:security/auth/validator, service:util
 
 ## service:limits
@@ -49,7 +48,7 @@ HTTP 보안 헤더와 CORS 설정. CspHeaderFactory, HstsHeaderFactory, FrameOpt
 ## service:monitoring
 Micrometer 기반 메트릭과 모니터링. MicrometerBundle, JdbiMetricsPlugin, Jetty 메트릭, RequestLatencyContext 요청 지연 측정, IngestionProgressTracker, 서비스 상태 점검 Job을 제공한다.
 - 파일 20개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(IngestionProgressTracker.java, OntologyMetrics.java, ServiceProgressStreamer.java, UserMetricsServlet.java); 새 이름: ServiceProgressSnapshot, recordCompaction, recordLastCompaction, compactionMeters, compactionTimer, CompactionMeters, record
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 7개 바뀜(IngestionProgressTracker.java, JettyMetrics.java, JettyMetricsIntegration.java, MicrometerBundle.java, OntologyMetrics.java, ServiceProgressStreamer.java 외 1개); 새 이름: ServiceProgressSnapshot, threadUtilizationRatio, bindJettyMetrics, registerLegacyGauges, registerRequestCounters, registerResponseCounters, registerTrafficCounters, registerIntCounter, registerResponseCounter, registerTimeGauge, registerProcessCpuSeconds, recordCompaction 외 5개; 없어진 이름: recordInferenceRun
 - 이어진 모듈: service:jdbi3, service:, service:rdf, service:resources/services/ingestionpipelines
 
 ## service:resources/limits
@@ -66,6 +65,7 @@ LimitsResource 가 기능별 사용 제한을 조회하는 API(getLimitsForaFeat
 ## service:resources/system
 시스템 설정과 설정 화면에 쓰는 REST API. SystemResource 가 검색 설정과 용어 관계 유형을 다루고 ConfigResource 가 인증·로그인 설정을 주며 IndexResource 가 index.html 을 서빙한다.
 - 파일 5개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(DiagnosticsResource.java, SearchSettingsHandler.java); 이름은 그대로
 - 이어진 모듈: schema:configuration, schema:system, ui:rest, service:jdbi3
 
 ## service:resources/version

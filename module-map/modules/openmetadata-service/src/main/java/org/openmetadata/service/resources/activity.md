@@ -1,6 +1,6 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/resources/activity
 
-ActivityResource 가 활동 스트림 API 를 제공한다. 엔티티별·사용자별 활동 이벤트, 내 피드와 팔로우 피드, 활동 수, 반응(addReaction)을 다룬다.
+ActivityResource 가 활동 스트림 API 를 제공한다. 엔티티별·사용자별 활동 이벤트, 내 피드와 팔로우 피드, 멘션 피드, 활동 수, 답글(listReplies, addReply), 반응(addReaction)을 다루고 authorizeEntityLinkView 와 authorizeTargetView 로 대상 엔티티의 조회 권한을 확인한다.
 
 ## ActivityResource.java
 - 이 파일이 씀 (19): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ ActivityStreamRepository.java, ConversationRepository.java; service:resources/ Collection.java; service:resources/feeds/ MessageParser.java; service:security/ AuthorizationException.java, Authorizer.java, DefaultAuthorizer.java, SecurityUtil.java, ViewPermissionFilter.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java, ResourceContextInterface.java, SubjectContext.java; service:util/ EntityUtil.java, RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java

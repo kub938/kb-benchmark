@@ -31,7 +31,7 @@
 
 ## FiltersConfigForm.constants.ts
 - 이 파일을 씀 (5): ui:components/Settings/Services/ServiceConfig/ FilterConditionComposer.tsx, FilterPatternField.tsx, FilterSectionCard.tsx, FiltersConfigForm.tsx, FiltersConfigForm.utils.ts
-- 이 파일이 씀 (8): ui-core:icons/ Code01.tsx, Database01.tsx, FileCode01.tsx, FolderCode.tsx, LayersThree01.tsx, Table.tsx; ui:components/Settings/Services/ServiceConfig/ FiltersConfigForm.types.ts; ui:enums/ ServiceConnection.enum.ts
+- 이 파일이 씀 (8): ui-core:icons/ Code01.tsx, Database.tsx, FileCode01.tsx, FolderCode.tsx, LayersThree01.tsx, Table.tsx; ui:components/Settings/Services/ServiceConfig/ FiltersConfigForm.types.ts; ui:enums/ ServiceConnection.enum.ts
 
 ## FiltersConfigForm.interface.ts
 - 이 파일을 씀 (4): ui:components/Settings/Services/ServiceConfig/ FiltersConfigForm.tsx; ui:pages/AddServicePage/ AddServicePage.component.tsx; ui:pages/EditConnectionFormPage/ EditConnectionFormPage.component.tsx; ui:pages/EmbeddedAddServicePage/ EmbeddedAddServicePage.component.tsx

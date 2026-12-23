@@ -55,6 +55,7 @@ CSV 가져오기 결과 상태(성공, 실패 등)를 표시하는 ImportStatus 
 ## ui:components/common/EntityImport/OperationCell
 CSV 일괄 작업의 종류를 뱃지로 표시하는 OperationBadge 와 요약 OperationSummary. getOperationLabel 이 라벨을 만든다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(OperationCell.component.tsx); 이름은 그대로
 - 이어진 모듈: ui:components/BulkEditEntity, ui:pages/EntityImport/BulkEntityImportPage, ui:utils/CSV
 
 ## ui:pages/EntityImport/BulkEntityImportPage

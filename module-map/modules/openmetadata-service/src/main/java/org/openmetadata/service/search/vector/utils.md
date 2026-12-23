@@ -10,4 +10,4 @@
 - 이 파일이 씀 (1): service:search/ OntologyTermSearch.java
 
 ## TextChunkManager.java
-- 이 파일을 씀 (2): service:search/vector/ PageBodyTextContributor.java, VectorDocBuilder.java
+- 이 파일을 씀 (3): service:context/center/ ContextFilePassageService.java; service:search/vector/ PageBodyTextContributor.java, VectorDocBuilder.java

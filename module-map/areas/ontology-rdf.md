@@ -7,6 +7,7 @@
 ## ui:components/OntologyExplorer
 온톨로지 탐색기 화면. OntologyExplorer 가 용어 관계 그래프(G6)를 그리고 관계 편집, 데이터 자산 연결, 설정·내보내기 패널, 관계 유형 선택(RelationshipTypePicker)을 제공한다.
 - 파일 26개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(OntologyDataAssetPicker.tsx, OntologyInspectorSection.tsx, OntologyNodeRelationsContent.tsx, buildOntologySlideoutEntityDetails.ts); 이름은 그대로
 - 이어진 모듈: ui-core:icons, ui:components/OntologyExplorer/utils, ui-core:components/base/buttons, ui:utils
 
 ## ui:components/OntologyExplorer/hooks
@@ -17,6 +18,7 @@
 ## ui:components/OntologyExplorer/utils
 온톨로지 그래프 유틸리티. 그래프 구성(graphBuilders), 레이아웃과 라우팅, 스타일, 충돌 하이라이트(conflictHighlight), 검색 하이라이트, 관계 유형 색상·카디널리티 계산을 담는다.
 - 파일 20개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(graphStyles.ts); 이름은 그대로
 - 이어진 모듈: ui:components/OntologyExplorer, ui:components/OntologyExplorer/hooks, schema:entity/data, schema:type
 
 ## ui:components/SparqlQueryConsole

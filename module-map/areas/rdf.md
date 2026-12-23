@@ -5,8 +5,8 @@ The RDF store, SPARQL, linked data.
 경로 앞의 service:, ui:, ui-core:, schema: 는 줄인 표시다. 고를 때 이대로 적으면 된다.
 
 ## service:apps/bundles/rdf
-RDF 전체 재색인 앱. RdfIndexApp 이 엔티티를 읽어 RdfBatchProcessor 로 변환해 저장하고, RdfReindexRunLock 과 RdfIndexRunRecovery 가 중복 실행과 중단된 실행을 다룬다. RdfInferenceApp 은 추론 결과를 만든다.
-- 파일 10개
+RDF 지식 그래프 재색인 앱. RdfIndexApp 이 엔터티를 읽어 RdfReindexer 와 RdfBatchProcessor 로 저장하고, RdfReindexRunLock 이 중복 실행을 막는다.
+- 파일 9개
 - 이어진 모듈: service:jdbi3, service:rdf, schema:entity/applications, schema:system
 
 ## service:apps/bundles/rdf/sink
@@ -16,13 +16,13 @@ RDF 재색인용 단일 쓰기 싱크. RdfBulkSink 가 번역된 배치를 큐�
 - 이어진 모듈: service:apps/bundles/rdf, service:rdf, service:rdf/storage, openmetadata-spec/src/main/java/org/openmetadata/schema
 
 ## service:jdbi3
-엔티티 저장소 계층. EntityRepository 와 엔티티별 Repository, CollectionDAO 와 DAO 인터페이스가 DB 조회와 저장을 맡고, 태그 적용과 컬럼, 활동 스트림, 리니지, 컨텍스트 메모리를 처리한다.
-- 이 영역의 파일 1개 (폴더 전체 211개): RdfInfraDAOs.java
-- 이어진 모듈: schema:entity/data, service:ontology, service:jdbi3/locator, service:rdf/inference
+JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Table, Glossary, Metric, ContextMemory 등), CollectionDAO, ListFilter 가 엔터티 저장과 조회를 맡는다.
+- 이 영역의 파일 1개 (폴더 전체 217개): RdfInfraDAOs.java
+- 이어진 모듈: schema:entity/data, service:ontology, service:jdbi3/locator, service:apps/bundles/rdf
 
 ## service:rdf
-RDF 그래프 서비스. 엔티티를 RDF 로 투영해 저장하고, SPARQL 실행과 SHACL 검증, 용어집과 온톨로지 가져오기, 내보내기, 릴리스 투영, 리니지 그래프 조회를 맡는다.
-- 파일 80개
+RDF 와 온톨로지 변환 및 SPARQL 계층. 용어집과 릴리스를 OWL, SKOS, SHACL 로 내보내거나 가져오고, RdfRepository 와 SparqlService 가 Fuseki 질의를 실행한다.
+- 파일 87개
 - 이어진 모듈: schema:type, service:ontology, schema:entity/data, service:jdbi3
 
 ## service:rdf/agent
@@ -46,9 +46,9 @@ JSON 스키마에서 RDF 모델을 자동으로 만드는 모듈. RdfModelGenera
 - 파일 2개
 
 ## service:rdf/inference
-RDF 추론 규칙 관리와 구체화. InferenceRuleService, InferenceRuleValidator로 CONSTRUCT 규칙을 검증하고 InferenceMaterializer가 Fuseki에서 실행하며 InferenceRunLock으로 중복 실행을 막는다.
-- 파일 14개
-- 이어진 모듈: schema:api/configuration/rdf, service:apps/bundles/rdf, service:rdf, service:jdbi3
+RDF 추론 결과 설명. InferenceExplanationService 가 구체화된 진술의 근거를 질의하고, InferenceRuleRepository 가 규칙 상태를, InferenceRunLock 이 중복 실행을 막는다.
+- 파일 4개
+- 이어진 모듈: schema:api/configuration/rdf, service:jdbi3, service:rdf, service:resources/ontology
 
 ## service:rdf/insights
 RDF 그래프 인사이트. PageRank 중심성, Louvain 커뮤니티 탐지, 리니지 경로 탐색(LineagePathFinder), 태그 동시 출현과 데이터셋 추천 SPARQL 을 RdfInsightsService 가 제공한다.
@@ -80,21 +80,23 @@ RDF 지식과 벡터 임베딩을 합친 의미 기반 검색. EmbeddingService 
 ## service:rdf/sql2sparql
 SQL 을 SPARQL 로 바꾸는 모듈. SqlToSparqlTranslator 가 SQL 을 파싱하고 SparqlBuilder 가 쿼리를 만들며, SqlMappingContext 가 테이블과 컬럼 매핑을 갖고 SqlToSparqlService 가 실행한다.
 - 파일 4개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(SparqlBuilder.java, SqlMappingContext.java); 이름은 그대로
-- 이어진 모듈: service:exception, service:rdf/storage, service:resources/rdf, schema:api/configuration
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(SparqlBuilder.java, SqlMappingContext.java, SqlToSparqlService.java); 이름은 그대로
+- 이어진 모듈: service:exception, service:rdf/storage, service:resources/rdf, service:security/listaccess
 
 ## service:rdf/storage
 RDF 저장소 구현. JenaFusekiStorage 와 QLeverStorage 가 엔티티와 관계를 쓰고 SPARQL 을 실행하며, RdfEntityWritePlanner 가 차이만 쓸 계획을 세우고 FusekiCompaction 이 압축한다.
 - 파일 25개
-- 이어진 모듈: service:rdf, service:rdf/rebuild, service:apps/bundles/rdf, schema:api/configuration
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(ForwardingRdfStorage.java, FusekiWriteCapabilities.java, JenaFusekiStorage.java, RdfStorageInterface.java); 새 이름: buildAuthenticatedHttpClient, resolvePolicyAstHeader, openQueryExecution, executeSparqlQuery
+- 이어진 모듈: service:rdf, service:rdf/rebuild, service:security/listaccess, service:apps/bundles/rdf
 
 ## service:rdf/translator
 엔티티를 RDF 트리플로 바꾸는 번역기. JsonLdTranslator 와 RdfPropertyMapper 가 속성을 매핑하고 품질, 테스트 결과, 사용량, 테이블 키, 개념 바인딩 매퍼가 추가 사실을 낸다.
 - 파일 15개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(RdfPropertyMapper.java); 이름은 그대로
 - 이어진 모듈: service:rdf, common/src/main/java/org/openmetadata/common/utils, service:, schema:type
 
 ## service:resources/rdf
 RDF 관련 REST API. RdfResource 가 SPARQL, 그래프, 추론 규칙, 저장 쿼리를 제공하고 LodResource 가 내용 협상을, RdfSqlResource 가 SQL→SPARQL 변환을 맡는다.
 - 파일 6개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(RdfQueryResourceContext.java, RdfResource.java); 새 이름: RdfQueryResourceContext, bindingGraphLinks; 없어진 이름: configuredProjectionState
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(RdfQueryResourceContext.java, RdfResource.java, RdfSqlResource.java); 새 이름: RdfQueryResourceContext, bindingGraphLinks; 없어진 이름: configuredProjectionState, inferenceRuleService, createInferenceRuleService, listInferenceRules, getInferenceRule, upsertInferenceRule, deleteInferenceRule, materializeInferenceRules, validateInferenceRule
 - 이어진 모듈: service:rdf, schema:api/rdf, service:, service:rdf/agent

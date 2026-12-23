@@ -7,6 +7,7 @@ Applications, the app scheduler and marketplace, background jobs.
 ## service:apps
 네이티브 앱 실행 기반. AbstractNativeApplication 이 설치, 스케줄, 온디맨드 실행을 맡고, ApplicationHandler 와 ApplicationContext 가 앱 등록과 설정 암호화를 처리한다.
 - 파일 10개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AbstractNativeApplication.java, ApplicationHandler.java); 새 이름: validateConfigForSave, validateConfigurationForSave, findNativeApplicationClass, declaresOwnSaveCheck, configurationAsMap
 - 이어진 모듈: service:jdbi3, service:, service:resources/apps, schema:entity/applications
 
 ## service:apps/bundles/autoPilot
@@ -18,25 +19,24 @@ AutoPilotApp. 서비스 설치 시 자동 수집용 워크플로를 만들고 �
 ## service:apps/bundles/cache
 CacheWarmupApp. 대량 SQL과 Redis 파이프라인 쓰기로 엔티티 번들과 관계 캐시를 미리 채우는 앱.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(CacheWarmupApp.java); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(CacheWarmupApp.java); 새 이름: validateConfigForSave
 - 이어진 모듈: service:cache, service:jdbi3, service:apps/scheduler, schema:entity/applications
 
 ## service:apps/bundles/dataContracts
-DataContractValidationApp. 기존 데이터 계약과 데이터 제품 계약을 주기적으로 검증하고 실패를 통계에 기록한다.
-- 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DataContractValidationApp.java); 새 이름: validateWithInheritance
-- 이어진 모듈: service:jdbi3, schema:system, schema:type, service:util
+데이터 계약 검증 앱. DataContractValidationApp 이 계약을 주기적으로 검사하고, SchemaContractTableValidator 가 스키마 계약을 상속하는 테이블을 검증한다.
+- 파일 3개
+- 이어진 모듈: service:jdbi3, schema:type, schema:entity/data, service:util
 
 ## service:apps/bundles/dataRetention
 데이터 보존(DataRetention) 앱. DataRetention 이 오래된 변경 이벤트, 워크플로 실행 기록, 활동 스레드, 고아 관계를 지우고 BatchDrain 이 배치 삭제를 반복한다.
 - 파일 6개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DataRetention.java); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DataRetention.java); 새 이름: cleanActivityStream
 - 이어진 모듈: service:jdbi3, service:util, common/src/main/java/org/openmetadata/common/utils, schema:entity/applications/configuration/internal
 
 ## service:apps/bundles/insights
 Data Insights 앱. DataInsightsApp 이 데이터 자산 데이터 스트림을 만들고 인사이트를 계산하며, DataInsightsReportApp 이 KPI 와 자산 현황 리포트를 팀과 관리자에게 보낸다.
 - 파일 3개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DataInsightsApp.java); 새 이름: getOrCreateEntityStats, getOrCreateJobStats
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(DataInsightsApp.java, DataInsightsReportApp.java); 새 이름: getOrCreateEntityStats, getOrCreateJobStats, validateConfigForSave
 - 이어진 모듈: service:jdbi3, service:apps/bundles/insights/workflows/dataAssets, service:apps/scheduler, service:search
 
 ## service:apps/bundles/insights/processors
@@ -139,8 +139,8 @@ MCP 서버를 앱으로 등록하는 번들. McpApplication 과 McpAppConstants 
 - 이어진 모듈: openmetadata-mcp/src/main/java/org/openmetadata/mcp, openmetadata-mcp/src/main/java/org/openmetadata/mcp/usage, service:apps, service:jdbi3
 
 ## service:apps/bundles/rdf
-RDF 전체 재색인 앱. RdfIndexApp 이 엔티티를 읽어 RdfBatchProcessor 로 변환해 저장하고, RdfReindexRunLock 과 RdfIndexRunRecovery 가 중복 실행과 중단된 실행을 다룬다. RdfInferenceApp 은 추론 결과를 만든다.
-- 파일 10개
+RDF 지식 그래프 재색인 앱. RdfIndexApp 이 엔터티를 읽어 RdfReindexer 와 RdfBatchProcessor 로 저장하고, RdfReindexRunLock 이 중복 실행을 막는다.
+- 파일 9개
 - 이어진 모듈: service:jdbi3, service:rdf, schema:entity/applications, schema:system
 
 ## service:apps/bundles/rdf/sink
@@ -152,11 +152,13 @@ RDF 재색인용 단일 쓰기 싱크. RdfBulkSink 가 번역된 배치를 큐�
 ## service:apps/bundles/searchIndex
 검색 인덱스 재색인 앱. SearchIndexApp 과 ReindexingOrchestrator 가 작업을 조정하고, ElasticSearchBulkSink 와 OpenSearchBulkSink 가 벌크 요청과 재시도, 서킷 브레이커, 임베딩을 처리한다.
 - 파일 44개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(SearchIndexApp.java, SearchIndexMetrics.java); 새 이름: validateConfigForSave, getShardUsageRatio
 - 이어진 모듈: service:apps/bundles/searchIndex/distributed, service:search, schema:system, service:apps/bundles/searchIndex/listeners
 
 ## service:apps/bundles/searchIndex/distributed
 분산 검색 재색인. DistributedSearchIndexCoordinator 가 파티션과 락을 관리하고 Executor, PartitionWorker, JobRecoveryManager 가 처리와 복구를 맡는다.
 - 파일 18개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DistributedSearchIndexCoordinator.java); 새 이름: cursorOffsets, readCursors; 없어진 이름: sortedDistinctTargets, walkAndRecord, deserializeLast, encodeBoundaryCursor
 - 이어진 모듈: service:apps/bundles/searchIndex, service:jdbi3, service:, service:search
 
 ## service:apps/bundles/searchIndex/listeners
@@ -182,23 +184,24 @@ RDF 재색인용 단일 쓰기 싱크. RdfBulkSink 가 번역된 배치를 큐�
 ## service:apps/scheduler
 앱 스케줄러. AppScheduler 가 Quartz 로 앱을 등록·실행하고 AppTriggerRetry 가 실행 재시도를, OmAppJobListener 가 실행 상태 기록을 맡는다.
 - 파일 5개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AppScheduler.java, OmAppJobListener.java); 새 이름: cronScheduleFor
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AppScheduler.java, OmAppJobListener.java); 새 이름: initializeLocal, quartzProperties, driverDelegateClass, registerConnectionProvider, cronScheduleFor; 없어진 이름: overrideDefaultConfig, deleteOnDemandJob
 - 이어진 모듈: service:apps, service:jdbi3, schema:entity/applications, service:apps/bundles/insights
 
 ## service:jdbi3
-엔티티 저장소 계층. EntityRepository 와 엔티티별 Repository, CollectionDAO 와 DAO 인터페이스가 DB 조회와 저장을 맡고, 태그 적용과 컬럼, 활동 스트림, 리니지, 컨텍스트 메모리를 처리한다.
-- 이 영역의 파일 3개 (폴더 전체 211개): AppMarketPlaceRepository.java, AppRepository.java, ApprovedGlossaryTermGuard.java
+JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Table, Glossary, Metric, ContextMemory 등), CollectionDAO, ListFilter 가 엔터티 저장과 조회를 맡는다.
+- 이 영역의 파일 3개 (폴더 전체 217개): AppMarketPlaceRepository.java, AppRepository.java, ApprovedGlossaryTermGuard.java
 - 이어진 모듈: service:util, service:resources/apps, schema:type, service:apps
 
 ## service:jobs
 백그라운드 작업 큐. GenericBackgroundWorker 가 job 을 가져와 JobHandler 로 실행하고, JobDAO 가 background_jobs 를 다루며 BackgroundJobCleanupScheduler 가 오래된 작업을 정리한다.
 - 파일 10개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(BackgroundJobCleanupScheduler.java, BackgroundJobTypes.java, GenericBackgroundWorker.java, JobDAO.java); 새 이름: enqueueCsvJob
 - 이어진 모듈: service:context/center, service:, service:ontology, service:csv
 
 ## service:resources/apps
 애플리케이션 관리 REST API. AppResource 가 앱 설치·실행 이력·스케줄과 런타임 비밀값 제거를 맡고, AppMarketPlaceResource 가 마켓플레이스 앱 정의를 다룬다.
 - 파일 4개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AppMarketPlaceMapper.java, AppResource.java); 새 이름: readsAppRunLogsFromStorage, touchesScheduleOrConfig, authorizeBotConfiguration, overridesConfiguredValue, authorizeAppOperation, authorizeConfigurationOverride
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AppMarketPlaceMapper.java, AppResource.java); 새 이름: readsAppRunLogsFromStorage, touchesConfiguration, validatePatchedConfiguration, validateConfigurationBeforeSave, touchesScheduleOrConfig, authorizeBotConfiguration, overridesConfiguredValue, authorizeAppOperation, authorizeConfigurationOverride
 - 이어진 모듈: service:util, service:jdbi3, service:apps, schema:entity/applications
 
 ## service:util

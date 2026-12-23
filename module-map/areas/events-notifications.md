@@ -35,6 +35,7 @@ OpenMetadata 가 기본 제공하는 알림 채널을 등록하는 BuiltInChanne
 ## service:alerting/channel/feed
 서버 내부 활동 피드 알림 채널. FeedChannel 과 ActivityStreamPublisher 가 변경 이벤트를 activity_stream 테이블에 기록한다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ActivityStreamPublisher.java); 이름은 그대로
 - 이어진 모듈: service:alerting/channel, service:alerting/audience, schema:events, schema:type
 
 ## service:alerting/channel/gchat
@@ -101,6 +102,7 @@ Handlebars 헬퍼의 공통 인터페이스 HandlebarsHelper. 알림 템플릿 �
 ## service:alerting/content/template/sandbox
 알림 템플릿을 렌더링하는 Handlebars 샌드박스. TemplateSandbox 가 사용자 템플릿을 컴파일하고, TemplateConstructScanner 와 SandboxHelperRegistry 가 허용하지 않는 구문과 헬퍼를 막는다.
 - 파일 7개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(TemplateSandbox.java); 새 이름: compileSupported
 - 이어진 모듈: service:alerting/content/template, service:alerting/content, service:alerting/content/template/handlebars, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
 
 ## service:alerting/definition
@@ -118,14 +120,13 @@ Handlebars 헬퍼의 공통 인터페이스 HandlebarsHelper. 알림 템플릿 �
 ## service:alerting/matching
 알림 규칙 일치 판정. AlertMatching 이 이벤트가 알림 소스·조건·워터마크에 맞는지 정하고 AlertsRuleEvaluator 가 소유자, FQN, 이벤트 유형, 테스트 결과를 SpEL 로 비교한다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AlertMatching.java, AlertsRuleEvaluator.java); 새 이름: mentions, spelling, eventEntity; 없어진 이름: effectiveExecutionTime, maxTaskTime
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AlertMatching.java, AlertsRuleEvaluator.java); 새 이름: alertFilter, isAlerting, isRepeatedPipelineOutcome, pipelineStatusChange, sameOutcome, startedAgain, readStatus, mentions, spelling, eventEntity; 없어진 이름: alertingWatermark, effectiveExecutionTime, maxTaskTime
 - 이어진 모듈: service:alerting/audience, schema:type, schema:entity/feed, service:util
 
 ## service:events
-변경 이벤트 처리 핸들러. ChangeEventHandler 가 응답에서 변경 이벤트를 만들어 저장하고, ChangeEventMasking 이 민감 값을 가리며, AuditEventHandler 가 감사 기록을 남긴다.
-- 파일 9개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(ChangeEventHandler.java, ChangeEvents.java); 새 이름: eventChange, previousVersion, eventTimestamp
-- 이어진 모듈: service:, schema:type, service:util, service:jdbi3
+변경 이벤트와 감사 로그 처리. ChangeEventHandler 가 쓰기 결과를 ChangeEvent 로 저장하고, ChangeEventMasking 이 민감 값을 가리며, AuditEventHandler 가 감사를 기록한다.
+- 파일 10개
+- 이어진 모듈: service:, service:jdbi3, service:util, schema:type
 
 ## service:events/consumer
 알림 소비자 실행 틀. AbstractEventConsumer 가 한 틱마다 이벤트를 읽고 커밋하며 ConsumerJob, ConsumerLoader, Consumers 가 소비자를 찾고 AlertTick, TickStopSignal 이 틱 시간을 제어한다.
@@ -142,11 +143,13 @@ Handlebars 헬퍼의 공통 인터페이스 HandlebarsHelper. 알림 템플릿 �
 ## service:events/consumer/schedule
 알림 작업 스케줄링. AlertJobs 가 Quartz 알림 작업을 만들고 지우며 EventSubscriptionScheduler 가 스케줄러를 초기화하고 AlertReconciler 가 어긋난 작업을 복구한다.
 - 파일 7개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(EventSubscriptionScheduler.java); 이름은 그대로
 - 이어진 모듈: service:events/consumer, service:util, schema:events, service:
 
 ## service:events/lifecycle
 엔티티 생명주기 이벤트 디스패처. EntityLifecycleEventDispatcher 가 생성, 수정, 삭제 이벤트를 핸들러에 전달하고, OrderedLaneExecutor 가 엔티티별 순서를 지키며 비동기로 실행한다.
 - 파일 6개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(OrderedLaneExecutor.java); 이름은 그대로
 - 이어진 모듈: service:jdbi3, schema:type, service:events/lifecycle/handlers, service:search/vector
 
 ## service:events/lifecycle/handlers
@@ -155,8 +158,8 @@ Handlebars 헬퍼의 공통 인터페이스 HandlebarsHelper. 알림 템플릿 �
 - 이어진 모듈: schema:type, service:jdbi3, service:, service:events/lifecycle
 
 ## service:jdbi3
-엔티티 저장소 계층. EntityRepository 와 엔티티별 Repository, CollectionDAO 와 DAO 인터페이스가 DB 조회와 저장을 맡고, 태그 적용과 컬럼, 활동 스트림, 리니지, 컨텍스트 메모리를 처리한다.
-- 이 영역의 파일 5개 (폴더 전체 211개): ChangeEventRepository.java, ChangeSummarizer.java, EventSubscriptionDAOs.java, EventSubscriptionRepository.java, NotificationTemplateRepository.java
+JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Table, Glossary, Metric, ContextMemory 등), CollectionDAO, ListFilter 가 엔터티 저장과 조회를 맡는다.
+- 이 영역의 파일 5개 (폴더 전체 217개): ChangeEventRepository.java, ChangeSummarizer.java, EventSubscriptionDAOs.java, EventSubscriptionRepository.java, NotificationTemplateRepository.java
 - 이어진 모듈: schema:type, service:util, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, service:
 
 ## service:resources/events
@@ -168,7 +171,8 @@ Handlebars 헬퍼의 공통 인터페이스 HandlebarsHelper. 알림 템플릿 �
 ## service:resources/events/subscription
 알림 구독(EventSubscription) REST 리소스. EventSubscriptionResource 가 알림 조회, 생성, 수정과 테스트 전송을 맡고 DestinationTestSecrets 가 테스트 목적지의 비밀값을 처리한다.
 - 파일 3개
-- 이어진 모듈: schema:events/api, schema:events, service:alerting/channel, service:jdbi3
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(EventSubscriptionResource.java); 새 이름: eventView, shownEvent, shownChangeEvents, shownFailures, shownDiagnostics
+- 이어진 모듈: schema:events, schema:events/api, service:alerting/channel, service:jdbi3
 
 ## service:util
 서버 공용 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, DescriptionSanitizer, AsyncService, EmailUtil 외에 엔티티 관계 정리, 파티션 관리, CSV 내보내기와 가져오기 메시지 모델이 있다.

@@ -30,7 +30,7 @@
 - 이 파일이 씀 (9): ui:components/Explore/AdvanceSearchProvider/ AdvanceSearchProvider.interface.ts; ui:enums/ AdvancedSearch.enum.ts; ui:interface/ queryFilter.interface.ts; ui:utils/ QueryBuilderPureUtils.ts, StringUtils.ts; ui:utils/queryBuilder/ jsonLogicColumnTags.ts, jsonLogicNegation.ts, jsonLogicTierVar.ts, types.ts
 
 ## types.ts
-- 이 파일을 씀 (15): ui:components/common/Form/JSONSchema/JsonSchemaWidgets/QueryBuilderWidget/ QueryBuilderWidget.tsx; ui:components/common/QueryBuilder/ QueryBuilder.tsx, QueryBuilder.types.ts; ui:components/common/QueryBuilder/QueryBuilderCanvas/ QueryBuilderCanvas.types.ts, QueryBuilderCanvas.utils.ts, QueryBuilderGroupCard.tsx; ui:utils/ AdvancedSearchClassBase.ts, AdvancedSearchUtils.tsx, JSONLogicSearchClassBase.ts, QueryBuilderPureUtils.ts; ui:utils/queryBuilder/ config.ts, tree.ts; ui:utils/queryBuilderWidgets/ OMFieldSelect.tsx, OMMultiSelectWidget.tsx, OMSelectWidget.tsx
+- 이 파일을 씀 (17): ui:components/common/Form/JSONSchema/JsonSchemaWidgets/QueryBuilderWidget/ QueryBuilderWidget.tsx; ui:components/common/QueryBuilder/ QueryBuilder.tsx, QueryBuilder.types.ts; ui:components/common/QueryBuilder/QueryBuilderCanvas/ QueryBuilderCanvas.types.ts, QueryBuilderCanvas.utils.ts, QueryBuilderGroupCard.tsx, QueryBuilderRuleRow.tsx; ui:components/discovery/explore/CustomPropertyQuickFilter/ CustomPropertyQuickFilter.tsx; ui:utils/ AdvancedSearchClassBase.ts, AdvancedSearchUtils.tsx, JSONLogicSearchClassBase.ts, QueryBuilderPureUtils.ts; ui:utils/queryBuilder/ config.ts, tree.ts; ui:utils/queryBuilderWidgets/ OMFieldSelect.tsx, OMMultiSelectWidget.tsx, OMSelectWidget.tsx
 
 ## url.ts
 - 이 파일을 씀 (3): ui:components/common/QueryBuilder/ QueryBuilder.tsx; ui:utils/ CuratedAssetsPureUtils.ts, PersonaAIContextUtils.ts

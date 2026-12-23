@@ -17,7 +17,7 @@ Connections 목록 페이지. 카테고리별 카드와 목록 보기, 건강 �
 
 ## ConnectionsPage.tsx
 - 이 파일을 씀 (1): ui:components/integration/ connections.module.tsx
-- 이 파일이 씀 (16): ui-core:components/application/page-layout/ page-layout.tsx; ui-core:components/base/button-group/ button-group.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/input/ input.tsx; ui-core:icons/ LayoutGrid01.tsx, List.tsx, Search.tsx; ui:components/Settings/Applications/ApplicationsProvider/ ApplicationsProvider.tsx; ui:components/integration/ConnectionsPage/ ConnectionsListView.tsx, ConnectionsPage.constants.ts, useAddServiceAction.ts, useConnectionsData.ts, useConnectionsViewMode.ts; ui:components/integration/hooks/ useSlotInset.ts; ui:hoc/ LimitWrapper.tsx; ui:utils/ ExtensionPointTypes.ts
+- 이 파일이 씀 (17): ui-core:components/application/page-layout/ page-layout.tsx; ui-core:components/base/button-group/ button-group.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/input/ input.tsx; ui-core:icons/ AiConnections.tsx, LayoutGrid01.tsx, List.tsx, Search.tsx; ui:components/Settings/Applications/ApplicationsProvider/ ApplicationsProvider.tsx; ui:components/integration/ConnectionsPage/ ConnectionsListView.tsx, ConnectionsPage.constants.ts, useAddServiceAction.ts, useConnectionsData.ts, useConnectionsViewMode.ts; ui:components/integration/hooks/ useSlotInset.ts; ui:hoc/ LimitWrapper.tsx; ui:utils/ ExtensionPointTypes.ts
 
 ## ConnectionsPageSkeleton.tsx
 - 이 파일을 씀 (1): ui:components/integration/ConnectionsPage/ ConnectionsListView.tsx
@@ -25,7 +25,7 @@ Connections 목록 페이지. 카테고리별 카드와 목록 보기, 건강 �
 
 ## ConnectionsSecondaryNav.tsx
 - 이 파일을 씀 (1): ui:components/integration/ConnectionsPage/ ConnectionsListView.tsx
-- 이 파일이 씀 (18): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/skeleton/ skeleton.tsx; ui-core:icons/ ApiService.tsx, DashboardService.tsx, DatabaseService.tsx, DriveService.tsx, MessagingService.tsx, MetadataService.tsx, MlModelService.tsx, Pipeline.tsx, Search.tsx, SearchService.tsx, SecurityService.tsx, StorageService.tsx; ui:components/integration/ConnectionsPage/ ConnectionsPage.constants.ts, useConnectionsData.ts; ui:enums/ service.enum.ts; ui:utils/ ServicePureUtils.ts
+- 이 파일이 씀 (7): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/skeleton/ skeleton.tsx; ui-core:icons/ Search.tsx; ui:components/integration/ConnectionsPage/ ConnectionsPage.constants.ts, useConnectionsData.ts; ui:constants/ ServiceEmptyState.constant.ts; ui:utils/ ServicePureUtils.ts
 
 ## ServiceConnectionCard.tsx
 - 이 파일을 씀 (1): ui:components/integration/ConnectionsPage/ ConnectionsListView.tsx

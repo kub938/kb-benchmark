@@ -27,7 +27,7 @@
 
 ## EmptyGraphPlaceholder.tsx
 - 이 파일을 씀 (7): ui:components/DataInsight/ DailyActiveUsersChart.tsx, DataInsightChartCard.tsx, KPIChart.tsx, PageViewsByEntitiesChart.tsx, TopActiveUsers.tsx, TopViewEntities.tsx; ui:pages/DataInsightPage/ KPIList.tsx
-- 이 파일이 씀 (6): ui-core:components/base/tooltip/ tooltip.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Database01.tsx; ui:components/common/EmptyPlaceholder/ NoDataPlaceholder.tsx; ui:constants/ docs.constants.ts; ui:utils/i18next/ LocalUtil.tsx
+- 이 파일이 씀 (6): ui-core:components/base/tooltip/ tooltip.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Database.tsx; ui:components/common/EmptyPlaceholder/ NoDataPlaceholder.tsx; ui:constants/ docs.constants.ts; ui:utils/i18next/ LocalUtil.tsx
 
 ## EntitySummaryProgressBar.component.tsx
 - 이 파일을 씀 (2): ui:components/DataInsight/ DataInsightChartCard.tsx, TotalEntityInsightSummary.component.tsx

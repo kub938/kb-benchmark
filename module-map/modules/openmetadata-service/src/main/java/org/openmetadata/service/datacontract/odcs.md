@@ -1,13 +1,18 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs
 
-ODCS 데이터 계약 가져오기와 내보내기. 버전별 매퍼와 ODCSImportService, ODCSExportService 가 변환하고, 품질 규칙은 ODCSTestCaseBuilder 로 테스트 케이스가 되며 SLA 는 ODCSSlaMapper 가 옮긴다.
+ODCS 데이터 계약 가져오기와 내보내기. ODCSImportService, ODCSExportService, ODCSSlaMapper, ODCSQualityRuleMapper 가 계약, SLA, 품질 규칙을 테스트 케이스로 변환한다.
+
+## ODCSExportContext.java
+- 이 파일을 씀 (6): service:datacontract/odcs/ ODCSExportService.java, ODCSV22Mapper.java, ODCSV30Mapper.java, ODCSV31Mapper.java, ODCSVersionAdapter.java; service:resources/data/ DataContractResource.java
+- 이 파일이 씀 (4): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:util/ FullyQualifiedName.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java
+- 쓰는 스키마 (1): schema:type/ entityReference.json
 
 ## ODCSExportModelWriter.java
 - 이 파일을 씀 (8): service:datacontract/odcs/ ODCSImportCompatibility.java, ODCSImportQuality.java, ODCSLegacyQuality.java, ODCSLegacyQualityValidator.java, ODCSQualityMetadata.java, ODCSV22Mapper.java, ODCSV30Mapper.java, ODCSVersionMetadata.java
 
 ## ODCSExportService.java
 - 이 파일을 씀 (6): service:datacontract/odcs/ ODCSImportCompatibility.java, ODCSProfiles.java, ODCSQualityMetadata.java, ODCSVersionMetadata.java; service:resources/data/ DataContractResource.java; service:util/ ODCSConverter.java
-- 이 파일이 씀 (5): service:datacontract/odcs/ ODCSMetadataOverlay.java, ODCSProfiles.java, ODCSV31Mapper.java, ODCSVersionAdapter.java, ODCSVersionMetadata.java
+- 이 파일이 씀 (6): service:datacontract/odcs/ ODCSExportContext.java, ODCSMetadataOverlay.java, ODCSProfiles.java, ODCSV31Mapper.java, ODCSVersionAdapter.java, ODCSVersionMetadata.java
 - 쓰는 스키마 (2): schema:entity/data/ dataContract.json; schema:entity/datacontract/odcs/ odcsDataContract.json
 
 ## ODCSFieldCoverage.java
@@ -133,7 +138,7 @@ ODCS 데이터 계약 가져오기와 내보내기. 버전별 매퍼와 ODCSImpo
 - 쓰는 스키마 (1): schema:entity/datacontract/odcs/ odcsDataContract.json
 
 ## ODCSRuleOutcome.java
-- 이 파일을 씀 (11): service:datacontract/odcs/ ODCSImportAnalyzer.java, ODCSImportReportBuilder.java, ODCSLegacyQuality.java, ODCSOpenMetadataRules.java, ODCSQualityRuleExporter.java, ODCSQualityRuleImporter.java, ODCSQualityRuleMapper.java, ODCSSqlRuleBuilder.java, ODCSTestCaseBuilder.java, ODCSTestCaseMaterializer.java, ODCSTestCaseNames.java
+- 이 파일을 씀 (12): service:datacontract/odcs/ ODCSImportAnalyzer.java, ODCSImportReportBuilder.java, ODCSLegacyQuality.java, ODCSOpenMetadataRules.java, ODCSQualityRuleExporter.java, ODCSQualityRuleImporter.java, ODCSQualityRuleMapper.java, ODCSSqlRuleBuilder.java, ODCSTestCaseBuilder.java, ODCSTestCaseMaterializer.java, ODCSTestCaseNames.java; service:resources/data/ DataContractResource.java
 - 쓰는 스키마 (2): schema:api/tests/ createTestCase.json; schema:entity/datacontract/odcs/ odcsDataContract.json
 
 ## ODCSShapeNormalizer.java
@@ -175,7 +180,7 @@ ODCS 데이터 계약 가져오기와 내보내기. 버전별 매퍼와 ODCSImpo
 
 ## ODCSTestCaseMaterializer.java
 - 이 파일을 씀 (3): service:datacontract/odcs/ ODCSQualityRuleImporter.java; service:resources/data/ DataContractResource.java, ODCSTestCaseWriteGuard.java
-- 이 파일이 씀 (8): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:datacontract/odcs/ ODCSRuleOutcome.java, ODCSTestCaseNames.java; service:exception/ BadRequestException.java, EntityNotFoundException.java; service:jdbi3/ TestCaseRepository.java, EntityRepository.java; service:resources/dqtests/ TestCaseMapper.java
+- 이 파일이 씀 (12): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:datacontract/odcs/ ODCSRuleOutcome.java, ODCSTestCaseNames.java; service:exception/ BadRequestException.java, EntityLockedException.java, EntityNotFoundException.java, PreconditionFailedException.java; service:jdbi3/ EntityRepository.java, TestCaseRepository.java; service:resources/dqtests/ TestCaseMapper.java; service:security/ ImpersonationContext.java; service:util/ EntityUtil.java
 - 쓰는 스키마 (3): schema:tests/ testCase.json; schema:type/ entityReference.json, include.json
 
 ## ODCSTestCaseNames.java
@@ -192,22 +197,22 @@ ODCS 데이터 계약 가져오기와 내보내기. 버전별 매퍼와 ODCSImpo
 
 ## ODCSV22Mapper.java
 - 이 파일을 씀 (1): service:datacontract/odcs/ ODCSProfiles.java
-- 이 파일이 씀 (8): service:datacontract/odcs/ ODCSExportModelWriter.java, ODCSImportCompatibility.java, ODCSImportQuality.java, ODCSLegacyQuality.java, ODCSNormalizationResult.java, ODCSV31Mapper.java, ODCSVersionAdapter.java; service:util/ FullyQualifiedName.java
+- 이 파일이 씀 (9): service:datacontract/odcs/ ODCSExportContext.java, ODCSExportModelWriter.java, ODCSImportCompatibility.java, ODCSImportQuality.java, ODCSLegacyQuality.java, ODCSNormalizationResult.java, ODCSV31Mapper.java, ODCSVersionAdapter.java; service:util/ FullyQualifiedName.java
 - 쓰는 스키마 (2): schema:entity/data/ dataContract.json; schema:entity/datacontract/odcs/ odcsDataContract.json
 
 ## ODCSV30Mapper.java
 - 이 파일을 씀 (1): service:datacontract/odcs/ ODCSProfiles.java
-- 이 파일이 씀 (8): service:datacontract/odcs/ ODCSExportModelWriter.java, ODCSImportCompatibility.java, ODCSImportQuality.java, ODCSLegacyQuality.java, ODCSNormalizationResult.java, ODCSV31Mapper.java, ODCSVersionAdapter.java; service:util/ FullyQualifiedName.java
+- 이 파일이 씀 (9): service:datacontract/odcs/ ODCSExportContext.java, ODCSExportModelWriter.java, ODCSImportCompatibility.java, ODCSImportQuality.java, ODCSLegacyQuality.java, ODCSNormalizationResult.java, ODCSV31Mapper.java, ODCSVersionAdapter.java; service:util/ FullyQualifiedName.java
 - 쓰는 스키마 (2): schema:entity/data/ dataContract.json; schema:entity/datacontract/odcs/ odcsDataContract.json
 
 ## ODCSV31Mapper.java
 - 이 파일을 씀 (4): service:datacontract/odcs/ ODCSExportService.java, ODCSProfiles.java, ODCSV22Mapper.java, ODCSV30Mapper.java
-- 이 파일이 씀 (9): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:datacontract/odcs/ ODCSImportCompatibility.java, ODCSImportQuality.java, ODCSNormalizationResult.java, ODCSQualityRuleExporter.java, ODCSSlaMapper.java, ODCSVersionAdapter.java; service:util/ FullyQualifiedName.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (10): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:datacontract/odcs/ ODCSExportContext.java, ODCSImportCompatibility.java, ODCSImportQuality.java, ODCSNormalizationResult.java, ODCSQualityRuleExporter.java, ODCSSlaMapper.java, ODCSVersionAdapter.java; service:util/ FullyQualifiedName.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (5): schema:entity/data/ dataContract.json, table.json; schema:entity/datacontract/odcs/ odcsDataContract.json; schema:type/ entityReference.json, status.json
 
 ## ODCSVersionAdapter.java
 - 이 파일을 씀 (8): service:datacontract/odcs/ ODCSExportService.java, ODCSImportService.java, ODCSNativeContractConverter.java, ODCSProfiles.java, ODCSV22Mapper.java, ODCSV30Mapper.java, ODCSV31Mapper.java, ODCSPreservedFields.java
-- 이 파일이 씀 (1): service:datacontract/odcs/ ODCSNormalizationResult.java
+- 이 파일이 씀 (2): service:datacontract/odcs/ ODCSExportContext.java, ODCSNormalizationResult.java
 - 쓰는 스키마 (2): schema:entity/data/ dataContract.json; schema:entity/datacontract/odcs/ odcsDataContract.json
 
 ## ODCSVersionMetadata.java

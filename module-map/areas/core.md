@@ -17,12 +17,12 @@ JSON 스키마에서 생성되는 Java 클래스에 Deprecated, ExposedField, Ma
 ## common/src/main/java/org/openmetadata/common/utils
 클래스패스 리소스 색인과 조회(getResources), 날짜 오프셋 계산(getDateByOffset, dateInRange) 등을 담은 공통 유틸 CommonUtil.
 - 파일 1개
-- 이어진 모듈: service:jdbi3, service:ontology, service:rdf, service:util
+- 이어진 모듈: service:jdbi3, service:ontology, service:rdf, service:datacontract/odcs
 
 ## service:
 서버 핵심 모듈. OpenMetadataApplication 이 서비스를 기동하고, Entity 가 저장소를 등록하며, TypeRegistry 가 사용자 정의 속성 스키마를, ResourceRegistry 가 리소스 권한을 관리한다.
 - 이 영역의 파일 9개 (폴더 전체 10개): Entity.java, FunctionList.java, JsonPatchMessageBodyReader.java, JsonPatchProvider.java, OpenMetadataApplication.java, OpenMetadataApplicationConfig.java, OpenMetadataApplicationConfigHolder.java, ResourceRegistry.java, TypeRegistry.java
-- 이어진 모듈: service:jdbi3, service:search/indexes, service:util, service:resources/ai
+- 이어진 모듈: service:jdbi3, service:search/indexes, service:util, service:ontology
 
 ## service:exception
 서버 예외 클래스와 응답 매퍼. EntityNotFoundException, BadRequestException 같은 예외와 CatalogExceptionMessage 오류 문구, CatalogGenericExceptionMapper 가 HTTP 응답을 만든다.
@@ -35,14 +35,14 @@ JSON 스키마에서 생성되는 Java 클래스에 Deprecated, ExposedField, Ma
 - 이어진 모듈: service:, service:jdbi3, service:lock
 
 ## service:jdbi3
-엔티티 저장소 계층. EntityRepository 와 엔티티별 Repository, CollectionDAO 와 DAO 인터페이스가 DB 조회와 저장을 맡고, 태그 적용과 컬럼, 활동 스트림, 리니지, 컨텍스트 메모리를 처리한다.
-- 이 영역의 파일 41개 (폴더 전체 211개): AssetEditService.java, AssetLabelEdits.java, AssetRepository.java, AssetTagLabelService.java, BoundedListFilter.java, BulkEntityCreator.java, BulkExecutor.java, ChildFieldPageReader.java, CollectionDAO.java, CoreRelationshipDAOs.java, DaoListFilter.java, DeadlockRetry.java, DeletionLock.java, DeletionLockDAO.java, DeletionLockMapper.java, EntityCacheRepair.java, EntityDAO.java, EntityDataDAOs.java, EntityPatchBatch.java, EntityProfileRepository.java, EntityRelationshipRepository.java, EntityRepository.java, EntityTimeSeriesDAO.java, EntityTimeSeriesRepository.java, Filter.java, FqnKeyedRowCleanup.java, HikariCPDataSourceFactory.java, ListFilter.java, MemoryCountFetcher.java, QuartzConnectionProvider.java, ReadBundle.java, ReadBundleContext.java, ReadPlan.java, ReadPlanBuilder.java, ReadPlanner.java, ReadPrefetchKey.java, Repository.java, RepositoryTransactionContext.java, SharedRowMappers.java, TimeSeriesDAOs.java, TransactionRollbackTracker.java
-- 이어진 모듈: service:util, schema:type, service:migration/utils/v210, service:ontology
+JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Table, Glossary, Metric, ContextMemory 등), CollectionDAO, ListFilter 가 엔터티 저장과 조회를 맡는다.
+- 이 영역의 파일 41개 (폴더 전체 217개): AssetEditService.java, AssetLabelEdits.java, AssetRepository.java, AssetTagLabelService.java, BoundedListFilter.java, BulkEntityCreator.java, BulkExecutor.java, ChildFieldPageReader.java, CollectionDAO.java, CoreRelationshipDAOs.java, DaoListFilter.java, DeadlockRetry.java, DeletionLock.java, DeletionLockDAO.java, DeletionLockMapper.java, EntityCacheRepair.java, EntityDAO.java, EntityDataDAOs.java, EntityPatchBatch.java, EntityProfileRepository.java, EntityRelationshipRepository.java, EntityRepository.java, EntityTimeSeriesDAO.java, EntityTimeSeriesRepository.java, Filter.java, FqnKeyedRowCleanup.java, HikariCPDataSourceFactory.java, ListFilter.java, MemoryCountFetcher.java, QuartzConnectionProvider.java, ReadBundle.java, ReadBundleContext.java, ReadPlan.java, ReadPlanBuilder.java, ReadPlanner.java, ReadPrefetchKey.java, Repository.java, RepositoryTransactionContext.java, SharedRowMappers.java, TimeSeriesDAOs.java, TransactionRollbackTracker.java
+- 이어진 모듈: service:util, schema:type, service:ontology, service:migration/utils/v210
 
 ## service:jdbi3/locator
 DB 종류(MySQL, PostgreSQL)에 맞는 SQL 을 고르는 JDBI 어노테이션. ConnectionAwareAnnotationSqlLocator 와 ConnectionType 이 연결 종류별 쿼리를 찾는다.
 - 파일 8개
-- 이어진 모듈: service:jdbi3, service:migration/utils/v210, service:jobs, service:
+- 이어진 모듈: service:jdbi3, service:migration/utils/v210, service:migration/utils/v212, service:migration/utils/v220
 
 ## service:lock
 엔티티 삭제 시 하위 엔티티가 고아로 남지 않도록 계층 잠금을 관리하는 HierarchicalLockManager. acquireDeletionLock 으로 잠그고 checkModificationAllowed 로 수정 가능 여부를 확인한다.
@@ -52,12 +52,13 @@ DB 종류(MySQL, PostgreSQL)에 맞는 SQL 을 고르는 JDBI 어노테이션. C
 ## service:mapper
 요청 객체(Create/Update)를 엔티티로 복사하는 매퍼의 기반 인터페이스. EntityMapper 의 copy 와 validateDomains, 시계열용 EntityTimeSeriesMapper, EntityUpdateMapper 가 있다.
 - 파일 3개
-- 이어진 모듈: service:resources/ai, service:resources/dqtests, service:resources/ontology, service:resources/databases
+- 이어진 모듈: service:resources/ai, service:resources/ontology, service:resources/dqtests, service:resources/databases
 
 ## service:resources
 REST 리소스의 공통 기반. CollectionRegistry 가 리소스를 등록하고, EntityResource 가 목록·조회·버전 처리를 맡으며 ChangeSummaryResource 가 변경 요약을 조회한다.
 - 이 영역의 파일 4개 (폴더 전체 5개): Collection.java, CollectionRegistry.java, EntityResource.java, EntityTimeSeriesResource.java
-- 이어진 모듈: service:resources/ai, service:resources/ontology, service:util, service:security
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(EntityResource.java, EntityTimeSeriesResource.java); 새 이름: readScopedPage, canViewCustomProperties, needsCustomPropertyCheck, removeCustomPropertiesIfDenied, removeDeniedCustomProperties, CustomPropertyFilter, hasCustomProperties, remove, removeFromChanges, hasCustomPropertyChange, withoutCustomPropertyChanges, isCustomPropertyChange 외 10개
+- 이어진 모듈: service:resources/ontology, service:resources/ai, service:util, service:security
 
 ## service:resources/filters
 JAX-RS ETag 필터. ETagRequestFilter 가 If-Match 헤더를 ThreadLocal 에 저장하고 ETagResponseFilter 가 응답에 ETag 를 붙이며 변경 없으면 304 로 응답한다.
@@ -67,7 +68,7 @@ JAX-RS ETag 필터. ETagRequestFilter 가 If-Match 헤더를 ThreadLocal 에 저
 ## service:util
 서버 공용 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, DescriptionSanitizer, AsyncService, EmailUtil 외에 엔티티 관계 정리, 파티션 관리, CSV 내보내기와 가져오기 메시지 모델이 있다.
 - 이 영역의 파일 14개 (폴더 전체 102개): ChildFieldResolver.java, DIContainer.java, EntityETag.java, EntityFieldPath.java, EntityFieldUtils.java, EntityHierarchyList.java, EntityRelationshipCleanup.java, EntityRelationshipCleanupUtil.java, EntityUrls.java, EntityUtil.java, EntityWithType.java, FullyQualifiedName.java, JsonPatchUtils.java, RestUtil.java
-- 이어진 모듈: service:jdbi3, schema:type, service:ontology, service:
+- 이어진 모듈: service:jdbi3, schema:type, service:ontology, service:resources/dqtests
 
 ## service:util/jdbi
 JDBI 설정과 DB 접근 보조. JdbiUtils 초기화, BindFQN, BindJson, BindUUID 등 바인더, AWS RDS·Azure 데이터베이스 인증 제공자, 느린 쿼리 로거 OMSqlLogger를 둔다.
@@ -80,8 +81,8 @@ JDBI 설정과 DB 접근 보조. JdbiUtils 초기화, BindFQN, BindJson, BindUUI
 - 이어진 모듈: service:jdbi3, service:util, schema:type, service:
 
 ## openmetadata-spec/src/main/java/org/openmetadata/schema
-스키마 모듈의 공통 인터페이스. EntityInterface, CreateEntity, EntityTimeSeriesInterface, ServiceEntityInterface, OntologyDefinition, CreationAudited 등이 엔티티 공통 필드를 정의한다.
-- 파일 19개
+스키마 모듈의 공통 인터페이스. EntityInterface 와 CreateEntity, NamedEntityInterface, ServiceEntityInterface, OntologyDefinition 이 모든 엔터티가 갖는 필드 접근자를 정의한다.
+- 파일 20개
 - 이어진 모듈: service:jdbi3, service:ontology, schema:type, service:security/policyevaluator
 
 ## openmetadata-spec/src/main/java/org/openmetadata/schema/entity/ai
@@ -112,7 +113,7 @@ JSON 파싱 실패를 나타내는 예외 클래스 JsonParsingException을 제�
 ## openmetadata-spec/src/main/java/org/openmetadata/sdk/exception
 SDK 예외 클래스 모음. WebServiceException을 바탕으로 검색, CSV 내보내기, 파이프라인 서비스, 사용자 생성, 엔티티 업데이트 등 영역별 오류를 정의한다.
 - 파일 14개
-- 이어진 모듈: service:exception, service:jdbi3, service:search, service:search/elasticsearch
+- 이어진 모듈: service:exception, service:search, service:jdbi3, service:clients/pipeline
 
 ## openmetadata-spec/src/main/java/org/openmetadata/search
 검색 인덱스 매핑 설정. IndexMapping이 인덱스 이름, 별칭, 매핑 파일을 담고 IndexMappingLoader가 매핑 설정을 읽어 싱글턴으로 제공한다.

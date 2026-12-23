@@ -15,7 +15,7 @@
 - 이 파일이 씀 (1): ui-core:utils/ cx.ts
 
 ## date-picker.tsx
-- 이 파일을 씀 (10): ui-core:components/ index.ts; ui-core:stories/ DatePickerTrigger.stories.tsx; ui:components/Domain/AddDomainForm/ AddDomainFormExtensionFields.tsx; ui:components/Entity/EntityLineage/ LineageTimeFilter.component.tsx; ui:components/Modals/AnnouncementModal/ AnnouncementDateField.tsx; ui:components/common/CustomPropertyTable/CustomPropertyCard/renderers/ DatePropertyValue.interface.ts, DatePropertyValue.tsx; ui:components/common/FormBuilderV1/widgets/ CoreDateWidget.tsx; ui:pages/KPIPage/ KPIFormFields.tsx; ui:utils/date-time/ calendarDate.utils.ts
+- 이 파일을 씀 (11): ui-core:components/ index.ts; ui-core:stories/ DatePickerTrigger.stories.tsx; ui:components/Domain/AddDomainForm/ AddDomainFormExtensionFields.tsx; ui:components/Entity/EntityLineage/ LineageTimeFilter.component.tsx; ui:components/Modals/AnnouncementModal/ AnnouncementDateField.tsx; ui:components/common/CustomPropertyTable/CustomPropertyCard/renderers/ DatePropertyValue.interface.ts, DatePropertyValue.tsx; ui:components/common/FormBuilderV1/widgets/ CoreDateWidget.tsx; ui:components/governance/glossary/GlossaryTermProperties/ GlossaryTermPropertyDateValue.tsx; ui:pages/KPIPage/ KPIFormFields.tsx; ui:utils/date-time/ calendarDate.utils.ts
 - 이 파일이 씀 (5): ui-core:components/application/date-picker/ calendar.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:i18n/ useCoreTranslation.ts; ui-core:icons/ index.ts; ui-core:utils/ cx.ts
 
 ## date-range-picker.tsx

@@ -3,7 +3,7 @@
 Context Center 에서 충돌한 두 메모리를 나란히 비교하는 MemoryConflictCompare. diffText, diffList 로 단어 단위 차이를 계산하고 읽을 수 없는 메모리 사유를 표시한다.
 
 ## MemoryConflictCompare.constants.ts
-- 이 파일을 씀 (2): ui:components/discovery/context-center/MemoryConflictCompare/ MemoryConflictCompare.tsx, MemoryConflictCompare.utils.ts
+- 이 파일을 씀 (3): ui:components/discovery/context-center/MemoryConflictCompare/ MemoryConflictCompare.tsx, MemoryConflictCompare.utils.ts; ui:utils/entity/hover-card/ aiHoverCard.configs.ts
 - 이 파일이 씀 (1): ui:components/discovery/context-center/MemoryConflictCompare/ MemoryConflictCompare.types.ts
 - 쓰는 스키마 (1): schema:entity/context/ contextMemory.json
 

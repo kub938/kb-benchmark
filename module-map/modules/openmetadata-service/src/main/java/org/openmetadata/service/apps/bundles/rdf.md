@@ -1,6 +1,6 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/apps/bundles/rdf
 
-RDF 전체 재색인 앱. RdfIndexApp 이 엔티티를 읽어 RdfBatchProcessor 로 변환해 저장하고, RdfReindexRunLock 과 RdfIndexRunRecovery 가 중복 실행과 중단된 실행을 다룬다. RdfInferenceApp 은 추론 결과를 만든다.
+RDF 지식 그래프 재색인 앱. RdfIndexApp 이 엔터티를 읽어 RdfReindexer 와 RdfBatchProcessor 로 저장하고, RdfReindexRunLock 이 중복 실행을 막는다.
 
 ## RdfAutoTune.java
 - 이 파일을 씀 (1): service:apps/bundles/rdf/ RdfIndexApp.java
@@ -25,10 +25,6 @@ RDF 전체 재색인 앱. RdfIndexApp 이 엔티티를 읽어 RdfBatchProcessor 
 - 이 파일을 씀 (2): service:apps/bundles/rdf/ RdfBatchProcessor.java, RdfIndexApp.java
 - 이 파일이 씀 (1): service:rdf/ RdfWriteMode.java
 - 쓰는 스키마 (1): schema:system/ eventPublisherJob.json
-
-## RdfInferenceApp.java
-- 이 파일이 씀 (9): service:apps/ AbstractNativeApplication.java; service:apps/scheduler/ OmAppJobListener.java; service:jdbi3/ CollectionDAO.java; service:rdf/ RdfRepository.java; service:rdf/inference/ InferenceRuleService.java, InferenceRunInProgressException.java, InferenceRunSupersededException.java; service:search/ SearchRepository.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
-- 쓰는 스키마 (6): schema:api/configuration/rdf/ inferenceMaterializationResult.json; schema:entity/applications/ app.json, appRunRecord.json; schema:entity/applications/configuration/internal/ rdfInferenceAppConfig.json; schema:system/ eventPublisherJob.json, indexingError.json
 
 ## RdfInitialIndexRun.java
 - 이 파일을 씀 (1): service:resources/apps/ AppResource.java

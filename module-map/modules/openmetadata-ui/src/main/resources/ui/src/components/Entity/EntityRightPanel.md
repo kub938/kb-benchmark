@@ -8,7 +8,7 @@
 - 쓰는 스키마 (3): schema:entity/ type.json; schema:entity/domains/ dataProduct.json; schema:type/ tagLabel.json
 
 ## EntityRightPanelVerticalNav.constants.ts
-- 이 파일을 씀 (1): ui:utils/ EntityPermissionUtils.ts
+- 이 파일을 씀 (2): ui:components/Entity/EntityRightPanel/ EntityRightPanelVerticalNav.tsx; ui:utils/ EntityPermissionUtils.ts
 - 이 파일이 씀 (1): ui:enums/ entity.enum.ts
 
 ## EntityRightPanelVerticalNav.interface.ts
@@ -17,4 +17,4 @@
 
 ## EntityRightPanelVerticalNav.tsx
 - 이 파일을 씀 (2): ui:components/Database/ColumnDetailPanel/ ColumnDetailPanel.component.tsx; ui:components/Explore/EntitySummaryPanel/ EntitySummaryPanel.component.tsx
-- 이 파일이 씀 (11): ui-core:components/application/tabs/ tabs.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Compass03.tsx, CustomProperty.tsx, DataContract.tsx, PlatformLineage.tsx, Relations.tsx, Schema02.tsx; ui:components/Entity/EntityRightPanel/ EntityRightPanelVerticalNav.interface.ts; ui:enums/ entity.enum.ts; ui:utils/ EntityPermissionUtils.ts
+- 이 파일이 씀 (12): ui-core:components/application/tabs/ tabs.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Compass03.tsx, CustomProperty.tsx, DataContract.tsx, PlatformLineage.tsx, Relations.tsx, Schema02.tsx; ui:components/Entity/EntityRightPanel/ EntityRightPanelVerticalNav.constants.ts, EntityRightPanelVerticalNav.interface.ts; ui:enums/ entity.enum.ts; ui:utils/ EntityPermissionUtils.ts

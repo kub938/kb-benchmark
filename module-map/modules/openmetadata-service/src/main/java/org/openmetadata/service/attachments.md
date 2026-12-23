@@ -21,7 +21,7 @@
 - 쓰는 스키마 (1): schema:attachments/ asset.json
 
 ## NoOpAssetService.java
-- 이 파일을 씀 (2): service:attachments/ AssetServiceFactory.java; service:jdbi3/ SystemRepository.java
+- 이 파일을 씀 (3): service:attachments/ AssetServiceFactory.java; service:jdbi3/ SystemRepository.java; service:resources/attachments/ AttachmentResource.java
 - 이 파일이 씀 (1): service:attachments/ AssetService.java
 - 쓰는 스키마 (1): schema:attachments/ asset.json
 

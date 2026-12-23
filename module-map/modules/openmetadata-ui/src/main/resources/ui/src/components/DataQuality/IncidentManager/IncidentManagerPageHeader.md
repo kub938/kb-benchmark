@@ -42,7 +42,7 @@
 - 쓰는 스키마 (1): schema:tests/ testCaseResolutionStatus.json
 
 ## TestCaseLastRunBanner.constants.ts
-- 이 파일을 씀 (5): ui:components/DataQuality/IncidentManager/IncidentManagerPageHeader/ TestCaseLastRunBanner.component.tsx, TestCaseLastRunBanner.interface.ts, TestCaseLastRunBanner.utils.ts; ui:components/DataQuality/IncidentManager/RunDetailsCard/ RunDetailsCard.tsx; ui:components/Database/Profiler/TestSummary/ TestSummaryStatusKey.tsx
+- 이 파일을 씀 (6): ui:components/DataQuality/IncidentManager/IncidentManagerPageHeader/ TestCaseLastRunBanner.component.tsx, TestCaseLastRunBanner.interface.ts, TestCaseLastRunBanner.utils.ts; ui:components/DataQuality/IncidentManager/RunDetailsCard/ RunDetailsCard.tsx; ui:components/Database/Profiler/TestSummary/ TestSummaryStatusKey.tsx; ui:utils/entity/hover-card/ qualityHoverCard.configs.ts
 - 이 파일이 씀 (6): ui-core:components/base/buttons/ button.tsx; ui-core:icons/ Check.tsx, Clock.tsx, Minus.tsx, SlashCircle01.tsx, XClose.tsx
 - 쓰는 스키마 (1): schema:tests/ testCase.json
 
@@ -58,5 +58,5 @@
 
 ## useTestCaseIncidentHeader.ts
 - 이 파일을 씀 (5): ui:components/DataQuality/IncidentManager/IncidentManagerPageHeader/ IncidentManagerPageHeader.interface.ts, TestCaseLastRunBanner.interface.ts, TestCaseLastRunBanner.utils.ts; ui:components/observability/TestCaseDetail/ TestCaseDetail.tsx; ui:pages/IncidentManager/IncidentManagerDetailPage/ IncidentManagerDetailPage.tsx
-- 이 파일이 씀 (16): ui:components/ActivityFeed/ActivityFeedProvider/ ActivityFeedProvider.tsx; ui:enums/ entity.enum.ts; ui:hooks/ useEntityRules.ts; ui:pages/IncidentManager/IncidentManagerDetailPage/ useTestCase.store.ts; ui:rest/ incidentManagerAPI.ts, tasksAPI.ts, testAPI.ts; ui:utils/ EntityPureUtils.ts, EntityVersionUtilsPure.ts, FeedUtilsPure.ts, ObservabilityRouterClassBase.ts, PermissionDerivation.ts, PermissionsUtils.ts, TaskNavigationUtils.ts, ToastUtils.ts, useRequiredParams.ts
-- 쓰는 스키마 (2): schema:tests/ testCase.json, testCaseResolutionStatus.json
+- 이 파일이 씀 (19): ui:components/ActivityFeed/ActivityFeedProvider/ useFeedActions.ts; ui:enums/ entity.enum.ts, permissions.enum.ts; ui:hooks/ useEntityRules.ts, useIncidentHistory.ts; ui:hooks/useEntityPermissions/ useEntityPermissions.ts; ui:pages/IncidentManager/IncidentManagerDetailPage/ useTestCase.store.ts; ui:rest/ incidentManagerAPI.ts, tasksAPI.ts, testAPI.ts; ui:utils/ EntityPureUtils.ts, EntityVersionUtilsPure.ts, FeedUtilsPure.ts, ObservabilityRouterClassBase.ts, PermissionDerivation.ts, PermissionsUtils.ts, TaskNavigationUtils.ts, ToastUtils.ts, useRequiredParams.ts
+- 쓰는 스키마 (3): schema:entity/policies/ policy.json; schema:tests/ testCase.json, testCaseResolutionStatus.json

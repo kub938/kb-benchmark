@@ -13,5 +13,5 @@ Certification of assets.
 ## service:governance/workflows/elements/nodes/automatedTask/impl
 워크플로 자동 작업 노드 구현. SetEntityAttributeImpl, CheckEntityAttributesImpl, RollbackEntityImpl 등이 엔티티를 수정·검사하고 BatchEntities, BatchParallelism 이 배치를 병렬 처리한다.
 - 이 영역의 파일 1개 (폴더 전체 12개): SetEntityCertificationImpl.java
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 5개 바뀜(ApplyRecognizerFeedbackImpl.java, CheckChangeDescriptionTaskImpl.java, CollectMetadataImpl.java, RejectRecognizerFeedbackImpl.java, SetEntityCertificationImpl.java); 새 이름: TriggeringEvent, from
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 7개 바뀜(ApplyRecognizerFeedbackImpl.java, CheckChangeDescriptionTaskImpl.java, CheckEntityAttributesImpl.java, CollectMetadataImpl.java, RejectRecognizerFeedbackImpl.java, RollbackEntityImpl.java 외 1개); 새 이름: TriggeringEvent, from, inheritedRunAuthor, reviewedRange, legacyReviewedRange, isPriorApprovalTask, applyRejection, rejectReviewedChanges, patchReviewedChanges; 없어진 이름: isApprovedBaseline, recordsApprovalTransition, setsApprovedStatus, wasUpdatedByReviewer, matchesUser, isTeam, belongsToReviewerTeam
 - 이어진 모듈: service:governance/workflows, schema:type, service:, service:governance/workflows/elements/nodes/automatedTask

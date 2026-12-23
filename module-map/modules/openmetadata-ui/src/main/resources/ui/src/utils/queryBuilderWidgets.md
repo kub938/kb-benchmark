@@ -23,7 +23,7 @@
 
 ## OMMultiSelectWidget.tsx
 - 이 파일을 씀 (1): ui:utils/ QueryBuilderOMConfig.tsx
-- 이 파일이 씀 (3): ui-core:/ index.ts; ui-core:components/base/select/ select.tsx; ui:utils/queryBuilder/ types.ts
+- 이 파일이 씀 (4): ui-core:/ index.ts; ui-core:components/base/select/ select.tsx; ui:utils/ ScrollUtils.ts; ui:utils/queryBuilder/ types.ts
 
 ## OMNumberWidget.tsx
 - 이 파일을 씀 (1): ui:utils/ QueryBuilderOMConfig.tsx

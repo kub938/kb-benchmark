@@ -14,7 +14,7 @@
 봇(Bot) 상세 화면. BotDetails 가 봇 정보를 보여 주고 AuthMechanism 과 AuthMechanismForm 이 봇 인증 토큰과 방식을 관리한다.
 - 파일 4개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(AuthMechanism.tsx, AuthMechanismForm.tsx, BotDetails.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, schema:entity/teams, ui-core:icons, ui-core:components/base/buttons
+- 이어진 모듈: ui:utils, ui-core:icons, schema:entity/teams, ui-core:components/base/buttons
 
 ## ui:components/Settings/Bot/BotListV1
 봇 목록 화면. BotListV1 컴포넌트가 커서 기반 페이지네이션으로 봇을 조회해 표로 보여 준다.
@@ -25,7 +25,7 @@
 ## ui:components/Settings/Team/TeamDetails
 팀 상세 화면 TeamDetailsV1. 팀 탭, TeamHierarchy 드래그 이동 계층 표, RolesAndPoliciesList 역할·정책 목록, getTabs 를 담당한다.
 - 파일 7개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(RolesAndPoliciesList.tsx, TeamDetailsV1.tsx); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(RolesAndPoliciesList.tsx, TeamDetailsV1.constants.ts, TeamDetailsV1.tsx, TeamHierarchy.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:enums, ui-core:icons, schema:entity/teams
 
 ## ui:components/Settings/Team/TeamDetails/TeamsHeaderSection

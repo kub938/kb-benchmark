@@ -19,7 +19,7 @@
 
 ## TestCases.component.tsx
 - 이 파일을 씀 (1): ui:pages/DataQuality/ DataQualityClassBase.ts
-- 이 파일이 씀 (21): ui-core:components/application/empty-placeholder/ empty-placeholder-shell.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/dropdown/ dropdown.tsx; ui-core:components/base/grid/ grid.tsx; ui-core:icons/ ChevronRight.tsx, Plus.tsx; ui:components/DataQuality/SummaryPannel/ PieChartSummaryPanel.component.tsx; ui:components/DataQuality/TestCases/ ClassicTestCaseFilter.tsx, TestCaseListTableHeader.component.tsx, TestCases.utils.ts, useTestCaseListPage.tsx; ui:components/Database/Profiler/DataQualityTab/ DataQualityTab.tsx; ui:components/common/EmptyPlaceholder/ PermissionPlaceholder.tsx; ui:constants/ DataQuality.constants.ts, profiler.constant.ts; ui:pages/DataQuality/ DataQualityPage.interface.ts, DataQualityProvider.tsx; ui:utils/ ObservabilityRouterClassBase.ts, PermissionDerivation.ts, PermissionsUtils.ts
+- 이 파일이 씀 (18): ui-core:components/application/empty-placeholder/ empty-placeholder-shell.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/dropdown/ dropdown.tsx; ui-core:components/base/grid/ grid.tsx; ui-core:icons/ ChevronRight.tsx, Plus.tsx; ui:components/DataQuality/SummaryPannel/ PieChartSummaryPanel.component.tsx; ui:components/DataQuality/TestCases/ ClassicTestCaseFilter.tsx, TestCaseListTableHeader.component.tsx, TestCases.utils.ts, useTestCaseListPage.tsx; ui:components/Database/Profiler/DataQualityTab/ DataQualityTab.tsx; ui:constants/ DataQuality.constants.ts, profiler.constant.ts; ui:pages/DataQuality/ DataQualityPage.interface.ts, DataQualityProvider.tsx; ui:utils/ ObservabilityRouterClassBase.ts
 
 ## TestCases.utils.ts
 - 이 파일을 씀 (2): ui:components/DataQuality/TestCases/ TestCases.component.tsx; ui:components/observability/DataQuality/TestCases/ TestCases.tsx
@@ -31,7 +31,7 @@
 
 ## useTestCaseFilterOptions.tsx
 - 이 파일을 씀 (2): ui:components/DataQuality/TestCases/ useTestCaseFilters.ts, useTestCaseListPage.tsx
-- 이 파일이 씀 (12): ui-core:components/base/box/ box.tsx; ui-core:components/foundations/ typography.tsx; ui:constants/ char.constants.ts, constants.ts, profiler.constant.ts; ui:enums/ DataQuality.enum.ts, search.enum.ts; ui:rest/ dataQualityDimensionAPI.ts, searchAPI.ts, tagAPI.ts; ui:utils/ EntityNameUtils.ts, TagClassBase.ts
+- 이 파일이 씀 (13): ui-core:components/base/box/ box.tsx; ui-core:components/foundations/ typography.tsx; ui:constants/ char.constants.ts, constants.ts, profiler.constant.ts; ui:enums/ DataQuality.enum.ts, search.enum.ts; ui:rest/ dataQualityDimensionAPI.ts, searchAPI.ts, tagAPI.ts; ui:utils/ EntityNameUtils.ts, StringUtils.ts, TagClassBase.ts
 
 ## useTestCaseFilters.ts
 - 이 파일을 씀 (2): ui:components/DataQuality/TestCases/ useTestCaseList.ts, useTestCaseListPage.tsx
@@ -39,7 +39,7 @@
 
 ## useTestCaseList.ts
 - 이 파일을 씀 (1): ui:components/DataQuality/TestCases/ useTestCaseListPage.tsx
-- 이 파일이 씀 (13): ui:components/DataQuality/ DataQuality.interface.ts; ui:components/DataQuality/TestCases/ useTestCaseFilters.ts; ui:components/common/NextPrevious/ NextPrevious.interface.ts; ui:constants/ constants.ts, profiler.constant.ts; ui:context/PermissionProvider/ PermissionProvider.interface.ts; ui:enums/ DataQuality.enum.ts, entity.enum.ts; ui:hooks/paging/ usePaging.ts; ui:rest/ testAPI.ts; ui:utils/ PermissionDerivation.ts, ToastUtils.ts; ui:utils/DataQuality/ DataQualityPureUtils.ts
+- 이 파일이 씀 (11): ui:components/DataQuality/ DataQuality.interface.ts; ui:components/DataQuality/TestCases/ useTestCaseFilters.ts; ui:components/common/NextPrevious/ NextPrevious.interface.ts; ui:constants/ constants.ts, profiler.constant.ts; ui:enums/ DataQuality.enum.ts, entity.enum.ts; ui:hooks/paging/ usePaging.ts; ui:rest/ testAPI.ts; ui:utils/ ToastUtils.ts; ui:utils/DataQuality/ DataQualityPureUtils.ts
 - 쓰는 스키마 (3): schema:entity/policies/accessControl/ resourcePermission.json; schema:tests/ testCase.json; schema:type/ include.json
 
 ## useTestCaseListPage.tsx

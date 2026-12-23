@@ -81,11 +81,11 @@
 
 ## ContextFileIndex.java
 - 이 파일을 씀 (1): service:search/ SearchIndexFactory.java
-- 이 파일이 씀 (6): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:context/center/ MemoryExtractionState.java; service:search/indexes/ ContextMemoryIndex.java, SearchIndex.java, TaggableIndex.java
+- 이 파일이 씀 (7): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:context/center/ MemoryExtractionState.java; service:jdbi3/ ContextFileRepository.java; service:search/indexes/ ContextMemoryIndex.java, SearchIndex.java, TaggableIndex.java
 - 쓰는 스키마 (1): schema:entity/data/ contextFile.json
 
 ## ContextMemoryIndex.java
-- 이 파일을 씀 (13): service:context/center/ SemanticMemoryDuplicateFinder.java; service:search/ SearchIndexFactory.java, SearchRepository.java; service:search/elasticsearch/ ElasticSearchSearchManager.java, ElasticSearchSourceBuilderFactory.java; service:search/indexes/ ContextFileIndex.java; service:search/opensearch/ OpenSearchSearchManager.java, OpenSearchSourceBuilderFactory.java; service:search/security/ ContextMemorySearchVisibility.java; service:search/vector/ AbstractVectorIndexService.java, ChunkSetStore.java, VectorDocBuilder.java, VectorSearchQueryBuilder.java
+- 이 파일을 씀 (16): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ CompanyContextTool.java; service:context/center/ SemanticMemoryDuplicateFinder.java; service:search/ SearchIndexFactory.java, SearchRepository.java; service:search/elasticsearch/ ElasticSearchSearchManager.java, ElasticSearchSourceBuilderFactory.java; service:search/indexes/ ContextFileIndex.java; service:search/opensearch/ OpenSearchSearchManager.java, OpenSearchSourceBuilderFactory.java; service:search/security/ ContextMemorySearchVisibility.java; service:search/vector/ AbstractVectorIndexService.java, ChunkSetStore.java, VectorDocBuilder.java, VectorMemoryAdmission.java, VectorSearchMemoryAccess.java, VectorSearchQueryBuilder.java
 - 이 파일이 씀 (7): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:context/center/ MemorySourceDisclosure.java; service:jdbi3/ ContextMemoryRepository.java; service:search/indexes/ SearchIndex.java, TaggableIndex.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (2): schema:entity/context/ contextMemory.json; schema:type/ entityReference.json
 
@@ -254,7 +254,7 @@
 
 ## PipelineExecutionIndex.java
 - 이 파일을 씀 (4): service:jdbi3/ PipelineRepository.java, TableRepository.java; service:search/ SearchIndexFactory.java, SearchRepository.java
-- 이 파일이 씀 (5): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:search/ ParseTags.java; service:search/indexes/ SearchIndex.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (6): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:search/ ParseTags.java; service:search/indexes/ SearchIndex.java; service:util/ PipelineStatusUtils.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (3): schema:entity/data/ pipeline.json; schema:type/ entityReference.json, include.json
 
 ## PipelineIndex.java
@@ -361,8 +361,8 @@
 - 쓰는 스키마 (1): schema:entity/teams/ team.json
 
 ## TestCaseIndex.java
-- 설명: 테스트 케이스를 검색 문서로 만든다. setParentRelationships 가 테스트 케이스에 도메인이 없으면 연결된 테이블의 도메인을 domains 로 복사하며 상위 도메인은 넣지 않는다. RBAC 쿼리의 domains.id 매칭 대상이다.
-- 이 파일을 씀 (3): service:search/ SearchIndexFactory.java; service:search/elasticsearch/ ElasticSearchSourceBuilderFactory.java; service:search/opensearch/ OpenSearchSourceBuilderFactory.java
+- 설명: 테스트 케이스를 검색 문서로 만든다. setParentRelationships 가 테스트 케이스에 도메인이 없으면 연결된 테이블의 도메인을 domains 로 복사하며 상위 도메인은 넣지 않는다. RBAC 쿼리의 domains.id 매칭 대상이다. (⚠ 이 설명을 쓴 뒤 코드가 바뀜)
+- 이 파일을 씀 (4): service:apps/bundles/insights/workflows/dataAssets/processors/ DataInsightsEntityEnricherProcessor.java; service:search/ SearchIndexFactory.java; service:search/elasticsearch/ ElasticSearchSourceBuilderFactory.java; service:search/opensearch/ OpenSearchSourceBuilderFactory.java
 - 이 파일이 씀 (14): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ DataQualityDimensionRepository.java, TestCaseRepository.java, TestCaseResolutionStatusRepository.java; service:resources/feeds/ MessageParser.java; service:search/ EntityBuilderConstant.java, SearchIndexUtils.java; service:search/indexes/ DocBuildContext.java, SearchIndex.java, TaggableIndex.java, TestSuiteIndex.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java
 - 쓰는 스키마 (5): schema:tests/ testCase.json, testDefinition.json, testSuite.json; schema:type/ entityReference.json, include.json
 
@@ -383,12 +383,12 @@
 
 ## TopicIndex.java
 - 이 파일을 씀 (1): service:search/ SearchIndexFactory.java
-- 이 파일이 씀 (7): service:/ Entity.java; service:search/ EntityBuilderConstant.java; service:search/indexes/ DataAssetIndex.java, SchemaFieldFlattener.java, SearchIndex.java, TaggableIndex.java; service:search/models/ FlattenSchemaField.java
+- 이 파일이 씀 (9): service:/ Entity.java; service:search/ EntityBuilderConstant.java, SearchIndexUtils.java; service:search/indexes/ DataAssetIndex.java, SchemaFieldFlattener.java, SearchIndex.java, TaggableIndex.java; service:search/models/ FlattenSchemaField.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (2): schema:entity/data/ topic.json; schema:type/ tagLabel.json
 
 ## UserIndex.java
 - 이 파일을 씀 (3): service:search/ SearchIndexFactory.java; service:search/elasticsearch/ ElasticSearchSourceBuilderFactory.java; service:search/opensearch/ OpenSearchSourceBuilderFactory.java
-- 이 파일이 씀 (2): service:/ Entity.java; service:search/indexes/ SearchIndex.java
+- 이 파일이 씀 (3): service:/ Entity.java; service:search/indexes/ SearchIndex.java; service:search/security/ FieldVisibility.java
 - 쓰는 스키마 (1): schema:entity/teams/ user.json
 
 ## WebAnalyticEntityViewReportDataIndex.java

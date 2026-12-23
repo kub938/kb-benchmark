@@ -18,7 +18,7 @@
 - 쓰는 스키마 (1): schema:configuration/ llmConfiguration.json
 
 ## EmbeddingUnavailableException.java
-- 이 파일을 씀 (3): service:search/vector/ AbstractVectorIndexService.java, VectorDocBuilder.java; service:search/vector/client/ EmbeddingClient.java
+- 이 파일을 씀 (4): service:context/center/ ContextFilePassageService.java; service:search/vector/ AbstractVectorIndexService.java, VectorDocBuilder.java; service:search/vector/client/ EmbeddingClient.java
 
 ## GoogleEmbeddingClient.java
 - 이 파일을 씀 (1): service:search/ SearchRepository.java

@@ -20,7 +20,7 @@
 
 ## FeedbackApprovalTask.tsx
 - 이 파일을 씀 (1): ui:components/Entity/Task/TaskTab/ TaskTabNew.component.tsx
-- 이 파일이 씀 (16): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/grid/ grid.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Clock.tsx, CpuChip02.tsx, Database01.tsx, Flag04.tsx, MessageTextSquare01.tsx, UsersRight.tsx; ui:components/common/PopOverCard/ UserPopOverCard.tsx; ui:components/common/RichTextEditor/ RichTextEditorPreviewNew.tsx; ui:enums/ entity.enum.ts; ui:rest/ tasksAPI.ts; ui:utils/ EntityLink.ts, RouterUtils.ts; ui:utils/date-time/ DateTimeUtils.ts
+- 이 파일이 씀 (16): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/grid/ grid.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Clock.tsx, CpuChip02.tsx, Database.tsx, Flag04.tsx, MessageTextSquare01.tsx, UsersRight.tsx; ui:components/common/PopOverCard/ UserPopOverCard.tsx; ui:components/common/RichTextEditor/ RichTextEditorPreviewNew.tsx; ui:enums/ entity.enum.ts; ui:rest/ tasksAPI.ts; ui:utils/ EntityLink.ts, RouterUtils.ts; ui:utils/date-time/ DateTimeUtils.ts
 - 쓰는 스키마 (1): schema:type/ recognizerFeedback.json
 
 ## TagSuggestion.tsx

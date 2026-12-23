@@ -1,6 +1,6 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/rdf
 
-RDF 그래프 서비스. 엔티티를 RDF 로 투영해 저장하고, SPARQL 실행과 SHACL 검증, 용어집과 온톨로지 가져오기, 내보내기, 릴리스 투영, 리니지 그래프 조회를 맡는다.
+RDF 와 온톨로지 변환 및 SPARQL 계층. 용어집과 릴리스를 OWL, SKOS, SHACL 로 내보내거나 가져오고, RdfRepository 와 SparqlService 가 Fuseki 질의를 실행한다.
 
 ## AssertedGraphTrackingRdfStorage.java
 - 이 파일을 씀 (1): service:rdf/ RdfRepository.java
@@ -47,15 +47,19 @@ RDF 그래프 서비스. 엔티티를 RDF 로 투영해 저장하고, SPARQL 실
 - 이 파일이 씀 (3): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:rdf/ GlossaryOntologyModelBuilder.java, GlossaryTermClassIri.java
 - 쓰는 스키마 (2): schema:entity/data/ glossaryTerm.json; schema:type/ status.json
 
+## KnowledgeGraphAccess.java
+- 이 파일을 씀 (3): service:rdf/ RdfProjectionStateResolver.java; service:rdf/storage/ JenaFusekiStorage.java, RdfStorageInterface.java
+- 이 파일이 씀 (2): service:security/listaccess/ AccessScope.java; service:security/policyenforcement/ PolicyEnforcement.java
+
 ## NativeOntologyRdfImporter.java
 - 이 파일을 씀 (5): service:ontology/ OntologyPackInstallJobHandler.java, OntologyPackInstallations.java, OntologyPackModels.java, OntologyPackSampler.java; service:resources/ontology/ OntologyResource.java
-- 이 파일이 씀 (19): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:exception/ BadRequestException.java; service:ontology/ NativeOntologyCsvCodec.java, NativeOntologyDocument.java, OntologyDisjointnessClashes.java, OntologyFormatDetector.java, OntologyPropertyRules.java, OntologyStructureValidator.java, OntologyWorkingSnapshot.java; service:rdf/ NativeOntologyRdfReader.java, OwlEntityDeclarations.java, RdfSerializationFormat.java, RdfSkipLedger.java, SafeRdfModelParser.java; service:util/ FullyQualifiedName.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ OntologyDefinition.java, EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (20): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:exception/ BadRequestException.java; service:ontology/ NativeOntologyCsvCodec.java, NativeOntologyDocument.java, OntologyDisjointnessClashes.java, OntologyFormatDetector.java, OntologyPropertyRules.java, OntologyStructureValidator.java, OntologyWorkingSnapshot.java; service:rdf/ NativeOntologyRdfReader.java, OwlEntityDeclarations.java, OwlSyntaxDocumentReader.java, RdfSerializationFormat.java, RdfSkipLedger.java, SafeRdfModelParser.java; service:util/ FullyQualifiedName.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ OntologyDefinition.java, EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (16): schema:api/data/ createOntologyChangeSet.json, nativeOntologyImportItem.json, nativeOntologyImportPreview.json, nativeOntologyImportSummary.json, previewNativeOntologyImport.json; schema:entity/data/ ontology.json, ontologyAxiom.json, ontologyConcept.json, ontologyProperty.json; schema:type/ conceptMapping.json, entityReference.json, ontologyChangeOperation.json, ontologyExpression.json, ontologyReleaseMember.json, ontologyState.json, termRelation.json
 
 ## NativeOntologyRdfReader.java
 - 이 파일을 씀 (1): service:rdf/ NativeOntologyRdfImporter.java
-- 이 파일이 씀 (10): service:exception/ BadRequestException.java; service:ontology/ NativeOntologyDocument.java, OntologyPropertyRules.java, OwlDatatypeSupport.java; service:rdf/ OntologyExpressionRdfReader.java, OntologyRdfVocabulary.java, OwlEntityDeclarations.java, RdfSkipLedger.java, RdfSourceNormalizer.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
-- 쓰는 스키마 (8): schema:api/data/ nativeOntologyImportSummary.json; schema:entity/data/ ontologyAxiom.json, ontologyConcept.json, ontologyProperty.json, relationshipType.json; schema:type/ conceptMapping.json, ontologyConceptType.json, ontologyExpression.json
+- 이 파일이 씀 (14): service:exception/ BadRequestException.java; service:ontology/ NativeOntologyDocument.java, OntologyClassHierarchy.java, OntologyPropertyRules.java, OwlDatatypeSupport.java; service:rdf/ OntologyExpressionRdfReader.java, OntologyFunctionalAxioms.java, OntologyRdfVocabulary.java, OntologyTextAnnotations.java, OwlEntityDeclarations.java, OwlSyntaxDocumentReader.java, RdfSkipLedger.java, RdfSourceNormalizer.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 쓰는 스키마 (9): schema:api/data/ nativeOntologyImportSummary.json; schema:entity/data/ ontologyAxiom.json, ontologyConcept.json, ontologyProperty.json, relationshipType.json; schema:type/ conceptMapping.json, ontologyConceptType.json, ontologyExpression.json, ontologyTextAnnotation.json
 
 ## NativeOntologyValidation.java
 - 이 파일을 씀 (1): service:ontology/ OntologyReleaseValidationService.java
@@ -83,8 +87,13 @@ RDF 그래프 서비스. 엔티티를 RDF 로 투영해 저장하고, SPARQL 실
 
 ## OntologyExpressionRdfWriter.java
 - 이 파일을 씀 (2): service:rdf/ OntologyPropertyRdfWriter.java, OntologyReleaseProjection.java
-- 이 파일이 씀 (2): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:rdf/ OwlEntityDeclarations.java
+- 이 파일이 씀 (3): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:rdf/ OwlEntityDeclarations.java, OwlSyntaxDocumentReader.java
 - 쓰는 스키마 (2): schema:entity/data/ ontologyAxiom.json; schema:type/ ontologyExpression.json
+
+## OntologyFunctionalAxioms.java
+- 이 파일을 씀 (2): service:rdf/ NativeOntologyRdfReader.java, OntologyReleaseProjection.java
+- 이 파일이 씀 (1): service:rdf/ OwlSyntaxDocumentReader.java
+- 쓰는 스키마 (1): schema:entity/data/ ontologyAxiom.json
 
 ## OntologyLoader.java
 - 이 파일을 씀 (1): service:rdf/ RdfRepository.java
@@ -96,23 +105,36 @@ RDF 그래프 서비스. 엔티티를 RDF 로 투영해 저장하고, SPARQL 실
 - 쓰는 스키마 (2): schema:entity/data/ ontologyProperty.json; schema:type/ ontologyExpression.json
 
 ## OntologyRdfVocabulary.java
-- 이 파일을 씀 (9): service:rdf/ GlossaryOntologyModelBuilder.java, NativeOntologyRdfReader.java, OntologyPropertyRdfWriter.java, OntologyReleaseExporter.java, OntologyReleaseProjection.java, OntologySkosProjection.java, RdfColumnTags.java, RdfSourceNormalizer.java, RelationshipTypeRdfWriter.java
+- 이 파일을 씀 (10): service:rdf/ GlossaryOntologyModelBuilder.java, NativeOntologyRdfReader.java, OntologyPropertyRdfWriter.java, OntologyReleaseExporter.java, OntologyReleaseProjection.java, OntologySkosProjection.java, OwlEntityDeclarations.java, RdfColumnTags.java, RdfSourceNormalizer.java, RelationshipTypeRdfWriter.java
 - 쓰는 스키마 (2): schema:entity/data/ relationshipType.json; schema:type/ conceptMapping.json
 
 ## OntologyReleaseExporter.java
 - 이 파일을 씀 (2): service:resources/ontology/ OntologyReleaseResource.java, OntologyResource.java
-- 이 파일이 씀 (13): service:exception/ BadRequestException.java; service:jdbi3/ OntologyReleaseRepository.java; service:ontology/ NativeOntologyCsvCodec.java, NativeOntologyDocument.java, OntologyReleaseReader.java; service:rdf/ BoundAssetLinks.java, OntologyExportFormat.java, OntologyRdfVocabulary.java, OntologyReleaseProjection.java, OntologySkosProjection.java, OwlEntityDeclarations.java, RdfGraphSerializer.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ OntologyDefinition.java
-- 쓰는 스키마 (7): schema:api/data/ ontologyReleaseExportOptions.json; schema:entity/data/ ontology.json, ontologyAxiom.json, ontologyConcept.json, ontologyProperty.json, ontologyRelease.json; schema:type/ ontologyReleaseMember.json
+- 이 파일이 씀 (16): service:exception/ BadRequestException.java; service:jdbi3/ OntologyReleaseRepository.java; service:ontology/ NativeOntologyCsvCodec.java, NativeOntologyDocument.java, OntologyReleaseReader.java; service:rdf/ BoundAssetLinks.java, OntologyExportFormat.java, OntologyRdfVocabulary.java, OntologyReleaseProjection.java, OntologyShaclWriter.java, OntologySkosProjection.java, OwlEntityDeclarations.java, RdfGraphSerializer.java, RdfSerializationFormat.java, UnsupportedRdfSerializationException.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ OntologyDefinition.java
+- 쓰는 스키마 (8): schema:api/data/ ontologyReleaseExportOptions.json; schema:entity/data/ ontology.json, ontologyAxiom.json, ontologyConcept.json, ontologyProperty.json, ontologyRelease.json, ontologyShape.json; schema:type/ ontologyReleaseMember.json
 
 ## OntologyReleaseProjection.java
 - 이 파일을 씀 (5): service:ontology/ OntologyDraftQuery.java, OntologyReleaseQuery.java; service:rdf/ NativeOntologyValidation.java, OntologyActiveGraph.java, OntologyReleaseExporter.java
-- 이 파일이 씀 (10): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:exception/ BadRequestException.java; service:ontology/ OntologyReleaseManifest.java, OntologyReleaseReader.java; service:rdf/ OntologyExpressionRdfWriter.java, OntologyPropertyRdfWriter.java, OntologyRdfVocabulary.java, OwlEntityDeclarations.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ OntologyDefinition.java, EntityInterface.java
-- 쓰는 스키마 (7): schema:entity/data/ ontology.json, ontologyAxiom.json, ontologyConcept.json, ontologyProperty.json, ontologyRelease.json; schema:type/ ontologyConceptType.json, ontologyReleaseMember.json
+- 이 파일이 씀 (12): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:exception/ BadRequestException.java; service:ontology/ OntologyReleaseManifest.java, OntologyReleaseReader.java; service:rdf/ OntologyExpressionRdfWriter.java, OntologyFunctionalAxioms.java, OntologyPropertyRdfWriter.java, OntologyRdfVocabulary.java, OntologyTextAnnotations.java, OwlEntityDeclarations.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ OntologyDefinition.java, EntityInterface.java
+- 쓰는 스키마 (8): schema:entity/data/ ontology.json, ontologyAxiom.json, ontologyConcept.json, ontologyProperty.json, ontologyRelease.json, ontologyShape.json; schema:type/ ontologyConceptType.json, ontologyReleaseMember.json
+
+## OntologyShaclReader.java
+- 이 파일을 씀 (1): service:resources/ontology/ OntologyShapeResource.java
+- 이 파일이 씀 (5): service:exception/ BadRequestException.java; service:rdf/ OntologyShaclVocabulary.java, RdfSerializationFormat.java, SafeRdfModelParser.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 쓰는 스키마 (4): schema:api/data/ ontologyShapeImportResult.json; schema:entity/data/ ontologyShape.json; schema:type/ ontologyExpression.json, ontologyShapeConstraint.json
+
+## OntologyShaclVocabulary.java
+- 이 파일을 씀 (2): service:rdf/ OntologyShaclReader.java, OntologyShaclWriter.java
+
+## OntologyShaclWriter.java
+- 이 파일을 씀 (1): service:rdf/ OntologyReleaseExporter.java
+- 이 파일이 씀 (2): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:rdf/ OntologyShaclVocabulary.java
+- 쓰는 스키마 (4): schema:entity/data/ ontology.json, ontologyShape.json; schema:type/ ontologyExpression.json, ontologyShapeConstraint.json
 
 ## OntologySkosProjection.java
 - 이 파일을 씀 (1): service:rdf/ OntologyReleaseExporter.java
 - 이 파일이 씀 (8): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:exception/ BadRequestException.java; service:ontology/ OntologyClassHierarchy.java, OntologyReleaseManifest.java, OntologyReleaseReader.java; service:rdf/ OntologyRdfVocabulary.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ OntologyDefinition.java, EntityInterface.java
-- 쓰는 스키마 (5): schema:entity/data/ ontology.json, ontologyAxiom.json, ontologyConcept.json, ontologyRelease.json; schema:type/ ontologyReleaseMember.json
+- 쓰는 스키마 (6): schema:entity/data/ ontology.json, ontologyAxiom.json, ontologyConcept.json, ontologyRelease.json; schema:type/ ontologyReleaseMember.json, ontologyTextAnnotation.json
 
 ## OntologySparqlQueryService.java
 - 이 파일을 씀 (4): service:ontology/ OntologyDraftQuery.java, OntologyReleaseQuery.java; service:rdf/ OntologySparqlWorker.java; service:resources/glossary/ GlossaryResource.java
@@ -131,14 +153,23 @@ RDF 그래프 서비스. 엔티티를 RDF 로 투영해 저장하고, SPARQL 실
 ## OntologyTermEntry.java
 - 이 파일을 씀 (1): service:rdf/ OntologyDocument.java
 
+## OntologyTextAnnotations.java
+- 이 파일을 씀 (2): service:rdf/ NativeOntologyRdfReader.java, OntologyReleaseProjection.java
+- 쓰는 스키마 (1): schema:type/ ontologyTextAnnotation.json
+
 ## OpenMetadataSavedSparqlQueryDocumentRepository.java
 - 이 파일을 씀 (1): service:rdf/ SavedSparqlQueryStore.java
 - 이 파일이 씀 (4): service:jdbi3/ DocumentRepository.java, EntityRepository.java; service:rdf/ SavedSparqlQueryDocumentRepository.java; service:security/ ImpersonationContext.java
 - 쓰는 스키마 (2): schema:entity/docStore/ document.json; schema:type/ include.json
 
 ## OwlEntityDeclarations.java
-- 이 파일을 씀 (14): service:jdbi3/ OntologyPropertyRepository.java; service:ontology/ NativeOntologyCsvReader.java, OntologyChangePreflight.java, OntologyClassHierarchy.java, OntologyStructureValidator.java, OwlProfileGuard.java; service:rdf/ GlossaryOntologyModelBuilder.java, NativeOntologyRdfImporter.java, NativeOntologyRdfReader.java, OntologyExpressionRdfWriter.java, OntologyPropertyRdfWriter.java, OntologyReleaseExporter.java, OntologyReleaseProjection.java, RelationshipTypeRdfWriter.java
-- 이 파일이 씀 (1): service:ontology/ OwlDatatypeSupport.java
+- 이 파일을 씀 (15): service:jdbi3/ OntologyPropertyRepository.java; service:ontology/ NativeOntologyCsvReader.java, OntologyChangePreflight.java, OntologyClassHierarchy.java, OntologyDraftPreflight.java, OntologyStructureValidator.java, OwlProfileGuard.java; service:rdf/ GlossaryOntologyModelBuilder.java, NativeOntologyRdfImporter.java, NativeOntologyRdfReader.java, OntologyExpressionRdfWriter.java, OntologyPropertyRdfWriter.java, OntologyReleaseExporter.java, OntologyReleaseProjection.java, RelationshipTypeRdfWriter.java
+- 이 파일이 씀 (2): service:ontology/ OwlDatatypeSupport.java; service:rdf/ OntologyRdfVocabulary.java
+
+## OwlSyntaxDocumentReader.java
+- 이 파일을 씀 (8): service:ontology/ NativeOntologyDocument.java, OntologyClassHierarchy.java, OntologyReferences.java, OwlProfileGuard.java; service:rdf/ NativeOntologyRdfImporter.java, NativeOntologyRdfReader.java, OntologyExpressionRdfWriter.java, OntologyFunctionalAxioms.java
+- 이 파일이 씀 (2): service:exception/ BadRequestException.java; service:rdf/ SafeRdfModelParser.java
+- 쓰는 스키마 (2): schema:api/data/ previewNativeOntologyImport.json; schema:entity/data/ ontologyAxiom.json
 
 ## RdfBackgroundScheduler.java
 - 이 파일을 씀 (7): service:/ OpenMetadataApplication.java; service:apps/bundles/rdf/ RdfIndexApp.java, RdfIndexRunRecovery.java; service:rdf/ RdfLiveWriter.java; service:rdf/inference/ InferenceRunLock.java; service:rdf/maintenance/ RdfStorageMaintenanceService.java; service:rdf/rebuild/ RdfLiveWritePause.java
@@ -180,7 +211,7 @@ RDF 그래프 서비스. 엔티티를 RDF 로 투영해 저장하고, SPARQL 실
 
 ## RdfGraphService.java
 - 이 파일을 씀 (2): service:ontology/ OntologyBindingGraphLinks.java; service:resources/rdf/ RdfResource.java
-- 이 파일이 씀 (5): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:rdf/ RdfEntityTypeValidator.java, RdfRepository.java, RdfSerializationFormat.java
+- 이 파일이 씀 (6): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:rdf/ RdfEntityTypeValidator.java, RdfRepository.java, RdfSerializationFormat.java; service:security/listaccess/ AccessScope.java
 
 ## RdfIndexingFields.java
 - 이 파일을 씀 (3): service:apps/bundles/rdf/ RdfReindexer.java; service:rdf/ RdfProjectionLoaders.java, RdfRepository.java
@@ -224,8 +255,8 @@ RDF 그래프 서비스. 엔티티를 RDF 로 투영해 저장하고, SPARQL 실
 - 쓰는 스키마 (4): schema:type/ entityLineage.json, entityReference.json, entityRelationship.json, include.json
 
 ## RdfProjectionStateResolver.java
-- 이 파일을 씀 (4): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ RdfMcpTool.java, SparqlQueryTool.java; service:apps/bundles/rdf/ RdfIndexApp.java; service:resources/rdf/ RdfResource.java
-- 이 파일이 씀 (5): service:/ Entity.java; service:jdbi3/ TimeSeriesDAOs.java; service:rdf/ RdfProjectionHealth.java; openmetadata-spec/src/main/java/org/openmetadata/schema/exception/ JsonParsingException.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일을 씀 (3): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ RdfMcpTool.java; service:apps/bundles/rdf/ RdfIndexApp.java; service:resources/rdf/ RdfResource.java
+- 이 파일이 씀 (7): service:/ Entity.java; service:jdbi3/ TimeSeriesDAOs.java; service:rdf/ KnowledgeGraphAccess.java, RdfProjectionHealth.java; service:security/listaccess/ AccessScope.java; openmetadata-spec/src/main/java/org/openmetadata/schema/exception/ JsonParsingException.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (4): schema:api/rdf/ rdfStatus.json; schema:entity/applications/ appExtension.json, appRunRecord.json; schema:system/ indexingError.json
 
 ## RdfQualityEvidence.java
@@ -243,8 +274,8 @@ RDF 그래프 서비스. 엔티티를 RDF 로 투영해 저장하고, SPARQL 실
 - 쓰는 스키마 (1): schema:type/ entityRelationship.json
 
 ## RdfRepository.java
-- 이 파일을 씀 (38): openmetadata-mcp/src/main/java/org/openmetadata/mcp/ McpServer.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ EntityNeighborhoodTool.java, FindByTagTool.java, OntologyDescribeTool.java, RdfMcpTool.java, ShaclValidateTool.java, SparqlQueryTool.java; service:apps/bundles/rdf/ RdfAutoTune.java, RdfBatchProcessor.java, RdfIndexApp.java, RdfInferenceApp.java, RdfInitialIndexRun.java; service:apps/bundles/rdf/sink/ RdfBulkSink.java; service:jdbi3/ PipelineRepository.java; service:ontology/ OntologyReleaseQuery.java; service:rdf/ GlossaryRdfImporter.java, OntologyLoader.java, RdfGraphService.java, RdfLineagePipelines.java, RdfLiveWrite.java, RdfSparqlService.java, RdfUpdater.java, RdfValidationService.java; service:rdf/agent/ AgentSparqlService.java; service:rdf/inference/ InferenceGraphStore.java, InferenceRuleService.java; service:rdf/insights/ CentralityComputation.java, CommunityComputation.java, LineagePathFinder.java, RdfInsightsService.java; service:rdf/maintenance/ RdfStorageMaintenanceService.java; service:rdf/semantic/ SemanticSearchEngine.java; service:rdf/storage/ JenaFusekiStorage.java, RdfEntityScope.java; service:resources/ontology/ OntologyReasoningResource.java, OntologyReleaseResource.java, OntologyResource.java; service:resources/rdf/ RdfResource.java
-- 이 파일이 씀 (46): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:apps/bundles/searchIndex/distributed/ ServerIdentityResolver.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ CollectionDAO.java, GlossaryTermRepository.java, ListFilter.java, EntityRepository.java; service:ontology/ RelationshipTypeResolver.java; service:rdf/ AssertedGraphTrackingRdfStorage.java, AssertedOnlyQueries.java, GlossaryOntologyExporter.java, OntologyActiveGraph.java, OntologyLoader.java, RdfColumnTags.java, RdfDatasetNames.java, RdfEntityLiveness.java, RdfEntityTypeValidator.java, RdfIndexingFields.java, RdfLineage.java, RdfLineagePipelines.java, RdfOwnedResources.java, RdfProjectionHealth.java, RdfProjectionLoaders.java, RdfQualityEvidence.java, RdfUtils.java, RdfWriteMode.java, UnsupportedRdfSerializationException.java; service:rdf/inference/ InferenceRuleRepository.java; service:rdf/rebuild/ RdfDatasetManager.java, RdfLiveWritePause.java, RdfRebuildStore.java, RdfWriteDelivery.java; service:rdf/storage/ CompactionResult.java, InferenceInvalidatingRdfStorage.java, RdfStorageFactory.java, RdfStorageInterface.java, RdfStorageMaintenanceException.java, StorageFacts.java; service:rdf/translator/ ConceptBindingLookup.java, JsonLdTranslator.java, LiveTagLookup.java, ReferenceScope.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/exception/ JsonParsingException.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일을 씀 (35): openmetadata-mcp/src/main/java/org/openmetadata/mcp/ McpServer.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ EntityNeighborhoodTool.java, FindByTagTool.java, OntologyDescribeTool.java, RdfMcpTool.java, ShaclValidateTool.java, SparqlQueryTool.java; service:apps/bundles/rdf/ RdfAutoTune.java, RdfBatchProcessor.java, RdfIndexApp.java, RdfInitialIndexRun.java; service:apps/bundles/rdf/sink/ RdfBulkSink.java; service:jdbi3/ PipelineRepository.java; service:ontology/ OntologyReleaseQuery.java; service:rdf/ GlossaryRdfImporter.java, OntologyLoader.java, RdfGraphService.java, RdfLineagePipelines.java, RdfLiveWrite.java, RdfSparqlService.java, RdfUpdater.java, RdfValidationService.java; service:rdf/agent/ AgentSparqlService.java; service:rdf/insights/ CentralityComputation.java, CommunityComputation.java, LineagePathFinder.java, RdfInsightsService.java; service:rdf/maintenance/ RdfStorageMaintenanceService.java; service:rdf/semantic/ SemanticSearchEngine.java; service:rdf/storage/ JenaFusekiStorage.java, RdfEntityScope.java; service:resources/ontology/ OntologyReasoningResource.java, OntologyReleaseResource.java, OntologyResource.java; service:resources/rdf/ RdfResource.java
+- 이 파일이 씀 (49): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:apps/bundles/searchIndex/distributed/ ServerIdentityResolver.java; service:exception/ EntityNotFoundException.java, EntityRelationshipNotFoundException.java; service:jdbi3/ CollectionDAO.java, GlossaryTermRepository.java, ListFilter.java, EntityRepository.java; service:ontology/ RelationshipTypeResolver.java; service:rdf/ AssertedGraphTrackingRdfStorage.java, AssertedOnlyQueries.java, GlossaryOntologyExporter.java, OntologyActiveGraph.java, OntologyLoader.java, RdfColumnTags.java, RdfDatasetNames.java, RdfEntityLiveness.java, RdfEntityTypeValidator.java, RdfIndexingFields.java, RdfLineage.java, RdfLineagePipelines.java, RdfOwnedResources.java, RdfProjectionHealth.java, RdfProjectionLoaders.java, RdfQualityEvidence.java, RdfUtils.java, RdfWriteMode.java, UnsupportedRdfSerializationException.java; service:rdf/inference/ InferenceRuleRepository.java; service:rdf/rebuild/ RdfDatasetManager.java, RdfLiveWritePause.java, RdfRebuildStore.java, RdfWriteDelivery.java; service:rdf/storage/ CompactionResult.java, InferenceInvalidatingRdfStorage.java, RdfStorageFactory.java, RdfStorageInterface.java, RdfStorageMaintenanceException.java, RdfStorageUnsupportedException.java, StorageFacts.java; service:rdf/translator/ ConceptBindingLookup.java, JsonLdTranslator.java, LiveTagLookup.java, ReferenceScope.java; service:security/listaccess/ AccessScope.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/exception/ JsonParsingException.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (10): schema:api/configuration/ rdfConfiguration.json; schema:api/rdf/ entityGraph.json; schema:entity/data/ glossary.json, glossaryTerm.json, relationshipType.json; schema:type/ entityLineage.json, entityReference.json, entityRelationship.json, include.json, tagLabel.json
 
 ## RdfRestorePlanner.java
@@ -257,7 +288,7 @@ RDF 그래프 서비스. 엔티티를 RDF 로 투영해 저장하고, SPARQL 실
 - 쓰는 스키마 (4): schema:entity/data/ glossaryTerm.json; schema:type/ entityReference.json, include.json, termRelation.json
 
 ## RdfSerializationFormat.java
-- 이 파일을 씀 (16): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ OntologyDescribeTool.java; service:ontology/ OntologyPackInstallations.java, OntologyPackModels.java; service:rdf/ GlossaryOntologyExporter.java, NativeOntologyRdfImporter.java, OntologyDocument.java, OntologyExportFormat.java, OntologySparqlQueryService.java, RdfGraphSerializer.java, RdfGraphService.java, RdfValidationService.java, SafeRdfModelParser.java, UnsupportedRdfSerializationException.java; service:rdf/storage/ JenaFusekiStorage.java; service:resources/glossary/ GlossaryResource.java; service:resources/rdf/ LodResource.java
+- 이 파일을 씀 (18): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ OntologyDescribeTool.java; service:ontology/ OntologyPackInstallations.java, OntologyPackModels.java; service:rdf/ GlossaryOntologyExporter.java, NativeOntologyRdfImporter.java, OntologyDocument.java, OntologyExportFormat.java, OntologyReleaseExporter.java, OntologyShaclReader.java, OntologySparqlQueryService.java, RdfGraphSerializer.java, RdfGraphService.java, RdfValidationService.java, SafeRdfModelParser.java, UnsupportedRdfSerializationException.java; service:rdf/storage/ JenaFusekiStorage.java; service:resources/glossary/ GlossaryResource.java; service:resources/rdf/ LodResource.java
 - 이 파일이 씀 (1): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java
 
 ## RdfShaclReportMapper.java
@@ -278,13 +309,13 @@ RDF 그래프 서비스. 엔티티를 RDF 로 투영해 저장하고, SPARQL 실
 
 ## RdfSparqlService.java
 - 이 파일을 씀 (3): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ SparqlQueryTool.java; service:rdf/agent/ AgentSparqlService.java; service:resources/rdf/ RdfResource.java
-- 이 파일이 씀 (5): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:rdf/ RdfRepository.java, RdfUpdater.java, SparqlQueryLimits.java; service:rdf/federation/ SparqlFederationGuard.java
+- 이 파일이 씀 (6): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:rdf/ RdfRepository.java, RdfUpdater.java, SparqlQueryLimits.java; service:rdf/federation/ SparqlFederationGuard.java; service:security/listaccess/ AccessScope.java
 
 ## RdfTagUpdater.java
 - 이 파일을 씀 (1): service:jdbi3/ EntityRepository.java
 
 ## RdfUpdater.java
-- 이 파일을 씀 (18): service:/ OpenMetadataApplication.java; service:apps/bundles/rdf/ RdfIndexApp.java; service:jdbi3/ EntityProfileRepository.java, EntityRepository.java, GlossaryTermRepository.java, LineageRepository.java, MetricGroupRepository.java, OntologyConceptRepository.java, OntologyWorkingState.java, PipelineRepository.java, TableRepository.java, TestCaseRepository.java, TestCaseResolutionStatusRepository.java; service:ontology/ OntologyConceptBindingService.java; service:rdf/ RdfLiveWrite.java, RdfProjectionLoaders.java, RdfSparqlService.java; service:resources/ontology/ OntologyResource.java
+- 이 파일을 씀 (19): service:/ OpenMetadataApplication.java; service:apps/bundles/rdf/ RdfIndexApp.java; service:jdbi3/ EntityProfileRepository.java, EntityRepository.java, GlossaryTermPropertyPurge.java, GlossaryTermRepository.java, LineageRepository.java, MetricGroupRepository.java, OntologyConceptRepository.java, OntologyWorkingState.java, PipelineRepository.java, TableRepository.java, TestCaseRepository.java, TestCaseResolutionStatusRepository.java; service:ontology/ OntologyConceptBindingService.java; service:rdf/ RdfLiveWrite.java, RdfProjectionLoaders.java, RdfSparqlService.java; service:resources/ontology/ OntologyResource.java
 - 이 파일이 씀 (19): service:/ Entity.java; service:apps/bundles/searchIndex/distributed/ ServerIdentityResolver.java; service:config/ AsyncOperationsConfiguration.java; service:jdbi3/ CollectionDAO.java; service:rdf/ RdfEntityLiveness.java, RdfExcludedEntities.java, RdfLiveWrite.java, RdfLiveWriteStore.java, RdfLiveWriter.java, RdfProjectionHealth.java, RdfRepository.java, RdfRestorePlanner.java, RdfRestoreSources.java; service:rdf/maintenance/ RdfStorageMaintenanceService.java; service:rdf/rebuild/ RdfWriteDelivery.java; service:util/ AsyncService.java, PostCommitActionQueue.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (3): schema:api/configuration/ rdfConfiguration.json; schema:type/ entityReference.json, entityRelationship.json
 
@@ -294,7 +325,7 @@ RDF 그래프 서비스. 엔티티를 RDF 로 투영해 저장하고, SPARQL 실
 
 ## RdfValidationService.java
 - 이 파일을 씀 (2): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ ShaclValidateTool.java; service:resources/rdf/ RdfResource.java
-- 이 파일이 씀 (7): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:rdf/ RdfGraphSerializer.java, RdfIriValidator.java, RdfRepository.java, RdfSerializationFormat.java, RdfShaclValidator.java, SparqlQueryLimits.java
+- 이 파일이 씀 (8): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:rdf/ RdfGraphSerializer.java, RdfIriValidator.java, RdfRepository.java, RdfSerializationFormat.java, RdfShaclValidator.java, SparqlQueryLimits.java; service:security/listaccess/ AccessScope.java
 
 ## RdfWriteMode.java
 - 이 파일을 씀 (9): service:apps/bundles/rdf/ RdfIndexingRunContext.java; service:rdf/ AssertedGraphTrackingRdfStorage.java, RdfRepository.java; service:rdf/rebuild/ RdfMutation.java, RebuildingRdfStorage.java; service:rdf/storage/ ForwardingRdfStorage.java, InferenceInvalidatingRdfStorage.java, JenaFusekiStorage.java, RdfStorageInterface.java
@@ -309,7 +340,7 @@ RDF 그래프 서비스. 엔티티를 RDF 로 투영해 저장하고, SPARQL 실
 - 이 파일이 씀 (1): service:exception/ BadRequestException.java
 
 ## SafeRdfModelParser.java
-- 이 파일을 씀 (3): service:ontology/ NativeOntologyCsvReader.java, OntologyPackModels.java; service:rdf/ NativeOntologyRdfImporter.java
+- 이 파일을 씀 (5): service:ontology/ NativeOntologyCsvReader.java, OntologyPackModels.java; service:rdf/ NativeOntologyRdfImporter.java, OntologyShaclReader.java, OwlSyntaxDocumentReader.java
 - 이 파일이 씀 (3): service:exception/ BadRequestException.java; service:rdf/ RdfSerializationFormat.java, SafeJsonLdModelParser.java
 
 ## SavedSparqlQueryDocumentCodec.java
@@ -346,5 +377,5 @@ RDF 그래프 서비스. 엔티티를 RDF 로 투영해 저장하고, SPARQL 실
 - 이 파일을 씀 (1): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ SparqlResultSet.java
 
 ## UnsupportedRdfSerializationException.java
-- 이 파일을 씀 (4): service:rdf/ OntologySparqlWorker.java, RdfGraphSerializer.java, RdfRepository.java; service:rdf/storage/ JenaFusekiStorage.java
+- 이 파일을 씀 (5): service:rdf/ OntologyReleaseExporter.java, OntologySparqlWorker.java, RdfGraphSerializer.java, RdfRepository.java; service:rdf/storage/ JenaFusekiStorage.java
 - 이 파일이 씀 (1): service:rdf/ RdfSerializationFormat.java

@@ -64,7 +64,7 @@
 
 ## RolesRow.tsx
 - 이 파일을 씀 (1): ui:components/discovery/personal-space/Profile/tabs/permissions/ MembershipSection.tsx
-- 이 파일이 씀 (9): ui-core:/ index.ts; ui:components/discovery/personal-space/Profile/components/ ChipBadgeList.tsx, InlineEditCard.tsx; ui:constants/ constants.ts; ui:hooks/ authHooks.ts; ui:hooks/discovery/personal-space/ useUserProfile.ts; ui:rest/ rolesAPIV1.ts; ui:utils/ EntityNameUtils.ts, ToastUtils.ts
+- 이 파일이 씀 (10): ui-core:/ index.ts; ui:components/discovery/personal-space/Profile/components/ ChipBadgeList.tsx, InlineEditCard.tsx; ui:constants/ constants.ts; ui:hooks/ authHooks.ts; ui:hooks/discovery/personal-space/ useUserProfile.ts; ui:rest/ rolesAPIV1.ts; ui:utils/ EntityNameUtils.ts, ToastUtils.ts, UserRoleUtils.ts
 - 쓰는 스키마 (2): schema:entity/teams/ role.json, user.json
 
 ## RowSkeleton.tsx

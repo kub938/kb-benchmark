@@ -25,6 +25,7 @@
 ## ui:components/ContextCenter/ArticlesListToolbar
 컨텍스트 센터 문서(Articles) 목록 상단 툴바 ArticlesListToolbar.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ArticlesListToolbar.tsx); 이름은 그대로
 - 이어진 모듈: ui-core:icons, ui-core:components/base/box, ui-core:components/base/buttons, ui-core:components/base/dropdown
 
 ## ui:components/ContextCenter/ContextCenterHeader
@@ -76,10 +77,9 @@
 - 이어진 모듈: schema:entity/data, ui:components/ContextCenter/DocumentsView, ui-core:components/base/badges, ui-core:components/base/tooltip
 
 ## ui:components/ContextCenter/DocumentsView
-Context Center 의 문서 보기 화면. DocumentsView, DocumentFolderView 가 폴더별 파일 목록을 보여 주고 DocumentPreviewPanel 이 선택한 문서를 미리 본다.
-- 파일 4개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(DocumentFolderView.component.tsx, DocumentPreviewPanel.component.tsx, DocumentsView.component.tsx, DocumentsView.interface.ts); 이름은 그대로
-- 이어진 모듈: ui-core:icons, ui:utils, schema:entity/data, ui-core:components/base/buttons
+UI Context Center 문서 보기. DocumentsView 가 파일 목록과 공유 설정을, DocumentFolderView 가 폴더를, DocumentPreviewPanel 과 DocumentGovernanceCard 가 미리보기와 거버넌스 정보를 보여 준다.
+- 파일 5개
+- 이어진 모듈: ui-core:icons, ui:utils, schema:entity/data, ui-core:components/foundations
 
 ## ui:components/ContextCenter/DocumentsView/FilePreviewModal
 Context Center 문서 보기의 파일 미리보기 모달. FilePreviewModal과 FilePreviewModalProps 타입을 둔다.
@@ -162,17 +162,11 @@ Context Center 에 문서를 올리는 UploadDocumentModal. QueuedFile 대기열
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(KnowledgeCard.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui-core:components/application/tag, ui-core:components/foundations, ui-core:icons
 
-## ui:components/KnowledgeCenter/KnowledgeCenterWidget
-지식 센터를 홈 등에서 위젯으로 보여주는 KnowledgeCenterWidget 컴포넌트.
-- 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(KnowledgeCenterWidget.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui-core:icons, ui:enums, ui-core:components/base/box
-
 ## ui:components/KnowledgeCenter/KnowledgePageDetailComponent
 지식 센터 페이지 상세 화면 KnowledgePageDetailComponent 와 로딩용 KnowledgePageDetailSkeleton 컴포넌트.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(KnowledgePageDetailComponent.tsx, KnowledgePageDetailSkeleton.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:constants, ui-core:components/base/skeleton, ui-core:icons
+- 이어진 모듈: ui:utils, ui:constants, ui:hooks, ui-core:components/base/skeleton
 
 ## ui:components/KnowledgeCenter/KnowledgePageDetailRightPanel
 지식 센터 페이지 상세 화면의 오른쪽 패널 KnowledgePageDetailRightPanel 컴포넌트.
@@ -205,9 +199,9 @@ Context Center 에 문서를 올리는 UploadDocumentModal. QueuedFile 대기열
 - 이어진 모듈: ui:utils, schema:type, ui-core:components/application/owner, ui-core:components/base/box
 
 ## ui:components/KnowledgeCenter/KnowledgePages
-Knowledge Center 의 문서 목록 화면 KnowledgePages. canLinkArticlesToEntity 가 엔티티에 문서를 연결할 권한(엔티티 수정과 문서 EditAll)을 판단한다.
-- 파일 2개
-- 이어진 모듈: ui:utils, ui-core:icons, ui:context/PermissionProvider, ui:enums
+Context Center 의 KnowledgePages 화면. ContextLinkPicker 로 문서·아티클을 자산에 연결하고 getLinkChanges, canLinkContextToEntity 로 연결 변경과 권한을 판단한다.
+- 파일 6개
+- 이어진 모듈: ui:utils, ui-core:icons, ui:enums, ui-core:components/application/tree-select
 
 ## ui:components/KnowledgeCenter/KnowledgePagesHierarchy
 지식 센터 페이지의 상하위 계층을 트리로 보여주는 KnowledgePagesHierarchy 컴포넌트.
@@ -269,6 +263,7 @@ Context Center 의 메모리 충돌 검토 목록 MemoryConflictReviews. 열린 
 ## ui:components/discovery/context-center/MemoryExtractionMenuItem
 컨텍스트 센터 문서 메뉴에서 메모리 추출·재시도를 실행하는 MemoryExtractionMenuItem.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(MemoryExtractionMenuItem.tsx); 이름은 그대로
 - 이어진 모듈: ui-core:icons, ui-core:components/base/dropdown, ui:components/ContextCenter/DocumentsView, ui:constants
 
 ## ui:components/discovery/context-center/MemoryStatusActions

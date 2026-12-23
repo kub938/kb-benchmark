@@ -17,7 +17,7 @@ SDK 의 Bulk, Lineage, Search 유창한 API 와 BulkAPI, LineageAPI, SearchAPI �
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/client
 SDK 클라이언트. OpenMetadataClient 가 엔티티별 서비스(tables, dashboards, pipelines 등)를 제공하고 OpenMetadata 가 전역 클라이언트를 초기화한다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(OpenMetadataClient.java); 새 이름: relationshipTypes, ontologyAxioms, ontologies, ontologyReleases, ontologyConcepts, ontologyProperties, ontologyAi, ontologyBulk, ontologyChangeSets, ontologyEditLocks, ontologyImpacts, inferenceRules 외 4개; 없어진 이름: feed
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(OpenMetadataClient.java); 새 이름: relationshipTypes, ontologyAxioms, ontologyShapes, ontologies, ontologyReleases, ontologyConcepts, ontologyProperties, ontologyAi, ontologyBulk, ontologyChangeSets, ontologyDeclinedDefinitions, ontologyEditLocks 외 5개; 없어진 이름: feed
 - 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent, openmetadata-sdk/src/main/java/org/openmetadata/sdk/entities, openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/builders, openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/collections
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/config
@@ -29,6 +29,7 @@ SDK 설정 OpenMetadataConfig. baseUrl, accessToken, 헤더, 연결과 읽기와
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/entities
 SDK 의 엔티티별 정적 래퍼. Table, Dashboard, Pipeline, User 등이 create, retrieve, update, patch, delete, list 를 REST 클라이언트로 호출한다.
 - 파일 37개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 12개 바뀜(Container.java, Dashboard.java, Database.java, DatabaseSchema.java, MlModel.java, Pipeline.java 외 6개); 이름은 그대로
 - 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/models, openmetadata-sdk/src/main/java/org/openmetadata/sdk/services, schema:api/data
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/examples
@@ -43,12 +44,12 @@ SDK 의 OpenMetadataException. 상태 코드(getStatusCode)와 오류 코드(get
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions
 SDK 예외 계층. ApiException, AuthenticationException, ConflictException(409), ForbiddenException(403), InvalidRequestException, RateLimitException 을 둔다.
 - 파일 7개
-- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/entities, openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/services, openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/ontology, openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/dataassets
+- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/entities, openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/ontology, openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/services, openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/dataassets
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent
 SDK 의 엔티티별 유창한 API. Tables, Databases, Glossaries, Domains, DataContracts, Pages, Apps 등이 create, find, list, update, delete 와 CSV 내보내기를 제공한다.
 - 파일 55개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 7개 바뀜(AIApplications.java, Dashboards.java, GlossaryRelationTypes.java, GlossaryTerms.java, Pipelines.java, Tables.java 외 1개); 새 이름: usageDetailed, createMany, deleteByName, createMany; 없어진 이름: FluentTable, getTable, withOwners, withDomains, withDataProducts, save
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 13개 바뀜(AIApplications.java, CustomProperties.java, DashboardServices.java, Dashboards.java, GlossaryRelationTypes.java, GlossaryTerms.java 외 7개); 새 이름: entityId, usageDetailed, createMany, deleteByName, createMany; 없어진 이름: FluentTable, getTable, withOwners, withDomains, withDataProducts, save
 - 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/models, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/services, schema:type
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/builders
@@ -141,7 +142,7 @@ SDK 의 Context Center 메모리 엔티티용 ContextMemoryService. getEntityCla
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/dataassets
 SDK 의 데이터 자산 서비스. TableService, PipelineService, DashboardService, TopicService, MetricService, QueryService 등이 자산별 REST 호출을 맡는다.
 - 파일 11개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(DashboardDataModelService.java, PipelineService.java); 새 이름: upsert, encodeFqn; 없어진 이름: getResultListType
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(DashboardDataModelService.java, PipelineService.java, TableService.java); 새 이름: upsert, encodeFqn; 없어진 이름: getResultListType
 - 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/network, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/services, schema:api/data
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/databases
@@ -223,9 +224,8 @@ SDK의 LineageAPI. 리니지 조회, 추가, 삭제, 내보내기와 이름·엔
 - 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/network, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions, openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/ontology
-SDK 의 온톨로지 REST 클라이언트. OntologyService, OntologyChangeSetService, OntologyBulkService, OntologyPackService, InferenceRuleService, RelationshipTypeService 등을 제공한다.
-- 파일 15개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(OntologyBulkService.java, OntologyService.java); 새 이름: validateWorking
+Java SDK 의 온톨로지 서비스 클라이언트. OntologyService, OntologyChangeSetService, OntologyBulkService, OntologyPackService, OntologyAiService 등이 온톨로지 REST API 를 호출한다.
+- 파일 16개
 - 이어진 모듈: schema:api/data, openmetadata-sdk/src/main/java/org/openmetadata/sdk/network, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/policies

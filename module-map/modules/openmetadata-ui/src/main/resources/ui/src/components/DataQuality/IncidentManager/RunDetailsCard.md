@@ -13,6 +13,6 @@
 - 쓰는 스키마 (2): schema:entity/data/ table.json; schema:tests/ testCase.json
 
 ## RunDetailsCard.utils.ts
-- 이 파일을 씀 (2): ui:components/DataQuality/IncidentManager/IncidentManagerPageHeader/ TestCaseLastRunBanner.utils.ts; ui:components/DataQuality/IncidentManager/RunDetailsCard/ RunDetailsCard.tsx
+- 이 파일을 씀 (3): ui:components/DataQuality/IncidentManager/IncidentManagerPageHeader/ TestCaseLastRunBanner.utils.ts; ui:components/DataQuality/IncidentManager/RunDetailsCard/ RunDetailsCard.tsx; ui:utils/entity/hover-card/ qualityHoverCard.configs.ts
 - 이 파일이 씀 (3): ui:components/Database/Profiler/TestSummary/ TestSummary.constants.ts, TestSummary.utils.ts; ui:utils/DataQuality/ TestSummaryGraphUtils.ts
 - 쓰는 스키마 (1): schema:tests/ testCase.json

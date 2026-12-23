@@ -20,7 +20,7 @@ Micrometer 기반 메트릭과 모니터링. MicrometerBundle, JdbiMetricsPlugin
 - 이 파일이 씀 (1): service:monitoring/ OpenMetadataMetrics.java
 
 ## JettyMetrics.java
-- 이 파일을 씀 (2): service:monitoring/ JettyMetricsIntegration.java, RequestMetricsFilter.java
+- 이 파일을 씀 (3): service:monitoring/ JettyMetricsIntegration.java, RequestMetricsFilter.java; service:resources/system/ DiagnosticsResource.java
 
 ## JettyMetricsIntegration.java
 - 이 파일을 씀 (1): service:/ OpenMetadataApplication.java
@@ -49,7 +49,7 @@ Micrometer 기반 메트릭과 모니터링. MicrometerBundle, JdbiMetricsPlugin
 - 이 파일이 씀 (11): service:/ OpenMetadataApplicationConfig.java; service:apps/bundles/searchIndex/ ReindexingMetrics.java; service:monitoring/ EventMonitorConfiguration.java, IngestionProgressTracker.java, LatencyPhaseFilter.java, MetricsRequestFilter.java, OntologyMetrics.java, OpenMetadataMetrics.java, RequestLatencyContext.java, StreamableLogsMetrics.java, UserMetricsServlet.java
 
 ## OntologyMetrics.java
-- 이 파일을 씀 (12): service:apps/bundles/rdf/ RdfIndexApp.java; service:monitoring/ MicrometerBundle.java; service:ontology/ OntologyAiService.java, OntologyEditLeasePolicy.java, OntologyPackInstaller.java; service:rdf/ GlossaryRdfImporter.java, OntologySparqlQueryValidator.java, RdfLiveWriteStore.java, RdfLiveWriter.java; service:rdf/inference/ InferenceMaterializer.java; service:rdf/maintenance/ RdfStorageMaintenanceService.java; service:rdf/storage/ JenaFusekiStorage.java
+- 이 파일을 씀 (11): service:apps/bundles/rdf/ RdfIndexApp.java; service:monitoring/ MicrometerBundle.java; service:ontology/ OntologyAiService.java, OntologyEditLeasePolicy.java, OntologyPackInstaller.java; service:rdf/ GlossaryRdfImporter.java, OntologySparqlQueryValidator.java, RdfLiveWriteStore.java, RdfLiveWriter.java; service:rdf/maintenance/ RdfStorageMaintenanceService.java; service:rdf/storage/ JenaFusekiStorage.java
 
 ## OpenMetadataMetrics.java
 - 이 파일을 씀 (3): service:monitoring/ JdbiMetricsPlugin.java, MetricsRequestFilter.java, MicrometerBundle.java

@@ -1,6 +1,6 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/config
 
-서버 설정 클래스와 보안 헤더. AlertingConfiguration, CacheConfiguration, S3Configuration 등 설정 모델과 OMWebBundle, ReferrerPolicyHeaderFactory 가 HTTP 헤더를 설정한다.
+서버 설정 클래스 모음. AlertingConfiguration, BulkOperationConfiguration, CacheConfiguration, S3Configuration, AzureConfiguration 과 웹 보안 헤더 설정 OMWebBundle 이 있다.
 
 ## AlertingConfiguration.java
 - 이 파일을 씀 (2): service:/ OpenMetadataApplicationConfig.java; service:events/consumer/ AlertingSettings.java
@@ -11,11 +11,14 @@
 ## AzureConfiguration.java
 - 이 파일을 씀 (2): service:attachments/ AzureAssetService.java; service:config/ ObjectStorageConfiguration.java
 
+## BackgroundJobLimitsConfiguration.java
+- 이 파일을 씀 (2): service:/ OpenMetadataApplicationConfig.java; service:csv/ CsvAsyncJobManager.java
+
 ## BulkOperationConfiguration.java
 - 이 파일을 씀 (2): service:/ OpenMetadataApplicationConfig.java; service:jdbi3/ BulkExecutor.java
 
 ## CacheConfiguration.java
-- 이 파일을 씀 (4): service:/ OpenMetadataApplication.java, OpenMetadataApplicationConfig.java; service:jdbi3/ EntityRepository.java; service:search/opensearch/ OpenSearchSearchManager.java
+- 이 파일을 씀 (4): service:/ OpenMetadataApplication.java, OpenMetadataApplicationConfig.java; service:jdbi3/ EntityRepository.java; service:security/listaccess/ PolicyPushdownCache.java
 
 ## OMWebBundle.java
 - 이 파일을 씀 (1): service:/ OpenMetadataApplication.java
