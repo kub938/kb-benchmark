@@ -17,4 +17,4 @@ ML 모델 REST API. MlModelResource 가 MlModel 의 목록·조회·일괄 생�
 ## service:resources/services/mlmodel
 ML 모델 서비스(MlModelService)를 조회·생성·수정·삭제하는 REST API. MlModelServiceResource 가 연결 테스트 결과와 팔로워를 다루고 MlModelServiceMapper 가 요청을 엔티티로 바꾼다.
 - 파일 2개
-- 이어진 모듈: schema:entity/services, schema:type, service:jdbi3, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
+- 이어진 모듈: schema:entity/services, schema:type, service:jdbi3, service:resources

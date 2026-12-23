@@ -4,7 +4,7 @@
 
 ## CustomPropertiesStep.java
 - 이 파일을 씀 (1): service:apps/bundles/insights/workflows/dataAssets/processors/ DataInsightsEntityEnricherProcessor.java
-- 이 파일이 씀 (3): service:apps/bundles/insights/workflows/dataAssets/processors/enricher/ EnrichmentStep.java, EnrichmentTarget.java; service:search/ SearchIndexUtils.java
+- 이 파일이 씀 (4): service:apps/bundles/insights/workflows/dataAssets/processors/enricher/ EnrichmentStep.java, EnrichmentTarget.java, EnrichmentContext.java; service:search/ SearchIndexUtils.java
 
 ## DescriptionSourcesStep.java
 - 이 파일을 씀 (1): service:apps/bundles/insights/workflows/dataAssets/processors/ DataInsightsEntityEnricherProcessor.java
@@ -16,26 +16,26 @@
 
 ## EntityStatusStep.java
 - 이 파일을 씀 (1): service:apps/bundles/insights/workflows/dataAssets/processors/ DataInsightsEntityEnricherProcessor.java
-- 이 파일이 씀 (2): service:apps/bundles/insights/workflows/dataAssets/processors/enricher/ EnrichmentStep.java, EnrichmentTarget.java
+- 이 파일이 씀 (3): service:apps/bundles/insights/workflows/dataAssets/processors/enricher/ EnrichmentStep.java, EnrichmentTarget.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java
 - 쓰는 스키마 (1): schema:type/ status.json
 
 ## IdentityProjectionStep.java
 - 이 파일을 씀 (1): service:apps/bundles/insights/workflows/dataAssets/processors/ DataInsightsEntityEnricherProcessor.java
-- 이 파일이 씀 (3): service:apps/bundles/insights/workflows/dataAssets/processors/enricher/ EnrichmentStep.java, EnrichmentTarget.java; service:workflows/searchIndex/ ReindexingUtil.java
+- 이 파일이 씀 (4): service:apps/bundles/insights/workflows/dataAssets/processors/enricher/ EnrichmentStep.java, EnrichmentTarget.java, EnrichmentContext.java; service:workflows/searchIndex/ ReindexingUtil.java
 
 ## OwnerNameStep.java
 - 이 파일을 씀 (1): service:apps/bundles/insights/workflows/dataAssets/processors/ DataInsightsEntityEnricherProcessor.java
-- 이 파일이 씀 (3): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:apps/bundles/insights/workflows/dataAssets/processors/enricher/ EnrichmentStep.java, EnrichmentTarget.java
+- 이 파일이 씀 (4): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:apps/bundles/insights/workflows/dataAssets/processors/enricher/ EnrichmentStep.java, EnrichmentTarget.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java
 - 쓰는 스키마 (1): schema:type/ entityReference.json
 
 ## OwnerTeamStep.java
 - 이 파일을 씀 (1): service:apps/bundles/insights/workflows/dataAssets/processors/ DataInsightsEntityEnricherProcessor.java
-- 이 파일이 씀 (3): service:apps/bundles/insights/workflows/dataAssets/processors/enricher/ EnrichmentStep.java, EnrichmentTarget.java, OwnerResolver.java
+- 이 파일이 씀 (4): service:apps/bundles/insights/workflows/dataAssets/processors/enricher/ EnrichmentStep.java, EnrichmentTarget.java, OwnerResolver.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java
 - 쓰는 스키마 (1): schema:type/ entityReference.json
 
 ## TagAndTierSourcesStep.java
 - 이 파일을 씀 (1): service:apps/bundles/insights/workflows/dataAssets/processors/ DataInsightsEntityEnricherProcessor.java
-- 이 파일이 씀 (5): service:/ Entity.java; service:apps/bundles/insights/workflows/dataAssets/processors/enricher/ EnrichmentStep.java, EnrichmentTarget.java; service:search/ ParseTags.java, SearchIndexUtils.java
+- 이 파일이 씀 (6): service:/ Entity.java; service:apps/bundles/insights/workflows/dataAssets/processors/enricher/ EnrichmentStep.java, EnrichmentTarget.java, EnrichmentContext.java; service:search/ ParseTags.java, SearchIndexUtils.java
 - 쓰는 스키마 (1): schema:type/ tagLabel.json
 
 ## TierStep.java

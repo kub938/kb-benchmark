@@ -3,12 +3,12 @@
 엔티티 보강 파이프라인. EnrichmentPipeline 이 단계를 실행하고 VersionResolver 가 버전 구간을, SnapshotMaterializer 가 일별 스냅샷을 만든다.
 
 ## EnrichmentContext.java
-- 이 파일을 씀 (3): service:apps/bundles/insights/workflows/dataAssets/processors/ DataInsightsEntityEnricherProcessor.java; service:apps/bundles/insights/workflows/dataAssets/processors/enricher/ EnrichmentTarget.java, VersionResolver.java
+- 이 파일을 씀 (6): service:apps/bundles/insights/workflows/dataAssets/processors/ DataInsightsEntityEnricherProcessor.java; service:apps/bundles/insights/workflows/dataAssets/processors/enricher/ EnrichmentTarget.java, VersionResolver.java; service:apps/bundles/insights/workflows/dataAssets/processors/enricher/steps/ CustomPropertiesStep.java, IdentityProjectionStep.java, TagAndTierSourcesStep.java
 - 이 파일이 씀 (3): service:apps/bundles/insights/utils/ TimestampUtils.java; service:apps/bundles/insights/workflows/dataAssets/ DataAssetsWorkflow.java; service:workflows/searchIndex/ ReindexingUtil.java
 
 ## EnrichmentPipeline.java
 - 이 파일을 씀 (1): service:apps/bundles/insights/workflows/dataAssets/processors/ DataInsightsEntityEnricherProcessor.java
-- 이 파일이 씀 (3): service:apps/bundles/insights/workflows/dataAssets/processors/enricher/ EnrichmentStep.java, EnrichmentTarget.java, StepFailure.java
+- 이 파일이 씀 (4): service:apps/bundles/insights/workflows/dataAssets/processors/enricher/ EnrichmentStep.java, EnrichmentTarget.java, StepFailure.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java
 - 쓰는 스키마 (1): schema:system/ eventPublisherJob.json
 
 ## EnrichmentStep.java

@@ -27,17 +27,17 @@ TestConnectionDefinitionResource 가 연결 테스트 정의 REST API 를 제공
 ## service:resources/services/dashboard
 대시보드 서비스 REST API. DashboardServiceResource 가 서비스의 목록·조회·생성·수정·삭제·팔로워와 테스트 연결 결과 추가를 처리하고 Mapper 가 변환한다.
 - 파일 2개
-- 이어진 모듈: schema:entity/services, schema:type, service:jdbi3, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
+- 이어진 모듈: schema:entity/services, schema:type, service:jdbi3, service:resources
 
 ## service:resources/services/database
 데이터베이스 서비스 REST API. DatabaseServiceResource 가 서비스의 목록·조회·생성·수정·삭제·팔로워와 테스트 연결 결과 추가를 처리하고 Mapper 가 변환한다.
 - 파일 2개
-- 이어진 모듈: schema:type, schema:entity/services, service:jdbi3, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
+- 이어진 모듈: schema:type, schema:entity/services, service:jdbi3, service:resources
 
 ## service:resources/services/drive
 드라이브 서비스 REST API. DriveServiceResource 가 서비스의 목록·조회·생성·수정·복원·버전 조회와 테스트 연결 결과 추가를 처리하고 Mapper 가 변환한다.
 - 파일 2개
-- 이어진 모듈: schema:type, schema:entity/services, service:jdbi3, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
+- 이어진 모듈: schema:type, schema:entity/services, service:jdbi3, service:resources
 
 ## service:resources/services/ingestionpipelines
 수집 파이프라인 REST API. IngestionPipelineResource 가 파이프라인 생성·목록·실행 상태를 처리하고 AgentTypeResolver 가 agentType 필터를 pipelineType 으로 바꾼다.
@@ -47,17 +47,17 @@ TestConnectionDefinitionResource 가 연결 테스트 정의 REST API 를 제공
 ## service:resources/services/llm
 LLM 서비스 REST API. LLMServiceResource 가 서비스의 목록·조회·생성·수정·삭제·팔로워와 테스트 연결 결과 추가를 처리하고 LLMServiceMapper 가 변환한다.
 - 파일 2개
-- 이어진 모듈: schema:entity/services, schema:type, service:jdbi3, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
+- 이어진 모듈: schema:entity/services, schema:type, service:jdbi3, service:resources
 
 ## service:resources/services/mcp
 MCP 서비스 REST API. McpServiceResource 가 서비스의 목록·조회·생성·수정·삭제·팔로워와 테스트 연결 결과 추가를 처리하고 McpServiceMapper 가 변환한다.
 - 파일 2개
-- 이어진 모듈: schema:entity/services, schema:type, service:jdbi3, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
+- 이어진 모듈: schema:entity/services, schema:type, service:jdbi3, service:resources
 
 ## service:resources/services/messaging
 메시징 서비스 REST API. MessagingServiceResource 가 서비스의 목록·조회·생성·수정·삭제·팔로워와 테스트 연결 결과 추가를 처리하고 Mapper 가 변환한다.
 - 파일 2개
-- 이어진 모듈: schema:entity/services, schema:type, service:jdbi3, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
+- 이어진 모듈: schema:entity/services, schema:type, service:jdbi3, service:resources
 
 ## service:resources/services/metadata
 메타데이터 서비스 REST API. MetadataServiceResource 가 서비스의 목록·조회·생성·수정·팔로워와 기본 서비스 등록(registerMetadataServices)을 처리한다.
@@ -67,12 +67,12 @@ MCP 서비스 REST API. McpServiceResource 가 서비스의 목록·조회·생�
 ## service:resources/services/mlmodel
 ML 모델 서비스(MlModelService)를 조회·생성·수정·삭제하는 REST API. MlModelServiceResource 가 연결 테스트 결과와 팔로워를 다루고 MlModelServiceMapper 가 요청을 엔티티로 바꾼다.
 - 파일 2개
-- 이어진 모듈: schema:entity/services, schema:type, service:jdbi3, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
+- 이어진 모듈: schema:entity/services, schema:type, service:jdbi3, service:resources
 
 ## service:resources/services/pipeline
 파이프라인 서비스(PipelineService)를 관리하는 REST API. PipelineServiceResource 가 목록, 버전, 팔로워, 연결 테스트 결과를 처리하고 PipelineServiceMapper 가 요청을 엔티티로 바꾼다.
 - 파일 2개
-- 이어진 모듈: schema:entity/services, schema:type, service:jdbi3, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
+- 이어진 모듈: schema:entity/services, schema:type, service:jdbi3, service:resources
 
 ## service:resources/services/searchIndexes
 검색 인덱스 서비스(SearchService)를 관리하는 REST API. SearchServiceResource 가 목록, 버전, 팔로워, 연결 테스트 결과를 처리하고 SearchServiceMapper 가 요청을 엔티티로 바꾼다.
@@ -82,9 +82,9 @@ ML 모델 서비스(MlModelService)를 조회·생성·수정·삭제하는 REST
 ## service:resources/services/security
 보안 서비스(SecurityService)를 관리하는 REST API. SecurityServiceResource 가 서비스 유형을 추출하고 nullifyConnection 으로 연결 정보를 가리며 SecurityServiceMapper 가 엔티티로 바꾼다.
 - 파일 2개
-- 이어진 모듈: schema:type, schema:entity/services, service:jdbi3, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
+- 이어진 모듈: schema:type, schema:entity/services, service:jdbi3, service:resources
 
 ## service:resources/services/storage
 스토리지 서비스(StorageService)를 관리하는 REST API. StorageServiceResource 가 목록, 버전, 팔로워, 연결 테스트 결과를 처리하고 StorageServiceMapper 가 요청을 엔티티로 바꾼다.
 - 파일 2개
-- 이어진 모듈: schema:entity/services, schema:type, service:jdbi3, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
+- 이어진 모듈: schema:entity/services, schema:type, service:jdbi3, service:resources

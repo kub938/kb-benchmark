@@ -21,12 +21,12 @@ Configuration, settings, system and health endpoints, limits, monitoring, loggin
 ## service:config/web
 HTTP 보안 헤더와 CORS 설정. CspHeaderFactory, HstsHeaderFactory, FrameOptionsHeaderFactory, CorsFilterFactory 등이 응답 헤더를 만든다.
 - 파일 11개
-- 이어진 모듈: service:config, service:exception, service:security, service:socket
+- 이어진 모듈: service:config, service:socket, service:exception, service:security
 
 ## service:jdbi3
 엔티티별 Repository 와 CollectionDAO 로 DB 에 저장하고 조회한다. EntityRepository 를 상속해 테이블, 용어집, 태그, 사용자, 테스트, 워크플로 등 모든 엔티티를 다룬다.
 - 이 영역의 파일 1개 (폴더 전체 142개): SystemRepository.java
-- 이어진 모듈: schema:configuration, service:security/auth/validator, service:util, service:
+- 이어진 모듈: schema:configuration, service:security/auth/validator, service:util, service:search
 
 ## service:limits
 엔티티 생성 수와 기능 사용량 제한을 확인하는 모듈. Limits 인터페이스를 AppLimits 와 DefaultLimits 가 구현하며 enforceLimits, enforceBulkSizeLimit 으로 한도를 검사한다.

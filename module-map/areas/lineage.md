@@ -32,7 +32,7 @@ OpenLineage 이벤트를 리니지로 바꾸는 모듈. OpenLineageMapper 가 �
 ## service:search/lineage
 검색 기반 계보 그래프 계산. AbstractLineageGraphBuilder 와 그래프 크기별 전략(Small, Medium, Large, Streaming), Guava 캐시, 도메인 가지치기(LineageDomainFilter)를 담는다.
 - 파일 18개
-- 이어진 모듈: schema:api/lineage, service:search, common/src/main/java/org/openmetadata/common/utils, service:security/policyevaluator
+- 이어진 모듈: schema:api/lineage, service:search/elasticsearch, service:search/opensearch, service:search
 
 ## service:util
 서버 공통 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, AsyncService, JsonPatchUtils, DescriptionSanitizer, 고아 데이터 정리, CSV 가져오기·내보내기 메시지 모델을 담는다.

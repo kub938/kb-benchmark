@@ -12,14 +12,14 @@ Redis 기반 엔티티, 관계, 태그, 검색, 리니지 캐시와 무효화를
 - 쓰는 스키마 (4): schema:type/ entityReference.json, entityRelationship.json, include.json, tagLabel.json
 
 ## CacheBundle.java
-- 이 파일을 씀 (14): service:aicontext/ PersonaContextCache.java; service:apps/ ApplicationHandler.java; service:apps/bundles/cache/ CacheWarmupApp.java; service:cache/ ListCountCache.java; service:jdbi3/ ContainerRepository.java, DomainRepository.java, EntityRepository.java, PersonaRepository.java, TestCaseRepository.java, UserRepository.java; service:resources/ EntityResource.java; service:resources/system/ SystemResource.java; service:search/ SearchIndexRetryWorker.java; service:security/session/ SessionStoreFactory.java
-- 이 파일이 씀 (19): service:/ Entity.java, OpenMetadataApplicationConfig.java; service:cache/ AncestorsCache.java, CacheConfig.java, CacheInvalidationPubSub.java, CacheKeys.java, CacheMetrics.java, CacheProvider.java, CachedEntityDao.java, CachedLineage.java, CachedReadBundle.java, CachedRelationshipDao.java, CachedSearchLayer.java, CachedTagUsageDao.java, ChildrenPageCache.java, Invalidatable.java, NoopCacheProvider.java, NotFoundCache.java, RedisCacheProvider.java
+- 이 파일을 씀 (15): service:/ OpenMetadataApplication.java; service:aicontext/ PersonaContextCache.java; service:apps/ ApplicationHandler.java; service:apps/bundles/cache/ CacheWarmupApp.java; service:cache/ ListCountCache.java; service:jdbi3/ ContainerRepository.java, DomainRepository.java, EntityRepository.java, PersonaRepository.java, TestCaseRepository.java, UserRepository.java; service:resources/ EntityResource.java; service:resources/system/ SystemResource.java; service:search/ SearchIndexRetryWorker.java; service:security/session/ SessionStoreFactory.java
+- 이 파일이 씀 (20): service:/ Entity.java, OpenMetadataApplicationConfig.java; service:cache/ AncestorsCache.java, CacheConfig.java, CacheInvalidationPubSub.java, CacheKeys.java, CacheMetrics.java, CacheProvider.java, CachedEntityDao.java, CachedLineage.java, CachedReadBundle.java, CachedRelationshipDao.java, CachedSearchLayer.java, CachedTagUsageDao.java, ChildrenPageCache.java, Invalidatable.java, NoopCacheProvider.java, NotFoundCache.java, RedisCacheProvider.java; service:socket/ WebSocketManager.java
 
 ## CacheConfig.java
 - 이 파일을 씀 (19): service:aicontext/ PersonaContextCache.java; service:apps/ ApplicationHandler.java; service:apps/bundles/cache/ CacheWarmupApp.java; service:cache/ AncestorsCache.java, CacheBundle.java, CacheInvalidationPubSub.java, CachedEntityDao.java, CachedLineage.java, CachedReadBundle.java, CachedRelationshipDao.java, CachedSearchLayer.java, CachedTagUsageDao.java, ChildrenPageCache.java, ListCountCache.java, NotFoundCache.java, RedisCacheProvider.java, RedisURIFactory.java; service:resources/system/ SystemResource.java; service:security/session/ SessionStoreFactory.java
 
 ## CacheInvalidationPubSub.java
-- 이 파일을 씀 (2): service:aicontext/ PersonaContextCache.java; service:cache/ CacheBundle.java
+- 이 파일을 씀 (5): service:aicontext/ PersonaContextCache.java; service:cache/ CacheBundle.java; service:jdbi3/ EntityRepository.java, PersonaRepository.java, UserRepository.java
 - 이 파일이 씀 (3): service:cache/ CacheConfig.java, RedisURIFactory.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 
 ## CacheKeys.java
@@ -30,18 +30,18 @@ Redis 기반 엔티티, 관계, 태그, 검색, 리니지 캐시와 무효화를
 - 이 파일을 씀 (8): service:apps/bundles/cache/ CacheWarmupApp.java; service:cache/ CacheBundle.java, CachedEntityDao.java, CachedLineage.java, CachedReadBundle.java, CachedSearchLayer.java, RedisCacheProvider.java; service:resources/system/ SystemResource.java
 
 ## CacheProvider.java
-- 이 파일을 씀 (19): service:aicontext/ PersonaContextCache.java; service:apps/bundles/cache/ CacheWarmupApp.java; service:cache/ AncestorsCache.java, BundleWarmupBatcher.java, CacheBundle.java, CachedEntityDao.java, CachedLineage.java, CachedReadBundle.java, CachedRelationshipDao.java, CachedSearchLayer.java, CachedTagUsageDao.java, ChildrenPageCache.java, ListCountCache.java, NoopCacheProvider.java, NotFoundCache.java, RedisCacheProvider.java; service:resources/ EntityResource.java; service:resources/system/ SystemResource.java; service:security/session/ SessionStoreFactory.java
+- 이 파일을 씀 (20): service:aicontext/ PersonaContextCache.java; service:apps/ ApplicationHandler.java; service:apps/bundles/cache/ CacheWarmupApp.java; service:cache/ AncestorsCache.java, BundleWarmupBatcher.java, CacheBundle.java, CachedEntityDao.java, CachedLineage.java, CachedReadBundle.java, CachedRelationshipDao.java, CachedSearchLayer.java, CachedTagUsageDao.java, ChildrenPageCache.java, ListCountCache.java, NoopCacheProvider.java, NotFoundCache.java, RedisCacheProvider.java; service:resources/ EntityResource.java; service:resources/system/ SystemResource.java; service:security/session/ SessionStoreFactory.java
 
 ## CachedEntityDao.java
-- 이 파일을 씀 (2): service:cache/ CacheBundle.java; service:jdbi3/ EntityRepository.java
+- 이 파일을 씀 (3): service:cache/ CacheBundle.java; service:jdbi3/ EntityRepository.java, ContainerRepository.java
 - 이 파일이 씀 (5): service:cache/ CacheConfig.java, CacheKeys.java, CacheMetrics.java, CacheProvider.java, EntityCacheBypass.java
 
 ## CachedLineage.java
-- 이 파일을 씀 (1): service:cache/ CacheBundle.java
+- 이 파일을 씀 (2): service:cache/ CacheBundle.java; service:jdbi3/ EntityRepository.java
 - 이 파일이 씀 (5): service:cache/ CacheConfig.java, CacheKeys.java, CacheMetrics.java, CacheProvider.java, Invalidatable.java
 
 ## CachedReadBundle.java
-- 이 파일을 씀 (3): service:cache/ BundleWarmupBatcher.java, CacheBundle.java; service:jdbi3/ EntityRepository.java
+- 이 파일을 씀 (5): service:cache/ BundleWarmupBatcher.java, CacheBundle.java; service:jdbi3/ EntityRepository.java, TestCaseRepository.java; service:search/ SearchIndexRetryWorker.java
 - 이 파일이 씀 (6): service:cache/ CacheConfig.java, CacheKeys.java, CacheMetrics.java, CacheProvider.java, EntityCacheBypass.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (3): schema:type/ assetCertification.json, entityReference.json, tagLabel.json
 
@@ -51,12 +51,12 @@ Redis 기반 엔티티, 관계, 태그, 검색, 리니지 캐시와 무효화를
 - 쓰는 스키마 (2): schema:type/ entityReference.json, entityRelationship.json
 
 ## CachedSearchLayer.java
-- 이 파일을 씀 (1): service:cache/ CacheBundle.java
+- 이 파일을 씀 (2): service:cache/ CacheBundle.java; service:resources/search/ SearchResource.java
 - 이 파일이 씀 (4): service:cache/ CacheConfig.java, CacheKeys.java, CacheMetrics.java, CacheProvider.java
 - 쓰는 스키마 (1): schema:search/ searchRequest.json
 
 ## CachedTagUsageDao.java
-- 이 파일을 씀 (1): service:cache/ CacheBundle.java
+- 이 파일을 씀 (2): service:cache/ CacheBundle.java; service:jdbi3/ EntityRepository.java
 - 이 파일이 씀 (6): service:cache/ CacheConfig.java, CacheKeys.java, CacheProvider.java, EntityCacheBypass.java; service:jdbi3/ CollectionDAO.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (1): schema:type/ tagLabel.json
 

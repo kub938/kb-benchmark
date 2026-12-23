@@ -34,7 +34,7 @@
 - 쓰는 스키마 (1): schema:system/ eventPublisherJob.json
 
 ## EntityCompletionTracker.java
-- 이 파일을 씀 (2): service:apps/bundles/searchIndex/distributed/ DistributedSearchIndexCoordinator.java, DistributedSearchIndexExecutor.java
+- 이 파일을 씀 (3): service:apps/bundles/searchIndex/ DistributedIndexingStrategy.java; service:apps/bundles/searchIndex/distributed/ DistributedSearchIndexCoordinator.java, DistributedSearchIndexExecutor.java
 - 이 파일이 씀 (2): service:apps/bundles/searchIndex/distributed/ PartitionStatus.java, SearchIndexPartition.java
 
 ## IndexJobStatus.java
@@ -58,7 +58,7 @@
 
 ## PartitionWorker.java
 - 이 파일을 씀 (2): service:apps/bundles/searchIndex/distributed/ DistributedJobParticipant.java, DistributedSearchIndexExecutor.java
-- 이 파일이 씀 (24): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:apps/bundles/searchIndex/ BulkSink.java, HeapBackpressure.java, IndexingFailureRecorder.java, ReindexingConfiguration.java, SearchIndexEntityTypes.java; service:apps/bundles/searchIndex/distributed/ DistributedSearchIndexCoordinator.java, PartitionStatus.java, SearchIndexPartition.java, ServerIdentityResolver.java; service:apps/bundles/searchIndex/stats/ StageStatsTracker.java; service:cache/ EntityCacheBypass.java; service:exception/ SearchIndexException.java; service:jdbi3/ EntityRepository.java, ListFilter.java; service:search/ ReindexContext.java; service:util/ RestUtil.java; service:workflows/searchIndex/ PaginatedEntitiesSource.java, PaginatedEntityTimeSeriesSource.java, ReindexingUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java, EntityTimeSeriesInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
+- 이 파일이 씀 (25): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:apps/bundles/searchIndex/ BulkSink.java, HeapBackpressure.java, IndexingFailureRecorder.java, ReindexingConfiguration.java, SearchIndexEntityTypes.java; service:apps/bundles/searchIndex/distributed/ DistributedSearchIndexCoordinator.java, PartitionStatus.java, SearchIndexPartition.java, ServerIdentityResolver.java; service:apps/bundles/searchIndex/stats/ StageStatsTracker.java; service:cache/ EntityCacheBypass.java; service:exception/ SearchIndexException.java; service:jdbi3/ EntityRepository.java, ListFilter.java, CollectionDAO.java; service:search/ ReindexContext.java; service:util/ RestUtil.java; service:workflows/searchIndex/ PaginatedEntitiesSource.java, PaginatedEntityTimeSeriesSource.java, ReindexingUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java, EntityTimeSeriesInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
 - 쓰는 스키마 (1): schema:system/ entityError.json
 
 ## PollingJobNotifier.java

@@ -27,7 +27,7 @@ Fernet 대칭키로 비밀 값을 암호화하고 복호화하는 Fernet 클래�
 ## service:secrets/masker
 서비스 연결과 인증 정보의 비밀번호를 가리고 복원하는 EntityMasker. PasswordEntityMasker 가 연결 설정, 인증 방식, 인제스천 파이프라인, 워크플로의 비밀 필드를 마스킹한다.
 - 파일 3개
-- 이어진 모듈: service:util, schema:auth, schema:entity/automations, schema:entity/services
+- 이어진 모듈: service:util, service:secrets/converter, schema:auth, schema:entity/automations
 
 ## service:util
 서버 공통 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, AsyncService, JsonPatchUtils, DescriptionSanitizer, 고아 데이터 정리, CSV 가져오기·내보내기 메시지 모델을 담는다.

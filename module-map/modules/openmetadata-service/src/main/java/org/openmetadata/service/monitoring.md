@@ -65,5 +65,5 @@ Micrometer/Prometheus 기반 모니터링 모듈. 요청 지연 시간 RequestLa
 
 ## UserMetricsServlet.java
 - 이 파일을 씀 (2): service:/ OpenMetadataApplication.java; service:monitoring/ MicrometerBundle.java
-- 이 파일이 씀 (6): service:/ Entity.java; service:jdbi3/ CollectionDAO.java, ListFilter.java, UserRepository.java; service:util/ EntityUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (8): service:/ Entity.java; service:jdbi3/ CollectionDAO.java, ListFilter.java, UserRepository.java, EntityRepository.java; service:util/ EntityUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java, ResultList.java
 - 쓰는 스키마 (1): schema:entity/teams/ user.json

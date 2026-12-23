@@ -14,7 +14,7 @@
 
 ## OpenMetadataAssetServlet.java
 - 이 파일을 씀 (1): service:/ OpenMetadataApplication.java
-- 이 파일이 씀 (5): service:config/ OMWebConfiguration.java; service:config/web/ CspHeaderFactory.java; service:exception/ OMErrorPageHandler.java; service:resources/system/ IndexResource.java; service:security/ CspNonceHandler.java
+- 이 파일이 씀 (6): service:config/ OMWebConfiguration.java; service:config/web/ CspHeaderFactory.java, HeaderFactory.java; service:exception/ OMErrorPageHandler.java; service:resources/system/ IndexResource.java; service:security/ CspNonceHandler.java
 
 ## SocketAddressFilter.java
 - 이 파일을 씀 (2): openmetadata-mcp/src/main/java/org/openmetadata/mcp/server/transport/ OAuthHttpStatelessServerTransportProvider.java; service:/ OpenMetadataApplication.java
@@ -22,6 +22,6 @@
 - 쓰는 스키마 (4): schema:configuration/ authenticationConfiguration.json, authorizerConfiguration.json; schema:type/ entityReference.json, include.json
 
 ## WebSocketManager.java
-- 이 파일을 씀 (16): service:/ OpenMetadataApplication.java; service:apps/bundles/cache/ CacheWarmupApp.java; service:apps/bundles/changeEvent/feed/ ActivityStreamPublisher.java; service:apps/bundles/dataRetention/ DataRetention.java; service:apps/bundles/insights/ DataInsightsApp.java; service:apps/bundles/rdf/ RdfIndexApp.java; service:apps/bundles/searchIndex/ ReindexingOrchestrator.java; service:apps/bundles/searchIndex/distributed/ DistributedJobStatsAggregator.java; service:apps/bundles/searchIndex/listeners/ QuartzProgressListener.java; service:apps/scheduler/ AppScheduler.java, OmAppJobListener.java; service:csv/ CsvImportExportJobHandler.java; service:jdbi3/ DataInsightSystemChartRepository.java; service:jobs/ GenericBackgroundWorker.java; service:socket/ FeedServlet.java; service:util/ WebsocketNotificationHandler.java
+- 이 파일을 씀 (17): service:/ OpenMetadataApplication.java; service:apps/bundles/cache/ CacheWarmupApp.java; service:apps/bundles/changeEvent/feed/ ActivityStreamPublisher.java; service:apps/bundles/dataRetention/ DataRetention.java; service:apps/bundles/insights/ DataInsightsApp.java; service:apps/bundles/rdf/ RdfIndexApp.java; service:apps/bundles/searchIndex/ ReindexingOrchestrator.java; service:apps/bundles/searchIndex/distributed/ DistributedJobStatsAggregator.java; service:apps/bundles/searchIndex/listeners/ QuartzProgressListener.java; service:apps/scheduler/ AppScheduler.java, OmAppJobListener.java; service:cache/ CacheBundle.java; service:csv/ CsvImportExportJobHandler.java; service:jdbi3/ DataInsightSystemChartRepository.java; service:jobs/ GenericBackgroundWorker.java; service:socket/ FeedServlet.java; service:util/ WebsocketNotificationHandler.java
 - 이 파일이 씀 (6): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ CollectionDAO.java; service:security/session/ SessionService.java, SessionStatus.java
 - 쓰는 스키마 (1): schema:type/ include.json

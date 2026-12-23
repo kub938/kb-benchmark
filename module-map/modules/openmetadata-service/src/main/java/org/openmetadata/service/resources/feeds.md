@@ -20,7 +20,7 @@
 
 ## FeedUtil.java
 - 이 파일을 씀 (3): service:jdbi3/ FeedRepository.java, TeamRepository.java, UserRepository.java
-- 이 파일이 씀 (3): service:/ Entity.java; service:jdbi3/ TaskRepository.java; service:util/ EntityUtil.java
+- 이 파일이 씀 (4): service:/ Entity.java; service:jdbi3/ TaskRepository.java, EntityRepository.java; service:util/ EntityUtil.java
 - 쓰는 스키마 (5): schema:entity/feed/ thread.json; schema:entity/tasks/ task.json; schema:type/ entityReference.json, entityRelationship.json, include.json
 
 ## MessageParser.java

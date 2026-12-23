@@ -13,7 +13,7 @@
 - 짝 구현 (1): service:search/vector/ OpenSearchVectorService.java
 
 ## OpenSearchVectorService.java
-- 이 파일을 씀 (8): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ GetKnowledgeContentTool.java, SearchCompanyContextTool.java; service:aicontext/ AIContextBuilder.java, AIContextFinder.java; service:apps/bundles/searchIndex/ OpenSearchBulkSink.java; service:search/ RecreateWithEmbeddings.java, SearchRepository.java; service:search/vector/ VectorSearchUtils.java
+- 이 파일을 씀 (9): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ GetKnowledgeContentTool.java, SearchCompanyContextTool.java; service:aicontext/ AIContextBuilder.java, AIContextFinder.java; service:apps/bundles/searchIndex/ OpenSearchBulkSink.java; service:search/ RecreateWithEmbeddings.java, SearchRepository.java; service:search/vector/ VectorSearchUtils.java; service:util/ OpenMetadataOperations.java
 - 이 파일이 씀 (13): service:/ Entity.java; service:events/lifecycle/ EntityLifecycleEventDispatcher.java; service:search/ SearchUtils.java; service:search/vector/ VectorDocBuilder.java, VectorEmbeddingHandler.java, VectorIndexService.java, VectorSearchQueryBuilder.java; service:search/vector/client/ EmbeddingClient.java, EmbeddingUnavailableException.java; service:search/vector/utils/ AvailableEntityTypes.java, DTOs.java; service:security/policyevaluator/ SubjectContext.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java
 - 짝 구현 (1): service:search/vector/ ElasticSearchVectorService.java
 
@@ -33,7 +33,7 @@
 - 쓰는 스키마 (2): schema:tests/ testSuite.json; schema:type/ entityReference.json
 
 ## VectorBodyTextContributor.java
-- 이 파일을 씀 (4): service:search/vector/ ContextMemoryBodyTextContributor.java, PageBodyTextContributor.java, TestCaseBodyTextContributor.java, TestSuiteBodyTextContributor.java
+- 이 파일을 씀 (6): service:jdbi3/ TestCaseRepository.java, TestSuiteRepository.java; service:search/vector/ ContextMemoryBodyTextContributor.java, PageBodyTextContributor.java, TestCaseBodyTextContributor.java, TestSuiteBodyTextContributor.java
 - 이 파일이 씀 (1): service:search/vector/ VectorDocBuilder.java
 
 ## VectorDocBuilder.java

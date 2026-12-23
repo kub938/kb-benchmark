@@ -51,7 +51,7 @@ AI 거버넌스 REST API. AIApplication·LLMModel·McpServer·PromptTemplate 리
 
 ## AIGovernanceWorkflowService.java
 - 이 파일을 씀 (1): service:resources/ai/ AIGovernanceResource.java
-- 이 파일이 씀 (13): service:/ Entity.java; service:jdbi3/ EntityRepository.java; service:resources/ai/ DashboardRollup.java, GovernanceActivity.java, IntakeChecks.java, PolicyEvaluator.java; service:security/ Authorizer.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java, ResourceContextInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/entity/ai/ AIGovernanceRegistration.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (14): service:/ Entity.java; service:jdbi3/ EntityRepository.java; service:resources/ai/ DashboardRollup.java, GovernanceActivity.java, IntakeChecks.java, PolicyEvaluator.java; service:security/ Authorizer.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java, ResourceContextInterface.java; service:util/ RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/entity/ai/ AIGovernanceRegistration.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (12): schema:api/ai/ aiGovernanceActivityResponse.json, aiGovernanceBulkTriageRequest.json, aiGovernanceBulkTriageResponse.json, aiGovernanceDashboardResponse.json, aiGovernanceIntakeChecksResponse.json, aiGovernancePolicyStatusResponse.json, aiGovernancePolicyViolationsResponse.json; schema:entity/ai/ aiApplication.json, llmModel.json, mcpServer.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:type/ status.json
 
 ## AgentExecutionResource.java
@@ -95,12 +95,12 @@ AI 거버넌스 REST API. AIApplication·LLMModel·McpServer·PromptTemplate 리
 
 ## FrameworkCoverageComputer.java
 - 이 파일을 씀 (1): service:jdbi3/ AIGovernanceFrameworkRepository.java
-- 이 파일이 씀 (8): service:/ Entity.java; service:jdbi3/ AIApplicationRepository.java, LLMModelRepository.java, ListFilter.java, McpServerRepository.java; service:util/ EntityUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
+- 이 파일이 씀 (9): service:/ Entity.java; service:jdbi3/ AIApplicationRepository.java, LLMModelRepository.java, ListFilter.java, McpServerRepository.java, EntityRepository.java; service:util/ EntityUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
 - 쓰는 스키마 (8): schema:api/ai/ frameworkCoverageResponse.json; schema:entity/ai/ aiApplication.json, aiFrameworkControl.json, aiGovernanceFramework.json, llmModel.json, mcpServer.json; schema:type/ aiCompliance.json, include.json
 
 ## FrameworkSeedLoader.java
 - 이 파일을 씀 (1): service:resources/ai/ AIGovernanceFrameworkResource.java
-- 이 파일이 씀 (7): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:jdbi3/ AIFrameworkControlRepository.java, AIGovernanceFrameworkRepository.java; service:seeding/ SeedDataGate.java; service:util/ FullyQualifiedName.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (8): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:jdbi3/ AIFrameworkControlRepository.java, AIGovernanceFrameworkRepository.java, EntityRepository.java; service:seeding/ SeedDataGate.java; service:util/ FullyQualifiedName.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (4): schema:entity/ai/ aiFrameworkControl.json, aiGovernanceFramework.json; schema:type/ entityReference.json, include.json
 
 ## GovernanceActivity.java
@@ -145,7 +145,7 @@ AI 거버넌스 REST API. AIApplication·LLMModel·McpServer·PromptTemplate 리
 
 ## PolicySeedLoader.java
 - 이 파일을 씀 (1): service:resources/ai/ AIGovernancePolicyResource.java
-- 이 파일이 씀 (4): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:jdbi3/ AIGovernancePolicyRepository.java; service:seeding/ SeedDataGate.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (5): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:jdbi3/ AIGovernancePolicyRepository.java, EntityRepository.java; service:seeding/ SeedDataGate.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (2): schema:entity/ai/ aiGovernancePolicy.json; schema:type/ include.json
 
 ## PromptTemplateMapper.java
