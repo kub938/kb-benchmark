@@ -4,8 +4,8 @@
 
 ## ListView.component.tsx
 - 이 파일을 씀 (1): ui:components/Settings/Services/ Services.tsx
-- 이 파일이 씀 (8): ui-core:components/base/button-group/ button-group.tsx; ui:components/common/ListView/ ListView.interface.ts; ui:components/common/NextPrevious/ NextPrevious.tsx; ui:components/common/SearchBarComponent/ SearchBar.component.tsx; ui:components/common/Table/ TableV2.tsx; ui:constants/ SegmentToggle.constants.ts, TableKeys.constants.ts; ui:enums/ entity.enum.ts
+- 이 파일이 씀 (13): ui-core:components/base/box/ box.tsx; ui-core:components/base/button-group/ button-group.tsx; ui-core:components/base/grid/ grid.tsx; ui-core:components/base/toggle/ toggle.tsx; ui-core:components/foundations/ typography.tsx; ui:components/common/ListView/ ListView.interface.ts; ui:components/common/NextPrevious/ NextPrevious.tsx; ui:components/common/SearchBarComponent/ SearchBar.component.tsx; ui:components/common/Table/ TableV2.tsx; ui:constants/ SegmentToggle.constants.ts, TableKeys.constants.ts; ui:enums/ entity.enum.ts; ui:utils/common/ layout.utils.ts
 
 ## ListView.interface.ts
 - 이 파일을 씀 (1): ui:components/common/ListView/ ListView.component.tsx
-- 이 파일이 씀 (1): ui:components/common/NextPrevious/ NextPrevious.interface.ts
+- 이 파일이 씀 (2): ui:components/common/NextPrevious/ NextPrevious.interface.ts; ui:components/common/Table/ Table.interface.ts

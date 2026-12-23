@@ -4,4 +4,4 @@
 
 ## WhatsNewAlert.component.tsx
 - 이 파일을 씀 (1): ui:components/NavBar/ PopupAlertClassBase.ts
-- 이 파일이 씀 (7): ui:constants/ constants.ts; ui:hooks/ useApplicationStore.ts; ui:hooks/useCustomLocation/ useCustomLocation.ts; ui:utils/ RouterUtils.ts, WhatsNewModal.util.ts; ui:utils/BrandData/ BrandClassBase.ts; ui:utils/Version/ Version.ts
+- 이 파일이 씀 (12): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/foundations/ typography.tsx; ui:constants/ constants.ts; ui:hooks/ useApplicationStore.ts; ui:hooks/useCustomLocation/ useCustomLocation.ts; ui:utils/ RouterUtils.ts, WhatsNewModal.util.ts; ui:utils/BrandData/ BrandClassBase.ts; ui:utils/Version/ Version.ts; ui:utils/date-time/ DateTimeUtils.ts

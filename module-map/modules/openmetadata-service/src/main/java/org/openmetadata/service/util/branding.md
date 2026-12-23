@@ -6,8 +6,8 @@
 - 이 파일이 씀 (1): service:util/branding/ MessageBrandingProvider.java
 
 ## MessageBrandingProvider.java
-- 이 파일을 씀 (4): service:apps/bundles/changeEvent/generic/ GenericPublisher.java; service:formatter/decorators/ MessageDecorator.java; service:util/branding/ DefaultMessageBrandingProvider.java, MessageBrandingResolver.java
+- 이 파일을 씀 (4): service:alerting/channel/ ConnectionTestText.java; service:alerting/channel/webhook/ GenericPublisher.java; service:util/branding/ DefaultMessageBrandingProvider.java, MessageBrandingResolver.java
 
 ## MessageBrandingResolver.java
-- 이 파일을 씀 (2): service:apps/bundles/changeEvent/generic/ GenericPublisher.java; service:formatter/decorators/ MessageDecorator.java
+- 이 파일을 씀 (2): service:alerting/channel/ ConnectionTestText.java; service:alerting/channel/webhook/ GenericPublisher.java
 - 이 파일이 씀 (1): service:util/branding/ MessageBrandingProvider.java

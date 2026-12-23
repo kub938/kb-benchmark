@@ -4,4 +4,4 @@
 
 ## InboxIconButton.tsx
 - 이 파일을 씀 (1): ui:components/platform/ai-shell/Sidebar/ UserProfileCard.tsx
-- 이 파일이 씀 (8): ui-core:components/base/tooltip/ tooltip.tsx; ui:components/discovery/personal-space/ inbox.constants.ts, personalSpace.constants.ts; ui:components/discovery/personal-space/InboxPage/ inbox.utils.ts; ui:hooks/ useApplicationStore.ts, usePersonalSpaceStore.ts, useUnreadInboxActivity.ts; ui:rest/ tasksAPI.ts
+- 이 파일이 씀 (5): ui-core:components/base/tooltip/ tooltip.tsx; ui:components/discovery/personal-space/ openTaskCount.ts, personalSpace.constants.ts; ui:hooks/ useApplicationStore.ts, useUnreadInboxActivity.ts

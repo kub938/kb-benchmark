@@ -4,7 +4,7 @@
 
 ## GlossaryTermEmptyPlaceholder.component.tsx
 - 이 파일을 씀 (1): ui:components/Glossary/GlossaryTermTab/ GlossaryTermTab.component.tsx
-- 이 파일이 씀 (3): ui-core:components/application/empty-placeholder/ empty-placeholder.tsx; ui-core:components/base/buttons/ button.tsx; ui:components/Glossary/GlossaryTermTab/ GlossaryTermTab.interface.ts
+- 이 파일이 씀 (5): ui-core:components/application/empty-placeholder/ empty-placeholder.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:icons/ File02.tsx, Plus.tsx; ui:components/Glossary/GlossaryTermTab/ GlossaryTermTab.interface.ts
 - 쓰는 스키마 (1): schema:entity/data/ glossaryTerm.json
 
 ## GlossaryTermTab.component.tsx

@@ -7,4 +7,4 @@
 ## ui-core:icons-static
 정적 아이콘이 공유하는 IconProps 타입을 정의한다.
 - 파일 1개
-- 이어진 모듈: ui-core:icons, ui-core:stories
+- 이어진 모듈: ui-core:icons, ui-core:stories, ui:components/Learning/ResourceTypeIcon, ui:components/MyData/Widgets/Common/TopicWidget

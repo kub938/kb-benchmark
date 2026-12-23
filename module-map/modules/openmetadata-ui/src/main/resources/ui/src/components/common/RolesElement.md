@@ -4,7 +4,7 @@
 
 ## RolesElement.component.tsx
 - 이 파일을 씀 (1): ui:components/common/RolesCard/ RolesCard.component.tsx
-- 이 파일이 씀 (3): ui:components/common/RolesElement/ RolesElement.interface.ts; ui:constants/ constants.ts; ui:utils/ EntityNameUtils.ts
+- 이 파일이 씀 (4): ui-core:components/foundations/ typography.tsx; ui:components/common/RolesElement/ RolesElement.interface.ts; ui:constants/ constants.ts; ui:utils/ EntityNameUtils.ts
 
 ## RolesElement.interface.ts
 - 이 파일을 씀 (1): ui:components/common/RolesElement/ RolesElement.component.tsx

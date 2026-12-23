@@ -1,6 +1,9 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/config
 
-서버 설정 클래스 모음. 비동기 작업, 벌크 작업, 캐시, S3, Azure, 객체 저장소, QoS, 시작 설정과 OMWebBundle 의 보안 헤더 설정을 다룬다.
+서버 설정 클래스와 보안 헤더. AlertingConfiguration, CacheConfiguration, S3Configuration 등 설정 모델과 OMWebBundle, ReferrerPolicyHeaderFactory 가 HTTP 헤더를 설정한다.
+
+## AlertingConfiguration.java
+- 이 파일을 씀 (2): service:/ OpenMetadataApplicationConfig.java; service:events/consumer/ AlertingSettings.java
 
 ## AsyncOperationsConfiguration.java
 - 이 파일을 씀 (3): service:/ OpenMetadataApplicationConfig.java; service:rdf/ RdfUpdater.java; service:util/ AsyncService.java
@@ -15,8 +18,8 @@
 - 이 파일을 씀 (4): service:/ OpenMetadataApplication.java, OpenMetadataApplicationConfig.java; service:jdbi3/ EntityRepository.java; service:search/opensearch/ OpenSearchSearchManager.java
 
 ## OMWebBundle.java
-- 이 파일이 씀 (2): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:config/ OMWebConfiguration.java
 - 이 파일을 씀 (1): service:/ OpenMetadataApplication.java
+- 이 파일이 씀 (2): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:config/ OMWebConfiguration.java
 
 ## OMWebConfiguration.java
 - 이 파일을 씀 (5): service:/ OpenMetadataApplication.java, OpenMetadataApplicationConfig.java; service:config/ OMWebBundle.java; service:exception/ OMErrorPageHandler.java; service:socket/ OpenMetadataAssetServlet.java

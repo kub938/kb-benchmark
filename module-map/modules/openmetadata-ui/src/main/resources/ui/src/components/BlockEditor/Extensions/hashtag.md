@@ -8,6 +8,7 @@
 
 ## Hashtag.ts
 - 이 파일을 씀 (1): ui:utils/ BlockEditorExtensionsClassBase.ts
+- 이 파일이 씀 (1): ui:constants/ regex.constants.ts
 
 ## hashtagSuggestion.ts
 - 이 파일을 씀 (1): ui:utils/ BlockEditorExtensionsClassBase.ts

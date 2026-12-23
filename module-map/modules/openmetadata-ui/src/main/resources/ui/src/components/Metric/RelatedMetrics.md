@@ -9,5 +9,5 @@ Metric 의 연관 지표 목록을 보여 주는 RelatedMetrics 와 연관 지�
 
 ## RelatedMetricsForm.tsx
 - 이 파일을 씀 (1): ui:components/Metric/RelatedMetrics/ RelatedMetrics.tsx
-- 이 파일이 씀 (10): ui-core:components/base/alert/ alert.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/checkbox/ checkbox.tsx; ui-core:components/base/input/ input.tsx; ui-core:components/base/skeleton/ skeleton.tsx; ui-core:components/foundations/ typography.tsx; ui:enums/ search.enum.ts; ui:rest/ searchAPI.ts; ui:utils/ EntityNameUtils.ts
+- 이 파일이 씀 (13): ui-core:components/base/alert/ alert.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/checkbox/ checkbox.tsx; ui-core:components/base/input/ input.tsx; ui-core:components/base/skeleton/ skeleton.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Check.tsx, Search.tsx, XClose.tsx; ui:enums/ search.enum.ts; ui:rest/ searchAPI.ts; ui:utils/ EntityNameUtils.ts
 - 쓰는 스키마 (2): schema:entity/data/ metric.json; schema:type/ entityReference.json

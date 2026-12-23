@@ -7,4 +7,4 @@
 
 ## KillIngestionPipelineModal.tsx
 - 이 파일을 씀 (1): ui:components/Settings/Services/Ingestion/IngestionListTable/PipelineActions/ PipelineActionsDropdown.tsx
-- 이 파일이 씀 (3): ui:components/Modals/KillIngestionPipelineModal/ KillIngestionPipelineModal.interface.ts; ui:rest/ ingestionPipelineAPI.ts; ui:utils/ ToastUtils.ts
+- 이 파일이 씀 (5): ui-core:components/application/modals/ simple-modal.tsx; ui-core:components/foundations/ typography.tsx; ui:components/Modals/KillIngestionPipelineModal/ KillIngestionPipelineModal.interface.ts; ui:rest/ ingestionPipelineAPI.ts; ui:utils/ ToastUtils.ts

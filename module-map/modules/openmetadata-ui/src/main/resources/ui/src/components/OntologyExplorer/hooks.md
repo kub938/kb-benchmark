@@ -17,7 +17,7 @@
 - 쓰는 스키마 (1): schema:api/data/ ontologyBulkJob.json
 
 ## useOntologyEditLease.ts
-- 이 파일을 씀 (3): ui:components/OntologyExplorer/ OntologyEditLeaseStatus.tsx; ui:pages/OntologyExplorerPage/ OntologyExplorerPage.tsx, OntologyExplorerPage.utils.ts
+- 이 파일을 씀 (4): ui:components/OntologyExplorer/ OntologyEditLeaseStatus.tsx, OntologyMemoryReviewPanel.tsx; ui:pages/OntologyExplorerPage/ OntologyExplorerPage.tsx, OntologyExplorerPage.utils.ts
 - 이 파일이 씀 (2): ui:rest/ ontologyAPI.ts; ui:utils/ StringUtils.ts
 - 쓰는 스키마 (1): schema:type/ ontologyEditLock.json
 

@@ -4,5 +4,5 @@
 
 ## PermissionsTab.tsx
 - 이 파일을 씀 (1): ui:components/discovery/personal-space/Profile/ profileNavConfig.tsx
-- 이 파일이 씀 (11): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/divider/ divider.tsx; ui-core:components/foundations/ typography.tsx; ui:components/discovery/personal-space/Profile/tabs/permissions/ DirectRolesSection.tsx, InheritedPermissionsSection.tsx, MembershipSection.tsx, TeamPermissionsSection.tsx; ui:hooks/ useApplicationStore.ts; ui:rest/ permissionAPI.ts; ui:utils/ ToastUtils.ts
+- 이 파일이 씀 (16): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/divider/ divider.tsx; ui-core:components/foundations/ typography.tsx; ui-core:components/foundations/featured-icon/ featured-icon.tsx; ui-core:icons/ Policy.tsx, Teams.tsx, UserCheck01.tsx; ui:components/discovery/personal-space/Profile/tabs/permissions/ DirectRolesSection.tsx, InheritedPermissionsSection.tsx, MembershipSection.tsx, TeamPermissionsSection.tsx; ui:hooks/ useApplicationStore.ts; ui:rest/ permissionAPI.ts; ui:utils/ ToastUtils.ts
 - 쓰는 스키마 (1): schema:entity/teams/ user.json

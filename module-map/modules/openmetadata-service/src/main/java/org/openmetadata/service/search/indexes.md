@@ -1,6 +1,6 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/search/indexes
 
-엔티티별 검색 인덱스 문서 구성. TableIndex, GlossaryTermIndex 등이 buildSearchIndexDocInternal 로 문서를 만들고 LineageIndex, AIContextIndex 같은 믹스인이 공통 필드를 채운다.
+엔티티별 검색 색인 문서 빌더. TableIndex, DashboardIndex 등이 buildSearchIndexDocInternal로 검색 문서를 만들고 LineageIndex, TaggableIndex 같은 믹스인으로 공통 필드를 채운다.
 
 ## AIContextIndex.java
 - 이 파일을 씀 (2): service:search/indexes/ SearchIndex.java, TableIndex.java
@@ -71,7 +71,7 @@
 
 ## ColumnSearchIndex.java
 - 이 파일을 씀 (3): service:apps/bundles/searchIndex/ ElasticSearchBulkSink.java, OpenSearchBulkSink.java; service:search/ SearchRepository.java
-- 이 파일이 씀 (7): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:search/ ParseTags.java, SearchFieldLimits.java, SearchIndexUtils.java; service:search/indexes/ SearchIndex.java; service:util/ FullyQualifiedName.java
+- 이 파일이 씀 (8): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:jdbi3/ EntityRepository.java; service:search/ ParseTags.java, SearchFieldLimits.java, SearchIndexUtils.java; service:search/indexes/ SearchIndex.java; service:util/ FullyQualifiedName.java
 - 쓰는 스키마 (2): schema:entity/data/ table.json; schema:type/ tagLabel.json
 
 ## ContainerIndex.java
@@ -81,12 +81,12 @@
 
 ## ContextFileIndex.java
 - 이 파일을 씀 (1): service:search/ SearchIndexFactory.java
-- 이 파일이 씀 (4): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:search/indexes/ SearchIndex.java, TaggableIndex.java
+- 이 파일이 씀 (5): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:search/indexes/ ContextMemoryIndex.java, SearchIndex.java, TaggableIndex.java
 - 쓰는 스키마 (1): schema:entity/data/ contextFile.json
 
 ## ContextMemoryIndex.java
-- 이 파일을 씀 (4): service:search/ SearchIndexFactory.java; service:search/elasticsearch/ ElasticSearchSourceBuilderFactory.java; service:search/opensearch/ OpenSearchSourceBuilderFactory.java; service:search/vector/ VectorDocBuilder.java
-- 이 파일이 씀 (4): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:search/indexes/ SearchIndex.java, TaggableIndex.java
+- 이 파일을 씀 (8): service:search/ SearchIndexFactory.java; service:search/elasticsearch/ ElasticSearchSourceBuilderFactory.java; service:search/indexes/ ContextFileIndex.java; service:search/opensearch/ OpenSearchSourceBuilderFactory.java; service:search/security/ ContextMemorySearchVisibility.java; service:search/vector/ OpenSearchVectorService.java, VectorDocBuilder.java, VectorSearchQueryBuilder.java
+- 이 파일이 씀 (6): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:jdbi3/ ContextMemoryRepository.java; service:search/indexes/ SearchIndex.java, TaggableIndex.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (2): schema:entity/context/ contextMemory.json; schema:type/ entityReference.json
 
 ## DashboardDataModelIndex.java
@@ -107,6 +107,11 @@
 ## DataAssetIndex.java
 - 이 파일을 씀 (14): service:search/indexes/ APIEndpointIndex.java, ContainerIndex.java, DashboardDataModelIndex.java, DashboardIndex.java, DirectoryIndex.java, FileIndex.java, MlModelIndex.java, PipelineIndex.java, SearchEntityIndex.java, SpreadsheetIndex.java, StoredProcedureIndex.java, TableIndex.java, TopicIndex.java, WorksheetIndex.java
 - 이 파일이 씀 (3): service:search/indexes/ LineageIndex.java, ServiceBackedIndex.java, TaggableIndex.java
+
+## DataContractIndex.java
+- 이 파일을 씀 (1): service:search/ SearchIndexFactory.java
+- 이 파일이 씀 (2): service:/ Entity.java; service:search/indexes/ SearchIndex.java
+- 쓰는 스키마 (1): schema:entity/data/ dataContract.json
 
 ## DataProductIndex.java
 - 이 파일을 씀 (1): service:search/ SearchIndexFactory.java
@@ -296,7 +301,7 @@
 - 이 파일이 씀 (3): service:/ Entity.java; service:search/indexes/ DataAssetIndex.java, SearchIndex.java
 
 ## SearchIndex.java
-- 이 파일을 씀 (66): service:/ Entity.java; service:apps/bundles/searchIndex/ ElasticSearchBulkSink.java, ElasticSearchIndexSink.java, OpenSearchBulkSink.java, OpenSearchIndexSink.java; service:jdbi3/ TestSuiteRepository.java, PipelineRepository.java; service:resources/search/ SearchResource.java; service:resources/settings/ SettingsCache.java; service:search/ SearchIndexFactory.java, SearchRepository.java; service:search/elasticsearch/ ElasticSearchSourceBuilderFactory.java; service:search/indexes/ AIContextIndex.java, APIEndpointIndex.java, AggregatedCostAnalysisReportDataIndex.java, ClassificationIndex.java, ColumnIndex.java, ColumnSearchIndex.java, ContainerIndex.java, ContextFileIndex.java, ContextMemoryIndex.java, DashboardDataModelIndex.java, DashboardIndex.java, DataProductIndex.java, DirectoryIndex.java, DomainIndex.java, DriveServiceIndex.java, EntityReportDataIndex.java, FileIndex.java, FolderIndex.java, GlossaryTermIndex.java, IngestionPipelineIndex.java, LineageIndex.java, McpExecutionIndex.java, MetricGroupIndex.java, MlModelIndex.java, PageIndex.java, PipelineExecutionIndex.java, PipelineIndex.java, QueryCostRecordIndex.java, QueryIndex.java, RawCostAnalysisReportDataIndex.java, RelationshipTypeIndex.java, ReportDataIndexes.java, SearchEntityIndex.java, SecurityServiceIndex.java, ServiceBackedIndex.java, SpreadsheetIndex.java, StoredProcedureIndex.java, TableIndex.java, TagIndex.java, TaggableIndex.java, TeamIndex.java, TestCaseIndex.java, TestCaseResolutionStatusIndex.java, TestCaseResultIndex.java, TopicIndex.java, UserIndex.java, WebAnalyticEntityViewReportDataIndex.java, WebAnalyticUserActivityReportDataIndex.java, WorksheetIndex.java, DatabaseIndex.java, MetricIndex.java, TestSuiteIndex.java; service:search/opensearch/ OpenSearchSourceBuilderFactory.java; service:workflows/searchIndex/ ReindexingUtil.java
+- 이 파일을 씀 (66): service:/ Entity.java; service:apps/bundles/searchIndex/ ElasticSearchBulkSink.java, OpenSearchBulkSink.java, OpenSearchIndexSink.java; service:jdbi3/ TestSuiteRepository.java, PipelineRepository.java; service:resources/search/ SearchResource.java; service:resources/settings/ SettingsCache.java; service:search/ SearchIndexFactory.java, SearchRepository.java; service:search/elasticsearch/ ElasticSearchSourceBuilderFactory.java; service:search/indexes/ AIContextIndex.java, APIEndpointIndex.java, AggregatedCostAnalysisReportDataIndex.java, ClassificationIndex.java, ColumnIndex.java, ColumnSearchIndex.java, ContainerIndex.java, ContextFileIndex.java, ContextMemoryIndex.java, DashboardDataModelIndex.java, DashboardIndex.java, DataContractIndex.java, DataProductIndex.java, DirectoryIndex.java, DomainIndex.java, DriveServiceIndex.java, EntityReportDataIndex.java, FileIndex.java, FolderIndex.java, GlossaryTermIndex.java, IngestionPipelineIndex.java, LineageIndex.java, McpExecutionIndex.java, MetricGroupIndex.java, MlModelIndex.java, PageIndex.java, PipelineExecutionIndex.java, PipelineIndex.java, QueryCostRecordIndex.java, QueryIndex.java, RawCostAnalysisReportDataIndex.java, RelationshipTypeIndex.java, ReportDataIndexes.java, SearchEntityIndex.java, SecurityServiceIndex.java, ServiceBackedIndex.java, SpreadsheetIndex.java, StoredProcedureIndex.java, TableIndex.java, TagIndex.java, TaggableIndex.java, TeamIndex.java, TestCaseIndex.java, TestCaseResolutionStatusIndex.java, TestCaseResultIndex.java, TopicIndex.java, UserIndex.java, WebAnalyticEntityViewReportDataIndex.java, WebAnalyticUserActivityReportDataIndex.java, WorksheetIndex.java, DatabaseIndex.java, MetricIndex.java, TestSuiteIndex.java; service:search/opensearch/ OpenSearchSourceBuilderFactory.java; service:workflows/searchIndex/ ReindexingUtil.java
 - 이 파일이 씀 (17): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ CollectionDAO.java, LineageRepository.java; service:resources/settings/ SettingsCache.java; service:search/ EntityBuilderConstant.java, SearchIndexUtils.java; service:search/indexes/ AIContextIndex.java, DocBuildContext.java, LineageIndex.java, ServiceBackedIndex.java, TaggableIndex.java; service:util/ FullyQualifiedName.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java, ServiceEntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (8): schema:api/lineage/ esLineageData.json; schema:entity/data/ table.json; schema:type/ basic.json, changeSummaryMap.json, entityLineage.json, entityReference.json, entityRelationship.json, include.json
 
@@ -357,13 +362,13 @@
 
 ## TestCaseResolutionStatusIndex.java
 - 이 파일을 씀 (3): service:search/ SearchIndexFactory.java; service:search/elasticsearch/ ElasticSearchSourceBuilderFactory.java; service:search/opensearch/ OpenSearchSourceBuilderFactory.java
-- 이 파일이 씀 (4): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:search/indexes/ SearchIndex.java, TestSuiteIndex.java
-- 쓰는 스키마 (6): schema:entity/data/ table.json; schema:tests/ testCase.json, testCaseResolutionStatus.json, testSuite.json; schema:type/ entityReference.json, include.json
+- 이 파일이 씀 (7): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ EntityRepository.java; service:resources/feeds/ MessageParser.java; service:search/indexes/ SearchIndex.java, TestSuiteIndex.java
+- 쓰는 스키마 (7): schema:entity/data/ table.json; schema:tests/ testCase.json, testCaseResolutionStatus.json, testSuite.json; schema:type/ entityReference.json, include.json, tagLabel.json
 
 ## TestCaseResultIndex.java
 - 이 파일을 씀 (3): service:search/ SearchIndexFactory.java; service:search/elasticsearch/ ElasticSearchSourceBuilderFactory.java; service:search/opensearch/ OpenSearchSourceBuilderFactory.java
-- 이 파일이 씀 (9): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ DataQualityDimensionRepository.java, TestCaseRepository.java; service:resources/feeds/ MessageParser.java; service:search/ SearchIndexUtils.java; service:search/indexes/ SearchIndex.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
-- 쓰는 스키마 (5): schema:entity/data/ table.json; schema:tests/ basic.json, testCase.json, testDefinition.json; schema:type/ include.json
+- 이 파일이 씀 (10): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ DataQualityDimensionRepository.java, EntityRepository.java, TestCaseRepository.java; service:resources/feeds/ MessageParser.java; service:search/ SearchIndexUtils.java; service:search/indexes/ SearchIndex.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 쓰는 스키마 (6): schema:entity/data/ table.json; schema:tests/ basic.json, testCase.json, testDefinition.json; schema:type/ include.json, tagLabel.json
 
 ## TestSuiteIndex.java
 - 이 파일을 씀 (3): service:search/ SearchIndexFactory.java; service:search/indexes/ TestCaseIndex.java, TestCaseResolutionStatusIndex.java

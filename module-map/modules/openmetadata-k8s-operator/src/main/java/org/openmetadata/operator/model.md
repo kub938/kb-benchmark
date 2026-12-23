@@ -27,7 +27,7 @@ OMJob, CronOMJob 커스텀 리소스의 모델. OMJobSpec 과 OMJobStatus, OMJob
 - 이 파일이 씀 (1): openmetadata-k8s-operator/src/main/java/org/openmetadata/operator/model/ OMJobResource.java
 
 ## OMJobSpec.java
-- 이 파일을 씀 (4): openmetadata-k8s-operator/src/main/java/org/openmetadata/operator/controller/ CronOMJobReconciler.java; openmetadata-k8s-operator/src/main/java/org/openmetadata/operator/model/ CronOMJobSpec.java, OMJobResource.java; openmetadata-k8s-operator/src/main/java/org/openmetadata/operator/service/ PodManager.java
+- 이 파일을 씀 (5): openmetadata-k8s-operator/src/main/java/org/openmetadata/operator/controller/ CronOMJobReconciler.java; openmetadata-k8s-operator/src/main/java/org/openmetadata/operator/model/ CronOMJobSpec.java, OMJobResource.java; openmetadata-k8s-operator/src/main/java/org/openmetadata/operator/service/ PodManager.java; openmetadata-k8s-operator/src/main/java/org/openmetadata/operator/util/ LabelBuilder.java
 
 ## OMJobStatus.java
 - 이 파일을 씀 (3): openmetadata-k8s-operator/src/main/java/org/openmetadata/operator/controller/ OMJobReconciler.java; openmetadata-k8s-operator/src/main/java/org/openmetadata/operator/model/ OMJobResource.java; openmetadata-k8s-operator/src/main/java/org/openmetadata/operator/service/ PodManager.java

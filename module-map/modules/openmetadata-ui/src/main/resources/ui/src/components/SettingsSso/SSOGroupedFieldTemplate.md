@@ -7,4 +7,4 @@ SSO 설정 폼의 필드를 FieldGroup 단위로 묶어 그려주는 SSOGroupedF
 
 ## SSOGroupedFieldTemplate.tsx
 - 이 파일을 씀 (1): ui:components/SettingsSso/SSOConfigurationForm/ SSOConfigurationForm.tsx
-- 이 파일이 씀 (3): ui:components/SettingsSso/SSOGroupedFieldTemplate/ SSOGroupedFieldTemplate.interface.ts; ui:constants/ Services.constant.ts; ui:utils/ ServiceUtilClassBase.ts
+- 이 파일이 씀 (8): ui-core:components/application/accordion/ accordion.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:icons/ Plus.tsx; ui:components/SettingsSso/SSOGroupedFieldTemplate/ SSOGroupedFieldTemplate.interface.ts; ui:constants/ SSO.constant.ts, Services.constant.ts; ui:utils/ ServiceUtilClassBase.ts

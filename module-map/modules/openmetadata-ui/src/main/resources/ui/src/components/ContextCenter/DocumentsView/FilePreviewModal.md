@@ -1,8 +1,6 @@
 # openmetadata-ui/src/main/resources/ui/src/components/ContextCenter/DocumentsView/FilePreviewModal
 
-컨텍스트 센터 문서 보기의 파일 미리보기 모달 FilePreviewModal. MAX_PREVIEW_SIZE 로 미리볼 수 있는 크기를 제한한다.
-
-## FilePreviewModal.constants.ts
+Context Center 문서 보기의 파일 미리보기 모달. FilePreviewModal과 FilePreviewModalProps 타입을 둔다.
 
 ## FilePreviewModal.tsx
 - 이 파일을 씀 (1): ui:pages/ContextCenterPage/ContextCenterDocumentsPage/ ContextCenterDocumentsPage.tsx

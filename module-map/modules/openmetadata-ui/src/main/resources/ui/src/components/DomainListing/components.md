@@ -4,9 +4,10 @@
 
 ## DomainTreeView.tsx
 - 이 파일을 씀 (1): ui:components/DomainListing/ DomainListPage.tsx
-- 이 파일이 씀 (24): ui-core:/ index.ts; ui-core:components/application/empty-placeholder/ empty-placeholder.tsx; ui-core:components/base/avatar/ avatar.tsx; ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Domain.tsx, Expand.tsx, NoSearch.tsx; ui:components/Domain/DomainDetails/ DomainDetails.component.tsx; ui:components/common/Loader/ Loader.tsx; ui:components/common/ResizablePanels/ ResizableLeftPanels.tsx; ui:context/PermissionProvider/ PermissionProvider.tsx; ui:enums/ entity.enum.ts; ui:hooks/ useApplicationStore.ts, useDomainStore.ts; ui:rest/ domainAPI.ts; ui:utils/ DomainFilterUtils.ts, DomainRestrictionUtils.ts, DomainUtils.tsx, EntityNameUtils.ts, IconUtils.tsx, StringUtils.ts, ToastUtils.ts
+- 이 파일이 씀 (23): ui-core:/ index.ts; ui-core:components/application/empty-placeholder/ empty-placeholder.tsx; ui-core:components/base/avatar/ avatar.tsx; ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Globe01.tsx, NoSearch.tsx, Plus.tsx; ui:components/Domain/DomainDetails/ DomainDetails.component.tsx; ui:components/common/Loader/ Loader.tsx; ui:components/common/ResizablePanels/ ResizableLeftPanels.tsx; ui:context/PermissionProvider/ PermissionProvider.tsx; ui:enums/ entity.enum.ts; ui:hooks/ useApplicationStore.ts, useDomainStore.ts; ui:rest/ domainAPI.ts; ui:utils/ DomainFilterUtils.ts, DomainRestrictionUtils.ts, EntityNameUtils.ts, IconUtils.tsx, StringUtils.ts, ToastUtils.ts
 - 쓰는 스키마 (3): schema:entity/domains/ domain.json; schema:entity/policies/ policy.json; schema:type/ entityReference.json
 
 ## DomainTypeChip.tsx
 - 이 파일을 씀 (2): ui:components/common/atoms/domain/ui/ domainFieldRenderers.tsx, useDomainRenderers.tsx
-- 이 파일이 씀 (2): ui-core:components/base/badges/ badges.tsx; ui-core:components/foundations/ typography.tsx
+- 이 파일이 씀 (3): ui-core:components/base/badges/ badges.tsx; ui-core:components/foundations/ typography.tsx; ui:constants/ Domain.constants.ts
+- 쓰는 스키마 (1): schema:entity/domains/ domain.json

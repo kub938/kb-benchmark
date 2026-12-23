@@ -4,4 +4,4 @@
 
 ## QueryUsedByOtherTable.component.tsx
 - 이 파일을 씀 (1): ui:components/Database/TableQueries/ QueryCard.tsx
-- 이 파일이 씀 (11): ui:components/Database/TableQueries/ TableQueries.interface.ts; ui:components/Entity/EntityLabel/ EntityLabel.component.tsx; ui:components/common/AsyncSelect/ AsyncSelect.tsx; ui:components/common/Loader/ Loader.tsx; ui:constants/ Query.constant.ts, constants.ts; ui:enums/ entity.enum.ts, search.enum.ts; ui:rest/ searchAPI.ts; ui:utils/ EntityNameUtils.ts, RouterUtils.ts
+- 이 파일이 씀 (12): ui-core:components/application/popover/ popover.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/foundations/ typography.tsx; ui:components/DataAssets/DataAssetAsyncSelectList/ DataAssetAsyncSelectList.interface.ts, DataAssetAsyncSelectList.tsx; ui:components/Database/TableQueries/ TableQueries.interface.ts; ui:constants/ Query.constant.ts; ui:enums/ entity.enum.ts, search.enum.ts; ui:utils/ EntityNameUtils.ts, RouterUtils.ts

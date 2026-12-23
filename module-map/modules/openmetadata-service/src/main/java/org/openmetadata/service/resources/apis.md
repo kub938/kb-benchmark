@@ -20,6 +20,6 @@ API 컬렉션(APICollectionResource)과 API 엔드포인트(APIEndpointResource)
 
 ## APIEndpointResource.java
 - 이 파일을 씀 (1): service:jdbi3/ APIEndpointRepository.java
-- 이 파일이 씀 (9): service:/ Entity.java; service:jdbi3/ APIEndpointRepository.java, ListFilter.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/apis/ APIEndpointMapper.java; service:security/ Authorizer.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
+- 이 파일이 씀 (10): service:/ Entity.java; service:jdbi3/ APIEndpointRepository.java, ListFilter.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/apis/ APIEndpointMapper.java; service:security/ Authorizer.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ FieldInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
 - 쓰는 스키마 (8): schema:api/ voteRequest.json; schema:api/data/ createAPIEndpoint.json, restoreEntity.json; schema:entity/data/ apiEndpoint.json; schema:type/ bulkDeleteStaleRequest.json, changeEvent.json, entityHistory.json, include.json
 - API (1): ui:rest/ apiEndpointsAPI.ts

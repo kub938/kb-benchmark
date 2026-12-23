@@ -4,4 +4,4 @@
 
 ## ElkLayoutUtils.ts
 - 이 파일을 씀 (1): ui:components/Lineage/Lineage/ Lineage.tsx
-- 이 파일이 씀 (5): ui:constants/ Lineage.constants.ts; ui:hooks/ useLineageStore.ts; ui:utils/ CanvasUtils.ts, EntityLineageNodeUtils.ts; ui:utils/Lineage/Layout/ELKUtil/ ELKUtil.ts
+- 이 파일이 씀 (4): ui:constants/ Lineage.constants.ts; ui:hooks/ useLineageStore.ts; ui:utils/ CanvasUtils.ts; ui:utils/Lineage/Layout/ELKUtil/ ELKUtil.ts

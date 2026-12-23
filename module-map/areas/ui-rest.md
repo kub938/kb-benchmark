@@ -5,11 +5,11 @@
 경로 앞의 service:, ui:, ui-core:, schema: 는 줄인 표시다. 고를 때 이대로 적으면 된다.
 
 ## ui:rest
-백엔드 REST 호출 모듈 모음. 엔티티별 API(tableAPI, glossaryAPI, tagAPI 등), 검색, KPI, 인증, 계약, 알림, 페르소나 호출과 axiosClient 를 둔다.
-- 파일 89개
+서버 REST API 호출 함수 모음. axiosClient 와 interceptor, 엔티티별 API(tableAPI, userAPI, glossaryAPI, KpiAPI, alertsAPI, dataProductAPI, domainAPI, tasksAPI 등)를 담는다.
+- 파일 91개
 - 이어진 모듈: ui:utils, schema:type, schema:api/data, ui:interface
 
 ## ui:rest/queries
-엔티티를 FQN 으로 가져오는 React Query 공용 코드. 테이블, 대시보드, 용어집, 태그, 도메인 등의 queryKey, queryFn, prefetch 함수가 있다.
-- 파일 23개
+React Query 용 엔티티 조회 쿼리 정의. 테이블, 대시보드, 토픽, 도메인, 용어집 용어 등의 queryKey, queryFn 과 prefetch 함수를 FQN 기준으로 제공한다.
+- 파일 24개
 - 이어진 모듈: ui:rest, ui:enums, schema:entity/data, schema:type

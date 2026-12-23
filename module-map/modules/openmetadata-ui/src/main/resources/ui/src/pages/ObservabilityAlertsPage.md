@@ -12,7 +12,7 @@
 
 ## ObservabilityAlertsPage.tsx
 - 이 파일을 씀 (1): ui:components/AppRouter/ AuthenticatedAppRouter.tsx
-- 이 파일이 씀 (8): ui:components/PageLayoutV1/ PageLayoutV1.tsx; ui:components/common/DeleteModal/ DeleteModal.tsx; ui:enums/ entity.enum.ts; ui:pages/ObservabilityAlertsPage/components/ ObservabilityAlertsHeader.tsx, ObservabilityAlertsTable.tsx; ui:pages/ObservabilityAlertsPage/hooks/ useObservabilityAlerts.ts; ui:utils/ EntityNameUtils.ts; ui:utils/DeleteWidget/ DeleteWidgetUtils.ts
+- 이 파일이 씀 (10): ui-core:components/base/grid/ grid.tsx; ui:components/PageLayoutV1/ PageLayoutV1.tsx; ui:components/common/DeleteModal/ DeleteModal.tsx; ui:enums/ entity.enum.ts; ui:pages/ObservabilityAlertsPage/components/ ObservabilityAlertsHeader.tsx, ObservabilityAlertsTable.tsx; ui:pages/ObservabilityAlertsPage/hooks/ useObservabilityAlerts.ts; ui:utils/ EntityNameUtils.ts; ui:utils/DeleteWidget/ DeleteWidgetUtils.ts; ui:utils/common/ layout.utils.ts
 
 ## ObservabilityAlertsPage.utils.ts
 - 이 파일을 씀 (2): ui:components/observability/Alerts/ ObservabilityAlertsAiTable.component.tsx; ui:pages/ObservabilityAlertsPage/components/ ObservabilityAlertsTable.tsx

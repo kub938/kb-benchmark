@@ -17,15 +17,14 @@ OpenSearchDataInsightsClient. OpenSearch 에 컴포넌트·인덱스 템플릿�
 - 이어진 모듈: service:apps/bundles/insights/search, service:apps/bundles/insights, service:apps/bundles/insights/search/elasticsearch, service:search/opensearch
 
 ## service:apps/bundles/searchIndex
-검색 재색인 앱. SearchIndexApp 과 ReindexingOrchestrator 가 엔티티를 색인하고 ES·OS 벌크 싱크, 서킷 브레이커, 통계, 진행 리스너를 쓴다.
-- 파일 35개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(OrphanedIndexCleaner.java, ReindexingOrchestrator.java); 새 이름: detachOrphanedIndexesFromAliases, detachIfOrphaned, isOrphanedIndex, isKnownCanonicalIndex, managedAliases, detachOrphanedIndexesPreFlight
+검색 인덱스 재색인 앱. SearchIndexApp 과 ReindexingOrchestrator 가 작업을 실행하고 ElasticSearchBulkSink, OpenSearchBulkSink 가 대량 색인하며 DistributedIndexingStrategy 가 분산 처리한다.
+- 파일 34개
 - 이어진 모듈: service:apps/bundles/searchIndex/distributed, service:search, schema:system, service:apps/bundles/searchIndex/listeners
 
 ## service:apps/bundles/searchIndex/distributed
 분산 검색 재색인. DistributedSearchIndexCoordinator 가 파티션과 락을 관리하고 Executor, PartitionWorker, JobRecoveryManager 가 처리와 복구를 맡는다.
 - 파일 18개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(DistributedSearchIndexCoordinator.java, JobRecoveryManager.java); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 5개 바뀜(DistributedJobParticipant.java, DistributedSearchIndexCoordinator.java, DistributedSearchIndexExecutor.java, JobRecoveryManager.java, PartitionWorker.java); 새 이름: startJobIfReady, endJobStoppedBeforeStart, finalResult, markStopped
 - 이어진 모듈: service:apps/bundles/searchIndex, service:jdbi3, service:, service:search
 
 ## service:apps/bundles/searchIndex/listeners
@@ -47,36 +46,30 @@ OpenSearchDataInsightsClient. OpenSearch 에 컴포넌트·인덱스 템플릿�
 ## service:events/lifecycle/handlers
 엔티티 생명주기 핸들러. SearchIndexHandler 가 검색 문서를 갱신하고 DomainSyncHandler 가 도메인을 동기화하며 IncidentTcrsSyncHandler 가 인시던트 상태를 옮긴다.
 - 이 영역의 파일 1개 (폴더 전체 3개): SearchIndexHandler.java
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DomainSyncHandler.java); 새 이름: syncConversationDomains, hasDomainsChange, containsDomainsChange; 없어진 이름: findDomainsChange, findDomainsInChanges, hasDomainsRemoved
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(DomainSyncHandler.java, SearchIndexHandler.java); 새 이름: syncConversationDomains, hasDomainsChange, containsDomainsChange; 없어진 이름: findDomainsChange, findDomainsInChanges, hasDomainsRemoved
 - 이어진 모듈: service:search, service:events/lifecycle, schema:type, service:security/policyevaluator
 
-## service:events/scheduled
-주기 실행 작업. EventSubscriptionScheduler 가 알림 구독 발행을 예약하고 DatabseAndSearchServiceStatusJob 이 DB 와 검색 서비스 상태를 점검한다.
-- 이 영역의 파일 1개 (폴더 전체 4개): DatabseAndSearchServiceStatusJob.java
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(EventSubscriptionScheduler.java); 새 이름: syncScheduledState, isSettled, applyScheduledState, shouldBeScheduled, versionOf, readCommitted, newPublisher, setDestinationStatuses, removeAlertJob
-- 이어진 모듈: service:search, service:, service:apps/bundles/searchIndex
-
 ## service:jdbi3
-JDBI 기반 저장소 계층. EntityRepository 를 상속한 엔티티별 Repository 와 CollectionDAO 및 도메인별 DAO 가 DB 저장, 관계, 필드 채우기를 맡는다.
-- 이 영역의 파일 3개 (폴더 전체 175개): IndexMappingVersionDAO.java, IndexMappingVersionMapper.java, SearchReindexDAOs.java
+JDBI3 저장소와 DAO 계층. EntityRepository 를 기반으로 TableRepository, GlossaryRepository, ClassificationRepository 같은 엔티티별 저장소와 CollectionDAO, ListFilter 가 DB 조회·저장을 맡는다.
+- 이 영역의 파일 3개 (폴더 전체 187개): IndexMappingVersionDAO.java, IndexMappingVersionMapper.java, SearchReindexDAOs.java
 - 이어진 모듈: service:jdbi3/locator, service:apps/bundles/searchIndex/distributed, service:apps/bundles/searchIndex, service:apps/bundles/searchIndex/stats
 
 ## service:llm
 Anthropic, OpenAI, Bedrock, Google Gemini 에 대한 LLM 채팅 완성 클라이언트. LLMCompletionClient 의 동시 호출 제한과 LLMClientHolder 의 공유 인스턴스, 설정별 LLMCompletionClientFactory 를 포함한다.
 - 파일 11개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(LLMClientHolder.java); 새 이름: isMemoryExtractionEnabled
-- 이어진 모듈: schema:configuration, service:context/center, service:, service:jdbi3
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(LLMClientHolder.java, LLMCompletionClient.java); 새 이름: isMemoryExtractionEnabled, isOntologyMemoryDerivationEnabled
+- 이어진 모듈: schema:configuration, service:context/center, service:ontology, service:
 
 ## service:resources/search
 검색 REST API. SearchResource 가 검색·집계·내보내기·자연어 검색·재색인을 처리하고 VectorSearchResource 가 벡터 검색, SearchReindexResource 가 색인 실패를 조회한다.
 - 파일 3개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(SearchReindexResource.java, SearchResource.java); 새 이름: getIndexedEntityTypes
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(SearchReindexResource.java, SearchResource.java); 새 이름: cachedSearch, executeSearch, requireNonNegative, getIndexedEntityTypes
 - 이어진 모듈: service:search, service:security, ui:rest, service:jdbi3
 
 ## service:resources/system
 시스템 설정과 설정 화면에 쓰는 REST API. SystemResource 가 검색 설정과 용어 관계 유형을 다루고 ConfigResource 가 인증·로그인 설정을 주며 IndexResource 가 index.html 을 서빙한다.
 - 이 영역의 파일 2개 (폴더 전체 5개): IndexResource.java, SearchSettingsHandler.java
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(IndexResource.java, SearchSettingsHandler.java, SystemResource.java); 새 이름: getSilentCallbackFile, getSilentCallbackEtag, annotateHighlightableFields, listConfiguredSearchFieldsAsAllowed, allowedFieldsFor, validateHighlightFields, storedHighlightFields, unsupportedHighlightMessage, storedSearchSettings, forResponse, relationshipTypeUpdate, previousRelationshipTypeSettings 외 18개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(ConfigResource.java, IndexResource.java, SearchSettingsHandler.java, SystemResource.java); 새 이름: getSilentCallbackFile, getSilentCallbackEtag, annotateHighlightableFields, listConfiguredSearchFieldsAsAllowed, allowedFieldsFor, validateHighlightFields, storedHighlightFields, unsupportedHighlightMessage, storedSearchSettings, forResponse, getSettingsSource, adoptDeploymentConfig 외 21개
 - 이어진 모듈: service:, schema:configuration, common/src/main/java/org/openmetadata/common/utils, service:exception
 
 ## service:resources/testsupport
@@ -85,8 +78,8 @@ Anthropic, OpenAI, Bedrock, Google Gemini 에 대한 LLM 채팅 완성 클라이
 - 이어진 모듈: common/src/main/java/org/openmetadata/common/utils, service:, service:resources, service:search
 
 ## service:search
-검색 계층 공통부. SearchRepository, SearchClient 인터페이스와 컬럼 집계(ColumnAggregator), 쿼리 필터 파서, 인덱스 재생성(DefaultRecreateHandler), 매핑 버전 추적을 둔다.
-- 파일 61개
+검색 계층의 공통 인터페이스와 유틸. SearchRepository, SearchClient, 컬럼 집계(ColumnAggregator), 쿼리 필터 파서, 색인 재생성(DefaultRecreateHandler), 매핑 버전 추적, 재시도 큐를 둔다.
+- 파일 64개
 - 이어진 모듈: service:jdbi3, service:search/indexes, service:search/elasticsearch, service:search/opensearch
 
 ## service:search/capability
@@ -95,8 +88,8 @@ Anthropic, OpenAI, Bedrock, Google Gemini 에 대한 LLM 채팅 완성 클라이
 - 이어진 모듈: service:, service:search, service:search/scripts, service:search/validation
 
 ## service:search/elasticsearch
-Elasticsearch 구현. ElasticSearchClient 와 Search/Entity/Index/Aggregation 매니저, 리니지 그래프 빌더, 소스 빌더 팩토리가 색인과 검색, 집계를 수행한다.
-- 파일 21개
+Elasticsearch 구현체. ElasticSearchClient, 검색·엔티티·색인 관리자, 리니지 그래프 빌더(ESLineageGraphBuilder), RBAC 쿼리, 컬럼 집계, 색인 Sink와 프로세서를 제공한다.
+- 파일 22개
 - 이어진 모듈: service:search, service:search/opensearch, service:search/elasticsearch/dataInsightAggregators, schema:api/lineage
 
 ## service:search/elasticsearch/aggregations
@@ -123,13 +116,14 @@ Elasticsearch 용 쿼리 빌더 ElasticQueryBuilder 와 ElasticQueryBuilderFacto
 - 이어진 모듈: service:search, service:util, service:resources/system, openmetadata-spec/src/main/java/org/openmetadata/search
 
 ## service:search/indexes
-엔티티별 검색 인덱스 문서 구성. TableIndex, GlossaryTermIndex 등이 buildSearchIndexDocInternal 로 문서를 만들고 LineageIndex, AIContextIndex 같은 믹스인이 공통 필드를 채운다.
-- 파일 80개
+엔티티별 검색 색인 문서 빌더. TableIndex, DashboardIndex 등이 buildSearchIndexDocInternal로 검색 문서를 만들고 LineageIndex, TaggableIndex 같은 믹스인으로 공통 필드를 채운다.
+- 파일 81개
 - 이어진 모듈: service:search, service:, schema:entity/data, schema:type
 
 ## service:search/lineage
 검색 기반 계보 그래프 계산. AbstractLineageGraphBuilder 와 그래프 크기별 전략(Small, Medium, Large, Streaming), Guava 캐시, 도메인 가지치기(LineageDomainFilter)를 담는다.
 - 파일 18개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AbstractLineageGraphBuilder.java); 새 이름: pageDocuments, documentsByHash
 - 이어진 모듈: schema:api/lineage, service:search/elasticsearch, service:search/opensearch, service:search
 
 ## service:search/models
@@ -143,8 +137,8 @@ Elasticsearch 용 쿼리 빌더 ElasticQueryBuilder 와 ElasticQueryBuilderFacto
 - 이어진 모듈: service:search, service:search/elasticsearch, service:search/opensearch, schema:configuration
 
 ## service:search/opensearch
-OpenSearch 구현. OpenSearchClient 와 Search/Entity/Index/Aggregation 매니저, 리니지 그래프 빌더, 소스 빌더 팩토리가 색인과 검색, 집계를 수행한다.
-- 파일 22개
+OpenSearch 구현체. OpenSearchClient, 검색·엔티티·색인 관리자, OSLineageGraphBuilder, RBAC 쿼리, 컬럼 집계, 색인 Sink와 프로세서로 Elasticsearch 쪽과 같은 기능을 제공한다.
+- 파일 23개
 - 이어진 모듈: service:search, service:search/elasticsearch, service:search/opensearch/dataInsightAggregator, schema:api/lineage
 
 ## service:search/opensearch/aggregations
@@ -167,7 +161,7 @@ OpenSearch 용 쿼리 빌더 OpenSearchQueryBuilder 와 OpenSearchQueryBuilderFa
 ## service:search/queries
 검색 엔진에 독립적인 쿼리 빌더 추상화 OMQueryBuilder 와 이를 만드는 QueryBuilderFactory.
 - 파일 2개
-- 이어진 모듈: service:search/security, service:search/elasticsearch, service:search/elasticsearch/queries, service:search/opensearch
+- 이어진 모듈: service:search/security, service:search/elasticsearch, service:search/opensearch, service:search/elasticsearch/queries
 
 ## service:search/scripts
 검색 문서를 갱신하는 스크립트 정의. IndexUpdateScript 와, deleted 필드를 Painless 로 바꿔 소프트 삭제를 반영하는 SoftDeleteScript 를 담는다.
@@ -175,10 +169,9 @@ OpenSearch 용 쿼리 빌더 OpenSearchQueryBuilder 와 OpenSearchQueryBuilderFa
 - 이어진 모듈: service:search/capability, service:search, service:search/validation
 
 ## service:search/security
-검색 결과에 접근 권한을 적용하는 모듈. RBACConditionEvaluator 가 정책 조건을 검색 쿼리로 바꾸고 ConditionCollector 가 조건을 모으며 ContextMemorySearchVisibility 가 메모리 노출을 제한한다.
-- 파일 3개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(RBACConditionEvaluator.java); 새 이름: warnUntranslatedFunction, literalArgumentValue, matchAnyServiceAttribute, matchAnyServiceType
-- 이어진 모듈: service:search/elasticsearch, service:search/opensearch, service:search/queries, service:security/policyevaluator
+검색 시점 접근 제어. RBACConditionEvaluator가 정책 조건을 검색 쿼리로 바꾸고 ContextMemorySearchVisibility가 볼 수 없는 Context Memory 문서를 걸러낸다.
+- 파일 4개
+- 이어진 모듈: service:search/elasticsearch, service:search/opensearch, service:search/queries, service:search
 
 ## service:search/validation
 부팅 시 indexMapping.json 을 점검하는 IndexMappingValidator. 로드한 인덱스 매핑 정의가 올바른지 validate 로 검사한다.
@@ -186,8 +179,8 @@ OpenSearch 용 쿼리 빌더 OpenSearchQueryBuilder 와 OpenSearchQueryBuilderFa
 - 이어진 모듈: service:search/capability, service:search/scripts, openmetadata-spec/src/main/java/org/openmetadata/search
 
 ## service:search/vector
-벡터·시맨틱 검색. OpenSearchVectorService, ElasticSearchVectorService 가 임베딩 청크를 색인하고 VectorDocBuilder, VectorSearchQueryBuilder 가 청크 문서와 kNN 질의를 만든다.
-- 파일 14개
+벡터 임베딩 검색. VectorEmbeddingHandler가 엔티티 변경 시 임베딩을 갱신하고 VectorDocBuilder가 청크 문서를 만들며, OpenSearchVectorService와 VectorSearchQueryBuilder가 하이브리드 검색을 수행한다.
+- 파일 15개
 - 이어진 모듈: openmetadata-spec/src/main/java/org/openmetadata/schema, schema:entity/data, service:, service:jdbi3
 
 ## service:search/vector/client
@@ -203,8 +196,8 @@ OpenSearch 용 쿼리 빌더 OpenSearchQueryBuilder 와 OpenSearchQueryBuilderFa
 - 이어진 모듈: service:search/vector, openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools, service:apps/bundles/searchIndex, openmetadata-mcp/src/main/java/org/openmetadata/mcp/util
 
 ## service:secrets/converter
-시크릿 처리용 연결 클래스 변환기. ClassConverterFactory 가 서비스별 ClassConverter(BigQuery, Postgres, Tableau 등)를 골라 Object 필드를 구체 연결 클래스로 바꾼다.
-- 이 영역의 파일 2개 (폴더 전체 56개): ElasticSearchConnectionClassConverter.java, OpenSearchConnectionClassConverter.java
+서비스 연결 설정을 구체 클래스로 변환하는 ClassConverter 모음. ClassConverterFactory가 BigQuery, Hive, Postgres 등 커넥션별 컨버터를 골라 Object 필드를 실제 타입으로 바꾼다.
+- 이 영역의 파일 2개 (폴더 전체 55개): ElasticSearchConnectionClassConverter.java, OpenSearchConnectionClassConverter.java
 - 이어진 모듈: schema:entity/services/connections/search/elasticSearch, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, schema:entity/services/connections/common, schema:entity/services/connections/search
 
 ## service:workflows/interfaces
@@ -215,6 +208,7 @@ OpenSearch 용 쿼리 빌더 OpenSearchQueryBuilder 와 OpenSearchQueryBuilderFa
 ## service:workflows/searchIndex
 검색 재인덱싱용 엔티티 읽기. PaginatedEntitiesSource와 PaginatedEntityTimeSeriesSource가 페이지·커서로 읽고 ReindexingUtil이 통계와 오류를 처리한다.
 - 파일 3개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(PaginatedEntitiesSource.java, PaginatedEntityTimeSeriesSource.java, ReindexingUtil.java); 이름은 그대로
 - 이어진 모듈: service:jdbi3, schema:system, service:apps/bundles/searchIndex, service:search/elasticsearch
 
 ## openmetadata-shaded-deps/elasticsearch-dep/src/main/java/elasticsearch

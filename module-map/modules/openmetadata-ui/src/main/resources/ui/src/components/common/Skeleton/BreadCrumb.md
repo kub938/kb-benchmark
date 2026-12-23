@@ -4,4 +4,4 @@
 
 ## TitleBreadcrumbSkeleton.component.tsx
 - 이 파일을 씀 (2): ui:components/DataAssets/DataAssetsHeader/ DataAssetsHeader.component.tsx; ui:components/common/TitleBreadcrumb/ TitleBreadcrumb.component.tsx
-- 이 파일이 씀 (1): ui:components/common/Skeleton/ Skeleton.interfaces.ts
+- 이 파일이 씀 (3): ui-core:components/base/box/ box.tsx; ui-core:components/base/skeleton/ skeleton.tsx; ui:components/common/Skeleton/ Skeleton.interfaces.ts

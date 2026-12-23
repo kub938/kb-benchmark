@@ -9,4 +9,4 @@
 
 ## RelatedDataAssetsForm.tsx
 - 이 파일을 씀 (1): ui:components/KnowledgeCenter/RelatedDataAssets/ RelatedDataAssets.tsx
-- 이 파일이 씀 (6): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/foundations/ typography.tsx; ui:components/DataAssets/DataAssetAsyncSelectList/ DataAssetAsyncSelectList.interface.ts; ui:components/DataAssets/DataAssetSelectList/ DataAssetSelectList.tsx; ui:utils/i18next/ LocalUtil.tsx
+- 이 파일이 씀 (11): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/grid/ grid.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Check.tsx, XClose.tsx; ui:components/DataAssets/DataAssetAsyncSelectList/ DataAssetAsyncSelectList.interface.ts; ui:components/DataAssets/DataAssetSelectList/ DataAssetSelectList.tsx; ui:utils/common/ layout.utils.ts; ui:utils/i18next/ LocalUtil.tsx

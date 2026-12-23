@@ -12,4 +12,4 @@
 
 ## LineageUtils.tsx
 - 이 파일을 씀 (3): ui:components/Explore/EntitySummaryPanel/LineageTab/ LineageTabContent.tsx; ui:components/Lineage/Lineage/ Lineage.tsx; ui:components/LineageTable/ LineageTable.tsx
-- 이 파일이 씀 (5): ui-core:components/application/breadcrumbs/ breadcrumbs.tsx; ui:components/LineageTable/ LineageTable.interface.ts; ui:enums/ entity.enum.ts; ui:interface/ lineage.interface.ts; ui:utils/i18next/ LocalUtil.tsx
+- 이 파일이 씀 (7): ui-core:components/application/breadcrumbs/ breadcrumbs.tsx; ui-core:icons/ ArrowLeft.tsx, ArrowRight.tsx; ui:components/LineageTable/ LineageTable.interface.ts; ui:enums/ entity.enum.ts; ui:interface/ lineage.interface.ts; ui:utils/i18next/ LocalUtil.tsx

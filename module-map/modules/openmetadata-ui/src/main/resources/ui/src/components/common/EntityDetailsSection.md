@@ -12,4 +12,4 @@
 
 ## EntityDetailsSection.tsx
 - 이 파일을 씀 (1): ui:components/Explore/EntitySummaryPanel/ EntitySummaryPanel.component.tsx
-- 이 파일이 씀 (7): ui:components/common/EntityDetailsSection/ EntityDetailsSection.constants.ts, EntityDetailsSection.interface.ts; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolderNew.tsx; ui:components/common/Loader/ Loader.tsx; ui:components/common/SearchBarComponent/ SearchBar.component.tsx; ui:enums/ common.enum.ts; ui:utils/ EntitySummaryPanelUtilsV1.tsx
+- 이 파일이 씀 (8): ui-core:components/foundations/ typography.tsx; ui:components/common/EntityDetailsSection/ EntityDetailsSection.constants.ts, EntityDetailsSection.interface.ts; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolderNew.tsx; ui:components/common/Loader/ Loader.tsx; ui:components/common/SearchBarComponent/ SearchBar.component.tsx; ui:enums/ common.enum.ts; ui:utils/ EntitySummaryPanelUtilsV1.tsx

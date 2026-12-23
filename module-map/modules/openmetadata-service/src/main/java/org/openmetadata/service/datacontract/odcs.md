@@ -96,7 +96,7 @@ ODCS 데이터 계약 가져오기·내보내기. 품질 규칙을 테스트 케
 - 쓰는 스키마 (2): schema:entity/datacontract/odcs/ odcsDataContract.json; schema:tests/ testCase.json
 
 ## ODCSTableTarget.java
-- 이 파일을 씀 (6): service:datacontract/odcs/ ODCSQualityRuleExporter.java, ODCSQualityRuleImporter.java, ODCSQualityRuleMapper.java, ODCSSlaColumn.java, ODCSTestCaseBuilder.java, ODCSSqlRuleBuilder.java
+- 이 파일을 씀 (7): service:datacontract/odcs/ ODCSQualityRuleExporter.java, ODCSQualityRuleImporter.java, ODCSQualityRuleMapper.java, ODCSSlaColumn.java, ODCSTestCaseBuilder.java, ODCSSqlRuleBuilder.java; service:datacontract/sla/ ContractSlaValidator.java
 - 이 파일이 씀 (5): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:datacontract/odcs/ ODCSSqlQuote.java; service:resources/feeds/ MessageParser.java; service:util/ FullyQualifiedName.java
 - 쓰는 스키마 (1): schema:entity/data/ table.json
 

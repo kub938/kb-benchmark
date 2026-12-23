@@ -4,7 +4,7 @@
 
 ## GlossaryTermReferencesModal.component.tsx
 - 이 파일을 씀 (1): ui:components/Glossary/GlossaryTerms/tabs/ GlossaryTermReferences.tsx
-- 이 파일이 씀 (8): ui-core:components/application/modals/ modal.tsx; ui-core:components/base/buttons/ button-utility.tsx, button.tsx; ui-core:components/base/input/ input.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Delete.tsx, PlusCircle.tsx; ui:utils/ GlossaryPureUtils.ts
+- 이 파일이 씀 (8): ui-core:components/application/modals/ modal.tsx; ui-core:components/base/buttons/ button-utility.tsx, button.tsx; ui-core:components/base/input/ input.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ PlusCircle.tsx, Trash01.tsx; ui:utils/ GlossaryPureUtils.ts
 - 쓰는 스키마 (1): schema:entity/data/ glossaryTerm.json
 
 ## GlossaryTermsV1.component.tsx

@@ -3,7 +3,7 @@
 엔티티 규칙을 불러와 데이터 자산이 규칙을 만족하는지 검사하는 RuleEnforcementProvider 와 useRuleEnforcementProvider 훅.
 
 ## RuleEnforcementProvider.interface.ts
-- 이 파일을 씀 (3): ui:components/Customization/GenericProvider/ GenericProvider.interface.ts; ui:context/RuleEnforcementProvider/ RuleEnforcementProvider.tsx; ui:utils/ RuleEnforcementUtils.ts
+- 이 파일을 씀 (4): ui:components/Customization/GenericProvider/ GenericProvider.interface.ts; ui:components/Glossary/hooks/ useGlossaryFormFields.ts; ui:context/RuleEnforcementProvider/ RuleEnforcementProvider.tsx; ui:utils/ RuleEnforcementUtils.ts
 - 이 파일이 씀 (2): ui:enums/ entity.enum.ts; ui:interface/platform/ ruleEnforcement.interface.ts
 
 ## RuleEnforcementProvider.tsx

@@ -7,7 +7,7 @@
 - 쓰는 스키마 (2): schema:type/ changeEvent.json, paging.json
 
 ## knowledgeGraph.types.ts
-- 이 파일을 씀 (2): ui:interface/discovery/ knowledge-graph.interface.ts; ui:rest/ rdfAPI.interface.ts
+- 이 파일을 씀 (5): ui:components/discovery/knowledge-graph/ KnowledgeGraphToolbar.tsx; ui:interface/discovery/ knowledge-graph.interface.ts; ui:rest/ rdfAPI.interface.ts; ui:utils/discovery/knowledge-graph/ knowledgeGraphEntityGroups.ts, knowledgeGraphRelationshipGroups.ts
 
 ## taskSuggestion.ts
 - 이 파일을 씀 (9): ui:components/Database/SchemaTable/ SchemaTable.component.tsx; ui:components/Suggestions/SuggestionsAlert/ SuggestionsAlert.interface.ts, SuggestionsAlert.tsx; ui:components/Suggestions/SuggestionsProvider/ SuggestionsProvider.interface.ts, SuggestionsProvider.tsx; ui:components/Suggestions/SuggestionsSlider/ SuggestionsSlider.tsx; ui:pages/TableDetailsPageV1/ TableDetailsPageV1.tsx; ui:rest/ suggestionsAPI.ts; ui:utils/Suggestion/ SuggestionUtils.tsx

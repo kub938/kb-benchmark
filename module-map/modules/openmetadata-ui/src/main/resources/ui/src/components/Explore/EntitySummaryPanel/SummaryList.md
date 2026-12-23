@@ -4,7 +4,7 @@
 
 ## SummaryList.component.tsx
 - 이 파일을 씀 (4): ui:components/Explore/EntitySummaryPanel/APIEndpointSummary/ APIEndpointSummary.tsx; ui:components/Explore/EntitySummaryPanel/ColumnSummaryList/ ColumnsSummaryList.tsx; ui:components/Explore/EntitySummaryPanel/GlossaryTermSummary/ GlossaryTermSummary.component.tsx; ui:utils/ EntitySummaryPanelUtils.tsx
-- 이 파일이 씀 (3): ui:components/Explore/EntitySummaryPanel/SummaryList/ SummaryList.interface.ts; ui:components/Explore/EntitySummaryPanel/SummaryList/SummaryListItems/ SummaryListItems.component.tsx; ui:enums/ EntitySummary.enum.ts
+- 이 파일이 씀 (7): ui-core:components/application/accordion/ accordion.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/skeleton/ skeleton-paragraph.tsx; ui-core:components/foundations/ typography.tsx; ui:components/Explore/EntitySummaryPanel/SummaryList/ SummaryList.interface.ts; ui:components/Explore/EntitySummaryPanel/SummaryList/SummaryListItems/ SummaryListItems.component.tsx; ui:enums/ EntitySummary.enum.ts
 
 ## SummaryList.interface.ts
 - 이 파일을 씀 (7): ui:components/Explore/EntitySummaryPanel/APIEndpointSummary/ APIEndpointSummary.tsx; ui:components/Explore/EntitySummaryPanel/GlossaryTermSummary/ GlossaryTermSummary.component.tsx; ui:components/Explore/EntitySummaryPanel/SummaryList/ SummaryList.component.tsx; ui:components/Explore/EntitySummaryPanel/SummaryList/SummaryListItems/ SummaryListItems.interface.ts; ui:components/common/SummaryTagsDescription/ SummaryTagsDescription.component.tsx; ui:utils/ EntitySummaryPanelPureUtils.ts, EntitySummaryPanelUtils.tsx

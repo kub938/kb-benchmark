@@ -4,7 +4,7 @@
 
 ## Lineage.component.tsx
 - 이 파일을 씀 (2): ui:components/Lineage/EntityLineageTab/ EntityLineageTab.tsx; ui:pages/PlatformLineage/ PlatformLineage.tsx
-- 이 파일이 씀 (5): ui-core:components/base/card/ card.tsx; ui:components/Entity/EntityLineage/ CustomControls.component.tsx; ui:components/Lineage/ Lineage.interface.ts; ui:components/Lineage/LineageMap/ LineageMap.component.tsx; ui:hooks/ useLineageStore.ts
+- 이 파일이 씀 (5): ui-core:components/base/card/ card.tsx; ui:components/Entity/EntityLineage/ CustomControls.component.tsx; ui:components/Lineage/ Lineage.interface.ts; ui:components/Lineage/EntityLineageCanvas/ EntityLineageCanvas.tsx; ui:components/Lineage/LineageMap/ LineageMap.component.tsx
 
 ## Lineage.interface.ts
 - 이 파일을 씀 (8): ui:components/Lineage/ Lineage.component.tsx; ui:components/Lineage/LineageMap/ LineageMap.component.tsx; ui:components/LineageTable/ LineageTable.interface.ts, LineageTable.tsx, useLineageTableState.ts; ui:utils/ EntityLineageNodeUtils.ts, EntityLineagePureUtils.ts; ui:utils/Lineage/ LineagePureUtils.ts
@@ -12,9 +12,8 @@
 - 쓰는 스키마 (3): schema:api/lineage/ lineageDirection.json; schema:entity/ type.json; schema:tests/ testCase.json
 
 ## LineageNodeRemoveButton.tsx
-- 이 파일을 씀 (3): ui:components/Entity/EntityLineage/ CustomNodeV1.component.tsx; ui:components/Lineage/Lineage/ Lineage.tsx; ui:components/Lineage/LineageMap/ LineageMap.component.tsx
-- 이 파일이 씀 (1): ui-core:components/base/buttons/ button.tsx
+- 이 파일이 씀 (2): ui-core:components/base/buttons/ button.tsx; ui-core:icons/ XCircle.tsx
 
 ## LineageSkeleton.component.tsx
-- 이 파일을 씀 (1): ui:components/Lineage/LineageMap/ LineageMap.component.tsx
+- 이 파일을 씀 (2): ui:components/Lineage/EntityLineageCanvas/ EntityLineageCanvas.tsx; ui:components/Lineage/LineageMap/ LineageMap.component.tsx
 - 이 파일이 씀 (2): ui-core:components/base/box/ box.tsx; ui-core:components/base/skeleton/ skeleton.tsx

@@ -8,6 +8,6 @@
 - 쓰는 스키마 (1): schema:api/lineage/ lineageScene.json
 
 ## LineageLayers.tsx
-- 이 파일을 씀 (1): ui:components/Lineage/LineageMap/ LineageMap.component.tsx
-- 이 파일이 씀 (9): ui-core:components/application/popover/ popover.tsx; ui-core:components/base/button-group/ button-group.tsx; ui-core:components/base/buttons/ button.tsx; ui:components/DataAssets/AssetsSelectionModal/ AssetSelectionModal.interface.ts; ui:components/Entity/EntityLineage/LineageLayers/ LineageLayers.interface.ts; ui:constants/ Services.constant.ts; ui:enums/ entity.enum.ts; ui:hooks/ useLineageStore.ts; ui:hooks/lineage/ types.ts
+- 이 파일을 씀 (2): ui:components/Lineage/EntityLineageCanvas/ EntityLineageCanvas.tsx; ui:components/Lineage/LineageMap/ LineageMap.component.tsx
+- 이 파일이 씀 (18): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/dropdown/ dropdown.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Check.tsx, ChevronDown.tsx, Columns03.tsx, Dataflow03.tsx, Globe01.tsx, LayersThree01.tsx, Package.tsx, ShieldTick.tsx; ui:components/DataAssets/AssetsSelectionModal/ AssetSelectionModal.interface.ts; ui:components/Entity/EntityLineage/LineageLayers/ LineageLayers.interface.ts; ui:constants/ Services.constant.ts; ui:enums/ entity.enum.ts; ui:hooks/ useLineageStore.ts; ui:hooks/lineage/ types.ts
 - 쓰는 스키마 (3): schema:api/lineage/ lineageScene.json; schema:entity/data/ table.json; schema:settings/ settings.json

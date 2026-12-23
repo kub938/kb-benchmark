@@ -23,17 +23,18 @@ SDK 클라이언트. OpenMetadataClient 가 엔티티별 서비스(tables, dashb
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/config
 SDK 설정 OpenMetadataConfig. baseUrl, accessToken, 헤더, 연결과 읽기와 쓰기 타임아웃, debug 와 테스트 모드를 builder 로 지정한다.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(OpenMetadataConfig.java); 새 이름: getRequestListeners, requestListener
 - 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/examples, openmetadata-sdk/src/main/java/org/openmetadata/sdk/network
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/entities
-SDK 의 엔티티별 정적 래퍼. Table, Dashboard, Database, Glossary, Pipeline, Team, User 등의 create, retrieve, update, delete, list 를 EntityBase 의 기본 클라이언트로 호출한다.
-- 파일 41개
+SDK의 엔티티별 정적 래퍼. Table, Dashboard, Database, User 등마다 create, retrieve, retrieveByName, update, patch, delete, list와 비동기 변형을 제공한다.
+- 파일 40개
 - 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/models, openmetadata-sdk/src/main/java/org/openmetadata/sdk/services, openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/examples
 SDK 사용 예제. BuilderEndToEnd 와 PureFluentAPIExample 의 main 이 빌더와 유창한 API 사용법을 보여 준다.
 - 파일 2개
-- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/config, schema:entity/data
+- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/config, openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/wrappers
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/exception
 SDK 의 OpenMetadataException. 상태 코드(getStatusCode)와 오류 코드(getErrorCode)를 가진 기본 예외다.
@@ -47,7 +48,7 @@ SDK 예외 계층. ApiException, AuthenticationException, ConflictException(409)
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent
 SDK 의 엔티티별 유창한 API. Tables, Databases, Glossaries, Domains, DataContracts, Pages, Apps 등이 create, find, list, update, delete 와 CSV 내보내기를 제공한다.
 - 파일 55개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 5개 바뀜(AIApplications.java, Dashboards.java, GlossaryRelationTypes.java, GlossaryTerms.java, Pipelines.java); 새 이름: usageDetailed
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 6개 바뀜(AIApplications.java, Dashboards.java, GlossaryRelationTypes.java, GlossaryTerms.java, Pipelines.java, Tables.java); 새 이름: usageDetailed, deleteByName; 없어진 이름: FluentTable, getTable, withOwners, withDomains, withDataProducts, save
 - 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/models, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/services, schema:type
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/builders
@@ -71,8 +72,8 @@ SDK 요청 빌더. ListRequest 필터와 페이지네이션, RetrieveRequest 필
 - 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent, openmetadata-sdk/src/main/java/org/openmetadata/sdk/models
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/wrappers
-SDK 엔티티 수정용 래퍼. FluentTable, FluentPipeline 등이 withDescription, addTag, withOwners 를 이어 호출하고 save 로 변경을 저장한다.
-- 파일 22개
+SDK의 Fluent 래퍼. FluentTable, FluentPipeline 등이 withDescription, addTag, withOwners 같은 체이닝 호출로 엔티티를 수정하고 save 로 저장한다.
+- 파일 19개
 - 이어진 모듈: schema:type, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, schema:entity/data, openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/dataassets
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/models
@@ -81,19 +82,20 @@ SDK 요청과 응답 모델. ListParams, ListResponse, Paging, ErrorResponse, As
 - 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent, openmetadata-sdk/src/main/java/org/openmetadata/sdk/entities, openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/collections, openmetadata-sdk/src/main/java/org/openmetadata/sdk/services
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/network
-SDK HTTP 계층. OpenMetadataHttpClient 가 요청을 만들어 동기나 비동기로 보내고 오류 응답을 처리하며, RequestOptions 가 헤더, 쿼리, 타임아웃을 담는다.
-- 파일 4개
+SDK의 HTTP 통신 계층. OpenMetadataHttpClient 가 요청을 만들고 execute, executeAsync 로 보내며, RequestOptions, RequestListener 로 헤더와 지연 시간 측정을 다룬다.
+- 파일 7개
 - 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/ontology, openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/dataassets, openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/services, openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/drives
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/resources
 SDK 의 BaseResource. 엔티티 스냅샷을 저장해 create, get, getByName, list, update, upsert, patch, delete 를 공통으로 처리한다.
 - 파일 1개
-- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/network, openmetadata-sdk/src/main/java/org/openmetadata/sdk/models, openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(BaseResource.java); 이름은 그대로
+- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/network, openmetadata-sdk/src/main/java/org/openmetadata/sdk/models, openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/services
 SDK 서비스의 기반 EntityServiceBase. 스냅샷 캐시, create, upsert, 대량 생성, get, getByName, list 와 컨텍스트 조회를 공통으로 구현한다.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(EntityServiceBase.java); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(EntityServiceBase.java); 새 이름: deleteByName
 - 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent, openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/collections, openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/builders, openmetadata-sdk/src/main/java/org/openmetadata/sdk/entities
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/ai

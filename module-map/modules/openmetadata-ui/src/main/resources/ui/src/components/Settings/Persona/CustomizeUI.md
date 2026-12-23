@@ -4,4 +4,4 @@
 
 ## CustomizeUI.tsx
 - 이 파일을 씀 (1): ui:pages/Persona/PersonaDetailsPage/ PersonaDetailsPage.tsx
-- 이 파일이 씀 (6): ui:components/Settings/SettingItemCard/ SettingItemCard.component.tsx; ui:constants/ char.constants.ts; ui:hooks/ useFqn.ts; ui:hooks/useCustomLocation/ useCustomLocation.ts; ui:utils/ GlobalSettingsUtils.tsx; ui:utils/Persona/ PersonaUtils.ts
+- 이 파일이 씀 (8): ui-core:components/base/grid/ grid.tsx; ui:components/Settings/SettingItemCard/ SettingItemCard.component.tsx; ui:constants/ char.constants.ts; ui:hooks/ useFqn.ts; ui:hooks/useCustomLocation/ useCustomLocation.ts; ui:utils/ RouterUtils.ts; ui:utils/Persona/ PersonaUtils.ts; ui:utils/common/ layout.utils.ts

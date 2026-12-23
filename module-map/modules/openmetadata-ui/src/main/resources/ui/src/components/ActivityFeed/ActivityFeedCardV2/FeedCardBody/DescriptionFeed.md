@@ -4,5 +4,5 @@
 
 ## ActivityDescriptionFeed.tsx
 - 이 파일을 씀 (1): ui:components/ActivityFeed/ActivityFeedCard/FeedCardBody/ FeedCardBodyNew.tsx
-- 이 파일이 씀 (2): ui:components/common/RichTextEditor/ RichTextEditorPreviewNew.tsx; ui:utils/ FeedUtilsPure.ts
+- 이 파일이 씀 (3): ui-core:components/base/box/ box.tsx; ui:components/common/RichTextEditor/ RichTextEditorPreviewNew.tsx; ui:utils/ FeedUtilsPure.ts
 - 쓰는 스키마 (1): schema:entity/activity/ activityEvent.json

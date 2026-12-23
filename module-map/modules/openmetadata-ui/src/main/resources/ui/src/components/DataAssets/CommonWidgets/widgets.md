@@ -8,7 +8,7 @@
 
 ## CustomPropertiesWidget.tsx
 - 이 파일을 씀 (1): ui:components/DataAssets/CommonWidgets/ CommonWidgets.registry.ts
-- 이 파일이 씀 (8): ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/Customization/GenericProvider/ GenericContext.ts; ui:components/DataAssets/CommonWidgets/ CommonWidgets.types.ts; ui:components/common/CustomPropertyTable/ CustomPropertyTable.interface.ts, CustomPropertyTable.tsx; ui:components/common/Skeleton/EntityDetailWidgetSkeleton/ EntityDetailWidgetSkeleton.component.tsx; ui:enums/ entity.enum.ts; ui:utils/ PermissionDerivation.ts
+- 이 파일이 씀 (9): ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/Customization/GenericProvider/ GenericContext.ts; ui:components/DataAssets/CommonWidgets/ CommonWidgets.types.ts; ui:components/common/CustomPropertyTable/ CustomPropertyTable.interface.ts, CustomPropertyTable.tsx; ui:components/common/CustomPropertyTable/CustomPropertiesWidget/ CustomPropertiesWidget.utils.ts; ui:components/common/Skeleton/EntityDetailWidgetSkeleton/ EntityDetailWidgetSkeleton.component.tsx; ui:enums/ entity.enum.ts; ui:utils/ PermissionDerivation.ts
 
 ## DataProductsWidget.tsx
 - 이 파일을 씀 (1): ui:components/DataAssets/CommonWidgets/ CommonWidgets.registry.ts

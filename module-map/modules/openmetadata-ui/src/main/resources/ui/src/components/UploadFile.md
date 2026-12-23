@@ -7,4 +7,4 @@
 
 ## UploadFile.tsx
 - 이 파일을 씀 (2): ui:components/common/EntityImport/ EntityImport.component.tsx; ui:pages/EntityImport/BulkEntityImportPage/ BulkEntityImportPage.tsx
-- 이 파일이 씀 (4): ui:components/UploadFile/ UploadFile.interface.ts; ui:components/common/Loader/ Loader.tsx; ui:utils/ ToastUtils.ts; ui:utils/i18next/ LocalUtil.tsx
+- 이 파일이 씀 (4): ui-core:components/application/file-upload/ file-upload.tsx; ui:components/UploadFile/ UploadFile.interface.ts; ui:components/common/Loader/ Loader.tsx; ui:utils/ ToastUtils.ts

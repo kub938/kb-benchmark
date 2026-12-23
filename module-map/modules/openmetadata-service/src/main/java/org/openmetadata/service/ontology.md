@@ -1,6 +1,6 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/ontology
 
-온톨로지 서비스 로직. 변경 세트 적용, 일괄 작성(CSV), 편집 잠금, 삭제 영향 분석(OntologyImpactService), 팩과 패턴, 구조 비교·병합, AI 제안, 관계 유형 검증을 처리한다.
+온톨로지 편집과 AI 제안 서비스. OntologyChangeApplicationService 변경 적용, 대량 CSV 계획·작업(OntologyBulk*), 편집 락, AI 관계·매핑 제안, 팩과 패턴 설치, 관계 타입 검증을 맡는다.
 
 ## LegacyRelationshipTypeMapper.java
 - 이 파일을 씀 (2): service:migration/utils/v210/ OntologyMigration.java; service:ontology/ LegacyRelationshipTypeSynchronizer.java
@@ -13,15 +13,20 @@
 - 쓰는 스키마 (3): schema:configuration/ glossaryTermRelationSettings.json; schema:entity/data/ relationshipType.json; schema:type/ include.json
 
 ## LlmOntologyAiCompletionGateway.java
-- 이 파일을 씀 (1): service:resources/ontology/ OntologyAiResource.java
+- 이 파일을 씀 (2): service:ontology/ OntologyMemoryDerivationJobHandler.java; service:resources/ontology/ OntologyAiResource.java
 - 이 파일이 씀 (3): service:llm/ LLMCompletionClient.java; service:ontology/ OntologyAiCompletionGateway.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+
+## OntologyAiAvailability.java
+- 이 파일을 씀 (4): service:jdbi3/ ContextMemoryRepository.java; service:ontology/ OntologyMemoryDerivationJobHandler.java; service:resources/ontology/ OntologyAiResource.java; service:resources/rdf/ RdfResource.java
+- 이 파일이 씀 (3): service:/ OpenMetadataApplicationConfigHolder.java; service:jobs/ JobDAO.java; service:llm/ LLMClientHolder.java
+- 쓰는 스키마 (2): schema:api/configuration/ rdfConfiguration.json; schema:jobs/ backgroundJob.json
 
 ## OntologyAiCatalog.java
 - 이 파일을 씀 (2): service:ontology/ OntologyAiService.java, OpenMetadataOntologyAiCatalog.java
 - 쓰는 스키마 (3): schema:entity/data/ glossary.json, glossaryTerm.json, relationshipType.json
 
 ## OntologyAiCompletionGateway.java
-- 이 파일을 씀 (5): service:ontology/ LlmOntologyAiCompletionGateway.java, OntologyAiDomainDraftFactory.java, OntologyAiOutputValidator.java, OntologyAiProposalFactory.java, OntologyAiService.java
+- 이 파일을 씀 (9): service:ontology/ LlmOntologyAiCompletionGateway.java, OntologyAiDomainDraftFactory.java, OntologyAiOutputValidator.java, OntologyAiProposalFactory.java, OntologyAiService.java, OntologyMemoryDerivationService.java, OntologyMemoryDraftFactory.java, OntologyMemoryExistingTermFinder.java, OntologyMemoryGlossarySelector.java
 
 ## OntologyAiDomainDraftFactory.java
 - 이 파일을 씀 (1): service:ontology/ OntologyAiService.java
@@ -29,7 +34,7 @@
 - 쓰는 스키마 (9): schema:api/data/ createOntologyChangeSet.json, ontologyDomainDraftRequest.json; schema:entity/data/ glossary.json, glossaryTerm.json, ontologyChangeSet.json; schema:type/ basic.json, entityReference.json, ontologyChangeOperation.json, status.json
 
 ## OntologyAiOutputValidator.java
-- 이 파일을 씀 (3): service:ontology/ OntologyAiDomainDraftFactory.java, OntologyAiProposalFactory.java, OntologyAiService.java
+- 이 파일을 씀 (5): service:ontology/ OntologyAiDomainDraftFactory.java, OntologyAiProposalFactory.java, OntologyAiService.java, OntologyMemoryDraftFactory.java, OntologyMemoryGlossarySelector.java
 - 이 파일이 씀 (3): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:exception/ OntologyAiProviderException.java; service:ontology/ OntologyAiCompletionGateway.java
 - 쓰는 스키마 (1): schema:type/ conceptMapping.json
 
@@ -146,7 +151,7 @@
 
 ## OntologyChangeApplicationService.java
 - 이 파일을 씀 (1): service:resources/ontology/ OntologyChangeSetResource.java
-- 이 파일이 씀 (11): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:jdbi3/ EntityRepository.java, GlossaryTermRepository.java, OntologyAxiomRepository.java, OntologyChangeSetRepository.java; service:ontology/ OntologyChangeEventPublisher.java, OntologyChangeOperationExecutor.java, OntologyChangePreflight.java; service:util/ RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/sdk/exception/ WebServiceException.java
+- 이 파일이 씀 (12): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:jdbi3/ EntityRepository.java, GlossaryRepository.java, GlossaryTermRepository.java, OntologyAxiomRepository.java, OntologyChangeSetRepository.java; service:ontology/ OntologyChangeEventPublisher.java, OntologyChangeOperationExecutor.java, OntologyChangePreflight.java; service:util/ RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/sdk/exception/ WebServiceException.java
 - 쓰는 스키마 (6): schema:entity/data/ ontologyChangeSet.json; schema:type/ changeEventType.json, entityReference.json, include.json, ontologyChangeApplicationResult.json, ontologyChangeOperation.json
 
 ## OntologyChangeEventPublisher.java
@@ -156,13 +161,13 @@
 
 ## OntologyChangeOperationExecutor.java
 - 이 파일을 씀 (1): service:ontology/ OntologyChangeApplicationService.java
-- 이 파일이 씀 (7): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:jdbi3/ GlossaryTermRepository.java, OntologyAxiomRepository.java, EntityRepository.java; service:util/ RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
-- 쓰는 스키마 (9): schema:entity/data/ glossaryTerm.json, ontologyAxiom.json; schema:type/ conceptMapping.json, entityReference.json, include.json, ontologyAttribute.json, ontologyChangeOperation.json, ontologyRelationship.json, termRelation.json
+- 이 파일이 씀 (8): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:jdbi3/ GlossaryRepository.java, GlossaryTermRepository.java, OntologyAxiomRepository.java, EntityRepository.java; service:util/ RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 쓰는 스키마 (10): schema:entity/data/ glossary.json, glossaryTerm.json, ontologyAxiom.json; schema:type/ conceptMapping.json, entityReference.json, include.json, ontologyAttribute.json, ontologyChangeOperation.json, ontologyRelationship.json, termRelation.json
 
 ## OntologyChangePreflight.java
 - 이 파일을 씀 (1): service:ontology/ OntologyChangeApplicationService.java
-- 이 파일이 씀 (2): service:/ Entity.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java
-- 쓰는 스키마 (6): schema:entity/data/ glossaryTerm.json, ontologyAxiom.json, ontologyChangeSet.json; schema:type/ entityReference.json, ontologyChangeOperation.json, ontologyRelationship.json
+- 이 파일이 씀 (4): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:exception/ EntityNotFoundException.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java
+- 쓰는 스키마 (8): schema:entity/context/ contextMemory.json, contextMemoryStatus.json; schema:entity/data/ glossaryTerm.json, ontologyAxiom.json, ontologyChangeSet.json; schema:type/ entityReference.json, ontologyChangeOperation.json, ontologyRelationship.json
 
 ## OntologyChangeSetValidator.java
 - 이 파일을 씀 (1): service:jdbi3/ OntologyChangeSetRepository.java
@@ -175,7 +180,7 @@
 
 ## OntologyEditLockService.java
 - 이 파일을 씀 (2): service:resources/ontology/ OntologyChangeSetResource.java, OntologyEditLockResource.java
-- 이 파일이 씀 (3): service:/ Entity.java; service:jdbi3/ RdfInfraDAOs.java; service:ontology/ OntologyEditLeasePolicy.java
+- 이 파일이 씀 (4): service:/ Entity.java; service:jdbi3/ DeadlockRetry.java, RdfInfraDAOs.java; service:ontology/ OntologyEditLeasePolicy.java
 - 쓰는 스키마 (4): schema:api/data/ acquireOntologyEditLock.json; schema:type/ entityReference.json, include.json, ontologyEditLock.json
 
 ## OntologyFindReplacePlanner.java
@@ -185,8 +190,8 @@
 
 ## OntologyImpactService.java
 - 이 파일을 씀 (1): service:resources/ontology/ OntologyImpactResource.java
-- 이 파일이 씀 (7): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:jdbi3/ GlossaryTermRepository.java, EntityRepository.java; service:security/jwt/ InternalActionTokenSigner.java; service:util/ RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
-- 쓰는 스키마 (10): schema:api/data/ deleteOntologyResource.json, ontologyDeleteResult.json, ontologyImpactReport.json; schema:api/tests/ moveGlossaryTermRequest.json; schema:entity/data/ glossaryTerm.json; schema:type/ conceptMapping.json, entityReference.json, entityRelationship.json, include.json, termRelation.json
+- 이 파일이 씀 (9): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:jdbi3/ GlossaryTermRepository.java, EntityRepository.java; service:security/jwt/ InternalActionTokenSigner.java; service:util/ FullyQualifiedName.java, RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java, ResultList.java
+- 쓰는 스키마 (11): schema:api/data/ deleteOntologyResource.json, ontologyDeleteResult.json, ontologyImpactReport.json; schema:api/tests/ moveGlossaryTermRequest.json; schema:entity/data/ glossaryTerm.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:type/ conceptMapping.json, entityReference.json, entityRelationship.json, include.json, termRelation.json
 
 ## OntologyIriMinter.java
 - 이 파일을 씀 (8): service:ontology/ OntologyBulkCsvPlanner.java, OntologyBulkServiceFactory.java, OntologyLayerValidator.java, OntologyPatternDraftFactory.java, OntologyPatternInstantiationService.java, OntologySubsetDraftFactory.java, OntologySubsetService.java; service:resources/ontology/ OntologyModelingResource.java
@@ -197,6 +202,36 @@
 - 이 파일을 씀 (1): service:jdbi3/ GlossaryRepository.java
 - 이 파일이 씀 (3): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:ontology/ OntologyIriMinter.java
 - 쓰는 스키마 (3): schema:entity/data/ glossary.json; schema:type/ entityReference.json, ontologyConfiguration.json
+
+## OntologyMemoryDerivationJobHandler.java
+- 이 파일을 씀 (3): service:/ OpenMetadataApplication.java; service:ontology/ OntologyMemoryDerivationQueue.java; service:resources/ontology/ OntologyAiResource.java
+- 이 파일이 씀 (14): service:/ Entity.java; service:jdbi3/ ContextMemoryRepository.java, GlossaryRepository.java, GlossaryTermRepository.java, OntologyChangeSetRepository.java; service:jobs/ BackgroundJobException.java, JobDAO.java, JobHandler.java; service:llm/ LLMClientHolder.java; service:ontology/ LlmOntologyAiCompletionGateway.java, OntologyAiAvailability.java, OntologyMemoryDerivationService.java; service:util/ RequestEntityCache.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 쓰는 스키마 (2): schema:api/data/ ontologyMemoryProposalStatus.json; schema:jobs/ backgroundJob.json
+
+## OntologyMemoryDerivationQueue.java
+- 이 파일을 씀 (1): service:jdbi3/ ContextMemoryRepository.java
+- 이 파일이 씀 (3): service:jobs/ JobDAO.java; service:ontology/ OntologyMemoryDerivationJobHandler.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 쓰는 스키마 (3): schema:entity/context/ contextMemory.json, contextMemoryStatus.json; schema:type/ entityReference.json
+
+## OntologyMemoryDerivationService.java
+- 이 파일을 씀 (3): service:ontology/ OntologyMemoryDerivationJobHandler.java, OntologyMemoryDraftFactory.java; service:resources/ontology/ OntologyAiResource.java
+- 이 파일이 씀 (13): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ ContextMemoryRepository.java, GlossaryRepository.java, GlossaryTermRepository.java, OntologyChangeSetRepository.java, EntityRepository.java; service:ontology/ OntologyAiCompletionGateway.java, OntologyMemoryDraftFactory.java, OntologyMemoryExistingTermFinder.java, OntologyMemoryGlossarySelector.java; service:resources/ontology/ OntologyChangeSetMapper.java
+- 쓰는 스키마 (6): schema:api/data/ createOntologyChangeSet.json; schema:entity/context/ contextMemory.json, contextMemoryStatus.json; schema:entity/data/ glossary.json, ontologyChangeSet.json; schema:type/ include.json
+
+## OntologyMemoryDraftFactory.java
+- 이 파일을 씀 (1): service:ontology/ OntologyMemoryDerivationService.java
+- 이 파일이 씀 (5): service:ontology/ OntologyAiCompletionGateway.java, OntologyAiOutputValidator.java, OntologyMemoryDerivationService.java, OntologyMemoryGlossarySelector.java; service:util/ FullyQualifiedName.java
+- 쓰는 스키마 (7): schema:api/data/ createOntologyChangeSet.json; schema:entity/data/ glossary.json, glossaryTerm.json, ontologyChangeSet.json; schema:type/ basic.json, ontologyChangeOperation.json, status.json
+
+## OntologyMemoryExistingTermFinder.java
+- 이 파일을 씀 (1): service:ontology/ OntologyMemoryDerivationService.java
+- 이 파일이 씀 (5): service:exception/ OntologyAiProviderException.java; service:ontology/ OntologyAiCompletionGateway.java, OntologyMemoryGlossarySelector.java; service:search/ SearchRepository.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 쓰는 스키마 (1): schema:search/ searchRequest.json
+
+## OntologyMemoryGlossarySelector.java
+- 이 파일을 씀 (3): service:ontology/ OntologyMemoryDerivationService.java, OntologyMemoryDraftFactory.java, OntologyMemoryExistingTermFinder.java
+- 이 파일이 씀 (9): service:exception/ EntityNotFoundException.java; service:jdbi3/ GlossaryRepository.java, ListFilter.java, EntityRepository.java; service:ontology/ OntologyAiCompletionGateway.java, OntologyAiOutputValidator.java; service:search/ SearchRepository.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java, ResultList.java
+- 쓰는 스키마 (4): schema:entity/data/ glossary.json; schema:search/ searchRequest.json; schema:type/ basic.json, include.json
 
 ## OntologyPackCatalog.java
 - 이 파일을 씀 (2): service:ontology/ OntologyPackInstaller.java; service:resources/ontology/ OntologyPackResource.java
@@ -317,7 +352,7 @@
 
 ## RelationshipTypeValidator.java
 - 이 파일을 씀 (1): service:jdbi3/ RelationshipTypeRepository.java
-- 쓰는 스키마 (1): schema:entity/data/ relationshipType.json
+- 쓰는 스키마 (2): schema:entity/data/ relationshipType.json; schema:type/ entityReference.json
 
 ## RepositoryOntologyBulkTermCatalog.java
 - 이 파일을 씀 (1): service:ontology/ OntologyBulkServiceFactory.java
