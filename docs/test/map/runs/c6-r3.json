@@ -1,0 +1,71 @@
+{
+ "케이스": "c6",
+ "회차": 3,
+ "성공": true,
+ "name": "result-map-c6-r3",
+ "issue": "12",
+ "code_sha": "6a1b1d95f2abaaae4291456080ba1814a6b84976",
+ "토큰": 1393573,
+ "토큰 구성": {
+  "inputTokens": 1451,
+  "cacheCreationInputTokens": 109331,
+  "cacheReadInputTokens": 1107163,
+  "outputTokens": 25986
+ },
+ "비용(달러)": 0.9445,
+ "시간(초)": 179.5,
+ "도구 호출 수": 47,
+ "도구별": {
+  "Read": 20,
+  "Glob": 1,
+  "Grep": 14,
+  "Write": 4
+ },
+ "KB 사용 횟수": 0,
+ "막힌 도구": [],
+ "모델": "claude-sonnet-5-5",
+ "버전": "2.1.345",
+ "정상 종료": true,
+ "고른 모듈": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/security",
+  "openmetadata-service/src/main/java/org/openmetadata/service/util",
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3",
+  "openmetadata-service/src/main/java/org/openmetadata/service/resources/teams",
+  "openmetadata-service/src/main/java/org/openmetadata/service/security/auth",
+  "openmetadata-service/src/main/java/org/openmetadata/service/security/session",
+  "openmetadata-service/src/main/java/org/openmetadata/service/security/jwt",
+  "openmetadata-service/src/main/java/org/openmetadata/service/auth"
+ ],
+ "고른 모듈의 정답": 3,
+ "후보의 정답": 3,
+ "읽은 정답": 4,
+ "후보 수": 424,
+ "설명 붙은 후보": 5,
+ "새 파일 설명": 7,
+ "고친 파일 설명": 0,
+ "버린 파일 설명": 1,
+ "고친 모듈 설명": 2,
+ "그대로 둔 모듈 설명": 22,
+ "고르기 토큰": 149642,
+ "고르기 비용(달러)": 0.1366,
+ "고르기 시간(초)": 15.3,
+ "고르기 도구 호출 수": 8,
+ "관계도 준비(초)": 4.2,
+ "KB 생성(초)": "",
+ "정답 파일 수": 5,
+ "예측 파일 수": 6,
+ "적중 파일 수": 3,
+ "정답 적중률": 0.6,
+ "예측 적중률": 0.5,
+ "상위3 적중": 2,
+ "모듈 적중률": 0.5,
+ "놓친 파일": [
+  "openmetadata-ui/src/main/resources/ui/src/components/Auth/AuthProviders/AuthProvider.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/utils/AuthProvider.util.ts"
+ ],
+ "정답 외 예측": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/security/EmailFirstUserProvisioner.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/util/UserUtil.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/security/SecurityUtil.java"
+ ]
+}
