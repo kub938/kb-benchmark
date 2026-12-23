@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>모듈 관계도</title>
+<meta name="claude:search" content="OpenMetadata 코드의 모듈 관계도를 눌러 보는 탐색기와, 관계도를 만든 과정 설명. 점과 선으로 그린 그림에서 기능 영역, 모듈, 파일을 눌러 들어가고, 파일에서 이어진 파일이 1단계와 2단계로 퍼지는 모습을 본다. 같은 내용을 네 칸 목록으로도 보여 준다. 코드 지도, 의존성 그래프.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111214,#f0f0f0);--sub:light-dark(#55585e,#a5a8ae);--pan:light-dark(#fafafa,#1e2023);--line:light-dark(#c9cbd0,#383b40);--or:#ff4f00;--ort:light-dark(#b83800,#ff8a55);--sel:light-dark(#111214,#f0f0f0);--selt:light-dark(#fff,#111)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,'Noto Sans KR',system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+section,header{padding:clamp(24px,3vw,48px) max(4vw,16px)}section>*,header>*{max-width:1240px;margin-inline:auto}
+header{padding-bottom:0}h1{font-size:clamp(30px,4.4vw,46px);line-height:1.1;font-weight:600;margin-block:0 12px}h2{font-size:clamp(23px,2.6vw,30px);line-height:1.2;font-weight:600;margin-block:0 18px}h3{font-size:17px;margin:0 0 4px}
+p{margin-block:0 12px}header p{color:var(--sub)}
+.dark{background:light-dark(#111214,#0b0c0d);color:#f0f0f0;--ink:#f0f0f0;--sub:#a9acb2;--line:#3a3d42}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-block:14px}.nums b{display:block;font-size:clamp(23px,3.4vw,38px);font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums}.nums span{font-size:14px;color:var(--sub)}
+#ex{padding-top:16px}.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+input{font:16px Geist,'Noto Sans KR',sans-serif;height:44px;padding:0 14px;border:1px solid var(--line);background:var(--pan);color:var(--ink);border-radius:4px;flex:1 1 260px}
+:focus-visible{outline:3px solid var(--or);outline-offset:1px}
+.cols{display:grid;grid-template-columns:.8fr 1.25fr 1fr 1.35fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.col{background:var(--pan);display:flex;flex-direction:column;height:560px}.col>h3{padding:10px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;font-size:15px;margin:0}.col>h3 span{color:var(--sub);font-weight:400}
+.list{overflow:auto;flex:1}.list button{display:block;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;font-size:14px;line-height:1.45;padding:10px 14px;min-height:44px;cursor:pointer;overflow-wrap:anywhere}.list button:hover{background:var(--bg)}
+.list button b{display:block;font-weight:600}.list button small{font-size:13px;color:var(--sub);display:block}.list button[aria-pressed=true]{background:var(--sel);color:var(--selt)}.list button[aria-pressed=true] small{color:inherit;opacity:.8}
+.list h4{margin:0;padding:9px 14px;font-size:13px;background:var(--bg);position:sticky;top:0}.list p{padding:12px 14px;color:var(--sub);font-size:14px;margin:0}
+#path{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px;font-size:14px}#path button{font:inherit;min-height:44px;padding:4px 12px;border:1px solid var(--line);border-radius:4px;background:var(--pan);color:var(--ink);cursor:pointer;overflow-wrap:anywhere}#path button:last-of-type{background:var(--or);color:#111;border-color:var(--or);font-weight:600}
+ol.steps{list-style:none;padding:0;display:grid;gap:0;margin-block:0}ol.steps li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:12px 36px;padding-block:20px;border-top:1px solid var(--line)}ol.steps p{margin:0;color:var(--sub)}
+pre{margin:0;padding:12px 14px;background:light-dark(#232529,#000);color:#eee;border-radius:4px;font:13px/1.6 ui-monospace,Menlo,monospace;overflow-x:auto}
+table{border-collapse:collapse;width:100%}th,td{text-align:start;padding:11px 12px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--sub);font-weight:500}td:nth-child(2){font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px}ul{padding-inline-start:20px;margin:0}li{margin-bottom:8px}.dep{display:grid;gap:12px}.dep div{display:grid;grid-template-columns:70px minmax(0,1fr) 78px;gap:12px;align-items:center}.dep i{height:26px;background:var(--or);min-width:3px}.dep span:last-child{text-align:end;font-variant-numeric:tabular-nums}
+code{overflow-wrap:anywhere;font-size:.92em}
+@media(max-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.col{height:400px}}
+@media(max-width:620px){.cols{grid-template-columns:minmax(0,1fr)}.col{height:330px}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}ol.steps li,.two{grid-template-columns:minmax(0,1fr)}table{font-size:14px}}
+#g{position:relative;background:var(--pan);border:1px solid var(--line);margin-bottom:12px}#cv{display:block;width:100%;height:clamp(420px,62vh,680px);cursor:grab;touch-action:pan-y}#cv.hit{cursor:pointer}
+#cap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line)}#cap p{margin:0;font-size:14px;color:var(--sub);flex:1 1 280px}#cap b{color:var(--ink);display:block;font-size:16px;overflow-wrap:anywhere}
+.ctl{display:flex;gap:6px;flex-wrap:wrap}.ctl button{font:500 14px Geist,'Noto Sans KR',sans-serif;min-width:44px;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer}.ctl button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#111}.ctl button[hidden]{display:none}
+#tip{position:absolute;pointer-events:none;max-width:300px;background:var(--sel);color:var(--selt);padding:8px 11px;border-radius:4px;font-size:13px;line-height:1.45;display:none;z-index:2;overflow-wrap:anywhere}#tip b{display:block}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;padding:8px 14px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-inline-end:6px;vertical-align:-1px}
+</style></head><body>
+<header><h1>모듈 관계도</h1><p>점을 누르면 영역, 모듈, 파일 순서로 들어갑니다. 파일까지 가면 이어진 파일이 단계별로 퍼집니다.</p>
+<div class="nums"><div><b>95</b><span>기능 영역</span></div><div><b>1,546</b><span>모듈 (코드 폴더)</span></div><div><b>5,114</b><span>코드 파일</span></div><div><b>40,659</b><span>파일 사이의 연결</span></div></div></header>
+<section id="ex"><div id="g"><div id="cap"><p id="cp"><b>불러오는 중</b></p><div class="ctl"><button id="up" hidden>한 단계 위로</button><button id="two" hidden aria-pressed="false">2단계도 보기</button><button id="zi" aria-label="확대">＋</button><button id="zo" aria-label="축소">－</button><button id="zf">맞춤</button></div></div>
+<canvas id="cv" role="img" aria-label="모듈 관계도 그림. 같은 내용을 아래 목록에서도 볼 수 있습니다."></canvas><div id="tip"></div>
+<div class="key"><span><i style="background:var(--or)"></i>서버</span><span><i style="background:light-dark(#111214,#f0f0f0)"></i>화면</span><span><i style="background:#3f8fd0"></i>데이터 정의</span><span><i style="background:#8b8f96"></i>그 밖(SDK, 공용 코드 등)</span><span>점이 클수록 파일이나 연결이 많습니다. 빈 점은 바깥 영역이나 모듈입니다.</span></div></div>
+<div class="bar"><input id="q" type="search" placeholder="모듈, 설명, 파일 이름으로 찾기 (예: 도메인, KpiResource)" aria-label="찾기"></div>
+<div class="cols"><div class="col"><h3>영역 <span id="n0"></span></h3><div class="list" id="c0"><p id="load">관계도를 불러오는 중입니다.</p></div></div><div class="col"><h3>모듈 <span id="n1"></span></h3><div class="list" id="c1"></div></div><div class="col"><h3>파일 <span id="n2"></span></h3><div class="list" id="c2"></div></div><div class="col"><h3>이어진 파일 <span id="n3"></span></h3><div class="list" id="c3"></div></div></div>
+<div id="path" aria-live="polite"></div>
+<p style="margin-top:14px;color:var(--sub);font-size:14px">테스트에서 가장 먼저 돌릴 c3 이슈의 코드(2026년 8월) 기준입니다. <code>service:</code>는 서버, <code>ui:</code>는 화면, <code>ui-core:</code>는 공용 화면 컴포넌트, <code>schema:</code>는 데이터 정의 폴더입니다.</p></section>
+<section class="dark"><h2>코드만 보고 다섯 단계로 만들었습니다</h2><ol class="steps">
+<li><div><h3>코드 파일을 모두 읽습니다</h3><p>Java와 화면 파일을 읽습니다. 테스트와 자동 생성 코드는 뺍니다. 파일이 든 폴더 하나가 모듈 하나입니다.</p></div><pre>service:search/security   ← 모듈
+  ConditionCollector.java
+  RBACConditionEvaluator.java …</pre></li>
+<li><div><h3>파일끼리의 연결을 찾습니다</h3><p>스크립트가 계산하고 Claude는 쓰지 않습니다. 다섯 종류를 찾으며 개수를 제한하지 않습니다.</p></div><pre>참조     28,836   import, 클래스 이름
+스키마   10,929   같은 데이터 정의를 씀
+호출        636   이름 없이 부르는 Java 호출
+API         204   화면의 요청 ↔ 서버 주소
+짝 구현      54   Elasticsearch ↔ OpenSearch</pre></li>
+<li><div><h3>공식 기능 영역으로 묶습니다</h3><p>OpenMetadata 팀이 저장소에 둔 대응표를 따릅니다. 95개 중 55개가 공식 영역이고, 파일의 71%가 들어갑니다. 나머지는 폴더 이름을 그대로 영역으로 썼습니다.</p></div><pre>"name": "domains"
+"description": "Domains and data products."
+"sources": [ ".../resources/domains/**",
+             ".../jdbi3/Domain*", … ]</pre></li>
+<li><div><h3>Claude가 모듈마다 설명을 씁니다</h3><p>파일 이름, 클래스와 함수 이름, 설명 주석을 주고 1~2문장을 쓰게 했습니다. 이슈는 보여 주지 않았습니다. 9개 이슈의 코드에서 구성이 다른 모듈까지 모두 2,622개를 썼습니다.</p></div><pre>service:resources/domains
+도메인과 데이터 제품 REST API. DomainResource 와
+DataProductResource 가 목록·조회·생성·수정과
+자산 일괄 추가·제거(bulkAddAssets)를 처리한다.</pre></li>
+<li><div><h3>검사하고 저장합니다</h3><p>너무 길거나 이슈 내용이 섞인 설명은 버립니다. 설명을 쓸 때의 코드 상태도 함께 저장해, 나중에 바뀌었는지 알 수 있습니다.</p></div><pre>module-map/
+  AREAS.md        영역 목록
+  areas/          영역별 모듈 설명
+  modules/        파일마다 이어진 파일
+  graph.json      연결 전체
+  notes.json      설명 원본과 코드 상태</pre></li></ol></section>
+<section><div class="two"><div><h2>모든 단계를 저장하되, 볼 때는 고른 것만 펼칩니다</h2><p><code>RBACConditionEvaluator.java</code>에서 전부 펼치면 이렇게 늘어납니다. 그래서 이슈를 분석할 때는 고른 모듈에 바로 이어진 파일만 후보로 줍니다.</p></div>
+<div class="dep"><div><span>1단계</span><i style="width:.6%"></i><span>18개</span></div><div><span>2단계</span><i style="width:38.7%"></i><span>1,184개</span></div><div><span>3단계</span><i style="width:100%"></i><span>3,057개</span></div></div></div></section>
+<section style="padding-top:0"><h2>이슈가 올 때마다 이렇게 채워집니다</h2><div class="two"><ul><li>Claude가 영역과 원인 모듈을 고르고, 이어진 파일을 받아 분석합니다.</li><li>분석하며 읽은 파일에 설명이 없으면 써서 저장합니다. 다음 이슈는 그 설명을 이어서 씁니다.</li><li>읽지 않은 파일의 설명은 받지 않습니다.</li></ul><ul><li>모듈의 파일 구성이 달라지면 설명을 다시 씁니다.</li><li>내용만 바뀌면 이슈에서 그 영역을 볼 때 Claude가 영향을 판단하고, 영향이 있으면 다시 씁니다.</li><li>파일별 설명은 아직 0개입니다. 이슈를 하나도 처리하지 않은 처음 상태입니다.</li></ul></div></section>
+<section style="padding-top:0"><h2>얼마나 믿을 수 있는지</h2><table><thead><tr><th>확인한 것</th><th>결과</th></tr></thead><tbody>
+<tr><td>화면 import를 무료 도구 dependency-cruiser와 대조 (c9 코드)</td><td>26,727개 중 놓친 것 0개</td></tr>
+<tr><td>Java 호출을 무료 도구 codebase-memory-mcp와 대조 (c9 코드)</td><td>13,460개 중 981개를 놓쳐, 타입으로 확인된 905개를 더함</td></tr>
+<tr><td>모듈 설명 20개를 코드 앞부분과 대조</td><td>틀린 것 0개</td></tr>
+<tr><td>설명에 나온 클래스·함수 이름이 그 폴더의 코드에 있는지 (약 2,900개)</td><td>없는 이름 9개. 다른 폴더의 이름이나 필드 이름</td></tr>
+<tr><td>만드는 데 쓴 비용</td><td>9.64달러어치 (시험 0.47달러어치는 따로)</td></tr></tbody></table>
+<div style="margin-top:22px"><h3>알아 둘 점</h3><ul><li>이벤트 이름이나 설정 문자열로 이어지는 연결은 찾지 못합니다.</li><li>모듈 설명은 대부분 이름과 주석을 보고 쓴 것이라, 코드 속 세부 동작까지 담고 있지는 않습니다.</li><li>이 관계도가 이슈 분석을 실제로 낫게 하는지는 아직 시험하지 않았습니다.</li></ul></div></section>
+<script>{
+const $=i=>document.getElementById(i),h=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),MAX=300;
+let D,adj,inF,arOf,area=0,fo=-1,fold=null,stack=[],lv=0,two=false;
+const btn=(act,v,on,t,s)=>`<button data-a="${act}" data-v="${v}" aria-pressed="${on}"><b>${h(t)}</b>${s?`<small>${h(s)}</small>`:''}</button>`;
+const more=n=>n>MAX?`<p>${(n-MAX).toLocaleString()}개가 더 있습니다. 위에서 이름으로 찾아보세요.</p>`:'';
+const fill=(n,html,c)=>{$('c'+n).innerHTML=html;$('n'+n).textContent=c;const s=$('c'+n).querySelector('[aria-pressed=true]');$('c'+n).scrollTop=s?Math.max(0,s.offsetTop-$('c'+n).offsetTop-90):0};
+const near=f=>{const g={};for(const[k,o,q]of adj[f]||[]){const t=k==='참조'||k==='호출'?(o?'이 파일이 쓰는 파일':'이 파일을 쓰는 파일'):k==='스키마'?(o?'쓰는 데이터 정의':'이 데이터 정의를 쓰는 파일'):k==='API'?'API로 이어진 파일':'짝 구현';(g[t]??=new Set).add(q)}return g};
+function draw(keep){
+ const q=$('q').value.trim().toLowerCase(),A=D.areas[area],cur=stack.at(-1);
+ if(!keep)fill(0,D.areas.map((a,i)=>btn('area',i,!q&&i===area,a[0],a[1])).join(''),D.areas.length+'개');
+ let ms=A[3],fs=[];
+ if(q){ms=[];D.folders.forEach((f,i)=>{if(D.desc[i]&&(f+' '+D.desc[i]).toLowerCase().includes(q))ms.push([i,inF[i]])});D.files.forEach((f,i)=>{if(f[1].toLowerCase().includes(q))fs.push(i)});if(fold!==null)fs=inF[fold]}
+ else{const m=ms.find(m=>m[0]===fo);fs=m?m[1]:[]}
+ fill(1,ms.slice(0,MAX).map(([f,l])=>btn('mod',f,f===(q?fold:fo),D.folders[f],(D.desc[f]||'')+` · 파일 ${l.length}개${!q&&l.length<inF[f].length?` (폴더 전체 ${inF[f].length}개)`:''}`)).join('')+more(ms.length)||'<p>맞는 모듈이 없습니다.</p>',ms.length+'개');
+ fill(2,fs.slice(0,MAX).map(i=>btn('file',i,i===cur,D.files[i][1],q&&fold===null?D.folders[D.files[i][0]]:'')).join('')+more(fs.length)||'<p>모듈을 고르세요.</p>',fs.length+'개');
+ if(cur==null){fill(3,'<p>파일을 고르면 이어진 파일이 모두 나옵니다.</p>','')}
+ else{const g=near(cur);let n=new Set;const s=Object.entries(g).map(([t,l])=>{l.forEach(x=>n.add(x));const a=[...l].sort((x,y)=>D.files[x][1].localeCompare(D.files[y][1]));return`<h4>${t} ${a.length}개</h4>`+a.slice(0,MAX).map(i=>btn('go',i,false,D.files[i][1],D.folders[D.files[i][0]])).join('')+more(a.length)}).join('');fill(3,s||'<p>이어진 파일이 없습니다.</p>',n.size+'개')}
+ graph();
+ $('path').innerHTML=stack.length?'<span>따라온 길</span>'+stack.map((f,i)=>`<button data-a="back" data-v="${i}">${i?i+'단계: ':'출발: '}${h(D.files[f][1])}</button>`).join('<span>→</span>'):'';
+}
+// ---- 그림 ----
+const cv=$('cv'),cx=cv.getContext('2d');let N=[],L=[],T={x:0,y:0,k:1},hov=null,last='',drag=null;
+const pal=()=>{const e=document.createElement('i');document.body.append(e);const c=v=>{e.style.color=v;return getComputedStyle(e).color};const o={s:c('var(--or)'),u:c('var(--ink)'),d:c('#3f8fd0'),e:c('#8b8f96'),ink:c('var(--ink)'),sub:c('var(--sub)'),pan:c('var(--pan)'),or:c('var(--ort)')};e.remove();return o};
+const side=f=>f.startsWith('service:')?'s':f.startsWith('ui')||f.startsWith('openmetadata-ui')?'u':f.startsWith('schema:')?'d':'e';
+const aside=i=>{const n={};D.areas[i][3].forEach(m=>{const k=side(D.folders[m[0]]);n[k]=(n[k]||0)+m[1].length});return Object.entries(n).sort((a,b)=>b[1]-a[1])[0][0]};
+const each=(f,fn)=>{for(const[k,o,q]of adj[f]||[])fn(q,k,o)};
+function force(n,l,asp){ // 연결된 점은 당기고 나머지는 민다
+ const R=26*Math.sqrt(n.length)+60;n.forEach((p,i)=>{const a=i*2.39996,d=R*Math.sqrt((i+.5)/n.length);p.x=Math.cos(a)*d;p.y=Math.sin(a)*d});
+ const it=n.length>250?90:220;
+ for(let s=0;s<it;s++){const t=(1-s/it)*18+1;n.forEach(p=>{p.vx=-p.x*.012;p.vy=-p.y*.012});
+  for(let i=0;i<n.length;i++)for(let j=i+1;j<n.length;j++){const a=n[i],b=n[j];let x=a.x-b.x,y=a.y-b.y,d=Math.hypot(x,y)||.1,g=a.r+b.r+9,f=420/(d*d)*Math.min(12,d/10+1)+(d<g?(g-d)*.5:0);x*=f/d;y*=f/d;a.vx+=x;a.vy+=y;b.vx-=x;b.vy-=y}
+  for(const e of l){const a=e.a,b=e.b,x=b.x-a.x,y=b.y-a.y,d=Math.hypot(x,y)||.1,f=(d-(a.r+b.r+34))*.02*(e.w||1);a.vx+=x/d*f;a.vy+=y/d*f;b.vx-=x/d*f;b.vy-=y/d*f}
+  n.forEach(p=>{const v=Math.hypot(p.vx,p.vy)||1,m=Math.min(v,t);p.x+=p.vx/v*m;p.y+=p.vy/v*m})}
+ n.forEach(p=>{p.x*=asp})}
+const top=(m,k)=>[...m].sort((a,b)=>b[1]-a[1]).slice(0,k),cache={};
+function build(){const asp=cv.clientWidth>700?1.5:.9;N=[];L=[];let t='',c='';
+ if(lv===0){t='전체 기능 영역 95개';c='선은 파일 연결이 특히 많은 영역끼리만 그었습니다. 영역을 눌러 보세요.';
+  if(!cache[asp]){const w={},z=D.areas.map(a=>a[3].reduce((s,m)=>s+m[1].length,0));
+   D.files.forEach((_,f)=>each(f,(q,k,o)=>{if(o&&k!=='스키마')for(const a of arOf[f])for(const b of arOf[q])if(a!==b){const i=Math.min(a,b)*1000+Math.max(a,b);w[i]=(w[i]||0)+1}}));
+   const n=D.areas.map((a,i)=>({t:a[0],s:a[1],r:4+Math.sqrt(z[i])*1.25,c:aside(i),n:z[i],go:['area',i]})),by=n.map(()=>[]);
+   for(const i in w){const a=i/1000|0,b=i%1000,v=w[i]/Math.sqrt(z[a]*z[b]);by[a].push([b,v]);by[b].push([a,v])}
+   const seen={},l=[];by.forEach((x,a)=>top(x,2).forEach(([b,v])=>{const k=Math.min(a,b)+'-'+Math.max(a,b);if(!seen[k]){seen[k]=1;l.push({a:n[a],b:n[b],w:1.6})}}));force(n,l,asp);cache[asp]=[n,l]}
+  [N,L]=cache[asp]}
+ else if(lv===1){const A=D.areas[area],id={},out=new Map;t='영역: '+A[0];c=A[1]+' 모듈을 눌러 보세요.';
+  A[3].forEach(([f,l])=>N.push(id[f]={t:D.folders[f],s:D.desc[f],r:5+Math.sqrt(l.length)*2.2,c:side(D.folders[f]),n:l.length,go:['mod',f]}));
+  const e={},mem=new Map;A[3].forEach(([f,l])=>l.forEach(x=>mem.set(x,f)));
+  mem.forEach((f,x)=>each(x,(q,k,o)=>{if(mem.has(q)){const g=mem.get(q);if(o&&g!==f){const i=f+'-'+g;e[i]=(e[i]||0)+1}}else if(k!=='스키마')for(const b of arOf[q])if(b!==area)out.set(b,(out.get(b)||0)+1)}));
+  for(const i in e){const[a,b]=i.split('-');L.push({a:id[a],b:id[b],w:.8,v:e[i]})}
+  top(out,8).forEach(([b,v])=>{const n={t:D.areas[b][0],s:'이 영역과 파일 연결 '+v.toLocaleString()+'개',r:11,c:aside(b),o:1,go:['area',b]};N.push(n);const h={};mem.forEach((f,x)=>each(x,q=>{if(arOf[q].includes(b))h[f]=(h[f]||0)+1}));top(Object.entries(h),3).forEach(([f])=>L.push({a:n,b:id[f],w:.5,o:1}))});force(N,L,asp)}
+ else if(lv===2){const m=D.areas[area][3].find(m=>m[0]===(fold??fo)),l=(fold===null&&m?m[1]:inF[fold??fo]),f0=fold??fo,id={},out=new Map;t='모듈: '+D.folders[f0];c=(D.desc[f0]||'')+' 파일을 눌러 보세요.';
+  l.forEach(f=>N.push(id[f]={t:D.files[f][1],s:D.folders[f0],r:4+Math.sqrt((adj[f]||[]).length)*1.1,c:side(D.folders[f0]),go:['file',f]}));
+  l.forEach(f=>each(f,(q,k,o)=>{if(id[q]){if(o)L.push({a:id[f],b:id[q],w:1})}else{const g=D.files[q][0];if(g!==f0)out.set(g,(out.get(g)||0)+1)}}));
+  top(out,12).forEach(([g,v])=>{const n={t:D.folders[g],s:(D.desc[g]||'')+' 연결 '+v.toLocaleString()+'개',r:10,c:side(D.folders[g]),o:1,go:D.desc[g]?['fold',g]:null};N.push(n);const h=[];l.forEach(f=>{let z=0;each(f,q=>{if(D.files[q][0]===g)z++});if(z)h.push([f,z])});top(h,3).forEach(([f])=>L.push({a:n,b:id[f],w:.5,o:1}))});force(N,L,asp)}
+ else{const f=stack.at(-1),o=new Map,p=new Set(stack.slice(0,-1));each(f,(q,k)=>o.has(q)||o.set(q,k));o.delete(f);
+  const one=[...o.keys()].sort((a,b)=>D.folders[D.files[a][0]].localeCompare(D.folders[D.files[b][0]])||D.files[a][1].localeCompare(D.files[b][1]));
+  const C={t:D.files[f][1],s:D.folders[D.files[f][0]],r:17,c:side(D.folders[D.files[f][0]]),x:0,y:0,big:1};N.push(C);t=D.files[f][1];
+  const grp=one.length>90,R1=Math.max(190,(grp?60:one.length)*4.4);let ring=[];
+  if(grp){const g=new Map;one.forEach(q=>g.set(D.files[q][0],[...(g.get(D.files[q][0])||[]),q]));ring=[...g].sort((a,b)=>b[1].length-a[1].length).slice(0,60).map(([k,l])=>({t:l.length>1?D.folders[k]+' ('+l.length+')':D.files[l[0]][1],s:l.slice(0,8).map(q=>D.files[q][1]).join(', ')+(l.length>8?' 외 '+(l.length-8)+'개':''),r:5+Math.sqrt(l.length)*2,c:side(D.folders[k]),fs:l,go:l.length>1?(D.desc[k]?['fold',k]:null):['go',l[0]]}));c=`1단계 ${one.length.toLocaleString()}개 파일. 많아서 모듈로 묶었습니다`+(g.size>60?`(${g.size}개 중 60개 표시).`:'.')}
+  else{ring=one.map(q=>({t:D.files[q][1],s:D.folders[D.files[q][0]]+' · '+o.get(q),r:7+(p.has(q)?3:0),c:side(D.folders[D.files[q][0]]),fs:[q],go:['go',q]}));c=`1단계 ${one.length}개 파일. 누르면 그 파일을 중심으로 다시 펼칩니다.`}
+  ring.forEach((n,i)=>{const a=i/ring.length*6.2832-1.57;n.x=Math.cos(a)*R1*asp;n.y=Math.sin(a)*R1;N.push(n);L.push({a:C,b:n,m:1})});
+  if(two){const own=new Set([f,...one]),g=new Map;let tot=new Set;ring.forEach((n,i)=>n.fs.forEach(q=>each(q,x=>{if(own.has(x)||tot.has(x))return;tot.add(x);const k=D.files[x][0],v=g.get(k)||{n:0,h:{}};v.n++;v.h[i]=(v.h[i]||0)+1;g.set(k,v)})));
+   const sh=[...g].sort((a,b)=>b[1].n-a[1].n).slice(0,70).map(([k,v])=>({k,v,i:+Object.entries(v.h).sort((a,b)=>b[1]-a[1])[0][0]})).sort((a,b)=>a.i-b.i);
+   sh.forEach((e,i)=>{const a=i/sh.length*6.2832-1.57,z=R1*1.75+(i%2)*46,n={t:D.folders[e.k]+' ('+e.v.n+')',s:D.desc[e.k]||'',r:4+Math.sqrt(e.v.n)*1.5,c:side(D.folders[e.k]),o:1,x:Math.cos(a)*z*asp,y:Math.sin(a)*z,go:D.desc[e.k]?['fold',e.k]:null};N.push(n);Object.keys(e.v.h).slice(0,6).forEach(h=>L.push({a:ring[h],b:n,o:1}))});
+   c+=` 2단계 ${tot.size.toLocaleString()}개 파일(모듈 ${g.size}개`+(g.size>70?' 중 70개 표시':'')+').'}}
+ $('cp').innerHTML=`<b>${h(t)}</b>${h(c)}`;$('up').hidden=!lv;$('two').hidden=lv!==3;$('two').setAttribute('aria-pressed',two)}
+function fit(){const w=cv.clientWidth,ht=cv.clientHeight,x=N.map(n=>n.x),y=N.map(n=>n.y),a=Math.min(...x)-30,b=Math.max(...x)+30,c=Math.min(...y)-24,d=Math.max(...y)+34;T.k=Math.min(w/(b-a),ht/(d-c),1.8);T.x=w/2-(a+b)/2*T.k;T.y=ht/2-(c+d)/2*T.k}
+function paint(){const w=cv.clientWidth,ht=cv.clientHeight,r=devicePixelRatio||1,P=pal();if(cv.width!==Math.round(w*r)||cv.height!==Math.round(ht*r)){cv.width=Math.round(w*r);cv.height=Math.round(ht*r)}
+ cx.setTransform(r,0,0,r,0,0);cx.clearRect(0,0,w,ht);const X=n=>n.x*T.k+T.x,Y=n=>n.y*T.k+T.y,q=n=>Math.max(3,n.r*Math.min(1.3,Math.max(.55,T.k)));
+ const nb=new Set;if(hov)L.forEach(e=>{if(e.a===hov)nb.add(e.b);if(e.b===hov)nb.add(e.a)});
+ for(const e of L){const on=hov&&(e.a===hov||e.b===hov);cx.globalAlpha=on?1:hov?.12:e.o?.28:.42;cx.strokeStyle=on?P.s:P.sub;cx.lineWidth=on?2:1;cx.beginPath();cx.moveTo(X(e.a),Y(e.a));cx.lineTo(X(e.b),Y(e.b));cx.stroke()}
+ for(const n of N){cx.globalAlpha=!hov||n===hov||nb.has(n)?1:.3;cx.beginPath();cx.arc(X(n),Y(n),q(n),0,7);cx.fillStyle=n.o?P.pan:P[n.c];cx.fill();if(n.o){cx.lineWidth=2;cx.strokeStyle=P[n.c];cx.stroke()}}
+ // 이름은 겹치지 않는 것만 쓴다. 확대하면 더 나온다
+ const box=[];cx.textAlign='center';cx.textBaseline='top';cx.lineJoin='round';
+ for(const n of[...N].sort((a,b)=>(b===hov)-(a===hov)||!!b.big-!!a.big||nb.has(b)-nb.has(a)||!!a.o-!!b.o||b.r-a.r)){let s=n.t.length>34?n.t.replace(/^[^(]*\/(?=[^/]+$)/,'…/'):n.t;cx.font=(n===hov||n.big?'600 14px':'500 13px')+" Geist,'Noto Sans KR',sans-serif";const m=cx.measureText(s).width/2+3,x=X(n),y=Y(n)+q(n)+3;if(x+m<0||x-m>w||y>ht||y<-16)continue;const cxx=Math.min(Math.max(x,m+2),w-m-2);
+  if(n!==hov&&box.some(b=>cxx-m<b[1]&&cxx+m>b[0]&&y<b[3]&&y+17>b[2]))continue;box.push([cxx-m,cxx+m,y,y+17]);cx.globalAlpha=!hov||n===hov||nb.has(n)?1:.25;cx.strokeStyle=P.pan;cx.lineWidth=4;cx.strokeText(s,cxx,y);cx.fillStyle=P.ink;cx.fillText(s,cxx,y)}
+ cx.globalAlpha=1}
+function graph(){const k=[lv,area,fo,fold,stack.at(-1),two,cv.clientWidth>700].join();if(k!==last){last=k;hov=null;$('tip').style.display='none';build();fit()}paint()}
+const at=e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let m=null,d=e.pointerType==='touch'?26:16;for(const n of N){const z=Math.hypot(n.x*T.k+T.x-x,n.y*T.k+T.y-y)-n.r*Math.min(1.3,T.k);if(z<d){d=z;m=n}}return[m,x,y]};
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,tx:T.x,ty:T.y,m:0}});
+addEventListener('pointermove',e=>{if(drag){const x=e.clientX-drag.x,y=e.clientY-drag.y;if(Math.hypot(x,y)>5)drag.m=1;if(drag.m){T.x=drag.tx+x;T.y=drag.ty+y;$('tip').style.display='none';paint()}return}
+ if(e.target!==cv||!D){if(hov){hov=null;$('tip').style.display='none';paint()}return}const[n,x,y]=at(e);cv.classList.toggle('hit',!!n?.go);if(n!==hov){hov=n;paint()}const t=$('tip');if(n){t.innerHTML=`<b>${h(n.t)}</b>${h(n.s||'')}${n.n?` · 파일 ${n.n.toLocaleString()}개`:''}`;t.style.display='block';const g=$('g').getBoundingClientRect(),b=cv.getBoundingClientRect();t.style.left=Math.max(6,Math.min(x+14,g.width-t.offsetWidth-6))+'px';t.style.top=(b.top-g.top+Math.min(y+14,b.height-t.offsetHeight-6))+'px'}else t.style.display='none'});
+addEventListener('pointercancel',()=>drag=null);
+addEventListener('pointerup',e=>{const d=drag;drag=null;if(!d||d.m||e.target!==cv||!D)return;const[n]=at(e);if(n?.go)open(...n.go)});
+function open(a,v){if(a==='area'){$('q').value='';area=v;fo=D.areas[v][3][0][0];fold=null;stack=[];lv=1}
+ if(a==='mod'){fo=v;fold=null;stack=[];lv=2;$('q').value=''}
+ if(a==='fold'){$('q').value='';fold=null;const i=D.areas[area][3].some(m=>m[0]===v)?area:D.areas.findIndex(x=>x[3].some(m=>m[0]===v));if(i<0)return;area=i;fo=v;stack=[];lv=2}
+ if(a==='file'){stack=[v];lv=3}if(a==='go'){stack.push(v);lv=3}draw()}
+const zoom=f=>{const x=cv.clientWidth/2,y=cv.clientHeight/2;T.x=x-(x-T.x)*f;T.y=y-(y-T.y)*f;T.k*=f;paint()};
+$('zi').onclick=()=>zoom(1.4);$('zo').onclick=()=>zoom(1/1.4);$('zf').onclick=()=>{fit();paint()};$('two').onclick=()=>{two=!two;graph()};
+$('up').onclick=()=>{if(lv===3&&stack.length>1)stack.pop();else{if(lv===3)stack=[];lv--}draw()};
+cv.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,f=Math.exp(-e.deltaY*.004);T.x=x-(x-T.x)*f;T.y=y-(y-T.y)*f;T.k*=f;paint()},{passive:false});
+const ro=new ResizeObserver(()=>{if(D){last='';graph()}});ro.observe(cv);new MutationObserver(()=>D&&paint()).observe(document.documentElement,{attributes:true});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>D&&paint());document.fonts?.ready.then(()=>D&&paint());
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const v=+b.dataset.v,a=b.dataset.a;
+ if(a==='area'){$('q').value='';area=v;fo=D.areas[v][3][0][0];fold=null;stack=[];lv=1}
+ if(a==='mod'){if($('q').value.trim())fold=v;else fo=v;stack=[];lv=2}
+ if(a==='file'){stack=[v];lv=3}
+ if(a==='go'){stack.push(v);lv=3}
+ if(a==='back')stack=stack.slice(0,v+1);
+ draw(a!=='area')});
+$('q').addEventListener('input',()=>{fold=null;stack=[];if(lv>1)lv=1;draw()});
+fetch('data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;adj=[];inF=d.folders.map(()=>[]);d.files.forEach((f,i)=>inF[f[0]].push(i));
+ for(const[k,l]of d.edges)for(let i=0;i<l.length;i+=2){(adj[l[i]]??=[]).push([k,1,l[i+1]]);if(k!=='API'&&k!=='짝 구현')(adj[l[i+1]]??=[]).push([k,0,l[i]])}
+ area=d.areas.findIndex(a=>a[0]==='search');fo=d.folders.indexOf('service:search/security');const s=d.files.findIndex(f=>f[1]==='RBACConditionEvaluator.java');stack=[];arOf=d.files.map(()=>[]);d.areas.forEach((a,i)=>a[3].forEach(m=>m[1].forEach(f=>arOf[f].push(i))));draw()}).catch(()=>{$('c0').innerHTML='<p>관계도를 불러오지 못했습니다. 새로고침해 주세요.</p>'});
+}</script></body></html>
