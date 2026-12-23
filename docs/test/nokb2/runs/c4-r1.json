@@ -1,0 +1,47 @@
+{
+ "케이스": "c4",
+ "회차": 1,
+ "성공": true,
+ "name": "result-nokb2-c4-r1",
+ "issue": "10",
+ "code_sha": "827bc0a01c6072036a441a51d27a1370c52d9b24",
+ "토큰": 541843,
+ "토큰 구성": {
+  "inputTokens": 1378,
+  "cacheCreationInputTokens": 61980,
+  "cacheReadInputTokens": 460236,
+  "outputTokens": 18249
+ },
+ "비용(달러)": 0.4764,
+ "시간(초)": 110.4,
+ "도구 호출 수": 26,
+ "도구별": {
+  "Read": 13,
+  "Grep": 10,
+  "Write": 3
+ },
+ "KB 사용 횟수": 0,
+ "막힌 도구": [],
+ "모델": "claude-sonnet-5-5",
+ "버전": "2.1.345",
+ "정상 종료": true,
+ "KB 생성(초)": "",
+ "정답 파일 수": 3,
+ "예측 파일 수": 6,
+ "적중 파일 수": 1,
+ "정답 적중률": 0.3333,
+ "예측 적중률": 0.1667,
+ "상위3 적중": 1,
+ "모듈 적중률": 0.5,
+ "놓친 파일": [
+  "openmetadata-ui/src/main/resources/ui/src/utils/queryBuilder/formatters.ts",
+  "openmetadata-ui/src/main/resources/ui/src/utils/queryBuilder/tree.ts"
+ ],
+ "정답 외 예측": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/elements/nodes/automatedTask/impl/CheckEntityAttributesImpl.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/elements/triggers/impl/TriggerEntityFilter.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/elements/triggers/WorkflowTriggerFilters.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/rules/LogicOps.java",
+  "openmetadata-ui/src/main/resources/ui/src/utils/JSONLogicSearchClassBase.ts"
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "케이스": "c8",
+ "회차": 1,
+ "성공": true,
+ "name": "result-nokb2-c8-r1",
+ "issue": "14",
+ "code_sha": "d0c1edc8a0fc876d3ee447ed42d309e73772f029",
+ "토큰": 1108554,
+ "토큰 구성": {
+  "inputTokens": 1392,
+  "cacheCreationInputTokens": 84717,
+  "cacheReadInputTokens": 999456,
+  "outputTokens": 22989
+ },
+ "비용(달러)": 0.6659,
+ "시간(초)": 147.1,
+ "도구 호출 수": 37,
+ "도구별": {
+  "Read": 19,
+  "Glob": 2,
+  "Grep": 13,
+  "Write": 3
+ },
+ "KB 사용 횟수": 0,
+ "막힌 도구": [],
+ "모델": "claude-sonnet-5-5",
+ "버전": "2.1.345",
+ "정상 종료": true,
+ "KB 생성(초)": "",
+ "정답 파일 수": 7,
+ "예측 파일 수": 6,
+ "적중 파일 수": 1,
+ "정답 적중률": 0.1429,
+ "예측 적중률": 0.1667,
+ "상위3 적중": 1,
+ "모듈 적중률": 0.1429,
+ "놓친 파일": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/resources/services/ingestionpipelines/IngestionPipelineResource.java",
+  "openmetadata-spec/src/main/java/org/openmetadata/service/clients/pipeline/PipelineServiceClient.java",
+  "openmetadata-ui/src/main/resources/ui/src/components/ServiceInsights/ServiceInsightsTab.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/components/Settings/Services/Ingestion/IngestionPipelineList/IngestionPipelineList.component.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/components/common/AirflowMessageBanner/AirflowMessageBanner.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/constants/ServiceInsightsTab.constants.ts"
+ ],
+ "정답 외 예측": [
+  "openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/components/AgentGroup.component.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/pages/ServiceDetailsPage/ServiceDetailsPage.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/components/MetadataAgentsView.component.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/hooks/useMetadataAgents.ts",
+  "openmetadata-service/src/main/java/org/openmetadata/service/monitoring/IngestionProgressTracker.java"
+ ]
+}
