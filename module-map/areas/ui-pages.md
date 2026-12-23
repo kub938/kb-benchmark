@@ -8,7 +8,7 @@
 여러 테이블에 걸친 컬럼을 한꺼번에 조회하고 태그나 용어집을 일괄 수정하는 ColumnBulkOperations 화면.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ColumnBulkOperations.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:components/AppRouter, ui:components/common/HeaderBreadcrumb, ui-core:components/application/page-layout, ui-core:components/base/badges
+- 이어진 모듈: ui:components/AppRouter, ui:components/common/HeaderBreadcrumb, ui-core:components/application/page-layout, ui-core:components/base/box
 
 ## ui:pages/ColumnBulkOperations/ColumnGrid
 컬럼 일괄 편집 그리드 ColumnGrid. 필터, 행 데이터, 페이지 상태를 정의하는 ColumnGridProps, ColumnGridRowData 타입을 둔다.
@@ -32,13 +32,3 @@
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(useColumnGridFilters.tsx, useColumnGridListingData.tsx); 이름은 그대로
 - 이어진 모듈: ui:enums, ui:utils, ui:pages/ColumnBulkOperations/ColumnGrid, ui:components/Explore
-
-## ui:pages/OntologyExplorerPage
-온톨로지 탐색기 페이지 OntologyExplorerPage. 온톨로지 개념과 관계를 그래프로 탐색하는 화면이다.
-- 파일 2개
-- 이어진 모듈: ui:components/OntologyExplorer, ui-core:icons, ui:hooks/governance/ontology, ui:utils
-
-## ui:pages/product-tour/ProductTourPage
-제품 투어 페이지 ProductTourPage. 경로 /tour 이며 Help > Tour 와 환영 화면에서 들어와 투어를 시작한다.
-- 파일 1개
-- 이어진 모듈: ui:components/AppRouter, ui:components/common/DocumentTitle, ui:hooks, ui:hooks/product-tour

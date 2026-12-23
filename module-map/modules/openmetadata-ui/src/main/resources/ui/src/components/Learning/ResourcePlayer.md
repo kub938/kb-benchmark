@@ -19,8 +19,8 @@
 - 이 파일이 씀 (1): ui:rest/ learningResourceAPI.ts
 
 ## StorylaneTour.component.tsx
-- 이 파일을 씀 (1): ui:components/Learning/ResourcePlayer/ ResourcePlayerModal.component.tsx
-- 이 파일이 씀 (4): ui-core:components/foundations/ typography.tsx; ui:components/common/Loader/ Loader.tsx; ui:rest/ learningResourceAPI.ts; ui:utils/ StringUtils.ts
+- 이 파일을 씀 (2): ui:components/Learning/ResourcePlayer/ ResourcePlayerModal.component.tsx; ui:components/ProductTour/ ProductTourModal.tsx
+- 이 파일이 씀 (3): ui-core:components/foundations/ typography.tsx; ui:components/common/Loader/ Loader.tsx; ui:utils/ StringUtils.ts
 
 ## VideoPlayer.component.tsx
 - 이 파일을 씀 (1): ui:components/Learning/ResourcePlayer/ ResourcePlayerModal.component.tsx

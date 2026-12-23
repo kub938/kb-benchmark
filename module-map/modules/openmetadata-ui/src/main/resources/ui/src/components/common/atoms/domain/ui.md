@@ -8,7 +8,7 @@
 
 ## domainFieldRenderers.tsx
 - 이 파일을 씀 (3): ui:components/DataProduct/ DataProductListPage.tsx; ui:components/common/atoms/domain/ui/ useDomainCardTemplates.tsx, useDomainTableColumns.tsx
-- 이 파일이 씀 (12): ui-core:components/application/owner/ owner.tsx; ui-core:components/base/avatar/ avatar.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/foundations/ typography.tsx; ui:components/DomainListing/components/ DomainTypeChip.tsx; ui:components/Tag/TagsViewer/ TagsViewer.tsx; ui:constants/ constants.ts; ui:utils/ EntityNameUtils.ts, IconUtils.tsx, InteractiveTargetUtils.ts, TagsPureUtils.ts, TooltipUtils.tsx
+- 이 파일이 씀 (13): ui-core:components/application/owner/ owner.tsx; ui-core:components/base/avatar/ avatar.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/foundations/ typography.tsx; ui:components/DomainListing/components/ DomainTypeChip.tsx; ui:components/Tag/TagsViewer/ TagsViewer.tsx; ui:components/common/DomainTags/ DomainTags.tsx; ui:constants/ constants.ts; ui:utils/ EntityNameUtils.ts, IconUtils.tsx, InteractiveTargetUtils.ts, TagsPureUtils.ts, TooltipUtils.tsx
 - 쓰는 스키마 (4): schema:entity/ type.json; schema:entity/domains/ dataProduct.json, domain.json; schema:type/ tagLabel.json
 
 ## useDataProductFilters.tsx

@@ -15,7 +15,7 @@ JDBI 설정과 DB 접근 보조. JdbiUtils 초기화, BindFQN, BindJson, BindUUI
 - 이 파일이 씀 (1): service:util/ FullyQualifiedName.java
 
 ## BindFQN.java
-- 이 파일을 씀 (11): service:jdbi3/ AccessControlDAOs.java, AiGovernanceDAOs.java, ClassificationTagDAOs.java, CollectionDAO.java, CoreRelationshipDAOs.java, EntityDAO.java, EntityTimeSeriesDAO.java, FeedDAOs.java, KnowledgeAssetDAOs.java, TimeSeriesDAOs.java, WorkflowDocStoreDAOs.java
+- 이 파일을 씀 (12): service:jdbi3/ AccessControlDAOs.java, AiGovernanceDAOs.java, ClassificationTagDAOs.java, CollectionDAO.java, CoreRelationshipDAOs.java, EntityDAO.java, EntityTimeSeriesDAO.java, FeedDAOs.java, IncidentOpenIntervalDAO.java, KnowledgeAssetDAOs.java, TimeSeriesDAOs.java, WorkflowDocStoreDAOs.java
 - 이 파일이 씀 (1): service:util/ FullyQualifiedName.java
 
 ## BindJson.java

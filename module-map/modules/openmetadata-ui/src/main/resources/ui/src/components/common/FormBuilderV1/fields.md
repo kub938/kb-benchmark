@@ -4,7 +4,7 @@ FormBuilderV1 의 JSON 스키마 폼 필드 컴포넌트. CoreArrayField, CoreBo
 
 ## CoreArrayField.tsx
 - 이 파일을 씀 (1): ui:components/common/FormBuilderV1/ FormBuilderV1.tsx
-- 이 파일이 씀 (8): ui-core:components/base/buttons/ button.tsx; ui-core:components/base/input/ hint-text.tsx, label.tsx; ui-core:icons/ Copy01.tsx, XClose.tsx; ui:components/common/FormBuilderV1/ formBuilderV1LabelUtils.ts; ui:hooks/ useClipBoard.ts; ui:utils/CSV/ CSVPureUtils.ts
+- 이 파일이 씀 (8): ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/base/input/ hint-text.tsx, label.tsx; ui-core:icons/ XClose.tsx; ui:components/common/CopyButton/ CopyButton.tsx; ui:components/common/FormBuilderV1/ formBuilderV1LabelUtils.ts; ui:hooks/ useClipBoard.ts; ui:utils/CSV/ CSVPureUtils.ts
 
 ## CoreBooleanField.tsx
 - 이 파일을 씀 (1): ui:components/common/FormBuilderV1/ FormBuilderV1.tsx
@@ -20,3 +20,4 @@ FormBuilderV1 의 JSON 스키마 폼 필드 컴포넌트. CoreArrayField, CoreBo
 
 ## LayoutGridField.tsx
 - 이 파일을 씀 (1): ui:components/common/FormBuilderV1/ FormBuilderV1.tsx
+- 이 파일이 씀 (1): ui-core:components/foundations/ typography.tsx

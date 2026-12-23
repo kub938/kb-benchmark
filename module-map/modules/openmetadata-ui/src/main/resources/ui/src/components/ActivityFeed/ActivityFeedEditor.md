@@ -15,4 +15,4 @@
 
 ## SendButton.tsx
 - 이 파일을 씀 (2): ui:components/ActivityFeed/ActivityFeedEditor/ ActivityFeedEditor.tsx, ActivityFeedEditorNew.tsx
-- 이 파일이 씀 (1): ui-core:components/base/buttons/ button-utility.tsx
+- 이 파일이 씀 (2): ui-core:components/base/buttons/ button-utility.tsx; ui-core:icons/ PaperPlaneFilled.tsx

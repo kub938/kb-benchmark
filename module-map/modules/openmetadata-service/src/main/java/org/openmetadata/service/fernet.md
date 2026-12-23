@@ -1,8 +1,15 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/fernet
 
-Fernet 대칭키로 비밀 값을 암호화하고 복호화하는 Fernet 클래스. encrypt, decrypt, encryptIfApplies 와 웹훅 비밀키 암호화를 제공한다.
+Fernet 암호화. Fernet 이 문자열 비밀값을 암호화하고 복호화하며, KeyRing 이 설정된 키 목록에서 기본 키로 봉인하고 여러 키로 토큰을 열어 본다.
 
 ## Fernet.java
-- 이 파일을 씀 (19): openmetadata-mcp/src/main/java/org/openmetadata/mcp/server/auth/repository/ OAuthTokenRepository.java; service:/ OpenMetadataApplication.java; service:alerting/channel/webhook/ SecretWebhookConfigRules.java, WebhookRequests.java; service:apps/ AbstractNativeApplication.java; service:config/source/ SettingsSecrets.java; service:jdbi3/ SystemRepository.java; service:migration/utils/v210/ AuthenticationSecretsEncryptionMigration.java; service:resources/ontology/ OntologyResource.java; service:secrets/ SecretsManager.java, WorkflowSinkSecrets.java; service:secrets/masker/ ConnectionSecretsGuard.java, PasswordEntityMasker.java, WorkflowDefinitionMasker.java, WorkflowDefinitionSecretGuards.java; service:security/auth/ TestLoginPendingState.java; service:security/session/ SessionService.java; service:util/ OAuth2TokenManager.java, OpenMetadataOperations.java
-- 이 파일이 씀 (2): service:/ OpenMetadataApplicationConfig.java; service:exception/ CatalogExceptionMessage.java
+- 이 파일을 씀 (27): openmetadata-mcp/src/main/java/org/openmetadata/mcp/server/auth/repository/ OAuthTokenRepository.java; service:/ OpenMetadataApplication.java; service:alerting/channel/ ConfigSecrets.java, DestinationSecretGuards.java, ProfileWebhookSecrets.java; service:config/source/ SettingsSecrets.java; service:fernet/ KeyRing.java; service:fernet/rotation/ Dialect.java, FernetKeyRotation.java, FernetTokens.java, RedisTokenStore.java; service:jdbi3/ SystemRepository.java; service:migration/utils/v208/ ConnectionSecretsEncryptionMigration.java; service:migration/utils/v210/ AuthenticationSecretsEncryptionMigration.java, WebhookSecretsMigration.java; service:resources/ontology/ OntologyResource.java; service:secrets/ OwnedSecrets.java, SecretsManager.java, WorkflowSinkSecrets.java; service:secrets/masker/ ConnectionSecretsGuard.java, PasswordEntityMasker.java, WorkflowDefinitionMasker.java, WorkflowDefinitionSecretGuards.java; service:security/auth/ TestLoginPendingState.java; service:security/session/ SessionService.java; service:util/ ListCursors.java, OpenMetadataOperations.java
+- 이 파일이 씀 (3): service:/ OpenMetadataApplicationConfig.java; service:exception/ CatalogExceptionMessage.java; service:fernet/ KeyRing.java
 - 쓰는 스키마 (1): schema:configuration/ fernetConfiguration.json
+
+## KeyRing.java
+- 이 파일을 씀 (6): service:fernet/ Fernet.java; service:fernet/rotation/ FernetKeyRotation.java, FernetSweep.java, FernetTokens.java; service:security/session/ CurrentKeySessionStore.java; service:util/ OpenMetadataOperations.java
+- 이 파일이 씀 (2): service:fernet/ Fernet.java, Opening.java
+
+## Opening.java
+- 이 파일을 씀 (2): service:fernet/ KeyRing.java; service:fernet/rotation/ FernetTokens.java

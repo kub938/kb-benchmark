@@ -23,8 +23,8 @@ SDK 엔티티 빌더. TableBuilder, DatabaseBuilder, TestCaseBuilder, ColumnBuil
 - 쓰는 스키마 (2): schema:api/data/ createDashboard.json; schema:entity/data/ dashboard.json
 
 ## DashboardDataModelBuilder.java
-- 이 파일이 씀 (3): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/ EntityServiceBase.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/dataassets/ DashboardDataModelService.java
-- 쓰는 스키마 (2): schema:api/data/ createDashboardDataModel.json; schema:entity/data/ dashboardDataModel.json
+- 이 파일이 씀 (2): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/dataassets/ DashboardDataModelService.java
+- 쓰는 스키마 (3): schema:api/data/ createDashboardDataModel.json; schema:entity/data/ dashboardDataModel.json, table.json
 
 ## DashboardServiceBuilder.java
 - 이 파일을 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/ DashboardServices.java
@@ -121,8 +121,8 @@ SDK 엔티티 빌더. TableBuilder, DatabaseBuilder, TestCaseBuilder, ColumnBuil
 - 쓰는 스키마 (4): schema:api/tests/ createTestCase.json; schema:entity/data/ table.json; schema:tests/ testCase.json; schema:type/ entityReference.json
 
 ## TestDefinitionBuilder.java
-- 이 파일이 씀 (2): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/ EntityServiceBase.java
-- 쓰는 스키마 (2): schema:api/tests/ createTestDefinition.json; schema:tests/ testDefinition.json
+- 이 파일이 씀 (2): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
+- 쓰는 스키마 (5): schema:api/tests/ createTestDefinition.json; schema:entity/data/ table.json; schema:tests/ testDefinition.json; schema:type/ basic.json, entityReference.json
 
 ## TestSuiteBuilder.java
 - 이 파일이 씀 (2): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/ EntityServiceBase.java

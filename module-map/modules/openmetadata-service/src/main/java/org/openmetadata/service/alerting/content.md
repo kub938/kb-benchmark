@@ -9,7 +9,7 @@
 
 ## HandlebarsNotificationMessageEngine.java
 - 이 파일을 씀 (6): service:alerting/ TemplatePreview.java; service:alerting/channel/email/ EmailPublisher.java; service:alerting/channel/gchat/ GChatPublisher.java; service:alerting/channel/slack/ SlackEventPublisher.java; service:alerting/channel/teams/ MSTeamsPublisher.java; service:alerting/content/ EventContent.java
-- 이 파일이 씀 (10): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:alerting/content/ EventContent.java, NotificationMessageEngine.java, TemplateLookup.java; service:alerting/content/render/ ChannelRenderer.java, NotificationMessage.java; service:alerting/content/template/ HandlebarsNotificationTemplateProcessor.java, NotificationTemplateProcessor.java; service:util/email/ EmailUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (11): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:alerting/content/ EventContent.java, NotificationMessageEngine.java, TemplateLookup.java; service:alerting/content/render/ ChannelRenderer.java, NotificationMessage.java; service:alerting/content/template/ HandlebarsNotificationTemplateProcessor.java, NotificationTemplateProcessor.java; service:alerting/content/template/sandbox/ TemplateRefusedException.java; service:util/email/ EmailUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (4): schema:entity/events/ notificationTemplate.json; schema:events/ eventSubscription.json; schema:type/ changeEvent.json, entityReference.json
 
 ## NotificationMessageEngine.java

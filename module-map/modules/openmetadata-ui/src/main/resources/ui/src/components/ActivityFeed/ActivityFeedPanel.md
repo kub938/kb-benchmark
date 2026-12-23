@@ -26,7 +26,7 @@
 
 ## FeedPanelHeader.tsx
 - 이 파일을 씀 (2): ui:components/ActivityFeed/ActivityFeedDrawer/ ActivityFeedDrawer.tsx; ui:components/ActivityFeed/ActivityThreadPanel/ ActivityThreadPanelBody.tsx
-- 이 파일이 씀 (4): ui-core:components/base/buttons/ button.tsx; ui-core:icons/ Plus.tsx; ui:components/ActivityFeed/ActivityFeedPanel/ ActivityFeedPanel.interface.ts; ui:components/Modals/ CloseIcon.component.tsx
+- 이 파일이 씀 (5): ui-core:components/base/buttons/ button-utility.tsx, button.tsx; ui-core:icons/ Plus.tsx, XClose.tsx; ui:components/ActivityFeed/ActivityFeedPanel/ ActivityFeedPanel.interface.ts
 
 ## TaskPanelHeader.tsx
 - 이 파일을 씀 (1): ui:components/ActivityFeed/ActivityFeedDrawer/ ActivityFeedDrawer.tsx

@@ -12,7 +12,7 @@
 
 ## AnnouncementsWidgetV3Body.component.tsx
 - 이 파일을 씀 (5): ui:components/DataAssets/DataAssetsHeader/ DataAssetsHeader.component.tsx; ui:components/DataMarketplace/AnnouncementsWidgetV2/ AnnouncementsWidgetV2.component.tsx; ui:components/DataProducts/DataProductsDetailsPage/ DataProductsDetailsPage.component.tsx; ui:components/Domain/DomainDetails/ DomainDetails.component.tsx; ui:components/integration/ConnectionServiceDetailsPage/ ConnectionServiceDetailsPage.tsx
-- 이 파일이 씀 (7): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/base/skeleton/ skeleton.tsx; ui-core:icons/ ChevronLeft.tsx, ChevronRight.tsx; ui:components/common/AnnouncementsWidget/ AnnouncementBanner.component.tsx, AnnouncementsWidgetV3Body.interface.ts
+- 이 파일이 씀 (8): ui-core:components/application/pagination/ pagination-dot.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/base/skeleton/ skeleton.tsx; ui-core:icons/ ChevronLeft.tsx, ChevronRight.tsx; ui:components/common/AnnouncementsWidget/ AnnouncementBanner.component.tsx, AnnouncementsWidgetV3Body.interface.ts
 
 ## AnnouncementsWidgetV3Body.interface.ts
 - 이 파일을 씀 (1): ui:components/common/AnnouncementsWidget/ AnnouncementsWidgetV3Body.component.tsx

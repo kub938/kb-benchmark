@@ -4,7 +4,7 @@
 
 ## TestDefinitionForm.component.tsx
 - 이 파일을 씀 (2): ui:components/TestLibrary/TestDefinitionList/ TestDefinitionList.component.tsx; ui:components/observability/TestLibrary/ TestLibraryPage.tsx
-- 이 파일이 씀 (17): ui-core:components/base/box/ box.tsx; ui-core:components/base/form/ hook-form.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Lightbulb05.tsx; ui:components/TestLibrary/TestDefinitionForm/ TestDefinitionForm.interface.ts, TestDefinitionFormBody.tsx, transformTestDefinitionFormData.ts; ui:components/common/EmptyPlaceholder/ NoDataPlaceholder.tsx; ui:components/common/RichTextEditor/ RichTextEditorPreviewerV1.tsx; ui:components/common/atoms/drawer/ ShowHintToggle.tsx, useFormDrawer.tsx; ui:constants/common/ formHint.constants.ts; ui:rest/ testAPI.ts; ui:utils/ TestDefinitionUtils.ts, ToastUtils.ts, formPureUtils.ts; ui:utils/DataQuality/ FormHintDocUtils.ts
+- 이 파일이 씀 (10): ui-core:components/foundations/ typography.tsx; ui:components/TestLibrary/TestDefinitionForm/ TestDefinitionForm.interface.ts, TestDefinitionFormBody.tsx, transformTestDefinitionFormData.ts; ui:components/common/atoms/drawer/ useFormDrawer.tsx; ui:components/common/atoms/drawer/formHint/ FormHintDoc.tsx; ui:rest/ testAPI.ts; ui:utils/ TestDefinitionUtils.ts, ToastUtils.ts; ui:utils/DataQuality/ FormHintDocUtils.ts
 
 ## TestDefinitionForm.interface.ts
 - 이 파일을 씀 (3): ui:components/TestLibrary/TestDefinitionForm/ TestDefinitionForm.component.tsx, TestDefinitionFormBody.tsx, transformTestDefinitionFormData.ts
@@ -13,7 +13,7 @@
 
 ## TestDefinitionFormBody.tsx
 - 이 파일을 씀 (1): ui:components/TestLibrary/TestDefinitionForm/ TestDefinitionForm.component.tsx
-- 이 파일이 씀 (17): ui-core:components/application/form-field/ field-doc-context.tsx, form-field.tsx, form-field.types.ts, form-item-label.tsx; ui-core:components/base/alert/ alert.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:icons/ Plus.tsx, Trash01.tsx; ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/Database/SchemaEditor/ CodeEditor.tsx; ui:components/TestLibrary/TestDefinitionForm/ TestDefinitionForm.interface.ts, testDefinitionFormDocs.ts; ui:constants/ service-guide.constant.ts; ui:enums/ codemirror.enum.ts; ui:hooks/ useDataQualityDimensions.ts; ui:utils/ DataQualityDimensionUtils.ts; ui:utils/DataQuality/ FormFieldDocs.ts
+- 이 파일이 씀 (18): ui-core:components/application/form-field/ field-doc-context.tsx, form-field.tsx, form-field.types.ts, form-item-label.tsx; ui-core:components/base/alert/ alert.tsx; ui-core:components/base/buttons/ button-utility.tsx, button.tsx; ui-core:icons/ Plus.tsx, Trash01.tsx; ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/Database/SchemaEditor/ CodeEditor.tsx; ui:components/TestLibrary/TestDefinitionForm/ TestDefinitionForm.interface.ts, testDefinitionFormDocs.ts; ui:constants/ service-guide.constant.ts; ui:enums/ codemirror.enum.ts; ui:hooks/ useDataQualityDimensions.ts; ui:utils/ DataQualityDimensionUtils.ts; ui:utils/DataQuality/ FormFieldDocs.ts
 - 쓰는 스키마 (2): schema:entity/services/ databaseService.json; schema:tests/ testDefinition.json
 
 ## testDefinitionFormDocs.ts

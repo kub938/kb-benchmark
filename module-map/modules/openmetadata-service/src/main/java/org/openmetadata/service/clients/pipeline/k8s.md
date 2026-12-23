@@ -20,7 +20,7 @@ Kubernetes 에서 수집 파이프라인을 Job, CronJob, OMJob 으로 배포하
 
 ## K8sPipelineClientConfig.java
 - 이 파일을 씀 (1): service:clients/pipeline/k8s/ K8sPipelineClient.java
-- 이 파일이 씀 (4): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:clients/pipeline/k8s/ K8sPipelineClient.java, K8sResources.java; openmetadata-spec/src/main/java/org/openmetadata/sdk/exception/ PipelineServiceClientException.java
+- 이 파일이 씀 (5): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:clients/pipeline/k8s/ K8sPipelineClient.java, K8sResources.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java; openmetadata-spec/src/main/java/org/openmetadata/sdk/exception/ PipelineServiceClientException.java
 
 ## K8sResources.java
 - 이 파일을 씀 (1): service:clients/pipeline/k8s/ K8sPipelineClientConfig.java

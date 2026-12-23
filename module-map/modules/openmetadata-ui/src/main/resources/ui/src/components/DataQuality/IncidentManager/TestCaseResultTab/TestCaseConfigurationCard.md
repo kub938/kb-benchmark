@@ -4,7 +4,7 @@
 
 ## TestCaseConfigurationCard.tsx
 - 이 파일을 씀 (1): ui:components/DataQuality/IncidentManager/TestCaseResultTab/ TestCaseResultTab.component.tsx
-- 이 파일이 씀 (6): ui-core:components/base/box/ box.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/foundations/ typography.tsx; ui:components/DataQuality/IncidentManager/TestCaseResultTab/TestCaseConfigurationCard/ TestCaseConfigurationCard.types.ts, TestCaseConfigurationCard.utils.ts; ui:components/common/WidgetActionButton/ WidgetActionButton.tsx
+- 이 파일이 씀 (8): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Edit01.tsx, Suggestions.tsx; ui:components/DataQuality/IncidentManager/TestCaseResultTab/TestCaseConfigurationCard/ TestCaseConfigurationCard.types.ts, TestCaseConfigurationCard.utils.ts
 
 ## TestCaseConfigurationCard.types.ts
 - 이 파일을 씀 (4): ui:components/DataQuality/IncidentManager/TestCaseResultTab/ TestCaseResultTab.component.tsx, TestCaseResultTab.interface.ts; ui:components/DataQuality/IncidentManager/TestCaseResultTab/TestCaseConfigurationCard/ TestCaseConfigurationCard.tsx, TestCaseConfigurationCard.utils.ts

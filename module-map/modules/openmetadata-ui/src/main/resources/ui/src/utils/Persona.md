@@ -4,4 +4,4 @@
 
 ## PersonaUtils.ts
 - 이 파일을 씀 (6): ui:components/Settings/Persona/CustomizeUI/ CustomizeUI.tsx; ui:components/discovery/personal-space/PersonaFullscreenPortal/ PersonaFullscreenPortal.tsx; ui:components/discovery/personal-space/Profile/tabs/personas/ PersonaCustomizeGrid.tsx, PersonasPanel.tsx; ui:components/discovery/personal-space/Profile/tabs/personas/customize/ SubCategoryGrid.tsx; ui:pages/Persona/PersonaDetailsPage/ PersonaDetailsPage.tsx
-- 이 파일이 씀 (2): ui:utils/ GlobalSettingsUtils.tsx, PersonaClassBase.ts
+- 이 파일이 씀 (3): ui:components/platform/ai-shell/Sidebar/ appModeSidebar.constants.ts; ui:utils/ GlobalSettingsUtils.tsx, PersonaClassBase.ts

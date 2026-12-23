@@ -4,4 +4,4 @@
 
 ## MarketplaceDomainsPage.tsx
 - 이 파일을 씀 (1): ui:components/governance/marketplace/ marketplace.module.tsx
-- 이 파일이 씀 (3): ui:components/DomainListing/ DomainListPage.tsx; ui:components/common/ListPageHeader/ ListPageHeader.tsx; ui:hooks/ useAppMode.ts
+- 이 파일이 씀 (4): ui-core:icons/ Globe01.tsx; ui:components/DomainListing/ DomainListPage.tsx; ui:components/common/ListPageHeader/ ListPageHeader.tsx; ui:hooks/ useAppMode.ts

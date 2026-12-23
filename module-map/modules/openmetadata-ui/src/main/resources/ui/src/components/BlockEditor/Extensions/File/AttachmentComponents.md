@@ -8,8 +8,8 @@
 
 ## FileAttachment.tsx
 - 이 파일을 씀 (1): ui:components/BlockEditor/Extensions/File/ FileNodeView.tsx
-- 이 파일이 씀 (5): ui-core:/ index.ts; ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/foundations/ typography.tsx; ui:constants/ BlockEditor.constants.ts; ui:utils/ StringUtils.ts
+- 이 파일이 씀 (7): ui-core:/ index.ts; ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Download01.tsx, Trash01.tsx; ui:constants/ BlockEditor.constants.ts; ui:utils/ StringUtils.ts
 
 ## ImageAttachment.tsx
 - 이 파일을 씀 (1): ui:components/BlockEditor/Extensions/File/ FileNodeView.tsx
-- 이 파일이 씀 (1): ui:constants/ BlockEditor.constants.ts
+- 이 파일이 씀 (2): ui-core:icons/ Image01.tsx; ui:constants/ BlockEditor.constants.ts

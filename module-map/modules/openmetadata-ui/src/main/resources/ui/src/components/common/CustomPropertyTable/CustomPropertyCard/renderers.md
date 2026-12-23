@@ -32,7 +32,7 @@
 
 ## MarkdownPropertyValue.tsx
 - 이 파일을 씀 (1): ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyRenderers.ts
-- 이 파일이 씀 (6): ui-core:components/base/box/ box.tsx; ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyCard.interface.ts; ui:components/common/RichTextEditor/ RichTextEditor.tsx, RichTextEditorPreviewerV1.tsx; ui:hooks/common/ useReportDirty.ts
+- 이 파일이 씀 (5): ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyCard.interface.ts; ui:components/common/RichTextEditor/ RichTextEditor.tsx, RichTextEditorPreviewerV1.tsx; ui:hooks/common/ useReportDirty.ts
 
 ## SqlPropertyValue.tsx
 - 이 파일을 씀 (1): ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyRenderers.ts
@@ -43,7 +43,7 @@
 
 ## TablePropertyValue.tsx
 - 이 파일을 씀 (1): ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyRenderers.ts
-- 이 파일이 씀 (11): ui-core:/ index.ts; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx, button.tsx; ui-core:components/base/input/ input.tsx; ui-core:icons/ Plus.tsx, Trash01.tsx; ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyCard.interface.ts; ui:components/common/CustomPropertyTable/CustomPropertyCard/renderers/ TablePropertyValue.interface.ts; ui:hooks/common/ useReportDirty.ts; ui:utils/ CustomProperty.utils.ts
+- 이 파일이 씀 (12): ui-core:/ index.ts; ui-core:components/application/scroll-shadow/ scroll-shadow.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx, button.tsx; ui-core:components/base/input/ input.tsx; ui-core:icons/ Plus.tsx, Trash01.tsx; ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyCard.interface.ts; ui:components/common/CustomPropertyTable/CustomPropertyCard/renderers/ TablePropertyValue.interface.ts; ui:hooks/common/ useReportDirty.ts; ui:utils/ CustomProperty.utils.ts
 - 쓰는 스키마 (1): schema:type/ customProperty.json
 
 ## TextPropertyValue.interface.ts

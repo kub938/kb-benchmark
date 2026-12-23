@@ -8,7 +8,7 @@
 - 쓰는 스키마 (1): schema:dataInsight/custom/ dataAssetType.json
 
 ## DataInsightsSearchInterface.java
-- 이 파일을 씀 (6): service:apps/bundles/insights/ DataInsightsApp.java; service:apps/bundles/insights/search/ DataInsightsSearchConfiguration.java; service:apps/bundles/insights/search/elasticsearch/ ElasticSearchDataInsightsClient.java; service:apps/bundles/insights/search/opensearch/ OpenSearchDataInsightsClient.java; service:apps/bundles/insights/workflows/dataAssets/ DataAssetsWorkflow.java; service:search/ SearchIndexUtils.java
+- 이 파일을 씀 (7): service:apps/bundles/insights/ DataInsightsApp.java; service:apps/bundles/insights/search/ DataInsightsSearchConfiguration.java; service:apps/bundles/insights/search/elasticsearch/ ElasticSearchDataInsightsClient.java; service:apps/bundles/insights/search/opensearch/ OpenSearchDataInsightsClient.java; service:apps/bundles/insights/workflows/dataAssets/ DataAssetsWorkflow.java, TestCaseSnapshotStore.java; service:search/ SearchIndexUtils.java
 - 이 파일이 씀 (7): service:apps/bundles/insights/search/ DataInsightsSearchConfiguration.java, EntityIndexMap.java, IndexMappingTemplate.java, IndexTemplate.java; service:exception/ UnhandledServerException.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java; openmetadata-spec/src/main/java/org/openmetadata/search/ IndexMapping.java
 - 쓰는 스키마 (1): schema:dataInsight/custom/ dataAssetType.json
 

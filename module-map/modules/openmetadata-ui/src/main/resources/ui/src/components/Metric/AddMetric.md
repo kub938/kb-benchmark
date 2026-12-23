@@ -19,7 +19,7 @@
 
 ## useMetricCreateDrawer.tsx
 - 이 파일을 씀 (2): ui:components/Metric/MetricHierarchyCard/ MetricHierarchyCard.tsx; ui:pages/MetricsPage/MetricListPage/ MetricListPage.tsx
-- 이 파일이 씀 (10): ui:components/Metric/AddMetric/ AddMetricForm.tsx, AddMetricForm.types.ts, AddMetricForm.utils.ts, useMetricIntakeForm.ts; ui:components/common/atoms/drawer/ useFormDrawer.tsx; ui:enums/ entity.enum.ts; ui:rest/ metricsAPI.ts; ui:utils/ FormDrawerUtils.ts, RouterUtils.ts, ToastUtils.ts
+- 이 파일이 씀 (12): ui:components/Glossary/AddGlossary/ AddGlossary.utils.ts; ui:components/Metric/AddMetric/ AddMetricForm.tsx, AddMetricForm.types.ts, AddMetricForm.utils.ts, useMetricIntakeForm.ts; ui:components/common/atoms/drawer/ useFormDrawer.tsx; ui:enums/ entity.enum.ts; ui:hooks/ useDomainStore.ts; ui:rest/ metricsAPI.ts; ui:utils/ FormDrawerUtils.ts, RouterUtils.ts, ToastUtils.ts
 
 ## useMetricIntakeForm.ts
 - 이 파일을 씀 (2): ui:components/Metric/AddMetric/ AddMetricForm.types.ts, useMetricCreateDrawer.tsx

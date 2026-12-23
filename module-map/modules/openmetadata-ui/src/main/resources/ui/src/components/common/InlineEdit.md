@@ -4,8 +4,8 @@
 
 ## InlineEdit.component.tsx
 - 이 파일을 씀 (3): ui:components/Entity/Task/TaskTab/ TaskTabNew.component.tsx; ui:components/SearchSettings/GlobalSettingsItem/ GlobalSettingsItem.tsx; ui:utils/CSV/ CSVUtilsClassBase.tsx
-- 이 파일이 씀 (5): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:icons/ Check.tsx, XClose.tsx; ui:components/common/InlineEdit/ InlineEdit.interface.ts
+- 이 파일이 씀 (5): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx; ui-core:icons/ Check.tsx, XClose.tsx; ui:components/common/InlineEdit/ InlineEdit.interface.ts
 
 ## InlineEdit.interface.ts
 - 이 파일을 씀 (1): ui:components/common/InlineEdit/ InlineEdit.component.tsx
-- 이 파일이 씀 (1): ui-core:components/base/buttons/ button.tsx
+- 이 파일이 씀 (1): ui-core:components/base/buttons/ button-utility.tsx

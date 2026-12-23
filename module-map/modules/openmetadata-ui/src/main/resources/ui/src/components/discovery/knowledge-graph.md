@@ -20,7 +20,7 @@
 
 ## KnowledgeGraphDetailButtons.tsx
 - 이 파일을 씀 (1): ui:components/discovery/knowledge-graph/ KnowledgeGraphFooter.tsx
-- 이 파일이 씀 (7): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ AlertTriangle.tsx, Columns03.tsx, List.tsx; ui:components/discovery/knowledge-graph/ KnowledgeGraph.interface.ts
+- 이 파일이 씀 (7): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Alert.tsx, Columns03.tsx, List.tsx; ui:components/discovery/knowledge-graph/ KnowledgeGraph.interface.ts
 
 ## KnowledgeGraphDetails.constants.ts
 - 이 파일을 씀 (1): ui:components/discovery/knowledge-graph/ KnowledgeGraphDetails.tsx
@@ -28,7 +28,7 @@
 
 ## KnowledgeGraphDetails.tsx
 - 이 파일을 씀 (1): ui:components/discovery/knowledge-graph/ KnowledgeGraph.tsx
-- 이 파일이 씀 (22): ui-core:components/application/tabs/ tabs.tsx; ui-core:components/base/badges/ badge-types.ts, badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/input/ input.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ XClose.tsx; ui:components/Tag/TagsViewer/ TagsViewer.tsx; ui:components/common/Table/ Table.interface.ts, TableV2.tsx; ui:components/discovery/database/DataTypeBadge/ DataTypeBadge.tsx; ui:components/discovery/knowledge-graph/ KnowledgeGraph.interface.ts, KnowledgeGraph.relations.ts, KnowledgeGraphDetails.constants.ts, KnowledgeGraphDetails.utils.ts, KnowledgeGraphDetailsFooter.tsx; ui:utils/ EntityNameUtils.ts, Fqn.ts; ui:utils/discovery/knowledge-graph/ knowledge-graph.utils.ts, knowledgeGraphNavigation.utils.ts, knowledgeGraphPresentation.utils.ts
+- 이 파일이 씀 (23): ui-core:components/application/tabs/ tabs.tsx; ui-core:components/base/badges/ badge-types.ts, badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx, button.tsx; ui-core:components/base/input/ input.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ XClose.tsx; ui:components/Tag/TagsViewer/ TagsViewer.tsx; ui:components/common/Table/ Table.interface.ts, TableV2.tsx; ui:components/discovery/database/DataTypeBadge/ DataTypeBadge.tsx; ui:components/discovery/knowledge-graph/ KnowledgeGraph.interface.ts, KnowledgeGraph.relations.ts, KnowledgeGraphDetails.constants.ts, KnowledgeGraphDetails.utils.ts, KnowledgeGraphDetailsFooter.tsx; ui:utils/ EntityNameUtils.ts, Fqn.ts; ui:utils/discovery/knowledge-graph/ knowledge-graph.utils.ts, knowledgeGraphNavigation.utils.ts, knowledgeGraphPresentation.utils.ts
 - 쓰는 스키마 (2): schema:entity/data/ table.json; schema:type/ tagLabel.json
 
 ## KnowledgeGraphDetails.utils.ts
@@ -53,7 +53,7 @@
 
 ## KnowledgeGraphInspectorParts.tsx
 - 이 파일을 씀 (3): ui:components/discovery/knowledge-graph/ KnowledgeGraphGroupInspector.tsx, KnowledgeGraphOverlays.tsx, KnowledgeGraphRelationship.tsx
-- 이 파일이 씀 (12): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ AlertTriangle.tsx, ArrowRight.tsx, CheckCircle.tsx, ChevronRight.tsx, Database01.tsx; ui:components/discovery/knowledge-graph/ KnowledgeGraph.relations.ts; ui:components/discovery/knowledge-graph/GraphElements/ CustomNode.tsx; ui:utils/discovery/knowledge-graph/ knowledge-graph.utils.ts
+- 이 파일이 씀 (12): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Alert.tsx, ArrowRight.tsx, CheckCircle.tsx, ChevronRight.tsx, Database01.tsx; ui:components/discovery/knowledge-graph/ KnowledgeGraph.relations.ts; ui:components/discovery/knowledge-graph/GraphElements/ CustomNode.tsx; ui:utils/discovery/knowledge-graph/ knowledge-graph.utils.ts
 
 ## KnowledgeGraphLegend.tsx
 - 이 파일을 씀 (1): ui:components/discovery/knowledge-graph/ KnowledgeGraph.tsx
@@ -64,7 +64,7 @@
 
 ## KnowledgeGraphOverlays.tsx
 - 이 파일을 씀 (1): ui:components/discovery/knowledge-graph/ KnowledgeGraph.tsx
-- 이 파일이 씀 (26): ui-core:components/application/slideout-menus/ slideout-menu.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ ChevronLeft.tsx, Link01.tsx, XClose.tsx; ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/Explore/EntitySummaryPanel/ EntitySummaryPanel.component.tsx, EntitySummaryPanel.interface.ts; ui:components/common/RichTextEditor/ RichTextEditorPreviewNew.tsx; ui:components/discovery/knowledge-graph/ KnowledgeGraph.interface.ts, KnowledgeGraph.relations.ts, KnowledgeGraphGroupInspector.tsx, KnowledgeGraphInspectorParts.tsx, KnowledgeGraphOverlays.constants.ts, KnowledgeGraphOverlays.utils.ts, KnowledgeGraphRelationship.tsx; ui:components/discovery/knowledge-graph/GraphElements/ CustomNode.tsx; ui:constants/discovery/ knowledge-graph.constants.ts; ui:enums/ entity.enum.ts; ui:hooks/discovery/knowledge-graph/ useKnowledgeGraphCanvas.ts; ui:interface/discovery/ knowledge-graph.interface.ts; ui:utils/discovery/knowledge-graph/ knowledge-graph.utils.ts, knowledgeGraphNavigation.utils.ts
+- 이 파일이 씀 (27): ui-core:components/application/slideout-menus/ slideout-menu.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx, button.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ ChevronLeft.tsx, Link01.tsx, XClose.tsx; ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/Explore/EntitySummaryPanel/ EntitySummaryPanel.component.tsx, EntitySummaryPanel.interface.ts; ui:components/common/RichTextEditor/ RichTextEditorPreviewNew.tsx; ui:components/discovery/knowledge-graph/ KnowledgeGraph.interface.ts, KnowledgeGraph.relations.ts, KnowledgeGraphGroupInspector.tsx, KnowledgeGraphInspectorParts.tsx, KnowledgeGraphOverlays.constants.ts, KnowledgeGraphOverlays.utils.ts, KnowledgeGraphRelationship.tsx; ui:components/discovery/knowledge-graph/GraphElements/ CustomNode.tsx; ui:constants/discovery/ knowledge-graph.constants.ts; ui:enums/ entity.enum.ts; ui:hooks/discovery/knowledge-graph/ useKnowledgeGraphCanvas.ts; ui:interface/discovery/ knowledge-graph.interface.ts; ui:utils/discovery/knowledge-graph/ knowledge-graph.utils.ts, knowledgeGraphNavigation.utils.ts
 
 ## KnowledgeGraphOverlays.utils.ts
 - 이 파일을 씀 (1): ui:components/discovery/knowledge-graph/ KnowledgeGraphOverlays.tsx
@@ -80,8 +80,8 @@
 
 ## KnowledgeGraphToolbar.tsx
 - 이 파일을 씀 (1): ui:components/discovery/knowledge-graph/ KnowledgeGraph.tsx
-- 이 파일이 씀 (22): ui-core:/ index.ts; ui-core:components/application/popover/ popover.tsx; ui-core:components/application/tabs/ tabs.tsx; ui-core:components/application/tree-select/ tree-select.tsx, tree-select.types.ts; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/checkbox/ checkbox.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ BookClosed.tsx, Dataflow02.tsx, Expand01.tsx, Minimize01.tsx, Settings01.tsx; ui:components/OntologyExplorer/ ExportGraphPanel.interface.ts, ExportGraphPanel.tsx; ui:components/discovery/knowledge-graph/ KnowledgeGraph.interface.ts; ui:types/ knowledgeGraph.types.ts; ui:utils/ EntityNameUtils.ts; ui:utils/discovery/knowledge-graph/ knowledge-graph.utils.ts, knowledgeGraphEntityGroups.ts, knowledgeGraphRelationshipGroups.ts
+- 이 파일이 씀 (22): ui-core:/ index.ts; ui-core:components/application/popover/ popover.tsx; ui-core:components/application/tabs/ tabs.tsx; ui-core:components/application/tree-select/ tree-select.tsx, tree-select.types.ts; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/base/checkbox/ checkbox.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ BookClosed.tsx, Dataflow02.tsx, Maximize01.tsx, Minimize01.tsx, Settings01.tsx; ui:components/OntologyExplorer/ ExportGraphPanel.interface.ts, ExportGraphPanel.tsx; ui:components/discovery/knowledge-graph/ KnowledgeGraph.interface.ts; ui:types/ knowledgeGraph.types.ts; ui:utils/ EntityNameUtils.ts; ui:utils/discovery/knowledge-graph/ knowledge-graph.utils.ts, knowledgeGraphEntityGroups.ts, knowledgeGraphRelationshipGroups.ts
 
 ## KnowledgeGraphViewControls.tsx
 - 이 파일을 씀 (1): ui:components/discovery/knowledge-graph/ KnowledgeGraph.tsx
-- 이 파일이 씀 (7): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Minus.tsx, Plus.tsx; ui:components/discovery/knowledge-graph/ KnowledgeGraph.interface.ts
+- 이 파일이 씀 (9): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Maximize02.tsx, Minus.tsx, Plus.tsx, RefreshCw01.tsx; ui:components/discovery/knowledge-graph/ KnowledgeGraph.interface.ts

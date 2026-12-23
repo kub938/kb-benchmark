@@ -4,4 +4,4 @@
 
 ## BarMenu.tsx
 - 이 파일을 씀 (1): ui:components/BlockEditor/ BlockEditor.tsx
-- 이 파일이 씀 (3): ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/base/divider/ divider.tsx; ui:components/BlockEditor/ BlockEditor.interface.ts
+- 이 파일이 씀 (14): ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/base/divider/ divider.tsx; ui-core:icons/ Code01.tsx, FormatBulletList.tsx, Image01.tsx, Italic01.tsx, Link03.tsx, Minus.tsx, QuoteMarks.tsx, TextEditorBold.tsx, TextEditorCode.tsx, TextEditorNumberedList.tsx, TextEditorStrikethrough.tsx; ui:components/BlockEditor/ BlockEditor.interface.ts

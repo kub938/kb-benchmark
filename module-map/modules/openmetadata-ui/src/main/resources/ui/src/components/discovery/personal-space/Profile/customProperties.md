@@ -8,7 +8,7 @@
 
 ## CustomPropertyRow.tsx
 - 이 파일을 씀 (2): ui:components/discovery/personal-space/Profile/customProperties/ CustomPropertiesList.tsx, UserCustomPropertiesSection.tsx
-- 이 파일이 씀 (10): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx, button.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Edit02.tsx; ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyCard.utils.ts, CustomPropertyHeader.tsx, CustomPropertyRenderers.ts; ui:constants/ constants.ts; ui:utils/ EntityNameUtils.ts
+- 이 파일이 씀 (10): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx, button.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Edit01.tsx; ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyCard.utils.ts, CustomPropertyHeader.tsx, CustomPropertyRenderers.ts; ui:constants/ constants.ts; ui:utils/ EntityNameUtils.ts
 - 쓰는 스키마 (1): schema:type/ customProperty.json
 
 ## UserCustomProperties.constants.ts

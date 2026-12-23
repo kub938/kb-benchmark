@@ -8,7 +8,7 @@
 
 ## ProfilerObjectFieldTemplate.tsx
 - 이 파일을 씀 (1): ui:components/Database/Profiler/ProfilerSettings/ ProfilerSettings.tsx
-- 이 파일이 씀 (4): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Plus.tsx
+- 이 파일이 씀 (4): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Plus.tsx
 
 ## ProfilerSettings.tsx
 - 이 파일을 씀 (2): ui:pages/DatabaseDetailsPage/ DatabaseDetailsPage.tsx; ui:pages/DatabaseSchemaPage/ DatabaseSchemaPage.component.tsx

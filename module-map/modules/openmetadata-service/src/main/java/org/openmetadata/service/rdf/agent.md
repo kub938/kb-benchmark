@@ -21,7 +21,7 @@
 
 ## AgentSparqlQueryInspector.java
 - 이 파일을 씀 (1): service:rdf/agent/ AgentSparqlQueryValidator.java
-- 이 파일이 씀 (1): service:rdf/agent/ AgentSparqlException.java
+- 이 파일이 씀 (2): service:rdf/agent/ AgentSparqlException.java; service:rdf/federation/ SparqlQueryWalker.java
 - 쓰는 스키마 (1): schema:api/rdf/ agentSparqlError.json
 
 ## AgentSparqlQueryPlan.java

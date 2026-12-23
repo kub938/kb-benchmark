@@ -4,5 +4,5 @@
 
 ## ClassificationTagPicker.tsx
 - 이 파일을 씀 (3): ui:components/Tag/TagsContainerV2/ TagsContainerV2.tsx; ui:components/common/TagsSection/ TagsSection.tsx; ui:utils/CSV/ CSVUtilsClassBase.tsx
-- 이 파일이 씀 (3): ui-core:components/application/tree-select/ tree-select.tsx, tree-select.types.ts; ui:components/common/ClassificationTagPicker/hooks/ useClassificationTreeData.tsx
+- 이 파일이 씀 (5): ui-core:components/application/tree-select/ tree-select.tsx, tree-select.types.ts; ui:components/common/ClassificationTagPicker/hooks/ useClassificationTreeData.tsx; ui:utils/ TagsPureUtils.ts, TreeSelect.utils.ts
 - 쓰는 스키마 (2): schema:entity/data/ container.json; schema:type/ tagLabel.json

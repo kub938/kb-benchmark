@@ -4,4 +4,4 @@
 
 ## MarkdownCaveat.tsx
 - 이 파일을 씀 (1): ui:components/common/MarkdownEditor/ markdownComponents.tsx
-- 이 파일이 씀 (2): ui-core:icons/ AlertTriangle.tsx, Lightbulb01.tsx
+- 이 파일이 씀 (2): ui-core:icons/ Alert.tsx, Lightbulb01.tsx

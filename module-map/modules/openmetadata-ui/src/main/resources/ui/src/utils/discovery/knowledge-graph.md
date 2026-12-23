@@ -23,12 +23,12 @@
 - 이 파일이 씀 (6): ui:components/discovery/knowledge-graph/ KnowledgeGraph.interface.ts; ui:enums/ entity.enum.ts; ui:utils/ EntityLinkUtils.ts, FqnUtils.ts, RouterUtils.ts, SettingsModalLinkUtils.ts
 
 ## knowledgeGraphOntology.utils.ts
-- 이 파일을 씀 (1): ui:hooks/discovery/knowledge-graph/ useKnowledgeGraphOntology.ts
+- 이 파일을 씀 (2): ui:hooks/discovery/knowledge-graph/ useKnowledgeGraphExplorer.ts, useKnowledgeGraphOntology.ts
 - 이 파일이 씀 (2): ui:components/discovery/knowledge-graph/ KnowledgeGraph.interface.ts; ui:utils/discovery/knowledge-graph/ knowledgeGraphPresentation.utils.ts
 
 ## knowledgeGraphPresentation.utils.ts
 - 이 파일을 씀 (9): ui:components/discovery/knowledge-graph/ KnowledgeGraphDetails.tsx, KnowledgeGraphGroupInspector.tsx, KnowledgeGraphRelationship.tsx; ui:components/discovery/knowledge-graph/GraphElements/ CustomNode.tsx, MemberVisual.tsx; ui:hooks/discovery/knowledge-graph/ useKnowledgeGraphData.ts, useKnowledgeGraphExplorer.ts, useKnowledgeGraphOntology.ts; ui:utils/discovery/knowledge-graph/ knowledgeGraphOntology.utils.ts
-- 이 파일이 씀 (4): ui:components/discovery/knowledge-graph/ KnowledgeGraph.interface.ts, KnowledgeGraph.relations.ts; ui:utils/ Fqn.ts; ui:utils/discovery/knowledge-graph/ knowledge-graph.utils.ts
+- 이 파일이 씀 (5): ui:components/discovery/knowledge-graph/ KnowledgeGraph.interface.ts, KnowledgeGraph.relations.ts; ui:rest/ rdfAPI.interface.ts; ui:utils/ Fqn.ts; ui:utils/discovery/knowledge-graph/ knowledge-graph.utils.ts
 
 ## knowledgeGraphRelationshipGroups.ts
 - 이 파일을 씀 (1): ui:components/discovery/knowledge-graph/ KnowledgeGraphToolbar.tsx

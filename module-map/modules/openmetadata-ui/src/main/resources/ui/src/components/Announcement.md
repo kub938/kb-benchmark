@@ -17,7 +17,7 @@
 
 ## AnnouncementFeedCardBody.component.tsx
 - 이 파일을 씀 (1): ui:components/Announcement/ AnnouncementFeedCard.component.tsx
-- 이 파일이 씀 (13): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/dropdown/ dropdown.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Calendar.tsx; ui:components/Announcement/ Announcement.interface.ts; ui:components/Modals/AnnouncementModal/ AnnouncementModal.interface.ts, EditAnnouncementModal.tsx; ui:components/common/PopOverCard/ UserPopOverCard.tsx; ui:components/common/ProfilePicture/ ProfilePicture.tsx; ui:components/common/RichTextEditor/ RichTextEditorPreviewerV1.tsx; ui:utils/ AnnouncementsUtils.ts; ui:utils/date-time/ DateTimeUtils.ts
+- 이 파일이 씀 (12): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/dropdown/ dropdown.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Calendar.tsx; ui:components/Announcement/ Announcement.interface.ts; ui:components/Modals/AnnouncementModal/ AnnouncementModal.interface.ts, EditAnnouncementModal.tsx; ui:components/common/PopOverCard/ UserPopOverCard.tsx; ui:components/common/RichTextEditor/ RichTextEditorPreviewerV1.tsx; ui:utils/ AnnouncementsUtils.ts; ui:utils/date-time/ DateTimeUtils.ts
 
 ## AnnouncementThreadBody.component.tsx
 - 이 파일을 씀 (1): ui:components/common/EntityPageInfos/AnnouncementDrawer/ AnnouncementDrawer.tsx

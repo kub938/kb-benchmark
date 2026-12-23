@@ -17,4 +17,4 @@
 
 ## EntityRightPanelVerticalNav.tsx
 - 이 파일을 씀 (2): ui:components/Database/ColumnDetailPanel/ ColumnDetailPanel.component.tsx; ui:components/Explore/EntitySummaryPanel/ EntitySummaryPanel.component.tsx
-- 이 파일이 씀 (5): ui-core:components/application/tabs/ tabs.tsx; ui-core:components/foundations/ typography.tsx; ui:components/Entity/EntityRightPanel/ EntityRightPanelVerticalNav.interface.ts; ui:enums/ entity.enum.ts; ui:utils/ EntityPermissionUtils.ts
+- 이 파일이 씀 (11): ui-core:components/application/tabs/ tabs.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Compass03.tsx, CustomProperty.tsx, DataContract.tsx, PlatformLineage.tsx, Relations.tsx, Schema02.tsx; ui:components/Entity/EntityRightPanel/ EntityRightPanelVerticalNav.interface.ts; ui:enums/ entity.enum.ts; ui:utils/ EntityPermissionUtils.ts

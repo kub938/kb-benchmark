@@ -1,6 +1,10 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/lineage
 
-리니지 장면(scene) 조회와 권한 처리. LineageSceneResolver 가 검색 인덱스에서 자산·필드·엣지를 모아 그래프를 만들고 LineagePermissionFilter 가 볼 수 없는 노드를 제거한다.
+리니지 장면 조립과 권한 필터. LineageScene* 클래스가 검색 인덱스로 자산과 필드 간선을 모아 장면을 만들고, LineageHydrator 와 LineagePermissionFilter 가 볼 수 있는 노드만 남긴다.
+
+## LineageEdgePipeline.java
+- 이 파일을 씀 (2): service:jdbi3/ LineageRepository.java; service:migration/utils/v210/ LineageEdgePipelineCleanupMigration.java
+- 이 파일이 씀 (1): service:/ Entity.java
 
 ## LineageGraphPruner.java
 - 이 파일을 씀 (3): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ ColumnLineageScope.java; service:jdbi3/ LineageRepository.java; service:lineage/ LineagePermissionFilter.java
@@ -9,16 +13,16 @@
 
 ## LineageHydrator.java
 - 이 파일을 씀 (2): service:lineage/ LineageSceneResolver.java; service:resources/lineage/ LineageResource.java
-- 이 파일이 씀 (8): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ EntityRepository.java; service:security/ Authorizer.java; service:security/policyevaluator/ ResourceContext.java; service:util/ EntityUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java
-- 쓰는 스키마 (9): schema:api/lineage/ esLineageData.json, hydrateLineageRequest.json, hydrateLineageResponse.json, nodeInformation.json, searchLineageResult.json; schema:entity/policies/accessControl/ resourceDescriptor.json, resourcePermission.json; schema:type/ entityReference.json, include.json
+- 이 파일이 씀 (10): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ EntityRepository.java; service:security/ Authorizer.java, ViewOperations.java, ViewPermissionFilter.java; service:security/policyevaluator/ ResourceContext.java; service:util/ EntityUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java
+- 쓰는 스키마 (7): schema:api/lineage/ esLineageData.json, hydrateLineageRequest.json, hydrateLineageResponse.json, nodeInformation.json, searchLineageResult.json; schema:type/ entityReference.json, include.json
 
 ## LineagePermissionFilter.java
-- 이 파일을 씀 (4): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ GetEntityTool.java, GetLineageTool.java, RootCauseAnalysisTool.java; service:resources/lineage/ LineageResource.java
+- 이 파일을 씀 (5): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ GetEntityTool.java, GetLineageTool.java, RootCauseAnalysisTool.java; service:aicontext/ AIContextBuilder.java; service:resources/lineage/ LineageResource.java
 - 이 파일이 씀 (5): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:lineage/ LineageGraphPruner.java; service:security/ Authorizer.java, ViewPermissionFilter.java; service:security/policyevaluator/ SubjectContext.java
 - 쓰는 스키마 (3): schema:entity/policies/accessControl/ resourceDescriptor.json; schema:type/ entityLineage.json, entityReference.json
 
 ## LineageSceneCache.java
-- 이 파일을 씀 (3): service:jdbi3/ LineageRepository.java; service:lineage/ LineageSceneRequest.java, LineageSceneResolver.java
+- 이 파일을 씀 (3): service:lineage/ LineageSceneRequest.java, LineageSceneResolver.java; service:util/ LineageUtil.java
 - 이 파일이 씀 (1): service:search/lineage/ LineageGraphConfiguration.java
 - 쓰는 스키마 (1): schema:api/lineage/ lineageScene.json
 
@@ -59,7 +63,7 @@
 
 ## LineageSceneQuery.java
 - 이 파일을 씀 (5): service:lineage/ LineageSceneCounts.java, LineageSceneLoader.java, LineageSceneRequest.java, LineageSceneResolver.java, LineageSceneSearch.java
-- 이 파일이 씀 (6): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:lineage/ LineageSceneRequest.java, LineageSceneSearch.java; service:search/lineage/ LineageDomainFilter.java; service:security/policyevaluator/ SubjectContext.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (7): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:lineage/ LineageSceneRequest.java, LineageSceneSearch.java; service:search/lineage/ LineageDomainFilter.java; service:security/policyevaluator/ SubjectContext.java; openmetadata-spec/src/main/java/org/openmetadata/schema/exception/ JsonParsingException.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (1): schema:type/ entityReference.json
 
 ## LineageSceneRequest.java

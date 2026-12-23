@@ -4,8 +4,8 @@
 
 ## AlertMatching.java
 - 이 파일을 씀 (3): service:alerting/ AlertDiagnostics.java, AlertPublisher.java; service:alerting/definition/ StoredRules.java
-- 이 파일이 씀 (6): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:alerting/matching/ AlertsRuleEvaluator.java; service:exception/ CatalogExceptionMessage.java; service:security/policyevaluator/ CompiledRule.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
-- 쓰는 스키마 (8): schema:entity/data/ pipeline.json; schema:entity/feed/ conversation.json, thread.json; schema:events/ eventFilterRule.json, eventSubscription.json; schema:events/api/ createEventSubscription.json; schema:type/ changeEvent.json, entityHistory.json
+- 이 파일이 씀 (7): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:alerting/matching/ AlertsRuleEvaluator.java; service:exception/ CatalogExceptionMessage.java; service:security/policyevaluator/ CompiledRule.java; service:util/ PipelineStatusUtils.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 쓰는 스키마 (7): schema:entity/data/ pipeline.json; schema:entity/feed/ conversation.json, thread.json; schema:events/ eventFilterRule.json, eventSubscription.json; schema:type/ changeEvent.json, entityHistory.json
 
 ## AlertsRuleEvaluator.java
 - 이 파일을 씀 (10): service:alerting/audience/ AssigneeRecipientResolver.java, ConversationLineageResolver.java, DataContractLineageResolver.java, FollowerRecipientResolver.java, MentionRecipientResolver.java, OwnerRecipientResolver.java, TestCaseLineageResolver.java, TestSuiteLineageResolver.java; service:alerting/matching/ AlertMatching.java; service:security/policyevaluator/ ExpressionValidator.java

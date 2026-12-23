@@ -23,4 +23,5 @@
 ## ui:components/PendingChanges/ReviewPendingChanges
 대기 변경 검토 모달(ReviewPendingChangesModal). 요청별 리뷰 태스크와 결정 가능 여부를 읽고 필드별 제안에 대한 투표와 충돌을 처리한다.
 - 파일 3개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(ReviewPendingChanges.utils.ts, ReviewPendingChangesModal.component.tsx); 새 이름: PropertyChange, ElementChange, elementChanges
 - 이어진 모듈: schema:governance/changeRequest, ui-core:icons, ui:utils, ui-core:components/base/badges

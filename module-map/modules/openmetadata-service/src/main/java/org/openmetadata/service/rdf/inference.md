@@ -55,7 +55,7 @@ RDF 추론 규칙 관리와 구체화. InferenceRuleService, InferenceRuleValida
 - 이 파일을 씀 (2): service:apps/bundles/rdf/ RdfInferenceApp.java; service:rdf/inference/ InferenceMaterializer.java
 
 ## InferenceRunLock.java
-- 이 파일을 씀 (2): service:rdf/inference/ InferenceMaterializer.java, InferenceRuleService.java
+- 이 파일을 씀 (3): service:rdf/inference/ InferenceMaterializer.java, InferenceRuleService.java; service:rdf/maintenance/ RdfStorageMaintenanceService.java
 - 이 파일이 씀 (4): service:apps/bundles/rdf/ RdfReindexRunLock.java; service:apps/bundles/searchIndex/distributed/ ServerIdentityResolver.java; service:jdbi3/ RdfInfraDAOs.java; service:rdf/ RdfBackgroundScheduler.java
 
 ## InferenceRunSupersededException.java

@@ -42,7 +42,7 @@
 
 ## useIncidentManagerListPage.ts
 - 이 파일을 씀 (1): ui:components/IncidentManager/ IncidentManager.component.tsx
-- 이 파일이 씀 (8): ui:components/IncidentManager/ useIncidentActions.ts, useIncidentFilterOptions.ts, useIncidentFilters.ts, useIncidentList.ts, useIncidentRowPermissions.ts; ui:context/PermissionProvider/ PermissionProvider.tsx; ui:hooks/useCustomLocation/ useCustomLocation.ts; ui:rest/ incidentManagerAPI.ts
+- 이 파일이 씀 (9): ui:components/IncidentManager/ useIncidentActions.ts, useIncidentFilterOptions.ts, useIncidentFilters.ts, useIncidentList.ts, useIncidentRowPermissions.ts; ui:constants/ constants.ts; ui:context/PermissionProvider/ PermissionProvider.tsx; ui:hooks/useCustomLocation/ useCustomLocation.ts; ui:rest/ incidentManagerAPI.ts
 - 쓰는 스키마 (1): schema:entity/data/ table.json
 
 ## useIncidentRowPermissions.ts

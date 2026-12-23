@@ -9,7 +9,7 @@
 
 ## CustomPropertiesRightPanel.tsx
 - 이 파일을 씀 (1): ui:components/common/CustomPropertyTable/ CustomPropertyTable.tsx
-- 이 파일이 씀 (14): ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/base/input/ input.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ ArrowUpRight.tsx, Search.tsx, XClose.tsx; ui:components/common/CustomPropertyTable/CustomPropertiesWidget/ CustomPropertiesRightPanel.interface.ts, CustomPropertiesWidget.constants.ts, CustomPropertiesWidget.interface.ts, CustomPropertiesWidget.utils.ts, CustomPropertyListItem.tsx; ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyCard.tsx, CustomPropertyCard.utils.ts; ui:components/common/WidgetCard/ WidgetCard.tsx
+- 이 파일이 씀 (15): ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/base/input/ input.tsx; ui-core:icons/ ArrowUpRight.tsx, Search.tsx, XClose.tsx; ui:components/common/CustomPropertyTable/CustomPropertiesWidget/ CustomPropertiesRightPanel.interface.ts, CustomPropertiesWidget.constants.ts, CustomPropertiesWidget.interface.ts, CustomPropertiesWidget.utils.ts, CustomPropertyListItem.tsx; ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyCard.tsx, CustomPropertyCard.utils.ts, CustomPropertyVersionValue.tsx; ui:components/common/EmptyPlaceholder/ NoSearchResultsPlaceholder.tsx; ui:components/common/WidgetCard/ WidgetCard.tsx
 
 ## CustomPropertiesTabLayoutSection.interface.ts
 - 이 파일을 씀 (1): ui:components/common/CustomPropertyTable/CustomPropertiesWidget/ CustomPropertiesTabLayoutSection.tsx
@@ -78,10 +78,10 @@
 
 ## CustomPropertyListItem.tsx
 - 이 파일을 씀 (4): ui:components/Explore/EntitySummaryPanel/CustomPropertiesSection/ CustomPropertiesSection.tsx; ui:components/common/CustomPropertyTable/CustomPropertiesWidget/ CustomPropertiesRightPanel.tsx, CustomPropertiesWidgetEditor.tsx; ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyVersionList.tsx
-- 이 파일이 씀 (10): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui:components/common/CustomPropertyTable/CustomPropertiesWidget/ CustomPropertyListItem.interface.ts, CustomPropertyListItem.utils.ts; ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyCard.constants.ts, CustomPropertyCard.utils.ts, CustomPropertyEditModal.tsx; ui:components/common/WidgetActionButton/ WidgetActionButton.tsx; ui:utils/ EntityNameUtils.ts, ToastUtils.ts
+- 이 파일이 씀 (11): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui-core:icons/ Edit01.tsx; ui:components/common/CustomPropertyTable/CustomPropertiesWidget/ CustomPropertyListItem.interface.ts, CustomPropertyListItem.utils.ts; ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyCard.constants.ts, CustomPropertyCard.utils.ts, CustomPropertyEditModal.tsx; ui:utils/ EntityNameUtils.ts, ToastUtils.ts
 
 ## CustomPropertyListItem.utils.ts
-- 이 파일을 씀 (2): ui:components/common/CustomPropertyTable/CustomPropertiesWidget/ CustomPropertyListItem.tsx; ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyVersionList.tsx
+- 이 파일을 씀 (2): ui:components/common/CustomPropertyTable/CustomPropertiesWidget/ CustomPropertyListItem.tsx; ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyVersionValue.tsx
 - 이 파일이 씀 (6): ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyCard.utils.ts; ui:components/common/CustomPropertyTable/CustomPropertyCard/renderers/ TimeIntervalPropertyValue.utils.ts; ui:constants/ CustomProperty.constants.ts; ui:utils/ BlockEditorPureUtils.ts, EntityNameUtils.ts; ui:utils/date-time/ DateTimeUtils.ts
 - 쓰는 스키마 (1): schema:entity/ type.json
 

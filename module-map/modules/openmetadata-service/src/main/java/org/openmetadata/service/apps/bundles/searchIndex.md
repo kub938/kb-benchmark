@@ -1,17 +1,17 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/apps/bundles/searchIndex
 
-검색 인덱스 재색인(SearchIndexApp) 앱. ReindexingOrchestrator, ElasticSearchBulkSink·OpenSearchBulkSink, 벌크 재시도와 서킷브레이커, 분산 재색인 통계와 진행 알림을 맡는다.
+검색 인덱스 재색인 앱. SearchIndexApp 과 ReindexingOrchestrator 가 작업을 조정하고, ElasticSearchBulkSink 와 OpenSearchBulkSink 가 벌크 요청과 재시도, 서킷 브레이커, 임베딩을 처리한다.
 
 ## BulkAttempt.java
 - 이 파일을 씀 (3): service:apps/bundles/searchIndex/ BulkSendPermits.java, ElasticSearchBulkSink.java, OpenSearchBulkSink.java
-- 이 파일이 씀 (1): service:apps/bundles/searchIndex/ BulkRetryPolicy.java
+- 이 파일이 씀 (2): service:apps/bundles/searchIndex/ BulkConnectionBudget.java, BulkRetryPolicy.java
 
 ## BulkCircuitBreaker.java
 - 이 파일을 씀 (2): service:apps/bundles/searchIndex/ ElasticSearchBulkSink.java, OpenSearchBulkSink.java
 - 이 파일이 씀 (2): service:apps/bundles/searchIndex/ BulkConnectionBudget.java, ReindexingMetrics.java
 
 ## BulkConnectionBudget.java
-- 이 파일을 씀 (5): service:apps/bundles/searchIndex/ BulkCircuitBreaker.java, BulkRetryPolicy.java, BulkSendPermits.java; service:search/elasticsearch/ ElasticSearchClient.java; service:search/opensearch/ OpenSearchClient.java
+- 이 파일을 씀 (6): service:apps/bundles/searchIndex/ BulkAttempt.java, BulkCircuitBreaker.java, BulkRetryPolicy.java, BulkSendPermits.java; service:search/elasticsearch/ ElasticSearchClient.java; service:search/opensearch/ OpenSearchClient.java
 - 쓰는 스키마 (1): schema:configuration/ elasticSearchConfiguration.json
 
 ## BulkProcessorCounters.java
@@ -22,7 +22,7 @@
 - 이 파일이 씀 (1): service:apps/bundles/searchIndex/ BulkRetryPolicy.java
 
 ## BulkRetryPolicy.java
-- 이 파일을 씀 (7): service:apps/bundles/searchIndex/ BulkAttempt.java, BulkProcessorSettings.java, BulkSinkOptions.java, ElasticSearchBulkSink.java, OpenSearchBulkSink.java, ReindexingConfiguration.java; service:search/ SearchRepository.java
+- 이 파일을 씀 (8): service:apps/bundles/searchIndex/ BulkAttempt.java, BulkProcessorSettings.java, BulkSinkOptions.java, ElasticSearchBulkSink.java, OpenSearchBulkSink.java, ReindexingConfiguration.java; service:search/ SearchRepository.java; service:search/vector/ ChunkSetStore.java
 - 이 파일이 씀 (1): service:apps/bundles/searchIndex/ BulkConnectionBudget.java
 
 ## BulkSendPermits.java
@@ -31,7 +31,7 @@
 
 ## BulkSink.java
 - 이 파일을 씀 (11): service:apps/bundles/searchIndex/ DistributedIndexingStrategy.java, ElasticSearchBulkSink.java, OpenSearchBulkSink.java, OpenSearchIndexSink.java; service:apps/bundles/searchIndex/distributed/ DistributedJobParticipant.java, DistributedJobStatsAggregator.java, DistributedSearchIndexExecutor.java, PartitionWorker.java; service:search/ SearchIndexRetryWorker.java, SearchRepository.java; service:workflows/searchIndex/ ReindexingUtil.java
-- 이 파일이 씀 (1): service:apps/bundles/searchIndex/ IndexingFailureRecorder.java
+- 이 파일이 씀 (2): service:apps/bundles/searchIndex/ IndexingFailureRecorder.java; service:apps/bundles/searchIndex/stats/ StageStatsTracker.java
 - 쓰는 스키마 (1): schema:system/ eventPublisherJob.json
 
 ## BulkSinkOptions.java
@@ -59,9 +59,18 @@
 
 ## ElasticSearchBulkSink.java
 - 이 파일을 씀 (2): service:apps/bundles/searchIndex/distributed/ DistributedSearchIndexExecutor.java; service:search/ SearchRepository.java
-- 이 파일이 씀 (31): service:/ Entity.java; service:apps/bundles/searchIndex/ BulkAttempt.java, BulkCircuitBreaker.java, BulkProcessorCounters.java, BulkProcessorSettings.java, BulkRetryPolicy.java, BulkSendPermits.java, BulkSink.java, BulkSinkOptions.java, IndexingFailureRecorder.java, Stats.java; service:apps/bundles/searchIndex/stats/ StageStatsTracker.java, StatsResult.java; service:exception/ EntityNotFoundException.java, SearchIndexException.java; service:search/ ReindexContext.java, SearchIndexUtils.java, SearchRepository.java; service:search/elasticsearch/ ElasticSearchClient.java, EsUtils.java; service:search/indexes/ ColumnSearchIndex.java, DocBuildContext.java, SearchIndex.java; service:search/vector/ ElasticSearchVectorService.java, VectorDocBuilder.java; service:search/vector/utils/ AvailableEntityTypes.java; service:workflows/searchIndex/ ReindexingUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java, EntityTimeSeriesInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java; openmetadata-spec/src/main/java/org/openmetadata/search/ IndexMapping.java
+- 이 파일이 씀 (30): service:/ Entity.java; service:apps/bundles/searchIndex/ BulkAttempt.java, BulkCircuitBreaker.java, BulkProcessorCounters.java, BulkProcessorSettings.java, BulkRetryPolicy.java, BulkSendPermits.java, BulkSink.java, BulkSinkOptions.java, EmbeddingEnricher.java, EmbeddingTargets.java, IndexingFailureRecorder.java, Stats.java; service:apps/bundles/searchIndex/stats/ StageStatsTracker.java, StatsResult.java; service:exception/ EntityNotFoundException.java, SearchIndexException.java; service:search/ ReindexContext.java, SearchIndexUtils.java, SearchRepository.java; service:search/elasticsearch/ ElasticSearchClient.java, EsUtils.java; service:search/indexes/ ColumnSearchIndex.java, DocBuildContext.java, SearchIndex.java; service:workflows/searchIndex/ ReindexingUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java, EntityTimeSeriesInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java; openmetadata-spec/src/main/java/org/openmetadata/search/ IndexMapping.java
 - 쓰는 스키마 (3): schema:entity/data/ table.json; schema:system/ eventPublisherJob.json, indexingError.json
 - 짝 구현 (1): service:apps/bundles/searchIndex/ OpenSearchBulkSink.java
+
+## EmbeddingEnricher.java
+- 이 파일을 씀 (2): service:apps/bundles/searchIndex/ ElasticSearchBulkSink.java, OpenSearchBulkSink.java
+- 이 파일이 씀 (13): service:/ Entity.java; service:apps/bundles/searchIndex/ EmbeddingTargets.java, MissedChunks.java; service:apps/bundles/searchIndex/stats/ StageStatsTracker.java, StatsResult.java; service:search/ ReindexContext.java, SearchRepository.java; service:search/vector/ StoredEmbeddingReuse.java, VectorDocBuilder.java, VectorIndexService.java; service:search/vector/client/ EmbeddingClient.java; service:search/vector/utils/ EmbeddedEntityTypes.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java
+- 쓰는 스키마 (1): schema:system/ eventPublisherJob.json
+
+## EmbeddingTargets.java
+- 이 파일을 씀 (4): service:apps/bundles/searchIndex/ ElasticSearchBulkSink.java, EmbeddingEnricher.java, MissedChunks.java, OpenSearchBulkSink.java
+- 이 파일이 씀 (1): service:search/ ReindexContext.java
 
 ## EntityPriority.java
 - 이 파일을 씀 (2): service:apps/bundles/searchIndex/ DistributedIndexingStrategy.java; service:apps/bundles/searchIndex/distributed/ PartitionCalculator.java
@@ -85,9 +94,14 @@
 ## InsufficientClusterCapacityException.java
 - 이 파일을 씀 (1): service:apps/bundles/searchIndex/ SearchIndexClusterValidator.java
 
+## MissedChunks.java
+- 이 파일을 씀 (1): service:apps/bundles/searchIndex/ EmbeddingEnricher.java
+- 이 파일이 씀 (8): service:/ Entity.java; service:apps/bundles/searchIndex/ EmbeddingTargets.java; service:apps/bundles/searchIndex/stats/ StageStatsTracker.java; service:exception/ EntityNotFoundException.java; service:search/vector/ VectorDocBuilder.java, VectorIndexService.java; service:search/vector/client/ EmbeddingClient.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java
+- 쓰는 스키마 (2): schema:type/ entityReference.json, include.json
+
 ## OpenSearchBulkSink.java
 - 이 파일을 씀 (2): service:apps/bundles/searchIndex/distributed/ DistributedSearchIndexExecutor.java; service:search/ SearchRepository.java
-- 이 파일이 씀 (32): service:/ Entity.java; service:apps/bundles/searchIndex/ BulkAttempt.java, BulkCircuitBreaker.java, BulkProcessorCounters.java, BulkProcessorSettings.java, BulkRetryPolicy.java, BulkSendPermits.java, BulkSink.java, BulkSinkOptions.java, IndexingFailureRecorder.java, ReindexingMetrics.java, Stats.java; service:apps/bundles/searchIndex/stats/ StageStatsTracker.java, StatsResult.java; service:exception/ EntityNotFoundException.java, SearchIndexException.java; service:search/ ReindexContext.java, SearchIndexUtils.java, SearchRepository.java; service:search/indexes/ ColumnSearchIndex.java, DocBuildContext.java, SearchIndex.java; service:search/opensearch/ OpenSearchClient.java, OsUtils.java; service:search/vector/ OpenSearchVectorService.java, VectorDocBuilder.java; service:search/vector/utils/ AvailableEntityTypes.java; service:workflows/searchIndex/ ReindexingUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java, EntityTimeSeriesInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java; openmetadata-spec/src/main/java/org/openmetadata/search/ IndexMapping.java
+- 이 파일이 씀 (31): service:/ Entity.java; service:apps/bundles/searchIndex/ BulkAttempt.java, BulkCircuitBreaker.java, BulkProcessorCounters.java, BulkProcessorSettings.java, BulkRetryPolicy.java, BulkSendPermits.java, BulkSink.java, BulkSinkOptions.java, EmbeddingEnricher.java, EmbeddingTargets.java, IndexingFailureRecorder.java, ReindexingMetrics.java, Stats.java; service:apps/bundles/searchIndex/stats/ StageStatsTracker.java, StatsResult.java; service:exception/ EntityNotFoundException.java, SearchIndexException.java; service:search/ ReindexContext.java, SearchIndexUtils.java, SearchRepository.java; service:search/indexes/ ColumnSearchIndex.java, DocBuildContext.java, SearchIndex.java; service:search/opensearch/ OpenSearchClient.java, OsUtils.java; service:workflows/searchIndex/ ReindexingUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java, EntityTimeSeriesInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java; openmetadata-spec/src/main/java/org/openmetadata/search/ IndexMapping.java
 - 쓰는 스키마 (3): schema:entity/data/ table.json; schema:system/ eventPublisherJob.json, indexingError.json
 - 짝 구현 (1): service:apps/bundles/searchIndex/ ElasticSearchBulkSink.java
 

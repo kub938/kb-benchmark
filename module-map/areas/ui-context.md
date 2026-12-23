@@ -29,7 +29,7 @@ RouteVisibilityProvider 가 현재 라우트가 화면에 보이는지 알려 �
 ## ui:context/UntitledUIThemeProvider
 UI 테마(라이트/다크/시스템)와 브랜드 색상을 관리하는 ThemeProvider 와 useTheme 훅. applyThemeToRoot, applyBrandCssVars 로 루트 CSS 변수를 바꾼다.
 - 파일 4개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(theme-provider.utils.ts); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(theme-provider.tsx, theme-provider.utils.ts); 새 이름: useResolvedTheme
 - 이어진 모듈: ui:components/discovery/personal-space/Profile/tabs/preferences, ui:hooks, ui:components/AppRouter, ui:components/Entity/EntityLineage
 
 ## ui:context/WebSocketProvider

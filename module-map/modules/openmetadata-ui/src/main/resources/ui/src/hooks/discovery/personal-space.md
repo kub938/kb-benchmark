@@ -1,11 +1,22 @@
 # openmetadata-ui/src/main/resources/ui/src/hooks/discovery/personal-space
 
-개인 공간(프로필) 화면용 훅. useUserProfile 이 사용자를 불러와 패치하고, 사용자 커스텀 속성 편집(useCustomPropertyEditor)과 접근 권한, 이름 표시를 다룬다.
+개인 공간 설정 훅. 커스텀 속성 인라인 편집, 사용자 프로필 조회와 패치(useUserProfile), SSO 폼 변경 여부, 미저장 이탈 방지(useUnsavedExitGuard)를 맡는다.
 
 ## useCustomPropertyEditor.ts
 - 이 파일을 씀 (2): ui:components/discovery/personal-space/Profile/customProperties/ CustomPropertiesList.tsx, UserCustomPropertiesSection.tsx
 - 이 파일이 씀 (4): ui:enums/ entity.enum.ts; ui:hooks/ useEntityTypeCustomProperties.ts; ui:utils/ CustomProperty.utils.ts, ToastUtils.ts
 - 쓰는 스키마 (1): schema:type/ customProperty.json
+
+## useSsoFormDirty.ts
+- 이 파일을 씀 (1): ui:components/discovery/personal-space/Profile/tabs/sso/ SsoConfigureForm.tsx
+
+## useUnsavedChangesPrompt.ts
+- 이 파일을 씀 (20): ui:components/discovery/personal-space/Profile/components/ ChangePasswordRow.tsx; ui:components/discovery/personal-space/Profile/tabs/access-control/ AccessControlAddPolicyForm.tsx, AccessControlAddRoleForm.tsx, AccessControlRuleFormPage.tsx; ui:components/discovery/personal-space/Profile/tabs/applications/ AppConfigForm.tsx, AppScheduleEdit.tsx; ui:components/discovery/personal-space/Profile/tabs/bots/ BotAddForm.tsx; ui:components/discovery/personal-space/Profile/tabs/custom-properties/ CustomPropertiesAddPage.tsx, CustomPropertiesEditPage.tsx; ui:components/discovery/personal-space/Profile/tabs/governance/ GovernanceGlossaryFormPage.tsx, GovernanceIntakeFormPage.tsx; ui:components/discovery/personal-space/Profile/tabs/members/ MembersAddTeamForm.tsx, MembersCreateUserForm.tsx, MembersImportForm.tsx; ui:components/discovery/personal-space/Profile/tabs/notification/ NotificationAlertForm.tsx; ui:components/discovery/personal-space/Profile/tabs/personas/ PersonaAddForm.tsx, PersonasPanel.tsx; ui:components/discovery/personal-space/Profile/tabs/platform-settings/ SettingsFormLayout.tsx; ui:components/discovery/personal-space/Profile/tabs/sso/ SsoConfigureForm.tsx; ui:components/platform/settings/announcements/SystemAnnouncementForm/ SystemAnnouncementForm.tsx
+- 이 파일이 씀 (1): ui:hooks/discovery/personal-space/ useUnsavedExitGuard.ts
+
+## useUnsavedExitGuard.ts
+- 이 파일을 씀 (3): ui:components/discovery/personal-space/Profile/ ProfilePage.tsx; ui:components/discovery/personal-space/Profile/tabs/sso/ SsoPanel.tsx; ui:hooks/discovery/personal-space/ useUnsavedChangesPrompt.ts
+- 이 파일이 씀 (1): ui:hooks/ usePersonalSpaceStore.ts
 
 ## useUserCustomPropertyAccess.ts
 - 이 파일을 씀 (3): ui:components/discovery/personal-space/Profile/customProperties/ UserCustomPropertiesList.tsx, UserCustomPropertiesSection.tsx; ui:components/discovery/personal-space/Profile/tabs/members/ useMembersUserDetailAccess.ts

@@ -4,7 +4,7 @@
 
 ## ClassicTestCaseFilter.tsx
 - 이 파일을 씀 (1): ui:components/DataQuality/TestCases/ TestCases.component.tsx
-- 이 파일이 씀 (10): ui-core:/ index.ts; ui-core:components/application/form-field/ form-field.types.ts; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ XClose.tsx; ui:components/DataQuality/TestCases/ ClassicTestCaseFilter.utils.ts, FilterChip.interface.ts; ui:components/common/DatePickerMenu/ DatePickerMenu.component.tsx
+- 이 파일이 씀 (9): ui-core:/ index.ts; ui-core:components/application/form-field/ form-field.types.ts; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ XClose.tsx; ui:components/DataQuality/TestCases/ ClassicTestCaseFilter.utils.ts, FilterChip.interface.ts; ui:components/common/DatePickerMenu/ DatePickerMenu.component.tsx
 
 ## ClassicTestCaseFilter.utils.ts
 - 이 파일을 씀 (1): ui:components/DataQuality/TestCases/ ClassicTestCaseFilter.tsx
@@ -39,7 +39,7 @@
 
 ## useTestCaseList.ts
 - 이 파일을 씀 (1): ui:components/DataQuality/TestCases/ useTestCaseListPage.tsx
-- 이 파일이 씀 (13): ui:components/DataQuality/ DataQuality.interface.ts; ui:components/DataQuality/TestCases/ useTestCaseFilters.ts; ui:components/common/NextPrevious/ NextPrevious.interface.ts; ui:constants/ constants.ts, profiler.constant.ts; ui:context/PermissionProvider/ PermissionProvider.interface.ts; ui:enums/ entity.enum.ts; ui:hooks/paging/ usePaging.ts; ui:pages/DataQuality/ DataQualityPage.interface.ts; ui:rest/ testAPI.ts; ui:utils/ PermissionDerivation.ts, ToastUtils.ts; ui:utils/DataQuality/ DataQualityPureUtils.ts
+- 이 파일이 씀 (13): ui:components/DataQuality/ DataQuality.interface.ts; ui:components/DataQuality/TestCases/ useTestCaseFilters.ts; ui:components/common/NextPrevious/ NextPrevious.interface.ts; ui:constants/ constants.ts, profiler.constant.ts; ui:context/PermissionProvider/ PermissionProvider.interface.ts; ui:enums/ DataQuality.enum.ts, entity.enum.ts; ui:hooks/paging/ usePaging.ts; ui:rest/ testAPI.ts; ui:utils/ PermissionDerivation.ts, ToastUtils.ts; ui:utils/DataQuality/ DataQualityPureUtils.ts
 - 쓰는 스키마 (3): schema:entity/policies/accessControl/ resourcePermission.json; schema:tests/ testCase.json; schema:type/ include.json
 
 ## useTestCaseListPage.tsx

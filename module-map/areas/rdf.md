@@ -5,10 +5,9 @@ The RDF store, SPARQL, linked data.
 경로 앞의 service:, ui:, ui-core:, schema: 는 줄인 표시다. 고를 때 이대로 적으면 된다.
 
 ## service:apps/bundles/rdf
-RDF 색인 앱. RdfIndexApp 이 엔티티를 RDF 저장소에 전체 재색인하고 RdfReindexer, RdfBatchProcessor 가 배치 쓰기를, RdfInferenceApp 이 추론 구체화를 맡는다.
-- 파일 9개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(RdfBatchProcessor.java, RdfIndexApp.java, RdfInferenceApp.java, RdfReindexer.java); 새 이름: retainLiveEnds, toEnd, fromEnd, retainLiveTargetTerms, skipRun, liveRows; 없어진 이름: isExcludedRelationshipEndpoint, hasAnyFailure
-- 이어진 모듈: service:jdbi3, service:rdf, schema:system, schema:entity/applications
+RDF 전체 재색인 앱. RdfIndexApp 이 엔티티를 읽어 RdfBatchProcessor 로 변환해 저장하고, RdfReindexRunLock 과 RdfIndexRunRecovery 가 중복 실행과 중단된 실행을 다룬다. RdfInferenceApp 은 추론 결과를 만든다.
+- 파일 10개
+- 이어진 모듈: service:jdbi3, service:rdf, schema:entity/applications, schema:system
 
 ## service:apps/bundles/rdf/sink
 RDF 재색인용 단일 쓰기 싱크. RdfBulkSink 가 번역된 배치를 큐에 모아 하나의 쓰기 스레드로 RDF 저장소에 반영한다.
@@ -17,19 +16,19 @@ RDF 재색인용 단일 쓰기 싱크. RdfBulkSink 가 번역된 배치를 큐�
 - 이어진 모듈: service:apps/bundles/rdf, service:rdf, service:rdf/storage, openmetadata-spec/src/main/java/org/openmetadata/schema
 
 ## service:jdbi3
-jdbi3 저장소 계층. EntityRepository 와 테이블·대시보드·용어집·태그·KPI 등 엔티티별 Repository, CollectionDAO, ListFilter 가 DB 저장과 조회, 필드 채우기를 맡는다.
-- 이 영역의 파일 1개 (폴더 전체 201개): RdfInfraDAOs.java
+엔티티 저장소 계층. EntityRepository 와 엔티티별 Repository, CollectionDAO 와 DAO 인터페이스가 DB 조회와 저장을 맡고, 태그 적용과 컬럼, 활동 스트림, 리니지, 컨텍스트 메모리를 처리한다.
+- 이 영역의 파일 1개 (폴더 전체 211개): RdfInfraDAOs.java
 - 이어진 모듈: schema:entity/data, service:ontology, service:jdbi3/locator, service:rdf/inference
 
 ## service:rdf
-RDF 지식그래프. RdfRepository 와 RdfLiveWriteStore 가 엔티티를 그래프로 쓰고, 용어집·온톨로지 OWL/SKOS 내보내기·가져오기와 SPARQL 질의 서비스를 제공한다.
-- 파일 69개
-- 이어진 모듈: schema:type, schema:entity/data, service:jdbi3, service:ontology
+RDF 그래프 서비스. 엔티티를 RDF 로 투영해 저장하고, SPARQL 실행과 SHACL 검증, 용어집과 온톨로지 가져오기, 내보내기, 릴리스 투영, 리니지 그래프 조회를 맡는다.
+- 파일 80개
+- 이어진 모듈: schema:type, service:ontology, schema:entity/data, service:jdbi3
 
 ## service:rdf/agent
 에이전트용 SPARQL 엔드포인트. AgentSparqlService 가 SELECT 질의만 검증해 서버 RDF 데이터셋에서 실행하고 오류를 안정적인 코드로 변환한다.
 - 파일 10개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(AgentSparqlException.java, AgentSparqlResult.java, AgentSparqlService.java); 새 이름: projectionNotReady, getProjectionState, forRepository, sparqlServiceFor; 없어진 이름: projectionNotReady
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(AgentSparqlException.java, AgentSparqlQueryInspector.java, AgentSparqlResult.java, AgentSparqlService.java); 새 이름: projectionNotReady, getProjectionState, rejectDatasetDescription, forRepository, sparqlServiceFor; 없어진 이름: inspectQuery, inspectElement, inspectExprs, projectionNotReady
 - 이어진 모듈: schema:api/rdf, openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools, service:rdf, service:resources/rdf
 
 ## service:rdf/extension
@@ -38,9 +37,9 @@ RDF 지식그래프. RdfRepository 와 RdfLiveWriteStore 가 엔티티를 그래
 - 이어진 모듈: service:resources/rdf, schema:api/configuration/rdf, common/src/main/java/org/openmetadata/common/utils, service:jdbi3
 
 ## service:rdf/federation
-SPARQL 연합 질의 가드. SparqlFederationGuard 가 SERVICE 절의 엔드포인트가 허용 목록에 있는지 검사해 아니면 거부한다.
-- 파일 1개
-- 이어진 모듈: service:rdf, service:ontology, service:resources/ontology, openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools
+SPARQL 페더레이션 방어. SparqlFederationGuard 가 쿼리의 SERVICE 절 엔드포인트를 허용 목록과 비교하고 SparqlQueryWalker 가 서브쿼리를 포함해 모든 패턴을 순회한다.
+- 파일 2개
+- 이어진 모듈: service:ontology, service:rdf, service:rdf/agent, service:resources/ontology
 
 ## service:rdf/generator
 JSON 스키마에서 RDF 모델을 자동으로 만드는 모듈. RdfModelGenerator 가 온톨로지와 JSON-LD 컨텍스트를 쓰고, RdfSchemaWatcher 가 스키마 파일 변경을 감시해 다시 생성한다.
@@ -57,16 +56,20 @@ RDF 그래프 인사이트. PageRank 중심성, Louvain 커뮤니티 탐지, 리
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(CentralityComputation.java, CommunityComputation.java, LineagePathFinder.java, RdfInsightsService.java); 이름은 그대로
 - 이어진 모듈: service:rdf, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, service:resources/rdf
 
+## service:rdf/maintenance
+RDF 저장소 유지보수. RdfStorageMaintenanceService 가 Fuseki 데이터셋을 일정 주기로 압축하고, 디스크 여유가 부족하면 긴급 압축을 실행한다.
+- 파일 1개
+- 이어진 모듈: service:rdf, service:rdf/storage, service:apps/bundles/rdf, service:jdbi3
+
 ## service:rdf/reasoning
 추론 결과가 현재 서빙 그래프, 온톨로지, 규칙과 일치하는지 판단하는 ReasoningFreshness 하나를 가진 작은 모듈이다.
 - 파일 1개
 - 이어진 모듈: schema:api/rdf
 
 ## service:rdf/rebuild
-RDF 저장소 온라인 재구축. RdfDatasetManager 가 데이터셋 전환을, RdfRebuildStore 가 변경 저널과 잠금을, RebuildingRdfStorage 가 재구축 중 쓰기를 가로채 기록한다.
-- 파일 4개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(RdfDatasetManager.java, RdfMutation.java, RdfRebuildStore.java, RebuildingRdfStorage.java); 새 이름: servingGeneration, servingGeneration, newGeneration, replaceGraph
-- 이어진 모듈: service:rdf, service:rdf/storage, service:apps/bundles/rdf, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
+RDF 온라인 재구축. RdfDatasetManager 가 데이터셋 세대와 전환을 관리하고, RdfRebuildStore 와 RdfMutation 이 변경을 기록하며 RdfLiveWritePause 가 쓰기를 일시 중지한다.
+- 파일 7개
+- 이어진 모듈: service:rdf/storage, service:rdf, service:apps/bundles/rdf, service:jdbi3
 
 ## service:rdf/semantic
 RDF 지식과 벡터 임베딩을 합친 의미 기반 검색. EmbeddingService 가 텍스트 임베딩을 만들고 SemanticSearchEngine 이 유사 엔티티 찾기와 추천, 재순위를 한다.
@@ -81,18 +84,17 @@ SQL 을 SPARQL 로 바꾸는 모듈. SqlToSparqlTranslator 가 SQL 을 파싱하
 - 이어진 모듈: service:exception, service:rdf/storage, service:resources/rdf, schema:api/configuration
 
 ## service:rdf/storage
-RDF 저장소 백엔드. JenaFusekiStorage, QLeverStorage 가 RdfStorageInterface 를 구현하고 RdfWriteRetry, SerializedRdfPayload 가 쓰기 재시도와 크기 제한을 처리한다.
-- 파일 13개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(ForwardingRdfStorage.java, InferenceInvalidatingRdfStorage.java, JenaFusekiStorage.java, RdfStorageInterface.java); 새 이름: replaceGraph, replaceGraph, replaceGraph, replaceGraph
-- 이어진 모듈: service:rdf, service:rdf/rebuild, schema:api/configuration, service:rdf/agent
+RDF 저장소 구현. JenaFusekiStorage 와 QLeverStorage 가 엔티티와 관계를 쓰고 SPARQL 을 실행하며, RdfEntityWritePlanner 가 차이만 쓸 계획을 세우고 FusekiCompaction 이 압축한다.
+- 파일 25개
+- 이어진 모듈: service:rdf, service:rdf/rebuild, service:apps/bundles/rdf, schema:api/configuration
 
 ## service:rdf/translator
-엔티티 JSON 을 RDF 로 바꾸는 번역기. JsonLdTranslator, RdfPropertyMapper, RdfQualityMapper, RdfUsageMapper, LiveReferenceFilter 가 삭제된 참조를 빼고 트리플을 만든다.
-- 파일 10개
-- 이어진 모듈: service:rdf, common/src/main/java/org/openmetadata/common/utils, service:, service:util
+엔티티를 RDF 트리플로 바꾸는 번역기. JsonLdTranslator 와 RdfPropertyMapper 가 속성을 매핑하고 품질, 테스트 결과, 사용량, 테이블 키, 개념 바인딩 매퍼가 추가 사실을 낸다.
+- 파일 15개
+- 이어진 모듈: service:rdf, common/src/main/java/org/openmetadata/common/utils, service:, schema:type
 
 ## service:resources/rdf
 RDF 관련 REST API. RdfResource 가 SPARQL, 그래프, 추론 규칙, 저장 쿼리를 제공하고 LodResource 가 내용 협상을, RdfSqlResource 가 SQL→SPARQL 변환을 맡는다.
 - 파일 6개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(RdfQueryResourceContext.java, RdfResource.java); 새 이름: RdfQueryResourceContext; 없어진 이름: configuredProjectionState
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(RdfQueryResourceContext.java, RdfResource.java); 새 이름: RdfQueryResourceContext, bindingGraphLinks; 없어진 이름: configuredProjectionState
 - 이어진 모듈: service:rdf, schema:api/rdf, service:, service:rdf/agent

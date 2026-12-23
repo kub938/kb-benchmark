@@ -4,4 +4,4 @@
 
 ## MarketplaceOverviewHeader.tsx
 - 이 파일을 씀 (2): ui:components/discovery/personal-space/Profile/tabs/personas/customize/ MarketplaceEditor.tsx; ui:components/governance/marketplace/MarketplaceOverviewPage/ MarketplaceOverviewPage.tsx
-- 이 파일이 씀 (6): ui-core:components/application/page-layout/ page-layout.tsx; ui:components/DataMarketplace/MarketplaceSearchInput/ MarketplaceSearchInput.component.tsx; ui:components/common/HeaderBreadcrumb/ HeaderBreadcrumb.component.tsx; ui:components/common/ListPageHeader/ ListPageHeader.tsx; ui:components/governance/marketplace/AddNewMenu/ AddNewMenu.tsx; ui:constants/ constants.ts
+- 이 파일이 씀 (7): ui-core:components/application/page-layout/ page-layout.tsx; ui-core:icons/ Marketplace.tsx; ui:components/DataMarketplace/MarketplaceSearchInput/ MarketplaceSearchInput.component.tsx; ui:components/common/HeaderBreadcrumb/ HeaderBreadcrumb.component.tsx; ui:components/common/ListPageHeader/ ListPageHeader.tsx; ui:components/governance/marketplace/AddNewMenu/ AddNewMenu.tsx; ui:constants/ constants.ts

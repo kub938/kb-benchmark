@@ -37,7 +37,7 @@ SDK 예외 클래스 모음. WebServiceException을 바탕으로 검색, CSV 내
 - 이 파일을 씀 (1): service:util/ SchemaFieldExtractor.java
 
 ## SearchException.java
-- 이 파일을 씀 (13): service:search/ QueryFilterShape.java, SearchEngineErrors.java, SearchShardFailures.java; service:search/elasticsearch/ ElasticSearchAggregationManager.java, ElasticSearchEntityManager.java, ElasticSearchSearchManager.java, EsUtils.java; service:search/lineage/ MissingLineageEntityException.java; service:search/opensearch/ OpenSearchAggregationManager.java, OpenSearchEntityManager.java, OpenSearchSearchManager.java, OsUtils.java; service:util/ LineageUtil.java
+- 이 파일을 씀 (14): service:search/ QueryFilterShape.java, SearchEngineErrors.java, SearchShardFailures.java; service:search/elasticsearch/ ElasticSearchAggregationManager.java, ElasticSearchEntityManager.java, ElasticSearchSearchManager.java, EsUtils.java; service:search/lineage/ MissingLineageEntityException.java; service:search/opensearch/ OpenSearchAggregationManager.java, OpenSearchEntityManager.java, OpenSearchSearchManager.java, OsUtils.java; service:search/security/ PrivateSearchFields.java; service:util/ LineageUtil.java
 - 이 파일이 씀 (1): openmetadata-spec/src/main/java/org/openmetadata/sdk/exception/ WebServiceException.java
 
 ## SearchIndexNotFoundException.java
@@ -49,7 +49,7 @@ SDK 예외 클래스 모음. WebServiceException을 바탕으로 검색, CSV 내
 - 이 파일이 씀 (1): openmetadata-spec/src/main/java/org/openmetadata/sdk/exception/ WebServiceException.java
 
 ## UserCreationException.java
-- 이 파일을 씀 (2): service:security/ AuthenticationCodeFlowHandler.java; service:util/ UserUtil.java
+- 이 파일을 씀 (1): service:util/ UserUtil.java
 - 이 파일이 씀 (1): openmetadata-spec/src/main/java/org/openmetadata/sdk/exception/ WebServiceException.java
 
 ## WebServiceException.java
