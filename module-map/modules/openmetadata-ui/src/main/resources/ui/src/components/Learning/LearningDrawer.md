@@ -4,7 +4,7 @@
 
 ## LearningDrawer.component.tsx
 - 이 파일을 씀 (1): ui:components/Learning/LearningIcon/ LearningIcon.component.tsx
-- 이 파일이 씀 (4): ui:components/Learning/LearningDrawer/ LearningDrawer.interface.ts; ui:components/Learning/LearningResourceCard/ LearningResourceCard.component.tsx; ui:components/Learning/ResourcePlayer/ ResourcePlayerModal.component.tsx; ui:rest/ learningResourceAPI.ts
+- 이 파일이 씀 (12): ui-core:components/application/slideout-menus/ slideout-menu.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ close-button.tsx; ui-core:components/foundations/ typography.tsx; ui:components/Learning/LearningDrawer/ LearningDrawer.interface.ts; ui:components/Learning/LearningResourceCard/ LearningResourceCard.component.tsx; ui:components/Learning/ResourcePlayer/ ResourcePlayerModal.component.tsx; ui:components/common/EmptyPlaceholder/ NoDataPlaceholder.tsx, SomethingWentWrongPlaceholder.tsx; ui:components/common/Loader/ Loader.tsx; ui:rest/ learningResourceAPI.ts; ui:utils/platform/ learning.utils.ts
 
 ## LearningDrawer.interface.ts
 - 이 파일을 씀 (1): ui:components/Learning/LearningDrawer/ LearningDrawer.component.tsx

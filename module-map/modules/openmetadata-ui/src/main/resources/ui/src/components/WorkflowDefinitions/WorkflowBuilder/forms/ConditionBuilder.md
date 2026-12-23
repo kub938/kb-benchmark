@@ -5,15 +5,13 @@
 ## ConditionBuilder.constants.ts
 - 이 파일을 씀 (2): ui:components/WorkflowDefinitions/WorkflowBuilder/forms/ConditionBuilder/ ConditionBuilder.tsx, index.ts
 - 이 파일이 씀 (2): ui:components/WorkflowDefinitions/WorkflowBuilder/forms/ConditionBuilder/ ConditionBuilder.interface.ts, conditionBuilderValueFetchers.ts
-- 쓰는 스키마 (1): schema:type/ workflowTriggerFields.json
 
 ## ConditionBuilder.interface.ts
 - 이 파일을 씀 (5): ui:components/WorkflowDefinitions/WorkflowBuilder/forms/ConditionBuilder/ ConditionBuilder.constants.ts, ConditionBuilder.tsx, conditionBuilderTransformer.ts, conditionBuilderValueFetchers.ts, index.ts
 
 ## ConditionBuilder.tsx
 - 이 파일을 씀 (3): ui:components/WorkflowDefinitions/WorkflowBuilder/forms/ CheckChangeDescriptionForm.tsx, index.ts; ui:components/WorkflowDefinitions/WorkflowBuilder/forms/ConditionBuilder/ index.ts
-- 이 파일이 씀 (12): ui-core:/ index.ts; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/input/ input.tsx; ui-core:components/base/select/ select.tsx; ui-core:components/base/toggle/ toggle.tsx; ui:components/WorkflowDefinitions/WorkflowBuilder/forms/ConditionBuilder/ ConditionBuilder.constants.ts, ConditionBuilder.interface.ts, conditionBuilderTransformer.ts; ui:components/common/GlossaryTermPicker/ GlossaryTagSuggestionUtils.tsx, GlossaryTermPicker.tsx; ui:contexts/ WorkflowModeContext.tsx
-- 쓰는 스키마 (1): schema:type/ workflowTriggerFields.json
+- 이 파일이 씀 (14): ui-core:/ index.ts; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/input/ input.tsx; ui-core:components/base/select/ select.tsx; ui-core:components/base/toggle/ toggle.tsx; ui-core:icons/ Plus.tsx, Trash01.tsx; ui:components/WorkflowDefinitions/WorkflowBuilder/forms/ConditionBuilder/ ConditionBuilder.constants.ts, ConditionBuilder.interface.ts, conditionBuilderTransformer.ts; ui:components/common/GlossaryTermPicker/ GlossaryTagSuggestionUtils.tsx, GlossaryTermPicker.tsx; ui:contexts/ WorkflowModeContext.tsx
 
 ## conditionBuilderTransformer.ts
 - 이 파일을 씀 (4): ui:components/WorkflowDefinitions/WorkflowBuilder/forms/ CheckChangeDescriptionForm.tsx, index.ts; ui:components/WorkflowDefinitions/WorkflowBuilder/forms/ConditionBuilder/ ConditionBuilder.tsx, index.ts

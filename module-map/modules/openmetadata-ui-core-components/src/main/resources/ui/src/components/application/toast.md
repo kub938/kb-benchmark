@@ -14,4 +14,4 @@
 
 ## toast.tsx
 - 이 파일을 씀 (3): ui-core:components/ index.ts; ui-core:components/application/toast/ index.ts, toast-provider.tsx
-- 이 파일이 씀 (3): ui-core:components/application/toast/ toast-store.ts; ui-core:i18n/ useCoreTranslation.ts; ui-core:utils/ cx.ts
+- 이 파일이 씀 (4): ui-core:components/application/toast/ toast-store.ts; ui-core:i18n/ useCoreTranslation.ts; ui-core:icons/ index.ts; ui-core:utils/ cx.ts

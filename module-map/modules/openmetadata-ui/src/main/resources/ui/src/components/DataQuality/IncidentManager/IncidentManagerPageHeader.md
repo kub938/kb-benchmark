@@ -4,11 +4,11 @@
 
 ## ExpandableBannerText.tsx
 - 이 파일을 씀 (2): ui:components/DataQuality/IncidentManager/IncidentManagerPageHeader/ IncidentDetails.component.tsx, RunDescription.component.tsx
-- 이 파일이 씀 (1): ui-core:components/base/buttons/ button.tsx
+- 이 파일이 씀 (2): ui-core:components/base/buttons/ button.tsx; ui-core:components/foundations/ typography.tsx
 
 ## IncidentDetails.component.tsx
 - 이 파일을 씀 (1): ui:components/DataQuality/IncidentManager/IncidentManagerPageHeader/ TestCaseLastRunBanner.component.tsx
-- 이 파일이 씀 (4): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/buttons/ button.tsx; ui:components/DataQuality/IncidentManager/IncidentManagerPageHeader/ ExpandableBannerText.tsx, TestCaseLastRunBanner.interface.ts
+- 이 파일이 씀 (6): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:icons/ AlertTriangle.tsx, ArrowUpRight.tsx; ui:components/DataQuality/IncidentManager/IncidentManagerPageHeader/ ExpandableBannerText.tsx, TestCaseLastRunBanner.interface.ts
 
 ## IncidentManagerPageHeader.component.tsx
 - 이 파일을 씀 (2): ui:components/observability/TestCaseDetail/ TestCaseDetail.tsx; ui:pages/IncidentManager/IncidentManagerDetailPage/ IncidentManagerDetailPage.tsx
@@ -21,16 +21,16 @@
 
 ## LastRunBannerLayout.component.tsx
 - 이 파일을 씀 (1): ui:components/DataQuality/IncidentManager/IncidentManagerPageHeader/ TestCaseLastRunBanner.component.tsx
-- 이 파일이 씀 (2): ui-core:components/foundations/featured-icon/ featured-icon.tsx; ui:components/DataQuality/IncidentManager/IncidentManagerPageHeader/ TestCaseLastRunBanner.interface.ts
+- 이 파일이 씀 (4): ui-core:components/base/box/ box.tsx; ui-core:components/foundations/ typography.tsx; ui-core:components/foundations/featured-icon/ featured-icon.tsx; ui:components/DataQuality/IncidentManager/IncidentManagerPageHeader/ TestCaseLastRunBanner.interface.ts
 
 ## LastRunTime.component.tsx
 - 이 파일을 씀 (1): ui:components/DataQuality/IncidentManager/IncidentManagerPageHeader/ TestCaseLastRunBanner.component.tsx
-- 이 파일이 씀 (3): ui:components/DataQuality/IncidentManager/IncidentManagerPageHeader/ TestCaseLastRunBanner.interface.ts, TestCaseLastRunBanner.utils.ts; ui:utils/date-time/ DateTimeUtils.ts
+- 이 파일이 씀 (5): ui-core:components/base/box/ box.tsx; ui-core:components/foundations/ typography.tsx; ui:components/DataQuality/IncidentManager/IncidentManagerPageHeader/ TestCaseLastRunBanner.interface.ts, TestCaseLastRunBanner.utils.ts; ui:utils/date-time/ DateTimeUtils.ts
 - 쓰는 스키마 (1): schema:tests/ testCase.json
 
 ## ResultExpected.component.tsx
 - 이 파일을 씀 (1): ui:components/DataQuality/IncidentManager/IncidentManagerPageHeader/ TestCaseLastRunBanner.component.tsx
-- 이 파일이 씀 (1): ui:components/DataQuality/IncidentManager/IncidentManagerPageHeader/ TestCaseLastRunBanner.interface.ts
+- 이 파일이 씀 (3): ui-core:components/base/box/ box.tsx; ui-core:components/foundations/ typography.tsx; ui:components/DataQuality/IncidentManager/IncidentManagerPageHeader/ TestCaseLastRunBanner.interface.ts
 
 ## RunDescription.component.tsx
 - 이 파일을 씀 (1): ui:components/DataQuality/IncidentManager/IncidentManagerPageHeader/ TestCaseLastRunBanner.component.tsx
@@ -38,12 +38,12 @@
 
 ## TestCaseLastRunBanner.component.tsx
 - 이 파일을 씀 (2): ui:components/observability/TestCaseDetail/ TestCaseDetail.tsx; ui:pages/IncidentManager/IncidentManagerDetailPage/ IncidentManagerDetailPage.tsx
-- 이 파일이 씀 (9): ui:components/DataQuality/IncidentManager/IncidentManagerPageHeader/ IncidentDetails.component.tsx, LastRunBannerLayout.component.tsx, LastRunTime.component.tsx, ResultExpected.component.tsx, RunDescription.component.tsx, TestCaseLastRunBanner.constants.ts, TestCaseLastRunBanner.interface.ts, TestCaseLastRunBanner.utils.ts; ui:constants/ Task.constant.ts
+- 이 파일이 씀 (9): ui-core:components/foundations/ typography.tsx; ui:components/DataQuality/IncidentManager/IncidentManagerPageHeader/ IncidentDetails.component.tsx, LastRunBannerLayout.component.tsx, LastRunTime.component.tsx, ResultExpected.component.tsx, RunDescription.component.tsx, TestCaseLastRunBanner.constants.ts, TestCaseLastRunBanner.interface.ts, TestCaseLastRunBanner.utils.ts
 - 쓰는 스키마 (1): schema:tests/ testCaseResolutionStatus.json
 
 ## TestCaseLastRunBanner.constants.ts
-- 이 파일을 씀 (4): ui:components/DataQuality/IncidentManager/IncidentManagerPageHeader/ TestCaseLastRunBanner.component.tsx, TestCaseLastRunBanner.interface.ts, TestCaseLastRunBanner.utils.ts; ui:components/Database/Profiler/TestSummary/ TestSummaryStatusKey.tsx
-- 이 파일이 씀 (1): ui-core:components/base/buttons/ button.tsx
+- 이 파일을 씀 (5): ui:components/DataQuality/IncidentManager/IncidentManagerPageHeader/ TestCaseLastRunBanner.component.tsx, TestCaseLastRunBanner.interface.ts, TestCaseLastRunBanner.utils.ts; ui:components/DataQuality/IncidentManager/RunDetailsCard/ RunDetailsCard.tsx; ui:components/Database/Profiler/TestSummary/ TestSummaryStatusKey.tsx
+- 이 파일이 씀 (6): ui-core:components/base/buttons/ button.tsx; ui-core:icons/ Check.tsx, Clock.tsx, Minus.tsx, SlashCircle01.tsx, XClose.tsx
 - 쓰는 스키마 (1): schema:tests/ testCase.json
 
 ## TestCaseLastRunBanner.interface.ts
@@ -53,7 +53,7 @@
 
 ## TestCaseLastRunBanner.utils.ts
 - 이 파일을 씀 (2): ui:components/DataQuality/IncidentManager/IncidentManagerPageHeader/ LastRunTime.component.tsx, TestCaseLastRunBanner.component.tsx
-- 이 파일이 씀 (5): ui:components/DataQuality/IncidentManager/IncidentManagerPageHeader/ TestCaseLastRunBanner.constants.ts, TestCaseLastRunBanner.interface.ts, useTestCaseIncidentHeader.ts; ui:utils/ FqnUtils.ts; ui:utils/date-time/ DateTimeUtils.ts
+- 이 파일이 씀 (10): ui:components/DataQuality/IncidentManager/IncidentManagerPageHeader/ TestCaseLastRunBanner.constants.ts, TestCaseLastRunBanner.interface.ts, useTestCaseIncidentHeader.ts; ui:components/DataQuality/IncidentManager/RunDetailsCard/ RunDetailsCard.utils.ts; ui:components/Database/Profiler/TestSummary/ TestSummary.constants.ts, TestSummary.utils.ts; ui:utils/ FeedUtilsPure.ts, FqnUtils.ts; ui:utils/DataQuality/ TestSummaryGraphUtils.ts; ui:utils/date-time/ DateTimeUtils.ts
 - 쓰는 스키마 (1): schema:tests/ testCase.json
 
 ## useTestCaseIncidentHeader.ts

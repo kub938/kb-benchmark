@@ -19,15 +19,15 @@ Explore 화면 상단의 검색과 빠른 필터. ExploreSearchInput, ExploreQui
 
 ## ExploreSearchCard.tsx
 - 이 파일을 씀 (1): ui:pages/ExplorePage/ ExplorePageV1.component.tsx
-- 이 파일이 씀 (14): ui-core:components/application/page-layout/ page-layout.tsx; ui-core:components/base/box/ box.tsx; ui:components/discovery/explore/ExploreHeader/ ExploreQuickFilters.interface.ts, ExploreQuickFilters.tsx, ExploreSearchCardInfo.tsx, ExploreSearchInput.tsx; ui:enums/ search.enum.ts; ui:hooks/ useApplicationStore.ts, useSearchStore.ts; ui:hooks/currentUserStore/ useCurrentUserStore.ts; ui:rest/ searchAPI.ts; ui:utils/ RecentActivityUtils.ts, RouterUtils.ts, SearchClassBase.ts
+- 이 파일이 씀 (15): ui-core:components/application/page-layout/ page-layout.tsx; ui-core:components/base/box/ box.tsx; ui:components/common/DomainFilterChip/ DomainFilterChip.component.tsx; ui:components/discovery/explore/ExploreHeader/ ExploreQuickFilters.interface.ts, ExploreQuickFilters.tsx, ExploreSearchCardInfo.tsx, ExploreSearchInput.tsx; ui:enums/ search.enum.ts; ui:hooks/ useApplicationStore.ts, useSearchStore.ts; ui:hooks/currentUserStore/ useCurrentUserStore.ts; ui:rest/ searchAPI.ts; ui:utils/ RecentActivityUtils.ts, RouterUtils.ts, SearchClassBase.ts
 
 ## ExploreSearchCardInfo.tsx
 - 이 파일을 씀 (1): ui:components/discovery/explore/ExploreHeader/ ExploreSearchCard.tsx
 - 이 파일이 씀 (3): ui-core:components/base/box/ box.tsx; ui-core:components/foundations/ typography.tsx; ui:constants/ Color.constants.ts
 
 ## ExploreSearchInput.tsx
-- 이 파일을 씀 (1): ui:components/discovery/explore/ExploreHeader/ ExploreSearchCard.tsx
-- 이 파일이 씀 (9): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/base/divider/ divider.tsx; ui-core:components/base/input/ input.tsx; ui-core:components/base/select/ popover.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui:components/AppBar/ Suggestions.tsx; ui:components/discovery/explore/ExploreHeader/ ExploreSearchInput.utils.ts; ui:enums/ search.enum.ts
+- 이 파일을 씀 (2): ui:components/DataMarketplace/MarketplaceSearchInput/ MarketplaceSearchInput.component.tsx; ui:components/discovery/explore/ExploreHeader/ ExploreSearchCard.tsx
+- 이 파일이 씀 (10): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/base/divider/ divider.tsx; ui-core:components/base/input/ input.tsx; ui-core:components/base/select/ popover.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui-core:icons/ Search.tsx; ui:components/AppBar/ Suggestions.tsx; ui:components/discovery/explore/ExploreHeader/ ExploreSearchInput.utils.ts; ui:enums/ search.enum.ts
 
 ## ExploreSearchInput.utils.ts
 - 이 파일을 씀 (1): ui:components/discovery/explore/ExploreHeader/ ExploreSearchInput.tsx

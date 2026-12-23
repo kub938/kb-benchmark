@@ -4,83 +4,177 @@ Change events, event subscriptions, alerts, notification templates and channels,
 
 경로 앞의 service:, ui:, ui-core:, schema: 는 줄인 표시다. 고를 때 이대로 적으면 된다.
 
-## service:events
-엔티티 변경 요청을 ChangeEvent 로 만들고 감사 로그를 남기는 이벤트 필터. EventFilter, ChangeEventHandler, AuditEventHandler, 감사 제외와 포함 필터가 있다.
-- 파일 8개
-- 이어진 모듈: service:, service:util, schema:type, common/src/main/java/org/openmetadata/common/utils
+## service:alerting
+알림의 이벤트 소비와 발송. AlertPublisher 가 규칙을 통과한 이벤트를 목적지로 보내고, AlertDiagnostics 가 처리 현황을, TemplatePreview 가 템플릿 미리보기를 맡는다.
+- 파일 4개
+- 이어진 모듈: service:events/consumer, service:alerting/channel, schema:api/events, schema:events
 
-## service:events/errors
-이벤트 발행 실패를 나타내는 EventPublisherException 과, 재시도할 수 있는 일시적 오류를 뜻하는 RetriableException.
+## service:alerting/audience
+알림 수신자 결정. RecipientResolver 가 OwnerRecipientResolver, FollowerRecipientResolver, MentionRecipientResolver 등으로 사용자·팀을 찾고 LineageBasedDownstreamHandler 가 하위 이해관계자를 찾는다.
+- 파일 25개
+- 이어진 모듈: schema:type, openmetadata-spec/src/main/java/org/openmetadata/schema, service:, schema:events
+
+## service:alerting/channel
+알림 채널의 공통 골격. Channel, Channels 레지스트리, Destination 과 DestinationValidation, ChannelDelivery, IsolatedSends 가 목적지 검증과 대상별 개별 발송을 처리한다.
+- 파일 19개
+- 이어진 모듈: service:alerting/delivery, schema:events, service:alerting/channel/webhook, service:alerting/channel/email
+
+## service:alerting/channel/builtin
+OpenMetadata 가 기본 제공하는 알림 채널을 등록하는 BuiltInChannels. 목적지 유형 값별로 각 채널을 만들고 미리보기용 렌더러를 연결한다.
+- 파일 1개
+- 이어진 모듈: service:alerting/channel, service:alerting, service:alerting/channel/email, service:alerting/channel/feed
+
+## service:alerting/channel/email
+이메일 알림 채널. EmailChannel, EmailPublisher 가 사용자·팀에게 HTML 메일을 SmtpTransport 로 보내고 EmailHtmlRenderer, EmailConfigRules 가 본문과 수신자 설정을 검증한다.
+- 파일 8개
+- 이어진 모듈: schema:events, service:alerting/channel, service:alerting/content/render, service:alerting/audience
+
+## service:alerting/channel/feed
+서버 내부 활동 피드 알림 채널. FeedChannel 과 ActivityStreamPublisher 가 변경 이벤트를 activity_stream 테이블에 기록한다.
 - 파일 2개
-- 이어진 모듈: service:apps/bundles/changeEvent, service:apps/bundles/changeEvent/email, service:apps/bundles/changeEvent/feed, service:apps/bundles/changeEvent/gchat
+- 이어진 모듈: service:alerting/channel, service:alerting/audience, schema:events, schema:type
+
+## service:alerting/channel/gchat
+Google Chat 알림 채널. GChatChannel, GChatPublisher 가 웹훅으로 카드를 보내고 GChatCardRenderer, GChatCardAssembler 가 마크다운을 카드 위젯으로 바꾼다.
+- 파일 8개
+- 이어진 모듈: service:alerting/content/render, service:alerting/channel/webhook, service:alerting/channel, service:alerting/audience
+
+## service:alerting/channel/slack
+Slack 알림 채널. SlackChannel, SlackEventPublisher 가 웹훅으로 Block Kit 메시지를 보내고 SlackBlockKitRenderer, SlackBlockAssembler 가 마크다운을 블록으로 변환한다.
+- 파일 8개
+- 이어진 모듈: service:alerting/content/render, service:alerting/channel/webhook, service:alerting/channel, service:alerting/audience
+
+## service:alerting/channel/teams
+Microsoft Teams 알림 채널. TeamsChannel, MSTeamsPublisher 가 웹훅으로 어댑티브 카드를 보내고 TeamsAdaptiveCardRenderer, TeamsCardAssembler 가 카드 본문을 만든다.
+- 파일 8개
+- 이어진 모듈: service:alerting/content/render, service:alerting/channel/webhook, service:alerting/channel, service:alerting/audience
+
+## service:alerting/channel/webhook
+웹훅 알림 채널. WebhookChannel, GenericPublisher 가 변경 이벤트를 JSON 으로 HTTP 엔드포인트에 보내며 WebhookRequests 가 헤더·서명·OAuth2 토큰을, WebhookConfigRules 가 설정 검증을 맡는다.
+- 파일 7개
+- 이어진 모듈: service:alerting/channel, schema:events, service:alerting/channel/gchat, service:alerting/channel/slack
+
+## service:alerting/content
+알림 메시지 내용 생성. EventContent 와 HandlebarsNotificationMessageEngine 이 이벤트에 맞는 템플릿을 마크다운으로 렌더링하고 TemplateLookup 이 템플릿을 읽어 온다.
+- 파일 4개
+- 이어진 모듈: service:alerting/content/render, schema:type, schema:entity/events, schema:events
+
+## service:alerting/content/attachment
+알림에 첨부되는 파일. AttachmentProvider 가 엔티티 유형별 파일을 만들고 AttachmentProviders 가 클래스패스의 제공자를 유형별로 모아 attachmentFor 로 찾아 준다.
+- 파일 3개
+- 이어진 모듈: service:alerting/content, schema:events, schema:type
+
+## service:alerting/content/preview
+알림 템플릿 미리보기용 가짜 이벤트. MockChangeEventFactory, MockChangeEventRegistry 가 EntityFixtureLoader 로 읽은 픽스처에 시나리오를 적용해 ChangeEvent 를 만든다.
+- 파일 3개
+- 이어진 모듈: schema:type, service:alerting, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
+
+## service:alerting/content/render
+채널별 메시지 렌더링. ChannelRenderer, BaseMarkdownChannelRenderer 가 템플릿 결과를 채널 형식으로 바꾸고 HtmlToMarkdownAdapter, HtmlSanitizer, MarkdownParser 가 HTML·마크다운을 처리한다.
+- 파일 7개
+- 이어진 모듈: service:alerting/channel/gchat, service:alerting/channel/slack, service:alerting/channel/teams, service:alerting/channel/email
+
+## service:alerting/content/template
+알림 템플릿 처리기. HandlebarsNotificationTemplateProcessor 가 템플릿을 process, validate 하고 HandlebarsProvider 가 커스텀 헬퍼가 등록된 Handlebars 인스턴스를 제공한다.
+- 파일 3개
+- 이어진 모듈: service:alerting/content/template/handlebars/helpers, schema:api/events, service:alerting, service:alerting/channel/email
+
+## service:alerting/content/template/handlebars
+Handlebars 헬퍼의 공통 인터페이스 HandlebarsHelper. 알림 템플릿 헬퍼가 이 인터페이스로 이름과 등록 방식, 메타데이터를 정의한다.
+- 파일 1개
+- 이어진 모듈: service:alerting/content/template/handlebars/helpers, service:alerting/content/template
+
+## service:alerting/content/template/handlebars/helpers
+알림 템플릿용 Handlebars 헬퍼 모음. 논리·비교(AndHelper, EqHelper), 문자열·배열 처리, BuildEntityUrlHelper, GroupEventChangesHelper, TextDiffHelper, RenderTableSampleHelper 등이 있다.
+- 파일 24개
+- 이어진 모듈: service:alerting/content/template, service:alerting/content/template/handlebars, schema:api, service:
+
+## service:alerting/definition
+알림 정의와 조건 구성. AlertCatalog 가 감시 대상·필터·트리거를 읽고 AlertConditions, AlertDefinition 이 사용자 선택을 저장 규칙으로 만들며 SeveralSources 가 다중 소스를 합친다.
+- 파일 11개
+- 이어진 모듈: schema:events, schema:events/api, common/src/main/java/org/openmetadata/common/utils, service:resources/events/subscription
+
+## service:alerting/delivery
+알림 한 번의 채널 전송 처리. TickChannels, ChannelDispatch 가 이벤트를 채널로 보내고 TargetResolver 가 목적지를 대상으로 바꾸며 TickHealth 가 목적지별 건강 상태를 집계한다.
+- 파일 8개
+- 이어진 모듈: service:alerting/channel, schema:events, service:alerting/audience, service:events/consumer
+
+## service:alerting/matching
+알림 규칙 일치 판정. AlertMatching 이 이벤트가 알림 소스·조건·워터마크에 맞는지 정하고 AlertsRuleEvaluator 가 소유자, FQN, 이벤트 유형, 테스트 결과를 SpEL 로 비교한다.
+- 파일 2개
+- 이어진 모듈: service:alerting/audience, schema:type, schema:entity/feed, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
+
+## service:events
+REST 응답 필터와 변경 이벤트 처리. EventFilter 가 ChangeEventHandler, AuditEventHandler 를 등록하고 ChangeEvents 가 응답에서 ChangeEvent 를 만들며 AuditLogger 가 로그를 남긴다.
+- 파일 8개
+- 이어진 모듈: schema:type, service:, service:util, service:jdbi3
+
+## service:events/consumer
+알림 소비자 실행 틀. AbstractEventConsumer 가 한 틱마다 이벤트를 읽고 커밋하며 ConsumerJob, ConsumerLoader, Consumers 가 소비자를 찾고 AlertTick, TickStopSignal 이 틱 시간을 제어한다.
+- 파일 16개
+- 이어진 모듈: service:events/consumer/schedule, service:alerting, service:events/consumer/ledger, service:alerting/delivery
+
+## service:events/consumer/ledger
+알림 처리 기록 원장. AlertLedger 가 틱 결과를, AlertRecord 가 행 생성·삭제를, AlertProgress 가 읽은 이벤트와 남은 이벤트를, HealthStreak 가 목적지 연속 실패를 기록한다.
+- 파일 7개
+- 이어진 모듈: schema:events, service:events/consumer, service:jdbi3, service:
+
+## service:events/consumer/schedule
+알림 작업 스케줄링. AlertJobs 가 Quartz 알림 작업을 만들고 지우며 EventSubscriptionScheduler 가 스케줄러를 초기화하고 AlertReconciler 가 어긋난 작업을 복구한다.
+- 파일 7개
+- 이어진 모듈: service:events/consumer, service:util, schema:events, service:
 
 ## service:events/lifecycle
 엔티티 생성, 수정, 삭제 이벤트를 핸들러에 전달한다. EntityLifecycleEventDispatcher 가 분배하고 OrderedLaneExecutor 가 엔티티별 순서를 지키며 비동기로 실행한다.
 - 파일 5개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(EntityLifecycleEventDispatcher.java); 새 이름: replaceHandler, publishSorted, clearHandlers, executeHandlerAfterCommit
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(EntityLifecycleEventDispatcher.java, EntityLifecycleEventHandler.java); 새 이름: replaceHandler, publishSorted, clearHandlers, executeHandlerAfterCommit
 - 이어진 모듈: service:jdbi3, schema:type, service:events/lifecycle/handlers, service:search/vector
 
 ## service:events/lifecycle/handlers
 엔티티 생명주기 핸들러. SearchIndexHandler 가 검색 문서를 갱신하고 DomainSyncHandler 가 도메인을 동기화하며 IncidentTcrsSyncHandler 가 인시던트 상태를 옮긴다.
 - 파일 3개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DomainSyncHandler.java); 새 이름: syncConversationDomains, hasDomainsChange, containsDomainsChange; 없어진 이름: findDomainsChange, findDomainsInChanges, hasDomainsRemoved
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(DomainSyncHandler.java, SearchIndexHandler.java); 새 이름: syncConversationDomains, hasDomainsChange, containsDomainsChange; 없어진 이름: findDomainsChange, findDomainsInChanges, hasDomainsRemoved
 - 이어진 모듈: schema:type, service:jdbi3, service:, service:events/lifecycle
 
-## service:events/scheduled
-주기 실행 작업. EventSubscriptionScheduler 가 알림 구독 발행을 예약하고 DatabseAndSearchServiceStatusJob 이 DB 와 검색 서비스 상태를 점검한다.
-- 파일 4개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(EventSubscriptionScheduler.java); 새 이름: syncScheduledState, isSettled, applyScheduledState, shouldBeScheduled, versionOf, readCommitted, newPublisher, setDestinationStatuses, removeAlertJob
-- 이어진 모듈: service:jdbi3, service:, service:util, schema:events
-
-## service:events/scheduled/template
-Data Insight 이메일 보고서 템플릿 모델. 전체 자산 수 변화를 담는 DataInsightTotalAssetTemplate 과 설명, 소유자 KPI 를 담는 DataInsightDescriptionAndOwnerTemplate.
-- 파일 2개
-- 이어진 모듈: service:apps/bundles/insights, service:util/email
-
-## service:events/subscription
-알림(구독) 규칙을 평가하는 서버 모듈. AlertUtil 이 조건식을 검증하고 shouldTriggerAlert 로 발송 여부를 정하며, AlertsRuleEvaluator 가 소스·소유자·FQN·이벤트 유형 조건을 판정한다. EventsSubscriptionRegistry 와 ResourceEventTypes 는 리소스별 알림 필터 설명자와 지원 이벤트 유형을 제공한다.
-- 파일 4개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(AlertUtil.java, AlertsRuleEvaluator.java, ResourceEventTypes.java); 새 이름: shouldTriggerAlertForConversation, isChangeEventAllowed, reportEvaluationError, alertingWatermark, isStalePipelineExecution, effectiveExecutionTime, maxTaskTime, supports, getConversationMentions, getConversation, feedSubject, isFeedEvent 외 8개; 없어진 이름: resolveParentTableFqn, getThreadEntity, getThreadMentions, threadSubject, threadSubjectMatchesType, threadSubjectMatchesFqn, threadSubjectMatchesId, threadSubjectMatchesOwner, threadSubjectMatchesDomain
-- 이어진 모듈: schema:type, schema:events, schema:entity/feed, service:notifications/recipients/downstream/impl
-
 ## service:jdbi3
-JDBI 기반 저장소 계층. EntityRepository 를 상속한 엔티티별 Repository 와 CollectionDAO 및 도메인별 DAO 가 DB 저장, 관계, 필드 채우기를 맡는다.
-- 이 영역의 파일 5개 (폴더 전체 175개): ChangeEventRepository.java, ChangeSummarizer.java, EventSubscriptionDAOs.java, EventSubscriptionRepository.java, NotificationTemplateRepository.java
-- 이어진 모듈: schema:type, service:util, schema:events, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
+JDBI3 저장소와 DAO 계층. EntityRepository 를 기반으로 TableRepository, GlossaryRepository, ClassificationRepository 같은 엔티티별 저장소와 CollectionDAO, ListFilter 가 DB 조회·저장을 맡는다.
+- 이 영역의 파일 5개 (폴더 전체 187개): ChangeEventRepository.java, ChangeSummarizer.java, EventSubscriptionDAOs.java, EventSubscriptionRepository.java, NotificationTemplateRepository.java
+- 이어진 모듈: schema:type, service:, service:jdbi3/locator, service:util
 
 ## service:resources/events
 이벤트와 알림 템플릿 REST API. EventResource 가 변경 이벤트를 조회하고 NotificationTemplateResource 가 템플릿의 목록·생성·수정과 미리보기 권한을 처리한다.
 - 파일 3개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(EventResource.java, NotificationTemplateResource.java); 이름은 그대로
 - 이어진 모듈: schema:api/events, schema:type, service:jdbi3, service:security
 
 ## service:resources/events/subscription
 이벤트 구독(알림) REST API. EventSubscriptionResource 가 구독의 목록·생성·수정·버전 이력을 처리하고 EventSubscriptionMapper 가 소비자 클래스를 검증한다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(EventSubscriptionResource.java); 이름은 그대로
-- 이어진 모듈: schema:events, schema:events/api, service:apps/bundles/changeEvent, service:events/subscription
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(EventSubscriptionMapper.java, EventSubscriptionResource.java); 새 이름: consumerId, getEventSubscriptionSchedulingById, getAlertCapabilities; 없어진 이름: validateConsumerClass, validateDestinationConfig, isInternalDestination, validateEmailConfig, validateWebhookConfig, setAllResourceContainerEntities, getDescriptorsFromFile
+- 이어진 모듈: schema:events/api, schema:events, service:alerting/channel, service:alerting/definition
 
 ## service:util
-서버 공용 유틸리티 모음. EntityUtil, FullyQualifiedName, EntityETag, DescriptionSanitizer, AsyncService, 고아 관계 정리, CSV 가져오기·내보내기 메시지, 외부 URL 정책 등이 있다.
-- 이 영역의 파일 2개 (폴더 전체 90개): ChangeEventJsonUtils.java, WebsocketNotificationHandler.java
-- 이어진 모듈: schema:type, service:jdbi3, schema:entity/feed, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
+서버 공용 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, AsyncService, ChildFieldResolver, 정리 작업(EntityRelationshipCleanup), CSV·삭제·이동 메시지, URL 검증과 설명 새니타이저를 둔다.
+- 이 영역의 파일 2개 (폴더 전체 92개): ChangeEventJsonUtils.java, WebsocketNotificationHandler.java
+- 이어진 모듈: schema:type, service:jdbi3, schema:entity/feed, service:events/consumer/ledger
 
 ## service:util/branding
 알림 메시지의 브랜딩 값을 제공하는 모듈. MessageBrandingResolver 가 ServiceLoader 로 MessageBrandingProvider 를 찾고 DefaultMessageBrandingProvider 가 제품 이름과 로고 URL 을 돌려준다.
 - 파일 3개
-- 이어진 모듈: service:apps/bundles/changeEvent/generic, service:formatter/decorators
+- 이어진 모듈: service:alerting/channel, service:alerting/channel/webhook
 
 ## service:util/email
 이메일 발송 유틸리티. EmailUtil이 계정 상태, 인증, 비밀번호 재설정, 작업 할당, 변경 이벤트 메일을 보내고 DefaultTemplateProvider가 템플릿을 제공한다.
 - 파일 4개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(EmailUtil.java); 없어진 이름: sendTaskAssignmentNotificationToUser
-- 이어진 모듈: service:jdbi3, schema:email, service:formatter/decorators, service:security/auth
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(EmailUtil.java, TemplateConstants.java); 새 이름: handOverNotificationEmail; 없어진 이름: sendTaskAssignmentNotificationToUser, sendChangeEventMail, getChangeEventTemplate, getTaskAssignmentSubject, isValidEmail
+- 이어진 모듈: schema:email, service:alerting/channel/email, service:jdbi3, service:security/auth
 
 ## service:util/resourcepath
 SPI 방식 리소스 경로 해석. ResourcePathResolver의 getResourcePath가 ResourcePathProvider 구현체 중 우선순위가 높은 것으로 리소스 경로를 정한다.
 - 파일 2개
-- 이어진 모듈: service:util/resourcepath/providers, service:jdbi3, service:notifications/channels/email, service:seeding
+- 이어진 모듈: service:util/resourcepath/providers, service:alerting/channel/email, service:jdbi3, service:seeding
 
 ## service:util/resourcepath/providers
 이메일 봉투와 알림 템플릿의 기본 리소스 경로 제공자. DefaultEmailEnvelopeResourcePathProvider, DefaultNotificationTemplateResourcePathProvider가 getResourcePath를 구현한다.
 - 파일 4개
-- 이어진 모듈: service:util/resourcepath, service:jdbi3, service:notifications/channels/email, service:seeding
+- 이어진 모듈: service:util/resourcepath, service:alerting/channel/email, service:jdbi3, service:seeding

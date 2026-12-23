@@ -4,7 +4,7 @@
 
 ## DimensionalityHeatmap.component.tsx
 - 이 파일을 씀 (1): ui:components/DataQuality/IncidentManager/DimensionalityTab/ DimensionalityTab.tsx
-- 이 파일이 씀 (6): ui-core:components/foundations/ typography.tsx; ui:components/DataQuality/IncidentManager/DimensionalityTab/DimensionalityHeatmap/ DimensionalityHeatmap.interface.ts, DimensionalityHeatmap.utils.ts, HeatmapCellTooltip.component.tsx, useScrollIndicator.hook.ts; ui:components/common/Loader/ Loader.tsx
+- 이 파일이 씀 (7): ui-core:components/base/tooltip/ tooltip.tsx; ui-core:components/foundations/ typography.tsx; ui:components/DataQuality/IncidentManager/DimensionalityTab/DimensionalityHeatmap/ DimensionalityHeatmap.interface.ts, DimensionalityHeatmap.utils.ts, HeatmapCellTooltip.component.tsx, useScrollIndicator.hook.ts; ui:components/common/Loader/ Loader.tsx
 
 ## DimensionalityHeatmap.constants.ts
 - 이 파일을 씀 (1): ui:components/DataQuality/IncidentManager/DimensionalityTab/DimensionalityHeatmap/ useScrollIndicator.hook.ts
@@ -20,7 +20,7 @@
 
 ## HeatmapCellTooltip.component.tsx
 - 이 파일을 씀 (1): ui:components/DataQuality/IncidentManager/DimensionalityTab/DimensionalityHeatmap/ DimensionalityHeatmap.component.tsx
-- 이 파일이 씀 (5): ui-core:components/foundations/ typography.tsx; ui:components/DataQuality/IncidentManager/DimensionalityTab/DimensionalityHeatmap/ DimensionalityHeatmap.interface.ts, DimensionalityHeatmap.utils.ts; ui:components/common/StatusBadge/ StatusBadge.component.tsx, StatusBadge.interface.ts
+- 이 파일이 씀 (8): ui-core:components/base/box/ box.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/divider/ divider.tsx; ui-core:components/foundations/ typography.tsx; ui:components/DataQuality/IncidentManager/DimensionalityTab/DimensionalityHeatmap/ DimensionalityHeatmap.interface.ts, DimensionalityHeatmap.utils.ts; ui:components/common/StatusBadge/ StatusBadge.component.tsx, StatusBadge.interface.ts
 
 ## useScrollIndicator.hook.ts
 - 이 파일을 씀 (1): ui:components/DataQuality/IncidentManager/DimensionalityTab/DimensionalityHeatmap/ DimensionalityHeatmap.component.tsx

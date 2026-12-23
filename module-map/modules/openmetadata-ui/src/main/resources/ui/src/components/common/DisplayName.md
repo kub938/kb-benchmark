@@ -8,4 +8,4 @@
 
 ## DisplayName.tsx
 - 이 파일을 씀 (5): ui:components/Dashboard/DataModel/DataModels/ModelTab/ ModelTab.component.tsx; ui:components/Database/DatabaseSchema/DatabaseSchemaTable/ DatabaseSchemaTable.tsx; ui:pages/DatabaseSchemaPage/ SchemaTablesTab.tsx; ui:pages/StoredProcedure/ StoredProcedureTab.tsx; ui:utils/ ServiceMainTabContentUtils.tsx
-- 이 파일이 씀 (6): ui:components/Modals/EntityNameModal/ EntityNameModal.component.tsx, EntityNameModal.interface.ts; ui:components/common/CopyLinkButton/ CopyLinkButton.tsx; ui:components/common/DisplayName/ DisplayName.interface.ts; ui:constants/ constants.ts; ui:utils/ ToastUtils.ts
+- 이 파일이 씀 (8): ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui-core:components/foundations/ typography.tsx; ui:components/Modals/EntityNameModal/ EntityNameModal.component.tsx, EntityNameModal.interface.ts; ui:components/common/CopyLinkButton/ CopyLinkButton.tsx; ui:components/common/DisplayName/ DisplayName.interface.ts; ui:utils/ ToastUtils.ts

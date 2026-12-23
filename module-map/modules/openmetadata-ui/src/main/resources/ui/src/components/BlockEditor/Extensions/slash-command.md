@@ -4,7 +4,7 @@
 
 ## SlashCommandList.tsx
 - 이 파일을 씀 (1): ui:components/BlockEditor/Extensions/slash-command/ renderItems.ts
-- 이 파일이 씀 (2): ui:components/common/EntityDescription/EntityAttachmentProvider/ EntityAttachmentProvider.tsx; ui:utils/ BlockEditorPureUtils.ts
+- 이 파일이 씀 (4): ui-core:components/base/box/ box.tsx; ui-core:components/foundations/ typography.tsx; ui:components/common/EntityDescription/EntityAttachmentProvider/ EntityAttachmentProvider.tsx; ui:utils/ BlockEditorPureUtils.ts
 
 ## items.ts
 - 이 파일을 씀 (1): ui:utils/ BlockEditorExtensionsClassBase.ts

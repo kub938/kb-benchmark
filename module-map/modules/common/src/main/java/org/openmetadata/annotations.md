@@ -35,4 +35,4 @@ JSON 스키마에서 생성되는 Java 클래스에 Deprecated, ExposedField, Ma
 - 이 파일이 씀 (1): common/src/main/java/org/openmetadata/annotations/ PasswordField.java
 
 ## PasswordField.java
-- 이 파일을 씀 (3): common/src/main/java/org/openmetadata/annotations/ PasswordAnnotator.java; service:secrets/ SecretsManager.java; service:secrets/masker/ PasswordEntityMasker.java
+- 이 파일을 씀 (5): common/src/main/java/org/openmetadata/annotations/ PasswordAnnotator.java; service:config/source/ SettingsSecrets.java; service:secrets/ SecretsManager.java; service:secrets/masker/ PasswordEntityMasker.java, WorkflowDefinitionMasker.java

@@ -9,7 +9,7 @@
 
 ## DataProductResource.java
 - 이 파일을 씀 (1): service:jdbi3/ DataProductRepository.java
-- 이 파일이 씀 (13): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ DataProductRepository.java, ListFilter.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/domains/ DataProductMapper.java; service:security/ Authorizer.java; service:security/policyevaluator/ OperationContext.java; service:util/ ODPSConverter.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
+- 이 파일이 씀 (17): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:governance/approval/ ApprovalGate.java; service:jdbi3/ DataProductRepository.java, ListFilter.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/domains/ DataProductMapper.java; service:resources/tags/ TagLabelUtil.java; service:security/ Authorizer.java, DefaultAuthorizer.java, PatchRequester.java; service:security/policyevaluator/ OperationContext.java; service:util/ ODPSConverter.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
 - 쓰는 스키마 (12): schema:api/ bulkAssets.json; schema:api/domains/ createDataProduct.json, dataProductPortsView.json; schema:entity/domains/ dataProduct.json; schema:entity/domains/odps/ odpsDataProduct.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:type/ basic.json, bulkOperationResult.json, changeEvent.json, entityHistory.json, entityReference.json, include.json
 - API (1): ui:rest/ dataProductAPI.ts
 
@@ -20,6 +20,6 @@
 
 ## DomainResource.java
 - 이 파일을 씀 (1): service:jdbi3/ DomainRepository.java
-- 이 파일이 씀 (14): service:/ Entity.java; service:jdbi3/ DomainRepository.java, ListFilter.java, TaskRepository.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/domains/ DomainMapper.java; service:security/ Authorizer.java; service:security/policyevaluator/ OperationContext.java; service:util/ EntityHierarchyList.java, EntityUtil.java, RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
+- 이 파일이 씀 (17): service:/ Entity.java; service:governance/approval/ ApprovalGate.java; service:jdbi3/ DomainRepository.java, ListFilter.java, TaskRepository.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/domains/ DomainMapper.java; service:security/ Authorizer.java, DefaultAuthorizer.java, PatchRequester.java; service:security/policyevaluator/ OperationContext.java; service:util/ EntityHierarchyList.java, EntityUtil.java, RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
 - 쓰는 스키마 (10): schema:api/ bulkAssets.json; schema:api/domains/ createDomain.json; schema:entity/domains/ domain.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:entity/tasks/ task.json; schema:type/ bulkOperationResult.json, changeEvent.json, entityHierarchy.json, entityHistory.json, include.json
 - API (1): ui:rest/ domainAPI.ts

@@ -7,4 +7,5 @@
 ## ui:components/CopyLinkButton
 링크를 클립보드에 복사하는 버튼 컴포넌트 CopyLinkButton.
 - 파일 1개
-- 이어진 모듈: ui:components/ContextCenter/DocumentsView, ui-core:components/base/buttons, ui-core:components/base/tooltip, ui:components/ContextCenter/ArticleDetailHeader
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(CopyLinkButton.component.tsx); 이름은 그대로
+- 이어진 모듈: ui:components/ContextCenter/DocumentsView, ui:components/discovery/personal-space/Profile/tabs/access-control, ui-core:components/base/buttons, ui-core:components/base/tooltip

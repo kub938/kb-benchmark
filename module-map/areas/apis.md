@@ -5,14 +5,14 @@ API collections and endpoints.
 경로 앞의 service:, ui:, ui-core:, schema: 는 줄인 표시다. 고를 때 이대로 적으면 된다.
 
 ## service:jdbi3
-JDBI 기반 저장소 계층. EntityRepository 를 상속한 엔티티별 Repository 와 CollectionDAO 및 도메인별 DAO 가 DB 저장, 관계, 필드 채우기를 맡는다.
-- 이 영역의 파일 3개 (폴더 전체 175개): APICollectionRepository.java, APIEndpointRepository.java, APIServiceRepository.java
+JDBI3 저장소와 DAO 계층. EntityRepository 를 기반으로 TableRepository, GlossaryRepository, ClassificationRepository 같은 엔티티별 저장소와 CollectionDAO, ListFilter 가 DB 조회·저장을 맡는다.
+- 이 영역의 파일 3개 (폴더 전체 187개): APICollectionRepository.java, APIEndpointRepository.java, APIServiceRepository.java
 - 이어진 모듈: schema:type, service:resources/apis, service:util, service:
 
 ## service:resources/apis
 API 컬렉션(APICollectionResource)과 API 엔드포인트(APIEndpointResource)를 다루는 REST API. 목록·조회·일괄 생성과 갱신, 오래된 항목 삭제(deleteStale)를 제공한다.
 - 파일 4개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(APIEndpointResource.java); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(APICollectionResource.java, APIEndpointResource.java); 새 이름: ApiEndpointSchemaFieldList, getSchemaFieldsByFQN
 - 이어진 모듈: schema:type, service:jdbi3, schema:api/data, service:
 
 ## service:resources/services/apiservices

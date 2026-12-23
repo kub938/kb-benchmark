@@ -4,4 +4,4 @@
 
 ## ControlElements.component.tsx
 - 이 파일을 씀 (7): ui:components/DataQuality/TestSuite/TestSuitePipelineTab/ TestSuitePipelineTab.component.tsx; ui:components/Settings/Services/ Services.tsx; ui:components/Settings/Services/Ingestion/IngestionListTable/ IngestionListTable.tsx; ui:components/Settings/Services/Ingestion/MetadataAgentsWidget/ MetadataAgentsWidget.tsx; ui:components/common/Skeleton/SummaryPanelSkeleton/ SummaryPanelSkeleton.component.tsx; ui:pages/EmailConfigSettingsPage/ EmailConfigSettingsPage.component.tsx; ui:pages/GlobalSettingPage/GlobalSettingCategory/ GlobalSettingCategoryPage.tsx
-- 이 파일이 씀 (1): ui:components/common/Skeleton/ Skeleton.interfaces.ts
+- 이 파일이 씀 (2): ui-core:components/base/skeleton/ skeleton.tsx; ui:components/common/Skeleton/ Skeleton.interfaces.ts

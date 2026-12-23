@@ -4,6 +4,7 @@
 
 ## icon.constants.ts
 - 이 파일을 씀 (1): ui-core:components/foundations/icon/ icon.tsx
+- 이 파일이 씀 (1): ui-core:icons/ index.ts
 
 ## icon.tsx
 - 이 파일을 씀 (10): ui-core:components/application/tag/ tag-chip-content.tsx; ui-core:icon/ index.ts; ui:components/Glossary/GlossaryHeader/ GlossaryHeader.component.tsx; ui:components/Glossary/GlossaryTermTab/ GlossaryTermTab.component.tsx; ui:components/Tag/TagSelector/ TagSelector.tsx; ui:components/common/CertificationTag/ CertificationTag.tsx; ui:pages/TagPage/ TagPage.tsx; ui:utils/ ClassificationUtils.tsx, DataProductUtils.tsx, DomainUtils.tsx
@@ -13,4 +14,4 @@
 - 이 파일을 씀 (3): ui-core:components/ index.ts; ui-core:components/foundations/icon/ icon.tsx; ui-core:icon/ index.ts
 
 ## icon.utils.ts
-- 이 파일을 씀 (1): ui-core:components/foundations/icon/ icon.tsx
+- 이 파일을 씀 (2): ui-core:components/application/form-field/fields/ icon-picker-field.tsx; ui-core:components/foundations/icon/ icon.tsx

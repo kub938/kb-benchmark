@@ -7,4 +7,4 @@
 
 ## TourEndModal.tsx
 - 이 파일을 씀 (1): ui:components/AppTour/ Tour.tsx
-- 이 파일이 씀 (2): ui:components/Modals/TourEndModal/ TourEndModal.interface.ts; ui:utils/BrandData/ BrandClassBase.ts
+- 이 파일이 씀 (7): ui-core:components/application/modals/ simple-modal.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/grid/ grid.tsx; ui-core:components/foundations/ typography.tsx; ui:components/Modals/TourEndModal/ TourEndModal.interface.ts; ui:utils/BrandData/ BrandClassBase.ts; ui:utils/common/ layout.utils.ts

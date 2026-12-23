@@ -7,7 +7,7 @@
 
 ## ManifestJsonWidget.tsx
 - 이 파일을 씀 (1): ui:components/Settings/Services/Ingestion/IngestionWorkflowForm/ IngestionWorkflowForm.tsx
-- 이 파일이 씀 (5): ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/Database/SchemaEditor/ SchemaEditor.tsx; ui:components/common/Form/JSONSchema/JsonSchemaWidgets/ManifestJsonWidget/ ManifestJsonWidget.interface.ts, ManifestJsonWidget.utils.ts; ui:enums/ codemirror.enum.ts
+- 이 파일이 씀 (7): ui-core:components/base/alert/ alert.tsx; ui-core:components/foundations/ typography.tsx; ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/Database/SchemaEditor/ SchemaEditor.tsx; ui:components/common/Form/JSONSchema/JsonSchemaWidgets/ManifestJsonWidget/ ManifestJsonWidget.interface.ts, ManifestJsonWidget.utils.ts; ui:enums/ codemirror.enum.ts
 
 ## ManifestJsonWidget.utils.ts
 - 이 파일을 씀 (1): ui:components/common/Form/JSONSchema/JsonSchemaWidgets/ManifestJsonWidget/ ManifestJsonWidget.tsx

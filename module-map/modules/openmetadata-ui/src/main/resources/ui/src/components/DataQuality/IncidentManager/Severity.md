@@ -3,7 +3,7 @@
 테스트 케이스 인시던트 심각도(Severity) 표시와 변경 UI. Severity, InlineSeverity, SeverityModal 컴포넌트로 구성된다.
 
 ## InlineSeverity.component.tsx
-- 이 파일을 씀 (1): ui:components/DataQuality/IncidentManager/Severity/ Severity.component.tsx
+- 이 파일을 씀 (2): ui:components/DataQuality/IncidentManager/Severity/ Severity.component.tsx; ui:components/observability/IncidentManager/IncidentGroups/ IncidentList.tsx
 - 이 파일이 씀 (5): ui-core:components/base/dropdown/ dropdown.tsx; ui-core:components/foundations/ typography.tsx; ui:components/DataQuality/IncidentManager/Severity/ Severity.interface.ts; ui:components/DataQuality/IncidentManager/TestCaseStatus/InlineIncidentStatus/ ChipTrigger.component.tsx; ui:constants/ Color.constants.ts
 - 쓰는 스키마 (1): schema:tests/ testCaseResolutionStatus.json
 
@@ -18,5 +18,5 @@
 
 ## SeverityModal.component.tsx
 - 이 파일을 씀 (1): ui:components/DataQuality/IncidentManager/Severity/ Severity.component.tsx
-- 이 파일이 씀 (1): ui:components/DataQuality/IncidentManager/Severity/ Severity.interface.ts
+- 이 파일이 씀 (4): ui-core:/ index.ts; ui-core:components/application/modals/ simple-modal.tsx; ui-core:components/base/form/ form.tsx; ui:components/DataQuality/IncidentManager/Severity/ Severity.interface.ts
 - 쓰는 스키마 (1): schema:tests/ testCaseResolutionStatus.json

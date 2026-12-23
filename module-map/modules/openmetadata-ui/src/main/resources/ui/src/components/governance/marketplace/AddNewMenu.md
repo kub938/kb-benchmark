@@ -4,4 +4,4 @@
 
 ## AddNewMenu.tsx
 - 이 파일을 씀 (1): ui:components/governance/marketplace/MarketplaceOverviewHeader/ MarketplaceOverviewHeader.tsx
-- 이 파일이 씀 (4): ui-core:components/base/buttons/ button.tsx; ui-core:components/base/dropdown/ dropdown.tsx; ui:components/DataProduct/hooks/ useDataProductCreateDrawer.tsx; ui:components/DomainListing/hooks/ useDomainCreateDrawer.tsx
+- 이 파일이 씀 (5): ui-core:components/base/buttons/ button.tsx; ui-core:components/base/dropdown/ dropdown.tsx; ui-core:icons/ ChevronDown.tsx; ui:components/DataProduct/hooks/ useDataProductCreateDrawer.tsx; ui:components/DomainListing/hooks/ useDomainCreateDrawer.tsx

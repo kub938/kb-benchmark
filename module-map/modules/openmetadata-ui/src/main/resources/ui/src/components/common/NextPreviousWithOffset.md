@@ -8,4 +8,4 @@
 
 ## NextPreviousWithOffset.tsx
 - 이 파일을 씀 (1): ui:components/Alerts/AlertDetails/AlertRecentEventsTab/ AlertRecentEventsTab.tsx
-- 이 파일이 씀 (3): ui:components/common/NextPreviousWithOffset/ NextPreviousWithOffset.interface.ts; ui:constants/ constants.ts; ui:utils/ PaginationUtils.ts
+- 이 파일이 씀 (9): ui-core:components/base/buttons/ button.tsx; ui-core:components/base/dropdown/ dropdown.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ ArrowLeft.tsx, ArrowRight.tsx, ChevronDown.tsx; ui:components/common/NextPreviousWithOffset/ NextPreviousWithOffset.interface.ts; ui:constants/ constants.ts; ui:utils/ PaginationUtils.ts

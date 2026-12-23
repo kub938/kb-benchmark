@@ -4,4 +4,4 @@
 
 ## TestIndicator.tsx
 - 이 파일을 씀 (1): ui:components/common/TestCaseStatusSummaryIndicator/ TestCaseStatusSummaryIndicator.component.tsx
-- 이 파일이 씀 (1): ui:components/Database/Profiler/TableProfiler/ TableProfiler.interface.ts
+- 이 파일이 씀 (2): ui-core:components/base/box/ box.tsx; ui:components/Database/Profiler/TableProfiler/ TableProfiler.interface.ts

@@ -3,7 +3,7 @@
 RDF 저장소 백엔드. JenaFusekiStorage, QLeverStorage 가 RdfStorageInterface 를 구현하고 RdfWriteRetry, SerializedRdfPayload 가 쓰기 재시도와 크기 제한을 처리한다.
 
 ## ForwardingRdfStorage.java
-- 이 파일을 씀 (2): service:rdf/rebuild/ RebuildingRdfStorage.java; service:rdf/storage/ InferenceInvalidatingRdfStorage.java
+- 이 파일을 씀 (3): service:rdf/ AssertedGraphTrackingRdfStorage.java; service:rdf/rebuild/ RebuildingRdfStorage.java; service:rdf/storage/ InferenceInvalidatingRdfStorage.java
 - 이 파일이 씀 (2): service:rdf/ RdfWriteMode.java; service:rdf/storage/ RdfStorageInterface.java
 
 ## FusekiWriteCapabilities.java
@@ -34,12 +34,12 @@ RDF 저장소 백엔드. JenaFusekiStorage, QLeverStorage 가 RdfStorageInterfac
 - 쓰는 스키마 (1): schema:api/configuration/ rdfConfiguration.json
 
 ## RdfStorageInterface.java
-- 이 파일을 씀 (13): service:apps/bundles/rdf/ RdfBatchProcessor.java; service:apps/bundles/rdf/sink/ RdfBulkSink.java; service:rdf/ RdfRepository.java; service:rdf/rebuild/ RdfDatasetManager.java, RdfMutation.java, RebuildingRdfStorage.java; service:rdf/sql2sparql/ SqlToSparqlService.java; service:rdf/storage/ ForwardingRdfStorage.java, InferenceInvalidatingRdfStorage.java, JenaFusekiStorage.java, QLeverStorage.java, RdfStorageFactory.java, SerializedRdfPayload.java
+- 이 파일을 씀 (14): service:apps/bundles/rdf/ RdfBatchProcessor.java; service:apps/bundles/rdf/sink/ RdfBulkSink.java; service:rdf/ AssertedGraphTrackingRdfStorage.java, RdfRepository.java; service:rdf/rebuild/ RdfDatasetManager.java, RdfMutation.java, RebuildingRdfStorage.java; service:rdf/sql2sparql/ SqlToSparqlService.java; service:rdf/storage/ ForwardingRdfStorage.java, InferenceInvalidatingRdfStorage.java, JenaFusekiStorage.java, QLeverStorage.java, RdfStorageFactory.java, SerializedRdfPayload.java
 - 이 파일이 씀 (1): service:rdf/ RdfWriteMode.java
 - 쓰는 스키마 (1): schema:api/configuration/ rdfConfiguration.json
 
 ## RdfWriteOutcomeUnknownException.java
-- 이 파일을 씀 (3): service:rdf/rebuild/ RdfRebuildStore.java; service:rdf/storage/ JenaFusekiStorage.java, RdfWriteRetry.java
+- 이 파일을 씀 (4): service:rdf/inference/ InferenceMaterializer.java; service:rdf/rebuild/ RdfRebuildStore.java; service:rdf/storage/ JenaFusekiStorage.java, RdfWriteRetry.java
 
 ## RdfWriteRetry.java
 - 이 파일을 씀 (1): service:rdf/storage/ JenaFusekiStorage.java

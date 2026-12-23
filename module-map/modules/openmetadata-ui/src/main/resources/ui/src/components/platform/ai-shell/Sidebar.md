@@ -1,18 +1,18 @@
 # openmetadata-ui/src/main/resources/ui/src/components/platform/ai-shell/Sidebar
 
-앱 모드 왼쪽 사이드바. Rail, MainPanel, SubPanel, NavItem, MoreNavPopover, UserProfileCard 와 navConfig, sidebarCustomization 으로 메뉴와 More 그룹을 구성한다.
+AI 셸의 사이드바. Rail, MainPanel, SubPanel, NavItem, MoreNavPopover, UserProfileCard 와 navConfig, 페르소나 사이드바 커스터마이즈, 접기 상태(useMainCollapse)를 맡는다.
 
 ## ContextCenterSubNavSections.tsx
 - 이 파일을 씀 (1): ui:components/platform/ai-shell/Sidebar/ Sidebar.tsx
-- 이 파일이 씀 (14): ui-core:components/base/buttons/ button.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui-core:components/foundations/ typography.tsx; ui:constants/ char.constants.ts, constants.ts; ui:enums/ entity.enum.ts; ui:hooks/ useApplicationStore.ts; ui:hooks/currentUserStore/ useCurrentUserStore.ts; ui:interface/ knowledge-center.interface.ts; ui:rest/ knowledgeCenterAPI.ts, tagAPI.ts, userAPI.ts; ui:utils/ ContextCenterClassBase.ts, EntityNameUtils.ts
+- 이 파일이 씀 (18): ui-core:components/base/buttons/ button.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ File06.tsx, Link03.tsx, Plus.tsx; ui:constants/ char.constants.ts, constants.ts; ui:enums/ entity.enum.ts; ui:hooks/ useApplicationStore.ts; ui:hooks/currentUserStore/ useCurrentUserStore.ts; ui:interface/ knowledge-center.interface.ts; ui:rest/ knowledgeCenterAPI.ts, tagAPI.ts, userAPI.ts; ui:utils/ ContextCenterClassBase.ts, EntityNameUtils.ts, StringUtils.ts
 
 ## MainPanel.tsx
 - 이 파일을 씀 (1): ui:components/platform/ai-shell/Sidebar/ Sidebar.tsx
-- 이 파일이 씀 (10): ui-core:components/base/buttons/ button-utility.tsx; ui:components/common/DomainScopeControl/ DomainScopeControl.tsx; ui:components/platform/ai-shell/ appModeExtensions.ts; ui:components/platform/ai-shell/Sidebar/ MoreNavPopover.tsx, NavItem.tsx, SidebarBrand.tsx, UserProfileCard.tsx, navConfig.ts, sidebarCustomization.ts, useActiveNavKey.ts
+- 이 파일이 씀 (9): ui-core:components/base/buttons/ button-utility.tsx; ui:components/platform/ai-shell/ appModeExtensions.ts; ui:components/platform/ai-shell/Sidebar/ MoreNavPopover.tsx, NavItem.tsx, SidebarBrand.tsx, UserProfileCard.tsx, navConfig.ts, sidebarCustomization.ts, useActiveNavKey.ts
 
 ## MoreNavPopover.tsx
 - 이 파일을 씀 (2): ui:components/platform/ai-shell/Sidebar/ MainPanel.tsx, Rail.tsx
-- 이 파일이 씀 (5): ui-core:components/application/popover/ popover.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui:components/platform/ai-shell/Sidebar/ NavItem.tsx, navConfig.ts, useActiveNavKey.ts
+- 이 파일이 씀 (6): ui-core:components/application/popover/ popover.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui-core:icons/ DotsHorizontal.tsx; ui:components/platform/ai-shell/Sidebar/ NavItem.tsx, navConfig.ts, useActiveNavKey.ts
 
 ## NavItem.tsx
 - 이 파일을 씀 (2): ui:components/platform/ai-shell/Sidebar/ MainPanel.tsx, MoreNavPopover.tsx
@@ -20,7 +20,7 @@
 
 ## Rail.tsx
 - 이 파일을 씀 (2): ui:components/platform/ai-shell/Sidebar/ Sidebar.tsx, SubRail.tsx
-- 이 파일이 씀 (10): ui-core:components/base/tooltip/ tooltip.tsx; ui:components/common/DomainScopeControl/ DomainScopeControl.tsx; ui:components/platform/ai-shell/ AppModule.types.ts, appModeExtensions.ts; ui:components/platform/ai-shell/Sidebar/ MoreNavPopover.tsx, SidebarBrand.tsx, UserProfileCard.tsx, navConfig.ts, sidebarCustomization.ts, useActiveNavKey.ts
+- 이 파일이 씀 (9): ui-core:components/base/tooltip/ tooltip.tsx; ui:components/platform/ai-shell/ AppModule.types.ts, appModeExtensions.ts; ui:components/platform/ai-shell/Sidebar/ MoreNavPopover.tsx, SidebarBrand.tsx, UserProfileCard.tsx, navConfig.ts, sidebarCustomization.ts, useActiveNavKey.ts
 
 ## Sidebar.tsx
 - 이 파일을 씀 (1): ui:components/platform/ai-shell/ AppShell.tsx
@@ -40,13 +40,13 @@
 
 ## UserProfileCard.tsx
 - 이 파일을 씀 (2): ui:components/platform/ai-shell/Sidebar/ MainPanel.tsx, Rail.tsx
-- 이 파일이 씀 (4): ui-core:components/base/box/ box.tsx; ui:components/AppModeSwitcher/ AppModeSwitcher.tsx; ui:components/discovery/personal-space/AIUserMenu/ AIUserMenu.tsx; ui:components/discovery/personal-space/InboxIconButton/ InboxIconButton.tsx
+- 이 파일이 씀 (6): ui-core:components/base/box/ box.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/divider/ divider.tsx; ui:components/AppModeSwitcher/ AppModeSwitcher.tsx; ui:components/discovery/personal-space/AIUserMenu/ AIUserMenu.tsx; ui:components/discovery/personal-space/InboxIconButton/ InboxIconButton.tsx
 
 ## appModeSidebar.constants.ts
-- 이 파일을 씀 (2): ui:components/platform/ai-shell/Sidebar/ useCustomizedMainNav.ts; ui:pages/CustomizeAppModeSidebarPage/ CustomizeAppModeSidebarPage.tsx
+- 이 파일을 씀 (5): ui:components/discovery/personal-space/Profile/tabs/personas/customize/ AiSidebarEditor.tsx; ui:components/platform/ai-shell/Sidebar/ sidebarPreference.utils.ts, useCustomizedMainNav.ts, useSidebarState.ts; ui:pages/CustomizeAppModeSidebarPage/ CustomizeAppModeSidebarPage.tsx
 
 ## navConfig.ts
-- 이 파일을 씀 (9): ui:components/platform/ai-shell/Sidebar/ MainPanel.tsx, MoreNavPopover.tsx, Rail.tsx, Sidebar.tsx, SubPanel.tsx, sidebarCustomization.ts, useCustomizedMainNav.ts; ui:pages/CustomizeAppModeSidebarPage/ CustomizeAppModeSidebarPage.tsx, CustomizeAppModeSidebarPage.utils.ts
+- 이 파일을 씀 (10): ui:components/discovery/personal-space/Profile/tabs/personas/customize/ AiSidebarEditor.tsx; ui:components/platform/ai-shell/Sidebar/ MainPanel.tsx, MoreNavPopover.tsx, Rail.tsx, Sidebar.tsx, SubPanel.tsx, sidebarCustomization.ts, useCustomizedMainNav.ts; ui:pages/CustomizeAppModeSidebarPage/ CustomizeAppModeSidebarPage.tsx, CustomizeAppModeSidebarPage.utils.ts
 - 이 파일이 씀 (1): ui:components/platform/ai-shell/ AppModule.types.ts
 
 ## sidebarCustomization.ts
@@ -54,13 +54,17 @@
 - 이 파일이 씀 (1): ui:components/platform/ai-shell/Sidebar/ navConfig.ts
 - 쓰는 스키마 (1): schema:system/ui/ uiCustomization.json
 
+## sidebarPreference.utils.ts
+- 이 파일을 씀 (2): ui:components/discovery/personal-space/Profile/tabs/preferences/ PreferencesPanel.tsx; ui:components/platform/ai-shell/Sidebar/ useSidebarState.ts
+- 이 파일이 씀 (1): ui:components/platform/ai-shell/Sidebar/ appModeSidebar.constants.ts
+
 ## useActiveNavKey.ts
 - 이 파일을 씀 (3): ui:components/platform/ai-shell/Sidebar/ MainPanel.tsx, MoreNavPopover.tsx, Rail.tsx
 - 이 파일이 씀 (2): ui:components/platform/ai-shell/ sharedAppModules.ts; ui:components/platform/ai-shell/state/ useActiveModule.ts
 
 ## useContextCenterBadges.ts
 - 이 파일을 씀 (1): ui:components/platform/ai-shell/Sidebar/ Sidebar.tsx
-- 이 파일이 씀 (4): ui:rest/ assetAPI.ts, contextMemoryAPI.ts, knowledgeCenterAPI.ts; ui:utils/ ContextCenterQueryKeys.ts
+- 이 파일이 씀 (5): ui:constants/ ContextCenter.constants.ts; ui:rest/ assetAPI.ts, contextMemoryAPI.ts, knowledgeCenterAPI.ts; ui:utils/ ContextCenterQueryKeys.ts
 - 쓰는 스키마 (1): schema:type/ include.json
 
 ## useCustomizedMainNav.ts
@@ -70,3 +74,4 @@
 
 ## useSidebarState.ts
 - 이 파일을 씀 (1): ui:components/platform/ai-shell/Sidebar/ Sidebar.tsx
+- 이 파일이 씀 (2): ui:components/platform/ai-shell/Sidebar/ appModeSidebar.constants.ts, sidebarPreference.utils.ts

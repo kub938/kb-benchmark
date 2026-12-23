@@ -31,8 +31,8 @@
 
 ## FeedPanelHeader.tsx
 - 이 파일을 씀 (2): ui:components/ActivityFeed/ActivityFeedDrawer/ ActivityFeedDrawer.tsx; ui:components/ActivityFeed/ActivityThreadPanel/ ActivityThreadPanelBody.tsx
-- 이 파일이 씀 (6): ui:components/ActivityFeed/ActivityFeedPanel/ ActivityFeedPanel.interface.ts; ui:components/Modals/ CloseIcon.component.tsx; ui:utils/ EntityNameUtils.ts, EntityUtilClassBase.ts, FeedUtils.tsx, FeedUtilsPure.ts
+- 이 파일이 씀 (8): ui-core:components/base/buttons/ button.tsx; ui-core:icons/ Plus.tsx; ui:components/ActivityFeed/ActivityFeedPanel/ ActivityFeedPanel.interface.ts; ui:components/Modals/ CloseIcon.component.tsx; ui:utils/ EntityNameUtils.ts, EntityUtilClassBase.ts, FeedUtils.tsx, FeedUtilsPure.ts
 
 ## TaskPanelHeader.tsx
 - 이 파일을 씀 (1): ui:components/ActivityFeed/ActivityFeedDrawer/ ActivityFeedDrawer.tsx
-- 이 파일이 씀 (4): ui:constants/ Task.constant.ts; ui:rest/ tasksAPI.ts; ui:utils/ EntityNameUtils.ts, TaskNavigationUtils.ts
+- 이 파일이 씀 (8): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ XClose.tsx; ui:constants/ Task.constant.ts; ui:rest/ tasksAPI.ts; ui:utils/ EntityNameUtils.ts, TaskNavigationUtils.ts

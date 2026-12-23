@@ -4,12 +4,12 @@
 
 ## AddIngestionButton.component.tsx
 - 이 파일을 씀 (2): ui:components/ServiceAgents/components/ MetadataAgentsView.component.tsx; ui:components/Settings/Services/Ingestion/MetadataAgentsWidget/ MetadataAgentsWidget.tsx
-- 이 파일이 씀 (7): ui-core:components/base/buttons/ button.tsx; ui:components/ServiceAgents/hooks/ useAgentActionAvailability.ts; ui:components/Settings/Services/Ingestion/ AddIngestionButton.interface.ts; ui:hoc/ LimitWrapper.tsx; ui:utils/ IngestionConfigUtils.ts, IngestionUtils.tsx, RouterUtils.ts
+- 이 파일이 씀 (9): ui-core:components/base/buttons/ button.tsx; ui-core:components/base/dropdown/ dropdown.tsx; ui-core:icons/ Plus.tsx; ui:components/ServiceAgents/hooks/ useAgentActionAvailability.ts; ui:components/Settings/Services/Ingestion/ AddIngestionButton.interface.ts; ui:hoc/ LimitWrapper.tsx; ui:utils/ IngestionConfigUtils.ts, IngestionUtils.tsx, RouterUtils.ts
 - 쓰는 스키마 (1): schema:entity/services/ingestionPipelines/ ingestionPipeline.json
 
 ## AddIngestionButton.interface.ts
 - 이 파일을 씀 (1): ui:components/Settings/Services/Ingestion/ AddIngestionButton.component.tsx
-- 이 파일이 씀 (2): ui:enums/ service.enum.ts; ui:interface/ service.interface.ts
+- 이 파일이 씀 (3): ui:components/common/EntityPageInfos/ManageButton/ ManageMenu.tsx; ui:enums/ service.enum.ts; ui:interface/ service.interface.ts
 - 쓰는 스키마 (2): schema:api/services/ingestionPipelines/ createIngestionPipeline.json; schema:entity/services/ingestionPipelines/ ingestionPipeline.json
 
 ## Ingestion.component.tsx

@@ -12,12 +12,12 @@ Authentication, authorization, policies, roles, bots, tokens, SCIM.
 ## service:fernet
 Fernet 대칭키로 비밀 값을 암호화하고 복호화하는 Fernet 클래스. encrypt, decrypt, encryptIfApplies 와 웹훅 비밀키 암호화를 제공한다.
 - 파일 1개
-- 이어진 모듈: service:util, service:, service:jdbi3, schema:entity/events/authentication
+- 이어진 모듈: service:secrets/masker, service:, service:alerting/channel/webhook, service:secrets
 
 ## service:jdbi3
-JDBI 기반 저장소 계층. EntityRepository 를 상속한 엔티티별 Repository 와 CollectionDAO 및 도메인별 DAO 가 DB 저장, 관계, 필드 채우기를 맡는다.
-- 이 영역의 파일 6개 (폴더 전체 175개): AccessControlDAOs.java, BotRepository.java, OAuthDAOs.java, PolicyRepository.java, RoleRepository.java, TokenRepository.java
-- 이어진 모듈: schema:type, service:util, service:, service:security/policyevaluator
+JDBI3 저장소와 DAO 계층. EntityRepository 를 기반으로 TableRepository, GlossaryRepository, ClassificationRepository 같은 엔티티별 저장소와 CollectionDAO, ListFilter 가 DB 조회·저장을 맡는다.
+- 이 영역의 파일 6개 (폴더 전체 187개): AccessControlDAOs.java, BotRepository.java, OAuthDAOs.java, PolicyRepository.java, RoleRepository.java, TokenRepository.java
+- 이어진 모듈: schema:type, service:util, service:, service:jdbi3/locator
 
 ## service:jdbi3/oauth
 OAuth 2.0 클라이언트, 인가 코드, 액세스와 리프레시 토큰, MCP 인증 요청을 DB 에 저장하는 레코드 클래스 OAuthRecords.
@@ -55,23 +55,22 @@ ScimProvisioningService 의 기본 구현 DefaultScimProvisioningService. 사용
 - 이어진 모듈: schema:api/scim, service:scim
 
 ## service:security
-서버 인증·인가 핵심. SSO 로그인/콜백/로그아웃 서블릿, JwtFilter, DefaultAuthorizer, 사용자 대행(Impersonation) 필터, OIDC·SAML 신원 해석(EmailFirstUserProvisioner)을 맡는다.
-- 파일 40개
+인증과 인가 핵심 모듈. JwtFilter 토큰 검증, DefaultAuthorizer, AuthenticationCodeFlowHandler OIDC 로그인, 서블릿 핸들러, 봇 가장(Impersonation*) 처리, 활성 도메인·페르소나 컨텍스트를 둔다.
+- 파일 49개
 - 이어진 모듈: service:jdbi3, openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools, service:security/auth, service:
 
 ## service:security/auth
-로그인 방식별 인증 처리. BasicAuthenticator, LdapAuthenticator, SamlAuthServletHandler, LoginAttemptCache, BotTokenCache, UserTokenCache, SecurityConfigurationManager, UserActivityTracker가 있다.
-- 파일 16개
-- 이어진 모듈: schema:auth, service:security, openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools, service:
+로그인 방식별 인증 처리. BasicAuthenticator, LdapAuthenticator, SamlAuthServletHandler, 로그인 시도 제한, 사용자·봇 토큰 캐시와 관리자용 Test Login 흐름(TestLogin*)을 맡는다.
+- 파일 29개
+- 이어진 모듈: service:security, schema:auth, schema:configuration, openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools
 
 ## service:security/auth/validator
 인증 설정 검증기. Auth0, Azure, Cognito, Google, Okta, 사용자 정의 OIDC, SAML 설정의 클라이언트 ID, 비밀, 디스커버리 엔드포인트, 인증서를 점검한다.
 - 파일 8개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(OidcDiscoveryValidator.java, SamlValidator.java); 새 이름: syncPublicKeyUrlsFromDiscovery, inspectIdpCertificateNaming, logSubjectAlternativeNames, logSubjectAlternativeName; 없어진 이름: autoPopulatePublicKeyUrls
 - 이어진 모듈: service:util, common/src/main/java/org/openmetadata/common/utils, service:jdbi3, schema:configuration
 
 ## service:security/jwt
-OpenMetadata가 발급하는 JWT를 만들고 공개 키를 제공한다. JWTTokenGenerator가 토큰과 JWKS 응답을 만들고 InternalActionTokenSigner가 용도 한정 토큰에 서명한다.
+OpenMetadata가 발급하는 JWT를 만들고 공개 키를 제공한다. JWTTokenGenerator가 토큰과 JWKS 응답을 만들고, 설정된 이메일 클레임을 토큰에 넣는 putConfiguredEmailClaim 을 두며, InternalActionTokenSigner가 용도 한정 토큰에 서명한다.
 - 파일 4개
 - 이어진 모듈: service:security/auth, service:security, service:util, service:
 
@@ -81,14 +80,13 @@ OpenMetadata가 발급하는 JWT를 만들고 공개 키를 제공한다. JWTTok
 - 이어진 모듈: service:jdbi3, schema:entity/data, schema:type, service:util
 
 ## service:security/policyevaluator
-정책 기반 권한 평가. PolicyEvaluator, CompiledRule, RuleEvaluator(SpEL 조건), SubjectContext, SubjectCache, TeamHierarchyResolver, ResourceContext와 권한 디버그 서비스를 담고 있다.
-- 파일 27개
+정책 평가 엔진. PolicyEvaluator, CompiledRule, RuleEvaluator의 SpEL 조건(isOwner, matchAnyTag 등), SubjectContext, SubjectCache, 팀 계층 해석, 권한 디버그 서비스, 리소스 컨텍스트를 둔다.
+- 파일 29개
 - 이어진 모듈: service:jdbi3, schema:type, openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools, service:resources/ontology
 
 ## service:security/saml
-SAML 로그인용 서블릿 모음. SamlLoginServlet, SamlAssertionConsumerServlet, SamlLogoutServlet, SamlMetadataServlet 이 IdP 와 연동하고 SamlSettingsHolder 가 설정을 보관한다.
-- 파일 8개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(SamlSettingsHolder.java); 이름은 그대로
+SAML 로그인 서블릿. SamlLoginServlet, SamlAssertionConsumerServlet, SamlLogoutServlet, SamlMetadataServlet, SamlSettingsHolder, 토큰 갱신, TestLoginSamlHandler를 제공한다.
+- 파일 9개
 - 이어진 모듈: service:security, service:, service:security/auth, schema:configuration
 
 ## service:security/session
@@ -97,6 +95,6 @@ SAML 로그인용 서블릿 모음. SamlLoginServlet, SamlAssertionConsumerServl
 - 이어진 모듈: service:security/auth, service:security, service:socket, service:jdbi3
 
 ## service:util
-서버 공용 유틸리티 모음. EntityUtil, FullyQualifiedName, EntityETag, DescriptionSanitizer, AsyncService, 고아 관계 정리, CSV 가져오기·내보내기 메시지, 외부 URL 정책 등이 있다.
-- 이 영역의 파일 10개 (폴더 전체 90개): AuthenticationMechanismBuilder.java, AzureTokenProvider.java, LdapUtil.java, OAuth2TokenManager.java, OutboundUrlBlockedException.java, OutboundUrlPolicy.java, OutboundUrlPolicyFilter.java, PasswordUtil.java, TokenUtil.java, URLValidator.java
-- 이어진 모듈: schema:auth, service:security/auth, schema:configuration/ldapTrustStoreConfig, service:jdbi3
+서버 공용 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, AsyncService, ChildFieldResolver, 정리 작업(EntityRelationshipCleanup), CSV·삭제·이동 메시지, URL 검증과 설명 새니타이저를 둔다.
+- 이 영역의 파일 10개 (폴더 전체 92개): AuthenticationMechanismBuilder.java, AzureTokenProvider.java, LdapUtil.java, OAuth2TokenManager.java, OutboundUrlBlockedException.java, OutboundUrlPolicy.java, OutboundUrlPolicyFilter.java, PasswordUtil.java, TokenUtil.java, URLValidator.java
+- 이어진 모듈: schema:auth, service:security/auth, schema:configuration/ldapTrustStoreConfig, service:alerting/channel/webhook

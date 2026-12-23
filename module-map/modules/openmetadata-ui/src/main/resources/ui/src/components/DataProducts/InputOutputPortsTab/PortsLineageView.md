@@ -12,7 +12,7 @@
 
 ## PortsLineageView.component.tsx
 - 이 파일을 씀 (2): ui:components/DataProducts/InputOutputPortsTab/ InputOutputPortsTab.component.tsx; ui:components/DataProducts/InputOutputPortsTab/PortsLineageView/ index.ts
-- 이 파일이 씀 (10): ui-core:components/base/buttons/ button.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui-core:components/foundations/ typography.tsx; ui:components/DataProducts/InputOutputPortsTab/PortsLineageView/ DataProductNode.component.tsx, PortNode.component.tsx, PortsLineageView.types.ts; ui:components/SearchedData/ SearchedData.interface.ts; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolder.tsx; ui:enums/ common.enum.ts; ui:utils/ EntityNameUtils.ts
+- 이 파일이 씀 (12): ui-core:components/base/buttons/ button.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Maximize01.tsx, Minimize01.tsx; ui:components/DataProducts/InputOutputPortsTab/PortsLineageView/ DataProductNode.component.tsx, PortNode.component.tsx, PortsLineageView.types.ts; ui:components/SearchedData/ SearchedData.interface.ts; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolder.tsx; ui:enums/ common.enum.ts; ui:utils/ EntityNameUtils.ts
 
 ## PortsLineageView.types.ts
 - 이 파일을 씀 (4): ui:components/DataProducts/InputOutputPortsTab/PortsLineageView/ DataProductNode.component.tsx, PortNode.component.tsx, PortsLineageView.component.tsx, index.ts

@@ -8,12 +8,12 @@
 - 쓰는 스키마 (1): schema:api/lineage/ lineageScene.json
 
 ## edgeMutations.ts
-- 이 파일을 씀 (1): ui:components/Lineage/LineageMap/ LineageMap.component.tsx
-- 이 파일이 씀 (1): ui:hooks/ useLineageStore.ts
+- 이 파일을 씀 (2): ui:components/Lineage/EntityLineageCanvas/ EntityLineageCanvas.tsx; ui:components/Lineage/LineageMap/ LineageMap.component.tsx
+- 이 파일이 씀 (5): ui:components/Lineage/LineageMap/ LineageMapEdit.utils.ts; ui:hooks/ useLineageStore.ts; ui:interface/ lineage.interface.ts; ui:rest/ lineageAPI.ts; ui:utils/ EntityLineagePureUtils.ts
 
 ## exportHandler.ts
 - 이 파일이 씀 (3): ui:hooks/ useLineageStore.ts; ui:interface/entity/ csv.interface.ts; ui:rest/ lineageAPI.ts
 
 ## nodeMutations.ts
-- 이 파일을 씀 (1): ui:components/Lineage/LineageMap/ LineageMap.component.tsx
+- 이 파일을 씀 (2): ui:components/Lineage/EntityLineageCanvas/ EntityLineageCanvas.tsx; ui:components/Lineage/LineageMap/ LineageMap.component.tsx
 - 이 파일이 씀 (1): ui:hooks/ useLineageStore.ts

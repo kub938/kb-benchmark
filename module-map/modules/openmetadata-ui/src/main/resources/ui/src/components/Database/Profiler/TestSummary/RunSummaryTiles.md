@@ -4,7 +4,7 @@
 
 ## RunSummaryTiles.tsx
 - 이 파일을 씀 (1): ui:components/Database/Profiler/TestSummary/ TestSummary.tsx
-- 이 파일이 씀 (4): ui-core:components/base/box/ box.tsx; ui-core:components/foundations/ typography.tsx; ui:components/Database/Profiler/TestSummary/RunSummaryTiles/ RunSummaryTiles.utils.ts; ui:utils/ NumberUtils.ts
+- 이 파일이 씀 (5): ui-core:components/base/box/ box.tsx; ui-core:components/foundations/ typography.tsx; ui:components/Database/Profiler/TestSummary/ TestSummary.constants.ts; ui:components/Database/Profiler/TestSummary/RunSummaryTiles/ RunSummaryTiles.utils.ts; ui:utils/ NumberUtils.ts
 - 쓰는 스키마 (1): schema:tests/ testCase.json
 
 ## RunSummaryTiles.utils.ts

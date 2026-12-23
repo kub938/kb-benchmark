@@ -6,5 +6,5 @@ SPI 방식 리소스 경로 해석. ResourcePathResolver의 getResourcePath가 R
 - 이 파일을 씀 (3): service:util/resourcepath/ ResourcePathResolver.java; service:util/resourcepath/providers/ EmailEnvelopeResourcePathProvider.java, NotificationTemplateResourcePathProvider.java
 
 ## ResourcePathResolver.java
-- 이 파일을 씀 (3): service:jdbi3/ NotificationTemplateRepository.java; service:notifications/channels/email/ EmailHtmlRenderer.java; service:seeding/ SeedDataGate.java
+- 이 파일을 씀 (3): service:alerting/channel/email/ EmailHtmlRenderer.java; service:jdbi3/ NotificationTemplateRepository.java; service:seeding/ SeedDataGate.java
 - 이 파일이 씀 (1): service:util/resourcepath/ ResourcePathProvider.java

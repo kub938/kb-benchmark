@@ -1,6 +1,6 @@
 # openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/wrappers
 
-SDK 엔티티 수정용 래퍼. FluentTable, FluentPipeline 등이 withDescription, addTag, withOwners 를 이어 호출하고 save 로 변경을 저장한다.
+SDK의 Fluent 래퍼. FluentTable, FluentPipeline 등이 withDescription, addTag, withOwners 같은 체이닝 호출로 엔티티를 수정하고 save 로 저장한다.
 
 ## FluentChart.java
 - 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
@@ -64,23 +64,12 @@ SDK 엔티티 수정용 래퍼. FluentTable, FluentPipeline 등이 withDescripti
 
 ## FluentTable.java
 - 이 파일이 씀 (4): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/ Tables.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/builders/ ColumnBuilder.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/dataassets/ TableService.java
+- 이 파일을 씀 (2): openmetadata-sdk/src/main/java/org/openmetadata/sdk/examples/ PureFluentAPIExample.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/ Tables.java
 - 쓰는 스키마 (4): schema:entity/data/ table.json; schema:tests/ customMetric.json; schema:type/ entityReference.json, tagLabel.json
-
-## FluentTag.java
-- 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
-- 쓰는 스키마 (2): schema:entity/classification/ tag.json; schema:type/ tagLabel.json
-
-## FluentTeam.java
-- 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
-- 쓰는 스키마 (2): schema:entity/teams/ team.json; schema:type/ tagLabel.json
 
 ## FluentTestCase.java
 - 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
 - 쓰는 스키마 (2): schema:tests/ testCase.json; schema:type/ tagLabel.json
-
-## FluentTestSuite.java
-- 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
-- 쓰는 스키마 (2): schema:tests/ testSuite.json; schema:type/ tagLabel.json
 
 ## FluentTopic.java
 - 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java

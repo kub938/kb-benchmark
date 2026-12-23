@@ -14,7 +14,7 @@ RDF 색인 앱. RdfIndexApp 이 엔티티를 RDF 저장소에 전체 재색인�
 
 ## RdfIndexApp.java
 - 이 파일을 씀 (1): service:apps/bundles/rdf/ RdfIndexRunRecovery.java
-- 이 파일이 씀 (24): service:/ Entity.java; service:apps/ AbstractNativeApplication.java; service:apps/bundles/rdf/ RdfAutoTune.java, RdfBatchProcessor.java, RdfIndexingRunContext.java, RdfReindexAdmissionGuard.java, RdfReindexRunLock.java, RdfReindexer.java; service:apps/bundles/rdf/sink/ RdfBulkSink.java; service:apps/bundles/searchIndex/distributed/ ServerIdentityResolver.java; service:apps/scheduler/ AppScheduler.java, OmAppJobListener.java; service:exception/ AppException.java; service:jdbi3/ CollectionDAO.java, EntityRepository.java; service:monitoring/ OntologyMetrics.java; service:rdf/ RdfBackgroundScheduler.java, RdfExcludedEntities.java, RdfProjectionHealth.java, RdfRepository.java; service:rdf/rebuild/ RdfDatasetManager.java; service:search/ SearchRepository.java; service:socket/ WebSocketManager.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (25): service:/ Entity.java; service:apps/ AbstractNativeApplication.java; service:apps/bundles/rdf/ RdfAutoTune.java, RdfBatchProcessor.java, RdfIndexingRunContext.java, RdfReindexAdmissionGuard.java, RdfReindexRunLock.java, RdfReindexer.java; service:apps/bundles/rdf/sink/ RdfBulkSink.java; service:apps/bundles/searchIndex/distributed/ ServerIdentityResolver.java; service:apps/scheduler/ AppScheduler.java, OmAppJobListener.java; service:exception/ AppException.java; service:jdbi3/ CollectionDAO.java, EntityRepository.java; service:monitoring/ OntologyMetrics.java; service:rdf/ RdfBackgroundScheduler.java, RdfExcludedEntities.java, RdfProjectionHealth.java, RdfRepository.java, RdfUpdater.java; service:rdf/rebuild/ RdfDatasetManager.java; service:search/ SearchRepository.java; service:socket/ WebSocketManager.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (4): schema:entity/applications/ app.json, appRunRecord.json; schema:system/ eventPublisherJob.json, indexingError.json
 
 ## RdfIndexRunRecovery.java
@@ -27,7 +27,7 @@ RDF 색인 앱. RdfIndexApp 이 엔티티를 RDF 저장소에 전체 재색인�
 - 쓰는 스키마 (1): schema:system/ eventPublisherJob.json
 
 ## RdfInferenceApp.java
-- 이 파일이 씀 (9): service:apps/ AbstractNativeApplication.java; service:apps/scheduler/ OmAppJobListener.java; service:jdbi3/ CollectionDAO.java; service:rdf/ RdfRepository.java; service:rdf/inference/ InferenceMaterializer.java, InferenceRuleRepository.java, InferenceRuleService.java; service:search/ SearchRepository.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (9): service:apps/ AbstractNativeApplication.java; service:apps/scheduler/ OmAppJobListener.java; service:jdbi3/ CollectionDAO.java; service:rdf/ RdfRepository.java; service:rdf/inference/ InferenceRuleService.java, InferenceRunInProgressException.java, InferenceRunSupersededException.java; service:search/ SearchRepository.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (6): schema:api/configuration/rdf/ inferenceMaterializationResult.json; schema:entity/applications/ app.json, appRunRecord.json; schema:entity/applications/configuration/internal/ rdfInferenceAppConfig.json; schema:system/ eventPublisherJob.json, indexingError.json
 
 ## RdfReindexAdmissionGuard.java
@@ -36,7 +36,7 @@ RDF 색인 앱. RdfIndexApp 이 엔티티를 RDF 저장소에 전체 재색인�
 - 쓰는 스키마 (2): schema:entity/applications/ app.json, appRunRecord.json
 
 ## RdfReindexRunLock.java
-- 이 파일을 씀 (2): service:apps/bundles/rdf/ RdfIndexApp.java, RdfIndexRunRecovery.java
+- 이 파일을 씀 (3): service:apps/bundles/rdf/ RdfIndexApp.java, RdfIndexRunRecovery.java; service:rdf/inference/ InferenceRunLock.java
 - 이 파일이 씀 (1): service:jdbi3/ RdfInfraDAOs.java
 
 ## RdfReindexer.java

@@ -4,7 +4,7 @@
 
 ## EntityDetailPage.tsx
 - 이 파일을 씀 (1): ui:components/discovery/entity/ entity.module.tsx
-- 이 파일이 씀 (3): ui:constants/ constants.ts; ui:enums/ entity.enum.ts; ui:utils/ EntityUtilClassBase.ts
+- 이 파일이 씀 (4): ui:components/AppRouter/ withSuggestions.tsx; ui:constants/ constants.ts; ui:enums/ entity.enum.ts; ui:utils/ EntityUtilClassBase.ts
 
 ## entity.constants.ts
 - 이 파일을 씀 (1): ui:components/discovery/entity/ entity.module.tsx

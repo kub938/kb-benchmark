@@ -5,6 +5,6 @@ Bundled ontology packs: their content, the importer that plans them and the job 
 경로 앞의 service:, ui:, ui-core:, schema: 는 줄인 표시다. 고를 때 이대로 적으면 된다.
 
 ## service:ontology
-온톨로지 서비스 로직. 변경 세트 적용, 일괄 작성(CSV), 편집 잠금, 삭제 영향 분석(OntologyImpactService), 팩과 패턴, 구조 비교·병합, AI 제안, 관계 유형 검증을 처리한다.
-- 이 영역의 파일 2개 (폴더 전체 72개): OntologyPackInstallationService.java, OntologyPackInstaller.java
+온톨로지 편집과 AI 제안 서비스. OntologyChangeApplicationService 변경 적용, 대량 CSV 계획·작업(OntologyBulk*), 편집 락, AI 관계·매핑 제안, 팩과 패턴 설치, 관계 타입 검증을 맡는다.
+- 이 영역의 파일 2개 (폴더 전체 79개): OntologyPackInstallationService.java, OntologyPackInstaller.java
 - 이어진 모듈: schema:type, schema:api/data, common/src/main/java/org/openmetadata/common/utils, service:

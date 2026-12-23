@@ -4,7 +4,7 @@
 
 ## ProfilerStateWrapper.component.tsx
 - 이 파일을 씀 (3): ui:components/Database/Profiler/TableProfiler/ SingleColumnProfile.tsx; ui:components/Database/Profiler/TableProfiler/CustomMetricGraphs/ CustomMetricGraphs.component.tsx; ui:components/Database/Profiler/TableProfiler/TableProfilerChart/ TableProfilerChart.tsx
-- 이 파일이 씀 (3): ui-core:components/base/skeleton/ skeleton.tsx; ui:components/Database/Profiler/ProfilerLatestValue/ ProfilerLatestValue.tsx; ui:components/Database/Profiler/ProfilerStateWrapper/ ProfilerStateWrapper.interface.ts
+- 이 파일이 씀 (5): ui-core:components/base/box/ box.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/skeleton/ skeleton.tsx; ui:components/Database/Profiler/ProfilerLatestValue/ ProfilerLatestValue.tsx; ui:components/Database/Profiler/ProfilerStateWrapper/ ProfilerStateWrapper.interface.ts
 
 ## ProfilerStateWrapper.interface.ts
 - 이 파일을 씀 (1): ui:components/Database/Profiler/ProfilerStateWrapper/ ProfilerStateWrapper.component.tsx

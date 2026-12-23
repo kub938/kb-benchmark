@@ -15,11 +15,11 @@
 
 ## FilterConditionChip.tsx
 - 이 파일을 씀 (1): ui:components/Settings/Services/ServiceConfig/ FilterSectionCard.tsx
-- 이 파일이 씀 (3): ui-core:components/base/buttons/ button.tsx; ui:components/Settings/Services/ServiceConfig/ FiltersConfigForm.types.ts, FiltersConfigForm.utils.ts
+- 이 파일이 씀 (4): ui-core:components/base/buttons/ button.tsx; ui-core:icons/ XClose.tsx; ui:components/Settings/Services/ServiceConfig/ FiltersConfigForm.types.ts, FiltersConfigForm.utils.ts
 
 ## FilterConditionComposer.tsx
 - 이 파일을 씀 (1): ui:components/Settings/Services/ServiceConfig/ FilterSectionCard.tsx
-- 이 파일이 씀 (5): ui-core:/ index.ts; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/input/ input.tsx; ui:components/Settings/Services/ServiceConfig/ FiltersConfigForm.constants.ts, FiltersConfigForm.types.ts
+- 이 파일이 씀 (6): ui-core:/ index.ts; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/input/ input.tsx; ui-core:icons/ Plus.tsx; ui:components/Settings/Services/ServiceConfig/ FiltersConfigForm.constants.ts, FiltersConfigForm.types.ts
 
 ## FilterPatternField.tsx
 - 이 파일을 씀 (2): ui:components/Settings/Services/Ingestion/IngestionWorkflowForm/ IngestionWorkflowForm.tsx; ui:components/Settings/Services/ServiceConfig/ FiltersConfigForm.tsx
@@ -27,11 +27,11 @@
 
 ## FilterSectionCard.tsx
 - 이 파일을 씀 (1): ui:components/Settings/Services/ServiceConfig/ FilterPatternField.tsx
-- 이 파일이 씀 (12): ui-core:components/application/accordion/ accordion.tsx; ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/foundations/ typography.tsx; ui-core:components/foundations/featured-icon/ featured-icon.tsx; ui:components/Settings/Services/ServiceConfig/ FilterConditionChip.tsx, FilterConditionComposer.tsx, FiltersConfigForm.constants.ts, FiltersConfigForm.types.ts, FiltersConfigForm.utils.ts; ui:components/common/Form/JSONSchema/JSONSchemaTemplate/ BooleanFieldTemplate.tsx
+- 이 파일이 씀 (14): ui-core:components/application/accordion/ accordion.tsx; ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/foundations/ typography.tsx; ui-core:components/foundations/featured-icon/ featured-icon.tsx; ui-core:icons/ ChevronRight.tsx, Eye.tsx; ui:components/Settings/Services/ServiceConfig/ FilterConditionChip.tsx, FilterConditionComposer.tsx, FiltersConfigForm.constants.ts, FiltersConfigForm.types.ts, FiltersConfigForm.utils.ts; ui:components/common/Form/JSONSchema/JSONSchemaTemplate/ BooleanFieldTemplate.tsx
 
 ## FiltersConfigForm.constants.ts
 - 이 파일을 씀 (5): ui:components/Settings/Services/ServiceConfig/ FilterConditionComposer.tsx, FilterPatternField.tsx, FilterSectionCard.tsx, FiltersConfigForm.tsx, FiltersConfigForm.utils.ts
-- 이 파일이 씀 (2): ui:components/Settings/Services/ServiceConfig/ FiltersConfigForm.types.ts; ui:enums/ ServiceConnection.enum.ts
+- 이 파일이 씀 (8): ui-core:icons/ Code01.tsx, Database01.tsx, FileCode01.tsx, FolderCode.tsx, LayersThree01.tsx, Table.tsx; ui:components/Settings/Services/ServiceConfig/ FiltersConfigForm.types.ts; ui:enums/ ServiceConnection.enum.ts
 
 ## FiltersConfigForm.interface.ts
 - 이 파일을 씀 (4): ui:components/Settings/Services/ServiceConfig/ FiltersConfigForm.tsx; ui:pages/AddServicePage/ AddServicePage.component.tsx; ui:pages/EditConnectionFormPage/ EditConnectionFormPage.component.tsx; ui:pages/EmbeddedAddServicePage/ EmbeddedAddServicePage.component.tsx
@@ -39,11 +39,11 @@
 
 ## FiltersConfigForm.tsx
 - 이 파일을 씀 (3): ui:pages/AddServicePage/ AddServicePage.component.tsx; ui:pages/EditConnectionFormPage/ EditConnectionFormPage.component.tsx; ui:pages/EmbeddedAddServicePage/ EmbeddedAddServicePage.component.tsx
-- 이 파일이 씀 (11): ui-core:components/base/buttons/ button.tsx; ui:components/Settings/Services/ServiceConfig/ FilterPatternField.tsx, FiltersConfigForm.constants.ts, FiltersConfigForm.interface.ts, FiltersConfigForm.types.ts, FiltersConfigForm.utils.ts; ui:components/common/InlineAlert/ InlineAlert.tsx; ui:hooks/ useApplicationStore.ts; ui:interface/ service.interface.ts; ui:utils/ JSONSchemaFormUtils.ts, ServiceConnectionUtils.ts
+- 이 파일이 씀 (12): ui-core:components/base/buttons/ button.tsx; ui-core:icons/ CheckCircle.tsx; ui:components/Settings/Services/ServiceConfig/ FilterPatternField.tsx, FiltersConfigForm.constants.ts, FiltersConfigForm.interface.ts, FiltersConfigForm.types.ts, FiltersConfigForm.utils.ts; ui:components/common/InlineAlert/ InlineAlert.tsx; ui:hooks/ useApplicationStore.ts; ui:interface/ service.interface.ts; ui:utils/ JSONSchemaFormUtils.ts, ServiceConnectionUtils.ts
 
 ## FiltersConfigForm.types.ts
 - 이 파일을 씀 (7): ui:components/Settings/Services/ServiceConfig/ FilterConditionChip.tsx, FilterConditionComposer.tsx, FilterPatternField.tsx, FilterSectionCard.tsx, FiltersConfigForm.constants.ts, FiltersConfigForm.tsx, FiltersConfigForm.utils.ts
 
 ## FiltersConfigForm.utils.ts
 - 이 파일을 씀 (4): ui:components/Settings/Services/ServiceConfig/ FilterConditionChip.tsx, FilterPatternField.tsx, FilterSectionCard.tsx, FiltersConfigForm.tsx
-- 이 파일이 씀 (6): ui:components/Settings/Services/ServiceConfig/ FiltersConfigForm.constants.ts, FiltersConfigForm.types.ts; ui:constants/ ServiceConnection.constants.ts; ui:enums/ ServiceConnection.enum.ts; ui:interface/ service.interface.ts; ui:utils/ ServiceConnectionUtils.ts
+- 이 파일이 씀 (7): ui-core:icons/ Table.tsx; ui:components/Settings/Services/ServiceConfig/ FiltersConfigForm.constants.ts, FiltersConfigForm.types.ts; ui:constants/ ServiceConnection.constants.ts; ui:enums/ ServiceConnection.enum.ts; ui:interface/ service.interface.ts; ui:utils/ ServiceConnectionUtils.ts

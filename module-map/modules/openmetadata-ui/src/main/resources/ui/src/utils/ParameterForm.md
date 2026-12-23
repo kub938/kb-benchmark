@@ -7,6 +7,6 @@
 - 쓰는 스키마 (1): schema:tests/ testDefinition.json
 
 ## ParameterFormUtils.ts
-- 이 파일을 씀 (2): ui:components/DataQuality/AddDataQualityTest/components/ ParameterFields.tsx, ParameterForm.tsx
+- 이 파일을 씀 (1): ui:components/DataQuality/AddDataQualityTest/components/ ParameterFields.tsx
 - 이 파일이 씀 (1): ui:utils/i18next/ LocalUtil.tsx
 - 쓰는 스키마 (1): schema:tests/ testDefinition.json

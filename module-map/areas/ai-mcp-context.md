@@ -7,7 +7,7 @@ AI agents and governance, the MCP server, context memory, prompts, LLM clients.
 ## openmetadata-mcp/src/main/java/org/openmetadata/mcp
 MCP 서버의 진입점 McpServer. 도구와 프롬프트를 등록하고 stateless 전송을 붙이며, OAuthWellKnownFilter 와 McpUtils 가 well-known 경로와 정의 JSON 로딩을 처리한다.
 - 파일 4개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AuthEnrichedMcpContextExtractor.java, McpServer.java); 새 이름: rdfEnabled
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AuthEnrichedMcpContextExtractor.java, McpServer.java); 새 이름: rdfEnabled, runInCleanRequestContext, getBaseUrlFromConfig, getAllowedOriginsFromConfig
 - 이어진 모듈: service:security, openmetadata-mcp/src/main/java/org/openmetadata/mcp/server/transport, service:security/auth, openmetadata-mcp/src/main/java/org/openmetadata/mcp/prompts
 
 ## openmetadata-mcp/src/main/java/org/openmetadata/mcp/auth
@@ -80,25 +80,25 @@ MCP HTTP 전송 계층. HttpServletStatelessServerTransport 가 JSON-RPC 요청�
 - 이어진 모듈: openmetadata-mcp/src/main/java/org/openmetadata/mcp/auth, openmetadata-mcp/src/main/java/org/openmetadata/mcp/server/auth/handlers, openmetadata-mcp/src/main/java/org/openmetadata/mcp, openmetadata-mcp/src/main/java/org/openmetadata/mcp/auth/exception
 
 ## openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools
-MCP 서버가 노출하는 도구 모음. SearchMetadataTool, GetEntityTool, CreateEntityTool, PatchEntityTool, GetLineageTool, SparqlQueryTool 등 엔티티 검색·조회·생성·수정과 지식 그래프 도구를 구현한다.
-- 파일 35개
-- 이어진 모듈: service:security, openmetadata-mcp/src/main/java/org/openmetadata/mcp/util, schema:type, service:security/policyevaluator
+MCP 서버가 노출하는 도구 모음. SearchMetadataTool, GetEntityTool, CreateEntityTool, PatchEntityTool, GetLineageTool, SparqlQueryTool 등이 엔티티 검색·조회·생성·수정과 리니지, RDF 질의를 처리한다.
+- 파일 42개
+- 이어진 모듈: service:security, schema:type, openmetadata-mcp/src/main/java/org/openmetadata/mcp/util, service:security/policyevaluator
 
 ## openmetadata-mcp/src/main/java/org/openmetadata/mcp/usage
 MCP 도구 호출을 한 건씩 DB 에 기록하는 McpUsageRecorder. record 가 실패해도 도구 실행에는 영향을 주지 않는다.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(McpUsageRecorder.java); 이름은 그대로
 - 이어진 모듈: service:apps, schema:entity/applications, openmetadata-mcp/src/main/java/org/openmetadata/mcp, service:
 
 ## openmetadata-mcp/src/main/java/org/openmetadata/mcp/util
 MCP 도구 공용 유틸. McpParams 인자 변환, McpResponseTrim 과 ResponseBudget 응답 크기 제한, PageCursor 커서 인코딩, VectorPagingContract 벡터 검색 페이징.
 - 파일 5개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(McpParams.java, McpResponseTrim.java); 새 이름: getString, getStringList, slimRef, inheritedSuffix, unquoteSegment, slimRefs, slimTag, slimCertification, expirySuffix, expiryOf, summarizeFailure, firstLine 외 1개
-- 이어진 모듈: openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, service:search/vector/utils
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(McpParams.java, McpResponseTrim.java, ResponseBudget.java, VectorPagingContract.java); 새 이름: getString, getStringList, maxResponseChars, slimRef, inheritedSuffix, unquoteSegment, slimRefs, slimTag, slimCertification, expirySuffix, expiryOf, summarizeFailure 외 3개
+- 이어진 모듈: openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, service:search/vector/utils, service:security/auth
 
 ## service:aicontext
-AI 컨텍스트 플랫폼. AIContextBuilder 와 AIContextFinder 가 자산 컨텍스트를 조립하고 검색하며, Persona 컨텍스트를 빌드·캐시하고 마크다운으로 렌더링한다.
-- 파일 12개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 5개 바뀜(AIContextBuilder.java, AIContextMarkdown.java, PersonaContextAccess.java, PersonaContextBuilder.java, PersonaContextMarkdown.java); 새 이름: upstreamDataQuality, stampStaleness, isFailing, isActivePill, resolveSampleData, boundedSampleData, appendCoverageVerdict, appendSampleData, appendSampleRow, sampleCell, staleCue, isAdminOrBot 외 9개
+AI 컨텍스트 생성. AIContextBuilder 가 자산의 용어집·문서 지식을 모으고, AIContextMarkdown 이 마크다운으로, PersonaContextBuilder, PersonaContextCache 가 페르소나 컨텍스트를 만든다.
+- 파일 16개
 - 이어진 모듈: schema:type, schema:entity/data, service:jdbi3, openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools
 
 ## service:clients/llm
@@ -107,37 +107,46 @@ openmetadata.yaml 에서 읽은 LLM 설정을 보관하는 LlmConfigHolder. 다�
 - 이어진 모듈: service:, service:context/center, service:jdbi3, service:search
 
 ## service:context/center
-Context Center 의 파일·페이지 처리. 텍스트를 추출하고 LLM 으로 지식 필(ContextMemory)을 만들며 ContextMemoryReconciler 가 중복과 변경을 정리한다.
+Context Center 의 지식 추출. ContextFileProcessingService, ContextProcessingEngine 이 업로드 파일과 문서에서 텍스트를 뽑고 ContextMemoryExtractor 가 LLM 으로 지식 단위를 만든다.
 - 파일 16개
-- 이어진 모듈: service:jdbi3, schema:entity/context, schema:entity/data, service:
+- 이어진 모듈: service:jdbi3, schema:entity/context, service:, schema:entity/data
 
 ## service:context/entity
 AI 채팅 프롬프트에 붙일 컨텍스트 엔티티 처리. ContextEntityPromptService 가 파일과 페이지 본문에서 관련 부분을 골라 토큰 한도에 맞춰 조립한다.
 - 파일 6개
 - 이어진 모듈: schema:type, service:jdbi3, schema:entity/data, common/src/main/java/org/openmetadata/common/utils
 
+## service:context/outcome
+메모리 결과 집계 기록. MemoryOutcomeWriter 가 재계산한 결과 카운터를 메모리에 쓰고 다시 색인한다.
+- 파일 1개
+- 이어진 모듈: schema:type, service:, service:jdbi3, service:resources/context
+
+## service:context/review
+메모리 충돌 검토. MemoryConflictReviewTasks 가 분쟁 중인 Draft 메모리의 검토 태스크를 관리하고 MemoryConflictResolution, MemoryConflictDecision 이 결정을 반영하며 MemoryEvidenceHolds 가 근거 쿼리 폐기 시 보류한다.
+- 파일 6개
+- 이어진 모듈: schema:type, schema:entity/context, service:jdbi3, service:exception
+
 ## service:jdbi3
-JDBI 기반 저장소 계층. EntityRepository 를 상속한 엔티티별 Repository 와 CollectionDAO 및 도메인별 DAO 가 DB 저장, 관계, 필드 채우기를 맡는다.
-- 이 영역의 파일 15개 (폴더 전체 175개): AIApplicationRepository.java, AIAssetStatusSync.java, AIFrameworkControlRepository.java, AIGovernanceFrameworkRepository.java, AIGovernancePolicyRepository.java, AgentExecutionRepository.java, AiGovernanceDAOs.java, AuditReportRepository.java, ContextMemoryRepository.java, LLMModelRepository.java, LLMServiceRepository.java, McpExecutionRepository.java, McpServerRepository.java, McpServiceRepository.java, PromptTemplateRepository.java
-- 이어진 모듈: service:resources/ai, schema:type, schema:entity/ai, service:
+JDBI3 저장소와 DAO 계층. EntityRepository 를 기반으로 TableRepository, GlossaryRepository, ClassificationRepository 같은 엔티티별 저장소와 CollectionDAO, ListFilter 가 DB 조회·저장을 맡는다.
+- 이 영역의 파일 16개 (폴더 전체 187개): AIApplicationRepository.java, AIAssetStatusSync.java, AIFrameworkControlRepository.java, AIGovernanceFrameworkRepository.java, AIGovernancePolicyRepository.java, AgentExecutionRepository.java, AiGovernanceDAOs.java, AuditReportRepository.java, ContextMemoryLifecycle.java, ContextMemoryRepository.java, LLMModelRepository.java, LLMServiceRepository.java, McpExecutionRepository.java, McpServerRepository.java, McpServiceRepository.java, PromptTemplateRepository.java
+- 이어진 모듈: service:resources/ai, schema:type, service:, schema:entity/ai
 
 ## service:llm
 Anthropic, OpenAI, Bedrock, Google Gemini 에 대한 LLM 채팅 완성 클라이언트. LLMCompletionClient 의 동시 호출 제한과 LLMClientHolder 의 공유 인스턴스, 설정별 LLMCompletionClientFactory 를 포함한다.
 - 파일 11개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(LLMClientHolder.java); 새 이름: isMemoryExtractionEnabled
-- 이어진 모듈: schema:configuration, service:context/center, service:, service:jdbi3
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(LLMClientHolder.java, LLMCompletionClient.java); 새 이름: isMemoryExtractionEnabled, isOntologyMemoryDerivationEnabled
+- 이어진 모듈: schema:configuration, service:context/center, service:ontology, service:
 
 ## service:resources/ai
 AI 거버넌스 REST API. AIApplication·LLMModel·McpServer·PromptTemplate 리소스와 프레임워크 커버리지, 정책 평가(PolicyEvaluator), 감사 팩 생성(AuditPackGenerator)을 맡는다.
 - 파일 32개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 6개 바뀜(AIApplicationResource.java, AIGovernancePolicyResource.java, FrameworkSeedLoader.java, LLMModelResource.java, McpServerResource.java, PromptTemplateResource.java); 새 이름: createOrReuse
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 15개 바뀜(AIApplicationResource.java, AIGovernanceFrameworkResource.java, AIGovernancePolicyResource.java, AIGovernanceWorkflowService.java, AuditPackGenerator.java, AuditReportResource.java 외 9개); 새 이름: authorizeFork, createOrReuse
 - 이어진 모듈: service:jdbi3, schema:entity/ai, schema:type, schema:api/ai
 
 ## service:resources/context
-컨텍스트 메모리 REST API. ContextMemoryResource 가 메모리 목록과 검색 기반 조회를 처리하고, ContextMemoryVisibility 가 소유자·공유 대상 기준으로 공개 범위를 검사한다.
-- 파일 3개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(ContextMemoryMapper.java, ContextMemoryResource.java, ContextMemoryVisibility.java); 새 이름: hasVisibilityRules, guardFields, splitFields, callerName, isAdmin
-- 이어진 모듈: schema:type, service:jdbi3, service:security, schema:entity/context
+Context Memory REST API. ContextMemoryResource와 ContextMemoryMapper, 가시성(ContextMemoryVisibility), 앵커 접근 권한, 근거 쿼리 가림 처리, 작성자 쓰기 권한 검사를 맡는다.
+- 파일 6개
+- 이어진 모듈: schema:type, service:jdbi3, service:security, service:security/policyevaluator
 
 ## service:resources/mcp
 McpUsageResource 가 MCP 도구 호출 사용량을 읽기 전용으로 제공한다. 요약, 일별 이력, 도구별·사용자별 집계와 내 사용량을 조회한다.

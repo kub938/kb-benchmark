@@ -3,16 +3,16 @@
 에이전트용 SPARQL 엔드포인트. AgentSparqlService 가 SELECT 질의만 검증해 서버 RDF 데이터셋에서 실행하고 오류를 안정적인 코드로 변환한다.
 
 ## AgentSparqlAudit.java
-- 이 파일을 씀 (1): service:resources/rdf/ RdfResource.java
+- 이 파일을 씀 (2): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ SparqlQueryTool.java; service:resources/rdf/ RdfResource.java
 - 이 파일이 씀 (4): service:rdf/agent/ AgentSparqlCaller.java, AgentSparqlException.java, AgentSparqlFailures.java, AgentSparqlResult.java
 - 쓰는 스키마 (1): schema:api/rdf/ agentSparqlError.json
 
 ## AgentSparqlCaller.java
-- 이 파일을 씀 (2): service:rdf/agent/ AgentSparqlAudit.java; service:resources/rdf/ RdfResource.java
+- 이 파일을 씀 (3): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ SparqlQueryTool.java; service:rdf/agent/ AgentSparqlAudit.java; service:resources/rdf/ RdfResource.java
 
 ## AgentSparqlException.java
-- 이 파일을 씀 (7): service:rdf/agent/ AgentSparqlAudit.java, AgentSparqlFailures.java, AgentSparqlQueryInspector.java, AgentSparqlQueryValidator.java, AgentSparqlResultMapper.java, AgentSparqlService.java; service:resources/rdf/ AgentSparqlTransport.java
-- 쓰는 스키마 (1): schema:api/rdf/ agentSparqlError.json
+- 이 파일을 씀 (10): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ AgentSparqlToolErrors.java, RdfMcpTool.java, SparqlQueryTool.java; service:rdf/agent/ AgentSparqlAudit.java, AgentSparqlFailures.java, AgentSparqlQueryInspector.java, AgentSparqlQueryValidator.java, AgentSparqlResultMapper.java, AgentSparqlService.java; service:resources/rdf/ AgentSparqlTransport.java
+- 쓰는 스키마 (2): schema:api/rdf/ agentSparqlError.json, rdfStatus.json
 
 ## AgentSparqlFailures.java
 - 이 파일을 씀 (3): service:rdf/agent/ AgentSparqlAudit.java, AgentSparqlService.java; service:resources/rdf/ AgentSparqlTransport.java
@@ -33,7 +33,8 @@
 - 쓰는 스키마 (1): schema:api/rdf/ agentSparqlError.json
 
 ## AgentSparqlResult.java
-- 이 파일을 씀 (3): service:rdf/agent/ AgentSparqlAudit.java, AgentSparqlService.java; service:resources/rdf/ RdfResource.java
+- 이 파일을 씀 (4): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ SparqlQueryTool.java; service:rdf/agent/ AgentSparqlAudit.java, AgentSparqlService.java; service:resources/rdf/ RdfResource.java
+- 쓰는 스키마 (1): schema:api/rdf/ agentSparqlResponse.json
 
 ## AgentSparqlResultMapper.java
 - 이 파일을 씀 (1): service:rdf/agent/ AgentSparqlService.java
@@ -41,6 +42,6 @@
 - 쓰는 스키마 (2): schema:api/rdf/ agentSparqlError.json, agentSparqlResponse.json
 
 ## AgentSparqlService.java
-- 이 파일을 씀 (1): service:resources/rdf/ RdfResource.java
-- 이 파일이 씀 (10): service:rdf/ RdfSparqlService.java, SparqlQueryExecutionGuard.java, SparqlQueryLimits.java; service:rdf/agent/ AgentSparqlException.java, AgentSparqlFailures.java, AgentSparqlQueryPlan.java, AgentSparqlQueryValidator.java, AgentSparqlResult.java, AgentSparqlResultMapper.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일을 씀 (3): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ RdfMcpTool.java, SparqlQueryTool.java; service:resources/rdf/ RdfResource.java
+- 이 파일이 씀 (12): service:rdf/ RdfRepository.java, RdfSparqlService.java, SparqlQueryExecutionGuard.java, SparqlQueryLimits.java; service:rdf/agent/ AgentSparqlException.java, AgentSparqlFailures.java, AgentSparqlQueryPlan.java, AgentSparqlQueryValidator.java, AgentSparqlResult.java, AgentSparqlResultMapper.java; service:rdf/federation/ SparqlFederationGuard.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (3): schema:api/rdf/ agentSparqlError.json, agentSparqlResponse.json, rdfStatus.json

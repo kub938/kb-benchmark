@@ -7,18 +7,18 @@ Helpers with no area of their own. The ITs that name them, their callers' areas 
 ## service:
 서버 핵심 모듈. OpenMetadataApplication 이 서비스를 기동하고, Entity 가 저장소를 등록하며, TypeRegistry 가 사용자 정의 속성 스키마를, ResourceRegistry 가 리소스 권한을 관리한다.
 - 이 영역의 파일 1개 (폴더 전체 10개): FunctionList.java
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(Entity.java, OpenMetadataApplication.java); 없어진 이름: registerDistributedRdfJobParticipant
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(Entity.java, OpenMetadataApplication.java, OpenMetadataApplicationConfig.java, ResourceRegistry.java); 새 이름: inheritedParentTerms, setFieldTags, getEntityTypesWithLifecycleStage, createAssetServlet, getDao, registerSamlServlets, isSamlServletRegistered, reconcileDeploymentSettings, settingsChangeWatcher, initialize, getSwaggerBundleConfiguration, getWebConfiguration 외 9개; 없어진 이름: registerDistributedRdfJobParticipant
 - 이어진 모듈: service:resources/policies, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, schema:type
 
 ## service:util
-서버 공용 유틸리티 모음. EntityUtil, FullyQualifiedName, EntityETag, DescriptionSanitizer, AsyncService, 고아 관계 정리, CSV 가져오기·내보내기 메시지, 외부 URL 정책 등이 있다.
-- 파일 90개
+서버 공용 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, AsyncService, ChildFieldResolver, 정리 작업(EntityRelationshipCleanup), CSV·삭제·이동 메시지, URL 검증과 설명 새니타이저를 둔다.
+- 파일 92개
 - 이어진 모듈: service:jdbi3, schema:type, service:, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
 
 ## service:util/branding
 알림 메시지의 브랜딩 값을 제공하는 모듈. MessageBrandingResolver 가 ServiceLoader 로 MessageBrandingProvider 를 찾고 DefaultMessageBrandingProvider 가 제품 이름과 로고 URL 을 돌려준다.
 - 파일 3개
-- 이어진 모듈: service:apps/bundles/changeEvent/generic, service:formatter/decorators
+- 이어진 모듈: service:alerting/channel, service:alerting/channel/webhook
 
 ## service:util/dbtune
 MySQL·Postgres DB 튜닝 도구. MysqlAutoTuner, PostgresAutoTuner가 테이블별 옵션 ALTER 문을 만들고, 각 Diagnostic이 진단하며 DbTuneReport가 보고서를 출력한다.
@@ -28,18 +28,23 @@ MySQL·Postgres DB 튜닝 도구. MysqlAutoTuner, PostgresAutoTuner가 테이블
 ## service:util/email
 이메일 발송 유틸리티. EmailUtil이 계정 상태, 인증, 비밀번호 재설정, 작업 할당, 변경 이벤트 메일을 보내고 DefaultTemplateProvider가 템플릿을 제공한다.
 - 파일 4개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(EmailUtil.java); 없어진 이름: sendTaskAssignmentNotificationToUser
-- 이어진 모듈: service:jdbi3, schema:email, service:formatter/decorators, service:security/auth
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(EmailUtil.java, TemplateConstants.java); 새 이름: handOverNotificationEmail; 없어진 이름: sendTaskAssignmentNotificationToUser, sendChangeEventMail, getChangeEventTemplate, getTaskAssignmentSubject, isValidEmail
+- 이어진 모듈: schema:email, service:alerting/channel/email, service:jdbi3, service:security/auth
+
+## service:util/http
+사용자가 설정한 URL로 나가는 서버 요청용 HTTP 클라이언트를 만드는 OutboundHttpClients 하나를 가진 모듈이다.
+- 파일 1개
+- 이어진 모듈: service:util, service:alerting/channel/webhook, service:governance/workflows/elements/nodes/automatedTask/sink/providers
 
 ## service:util/incidentSeverityClassifier
 인시던트 심각도 분류기. IncidentSeverityClassifierInterface가 구현체를 만들고 LogisticRegressionIncidentSeverityClassifier가 softmax로 심각도를 예측한다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(LogisticRegressionIncidentSeverityClassifier.java); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(IncidentSeverityClassifierInterface.java, LogisticRegressionIncidentSeverityClassifier.java); 이름은 그대로
 - 이어진 모듈: openmetadata-spec/src/main/java/org/openmetadata/schema, schema:tests, common/src/main/java/org/openmetadata/common/utils, service:
 
 ## service:util/jdbi
-JDBI 설정과 DB 접근 보조. JdbiUtils가 JDBI를 구성하고 Bind* 어노테이션이 FQN, UUID, JSON 파라미터를 바인딩하며 AWS RDS, Azure 인증 제공자와 OMSqlLogger가 있다.
-- 파일 14개
+JDBI 설정과 DB 접근 보조. JdbiUtils 초기화, BindFQN, BindJson, BindUUID 등 바인더, AWS RDS·Azure 데이터베이스 인증 제공자, 느린 쿼리 로거 OMSqlLogger를 둔다.
+- 파일 16개
 - 이어진 모듈: service:jdbi3, service:util, common/src/main/java/org/openmetadata/common/utils, service:
 
 ## service:util/relationshipcleanup
@@ -51,9 +56,9 @@ JDBI 설정과 DB 접근 보조. JdbiUtils가 JDBI를 구성하고 Bind* 어노�
 ## service:util/resourcepath
 SPI 방식 리소스 경로 해석. ResourcePathResolver의 getResourcePath가 ResourcePathProvider 구현체 중 우선순위가 높은 것으로 리소스 경로를 정한다.
 - 파일 2개
-- 이어진 모듈: service:util/resourcepath/providers, service:jdbi3, service:notifications/channels/email, service:seeding
+- 이어진 모듈: service:util/resourcepath/providers, service:alerting/channel/email, service:jdbi3, service:seeding
 
 ## service:util/resourcepath/providers
 이메일 봉투와 알림 템플릿의 기본 리소스 경로 제공자. DefaultEmailEnvelopeResourcePathProvider, DefaultNotificationTemplateResourcePathProvider가 getResourcePath를 구현한다.
 - 파일 4개
-- 이어진 모듈: service:util/resourcepath, service:jdbi3, service:notifications/channels/email, service:seeding
+- 이어진 모듈: service:util/resourcepath, service:alerting/channel/email, service:jdbi3, service:seeding

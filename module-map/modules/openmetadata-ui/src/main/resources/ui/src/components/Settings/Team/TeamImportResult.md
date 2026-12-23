@@ -4,7 +4,7 @@
 
 ## TeamImportResult.component.tsx
 - 이 파일을 씀 (1): ui:pages/TeamsPage/ImportTeamsPage/ ImportTeamsPage.tsx
-- 이 파일이 씀 (5): ui:components/Settings/Team/TeamImportResult/ TeamImportResult.interface.ts; ui:components/common/RichTextEditor/ RichTextEditorPreviewNew.tsx; ui:components/common/Table/ Table.interface.ts, TableV2.tsx; ui:utils/EntityImport/ EntityImportUtils.ts
+- 이 파일이 씀 (7): ui-core:components/base/box/ box.tsx; ui-core:components/foundations/ typography.tsx; ui:components/Settings/Team/TeamImportResult/ TeamImportResult.interface.ts; ui:components/common/RichTextEditor/ RichTextEditorPreviewNew.tsx; ui:components/common/Table/ Table.interface.ts, TableV2.tsx; ui:utils/EntityImport/ EntityImportUtils.ts
 - 쓰는 스키마 (1): schema:type/ csvImportResult.json
 
 ## TeamImportResult.interface.ts

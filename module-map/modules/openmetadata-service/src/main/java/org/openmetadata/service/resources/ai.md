@@ -32,8 +32,8 @@ AI 거버넌스 REST API. AIApplication·LLMModel·McpServer·PromptTemplate 리
 
 ## AIGovernanceFrameworkResource.java
 - 이 파일을 씀 (1): service:jdbi3/ AIGovernanceFrameworkRepository.java
-- 이 파일이 씀 (12): service:/ Entity.java, OpenMetadataApplicationConfig.java; service:jdbi3/ AIGovernanceFrameworkRepository.java, ListFilter.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/ai/ AIGovernanceFrameworkMapper.java, FrameworkSeedLoader.java; service:security/ Authorizer.java; service:seeding/ SeedDataGate.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
-- 쓰는 스키마 (4): schema:api/ai/ createAIGovernanceFramework.json, forkAIGovernanceFrameworkRequest.json; schema:entity/ai/ aiGovernanceFramework.json; schema:type/ include.json
+- 이 파일이 씀 (16): service:/ Entity.java, OpenMetadataApplicationConfig.java; service:jdbi3/ AIGovernanceFrameworkRepository.java, ListFilter.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/ai/ AIGovernanceFrameworkMapper.java, FrameworkSeedLoader.java; service:security/ AuthRequest.java, AuthorizationLogic.java, Authorizer.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java; service:seeding/ SeedDataGate.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
+- 쓰는 스키마 (5): schema:api/ai/ createAIGovernanceFramework.json, forkAIGovernanceFrameworkRequest.json; schema:entity/ai/ aiGovernanceFramework.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:type/ include.json
 
 ## AIGovernancePolicyMapper.java
 - 이 파일을 씀 (1): service:resources/ai/ AIGovernancePolicyResource.java
@@ -51,7 +51,7 @@ AI 거버넌스 REST API. AIApplication·LLMModel·McpServer·PromptTemplate 리
 
 ## AIGovernanceWorkflowService.java
 - 이 파일을 씀 (1): service:resources/ai/ AIGovernanceResource.java
-- 이 파일이 씀 (14): service:/ Entity.java; service:jdbi3/ EntityRepository.java; service:resources/ai/ DashboardRollup.java, GovernanceActivity.java, IntakeChecks.java, PolicyEvaluator.java; service:security/ Authorizer.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java, ResourceContextInterface.java; service:util/ RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/entity/ai/ AIGovernanceRegistration.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (15): service:/ Entity.java; service:jdbi3/ EntityRepository.java; service:resources/ai/ DashboardRollup.java, GovernanceActivity.java, IntakeChecks.java, PolicyEvaluator.java; service:security/ Authorizer.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java, ResourceContextInterface.java; service:util/ EntityFieldUtils.java, RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/entity/ai/ AIGovernanceRegistration.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (12): schema:api/ai/ aiGovernanceActivityResponse.json, aiGovernanceBulkTriageRequest.json, aiGovernanceBulkTriageResponse.json, aiGovernanceDashboardResponse.json, aiGovernanceIntakeChecksResponse.json, aiGovernancePolicyStatusResponse.json, aiGovernancePolicyViolationsResponse.json; schema:entity/ai/ aiApplication.json, llmModel.json, mcpServer.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:type/ status.json
 
 ## AgentExecutionResource.java
@@ -85,8 +85,8 @@ AI 거버넌스 REST API. AIApplication·LLMModel·McpServer·PromptTemplate 리
 
 ## AuditReportResource.java
 - 이 파일을 씀 (1): service:jdbi3/ AuditReportRepository.java
-- 이 파일이 씀 (10): service:/ Entity.java; service:jdbi3/ AuditReportRepository.java, ListFilter.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/ai/ AuditPackGenerator.java, AuditReportMapper.java; service:security/ Authorizer.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
-- 쓰는 스키마 (3): schema:api/ai/ createAuditReport.json; schema:entity/ai/ auditReport.json; schema:type/ include.json
+- 이 파일이 씀 (11): service:/ Entity.java; service:jdbi3/ AuditReportRepository.java, ListFilter.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/ai/ AuditPackGenerator.java, AuditReportMapper.java; service:security/ Authorizer.java; service:security/policyevaluator/ OperationContext.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
+- 쓰는 스키마 (4): schema:api/ai/ createAuditReport.json; schema:entity/ai/ auditReport.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:type/ include.json
 
 ## DashboardRollup.java
 - 이 파일을 씀 (1): service:resources/ai/ AIGovernanceWorkflowService.java
