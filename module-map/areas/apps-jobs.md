@@ -12,7 +12,7 @@ Applications, the app scheduler and marketplace, background jobs.
 ## service:apps/bundles/autoPilot
 AutoPilotApp. 서비스 설치 시 자동 수집용 워크플로를 만들고 삭제하거나 일시중지·재개하는 앱.
 - 파일 1개
-- 이어진 모듈: service:governance/workflows, service:jdbi3, service:exception, schema:type
+- 이어진 모듈: service:jdbi3, service:governance/workflows, service:exception, schema:type
 
 ## service:apps/bundles/cache
 CacheWarmupApp. 대량 SQL과 Redis 파이프라인 쓰기로 엔티티 번들과 관계 캐시를 미리 채우는 앱.
@@ -37,22 +37,22 @@ ActivityStreamPublisher. 변경 이벤트를 activity_stream 테이블에 기록
 ## service:apps/bundles/changeEvent/gchat
 Google Chat 알림. GChatPublisher 가 GChatMessage 카드(Header, Section, Widget)를 만들어 전송한다.
 - 파일 2개
-- 이어진 모듈: service:apps/bundles/changeEvent, service:formatter/decorators, service:notifications/recipients/context, service:
+- 이어진 모듈: service:formatter/decorators, service:apps/bundles/changeEvent, service:notifications/recipients/context, service:
 
 ## service:apps/bundles/changeEvent/generic
 GenericPublisher. 일반 웹훅 대상에 변경 이벤트를 JSON 으로 보내고 OAuth2 토큰을 사용하거나 무효화한다.
 - 파일 1개
-- 이어진 모듈: service:apps/bundles/changeEvent, service:notifications/recipients/context, service:util, service:events/errors
+- 이어진 모듈: service:apps/bundles/changeEvent, service:notifications/recipients/context, service:util, service:util/branding
 
 ## service:apps/bundles/changeEvent/msteams
 Microsoft Teams 알림. MSTeamsPublisher 가 TeamsMessage 어댑티브 카드(ColumnSet, FactSet, Table 등)를 만들어 전송한다.
 - 파일 2개
-- 이어진 모듈: service:apps/bundles/changeEvent, service:formatter/decorators, service:notifications/channels, service:notifications/channels/teams
+- 이어진 모듈: service:formatter/decorators, service:apps/bundles/changeEvent, service:notifications/channels, service:notifications/channels/teams
 
 ## service:apps/bundles/changeEvent/slack
 Slack 알림. SlackEventPublisher 가 SlackMessage 와 SlackAttachment, Field 로 변경 이벤트 메시지를 만들어 전송한다.
 - 파일 4개
-- 이어진 모듈: service:apps/bundles/changeEvent, service:formatter/decorators, service:notifications/channels, service:notifications/channels/slack
+- 이어진 모듈: service:formatter/decorators, service:apps/bundles/changeEvent, service:notifications/channels, service:notifications/channels/slack
 
 ## service:apps/bundles/dataContracts
 DataContractValidationApp. 기존 데이터 계약과 데이터 제품 계약을 주기적으로 검증하고 실패를 통계에 기록한다.
@@ -92,7 +92,7 @@ OpenSearchDataInsightsClient. OpenSearch 에 컴포넌트·인덱스 템플릿�
 ## service:apps/bundles/insights/sinks
 ReportDataSink. 처리된 데이터 인사이트 결과를 리포트 데이터 레코드로 변환해 저장한다.
 - 파일 1개
-- 이어진 모듈: schema:system, service:, service:apps/bundles/insights/workflows/costAnalysis, service:apps/bundles/insights/workflows/webAnalytics
+- 이어진 모듈: service:jdbi3, schema:system, service:, service:apps/bundles/insights/workflows/costAnalysis
 
 ## service:apps/bundles/insights/utils
 TimestampUtils. 하루의 시작·끝 타임스탬프 계산과 날짜 문자열 변환, 일수 더하기·빼기를 제공한다.
@@ -127,12 +127,12 @@ DataAssetsWorkflow. 엔티티를 읽어 일별 스냅샷으로 만들고 검색 
 ## service:apps/bundles/insights/workflows/dataAssets/processors/enricher
 엔티티 보강 파이프라인. EnrichmentPipeline 이 단계를 실행하고 VersionResolver 가 버전 구간을, SnapshotMaterializer 가 일별 스냅샷을 만든다.
 - 파일 10개
-- 이어진 모듈: service:apps/bundles/insights/workflows/dataAssets/processors/enricher/steps, service:apps/bundles/insights/workflows/dataAssets/processors, service:apps/bundles/insights/utils, openmetadata-spec/src/main/java/org/openmetadata/schema
+- 이어진 모듈: service:apps/bundles/insights/workflows/dataAssets/processors/enricher/steps, service:apps/bundles/insights/workflows/dataAssets/processors, openmetadata-spec/src/main/java/org/openmetadata/schema, service:apps/bundles/insights/utils
 
 ## service:apps/bundles/insights/workflows/dataAssets/processors/enricher/steps
 엔티티 보강 단계 모음. 소유자 이름과 팀, 티어, 엔티티 상태, 설명 통계와 출처, 태그·티어 출처, 사용자 정의 속성을 스냅샷에 넣는다.
 - 파일 9개
-- 이어진 모듈: service:apps/bundles/insights/workflows/dataAssets/processors/enricher, service:apps/bundles/insights/workflows/dataAssets/processors, service:search, schema:type
+- 이어진 모듈: service:apps/bundles/insights/workflows/dataAssets/processors/enricher, service:apps/bundles/insights/workflows/dataAssets/processors, openmetadata-spec/src/main/java/org/openmetadata/schema, service:search
 
 ## service:apps/bundles/insights/workflows/webAnalytics
 WebAnalyticsWorkflow. 웹 분석 이벤트를 읽어 엔티티 조회와 사용자 활동 리포트 데이터로 만들고 오래된 이벤트를 정리한다.
@@ -197,7 +197,7 @@ RDF 분산 인덱싱. 코디네이터와 실행기가 파티션을 만들고 워
 ## service:apps/scheduler
 Quartz 로 앱을 예약하고 실행하는 AppScheduler 와 CustomJobFactory. OmAppJobListener 는 실행 결과를 앱 실행 기록과 상태에 반영한다.
 - 파일 3개
-- 이어진 모듈: service:apps, schema:entity/applications, service:apps/bundles/insights, service:jdbi3
+- 이어진 모듈: service:apps, service:jdbi3, schema:entity/applications, service:apps/bundles/insights
 
 ## service:jdbi3
 엔티티별 Repository 와 CollectionDAO 로 DB 에 저장하고 조회한다. EntityRepository 를 상속해 테이블, 용어집, 태그, 사용자, 테스트, 워크플로 등 모든 엔티티를 다룬다.

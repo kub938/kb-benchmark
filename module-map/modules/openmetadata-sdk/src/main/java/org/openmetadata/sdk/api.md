@@ -6,16 +6,16 @@ SDK 의 Bulk, Lineage, Search 유창한 API 와 BulkAPI, LineageAPI, SearchAPI �
 - 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
 
 ## BulkAPI.java
-- 이 파일이 씀 (2): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadata.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions/ OpenMetadataException.java
+- 이 파일이 씀 (3): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadata.java, OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions/ OpenMetadataException.java
 
 ## Lineage.java
 - 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
 
 ## LineageAPI.java
-- 이 파일이 씀 (2): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadata.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions/ OpenMetadataException.java
+- 이 파일이 씀 (3): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadata.java, OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions/ OpenMetadataException.java
 
 ## Search.java
-- 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
+- 이 파일이 씀 (2): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/search/ SearchAPI.java
 
 ## SearchAPI.java
-- 이 파일이 씀 (2): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadata.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions/ OpenMetadataException.java
+- 이 파일이 씀 (4): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadata.java, OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions/ OpenMetadataException.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/search/ SearchAPI.java

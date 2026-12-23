@@ -4,7 +4,7 @@
 
 ## MeteredPipelineServiceClient.java
 - 이 파일을 씀 (1): service:clients/pipeline/ PipelineServiceClientFactory.java
-- 이 파일이 씀 (3): openmetadata-spec/src/main/java/org/openmetadata/schema/ ServiceEntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/sdk/ PipelineServiceClientInterface.java; openmetadata-spec/src/main/java/org/openmetadata/sdk/exception/ PipelineServiceClientException.java
+- 이 파일이 씀 (4): openmetadata-spec/src/main/java/org/openmetadata/schema/ ServiceEntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/sdk/ PipelineServiceClientInterface.java; openmetadata-spec/src/main/java/org/openmetadata/sdk/exception/ PipelineServiceClientException.java, WebServiceException.java
 - 쓰는 스키마 (5): schema:entity/applications/ app.json; schema:entity/applications/marketplace/ appMarketPlaceDefinition.json; schema:entity/automations/ workflow.json; schema:entity/services/ingestionPipelines/ ingestionPipeline.json, pipelineServiceClientResponse.json
 
 ## PipelineServiceAPIClientConfig.java

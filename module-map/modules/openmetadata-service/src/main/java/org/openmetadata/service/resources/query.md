@@ -19,6 +19,6 @@
 
 ## QueryResource.java
 - 이 파일을 씀 (1): service:jdbi3/ QueryRepository.java
-- 이 파일이 씀 (15): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:jdbi3/ ListFilter.java, QueryRepository.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/query/ QueryMapper.java; service:security/ AuthRequest.java, Authorizer.java; service:security/mask/ PIIMasker.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java; service:util/ EntityUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
+- 이 파일이 씀 (16): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:jdbi3/ ListFilter.java, QueryRepository.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/query/ QueryMapper.java; service:security/ AuthRequest.java, Authorizer.java; service:security/mask/ PIIMasker.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java, ResourceContextInterface.java; service:util/ EntityUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
 - 쓰는 스키마 (9): schema:api/ voteRequest.json; schema:api/data/ createQuery.json, restoreEntity.json; schema:entity/data/ query.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:type/ bulkOperationResult.json, changeEvent.json, entityHistory.json, entityReference.json
 - API (1): ui:rest/ queryAPI.ts

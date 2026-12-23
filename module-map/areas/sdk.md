@@ -12,12 +12,12 @@ SDK 진입점. OM 이 init 과 엔티티별 접근(Table, User, Team 등)을 제
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/api
 SDK 의 Bulk, Lineage, Search 유창한 API 와 BulkAPI, LineageAPI, SearchAPI 요청과 응답 모델. 대량 작업, 리니지 조회와 연결, 검색과 집계를 다룬다.
 - 파일 6개
-- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions
+- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions, openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/search
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/client
 SDK 클라이언트. OpenMetadataClient 가 엔티티별 서비스(tables, dashboards, pipelines 등)를 제공하고 OpenMetadata 가 전역 클라이언트를 초기화한다.
 - 파일 2개
-- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent, openmetadata-sdk/src/main/java/org/openmetadata/sdk/entities, openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/builders, openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/collections
+- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/entities, openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent, openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/builders, openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/collections
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/config
 SDK 설정 OpenMetadataConfig. baseUrl, accessToken, 헤더, 연결과 읽기와 쓰기 타임아웃, debug 와 테스트 모드를 builder 로 지정한다.
@@ -27,7 +27,7 @@ SDK 설정 OpenMetadataConfig. baseUrl, accessToken, 헤더, 연결과 읽기와
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/entities
 SDK 의 엔티티별 정적 래퍼. Table, Dashboard, Database, Glossary, Pipeline, Team, User 등의 create, retrieve, update, delete, list 를 EntityBase 의 기본 클라이언트로 호출한다.
 - 파일 41개
-- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/models, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions, schema:api/data
+- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/models, openmetadata-sdk/src/main/java/org/openmetadata/sdk/services, openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/examples
 SDK 사용 예제. BuilderEndToEnd 와 PureFluentAPIExample 의 main 이 빌더와 유창한 API 사용법을 보여 준다.
@@ -46,22 +46,22 @@ SDK 예외 계층. ApiException, AuthenticationException, ConflictException(409)
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent
 SDK 의 엔티티별 유창한 API. Tables, Databases, Glossaries, Domains, DataContracts, Pages, Apps 등이 create, find, list, update, delete 와 CSV 내보내기를 제공한다.
 - 파일 55개
-- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, schema:type, schema:entity/data, schema:api/data
+- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/models, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/services, schema:type
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/builders
 SDK 엔티티 빌더. TableBuilder, DatabaseBuilder, TestCaseBuilder, ColumnBuilder 등이 name, description, build, create, createOrUpdate 로 엔티티를 만든다.
 - 파일 32개
-- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, schema:entity/data, schema:api/data, schema:entity/services
+- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/services, schema:entity/data, schema:api/data
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/collections
 SDK 엔티티 목록 컬렉션. TableCollection, DatabaseCollection 등이 limit, after 와 loadNextPage 로 자동 페이지네이션하며 iterator 와 stream 을 제공한다.
 - 파일 25개
-- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/models, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, schema:entity/data, openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent
+- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/models, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/services, schema:entity/data
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/common
 SDK 공통 유창한 기능. CsvOperations 가 WebSocket 을 쓰는 CSV 내보내기와 가져오기를, EntityRestorer 와 AsyncEntityRestorer 가 삭제된 엔티티 복원을 맡는다.
 - 파일 3개
-- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/services, schema:type, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/models
+- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent, openmetadata-sdk/src/main/java/org/openmetadata/sdk/services, schema:type, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/request
 SDK 요청 빌더. ListRequest 필터와 페이지네이션, RetrieveRequest 필드 확장, UpdateRequest 갱신, DeleteRequest 의 recursive 와 hardDelete 옵션을 지정한다.
@@ -71,12 +71,12 @@ SDK 요청 빌더. ListRequest 필터와 페이지네이션, RetrieveRequest 필
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/wrappers
 SDK 엔티티 수정용 래퍼. FluentTable, FluentPipeline 등이 withDescription, addTag, withOwners 를 이어 호출하고 save 로 변경을 저장한다.
 - 파일 22개
-- 이어진 모듈: schema:type, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, schema:entity/data, schema:tests
+- 이어진 모듈: schema:type, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, schema:entity/data, openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/dataassets
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/models
 SDK 요청과 응답 모델. ListParams, ListResponse, Paging, ErrorResponse, AsyncJobResponse 와 Table, Database 의 recursive, hardDelete 갱신 인자를 정의한다.
 - 파일 10개
-- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/collections, openmetadata-sdk/src/main/java/org/openmetadata/sdk/entities, openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent, openmetadata-sdk/src/main/java/org/openmetadata/sdk/services
+- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent, openmetadata-sdk/src/main/java/org/openmetadata/sdk/entities, openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/collections, openmetadata-sdk/src/main/java/org/openmetadata/sdk/services
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/network
 SDK HTTP 계층. OpenMetadataHttpClient 가 요청을 만들어 동기나 비동기로 보내고 오류 응답을 처리하며, RequestOptions 가 헤더, 쿼리, 타임아웃을 담는다.
@@ -91,7 +91,7 @@ SDK 의 BaseResource. 엔티티 스냅샷을 저장해 create, get, getByName, l
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/services
 SDK 서비스의 기반 EntityServiceBase. 스냅샷 캐시, create, upsert, 대량 생성, get, getByName, list 와 컨텍스트 조회를 공통으로 구현한다.
 - 파일 1개
-- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/dataassets, openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/services, openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/drives, openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/storages
+- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent, openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/collections, openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/builders, openmetadata-sdk/src/main/java/org/openmetadata/sdk/entities
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/ai
 SDK 의 AI 엔티티 서비스. AIApplicationService, LLMModelService, McpServerService, PromptTemplateService 의 엔티티 클래스와 create 를 정의한다.
@@ -101,7 +101,7 @@ SDK 의 AI 엔티티 서비스. AIApplicationService, LLMModelService, McpServer
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/apiservice
 SDK 의 API 서비스 엔티티용 APICollectionService, APIEndpointService. 엔티티 클래스와 create 를 정의한다.
 - 파일 2개
-- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/network, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions, openmetadata-sdk/src/main/java/org/openmetadata/sdk/services
+- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/network, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/entities, openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/automations
 SDK 의 자동화 워크플로 엔티티용 WorkflowService. getEntityClass 와 create 를 정의한다.
@@ -111,7 +111,7 @@ SDK 의 자동화 워크플로 엔티티용 WorkflowService. getEntityClass 와 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/bots
 SDK 의 봇 엔티티용 BotService. getEntityClass 와 create 를 정의한다.
 - 파일 1개
-- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/network, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions, openmetadata-sdk/src/main/java/org/openmetadata/sdk/services
+- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/network, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/entities, openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/bulk
 SDK 의 BulkAPI 서비스. bulkCreate, bulkUpdate, bulkDelete 와 비동기 변형, 작업 상태 조회, 태그 일괄 추가와 제거를 호출한다.
@@ -121,7 +121,7 @@ SDK 의 BulkAPI 서비스. bulkCreate, bulkUpdate, bulkDelete 와 비동기 변�
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/classification
 SDK 의 분류와 태그 엔티티용 ClassificationService, TagService. 엔티티 클래스와 create 를 정의한다.
 - 파일 2개
-- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/network, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions, openmetadata-sdk/src/main/java/org/openmetadata/sdk/services
+- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/network, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions, openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/context
 SDK 의 Context Center 메모리 엔티티용 ContextMemoryService. getEntityClass, create, put 을 정의한다.
@@ -151,7 +151,7 @@ SDK에서 데이터 인사이트 차트(DataInsightChart)를 만들고 조회하
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/domains
 SDK의 데이터 제품과 도메인 클라이언트. DataProductService 는 자산 일괄 추가·삭제와 입력·출력 포트를, DomainService 는 도메인 생성과 태스크 목록을 다룬다.
 - 파일 2개
-- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/network, schema:api/domains, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions
+- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/network, schema:api/domains, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/entities
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/drives
 SDK의 Drive 계열 클라이언트. ContextFileService, FolderService(getContents), DirectoryService, FileService, SpreadsheetService, WorksheetService 로 파일 엔티티를 만들고 이동한다.
@@ -171,7 +171,7 @@ SDK의 피드 클라이언트. FeedService 는 스레드와 태스크 목록 조
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/glossary
 SDK의 용어집 클라이언트. GlossaryService 와 GlossaryTermService 가 용어집·용어를 만들고, 용어 간 관계 추가·삭제와 relationGraph 조회를 제공한다.
 - 파일 2개
-- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/network, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions, openmetadata-sdk/src/main/java/org/openmetadata/sdk/services
+- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/network, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions, openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/governance
 SDK의 거버넌스 클라이언트. AIGovernancePolicyService 로 AI 거버넌스 정책을 만들고, WorkflowDefinitionService 로 워크플로 정의를 upsert, trigger, suspend, resume, validate 한다.
@@ -181,17 +181,17 @@ SDK의 거버넌스 클라이언트. AIGovernancePolicyService 로 AI 거버넌�
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/importexport
 SDK의 ImportExportAPI. 엔티티, 데이터베이스, 용어집의 CSV 내보내기와 가져오기를 동기·비동기로 실행하고 작업 상태를 조회한다.
 - 파일 1개
-- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/network, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions
+- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/network, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions, openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/common
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/ingestion
 SDK에서 수집 파이프라인(IngestionPipeline)을 만드는 IngestionPipelineService 클라이언트.
 - 파일 1개
-- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/network, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions, openmetadata-sdk/src/main/java/org/openmetadata/sdk/services
+- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/network, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/entities, openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/knowledge
 SDK의 Context Center 페이지(문서와 퀵 링크) 클라이언트 PageService. 투표, 팔로워 추가·삭제, 페이지 계층 조회와 검색(getHierarchy, searchHierarchy)을 제공한다.
 - 파일 1개
-- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/network, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions, openmetadata-sdk/src/main/java/org/openmetadata/sdk/services
+- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/network, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions, openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/kpi
 SDK에서 KPI(Kpi) 엔티티를 만들고 조회하는 KpiService 클라이언트.
@@ -206,7 +206,7 @@ SDK에서 학습 자료(LearningResource) 엔티티를 만들고 put 으로 갱�
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/lineage
 SDK의 LineageAPI. 리니지 조회, 추가, 삭제, 내보내기와 이름·엔티티 수 기준 리니지 검색(searchLineage)을 제공한다.
 - 파일 1개
-- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/network, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions
+- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/network, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions, openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/policies
 SDK에서 정책(Policy) 엔티티를 만드는 PolicyService 클라이언트.
@@ -216,7 +216,7 @@ SDK에서 정책(Policy) 엔티티를 만드는 PolicyService 클라이언트.
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/search
 SDK의 SearchAPI. 검색 질의, suggest, 엔티티 유형별 개수, 집계, 고급 검색과 SearchBuilder, 재색인(reindex) 호출을 제공한다.
 - 파일 1개
-- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/network, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions
+- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/network, openmetadata-sdk/src/main/java/org/openmetadata/sdk/api, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/services
 SDK의 서비스 엔티티 클라이언트 모음. 데이터베이스, 대시보드, 메시징, 파이프라인, 스토리지, 검색, API, LLM, Drive, ML 모델, 메타데이터 서비스를 만든다.
@@ -231,7 +231,7 @@ SDK의 스토리지 클라이언트. ContainerService 는 하위 컨테이너와
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/system
 SDK의 SystemSettingsService. 용어집 관계 유형(glossary relation type) 설정만 조회하고 정의하며, 등록 실패 시 재시도 여부를 판단한다.
 - 파일 1개
-- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/network, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions, schema:configuration
+- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/network, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions, openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/tasks
 SDK의 TaskService. 태스크를 만들고 resolve, close 하며 상태, 담당자, 도메인별과 assigned, created, owned, visible 범위로 목록을 조회한다.
@@ -246,4 +246,4 @@ SDK의 팀과 사용자 클라이언트. PersonaService, RoleService, TeamServic
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/websocket
 SDK의 WebSocket 모듈. WebSocketManager 가 연결을 관리하고 WebSocketListener 가 비동기 작업(CSV 가져오기·내보내기) 완료를 waitForJob 으로 기다린다.
 - 파일 2개
-- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/common, schema:type
+- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent, openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/common, schema:type

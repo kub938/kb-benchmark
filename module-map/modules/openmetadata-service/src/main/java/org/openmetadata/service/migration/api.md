@@ -16,5 +16,5 @@
 - 쓰는 스키마 (1): schema:configuration/ authenticationConfiguration.json
 
 ## MigrationWorkflow.java
-- 이 파일을 씀 (1): service:util/ OpenMetadataOperations.java
+- 이 파일을 씀 (2): service:/ OpenMetadataApplication.java; service:util/ OpenMetadataOperations.java
 - 이 파일이 씀 (15): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ OpenMetadataApplicationConfig.java; service:jdbi3/ MigrationDAO.java; service:jdbi3/locator/ ConnectionType.java; service:migration/ QueryStatus.java; service:migration/api/ MigrationProcess.java, MigrationProcessExtensionProvider.java, MigrationProcessImpl.java; service:migration/context/ MigrationContext.java, MigrationWorkflowContext.java; service:migration/utils/ FlywayMigrationFile.java, MigrationFile.java; service:util/ AsciiTable.java, EntityUtil.java, OpenMetadataOperations.java

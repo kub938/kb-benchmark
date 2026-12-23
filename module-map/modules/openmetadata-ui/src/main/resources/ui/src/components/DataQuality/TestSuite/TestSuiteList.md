@@ -25,6 +25,7 @@
 - 쓰는 스키마 (1): schema:tests/ testCase.json
 
 ## useTestSuitesData.ts
+- 설명: fetchTestSuites 가 q 를 같은 방식으로 만들어 getListTestSuitesBySearch 를 부른다. 요청 파라미터를 키로 30초 응답 캐시를 쓰고 최신 요청만 상태에 반영한다.
 - 이 파일을 씀 (1): ui:components/DataQuality/TestSuite/TestSuiteList/ useTestSuitesListPage.ts
 - 이 파일이 씀 (12): ui:components/common/NextPrevious/ NextPrevious.interface.ts; ui:constants/ constants.ts; ui:context/PermissionProvider/ PermissionProvider.interface.ts; ui:enums/ TestSuite.enum.ts, common.enum.ts, entity.enum.ts; ui:hooks/paging/ usePaging.ts; ui:pages/DataQuality/ DataQualityPage.interface.ts; ui:rest/ testAPI.ts; ui:utils/ PermissionsUtils.ts, StringUtils.ts, ToastUtils.ts
 - 쓰는 스키마 (2): schema:entity/policies/ policy.json; schema:tests/ testCase.json

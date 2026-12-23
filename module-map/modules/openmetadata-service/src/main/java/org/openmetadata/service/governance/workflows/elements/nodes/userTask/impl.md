@@ -24,7 +24,7 @@
 
 ## ExpireOnTimerImpl.java
 - 이 파일을 씀 (1): service:governance/workflows/elements/nodes/userTask/ UserApprovalTask.java
-- 이 파일이 씀 (4): service:/ Entity.java; service:governance/workflows/ Workflow.java, WorkflowVariableHandler.java; service:jdbi3/ TaskRepository.java
+- 이 파일이 씀 (5): service:/ Entity.java; service:governance/workflows/ Workflow.java, WorkflowVariableHandler.java; service:jdbi3/ TaskRepository.java, EntityRepository.java
 - 쓰는 스키마 (3): schema:entity/tasks/ task.json; schema:type/ entityReference.json, include.json
 
 ## SetApprovalAssigneesImpl.java

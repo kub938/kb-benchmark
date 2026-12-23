@@ -16,6 +16,7 @@
 
 ## OMWebBundle.java
 - 이 파일이 씀 (2): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:config/ OMWebConfiguration.java
+- 이 파일을 씀 (1): service:/ OpenMetadataApplication.java
 
 ## OMWebConfiguration.java
 - 이 파일을 씀 (5): service:/ OpenMetadataApplication.java, OpenMetadataApplicationConfig.java; service:config/ OMWebBundle.java; service:exception/ OMErrorPageHandler.java; service:socket/ OpenMetadataAssetServlet.java

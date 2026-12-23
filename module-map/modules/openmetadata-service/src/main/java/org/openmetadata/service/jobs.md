@@ -23,7 +23,7 @@
 - 쓰는 스키마 (2): schema:entity/teams/ user.json; schema:jobs/ backgroundJob.json
 
 ## JobDAO.java
-- 이 파일을 씀 (6): service:/ Entity.java, OpenMetadataApplication.java; service:csv/ CsvAsyncJobManager.java; service:jdbi3/ EntityRepository.java; service:jobs/ BackgroundJobCleanupScheduler.java, GenericBackgroundWorker.java
+- 이 파일을 씀 (7): service:/ Entity.java, OpenMetadataApplication.java; service:csv/ CsvAsyncJobManager.java; service:jdbi3/ EntityRepository.java, TypeRepository.java; service:jobs/ BackgroundJobCleanupScheduler.java, GenericBackgroundWorker.java
 - 이 파일이 씀 (8): service:jdbi3/locator/ ConnectionAwareSqlQuery.java, ConnectionAwareSqlUpdate.java, ConnectionType.java; service:jobs/ BackgroundJobException.java, BackgroundJobLog.java, JobHandler.java; service:util/jdbi/ BindJson.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (1): schema:jobs/ backgroundJob.json
 

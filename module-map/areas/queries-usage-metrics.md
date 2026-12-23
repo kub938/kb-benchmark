@@ -17,7 +17,7 @@ Queries, usage, metrics.
 ## service:resources/query
 쿼리 REST API. QueryResource 가 저장된 쿼리의 목록·조회·생성·수정·팔로워를 처리하고 QueryCostResource 가 쿼리 비용 기록과 집계를 제공한다.
 - 파일 4개
-- 이어진 모듈: service:jdbi3, schema:entity/data, schema:type, service:security/policyevaluator
+- 이어진 모듈: service:jdbi3, service:security/policyevaluator, schema:entity/data, schema:type
 
 ## service:resources/usage
 엔티티 사용량(Usage)을 기록하고 조회하는 REST API. UsageResource 가 ID 나 이름 기준으로 사용 통계를 저장하며 교착 상태 재시도와 백분위 계산을 한다.

@@ -22,7 +22,7 @@ Flowable 엔진 기반 거버넌스 워크플로의 핵심. WorkflowHandler 가 
 ## service:governance/workflows/elements/nodes/automatedTask/createAndRunIngestionPipeline
 수집 파이프라인을 만들고 실행하는 워크플로 노드. CreateIngestionPipelineImpl 이 파이프라인을 생성하고 배포하며 RunIngestionPipelineImpl 이 실행과 완료를 기다린다.
 - 파일 5개
-- 이어진 모듈: schema:metadataIngestion, service:governance/workflows, schema:entity/services/ingestionPipelines, service:governance/workflows/flowable/builders
+- 이어진 모듈: schema:metadataIngestion, service:governance/workflows, service:governance/workflows/flowable/builders, schema:entity/services/ingestionPipelines
 
 ## service:governance/workflows/elements/nodes/automatedTask/impl
 자동 실행 노드의 Flowable 구현체. SetEntityAttributeImpl, RollbackEntityImpl, DataCompletenessImpl, CheckEntityAttributesImpl 등이 execute 에서 실제 작업을 한다.
@@ -32,7 +32,7 @@ Flowable 엔진 기반 거버넌스 워크플로의 핵심. WorkflowHandler 가 
 ## service:governance/workflows/elements/nodes/automatedTask/runApp
 워크플로에서 앱을 실행하는 노드. RunAppImpl 이 앱 실행 여부를 확인하고 실행한 뒤 완료를 기다리며 RunAppTask 와 RunAppDelegate 가 이를 잇는다.
 - 파일 3개
-- 이어진 모듈: service:governance/workflows/flowable/builders, service:governance/workflows, service:, service:exception
+- 이어진 모듈: service:governance/workflows/flowable/builders, service:governance/workflows, service:jdbi3, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
 
 ## service:governance/workflows/elements/nodes/automatedTask/sink
 워크플로 싱크 노드의 프레임워크. SinkTaskDelegate 가 단건과 배치로 실행하고 SinkProvider 와 SinkProviderRegistry 가 대상 시스템 구현체를 등록하고 결과를 SinkResult 로 돌려준다.
@@ -47,7 +47,7 @@ WebhookSinkProvider 가 엔티티 데이터를 HTTP 웹훅으로 보낸다. 재�
 ## service:governance/workflows/elements/nodes/endEvent
 워크플로 종료 노드 EndEvent. addToWorkflow 가 BPMN 종료 이벤트를 모델에 추가한다.
 - 파일 1개
-- 이어진 모듈: service:governance/workflows/elements, service:governance/workflows/flowable, service:governance/workflows/flowable/builders, schema:governance/workflows
+- 이어진 모듈: service:governance/workflows/elements, service:governance/workflows/flowable/builders, service:governance/workflows/flowable, schema:governance/workflows
 
 ## service:governance/workflows/elements/nodes/gateway
 워크플로 병렬 분기 노드 ParallelGateway. addToWorkflow 가 BPMN 병렬 게이트웨이를 모델에 추가한다.

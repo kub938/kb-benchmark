@@ -3,7 +3,7 @@
 검색 재인덱싱용 엔티티 읽기. PaginatedEntitiesSource와 PaginatedEntityTimeSeriesSource가 페이지·커서로 읽고 ReindexingUtil이 통계와 오류를 처리한다.
 
 ## PaginatedEntitiesSource.java
-- 이 파일을 씀 (5): service:apps/bundles/insights/ DataInsightsReportApp.java; service:apps/bundles/insights/workflows/costAnalysis/ CostAnalysisWorkflow.java; service:apps/bundles/insights/workflows/dataAssets/ DataAssetsWorkflow.java; service:apps/bundles/rdf/distributed/ RdfPartitionWorker.java; service:apps/bundles/searchIndex/distributed/ PartitionWorker.java
+- 이 파일을 씀 (6): service:apps/bundles/insights/ DataInsightsReportApp.java; service:apps/bundles/insights/workflows/costAnalysis/ CostAnalysisWorkflow.java; service:apps/bundles/insights/workflows/dataAssets/ DataAssetsWorkflow.java; service:apps/bundles/rdf/distributed/ RdfPartitionWorker.java; service:apps/bundles/searchIndex/distributed/ PartitionWorker.java; service:util/ OpenMetadataOperations.java
 - 이 파일이 씀 (10): service:/ Entity.java; service:exception/ SearchIndexException.java; service:jdbi3/ EntityDAO.java, EntityRepository.java, ListFilter.java; service:util/ RestUtil.java; service:workflows/interfaces/ Source.java; service:workflows/searchIndex/ ReindexingUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
 - 쓰는 스키마 (3): schema:system/ entityError.json, eventPublisherJob.json, indexingError.json
 

@@ -7,7 +7,7 @@ Glossaries, glossary terms, tags, classifications, recognizers.
 ## service:jdbi3
 엔티티별 Repository 와 CollectionDAO 로 DB 에 저장하고 조회한다. EntityRepository 를 상속해 테이블, 용어집, 태그, 사용자, 테스트, 워크플로 등 모든 엔티티를 다룬다.
 - 이 영역의 파일 5개 (폴더 전체 142개): ClassificationRepository.java, GlossaryRepository.java, GlossaryTermRepository.java, RecognizerFeedbackRepository.java, TagRepository.java
-- 이어진 모듈: schema:type, service:util, service:search, service:exception
+- 이어진 모듈: schema:type, service:search, service:util, service:exception
 
 ## service:resources/glossary
 용어집 REST API. GlossaryResource 와 GlossaryTermResource 가 용어집과 용어의 목록·조회·생성·수정·투표를 처리하고 용어 검색과 관계 유형 사용 수를 제공한다.

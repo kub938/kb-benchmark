@@ -7,7 +7,7 @@ Knowledge pages, the document store, learning resources.
 ## service:jdbi3
 엔티티별 Repository 와 CollectionDAO 로 DB 에 저장하고 조회한다. EntityRepository 를 상속해 테이블, 용어집, 태그, 사용자, 테스트, 워크플로 등 모든 엔티티를 다룬다.
 - 이 영역의 파일 3개 (폴더 전체 142개): DocumentRepository.java, KnowledgePageRepository.java, LearningResourceRepository.java
-- 이어진 모듈: schema:type, service:util, service:exception, schema:entity/data
+- 이어진 모듈: schema:type, service:util, service:exception, service:search
 
 ## service:resources/docstore
 문서 저장소 REST API. DocStoreResource 가 Document 엔티티의 목록·조회·생성·수정을 처리하고 이메일 템플릿 검증(validateEmailTemplate)을 맡는다.

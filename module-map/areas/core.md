@@ -37,12 +37,12 @@ JSON 스키마에서 생성되는 Java 클래스에 Deprecated, ExposedField, Ma
 ## service:jdbi3
 엔티티별 Repository 와 CollectionDAO 로 DB 에 저장하고 조회한다. EntityRepository 를 상속해 테이블, 용어집, 태그, 사용자, 테스트, 워크플로 등 모든 엔티티를 다룬다.
 - 이 영역의 파일 26개 (폴더 전체 142개): AssetRepository.java, BoundedListFilter.java, BulkExecutor.java, CollectionDAO.java, DaoListFilter.java, DeadlockRetry.java, DeletionLock.java, DeletionLockDAO.java, DeletionLockMapper.java, EntityCacheRepair.java, EntityDAO.java, EntityProfileRepository.java, EntityRelationshipRepository.java, EntityRepository.java, EntityTimeSeriesDAO.java, EntityTimeSeriesRepository.java, Filter.java, HikariCPDataSourceFactory.java, ListFilter.java, ReadBundle.java, ReadBundleContext.java, ReadPlan.java, ReadPlanBuilder.java, ReadPlanner.java, ReadPrefetchKey.java, Repository.java
-- 이어진 모듈: schema:type, service:util, schema:entity/data, service:
+- 이어진 모듈: service:util, schema:type, schema:entity/data, service:resources/ai
 
 ## service:jdbi3/locator
 DB 종류(MySQL, PostgreSQL)에 맞는 SQL 을 고르는 JDBI 어노테이션. ConnectionAwareAnnotationSqlLocator 와 ConnectionType 이 연결 종류별 쿼리를 찾는다.
 - 파일 8개
-- 이어진 모듈: service:jdbi3, service:jobs, service:migration/utils, service:util
+- 이어진 모듈: service:jdbi3, service:jobs, service:, service:migration/utils
 
 ## service:lock
 엔티티 삭제 시 하위 엔티티가 고아로 남지 않도록 계층 잠금을 관리하는 HierarchicalLockManager. acquireDeletionLock 으로 잠그고 checkModificationAllowed 로 수정 가능 여부를 확인한다.
@@ -67,7 +67,7 @@ JAX-RS ETag 필터. ETagRequestFilter 가 If-Match 헤더를 ThreadLocal 에 저
 ## service:util
 서버 공통 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, AsyncService, JsonPatchUtils, DescriptionSanitizer, 고아 데이터 정리, CSV 가져오기·내보내기 메시지 모델을 담는다.
 - 이 영역의 파일 11개 (폴더 전체 85개): DIContainer.java, EntityETag.java, EntityFieldUtils.java, EntityHierarchyList.java, EntityRelationshipCleanup.java, EntityRelationshipCleanupUtil.java, EntityUtil.java, EntityWithType.java, FullyQualifiedName.java, JsonPatchUtils.java, RestUtil.java
-- 이어진 모듈: service:jdbi3, schema:type, service:resources/dqtests, openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools
+- 이어진 모듈: service:jdbi3, schema:type, service:resources/ai, service:resources/dqtests
 
 ## service:util/jdbi
 JDBI 설정과 DB 접근 보조. JdbiUtils가 JDBI를 구성하고 Bind* 어노테이션이 FQN, UUID, JSON 파라미터를 바인딩하며 AWS RDS, Azure 인증 제공자와 OMSqlLogger가 있다.
@@ -102,7 +102,7 @@ JSON 파싱 실패를 나타내는 예외 클래스 JsonParsingException을 제�
 ## openmetadata-spec/src/main/java/org/openmetadata/schema/utils
 스키마 공통 유틸. JsonUtils가 JSON·POJO 변환을 하고 ResultList가 목록 응답을 감싸며 EntityInterfaceUtil이 이름 인용, VersionUtils가 버전을 처리한다.
 - 파일 4개
-- 이어진 모듈: service:jdbi3, service:secrets/converter, openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools, service:util
+- 이어진 모듈: service:jdbi3, service:secrets/converter, service:util, openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools
 
 ## openmetadata-spec/src/main/java/org/openmetadata/sdk
 파이프라인 서비스(Airflow 등)에 파이프라인 배포, 실행, 로그 조회, 중단을 요청하는 클라이언트 인터페이스 PipelineServiceClientInterface.

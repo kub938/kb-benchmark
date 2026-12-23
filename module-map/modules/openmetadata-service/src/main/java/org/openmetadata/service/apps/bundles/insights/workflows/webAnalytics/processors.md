@@ -14,5 +14,5 @@
 
 ## WebAnalyticsUserActivityProcessor.java
 - 이 파일을 씀 (1): service:apps/bundles/insights/workflows/webAnalytics/ WebAnalyticsWorkflow.java
-- 이 파일이 씀 (9): service:/ Entity.java; service:apps/bundles/insights/workflows/webAnalytics/ WebAnalyticsWorkflow.java; service:exception/ EntityNotFoundException.java, SearchIndexException.java; service:util/ EntityUtil.java; service:workflows/interfaces/ Processor.java; service:workflows/searchIndex/ ReindexingUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java, ResultList.java
+- 이 파일이 씀 (10): service:/ Entity.java; service:apps/bundles/insights/workflows/webAnalytics/ WebAnalyticsWorkflow.java; service:exception/ EntityNotFoundException.java, SearchIndexException.java; service:jdbi3/ EntityRepository.java; service:util/ EntityUtil.java; service:workflows/interfaces/ Processor.java; service:workflows/searchIndex/ ReindexingUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java, ResultList.java
 - 쓰는 스키마 (5): schema:analytics/ webAnalyticEventData.json; schema:entity/teams/ user.json; schema:system/ eventPublisherJob.json, indexingError.json; schema:type/ include.json
