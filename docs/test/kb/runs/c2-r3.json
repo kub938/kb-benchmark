@@ -1,0 +1,54 @@
+{
+ "케이스": "c2",
+ "회차": 3,
+ "성공": true,
+ "name": "result-kb-c2-r3",
+ "issue": "8",
+ "code_sha": "cc2dd3f9e8d69952fe1c4746ccef2e358fed6730",
+ "kb_files": 8581,
+ "kb_seconds": 2.5,
+ "토큰": 698560,
+ "토큰 구성": {
+  "inputTokens": 1440,
+  "cacheCreationInputTokens": 50430,
+  "cacheReadInputTokens": 625906,
+  "outputTokens": 20784
+ },
+ "비용(달러)": 0.4721,
+ "시간(초)": 123.3,
+ "도구 호출 수": 42,
+ "도구별": {
+  "Read": 18,
+  "Grep": 18,
+  "Glob": 3,
+  "Write": 3
+ },
+ "KB 사용 횟수": 2,
+ "막힌 도구": [],
+ "모델": "claude-sonnet-5-5",
+ "버전": "2.1.345",
+ "정상 종료": true,
+ "KB 생성(초)": 2.5,
+ "정답 파일 수": 8,
+ "예측 파일 수": 9,
+ "적중 파일 수": 3,
+ "정답 적중률": 0.375,
+ "예측 적중률": 0.3333,
+ "상위3 적중": 2,
+ "모듈 적중률": 0.5714,
+ "놓친 파일": [
+  "openmetadata-ui/src/main/resources/ui/src/pages/TasksPage/UpdateDescriptionPage/UpdateDescriptionPage.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/pages/TasksPage/UpdateTagPage/UpdateTagPage.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/pages/TasksPage/shared/DescriptionTabs.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/utils/TaskEntityFetchUtils.ts",
+  "openmetadata-ui/src/main/resources/ui/src/utils/TaskFieldUtils.ts"
+ ],
+ "정답 외 예측": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/resources/feeds/MessageParser.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ConversationRepository.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/resources/activity/ActivityResource.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ConversationFilter.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ActivityStreamRepository.java",
+  "openmetadata-ui/src/main/resources/ui/src/utils/EntityLink.ts"
+ ]
+}

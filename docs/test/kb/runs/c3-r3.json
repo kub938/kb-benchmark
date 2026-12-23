@@ -1,0 +1,56 @@
+{
+ "케이스": "c3",
+ "회차": 3,
+ "성공": true,
+ "name": "result-kb-c3-r3",
+ "issue": "9",
+ "code_sha": "63db462bbef376ad8e64f3bfa5567d395157bc0e",
+ "kb_files": 5077,
+ "kb_seconds": 2.3,
+ "토큰": 1110499,
+ "토큰 구성": {
+  "inputTokens": 1446,
+  "cacheCreationInputTokens": 80727,
+  "cacheReadInputTokens": 1002700,
+  "outputTokens": 25626
+ },
+ "비용(달러)": 0.6794,
+ "시간(초)": 160.3,
+ "도구 호출 수": 50,
+ "도구별": {
+  "Read": 27,
+  "Grep": 20,
+  "Write": 3
+ },
+ "KB 사용 횟수": 2,
+ "막힌 도구": [],
+ "모델": "claude-sonnet-5-5",
+ "버전": "2.1.345",
+ "정상 종료": true,
+ "KB 생성(초)": 2.3,
+ "정답 파일 수": 20,
+ "예측 파일 수": 14,
+ "적중 파일 수": 10,
+ "정답 적중률": 0.5,
+ "예측 적중률": 0.7143,
+ "상위3 적중": 3,
+ "모듈 적중률": 0.5833,
+ "놓친 파일": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/resources/dqtests/TestCaseResultResource.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/EntityBuilderConstant.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/SearchSourceBuilderFactory.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/TestCaseIndex.java",
+  "openmetadata-spec/src/main/resources/elasticsearch/en/test_case_index_mapping.json",
+  "openmetadata-spec/src/main/resources/elasticsearch/en/test_suite_index_mapping.json",
+  "openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddDataQualityTest/components/AddTestSuitePipeline.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddTestCaseList/AddTestCaseList.component.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddTestCaseList/AddTestCaseList.interface.ts",
+  "openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddToBundleSuiteModal/AddToBundleSuiteModal.component.tsx"
+ ],
+ "정답 외 예측": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/SearchRankingHelper.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/resources/dqtests/TestSuiteResource.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/SearchRepository.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java"
+ ]
+}
