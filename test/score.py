@@ -25,6 +25,7 @@ RUN_RE = re.compile(r"result-([a-z0-9]+)-(c\d+)-r(\d+)")
 AVERAGED = ["정답 적중률", "예측 적중률", "상위3 적중", "모듈 적중률", "토큰", "비용(달러)", "시간(초)", "도구 호출 수"]
 SPLIT = ["핵심 적중률", "부수 적중률"]
 COMPARED = ["정답 적중률", *SPLIT, "예측 적중률", "토큰", "비용(달러)", "시간(초)", "도구 호출 수"]
+MAP_USE = ["고른 모듈의 정답", "후보의 정답", "읽은 정답", "후보 수", "설명 붙은 후보", "새 파일 설명", "고친 파일 설명", "고친 모듈 설명", "그대로 둔 모듈 설명", "고르기 토큰", "고르기 비용(달러)", "고르기 시간(초)", "관계도 준비(초)"]
 KB_USE = ["KB 사용 횟수", "KB 생성(초)"]
 
 
@@ -86,13 +87,38 @@ def usage(messages: list) -> dict:
     }
 
 
+def map_use(folder: Path, truth: list, messages: list) -> dict:
+    """관계도 조건에서 정답이 단계마다 얼마나 남았는지와 설명을 얼마나 다시 썼는지 센다."""
+    found = load(folder / "candidates.json")
+    if not found:
+        return {}
+    pick = usage(load(folder / "pick-transcript.json", []))
+    merged, inside = load(folder / "merge.json", {}), set(found["inside"])
+    looked = [str((b.get("input") or {}).get("file_path") or "") for m in messages if m.get("type") == "assistant"
+              for b in (m.get("message") or {}).get("content") or [] if isinstance(b, dict) and b.get("name") == "Read"]
+    return {
+        "고른 모듈": found["modules"], "고른 모듈의 정답": len(inside & set(truth)),
+        "후보의 정답": len((inside | set(found["linked"])) & set(truth)),
+        "읽은 정답": sum(any(p.endswith("/" + t) and "/.map/" not in p for p in looked) for t in truth),
+        "후보 수": len(inside) + len(found["linked"]), "설명 붙은 후보": load(folder / "expand.json", {}).get("reused_notes", 0),
+        **{k: merged.get(k, 0) for k in ("새 파일 설명", "고친 파일 설명", "버린 파일 설명", "고친 모듈 설명", "그대로 둔 모듈 설명")},
+        "고르기 토큰": pick["토큰"], "고르기 비용(달러)": pick["비용(달러)"], "고르기 시간(초)": pick["시간(초)"],
+        "고르기 도구 호출 수": pick["도구 호출 수"], "관계도 준비(초)": load(folder / "map.json", {}).get("seconds", ""),
+    }
+
+
 def score_run(folder: Path, case: str, rnd: int, truth: dict) -> dict:
     manifest = load(folder / "manifest.json")
     files = manifest.get("files") if isinstance(manifest, dict) else None
-    use = usage(load(folder / "transcript.json", []))
+    messages = load(folder / "transcript.json", [])
+    use, extra = usage(messages), map_use(folder, truth[case], messages)
+    if extra:
+        # Claude 를 두 번 부르므로 더한 값을 이 실행의 값으로 쓴다
+        for total, part in (("토큰", "고르기 토큰"), ("비용(달러)", "고르기 비용(달러)"), ("시간(초)", "고르기 시간(초)"), ("도구 호출 수", "고르기 도구 호출 수")):
+            use[total] = round(use[total] + extra[part], 4)
     ok = isinstance(files, list) and use["정상 종료"]
     meta = load(folder / "meta.json", {})
-    return {"케이스": case, "회차": rnd, "성공": ok, **meta, **use, "KB 생성(초)": meta.get("kb_seconds", ""),
+    return {"케이스": case, "회차": rnd, "성공": ok, **meta, **use, **extra, "KB 생성(초)": meta.get("kb_seconds", ""),
             **grade(truth[case], [str(f) for f in files or []][:MAX_FILES])}
 
 
@@ -116,7 +142,8 @@ def tables(cond_dir: Path):
          **{k: r[k] for k in ["정답 파일 수", "예측 파일 수", "적중 파일 수", *AVERAGED, "모델", "버전"]}, **c,
          "막힌 도구": " ".join(map(str, r["막힌 도구"])),
          "놓친 파일": " ".join(r["놓친 파일"]), "정답 외 예측": " ".join(r["정답 외 예측"]),
-         **{k: r.get(k, "") for k in KB_USE}} for r, c in zip(runs, core)])
+         **{k: r.get(k, "") for k in KB_USE},
+         **({k: r.get(k, "") for k in MAP_USE} if any("후보 수" in x for x in runs) else {})} for r, c in zip(runs, core)])
     summary = []
     for case in sorted({r["케이스"] for r in runs}):
         done = [r for r in runs if r["케이스"] == case and r["성공"]]

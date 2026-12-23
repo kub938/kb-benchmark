@@ -11,7 +11,8 @@
 | `.github/workflows/test.yml` | 테스트 실행과 채점 |
 | `test/` | 테스트 이슈 본문, 정답, 채점 스크립트 |
 | `case/c1` ~ `case/c10` 브랜치 | 테스트에서 분석하는 코드. OpenMetadata에서 실제로 해결된 버그 이슈의 수정 직전 상태. 기존 KB 문서를 지웠고 원본 히스토리는 없음. c10 은 이슈에 원인 단서가 없어 테스트에서 뺌 |
-| `.github/kb/` | 정적 분석 KB 생성 스크립트와 사용법. 지금은 테스트의 `kb` 조건에서만 쓴다 |
+| `.github/kb/` | 정적 분석 KB 생성 스크립트와 사용법. 지금은 테스트의 `kb` 조건에서만 쓴다. 모듈 관계도(`module_map.py`, `MODULE_PROMPT.md`, `areas.json`)도 여기에 있다 |
+| `map-base`, `map-test-rN` 브랜치 | 모듈 관계도(`module-map/`). `map-base` 는 이슈를 보기 전의 처음 상태, `map-test-rN` 은 N회차에서 이슈마다 채운 상태 |
 | `.claude/skills/issue-explainer/` | 이슈 설명 스킬과 HTML 템플릿 |
 | `.github/codebase-map/` | 투표·의견 패널, 시트 전송, 설정 |
 
@@ -41,6 +42,8 @@
 | `nokb` | KB 없음, 첫 측정. 셸 도구를 빼기 전이라 참고용 |
 | `nokb2` | KB 없음. `kb` 와 비교하는 기준점 |
 | `kb` | 분석 전에 `case/cN` 코드로 만든 정적 분석 KB(`.kb/`)를 준다 |
+| `map` | 모듈 관계도를 이슈마다 이어서 채우며 쓴다. 코드 날짜순으로 하나씩 돌린다 |
+| `mapfix` | 처음 만든 관계도를 쓰되 이슈에서 얻은 설명은 쌓지 않는다 |
 
 `nokb2` 와 `kb` 는 KB 와 그 사용법 한 줄만 다르다. 두 조건을 재는 도중에는 스킬, 워크플로, `.github/kb/` 를 바꾸지 않는다.
 
@@ -72,3 +75,27 @@
 
 ## 출처
 `case/*` 브랜치의 코드는 [OpenMetadata](https://github.com/open-metadata/OpenMetadata)에서 가져와 일부 파일을 삭제한 것입니다. 라이선스는 각 브랜치의 `LICENSE`, `NOTICE` 를 따릅니다.
+
+## 모듈 관계도
+
+모듈은 코드가 든 **폴더 하나**다. 모듈은 OpenMetadata 팀이 정한 기능 영역으로 묶어 보여 준다(`.github/kb/areas.json`, 출처 커밋은 파일 안에 있음).
+
+| `module-map/` 안의 파일 | 내용 |
+|---|---|
+| `AREAS.md`, `areas/<영역>.md` | 영역 목록과 영역별 모듈 설명. 원인 모듈을 고를 때 읽는다 |
+| `modules/<폴더>.md` | 모듈 안의 파일마다 설명과 이어진 파일 전체 |
+| `graph.json` | 모든 파일의 관계(참조, 호출, 스키마, API, 짝 구현). 따라가면 모든 depth 에 닿는다 |
+| `notes.json` | 설명 원본. 쓸 때의 코드 해시와 함께 저장해 나중에 바뀌었는지 안다 |
+
+이슈 하나를 처리하는 순서:
+1. 현재 코드로 관계를 다시 계산하고 쌓인 설명을 붙인다
+2. Claude 가 영역과 원인 모듈(1depth)을 고른다
+3. 고른 모듈에 직접 이어진 파일(2depth)만 후보로 펼친다
+4. Claude 가 후보를 보고 분석한다. 설명이 없는 파일은 설명을 쓴다
+5. 실제로 읽은 파일의 설명만 저장한다. 다음 이슈가 이어서 쓴다
+
+설명을 다시 쓰는 때: 모듈의 파일 구성이 달라지면 항상, 내용만 바뀌면 이슈에서 그 영역을 볼 때 Claude 가 영향이 있다고 판단한 경우.
+
+- 모듈 설명 만들기: Actions 의 **Module Map**. 다시 실행하면 빠진 모듈만 쓴다
+- `map` 조건: 회차마다 **Test** 를 따로 실행한다(회차 칸에 하나만). 처음부터 돌리면 `map-base` 상태에서 시작하고, 중간에 멈추면 남은 케이스만 넣어 이어서 돌린다
+- Java 호출은 무료 도구 [codebase-memory-mcp](https://github.com/DeusData/codebase-memory-mcp) 로 찾는다. 나머지 관계는 `module_map.py` 가 찾는다

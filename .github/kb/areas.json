@@ -1,0 +1,1206 @@
+{
+ "source": "https://github.com/open-metadata/OpenMetadata/blob/cc6fd9e32ac0497744965ee9a2c7817f4c8a396a/.github/",
+ "files": {
+  "java": "java-tests/impact-map.json",
+  "ui": "playwright/impact-map.json"
+ },
+ "areas": [
+  {
+   "name": "core",
+   "side": "java",
+   "description": "The entity framework and server wiring every entity goes through: a change here can break any IT, so it runs the full suite.",
+   "sources": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/Entity.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/TypeRegistry.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/ResourceRegistry.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/JsonPatch*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/FunctionList.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/OpenMetadataApplication*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/initialization/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Entity*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/CollectionDAO*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/*ListFilter*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/locator/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Read*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Bulk*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ChildField*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/CoreRelationship*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Deadlock*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Deletion*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/FqnKeyedRow*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Filter.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/HikariCP*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/MemoryCount*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Quartz*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Repository*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/SharedRowMappers*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TransactionRollback*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TimeSeriesDAOs*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Asset*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/Entity*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/Collection*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/filters/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/mapper/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/exception/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/lock/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/Entity*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/RestUtil.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/FullyQualifiedName.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/ChildFieldResolver.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/JsonPatchUtils.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/relationshipcleanup/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/jdbi/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/DIContainer.java",
+    "openmetadata-spec/src/main/resources/json/schema/type/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/data/restoreEntity.json",
+    "openmetadata-spec/src/main/java/**",
+    "openmetadata-spec/src/main/antlr4/**",
+    "common/src/main/**"
+   ]
+  },
+  {
+   "name": "sdk",
+   "side": "java",
+   "description": "The Java SDK the ITs call the server through. The ITs that name a changed SDK class, directly or through other SDK classes, cover it.",
+   "sources": [
+    "openmetadata-sdk/**"
+   ]
+  },
+  {
+   "name": "shared-utilities",
+   "side": "java",
+   "description": "Helpers with no area of their own. The ITs that name them, their callers' areas and the smoke set cover a change.",
+   "sources": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/FunctionList.java"
+   ]
+  },
+  {
+   "name": "databases",
+   "side": "java",
+   "description": "Databases, schemas, tables, stored procedures.",
+   "sources": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/databases/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Database*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Table*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/StoredProcedure*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/TableUtil.java",
+    "openmetadata-service/src/main/resources/json/data/database*/**",
+    "openmetadata-service/src/main/resources/json/data/table/**",
+    "openmetadata-spec/src/main/resources/json/schema/entity/data/database*.json",
+    "openmetadata-spec/src/main/resources/json/schema/entity/data/table.json",
+    "openmetadata-spec/src/main/resources/json/schema/entity/data/storedProcedure.json"
+   ]
+  },
+  {
+   "name": "dashboards-charts",
+   "side": "java",
+   "description": "Dashboards, charts, dashboard data models.",
+   "sources": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/dashboards/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/charts/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/datamodels/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Dashboard*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Chart*",
+    "openmetadata-spec/src/main/resources/json/schema/entity/data/dashboard*.json",
+    "openmetadata-spec/src/main/resources/json/schema/entity/data/chart.json"
+   ]
+  },
+  {
+   "name": "apis",
+   "side": "java",
+   "description": "API collections and endpoints.",
+   "sources": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/apis/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/services/apiservices/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/API*",
+    "openmetadata-spec/src/main/resources/json/schema/entity/data/api*.json"
+   ]
+  },
+  {
+   "name": "ml-models",
+   "side": "java",
+   "description": "ML models.",
+   "sources": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/mlmodels/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/services/mlmodel/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/MlModel*",
+    "openmetadata-spec/src/main/resources/json/schema/entity/data/mlmodel.json"
+   ]
+  },
+  {
+   "name": "messaging-pipelines-storage",
+   "side": "java",
+   "description": "Topics, pipelines, containers and search-index entities.",
+   "sources": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/topics/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/pipelines/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/storages/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/searchindex/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Topic*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Pipeline*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Container*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/SearchIndex*",
+    "openmetadata-spec/src/main/resources/json/schema/entity/data/topic.json",
+    "openmetadata-spec/src/main/resources/json/schema/entity/data/pipeline.json",
+    "openmetadata-spec/src/main/resources/json/schema/entity/data/container.json",
+    "openmetadata-spec/src/main/resources/json/schema/entity/data/searchIndex.json"
+   ]
+  },
+  {
+   "name": "search",
+   "side": "java",
+   "description": "Search: indexing, index mappings and documents, queries and ranking, the ES/OS clients, vector search, reindexing.",
+   "sources": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/search/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/search/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/system/*Search*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/system/Index*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/events/**/*Search*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/apps/bundles/searchIndex/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/workflows/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/llm/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/IndexMapping*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/SearchReindex*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/testsupport/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/**/OpenSearch*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/**/ElasticSearch*",
+    "openmetadata-shaded-deps/*search-dep/**",
+    "openmetadata-service/src/main/resources/json/data/settings/**",
+    "openmetadata-spec/src/main/resources/json/schema/search/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/search/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/createEventPublisherJob.json",
+    "openmetadata-spec/src/main/resources/elasticsearch/**",
+    "openmetadata-spec/src/main/java/org/openmetadata/search/**"
+   ]
+  },
+  {
+   "name": "lineage",
+   "side": "java",
+   "description": "Lineage, column lineage, OpenLineage.",
+   "sources": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/lineage/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/lineage/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Lineage*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/openlineage/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/Lineage*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/DomainLineage*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/search/lineage/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/search/*Lineage*",
+    "openmetadata-service/src/main/resources/json/data/lineage/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/lineage/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/entityRelationship/**"
+   ]
+  },
+  {
+   "name": "events-notifications",
+   "side": "java",
+   "description": "Change events, event subscriptions, alerts, notification templates and channels, email.",
+   "sources": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/events/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/alerting/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/events/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EventSubscription*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/NotificationTemplate*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ChangeEvent*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/ChangeEvent*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/email/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/branding/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/resourcepath/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/WebsocketNotification*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ChangeSummar*",
+    "openmetadata-service/src/main/resources/json/data/notifications/**",
+    "openmetadata-service/src/main/resources/json/data/eventsubscription/**",
+    "openmetadata-service/src/main/resources/json/data/AlertCatalog.json",
+    "openmetadata-spec/src/main/resources/json/schema/events/**",
+    "openmetadata-spec/src/main/resources/json/schema/email/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/events/**",
+    "openmetadata-spec/src/main/resources/json/schema/entity/events/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/handlebarsHelpers.json"
+   ]
+  },
+  {
+   "name": "security",
+   "side": "java",
+   "description": "Authentication, authorization, policies, roles, bots, tokens, SCIM.",
+   "sources": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/security/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/auth/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/scim/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/fernet/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/permissions/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/rbac/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/policies/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/bots/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/scim/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Policy*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Role*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Bot*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Token*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/oauth/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/AccessControl*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/OAuth*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/*Token*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/Password*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/Ldap*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/AuthenticationMechanism*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/OAuth2*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/Outbound*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/URLValidator.java",
+    "openmetadata-service/src/main/resources/json/data/policy/**",
+    "openmetadata-service/src/main/resources/json/data/role/**",
+    "openmetadata-service/src/main/resources/json/data/bot*/**",
+    "openmetadata-spec/src/main/resources/json/schema/security/**",
+    "openmetadata-spec/src/main/resources/json/schema/auth/**",
+    "openmetadata-spec/src/main/resources/json/schema/scim/**",
+    "openmetadata-spec/src/main/resources/json/schema/entity/policies/**",
+    "openmetadata-spec/src/main/resources/json/schema/entity/teams/role.json",
+    "openmetadata-spec/src/main/resources/json/schema/entity/bot.json",
+    "openmetadata-spec/src/main/resources/json/schema/api/policies/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/scim/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/createBot.json",
+    "conf/openmetadata.yaml"
+   ]
+  },
+  {
+   "name": "secrets",
+   "side": "java",
+   "description": "Secrets managers and the encrypted connection fields they protect.",
+   "sources": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/secrets/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/fernet/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/**/*Secret*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/AwsCredentials*"
+   ]
+  },
+  {
+   "name": "teams-users",
+   "side": "java",
+   "description": "Users, teams, personas.",
+   "sources": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/teams/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/User*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Team*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Persona*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/UserUtil.java",
+    "openmetadata-service/src/main/resources/json/data/user/**",
+    "openmetadata-service/src/main/resources/json/data/team/**",
+    "openmetadata-spec/src/main/resources/json/schema/entity/teams/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/teams/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/setOwner.json"
+   ]
+  },
+  {
+   "name": "domains",
+   "side": "java",
+   "description": "Domains and data products.",
+   "sources": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/domains/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Domain*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/DataProduct*",
+    "openmetadata-spec/src/main/resources/json/schema/entity/domains/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/domains/**"
+   ]
+  },
+  {
+   "name": "glossary-tags",
+   "side": "java",
+   "description": "Glossaries, glossary terms, tags, classifications, recognizers.",
+   "sources": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/glossary/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/glossary/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/tags/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Glossary*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/CustomPropertyReferences.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Tag*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Classification*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/RecognizerFeedback*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TermRelation*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/Glossary*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/TagUsage*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/MoveGlossaryTerm*",
+    "openmetadata-service/src/main/resources/json/data/glossary/**",
+    "openmetadata-service/src/main/resources/json/data/tags/**",
+    "openmetadata-service/src/main/resources/json/data/classification/**",
+    "openmetadata-spec/src/main/resources/json/schema/entity/data/glossary*.json",
+    "openmetadata-spec/src/main/resources/json/schema/type/glossaryTermProperty.json",
+    "openmetadata-spec/src/main/resources/json/schema/entity/classification/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/classification/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/addGlossaryToAssetsRequest.json",
+    "openmetadata-spec/src/main/resources/json/schema/api/addTagToAssetsRequest.json",
+    "openmetadata-spec/src/main/resources/json/schema/api/validateGlossaryTagsRequest.json",
+    "openmetadata-spec/src/main/resources/json/schema/api/data/glossary*",
+    "openmetadata-spec/src/main/resources/json/schema/api/data/loadGlossary.json",
+    "openmetadata-spec/src/main/resources/json/schema/api/data/updateTermRelation.json",
+    "openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/Glossary*IT.java",
+    "openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/GlossaryTermITSupport.java",
+    "openmetadata-service/src/test/java/org/openmetadata/service/glossary/**"
+   ]
+  },
+  {
+   "name": "ontology",
+   "side": "java",
+   "description": "Ontology, relationship types.",
+   "sources": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/ontology/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/ontology/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Ontology*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/RelationshipType*",
+    "openmetadata-spec/src/main/resources/json/schema/entity/data/ontology*.json",
+    "openmetadata-spec/src/main/resources/json/schema/type/ontology*.json",
+    "openmetadata-service/src/main/resources/json/data/ontology/**",
+    "openmetadata-service/src/main/resources/json/data/policy/Ontology*.json",
+    "openmetadata-service/src/main/resources/json/data/role/Ontology*.json",
+    "openmetadata-service/src/main/java/org/openmetadata/service/migration/utils/v210/OntologyRolesMigration.java",
+    "openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/OntologyRoles*IT.java",
+    "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/OntologyOwnerInheritanceTest.java",
+    "openmetadata-spec/src/main/resources/json/schema/api/data/*Ontology*",
+    "openmetadata-spec/src/main/resources/json/schema/api/data/ontology*",
+    "openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/Ontology*IT.java",
+    "openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/IndependentOntologyApprovalIT.java",
+    "openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/IndependentOntologyReleaseKindCountsIT.java",
+    "openmetadata-service/src/test/java/org/openmetadata/service/ontology/OntologyReleaseComparisonTest.java",
+    "openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/IndependentOntologyReviewFilterIT.java",
+    "openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/OntologyConcurrentHardDeleteIT.java",
+    "openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/IndependentOntologyReleaseIT.java",
+    "openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/IndependentOntologyPublicationIT.java",
+    "openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/IndependentOntologyUrnIriExportIT.java",
+    "openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/IndependentOntologyActivationIT.java",
+    "openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/IndependentOntologyReviewNoticeIT.java",
+    "openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/IndependentOntologyReleaseValidationIT.java",
+    "openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/IndependentOntologyAxiomIT.java",
+    "openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/IndependentOntologyAuthorizationIT.java",
+    "openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/IndependentOntologyDraftReadIT.java",
+    "openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/IndependentOntologyConceptDeleteImpactIT.java",
+    "openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/OntologyDraftQueryIT.java",
+    "openmetadata-service/src/test/java/org/openmetadata/service/ontology/OntologyDraftQueryTest.java",
+    "openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/NativeOntologyImportReviewIT.java",
+    "openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/NativeOntologyPartialImportIT.java",
+    "openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/NativeOntologyPartialImportPropertyIT.java",
+    "openmetadata-service/src/test/java/org/openmetadata/service/rdf/NativeOntologyImportItemsTest.java",
+    "openmetadata-service/src/test/java/org/openmetadata/service/rdf/UpstreamOntologyImportTest.java",
+    "openmetadata-service/src/test/resources/ontology/upstream/**",
+    "openmetadata-service/src/test/java/org/openmetadata/service/resources/ontology/**",
+    "openmetadata-service/src/test/java/org/openmetadata/service/ontology/OntologyReleaseValidationTest.java",
+    "openmetadata-service/src/test/java/org/openmetadata/service/ontology/OntologyStructureValidatorTest.java",
+    "openmetadata-service/src/test/java/org/openmetadata/service/ontology/OntologyReleaseReuseTest.java",
+    "openmetadata-service/src/test/java/org/openmetadata/service/ontology/OntologyConceptSqlGeneratorTest.java",
+    "openmetadata-service/src/test/java/org/openmetadata/service/ontology/OntologyConceptQueryServiceTest.java",
+    "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/OntologyReleaseRepositoryTest.java",
+    "openmetadata-service/src/test/java/org/openmetadata/service/ontology/OntologyPackSlicePlanTest.java",
+    "openmetadata-service/src/test/java/org/openmetadata/service/ontology/OntologyReleaseManifestTest.java",
+    "openmetadata-service/src/test/java/org/openmetadata/service/ontology/OntologyReleaseReaderTest.java",
+    "openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/NativeOntologyCapacityPerfIT.java",
+    "openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/RdfLibraryPackActivationIT.java",
+    "openmetadata-service/src/test/java/org/openmetadata/service/ontology/OntologyPackModelsTest.java",
+    "openmetadata-service/src/test/java/org/openmetadata/service/ontology/OntologyPackInstallationsTest.java",
+    "openmetadata-service/src/test/java/org/openmetadata/service/ontology/OntologyChangeApplicationServiceTest.java",
+    "openmetadata-service/src/test/java/org/openmetadata/service/rdf/SafeRdfModelParserTest.java"
+   ]
+  },
+  {
+   "name": "ontology-packs",
+   "side": "java",
+   "description": "Bundled ontology packs: their content, the importer that plans them and the job that installs them. Selects the pack install and subclass ITs; every pack's plan is pinned by BundledOntologyPackImportTest.",
+   "sources": [
+    "openmetadata-service/src/main/resources/json/data/ontology/packs/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/rdf/NativeOntologyRdfImporter.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/ontology/OntologyPackInstall*.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/ontology/OntologyPackSlice*.java"
+   ]
+  },
+  {
+   "name": "rdf",
+   "side": "java",
+   "description": "The RDF store, SPARQL, linked data.",
+   "sources": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/rdf/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/rdf/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/apps/bundles/rdf/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Rdf*",
+    "openmetadata-spec/src/main/resources/json/schema/api/rdf/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/data/rdf*",
+    "openmetadata-spec/src/main/resources/rdf/**",
+    "openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/Rdf*IT.java",
+    "openmetadata-service/src/test/java/org/openmetadata/service/rdf/RdfShaclReportMapperTest.java",
+    "openmetadata-service/src/test/java/org/openmetadata/service/rdf/NativeOntologyShapesTest.java",
+    "openmetadata-service/src/test/java/org/openmetadata/service/rdf/OntologyReleaseProjectionTest.java",
+    "openmetadata-service/src/test/resources/rdf/shapes/malformed-native-test.ttl"
+   ]
+  },
+  {
+   "name": "governance",
+   "side": "java",
+   "description": "Governance workflows, approvals, intake forms, rules.",
+   "sources": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/governance/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/governance/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Workflow*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Governance*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/rules/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/IntakeForm*",
+    "openmetadata-service/src/main/resources/json/data/governance/**",
+    "openmetadata-service/src/main/resources/json/governance/**",
+    "openmetadata-spec/src/main/resources/json/schema/governance/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/governance/**"
+   ]
+  },
+  {
+   "name": "feeds-tasks-activity",
+   "side": "java",
+   "description": "Feeds, threads, tasks, announcements, activity, conversations, suggestions, websockets.",
+   "sources": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/feeds/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/tasks/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/activity/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/tasks/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Feed*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Task*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Announcement*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Activity*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Conversation*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/socket/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/sse/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/ActivityStream*",
+    "openmetadata-service/src/main/resources/json/data/taskFormSchemas/**",
+    "openmetadata-spec/src/main/resources/json/schema/entity/feed/**",
+    "openmetadata-spec/src/main/resources/json/schema/entity/tasks/**",
+    "openmetadata-spec/src/main/resources/json/schema/entity/activity/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/feed/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/tasks/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/voteRequest.json"
+   ]
+  },
+  {
+   "name": "data-quality",
+   "side": "java",
+   "description": "Test cases, suites, definitions, results, incidents, profiles.",
+   "sources": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/dqtests/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/entityProfiles/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestCase*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/GeneratedTestScope.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/IncidentGroup*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/IncidentOpenInterval*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestSuite*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestDefinition*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityProfile*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/DataQuality*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/incidentSeverityClassifier/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/OrphanTestCase*",
+    "openmetadata-service/src/main/resources/json/data/tests/**",
+    "openmetadata-service/src/main/resources/json/data/testCase/**",
+    "openmetadata-service/src/main/resources/json/data/dataQualityDimension/**",
+    "openmetadata-spec/src/main/resources/json/schema/tests/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/tests/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/data/createTableProfile.json",
+    "bootstrap/sql/migrations/native/2.1.1/**"
+   ]
+  },
+  {
+   "name": "data-contracts",
+   "side": "java",
+   "description": "Data contracts and their validation.",
+   "sources": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/datacontract/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/data/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/DataContract*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/apps/bundles/dataContracts/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/OD*Converter*",
+    "openmetadata-spec/src/main/resources/json/schema/entity/datacontract/**",
+    "openmetadata-spec/src/main/resources/odcs/**",
+    "openmetadata-spec/scripts/**"
+   ]
+  },
+  {
+   "name": "apps-jobs",
+   "side": "java",
+   "description": "Applications, the app scheduler and marketplace, background jobs.",
+   "sources": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/apps/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/apps/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jobs/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/App*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/AppMarketPlace*",
+    "openmetadata-service/src/main/resources/json/data/app/**",
+    "openmetadata-service/src/main/resources/json/data/appMarketPlaceDefinition/**",
+    "openmetadata-service/src/main/resources/applications/**",
+    "openmetadata-spec/src/main/resources/json/schema/entity/applications/**",
+    "openmetadata-spec/src/main/resources/json/schema/jobs/**"
+   ]
+  },
+  {
+   "name": "data-insights",
+   "side": "java",
+   "description": "Data insights, KPIs, report data, web analytics.",
+   "sources": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/dataInsight/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/apps/bundles/insights/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/datainsight/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/kpi/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/analytics/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/**/*DataInsight*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Kpi*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ReportData*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/WebAnalytic*",
+    "openmetadata-service/src/main/resources/dataInsights/**",
+    "openmetadata-service/src/main/resources/json/data/dataInsight/**",
+    "openmetadata-service/src/main/resources/json/data/analytics/**",
+    "openmetadata-spec/src/main/resources/json/schema/dataInsight/**",
+    "openmetadata-spec/src/main/resources/json/schema/analytics/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/dataInsight/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/analytics/**"
+   ]
+  },
+  {
+   "name": "ingestion-pipelines",
+   "side": "java",
+   "description": "Ingestion pipelines, pipeline service clients, test connections, automations, ingestion logs.",
+   "sources": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/clients/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/logstorage/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/services/ingestionpipelines/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/services/connections/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/automations/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/IngestionPipeline*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestConnection*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Workflow*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/monitoring/*Ingestion*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/monitoring/ServiceProgress*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/IngestionPipelineBuilder*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/OpenMetadataConnectionBuilder*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/OrphanIngestionPipeline*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/PipelineStatus*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/QueryRunner*",
+    "openmetadata-service/src/main/resources/json/data/testConnections/**",
+    "openmetadata-spec/src/main/resources/json/schema/metadataIngestion/**",
+    "openmetadata-spec/src/main/resources/json/schema/entity/automations/**",
+    "openmetadata-spec/src/main/resources/json/schema/entity/services/ingestionPipelines/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/automations/**",
+    "openmetadata-spec/src/main/java/org/openmetadata/sdk/**"
+   ]
+  },
+  {
+   "name": "k8s",
+   "side": "java",
+   "description": "The Kubernetes operator and the k8s pipeline client.",
+   "sources": [
+    "openmetadata-k8s-operator/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/clients/pipeline/k8s/**"
+   ]
+  },
+  {
+   "name": "services",
+   "side": "java",
+   "description": "Service entities and their connection schemas.",
+   "sources": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/services/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/*Service*",
+    "openmetadata-service/src/main/resources/json/data/*Service/**",
+    "openmetadata-spec/src/main/resources/json/schema/entity/services/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/services/**",
+    "openmetadata-spec/src/main/resources/json/schema/entity/utils/**"
+   ]
+  },
+  {
+   "name": "columns",
+   "side": "java",
+   "description": "Column-level operations across assets.",
+   "sources": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/columns/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Column*",
+    "openmetadata-spec/src/main/resources/json/schema/entity/column/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/data/*Column*",
+    "openmetadata-spec/src/main/resources/json/schema/api/data/updateColumn.json"
+   ]
+  },
+  {
+   "name": "types-custom-properties",
+   "side": "java",
+   "description": "Entity types and custom properties.",
+   "sources": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/types/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Type*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/CustomPropertyReferences*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/SchemaFieldExtractor*",
+    "openmetadata-spec/src/main/resources/json/schema/entity/type.json",
+    "openmetadata-spec/src/main/resources/json/schema/api/createType.json"
+   ]
+  },
+  {
+   "name": "bulk-csv",
+   "side": "java",
+   "description": "CSV import/export and bulk asset operations.",
+   "sources": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/csv/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/csv/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jobs/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/CSV*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/*Bulk*",
+    "openmetadata-service/src/main/java/org/openmetadata/csv/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/bulk*.json",
+    "openmetadata-spec/src/main/resources/json/schema/api/data/bulk*"
+   ]
+  },
+  {
+   "name": "cache",
+   "side": "java",
+   "description": "The entity and search caches, Redis.",
+   "sources": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/cache/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/**/*Redis*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/config/*Cache*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/RequestEntityCache*"
+   ]
+  },
+  {
+   "name": "migrations-seed-data",
+   "side": "java",
+   "description": "Schema migrations, seed data and the operations CLI.",
+   "sources": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/migration/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/seeding/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Migration*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/OpenMetadataOperations*",
+    "openmetadata-service/src/main/resources/json/data/**",
+    "bootstrap/sql/**",
+    "bootstrap/*.sh",
+    "conf/operations.yaml"
+   ]
+  },
+  {
+   "name": "system-config",
+   "side": "java",
+   "description": "Configuration, settings, system and health endpoints, limits, monitoring, logging.",
+   "sources": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/config/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/system/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/settings/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/limits/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/version/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/limits/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/monitoring/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/swagger/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/logging/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/dbtune/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/System*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/StoredSecurityConfiguration.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/OpenMetadataServerHealthCheck.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/StartupTimer*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/OMMicroMeter*",
+    "openmetadata-service/src/main/java/org/openmetadata/DefaultOperationalConfigProvider.java",
+    "openmetadata-service/src/main/resources/monitoring/**",
+    "openmetadata-service/src/main/resources/logback.xml",
+    "openmetadata-service/src/main/resources/openapi.yml",
+    "openmetadata-service/src/main/resources/META-INF/**",
+    "openmetadata-spec/src/main/resources/json/schema/configuration/**",
+    "openmetadata-spec/src/main/resources/json/schema/system/**",
+    "openmetadata-spec/src/main/resources/json/schema/settings/**",
+    "openmetadata-spec/src/main/resources/json/schema/monitoring/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/configuration/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/openMetadataServerVersion.json",
+    "bin/debug-latency.sh",
+    "conf/**"
+   ]
+  },
+  {
+   "name": "audit",
+   "side": "java",
+   "description": "Audit logs.",
+   "sources": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/audit/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/audit/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Audit*"
+   ]
+  },
+  {
+   "name": "ai-mcp-context",
+   "side": "java",
+   "description": "AI agents and governance, the MCP server, context memory, prompts, LLM clients.",
+   "sources": [
+    "openmetadata-mcp/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/aicontext/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/context/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/llm/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/clients/llm/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/ai/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/mcp/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/context/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/data/moveContextFileRequest.json",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/AI*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Agent*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/LLM*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Mcp*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ContextMemory*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/PromptTemplate*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/RegistryDefinition*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/AiGovernance*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/AuditReport*",
+    "openmetadata-service/src/main/resources/json/data/aiGovernance/**",
+    "openmetadata-spec/src/main/resources/json/schema/entity/ai/**",
+    "openmetadata-spec/src/main/resources/json/schema/entity/context/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/ai/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/context/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/mcp/**",
+    "openmetadata-spec/src/main/resources/json/schema/entity/data/contextFileContent.json"
+   ]
+  },
+  {
+   "name": "drives-attachments",
+   "side": "java",
+   "description": "Drives, files, folders, spreadsheets, attachments.",
+   "sources": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/drives/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/drive/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/attachments/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/attachments/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Directory*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/File*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Spreadsheet*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Worksheet*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Folder*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ContextFile*",
+    "openmetadata-service/src/main/resources/json/data/directory/**",
+    "openmetadata-service/src/main/resources/json/data/file/**",
+    "openmetadata-service/src/main/resources/json/data/spreadsheet/**",
+    "openmetadata-service/src/main/resources/json/data/worksheet/**",
+    "openmetadata-service/src/main/resources/json/data/driveService/**",
+    "openmetadata-spec/src/main/resources/json/schema/attachments/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/attachments/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/data/contextFile*.json"
+   ]
+  },
+  {
+   "name": "knowledge-docstore",
+   "side": "java",
+   "description": "Knowledge pages, the document store, learning resources.",
+   "sources": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/docstore/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/knowledge/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/learning/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/docstore/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Document*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Knowledge*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/LearningResource*",
+    "openmetadata-service/src/main/resources/json/data/document/**",
+    "openmetadata-service/src/main/resources/json/data/learningResource/**",
+    "openmetadata-spec/src/main/resources/json/schema/entity/docStore/**",
+    "openmetadata-spec/src/main/resources/json/schema/entity/learning/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/docStore/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/learning/**",
+    "openmetadata-spec/src/main/resources/json/schema/entity/data/article.json",
+    "openmetadata-spec/src/main/resources/json/schema/entity/data/page*.json",
+    "openmetadata-spec/src/main/resources/json/schema/entity/data/quickLink.json",
+    "openmetadata-spec/src/main/resources/json/schema/api/data/createPage.json"
+   ]
+  },
+  {
+   "name": "queries-usage-metrics",
+   "side": "java",
+   "description": "Queries, usage, metrics.",
+   "sources": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/query/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/usage/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/metrics/**",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Query*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Usage*",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/Metric*",
+    "openmetadata-service/src/main/resources/json/data/metric/**",
+    "openmetadata-spec/src/main/resources/json/schema/api/data/metric*",
+    "openmetadata-spec/src/main/resources/json/schema/entity/data/queryCost*"
+   ]
+  },
+  {
+   "name": "certification",
+   "side": "java",
+   "description": "Certification of assets.",
+   "sources": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/**/*Certification*"
+   ]
+  },
+  {
+   "name": "it-harness",
+   "side": "java",
+   "description": "The IT harness and its own tests.",
+   "sources": [
+    "openmetadata-integration-tests/src/test/java/org/openmetadata/it/architecture/**",
+    "openmetadata-integration-tests/src/test/java/org/openmetadata/it/bootstrap/**",
+    "openmetadata-integration-tests/src/test/java/org/openmetadata/it/server/**",
+    "openmetadata-integration-tests/src/test/java/org/openmetadata/it/util/**",
+    "openmetadata-integration-tests/src/test/java/org/openmetadata/it/factories/**",
+    "openmetadata-integration-tests/src/test/java/org/openmetadata/it/bench/**",
+    "openmetadata-integration-tests/src/test/java/org/openmetadata/it/search/**",
+    "openmetadata-integration-tests/src/test/java/org/openmetadata/service/search/vector/**",
+    "openmetadata-integration-tests/src/test/java/org/openmetadata/it/sso/**",
+    "openmetadata-integration-tests/src/test/resources/**"
+   ]
+  },
+  {
+   "name": "discovery-search",
+   "side": "ui",
+   "description": "",
+   "sources": [
+    "openmetadata-ui/src/main/resources/ui/src/components/Explore/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/ExploreV1/**",
+    "openmetadata-ui/src/main/resources/ui/src/hooks/discovery/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/ExplorePage*/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/GlobalSearch*/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/SearchDropdown/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/SearchIndex*/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/discovery/explore/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/GlobalSearchBar/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/SearchSettings/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/SearchedData/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/SearchSettingsPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/context/GlobalSearchProvider/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/platform/ai-shell/GlobalSearch/**"
+   ]
+  },
+  {
+   "name": "data-assets",
+   "side": "ui",
+   "description": "",
+   "sources": [
+    "openmetadata-ui/src/main/resources/ui/src/components/Database/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/Entity/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/Dashboard/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/Topic/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/Pipeline/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/MlModel/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/Container/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/DriveService/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/*DetailsPage*/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/TableDetailsPageV1/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/DatabaseSchemaPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/DatabaseDetailsPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/StoredProcedure/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/ServiceDetailsPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/EntityVersionPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/common/EntityDescription/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/APIEndpoint/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/Chart/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/DataAssetSummaryPanelV1/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/DataAssetRules/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/SearchIndexVersion/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/Suggestions/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/discovery/database/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/discovery/entity/**",
+    "openmetadata-ui/src/main/resources/ui/src/context/RuleEnforcementProvider/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/APICollectionPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/APIEndpointPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/ContainerPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/DataModelPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/MlModelPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/TopicDetails/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/PipelineDetails/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/QueryPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/AddQueryPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/DatabaseSchemaVersionPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/DatabaseVersionPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/ServiceVersionPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/CustomizeDetailsPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/entity/**"
+   ]
+  },
+  {
+   "name": "glossary-classification",
+   "side": "ui",
+   "description": "",
+   "sources": [
+    "openmetadata-ui/src/main/resources/ui/src/components/Glossary/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/Tag/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/Classification*/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/Glossary*/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/Tags*/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/Classification*/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/TagPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/governance/glossary/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/common/GlossaryTermPicker/**"
+   ]
+  },
+  {
+   "name": "domains-data-products",
+   "side": "ui",
+   "description": "",
+   "sources": [
+    "openmetadata-ui/src/main/resources/ui/src/components/Domain/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/DataProducts/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/DomainListing/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/DataProduct/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/CustomizableDomainPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/CustomizableDataProductPage/**"
+   ]
+  },
+  {
+   "name": "data-quality-observability",
+   "side": "ui",
+   "description": "",
+   "sources": [
+    "openmetadata-ui/src/main/resources/ui/src/components/DataQuality/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/observability/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/DataQuality/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/IncidentManager/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/TestSuite*/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/TestCase*/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/IncidentManager/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/TestLibrary/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/TestLibrary/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/ProfilerConfigurationPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/DataQualitySettingsPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteIngestionRedirect/**"
+   ]
+  },
+  {
+   "name": "data-contracts",
+   "side": "ui",
+   "description": "",
+   "sources": [
+    "openmetadata-ui/src/main/resources/ui/src/components/DataContract*/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/DataContract*/**"
+   ]
+  },
+  {
+   "name": "lineage",
+   "side": "ui",
+   "description": "",
+   "sources": [
+    "openmetadata-ui/src/main/resources/ui/src/components/Lineage/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityLineage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/*Lineage*/**",
+    "openmetadata-ui/src/main/resources/ui/src/utils/EntityLineageUtils*",
+    "openmetadata-ui/src/main/resources/ui/src/components/LineageTable/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/discovery/lineage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/PlatformLineage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/LineageConfigPage/**"
+   ]
+  },
+  {
+   "name": "metrics",
+   "side": "ui",
+   "description": "",
+   "sources": [
+    "openmetadata-ui/src/main/resources/ui/src/components/Metric*/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/Metric*/**"
+   ]
+  },
+  {
+   "name": "services-ingestion-agents",
+   "side": "ui",
+   "description": "",
+   "sources": [
+    "openmetadata-ui/src/main/resources/ui/src/components/Settings/Services/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/integration/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/ServiceInsights/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/Settings/Applications/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/ServiceDetailsPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/AddIngestionPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/EditIngestionPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/ServicesPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/AddServicePage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/EditConnectionFormPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/common/TestConnection/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/common/FormBuilderV1/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/common/ServiceDocPanel/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/common/LogViewerModal/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/common/AirflowMessageBanner/**",
+    "openmetadata-ui/src/main/resources/ui/src/context/AirflowStatusProvider/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/AppInstall/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/Application/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/EmbeddedAddServicePage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/MarketPlacePage/**"
+   ]
+  },
+  {
+   "name": "tasks-activity",
+   "side": "ui",
+   "description": "",
+   "sources": [
+    "openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/TasksPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/Announcement*/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/activity-feed/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/NotificationBox/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/platform/settings/announcements/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/common/AnnouncementsWidget/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/TaskFormSettingsPage/**"
+   ]
+  },
+  {
+   "name": "access-users-teams",
+   "side": "ui",
+   "description": "",
+   "sources": [
+    "openmetadata-ui/src/main/resources/ui/src/components/Settings/Team/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/Settings/Users/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/Settings/Bot/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/UserListPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/TeamsPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/RolesPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/PoliciesPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/BotsPageV1/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/UserPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/context/PermissionProvider/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/BotDetailsPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/CreateUserPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/OnlineUsersPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/ProfileCard/**"
+   ]
+  },
+  {
+   "name": "auth-sso",
+   "side": "ui",
+   "description": "",
+   "sources": [
+    "openmetadata-ui/src/main/resources/ui/src/components/Auth/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/AppRouter/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/SettingsSso/**",
+    "openmetadata-ui/src/main/resources/ui/src/utils/Auth*",
+    "openmetadata-ui/src/main/resources/ui/src/hooks/useAuth*",
+    "openmetadata-ui/src/main/resources/ui/src/pages/LoginPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/SignUp/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/ForgotPassword/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/ResetPassword/**",
+    "openmetadata-ui/src/main/resources/ui/src/hooks/authHooks.ts",
+    "openmetadata-ui/src/main/resources/ui/src/pages/LogoutPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/SamlCallback/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/common/LoginButton/**"
+   ]
+  },
+  {
+   "name": "alerts-notifications",
+   "side": "ui",
+   "description": "",
+   "sources": [
+    "openmetadata-ui/src/main/resources/ui/src/components/Alerts/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/Settings/Alerts/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/NotificationListPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/ObservabilityAlert*/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/AlertDetailsPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/AddObservabilityPage/**"
+   ]
+  },
+  {
+   "name": "governance-workflows",
+   "side": "ui",
+   "description": "",
+   "sources": [
+    "openmetadata-ui/src/main/resources/ui/src/pages/Workflow*/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/IntakeForm*/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/WorkflowDefinitions/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/WorkflowDefinitions/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/IntakeForms/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/governance/govern/**"
+   ]
+  },
+  {
+   "name": "platform-settings-shell",
+   "side": "ui",
+   "description": "",
+   "sources": [
+    "openmetadata-ui/src/main/resources/ui/src/components/Settings/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/AppMode*/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/Customiz*/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/MyData/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/Settings*/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/CustomizablePage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/Persona*/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/MyDataPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/AuditLog*/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/CustomProperties*/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/NavBar/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/AppBar/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/Sidebar*/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/AppContainer/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/AppSidebar/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/AppModeSwitcher/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/AuditLog/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/Learning/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/ProductTour/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/discovery/home/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/platform/persona/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/platform/ai-shell/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/platform/settings/SettingsSourceBanner/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/platform/settings/mcp/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/platform/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/GlobalSettingPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/SettingsNavigationPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/CustomizeAppModeSidebarPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/AppearanceConfigSettingsPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/EmailConfigSettingsPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/EditEmailConfigPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/LearningResourcesPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/SwaggerPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/Configuration/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/OmHealth/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/AccessNotAllowedPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/ForbiddenPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/PageNotFound/**"
+   ]
+  },
+  {
+   "name": "ai-context-mcp",
+   "side": "ui",
+   "description": "",
+   "sources": [
+    "openmetadata-ui/src/main/resources/ui/src/components/ContextCenter/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/ContextCenter*/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/discovery/context-center/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/KnowledgeCenter/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/KnowledgeCenterFilterPage/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/KnowledgePageVersionPage/**"
+   ]
+  },
+  {
+   "name": "ontology-rdf",
+   "side": "ui",
+   "description": "",
+   "sources": [
+    "openmetadata-ui/src/main/resources/ui/src/components/OntologyExplorer/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/Ontology*/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/SparqlQueryConsole/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/discovery/knowledge-graph/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/governance/ontology/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/governance/ontology/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/SparqlPlayground/**",
+    "openmetadata-ui/src/main/resources/ui/src/context/OntologyDraft/**"
+   ]
+  },
+  {
+   "name": "data-insights",
+   "side": "ui",
+   "description": "",
+   "sources": [
+    "openmetadata-ui/src/main/resources/ui/src/components/DataInsight*/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/DataInsight*/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/KPI*/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/WebAnalytics/**"
+   ]
+  },
+  {
+   "name": "bulk-import-export",
+   "side": "ui",
+   "description": "",
+   "sources": [
+    "openmetadata-ui/src/main/resources/ui/src/components/BulkEdit*/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/common/EntityImport/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/UploadFile/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/EntityImport/**"
+   ]
+  },
+  {
+   "name": "data-marketplace",
+   "side": "ui",
+   "description": "",
+   "sources": [
+    "openmetadata-ui/src/main/resources/ui/src/components/DataMarketplace/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/DataMarketplace*/**",
+    "openmetadata-ui/src/main/resources/ui/src/components/governance/marketplace/**",
+    "openmetadata-ui/src/main/resources/ui/src/pages/CustomizableDataMarketplacePage/**"
+   ]
+  }
+ ]
+}
