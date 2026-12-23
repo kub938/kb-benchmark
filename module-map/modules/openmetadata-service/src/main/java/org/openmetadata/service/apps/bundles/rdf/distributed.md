@@ -40,7 +40,7 @@ RDF 분산 인덱싱. 코디네이터와 실행기가 파티션을 만들고 워
 
 ## RdfPartitionWorker.java
 - 이 파일을 씀 (1): service:apps/bundles/rdf/distributed/ DistributedRdfIndexExecutor.java
-- 이 파일이 씀 (11): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:apps/bundles/rdf/ RdfBatchProcessor.java; service:apps/bundles/rdf/distributed/ DistributedRdfIndexCoordinator.java, RdfIndexPartition.java; service:exception/ SearchIndexException.java; service:jdbi3/ ListFilter.java; service:rdf/ RdfIndexingFields.java; service:workflows/searchIndex/ PaginatedEntitiesSource.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
+- 이 파일이 씀 (12): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:apps/bundles/rdf/ RdfBatchProcessor.java; service:apps/bundles/rdf/distributed/ DistributedRdfIndexCoordinator.java, RdfIndexPartition.java; service:exception/ SearchIndexException.java; service:jdbi3/ ListFilter.java, EntityRepository.java; service:rdf/ RdfIndexingFields.java; service:workflows/searchIndex/ PaginatedEntitiesSource.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
 - 쓰는 스키마 (2): schema:system/ entityError.json; schema:type/ include.json
 
 ## RdfPollingJobNotifier.java

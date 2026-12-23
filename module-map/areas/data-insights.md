@@ -32,7 +32,7 @@ OpenSearchDataInsightsClient. OpenSearch 에 컴포넌트·인덱스 템플릿�
 ## service:apps/bundles/insights/sinks
 ReportDataSink. 처리된 데이터 인사이트 결과를 리포트 데이터 레코드로 변환해 저장한다.
 - 파일 1개
-- 이어진 모듈: schema:system, service:, service:apps/bundles/insights/workflows/costAnalysis, service:apps/bundles/insights/workflows/webAnalytics
+- 이어진 모듈: service:jdbi3, schema:system, service:, service:apps/bundles/insights/workflows/costAnalysis
 
 ## service:apps/bundles/insights/utils
 TimestampUtils. 하루의 시작·끝 타임스탬프 계산과 날짜 문자열 변환, 일수 더하기·빼기를 제공한다.
@@ -67,12 +67,12 @@ DataAssetsWorkflow. 엔티티를 읽어 일별 스냅샷으로 만들고 검색 
 ## service:apps/bundles/insights/workflows/dataAssets/processors/enricher
 엔티티 보강 파이프라인. EnrichmentPipeline 이 단계를 실행하고 VersionResolver 가 버전 구간을, SnapshotMaterializer 가 일별 스냅샷을 만든다.
 - 파일 10개
-- 이어진 모듈: service:apps/bundles/insights/workflows/dataAssets/processors/enricher/steps, service:apps/bundles/insights/workflows/dataAssets/processors, service:apps/bundles/insights/utils, openmetadata-spec/src/main/java/org/openmetadata/schema
+- 이어진 모듈: service:apps/bundles/insights/workflows/dataAssets/processors/enricher/steps, service:apps/bundles/insights/workflows/dataAssets/processors, openmetadata-spec/src/main/java/org/openmetadata/schema, service:apps/bundles/insights/utils
 
 ## service:apps/bundles/insights/workflows/dataAssets/processors/enricher/steps
 엔티티 보강 단계 모음. 소유자 이름과 팀, 티어, 엔티티 상태, 설명 통계와 출처, 태그·티어 출처, 사용자 정의 속성을 스냅샷에 넣는다.
 - 파일 9개
-- 이어진 모듈: service:apps/bundles/insights/workflows/dataAssets/processors/enricher, service:apps/bundles/insights/workflows/dataAssets/processors, service:search, schema:type
+- 이어진 모듈: service:apps/bundles/insights/workflows/dataAssets/processors/enricher, service:apps/bundles/insights/workflows/dataAssets/processors, openmetadata-spec/src/main/java/org/openmetadata/schema, service:search
 
 ## service:apps/bundles/insights/workflows/webAnalytics
 WebAnalyticsWorkflow. 웹 분석 이벤트를 읽어 엔티티 조회와 사용자 활동 리포트 데이터로 만들고 오래된 이벤트를 정리한다.
@@ -117,7 +117,7 @@ Data Insight 이메일 보고서 템플릿 모델. 전체 자산 수 변화를 �
 ## service:resources/datainsight/system
 DataInsightSystemChartResource 가 시스템 차트 데이터를 제공한다. 차트 이름으로 데이터를 조회하고 목록을 반환하며 차트 데이터 스트리밍을 시작하고 멈춘다.
 - 파일 1개
-- 이어진 모듈: service:, service:jdbi3, service:resources, schema:dataInsight/custom
+- 이어진 모듈: service:jdbi3, service:, service:resources, schema:dataInsight/custom
 
 ## service:resources/kpi
 KPI REST API. KpiResource 가 KPI 의 목록·조회·생성·수정·삭제와 KPI 결과 조회를 처리하고 KpiMapper 가 생성 요청을 Kpi 엔티티로 변환한다.

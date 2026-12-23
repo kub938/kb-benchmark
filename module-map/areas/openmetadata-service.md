@@ -7,7 +7,7 @@
 ## service:drive
 컨텍스트 파일에서 텍스트를 뽑는다. ContextFileTextExtractor 가 PDF, 스프레드시트, 오피스 문서, 이미지를 읽고 ContextFileExtractionService 가 비동기로 처리한다.
 - 파일 2개
-- 이어진 모듈: schema:entity/data, service:attachments, service:jdbi3, service:exception
+- 이어진 모듈: service:jdbi3, schema:entity/data, service:attachments, service:exception
 
 ## service:formatter/decorators
 알림 메시지를 대상별 형식으로 바꾸는 MessageDecorator 구현체. Slack, MS Teams, Google Chat, 이메일, 피드용 메시지를 만든다.
@@ -17,7 +17,7 @@
 ## service:formatter/entity
 엔티티 유형별 변경 메시지 포매터. Ingestion pipeline, Pipeline, KPI, Query 의 변경과 결과를 사람이 읽을 문구로 바꾸는 format 이 있다.
 - 파일 6개
-- 이어진 모듈: schema:type, service:formatter/decorators, service:formatter/factory, service:formatter/util
+- 이어진 모듈: schema:type, service:formatter/decorators, service:formatter/util, service:formatter/factory
 
 ## service:formatter/factory
 ParserFactory 가 엔티티 유형에 맞는 EntityFormatter 와 필드 포매터를 골라 돌려준다.
@@ -42,7 +42,7 @@ ChangeEvent 를 알림 메시지로 바꾸는 유틸. FormatterUtil 이 응답�
 ## service:notifications
 알림 메시지 생성의 진입점. HandlebarsNotificationMessageEngine 이 ChangeEvent 로 컨텍스트를 만들고 템플릿을 찾아 채널별 렌더러로 메시지를 만든다.
 - 파일 2개
-- 이어진 모듈: schema:type, service:notifications/channels, service:jdbi3, schema:entity/events
+- 이어진 모듈: schema:type, service:jdbi3, service:notifications/channels, schema:entity/events
 
 ## service:notifications/channels
 알림 채널 렌더러의 공통 기반. ChannelRenderer, BaseMarkdownChannelRenderer 가 HTML 을 마크다운으로 바꾸는 HtmlToMarkdownAdapter, HtmlSanitizer, MarkdownParser 와 함께 메시지를 만든다.

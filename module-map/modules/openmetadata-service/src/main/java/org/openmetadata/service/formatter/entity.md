@@ -8,7 +8,7 @@
 - 쓰는 스키마 (2): schema:entity/feed/ thread.json; schema:type/ entityHistory.json
 
 ## EntityFormatter.java
-- 이 파일을 씀 (6): service:formatter/entity/ DefaultEntityFormatter.java, IngestionPipelineFormatter.java, KpiFormatter.java, PipelineFormatter.java, QueryFormatter.java; service:formatter/factory/ ParserFactory.java
+- 이 파일을 씀 (7): service:formatter/entity/ DefaultEntityFormatter.java, IngestionPipelineFormatter.java, KpiFormatter.java, PipelineFormatter.java, QueryFormatter.java; service:formatter/factory/ ParserFactory.java; service:formatter/util/ FormatterUtil.java
 - 이 파일이 씀 (2): service:formatter/decorators/ MessageDecorator.java; service:formatter/util/ FormatterUtil.java
 - 쓰는 스키마 (2): schema:entity/feed/ thread.json; schema:type/ entityHistory.json
 

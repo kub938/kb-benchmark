@@ -77,7 +77,7 @@ Anthropic, OpenAI, Bedrock, Google Gemini 에 대한 LLM 채팅 완성 클라이
 ## service:search
 검색 계층의 공통 모듈. SearchRepository 와 SearchClient 인터페이스, 인덱스 재생성(DefaultRecreateHandler), 재색인 재시도 큐, 필터 파서, 랭킹 도우미, 컬럼 집계를 담는다.
 - 파일 51개
-- 이어진 모듈: service:search/indexes, service:jdbi3, service:search/elasticsearch, service:search/opensearch
+- 이어진 모듈: service:jdbi3, service:search/indexes, service:search/elasticsearch, service:search/opensearch
 
 ## service:search/capability
 엔티티 유형별 검색 인덱싱 능력 플래그 EntityIndexCapability 와, 이를 엔티티 유형 이름으로 등록하고 찾는 전역 저장소 EntityIndexCapabilityRegistry.
@@ -117,7 +117,7 @@ Elasticsearch 용 쿼리 빌더 ElasticQueryBuilder 와 ElasticQueryBuilderFacto
 ## service:search/lineage
 검색 기반 계보 그래프 계산. AbstractLineageGraphBuilder 와 그래프 크기별 전략(Small, Medium, Large, Streaming), Guava 캐시, 도메인 가지치기(LineageDomainFilter)를 담는다.
 - 파일 18개
-- 이어진 모듈: schema:api/lineage, service:search, common/src/main/java/org/openmetadata/common/utils, service:security/policyevaluator
+- 이어진 모듈: schema:api/lineage, service:search/elasticsearch, service:search/opensearch, service:search
 
 ## service:search/models
 컬럼과 스키마 필드를 평탄화해 검색 문서에 담는 데이터 모델 FlattenColumn 과 FlattenSchemaField.
@@ -192,7 +192,7 @@ OpenSearch 용 쿼리 빌더 OpenSearchQueryBuilder 와 OpenSearchQueryBuilderFa
 ## service:workflows/interfaces
 검색 인덱싱·재인덱싱 워크플로의 공통 인터페이스. Source, Processor, Sink, Stats, TaggedOperation으로 읽기, 처리, 저장 단계를 정의한다.
 - 파일 5개
-- 이어진 모듈: service:apps/bundles/insights/workflows/costAnalysis/processors, service:search/elasticsearch, service:search/opensearch, service:apps/bundles/insights/workflows/dataAssets
+- 이어진 모듈: service:apps/bundles/insights/workflows/dataAssets, service:apps/bundles/insights/workflows/costAnalysis/processors, service:search/elasticsearch, service:search/opensearch
 
 ## service:workflows/searchIndex
 검색 재인덱싱용 엔티티 읽기. PaginatedEntitiesSource와 PaginatedEntityTimeSeriesSource가 페이지·커서로 읽고 ReindexingUtil이 통계와 오류를 처리한다.

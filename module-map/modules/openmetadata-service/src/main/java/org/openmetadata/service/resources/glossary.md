@@ -9,7 +9,7 @@
 
 ## GlossaryResource.java
 - 이 파일을 씀 (1): service:jdbi3/ GlossaryRepository.java
-- 이 파일이 씀 (15): service:/ Entity.java; service:jdbi3/ GlossaryRepository.java, ListFilter.java; service:limits/ Limits.java; service:rdf/ GlossaryRdfImporter.java, OntologyImportResult.java; service:resources/ Collection.java, EntityResource.java; service:resources/glossary/ GlossaryMapper.java; service:security/ Authorizer.java, DefaultAuthorizer.java; service:security/policyevaluator/ OperationContext.java; service:util/ CSVExportResponse.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java, ResultList.java
+- 이 파일이 씀 (16): service:/ Entity.java; service:jdbi3/ GlossaryRepository.java, ListFilter.java; service:limits/ Limits.java; service:rdf/ GlossaryRdfImporter.java, OntologyImportResult.java; service:resources/ Collection.java, EntityResource.java; service:resources/glossary/ GlossaryMapper.java; service:security/ Authorizer.java, DefaultAuthorizer.java; service:security/policyevaluator/ OperationContext.java, SubjectContext.java; service:util/ CSVExportResponse.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java, ResultList.java
 - 쓰는 스키마 (9): schema:api/ voteRequest.json; schema:api/data/ createGlossary.json, restoreEntity.json; schema:entity/data/ glossary.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:type/ changeEvent.json, csvImportResult.json, entityHistory.json, include.json
 - API (3): ui:rest/ csvAPI.ts, glossaryAPI.ts, importExportAPI.ts
 

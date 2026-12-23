@@ -47,11 +47,11 @@ SDK 엔티티 수정용 래퍼. FluentTable, FluentPipeline 등이 withDescripti
 - 쓰는 스키마 (2): schema:entity/data/ mlmodel.json; schema:type/ tagLabel.json
 
 ## FluentPipeline.java
-- 이 파일이 씀 (2): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/models/ ListResponse.java
+- 이 파일이 씀 (3): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/models/ ListResponse.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/dataassets/ PipelineService.java
 - 쓰는 스키마 (3): schema:entity/data/ pipeline.json; schema:type/ entityReference.json, tagLabel.json
 
 ## FluentQuery.java
-- 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
+- 이 파일이 씀 (2): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/dataassets/ QueryService.java
 - 쓰는 스키마 (2): schema:entity/data/ query.json; schema:type/ tagLabel.json
 
 ## FluentSearchIndex.java
@@ -63,7 +63,7 @@ SDK 엔티티 수정용 래퍼. FluentTable, FluentPipeline 등이 withDescripti
 - 쓰는 스키마 (2): schema:entity/data/ storedProcedure.json; schema:type/ tagLabel.json
 
 ## FluentTable.java
-- 이 파일이 씀 (3): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/ Tables.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/builders/ ColumnBuilder.java
+- 이 파일이 씀 (4): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/ Tables.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/builders/ ColumnBuilder.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/dataassets/ TableService.java
 - 쓰는 스키마 (4): schema:entity/data/ table.json; schema:tests/ customMetric.json; schema:type/ entityReference.json, tagLabel.json
 
 ## FluentTag.java

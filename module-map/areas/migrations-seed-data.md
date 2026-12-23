@@ -17,7 +17,7 @@ Schema migrations, seed data and the operations CLI.
 ## service:migration/api
 마이그레이션 실행 틀을 정의하는 모듈. MigrationProcess 인터페이스와 MigrationProcessImpl 이 스키마 변경 SQL과 데이터 이전을 실행하고, MigrationWorkflow 가 실행할 버전을 골라 순서대로 돌린다.
 - 파일 4개
-- 이어진 모듈: service:migration/context, service:util, service:migration/utils, service:jdbi3
+- 이어진 모듈: service:migration/context, service:util, service:migration/utils, service:
 
 ## service:migration/context
 마이그레이션 전후의 데이터 상태를 계산하는 모듈. MigrationWorkflowContext 가 초기와 단계별 컨텍스트를 구하고 MigrationContext, MigrationOps, CommonMigrationOps 가 compute 로 값을 만든다.
@@ -542,12 +542,12 @@ v1104 마이그레이션 유틸. migrateEntityExtensionStatus 가 용어집 용�
 ## service:migration/utils/v1105
 v1105 마이그레이션 유틸. updateGlossaryTermApprovalWorkflow 가 용어집 용어 승인 워크플로의 노드, 엣지, 버전 라우팅, 임계값 설정을 갱신한다.
 - 파일 1개
-- 이어진 모듈: service:, service:jdbi3, service:migration/mysql/v1105, service:migration/postgres/v1105
+- 이어진 모듈: service:jdbi3, service:, service:migration/mysql/v1105, service:migration/postgres/v1105
 
 ## service:migration/utils/v111
 v111 마이그레이션 유틸 MigrationUtilV111. removeDuplicateTestCases 로 중복 테스트 케이스를 지우고 runTestSuiteMigration 과 updateTestSuite 로 테스트 스위트를 옮긴다.
 - 파일 1개
-- 이어진 모듈: schema:type, service:, service:jdbi3, service:migration/mysql/v111
+- 이어진 모듈: schema:type, service:jdbi3, service:, service:migration/mysql/v111
 
 ## service:migration/utils/v1110
 v1110 마이그레이션 유틸. setRecognizersForSensitiveTags 와 updateTagRecognizers 로 민감 태그에 인식기(recognizer)를 설정하고 checkTableExists 로 테이블을 확인한다.
@@ -607,12 +607,12 @@ v1115 마이그레이션 유틸. removeDeprecatedSamlAuthorityUrl 이 SAML 인�
 ## service:migration/utils/v1130
 검색 설정을 고치고, 웹훅 secretKey 를 인증 유형으로 바꾸고, 용어집 용어 버전의 relatedTerms 를 termRelation 형태로 변환하는 마이그레이션. 소유자 차트 수식도 갱신한다.
 - 파일 1개
-- 이어진 모듈: service:util, common/src/main/java/org/openmetadata/common/utils, service:jdbi3, service:jdbi3/locator
+- 이어진 모듈: service:jdbi3, service:util, common/src/main/java/org/openmetadata/common/utils, service:jdbi3/locator
 
 ## service:migration/utils/v1131
 큰따옴표 이스케이프를 지원하기 전에 저장된 하위 엔티티의 FQN 을 고치는 마이그레이션. repairChildFqns 가 테이블, 컨테이너, 토픽, ML 모델 등을 고치고 거버넌스 워크플로를 다시 배포한다.
 - 파일 1개
-- 이어진 모듈: schema:entity/data, schema:type, service:jdbi3, service:governance/workflows
+- 이어진 모듈: schema:entity/data, service:jdbi3, schema:type, service:governance/workflows
 
 ## service:migration/utils/v1132
 소유자 표시 이름 집계를 새 필드로 다시 지정하는 검색 설정 마이그레이션. fixOwnerDisplayNameAggregation 과 retargetAggregations 를 쓰고 PII 컨텍스트 키워드도 정리한다.
@@ -647,7 +647,7 @@ dbt 설정에 dbtConfigType 값을 추가하는 마이그레이션. migrateDbtCo
 ## service:migration/utils/v140
 일반 알림 대상을 웹훅 형식으로 옮기고, 테스트 케이스 해결 상태와 테이블 파티션 정의를 새 구조로 바꾸는 마이그레이션. migrateGenericToWebhook, migrateTablePartition 이 있다.
 - 파일 1개
-- 이어진 모듈: service:, service:jdbi3, service:migration/mysql/v140, service:migration/postgres/v140
+- 이어진 모듈: service:jdbi3, service:, service:migration/mysql/v140, service:migration/postgres/v140
 
 ## service:migration/utils/v141
 공지(announcement) 스레드의 시작·종료 시간을 초 단위에서 밀리초로 바꾸는 마이그레이션. migrateAnnouncementsTimeFormat 이 MySQL 과 Postgres 에서 스레드를 갱신한다.
@@ -667,12 +667,12 @@ Automator 소유자와 정책을 옮기고, 옛 데이터 인사이트 파이프
 ## service:migration/utils/v155
 LDAP 인증을 쓰는 사용자의 이름을 이메일 앞부분으로 바꾸고 사용자 이름 해시를 다시 계산하는 마이그레이션. updateUserNameToEmailPrefixForLdapAuthProvider 와 updateUserEntityNameHash 가 맡는다.
 - 파일 1개
-- 이어진 모듈: openmetadata-spec/src/main/java/org/openmetadata/schema/utils, service:jdbi3, service:migration/mysql/v155, service:migration/postgres/v155
+- 이어진 모듈: service:jdbi3, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, service:migration/mysql/v155, service:migration/postgres/v155
 
 ## service:migration/utils/v157
 테이블 비교(table diff) 테스트 정의의 파라미터를 새 형식으로 바꾸는 마이그레이션. migrateTableDiffParams 가 caseSensitiveColumns 파라미터 유무를 확인해 테스트 케이스를 고친다.
 - 파일 1개
-- 이어진 모듈: schema:tests, service:, service:jdbi3, service:migration/mysql/v157
+- 이어진 모듈: service:jdbi3, schema:tests, service:, service:migration/mysql/v157
 
 ## service:migration/utils/v159
 애플리케이션 실행 기록(app extension)에 확장 이름을 채우는 마이그레이션. addAppExtensionName 과 updateAppExtension 이 저장된 행을 갱신한다.
@@ -752,4 +752,4 @@ Task 엔티티 도입에 맞춰 스레드와 제안(suggestion)을 태스크로 
 ## service:util
 서버 공통 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, AsyncService, JsonPatchUtils, DescriptionSanitizer, 고아 데이터 정리, CSV 가져오기·내보내기 메시지 모델을 담는다.
 - 이 영역의 파일 1개 (폴더 전체 85개): OpenMetadataOperations.java
-- 이어진 모듈: service:jdbi3, service:util/dbtune, service:, service:search
+- 이어진 모듈: service:jdbi3, service:util/dbtune, service:search, service:

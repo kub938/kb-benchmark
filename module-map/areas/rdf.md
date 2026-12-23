@@ -17,7 +17,7 @@ RDF 분산 인덱싱. 코디네이터와 실행기가 파티션을 만들고 워
 ## service:rdf
 RDF 지식 그래프 핵심 모듈. RdfRepository 가 저장소와 온톨로지를 관리하고 RdfUpdater 가 엔티티 변경을 반영하며, GlossaryRdfImporter 가 OWL/SKOS 온톨로지를 용어집으로 가져온다.
 - 파일 10개
-- 이어진 모듈: schema:type, service:jdbi3, service:, service:apps/bundles/rdf
+- 이어진 모듈: service:jdbi3, schema:type, service:, service:apps/bundles/rdf
 
 ## service:rdf/generator
 JSON 스키마에서 RDF 모델을 자동으로 만드는 모듈. RdfModelGenerator 가 온톨로지와 JSON-LD 컨텍스트를 쓰고, RdfSchemaWatcher 가 스키마 파일 변경을 감시해 다시 생성한다.
@@ -26,6 +26,7 @@ JSON 스키마에서 RDF 모델을 자동으로 만드는 모듈. RdfModelGenera
 ## service:rdf/reasoning
 RDF 추론 엔진. InferenceEngine 이 ReasoningLevel 에 따라 추론 모델과 사용자 규칙을 만들고, 추론된 트리플을 구하고 모델을 검증한다.
 - 파일 1개
+- 이어진 모듈: service:rdf
 
 ## service:rdf/semantic
 RDF 지식과 벡터 임베딩을 합친 의미 기반 검색. EmbeddingService 가 텍스트 임베딩을 만들고 SemanticSearchEngine 이 유사 엔티티 찾기와 추천, 재순위를 한다.

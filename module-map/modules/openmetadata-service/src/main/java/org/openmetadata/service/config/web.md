@@ -30,7 +30,7 @@ HTTP 보안 헤더와 CORS 설정. CspHeaderFactory, HstsHeaderFactory, FrameOpt
 - 이 파일이 씀 (1): service:config/web/ HeaderFactory.java
 
 ## HeaderFactory.java
-- 이 파일을 씀 (10): service:config/ PermissionPolicyHeaderFactory.java, ReferrerPolicyHeaderFactory.java; service:config/web/ ContentTypeOptionsHeaderFactory.java, CrossOriginEmbedderPolicyHeaderFactory.java, CrossOriginOpenerPolicyHeaderFactory.java, CrossOriginResourcePolicyHeaderFactory.java, CspHeaderFactory.java, FrameOptionsHeaderFactory.java, HstsHeaderFactory.java, XssProtectionHeaderFactory.java
+- 이 파일을 씀 (11): service:config/ PermissionPolicyHeaderFactory.java, ReferrerPolicyHeaderFactory.java; service:config/web/ ContentTypeOptionsHeaderFactory.java, CrossOriginEmbedderPolicyHeaderFactory.java, CrossOriginOpenerPolicyHeaderFactory.java, CrossOriginResourcePolicyHeaderFactory.java, CspHeaderFactory.java, FrameOptionsHeaderFactory.java, HstsHeaderFactory.java, XssProtectionHeaderFactory.java; service:socket/ OpenMetadataAssetServlet.java
 
 ## HstsHeaderFactory.java
 - 이 파일을 씀 (1): service:config/web/ WebConfiguration.java

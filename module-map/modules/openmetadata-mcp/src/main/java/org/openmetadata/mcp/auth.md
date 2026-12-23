@@ -26,7 +26,7 @@ MCP OAuth 의 데이터 모델. AccessToken, RefreshToken, AuthorizationCode, OA
 - 이 파일이 씀 (1): openmetadata-mcp/src/main/java/org/openmetadata/mcp/auth/ OAuthClientMetadata.java
 
 ## OAuthClientMetadata.java
-- 이 파일을 씀 (3): openmetadata-mcp/src/main/java/org/openmetadata/mcp/auth/ OAuthClientInformation.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/server/auth/handlers/ RegistrationHandler.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/server/transport/ OAuthHttpStatelessServerTransportProvider.java
+- 이 파일을 씀 (6): openmetadata-mcp/src/main/java/org/openmetadata/mcp/auth/ OAuthClientInformation.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/server/auth/handlers/ RegistrationHandler.java, BasicAuthLoginServlet.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/server/auth/provider/ UserSSOOAuthProvider.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/server/auth/repository/ OAuthClientRepository.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/server/transport/ OAuthHttpStatelessServerTransportProvider.java
 - 이 파일이 씀 (2): openmetadata-mcp/src/main/java/org/openmetadata/mcp/auth/ InvalidRedirectUriException.java, InvalidScopeException.java
 
 ## OAuthMetadata.java
