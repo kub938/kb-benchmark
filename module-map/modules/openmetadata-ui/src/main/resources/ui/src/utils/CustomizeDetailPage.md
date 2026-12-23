@@ -4,4 +4,4 @@
 
 ## CustomizeDetailPageClassBase.ts
 - 이 파일을 씀 (4): ui:components/MyData/CustomizableComponents/AddDetailsPageWidgetModal/ AddDetailsPageWidgetTabContent.tsx; ui:components/MyData/CustomizableComponents/AddWidgetModal/ AddWidgetTabContent.tsx; ui:components/MyData/CustomizableComponents/WidgetCard/ WidgetCard.tsx; ui:utils/CustomizePage/ CustomizePageEntityTabUtils.ts
-- 이 파일이 씀 (4): ui:constants/ Customize.constants.ts; ui:enums/ CustomizeDetailPage.enum.ts, entity.enum.ts; ui:utils/i18next/ LocalUtil.tsx
+- 이 파일이 씀 (5): ui:constants/ Customize.constants.ts; ui:enums/ CustomizeDetailPage.enum.ts, entity.enum.ts; ui:utils/ RecordUtils.ts; ui:utils/i18next/ LocalUtil.tsx

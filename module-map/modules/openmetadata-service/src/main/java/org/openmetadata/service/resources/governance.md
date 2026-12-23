@@ -3,7 +3,7 @@
 거버넌스 REST API. ChangeRequestResource 변경 요청, IntakeFormResource 인테이크 양식, WorkflowDefinitionResource 워크플로 정의, 워크플로 인스턴스와 상태 조회를 제공한다.
 
 ## ChangeRequestResource.java
-- 이 파일이 씀 (7): service:governance/approval/ ChangeRequestService.java, ChangeRequestVisibility.java; service:resources/ Collection.java; service:security/ Authorizer.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
+- 이 파일이 씀 (8): service:governance/approval/ ChangeRequestService.java, ChangeRequestVisibility.java; service:resources/ Collection.java; service:secrets/masker/ McpServerMasker.java; service:security/ Authorizer.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
 - 쓰는 스키마 (7): schema:api/governance/ overrideChangeRequest.json, withdrawChangeRequest.json; schema:governance/changeRequest/ approvalDecision.json, changeLifecycleEvent.json, changeRequest.json, changeRequestPreview.json, changeRevision.json
 - API (1): ui:rest/ changeRequestsAPI.ts
 
@@ -31,7 +31,7 @@
 
 ## WorkflowInstanceResource.java
 - 이 파일을 씀 (1): service:jdbi3/ WorkflowInstanceRepository.java
-- 이 파일이 씀 (12): service:/ Entity.java; service:governance/workflows/ WorkflowInstanceTerminator.java; service:jdbi3/ ListFilter.java, WorkflowInstanceRepository.java; service:resources/ Collection.java, EntityTimeSeriesResource.java; service:security/ Authorizer.java; service:security/policyevaluator/ OperationContext.java, ReportDataContext.java, ResourceContextInterface.java; service:util/ FullyQualifiedName.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
+- 이 파일이 씀 (13): service:/ Entity.java; service:governance/workflows/ WorkflowInstanceTerminator.java; service:jdbi3/ ListFilter.java, WorkflowInstanceRepository.java; service:resources/ Collection.java, EntityTimeSeriesResource.java; service:security/ Authorizer.java; service:security/policyevaluator/ OperationContext.java, ReportDataContext.java, ResourceContextInterface.java; service:util/ EntityUtil.java, FullyQualifiedName.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
 - 쓰는 스키마 (3): schema:entity/policies/accessControl/ resourceDescriptor.json; schema:governance/workflows/ workflowInstance.json, workflowInstanceState.json
 - API (2): ui:rest/ workflowAPI.ts, workflowDefinitionsAPI.ts
 

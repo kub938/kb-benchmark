@@ -24,7 +24,7 @@ Anthropic, OpenAI, Bedrock, Google Gemini 에 대한 LLM 채팅 완성 클라이
 - 쓰는 스키마 (1): schema:configuration/ llmConfiguration.json
 
 ## LLMClientHolder.java
-- 이 파일을 씀 (7): service:/ OpenMetadataApplication.java; service:context/center/ ContextFileProcessingService.java, LlmAiProvider.java; service:jdbi3/ KnowledgePageRepository.java; service:ontology/ OntologyAiAvailability.java, OntologyMemoryDerivationJobHandler.java; service:resources/ontology/ OntologyAiResource.java
+- 이 파일을 씀 (7): service:/ OpenMetadataApplication.java; service:context/center/ ContextFileProcessingService.java, LlmAiProvider.java, MemoryGlossaryDerivationQueue.java; service:jdbi3/ KnowledgePageRepository.java; service:ontology/ OntologyAiAvailability.java; service:resources/ontology/ OntologyAiResource.java
 - 이 파일이 씀 (3): service:llm/ LLMCompletionClient.java, LLMCompletionClientFactory.java, NoopCompletionClient.java
 - 쓰는 스키마 (1): schema:configuration/ llmConfiguration.json
 

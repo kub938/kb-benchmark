@@ -7,6 +7,7 @@ Data insights, KPIs, report data, web analytics.
 ## service:apps/bundles/insights
 Data Insights 앱. DataInsightsApp 이 데이터 자산 데이터 스트림을 만들고 인사이트를 계산하며, DataInsightsReportApp 이 KPI 와 자산 현황 리포트를 팀과 관리자에게 보낸다.
 - 파일 3개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DataInsightsApp.java); 이름은 그대로
 - 이어진 모듈: service:jdbi3, service:apps/scheduler, service:search, service:exception
 
 ## service:apps/bundles/insights/processors
@@ -79,7 +80,7 @@ CostAnalysisWorkflow. 데이터베이스 서비스의 테이블 비용 분석 �
 ## service:apps/bundles/insights/workflows/dataAssets/processors/enricher
 데이터 인사이트 스냅샷 보강 파이프라인. EnrichmentPipeline 이 단계를 실행하고 VersionResolver, SnapshotMaterializer 가 버전 이력을 일별 스냅샷으로 펼친다.
 - 파일 11개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(EnrichmentTarget.java, VersionResolver.java, VersionedWindow.java); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(EnrichmentTarget.java, VersionResolver.java, VersionedWindow.java); 새 이름: appendCreationWindow
 - 이어진 모듈: service:apps/bundles/insights/workflows/dataAssets/processors/enricher/steps, service:apps/bundles/insights/workflows/dataAssets/processors, openmetadata-spec/src/main/java/org/openmetadata/schema, schema:type
 
 ## service:apps/bundles/insights/workflows/dataAssets/processors/enricher/steps
@@ -111,8 +112,8 @@ Data Insight 차트용 검색 집계기. 미사용 자산, 일간 활성 사용�
 - 이어진 모듈: service:search/elasticsearch/dataInsightAggregators, service:search/opensearch/dataInsightAggregator, schema:dataInsight/type, schema:dataInsight
 
 ## service:jdbi3
-JDBI3 저장소와 DAO 계층. EntityRepository 를 기반으로 TableRepository, GlossaryRepository, ClassificationRepository 같은 엔티티별 저장소와 CollectionDAO, ListFilter 가 DB 조회·저장을 맡는다.
-- 이 영역의 파일 5개 (폴더 전체 187개): DataInsightChartRepository.java, DataInsightSystemChartRepository.java, KpiRepository.java, ReportDataRepository.java, WebAnalyticEventRepository.java
+jdbi3 저장소 계층. EntityRepository 와 테이블·대시보드·용어집·태그·KPI 등 엔티티별 Repository, CollectionDAO, ListFilter 가 DB 저장과 조회, 필드 채우기를 맡는다.
+- 이 영역의 파일 5개 (폴더 전체 201개): DataInsightChartRepository.java, DataInsightSystemChartRepository.java, KpiRepository.java, ReportDataRepository.java, WebAnalyticEventRepository.java
 - 이어진 모듈: service:util, schema:type, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, schema:dataInsight/custom
 
 ## service:resources/analytics
@@ -140,21 +141,24 @@ KPI REST API. KpiResource 가 KPI 의 목록·조회·생성·수정·삭제와 
 ## service:search
 검색 계층의 공통 인터페이스와 유틸. SearchRepository, SearchClient, 컬럼 집계(ColumnAggregator), 쿼리 필터 파서, 색인 재생성(DefaultRecreateHandler), 매핑 버전 추적, 재시도 큐를 둔다.
 - 이 영역의 파일 2개 (폴더 전체 64개): DataInsightAggregatorClient.java, DataInsightMetricFilter.java
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 6개 바뀜(EntityManagementClient.java, IndexMappingVersionTracker.java, SearchClient.java, SearchEntityTypeCounts.java, SearchRankingHelper.java, SearchRepository.java); 새 이름: updateReferenceCopies, forEachNestedTagList, renameNestedTagsScript, relabelReferenceCopies, putOrRemove, referenceCopyTargets, globalAliasAndIndexesOutsideIt
 - 이어진 모듈: schema:dataInsight/custom, service:search/elasticsearch, service:search/elasticsearch/dataInsightAggregators, service:search/opensearch
 
 ## service:search/elasticsearch
 Elasticsearch 구현체. ElasticSearchClient, 검색·엔티티·색인 관리자, 리니지 그래프 빌더(ESLineageGraphBuilder), RBAC 쿼리, 컬럼 집계, 색인 Sink와 프로세서를 제공한다.
 - 이 영역의 파일 1개 (폴더 전체 22개): ElasticSearchDataInsightAggregatorManager.java
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 5개 바뀜(ESLineageGraphBuilder.java, ElasticSearchClient.java, ElasticSearchEntityManager.java, ElasticSearchSearchManager.java, EsUtils.java); 새 이름: fetchRootEntity, updateReferenceCopies, updateReferenceCopies, nestedTermsQueries, updateAnyMatchInBackground
 - 이어진 모듈: service:search/elasticsearch/dataInsightAggregators, schema:dataInsight/custom, service:jdbi3, common/src/main/java/org/openmetadata/common/utils
 
 ## service:search/opensearch
 OpenSearch 구현체. OpenSearchClient, 검색·엔티티·색인 관리자, OSLineageGraphBuilder, RBAC 쿼리, 컬럼 집계, 색인 Sink와 프로세서로 Elasticsearch 쪽과 같은 기능을 제공한다.
 - 이 영역의 파일 1개 (폴더 전체 23개): OpenSearchDataInsightAggregatorManager.java
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 5개 바뀜(OSLineageGraphBuilder.java, OpenSearchClient.java, OpenSearchEntityManager.java, OpenSearchSearchManager.java, OsUtils.java); 새 이름: fetchRootEntity, updateReferenceCopies, updateReferenceCopies, nestedTermsQueries, updateAnyMatchInBackground, loadVectorIndexMapping
 - 이어진 모듈: service:search/opensearch/dataInsightAggregator, schema:dataInsight/custom, service:jdbi3, common/src/main/java/org/openmetadata/common/utils
 
 ## service:util
-서버 공용 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, AsyncService, ChildFieldResolver, 정리 작업(EntityRelationshipCleanup), CSV·삭제·이동 메시지, URL 검증과 설명 새니타이저를 둔다.
-- 이 영역의 파일 1개 (폴더 전체 92개): DataInsightFormulaEvaluator.java
+서버 공용 유틸. EntityUtil, FullyQualifiedName, EntityETag, AsyncService, DescriptionSanitizer, ChildFieldResolver, FlowableCleanup, OutboundUrlPolicy, ODCSConverter 등이 있다.
+- 이 영역의 파일 1개 (폴더 전체 93개): DataInsightFormulaEvaluator.java
 - 이어진 모듈: service:jdbi3, service:search/elasticsearch/dataInsightAggregators, service:search/opensearch/dataInsightAggregator
 
 ## ui:components/DataInsight
@@ -167,13 +171,18 @@ OpenSearch 구현체. OpenSearchClient, 검색·엔티티·색인 관리자, OSL
 데이터 인사이트의 앱 사용 분석 탭 AppAnalyticsTab.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AppAnalyticsTab.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:components/DataInsight, ui:pages/DataInsightPage, ui-core:components/base/grid, ui:utils/common
+- 이어진 모듈: ui:components/DataInsight, ui-core:components/base/grid, ui:components/DataInsight/DataInsightProvider, ui:pages/DataInsightPage
 
 ## ui:components/DataInsight/DataAssetsTab
 데이터 인사이트의 데이터 자산 분석 탭 DataAssetsTab.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DataAssetsTab.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:pages/DataInsightPage, ui-core:components/base/grid, ui:components/DataInsight, ui:components/common/Loader
+- 이어진 모듈: ui:utils, ui-core:components/base/grid, ui:components/DataInsight, ui:components/DataInsight/DataInsightProvider
+
+## ui:components/DataInsight/DataInsightProvider
+데이터 인사이트 화면의 상태 제공자. DataInsightProvider 와 useDataInsightProvider 가 팀·티어 상태 등 DataInsightContext 를 하위 화면에 전달한다.
+- 파일 2개
+- 이어진 모듈: ui:enums, ui:rest, ui:constants, schema:dataInsight/kpi
 
 ## ui:components/WebAnalytics
 웹 분석 이벤트를 수집해 보내는 WebAnalyticsProvider 와 그 페이로드 타입(Payload, AnalyticsData).
@@ -181,16 +190,15 @@ OpenSearch 구현체. OpenSearchClient, 검색·엔티티·색인 관리자, OSL
 - 이어진 모듈: ui:utils, ui:components/AppRouter, ui:hooks
 
 ## ui:pages/DataInsightPage
-데이터 인사이트 페이지. DataInsightProvider 와 useDataInsightProvider 가 팀·티어 필터 상태를 공유하고, KPIList 가 KPI 목록을 보여준다.
-- 파일 5개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(DataInsightClassBase.ts, DataInsightPage.component.tsx, KPIList.tsx); 이름은 그대로
-- 이어진 모듈: ui:enums, ui:utils, ui:constants, ui:rest
+데이터 인사이트 페이지. DataInsightPage 와 DataInsightProvider 가 차트 필터와 데이터를 제공하고 KPIList 가 KPI 목록을 보여 주며 DataInsightClassBase 가 탭을 구성한다.
+- 파일 4개
+- 이어진 모듈: ui:utils, ui:enums, ui:constants, schema:entity/policies
 
 ## ui:pages/DataInsightPage/DataInsightHeader
 데이터 인사이트 페이지 상단 헤더. DataInsightHeader 가 DataInsightHeaderProps 로 받은 필터와 조작 버튼을 그린다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DataInsightHeader.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:enums, ui:pages/DataInsightPage, ui:utils, ui:components/DataInsight
+- 이어진 모듈: ui:enums, ui:utils, ui:components/DataInsight, ui:pages/DataInsightPage
 
 ## ui:pages/DataInsightPage/DataInsightLeftPanel
 데이터 인사이트 페이지의 왼쪽 메뉴 패널. DataInsightLeftPanel 이 인사이트 하위 화면으로 이동하는 메뉴를 보여준다.
@@ -201,4 +209,5 @@ OpenSearch 구현체. OpenSearchClient, 검색·엔티티·색인 관리자, OSL
 ## ui:pages/KPIPage
 KPI 추가/수정 페이지. AddKPIPage, EditKPIPage 와 공통 입력 필드인 KPIFormFields 로 구성되며 KPIFormValues 폼 값을 쓴다. 차트와 지표 유형은 생성 후 고정된다.
 - 파일 4개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AddKPIPage.tsx, KPIFormFields.tsx); 이름은 그대로
 - 이어진 모듈: schema:dataInsight/kpi, ui-core:components/application/form-field, ui-core:components/base/box, ui-core:components/base/form

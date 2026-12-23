@@ -8,4 +8,4 @@
 
 ## AlertDetailsPage.tsx
 - 이 파일을 씀 (2): ui:components/AppRouter/ AuthenticatedAppRouter.tsx, SettingsRouter.tsx
-- 이 파일이 씀 (8): ui:components/PageLayoutV1/ PageLayoutV1.tsx; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolder.tsx; ui:components/common/Loader/ Loader.tsx; ui:enums/ common.enum.ts; ui:pages/AlertDetailsPage/ AlertDetailsPage.interface.ts; ui:pages/AlertDetailsPage/components/ AlertDetailsContent.tsx; ui:pages/AlertDetailsPage/hooks/ useAlertDetailsPage.tsx; ui:utils/ EntityNameUtils.ts
+- 이 파일이 씀 (13): ui-core:components/base/box/ box.tsx; ui-core:icons/ Bell01.tsx; ui:components/PageLayoutV1/ PageLayoutV1.tsx; ui:components/common/EmptyPlaceholder/ NoDataPlaceholder.tsx, PermissionPlaceholder.tsx, SomethingWentWrongPlaceholder.tsx; ui:components/common/Loader/ Loader.tsx; ui:components/common/TitleBreadcrumb/ TitleBreadcrumb.component.tsx; ui:enums/ Axios.enum.ts; ui:pages/AlertDetailsPage/ AlertDetailsPage.interface.ts; ui:pages/AlertDetailsPage/components/ AlertDetailsContent.tsx; ui:pages/AlertDetailsPage/hooks/ useAlertDetailsPage.tsx; ui:utils/ EntityNameUtils.ts

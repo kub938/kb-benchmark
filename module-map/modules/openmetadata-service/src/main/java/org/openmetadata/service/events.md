@@ -20,9 +20,9 @@ REST 응답 필터와 변경 이벤트 처리. EventFilter 가 ChangeEventHandle
 - 쓰는 스키마 (2): schema:type/ changeEvent.json, changeEventType.json
 
 ## ChangeEvents.java
-- 이 파일을 씀 (7): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ McpChangeEventUtil.java; openmetadata-service/src/main/java/org/openmetadata/csv/ EntityCsv.java; service:alerting/matching/ AlertsRuleEvaluator.java; service:events/ ChangeEventHandler.java; service:jdbi3/ DataContractRepository.java, EntityRepository.java; service:tasks/ TaskWorkflowHandler.java
-- 이 파일이 씀 (7): service:/ Entity.java; service:jdbi3/ TestCaseRepository.java; service:util/ EntityUtil.java, RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java, EntityTimeSeriesInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
-- 쓰는 스키마 (13): schema:entity/data/ dataContract.json, table.json; schema:entity/datacontract/ dataContractResult.json; schema:entity/feed/ conversation.json, conversationReply.json; schema:tests/ basic.json, testCase.json; schema:type/ changeEvent.json, changeEventType.json, contractExecutionStatus.json, entityHistory.json, entityReference.json, include.json
+- 이 파일을 씀 (8): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ McpChangeEventUtil.java; openmetadata-service/src/main/java/org/openmetadata/csv/ EntityCsv.java; service:alerting/matching/ AlertsRuleEvaluator.java; service:events/ ChangeEventHandler.java; service:jdbi3/ DataContractRepository.java, EntityRepository.java; service:tasks/ TaskWorkflowHandler.java; service:util/ EntityFieldUtils.java
+- 이 파일이 씀 (8): service:/ Entity.java; service:jdbi3/ TestCaseRepository.java; service:secrets/masker/ McpServerMasker.java; service:util/ EntityUtil.java, RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java, EntityTimeSeriesInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 쓰는 스키마 (14): schema:entity/ai/ mcpServer.json; schema:entity/data/ dataContract.json, table.json; schema:entity/datacontract/ dataContractResult.json; schema:entity/feed/ conversation.json, conversationReply.json; schema:tests/ basic.json, testCase.json; schema:type/ changeEvent.json, changeEventType.json, contractExecutionStatus.json, entityHistory.json, entityReference.json, include.json
 
 ## EventFilter.java
 - 이 파일을 씀 (1): service:/ OpenMetadataApplication.java

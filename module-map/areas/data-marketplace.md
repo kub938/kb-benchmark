@@ -90,4 +90,4 @@ Data Marketplace 사이드바 섹션 모듈. marketplaceModule 이 개요, 도�
 데이터 마켓플레이스 페이지. DataMarketplacePage.component.tsx 가 마켓플레이스 목록 화면을 구성한다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DataMarketplacePage.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils/CustomizePage, ui:enums, schema:system/ui, ui:components/AppRouter
+- 이어진 모듈: ui:utils/CustomizePage, ui:components/AppRouter, ui:enums, schema:system/ui

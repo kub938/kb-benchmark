@@ -4,4 +4,4 @@
 
 ## NoProfilerBanner.component.tsx
 - 이 파일을 씀 (2): ui:components/Database/Profiler/TableProfiler/ColumnProfileTable/ ColumnProfileTable.tsx; ui:components/Database/Profiler/TableProfiler/TableProfilerChart/ TableProfilerChart.tsx
-- 이 파일이 씀 (3): ui-core:components/base/tooltip/ tooltip.tsx; ui-core:icons/ ArrowRight.tsx; ui:utils/ DocumentationLinksClassBase.ts
+- 이 파일이 씀 (5): ui-core:components/base/tooltip/ tooltip.tsx; ui-core:components/foundations/featured-icon/ featured-icon.tsx; ui-core:icons/ ArrowRight.tsx, RunProfiler.tsx; ui:utils/ DocumentationLinksClassBase.ts

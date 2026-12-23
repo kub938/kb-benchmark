@@ -1,6 +1,6 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/alerting/content/render
 
-채널별 메시지 렌더링. ChannelRenderer, BaseMarkdownChannelRenderer 가 템플릿 결과를 채널 형식으로 바꾸고 HtmlToMarkdownAdapter, HtmlSanitizer, MarkdownParser 가 HTML·마크다운을 처리한다.
+알림 내용을 채널별로 변환하는 렌더러. HtmlToMarkdownAdapter, MarkdownParser, HtmlSanitizer, TableCells 와 RenderLimits 로 채팅 메시지 크기를 제한한다.
 
 ## BaseMarkdownChannelRenderer.java
 - 이 파일을 씀 (3): service:alerting/channel/gchat/ GChatCardRenderer.java; service:alerting/channel/slack/ SlackBlockKitRenderer.java; service:alerting/channel/teams/ TeamsAdaptiveCardRenderer.java
@@ -15,13 +15,23 @@
 
 ## HtmlToMarkdownAdapter.java
 - 이 파일을 씀 (3): service:alerting/channel/gchat/ GChatCardRenderer.java; service:alerting/channel/slack/ SlackBlockKitRenderer.java; service:alerting/channel/teams/ TeamsAdaptiveCardRenderer.java
-- 이 파일이 씀 (1): service:alerting/content/render/ TemplateFormatAdapter.java
+- 이 파일이 씀 (3): service:alerting/content/render/ RenderBudgetExceededException.java, RenderLimits.java, TemplateFormatAdapter.java
 
 ## MarkdownParser.java
 - 이 파일을 씀 (1): service:alerting/content/render/ BaseMarkdownChannelRenderer.java
+- 이 파일이 씀 (3): service:alerting/content/render/ RenderBudgetExceededException.java, RenderLimits.java, TableCells.java
 
 ## NotificationMessage.java
 - 이 파일을 씀 (19): service:alerting/ TemplatePreview.java; service:alerting/channel/ Transport.java; service:alerting/channel/email/ EmailHtmlRenderer.java, EmailMessage.java, SmtpTransport.java; service:alerting/channel/gchat/ GChatCardRenderer.java, GChatMessageV2.java, GChatPublisher.java; service:alerting/channel/slack/ SlackBlockKitRenderer.java, SlackEventPublisher.java, SlackMessage.java; service:alerting/channel/teams/ MSTeamsPublisher.java, TeamsAdaptiveCardRenderer.java, TeamsMessage.java; service:alerting/channel/webhook/ HttpWebhookTransport.java; service:alerting/content/ HandlebarsNotificationMessageEngine.java, NotificationMessageEngine.java; service:alerting/content/render/ BaseMarkdownChannelRenderer.java, ChannelRenderer.java
+
+## RenderBudgetExceededException.java
+- 이 파일을 씀 (3): service:alerting/ TemplatePreview.java; service:alerting/content/render/ HtmlToMarkdownAdapter.java, MarkdownParser.java
+
+## RenderLimits.java
+- 이 파일을 씀 (2): service:alerting/content/render/ HtmlToMarkdownAdapter.java, MarkdownParser.java
+
+## TableCells.java
+- 이 파일을 씀 (1): service:alerting/content/render/ MarkdownParser.java
 
 ## TemplateFormatAdapter.java
 - 이 파일을 씀 (5): service:alerting/channel/gchat/ GChatCardRenderer.java; service:alerting/channel/slack/ SlackBlockKitRenderer.java; service:alerting/channel/teams/ TeamsAdaptiveCardRenderer.java; service:alerting/content/render/ BaseMarkdownChannelRenderer.java, HtmlToMarkdownAdapter.java

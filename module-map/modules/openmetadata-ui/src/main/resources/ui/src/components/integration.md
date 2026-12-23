@@ -3,7 +3,7 @@
 Connections 앱 모듈. connectionsModule 과 CONNECTIONS_ROUTES 가 /service/<분류>/<fqn> URL 을 /connections 경로로 이어 주는 라우트를 등록한다.
 
 ## connections.constants.ts
-- 이 파일을 씀 (2): ui:components/integration/ connections.module.tsx; ui:components/integration/ConnectionServiceDetailsPage/ connectionsBreadcrumb.utils.ts
+- 이 파일을 씀 (3): ui:components/integration/ connections.module.tsx; ui:components/integration/ConnectionServiceDetailsPage/ connectionsBreadcrumb.utils.ts; ui:utils/ ConnectionsRouterClassBase.ts
 
 ## connections.module.tsx
 - 이 파일을 씀 (1): ui:utils/ LeftSidebarClassBase.ts

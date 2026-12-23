@@ -4,4 +4,4 @@
 
 ## PersonalSpaceGate.tsx
 - 이 파일을 씀 (2): ui:components/discovery/personal-space/ personalSpace.module.tsx; ui:components/discovery/personal-space/PersonalSpaceModal/ PersonalSpaceModal.tsx
-- 이 파일이 씀 (11): ui-core:components/base/box/ box.tsx; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolder.tsx; ui:components/common/Loader/ Loader.tsx; ui:context/PermissionProvider/ PermissionProvider.interface.ts, PermissionProvider.tsx; ui:enums/ common.enum.ts, permissions.enum.ts; ui:hooks/ authHooks.ts, useApplicationStore.ts; ui:utils/ PermissionDerivation.ts, PermissionsUtils.ts
+- 이 파일이 씀 (10): ui-core:components/base/box/ box.tsx; ui:components/common/EmptyPlaceholder/ PermissionPlaceholder.tsx; ui:components/common/Loader/ Loader.tsx; ui:context/PermissionProvider/ PermissionProvider.interface.ts, PermissionProvider.tsx; ui:enums/ permissions.enum.ts; ui:hooks/ authHooks.ts, useApplicationStore.ts; ui:utils/ PermissionDerivation.ts, PermissionsUtils.ts

@@ -22,19 +22,19 @@ ODCS 데이터 계약 가져오기·내보내기. 품질 규칙을 테스트 케
 - 이어진 모듈: service:jdbi3, schema:entity/data, schema:entity/datacontract, schema:type
 
 ## service:jdbi3
-JDBI3 저장소와 DAO 계층. EntityRepository 를 기반으로 TableRepository, GlossaryRepository, ClassificationRepository 같은 엔티티별 저장소와 CollectionDAO, ListFilter 가 DB 조회·저장을 맡는다.
-- 이 영역의 파일 1개 (폴더 전체 187개): DataContractRepository.java
+jdbi3 저장소 계층. EntityRepository 와 테이블·대시보드·용어집·태그·KPI 등 엔티티별 Repository, CollectionDAO, ListFilter 가 DB 저장과 조회, 필드 채우기를 맡는다.
+- 이 영역의 파일 1개 (폴더 전체 201개): DataContractRepository.java
 - 이어진 모듈: schema:type, schema:entity/datacontract, service:util, service:exception
 
 ## service:resources/data
 데이터 계약 REST API. DataContractResource 가 계약 CRUD, 버전, YAML 생성을 제공하고 ODCSTestCaseWriteGuard 가 가져오기 시 테스트 케이스 쓰기 권한을 검사한다.
 - 파일 3개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DataContractResource.java); 새 이름: authorizeContractTargetView, isResolvableReference
-- 이어진 모듈: service:security/policyevaluator, schema:type, service:datacontract/odcs, service:jdbi3
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(DataContractResource.java, ODCSTestCaseWriteGuard.java); 새 이름: hasSupportedTarget, authorizeContractTargetView, isResolvableReference; 없어진 이름: tableContext, createRequests, updateRequests
+- 이어진 모듈: schema:type, service:datacontract/odcs, service:security/policyevaluator, service:jdbi3
 
 ## service:util
-서버 공용 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, AsyncService, ChildFieldResolver, 정리 작업(EntityRelationshipCleanup), CSV·삭제·이동 메시지, URL 검증과 설명 새니타이저를 둔다.
-- 이 영역의 파일 2개 (폴더 전체 92개): ODCSConverter.java, ODPSConverter.java
+서버 공용 유틸. EntityUtil, FullyQualifiedName, EntityETag, AsyncService, DescriptionSanitizer, ChildFieldResolver, FlowableCleanup, OutboundUrlPolicy, ODCSConverter 등이 있다.
+- 이 영역의 파일 2개 (폴더 전체 93개): ODCSConverter.java, ODPSConverter.java
 - 이어진 모듈: schema:type, service:datacontract/odcs, schema:entity/data, schema:entity/datacontract/odcs
 
 ## ui:components/DataContract/AddDataContract
@@ -52,6 +52,7 @@ JDBI3 저장소와 DAO 계층. EntityRepository 를 기반으로 TableRepository
 ## ui:components/DataContract/ContractDetailTab
 데이터 계약 상세 탭 화면. ContractDetail 컴포넌트가 계약의 내용을 보여 준다.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ContractDetail.tsx); 이름은 그대로
 - 이어진 모듈: ui-core:icons, ui:utils, ui-core:components/base/buttons, schema:entity/data
 
 ## ui:components/DataContract/ContractExecutionChart
@@ -68,7 +69,8 @@ JDBI3 저장소와 DAO 계층. EntityRepository 를 기반으로 TableRepository
 ## ui:components/DataContract/ContractLatestResultBadge
 데이터 계약 최신 검증 결과 배지. ContractLatestResultBadge가 자산의 Contract 탭으로 이동하는 링크형 상태 표시를 그린다.
 - 파일 1개
-- 이어진 모듈: schema:type, ui-core:components/base/badges, ui:components/DataAssets/DataAssetsHeader, ui:components/DataProducts/DataProductsDetailsPage
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ContractLatestResultBadge.tsx); 이름은 그대로
+- 이어진 모듈: schema:type, ui-core:components/base/buttons, ui:components/DataAssets/DataAssetsHeader, ui:components/DataProducts/DataProductsDetailsPage
 
 ## ui:components/DataContract/ContractQualityCard
 데이터 계약의 품질 테스트 상태를 카드로 보여 주는 ContractQualityCard.
@@ -80,7 +82,7 @@ JDBI3 저장소와 DAO 계층. EntityRepository 를 기반으로 TableRepository
 데이터 계약 추가 폼에서 품질 테스트를 고르는 ContractQualityFormTab.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ContractQualityFormTab.tsx); 이름은 그대로
-- 이어진 모듈: schema:entity/data, schema:type, ui-core:icons, ui:components/DataQuality/AddDataQualityTest/components
+- 이어진 모듈: ui-core:icons, ui:components/common/EmptyPlaceholder, schema:entity/data, schema:type
 
 ## ui:components/DataContract/ContractSLACard
 데이터 계약의 SLA 항목을 카드로 보여 주는 ContractSLA 컴포넌트.
@@ -116,19 +118,19 @@ JDBI3 저장소와 DAO 계층. EntityRepository 를 기반으로 TableRepository
 데이터 계약 추가 폼에서 보안 정책을 입력하는 ContractSecurityFormTab.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ContractSecurityFormTab.tsx); 이름은 그대로
-- 이어진 모듈: schema:entity/data, ui-core:components/application/form-field, ui-core:icons, ui:utils
+- 이어진 모듈: ui-core:icons, schema:entity/data, ui-core:components/application/form-field, ui-core:components/base/buttons
 
 ## ui:components/DataContract/ContractSemanticFormTab
 데이터 계약 추가 폼에서 시맨틱 규칙을 입력하는 ContractSemanticFormTab.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ContractSemanticFormTab.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:components/application/form-field, schema:entity/data, ui-core:components/base/box, ui-core:components/base/buttons
+- 이어진 모듈: ui-core:components/application/form-field, ui-core:icons, ui-core:components/base/buttons, schema:entity/data
 
 ## ui:components/DataContract/ContractSemantics
 데이터 계약의 시맨틱 규칙 목록을 보여 주는 ContractSemantics 컴포넌트.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ContractSemantics.component.tsx); 이름은 그대로
-- 이어진 모듈: schema:entity/data, schema:entity/datacontract, ui-core:components/base/tooltip, ui-core:components/foundations
+- 이어진 모듈: ui-core:icons, schema:entity/data, schema:entity/datacontract, ui-core:components/base/box
 
 ## ui:components/DataContract/ContractStatusAlert
 데이터 계약 상태 알림 배너. ContractStatusAlert와 ContractStatusAlertProps 타입을 둔다.
@@ -163,3 +165,8 @@ ODCS 또는 OpenMetadata 형식의 계약 파일을 가져오는 ODCSImportModal
 - 파일 3개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ODCSImportModal.component.tsx); 이름은 그대로
 - 이어진 모듈: ui-core:icons, ui:components/data-contract/ODCSImportReport, schema:entity/data, ui-core:components/base/buttons
+
+## ui:pages/DataContractRedirectPage
+데이터 계약 리다이렉트 페이지. 계약은 자체 페이지가 없어 getContractAssetFqn 으로 자산 FQN 을 구해 해당 자산의 Contract 탭으로 보낸다.
+- 파일 2개
+- 이어진 모듈: ui:utils, ui:components/common/Loader, ui:constants, ui:enums

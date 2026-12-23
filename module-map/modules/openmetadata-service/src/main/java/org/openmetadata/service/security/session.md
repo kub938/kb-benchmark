@@ -1,6 +1,6 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/security/session
 
-사용자 세션 저장과 관리. SessionService 가 세션 생성, 활성화, 갱신 리스, 만료를 처리하고 제공자 토큰 갱신(ProviderTokenUpdate, withProviderTokens)을 반영한다. JdbcSessionStore 와 RedisSessionStore 가 UserSession 을 저장하고 SessionCookieUtil 이 쿠키를 다룬다.
+로그인 세션 저장. SessionService 가 UserSession 의 생성과 갱신, 만료를 관리하고 JdbcSessionStore·RedisSessionStore, SessionCookieUtil 이 저장과 쿠키를 맡는다.
 
 ## JdbcSessionStore.java
 - 이 파일을 씀 (1): service:security/session/ SessionStoreFactory.java
@@ -17,12 +17,16 @@
 ## SessionIdGenerator.java
 - 이 파일을 씀 (1): service:security/session/ SessionService.java
 
+## SessionProviders.java
+- 이 파일을 씀 (2): service:security/ JwtFilter.java; service:security/session/ SessionService.java
+- 쓰는 스키마 (1): schema:entity/services/connections/metadata/ openMetadataConnection.json
+
 ## SessionRefreshInProgressException.java
 - 이 파일을 씀 (5): service:security/ AuthenticationCodeFlowHandler.java; service:security/auth/ BasicAuthServletHandler.java, LdapAuthServletHandler.java, SamlAuthServletHandler.java; service:security/session/ SessionService.java
 
 ## SessionService.java
 - 이 파일을 씀 (12): service:/ OpenMetadataApplication.java; service:jdbi3/ UserRepository.java; service:resources/teams/ UserResource.java; service:security/ AuthServeletHandlerFactory.java, AuthServeletHandlerRegistry.java, AuthenticationCodeFlowHandler.java, JwtFilter.java; service:security/auth/ BasicAuthServletHandler.java, LdapAuthServletHandler.java, SamlAuthServletHandler.java; service:socket/ SocketAddressFilter.java, WebSocketManager.java
-- 이 파일이 씀 (11): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:fernet/ Fernet.java; service:security/session/ SessionCookieUtil.java, SessionIdGenerator.java, SessionRefreshInProgressException.java, SessionStatus.java, SessionStore.java, SessionStoreFactory.java, SessionTimeoutResolver.java, SessionType.java, UserSession.java
+- 이 파일이 씀 (12): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:fernet/ Fernet.java; service:security/session/ SessionCookieUtil.java, SessionIdGenerator.java, SessionProviders.java, SessionRefreshInProgressException.java, SessionStatus.java, SessionStore.java, SessionStoreFactory.java, SessionTimeoutResolver.java, SessionType.java, UserSession.java
 - 쓰는 스키마 (2): schema:configuration/ authenticationConfiguration.json; schema:entity/teams/ user.json
 
 ## SessionStatus.java

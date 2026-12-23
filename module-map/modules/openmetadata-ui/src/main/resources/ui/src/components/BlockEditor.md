@@ -12,4 +12,4 @@
 
 ## EditorSlots.tsx
 - 이 파일을 씀 (1): ui:components/BlockEditor/ BlockEditor.tsx
-- 이 파일이 씀 (7): ui:components/BlockEditor/ BlockEditor.interface.ts; ui:components/BlockEditor/BlockMenu/ BlockMenu.tsx; ui:components/BlockEditor/BubbleMenu/ BubbleMenu.tsx; ui:components/BlockEditor/Extensions/ getDialogContainer.ts; ui:components/BlockEditor/LinkModal/ LinkModal.tsx; ui:components/BlockEditor/LinkPopup/ LinkPopup.tsx; ui:components/BlockEditor/TableMenu/ TableMenu.tsx
+- 이 파일이 씀 (8): ui:components/BlockEditor/ BlockEditor.interface.ts; ui:components/BlockEditor/BlockMenu/ BlockMenu.tsx; ui:components/BlockEditor/BubbleMenu/ BubbleMenu.tsx; ui:components/BlockEditor/Extensions/ getDialogContainer.ts; ui:components/BlockEditor/LinkModal/ LinkModal.tsx; ui:components/BlockEditor/LinkPopup/ LinkPopup.tsx; ui:components/BlockEditor/TableMenu/ TableMenu.tsx; ui:utils/ SettingsModalLinkUtils.ts

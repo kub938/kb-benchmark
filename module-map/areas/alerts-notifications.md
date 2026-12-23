@@ -5,15 +5,15 @@
 경로 앞의 service:, ui:, ui-core:, schema: 는 줄인 표시다. 고를 때 이대로 적으면 된다.
 
 ## ui:components/Alerts
-알림 규칙 화면의 클래식 규칙 영역. ClassicAlertRuleSection, getClassicRuleItems, 규칙 목록의 안정적인 React 키를 만드는 useAlertRuleKeys 훅을 둔다.
-- 파일 3개
+알림 설정 화면의 규칙 섹션. ClassicAlertRuleSection 이 클래식 알림 규칙 편집을 그리고 useAlertRuleKeys 가 규칙 목록의 React 키를 안정적으로 만든다.
+- 파일 2개
 - 이어진 모듈: ui:components/observability/Alerts, schema:events, ui-core:, ui-core:components/base/box
 
 ## ui:components/Alerts/AlertDetails/AlertConfigDetails
 알림(Alert) 상세의 설정 정보 영역. AlertConfigDetails 컴포넌트와 AlertConfigLoadingState 타입을 담는다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AlertConfigDetails.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:rest, schema:events, ui:context/PermissionProvider
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AlertConfigDetails.interface.ts, AlertConfigDetails.tsx); 이름은 그대로
+- 이어진 모듈: ui:utils, ui:context/PermissionProvider, schema:entity/events, schema:events
 
 ## ui:components/Alerts/AlertDetails/AlertDiagnosticInfo
 알림 상세의 진단 정보 탭 AlertDiagnosticInfoTab 컴포넌트.
@@ -31,12 +31,13 @@
 알림 폼의 소스 선택 항목 AlertFormSourceItem 컴포넌트.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AlertFormSourceItem.interface.ts, AlertFormSourceItem.tsx); 이름은 그대로
-- 이어진 모듈: ui:hooks, ui:utils/Alerts, ui-core:components/base/box, ui-core:components/base/buttons
+- 이어진 모듈: ui-core:components/base/box, ui-core:components/base/input, ui:components/Alerts/AlertDetails/AlertConfigDetails, ui:components/Alerts/AlertSourcePicker
 
 ## ui:components/Alerts/AlertSourcePicker
 알림의 소스 선택 UI. AlertSourcePicker가 한 알림에 여러 소스를 종류별로 묶어 고르게 한다.
 - 파일 2개
-- 이어진 모듈: ui:utils, schema:events/api, ui-core:, ui-core:components/base/alert
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AlertSourcePicker.interface.ts, AlertSourcePicker.tsx); 이름은 그대로
+- 이어진 모듈: ui:utils, ui-core:, ui-core:components/base/alert, ui-core:components/base/buttons
 
 ## ui:components/Alerts/DestinationFormItem
 알림(Alert) 설정의 대상(Destination) 입력 항목. 외부 대상 유형 판별(hasExternalDestination), 테스트 가능 대상 추출, 폼 필드 등록·검증 브리지가 있다.
@@ -86,28 +87,26 @@
 - 이어진 모듈: ui:components/PageHeader, ui:components/common/TitleBreadcrumb, ui:utils/Alerts, schema:events
 
 ## ui:pages/AddObservabilityPage
-관측성(Observability) 알림을 추가하는 AddObservabilityPage. 리소스 설명자 변환 유틸과 폼 관련 타입을 포함한다.
-- 파일 3개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(AddObservabilityPage.interface.ts, AddObservabilityPage.tsx, ObservabilityAlertForm.utils.ts); 새 이름: UseAlertFormDataOptions, UseAlertFormDataReturn; 없어진 이름: UseObservabilityAlertFormOptions, ModifiedWebhookConfig, ModifiedDestination, ModifiedEventSubscription, ModifiedCreateEventSubscription, UseObservabilityAlertFormReturn, ObservabilityAlertFormProps, ObservabilityAlertFormFieldsProps
-- 이어진 모듈: ui:components/observability/Alerts, ui:pages/AddObservabilityPage/hooks, schema:events, ui:pages/AddObservabilityPage/components
+관찰 가능성(Observability) 알림을 추가하는 페이지 AddObservabilityPage. 알림 폼 데이터와 리소스, 템플릿 관련 인터페이스를 함께 정의한다.
+- 파일 2개
+- 이어진 모듈: ui:components/observability/Alerts, ui:pages/AddObservabilityPage/hooks, ui:components/common/EmptyPlaceholder, ui:pages/AddObservabilityPage/components
 
 ## ui:pages/AddObservabilityPage/components
 관측성 알림 생성 폼 컴포넌트 ObservabilityAlertForm 과 입력 필드 묶음 ObservabilityAlertFormFields.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(ObservabilityAlertForm.tsx, ObservabilityAlertFormFields.tsx); 이름은 그대로
-- 이어진 모듈: ui:components/observability/Alerts, ui:pages/AddObservabilityPage, ui-core:components/base/box, ui-core:components/base/form
+- 이어진 모듈: ui:components/observability/Alerts, ui:pages/AddObservabilityPage, ui:utils/Alerts, ui-core:components/base/box
 
 ## ui:pages/AddObservabilityPage/hooks
-관찰성 알림 추가 페이지의 폼 훅. useAlertFormData, useAlertResources, useObservabilityAlertForm 이 알림 소스, 템플릿, 저장을 처리한다.
-- 파일 5개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(useAlertFormData.ts, useAlertResources.ts, useObservabilityAlertForm.ts, useObservabilityAlertResources.ts); 새 이름: UseObservabilityAlertFormOptions, UseObservabilityAlertFormReturn, ObservabilityAlertFormProps, ObservabilityAlertFormFieldsProps, useSelectedAlertSources; 없어진 이름: useSelectedAlertTrigger
-- 이어진 모듈: ui:pages/AddObservabilityPage, ui:utils, ui:rest, ui:constants
+관찰 가능성 알림 추가 페이지의 훅. useObservabilityAlertForm, useAlertFormData 가 폼과 저장을, useAlertResources 와 템플릿 훅이 선택한 소스의 지원 범위와 템플릿을 다룬다.
+- 파일 6개
+- 이어진 모듈: ui:pages/AddObservabilityPage, ui:utils, ui:constants, ui:hooks
 
 ## ui:pages/AlertDetailsPage
 알림(Alert) 상세 페이지 AlertDetailsPage. 설정, 최근 이벤트 등 탭과 AlertDetailsPageProps 를 정의한다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AlertDetailsPage.interface.ts); 없어진 이름: AlertDetailsPermissions
-- 이어진 모듈: ui:components/AppRouter, ui:pages/AlertDetailsPage/components, ui:pages/AlertDetailsPage/hooks, ui:components/PageLayoutV1
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AlertDetailsPage.interface.ts, AlertDetailsPage.tsx); 없어진 이름: AlertDetailsPermissions
+- 이어진 모듈: ui:components/common/EmptyPlaceholder, ui:components/AppRouter, ui:pages/AlertDetailsPage/components, ui:pages/AlertDetailsPage/hooks
 
 ## ui:pages/AlertDetailsPage/components
 알림 상세 화면의 본문을 그리는 AlertDetailsContent 컴포넌트.
@@ -118,13 +117,14 @@
 ## ui:pages/AlertDetailsPage/hooks
 알림 상세 페이지의 상태와 동작을 묶은 useAlertDetailsPage 훅.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(useAlertDetailsPage.tsx); 이름은 그대로
 - 이어진 모듈: ui:enums, ui:pages/AlertDetailsPage, ui:components/Alerts/AlertDetails/AlertConfigDetails, ui:components/Alerts/AlertDetails/AlertDiagnosticInfo
 
 ## ui:pages/NotificationListPage
 알림 목록 페이지. NotificationListPage.tsx 가 사용자의 알림을 목록으로 보여준다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(NotificationListPage.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:constants, ui:enums, ui-core:components/base/buttons
+- 이어진 모듈: ui:utils, ui:constants, ui-core:icons, ui:components/common/EmptyPlaceholder
 
 ## ui:pages/ObservabilityAlertsPage
 관측성 알림 페이지. ObservabilityAlertsPage.tsx 가 알림 목록 화면을 구성하고, 상수와 utils 가 표 열 배치 클래스를 정한다.
@@ -136,7 +136,7 @@
 관측성 알림 목록의 구성 요소. ObservabilityAlertsHeader, ObservabilityAlertsTable, ObservabilityAlertActions 가 머리말·표·행 작업을 그린다.
 - 파일 3개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(ObservabilityAlertActions.tsx, ObservabilityAlertsHeader.tsx, ObservabilityAlertsTable.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:icons, ui:pages/ObservabilityAlertsPage, ui-core:components/base/buttons, schema:events
+- 이어진 모듈: ui:pages/ObservabilityAlertsPage, ui-core:components/base/buttons, ui-core:icons, ui:components/common/EmptyPlaceholder
 
 ## ui:pages/ObservabilityAlertsPage/hooks
 관측성 알림 페이지용 훅. useObservabilityAlerts 가 알림 목록 조회와 권한, 삭제 같은 상태와 동작을 제공한다.

@@ -9,7 +9,7 @@ RDF 색인 앱. RdfIndexApp 이 엔티티를 RDF 저장소에 전체 재색인�
 
 ## RdfBatchProcessor.java
 - 이 파일을 씀 (3): service:apps/bundles/rdf/ RdfIndexApp.java, RdfReindexer.java; service:apps/bundles/rdf/sink/ RdfBulkSink.java
-- 이 파일이 씀 (9): service:/ Entity.java; service:apps/bundles/rdf/ RdfIndexingRunContext.java; service:jdbi3/ CollectionDAO.java, CoreRelationshipDAOs.java; service:rdf/ RdfExcludedEntities.java, RdfRepository.java; service:rdf/storage/ RdfStorageInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (9): service:apps/bundles/rdf/ RdfIndexingRunContext.java; service:jdbi3/ CollectionDAO.java, CoreRelationshipDAOs.java; service:rdf/ RdfEntityLiveness.java, RdfRelationshipScope.java, RdfRepository.java; service:rdf/storage/ RdfStorageInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (4): schema:entity/data/ glossaryTerm.json; schema:type/ entityLineage.json, entityRelationship.json, termRelation.json
 
 ## RdfIndexApp.java

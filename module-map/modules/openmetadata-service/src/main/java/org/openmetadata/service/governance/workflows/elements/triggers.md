@@ -18,5 +18,6 @@
 - 쓰는 스키마 (2): schema:entity/applications/ app.json; schema:governance/workflows/elements/triggers/ periodicBatchEntityTrigger.json
 
 ## WorkflowTriggerFilters.java
+- 설명: 트리거 필드 판정과 제외 필터 평가. matchesExclusionFilter 가 엔티티 Map 으로 RuleEngine.apply 를 부르고 extractEntitySpecificFilter 가 엔티티 종류별 필터를 고른다.
 - 이 파일을 씀 (3): service:governance/approval/ ApprovalGate.java, GovernanceApprovalRegistry.java; service:governance/workflows/elements/triggers/impl/ FilterEntityImpl.java
 - 이 파일이 씀 (5): service:/ Entity.java; service:governance/workflows/ WorkflowTriggerFieldsRegistry.java; service:rules/ RuleEngine.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java

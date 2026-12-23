@@ -12,7 +12,8 @@
 
 ## withDomainFilter.tsx
 - 이 파일을 씀 (1): ui:components/Auth/AuthProviders/ AuthProvider.tsx
-- 이 파일이 씀 (5): ui:constants/ constants.ts; ui:enums/ search.enum.ts; ui:hooks/ useDomainStore.ts; ui:pages/ExplorePage/ ExplorePage.interface.ts; ui:utils/ LocationUtils.ts
+- 이 파일이 씀 (6): ui:constants/ constants.ts; ui:enums/ search.enum.ts; ui:hooks/ useDomainStore.ts; ui:hooks/product-tour/ useProductTourStore.ts; ui:pages/ExplorePage/ ExplorePage.interface.ts; ui:utils/ LocationUtils.ts
+- 쓰는 스키마 (1): schema:tests/ dataQualityReportBatchRequest.json
 
 ## withLanguageHeader.ts
 - 이 파일을 씀 (1): ui:components/Auth/AuthProviders/ AuthProvider.tsx

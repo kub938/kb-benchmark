@@ -51,7 +51,7 @@ AI 거버넌스 REST API. AIApplication·LLMModel·McpServer·PromptTemplate 리
 
 ## AIGovernanceWorkflowService.java
 - 이 파일을 씀 (1): service:resources/ai/ AIGovernanceResource.java
-- 이 파일이 씀 (15): service:/ Entity.java; service:jdbi3/ EntityRepository.java; service:resources/ai/ DashboardRollup.java, GovernanceActivity.java, IntakeChecks.java, PolicyEvaluator.java; service:security/ Authorizer.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java, ResourceContextInterface.java; service:util/ EntityFieldUtils.java, RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/entity/ai/ AIGovernanceRegistration.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (16): service:/ Entity.java; service:jdbi3/ EntityRepository.java; service:resources/ai/ DashboardRollup.java, GovernanceActivity.java, IntakeChecks.java, PolicyEvaluator.java; service:secrets/masker/ McpServerMasker.java; service:security/ Authorizer.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java, ResourceContextInterface.java; service:util/ EntityFieldUtils.java, RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/entity/ai/ AIGovernanceRegistration.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (12): schema:api/ai/ aiGovernanceActivityResponse.json, aiGovernanceBulkTriageRequest.json, aiGovernanceBulkTriageResponse.json, aiGovernanceDashboardResponse.json, aiGovernanceIntakeChecksResponse.json, aiGovernancePolicyStatusResponse.json, aiGovernancePolicyViolationsResponse.json; schema:entity/ai/ aiApplication.json, llmModel.json, mcpServer.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:type/ status.json
 
 ## AgentExecutionResource.java
@@ -135,7 +135,7 @@ AI 거버넌스 REST API. AIApplication·LLMModel·McpServer·PromptTemplate 리
 
 ## McpServerResource.java
 - 이 파일을 씀 (1): service:jdbi3/ McpServerRepository.java
-- 이 파일이 씀 (10): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:jdbi3/ ListFilter.java, McpServerRepository.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/ai/ McpServerMapper.java; service:security/ Authorizer.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
+- 이 파일이 씀 (11): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:jdbi3/ ListFilter.java, McpServerRepository.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/ai/ McpServerMapper.java; service:secrets/masker/ McpServerMasker.java; service:security/ Authorizer.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
 - 쓰는 스키마 (7): schema:api/ai/ createMcpServer.json; schema:api/data/ restoreEntity.json; schema:entity/ai/ mcpServer.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:type/ changeEvent.json, entityHistory.json, include.json
 
 ## PolicyEvaluator.java

@@ -1,6 +1,6 @@
 # openmetadata-ui/src/main/resources/ui/src/components/OntologyExplorer/utils
 
-온톨로지 탐색기의 그래프 유틸리티. graphBuilders 가 노드와 엣지를 만들고 레이아웃, 스타일, 검색 강조, 관계 유형 색, 내보내기 병합(mergeOntologyExports)을 맡는다.
+온톨로지 그래프 계산 유틸리티. graphBuilders 노드/엣지 생성, studioGraphLayout 배치, relationsGraphRouting 엣지 경로, 관계 유형 색, 내보내기 병합 ontologyExportMerge 를 가진다.
 
 ## askCollateSparkle.ts
 - 이 파일을 씀 (1): ui:components/OntologyExplorer/utils/ graphStyles.ts
@@ -12,16 +12,16 @@
 - 이 파일을 씀 (1): ui:components/OntologyExplorer/ OntologyDataGraph.tsx
 
 ## graphBuilders.ts
-- 이 파일을 씀 (16): ui:components/OntologyExplorer/ OntologyAuthoringInspector.tsx, OntologyConceptDataAssets.tsx, OntologyDataGraph.tsx, OntologyDeleteImpactPanel.tsx, OntologyEntityPanel.tsx, OntologyExplorer.tsx, OntologyNodeRelationsContent.tsx, OntologyStudio.utils.ts, OntologyTermEditor.tsx, OntologyTermSelection.tsx, buildOntologySlideoutEntityDetails.ts; ui:components/OntologyExplorer/hooks/ useGraphData.ts, useOntologyExplorer.ts, useOntologyGraph.ts, useOntologyGraphDerived.ts, useOntologyTermDetails.ts
+- 이 파일을 씀 (17): ui:components/OntologyExplorer/ OntologyAuthoringInspector.tsx, OntologyConceptDataAssets.tsx, OntologyDataGraph.tsx, OntologyDeleteImpactPanel.tsx, OntologyEntityPanel.tsx, OntologyExplorer.tsx, OntologyNodeRelationsContent.tsx, OntologyStudio.utils.ts, OntologyTermEditor.tsx, OntologyTermSelection.tsx, buildOntologySlideoutEntityDetails.ts; ui:components/OntologyExplorer/hooks/ useGraphData.ts, useOntologyExplorer.ts, useOntologyGraph.ts, useOntologyGraphDerived.ts, useOntologyTermDetails.ts; ui:utils/governance/ontology/ OntologyNativeDataGraph.utils.ts
 - 이 파일이 씀 (3): ui:components/OntologyExplorer/ OntologyExplorer.interface.ts; ui:enums/ entity.enum.ts; ui:rest/ rdfAPI.interface.ts
 - 쓰는 스키마 (7): schema:api/data/ ontologyDataGraph.json; schema:entity/ type.json; schema:entity/data/ glossary.json, glossaryTerm.json, metric.json; schema:type/ tagLabel.json, termRelation.json
 
 ## graphConfig.ts
-- 이 파일을 씀 (4): ui:components/OntologyExplorer/hooks/ useGraphData.ts, useOntologyGraph.ts; ui:components/OntologyExplorer/utils/ layoutCalculations.ts, studioGraphLayout.ts
+- 이 파일을 씀 (5): ui:components/OntologyExplorer/hooks/ useGraphData.ts, useOntologyGraph.ts; ui:components/OntologyExplorer/utils/ layoutCalculations.ts, studioGraphLayout.ts; ui:components/governance/ontology/OntologyNewClassPanel/ OntologyNewClassPanel.utils.ts
 - 이 파일이 씀 (3): ui:components/OntologyExplorer/ OntologyExplorer.constants.ts, OntologyExplorer.interface.ts; ui:components/OntologyExplorer/utils/ textMeasure.ts
 
 ## graphSearchHighlight.ts
-- 이 파일을 씀 (2): ui:components/OntologyExplorer/ OntologyExplorer.interface.ts; ui:components/OntologyExplorer/hooks/ useOntologyGraphDerived.ts
+- 이 파일을 씀 (4): ui:components/OntologyExplorer/ OntologyExplorer.interface.ts; ui:components/OntologyExplorer/hooks/ useOntologyGraphDerived.ts; ui:components/governance/ontology/AllOntologiesGraphView/ AllOntologiesGraphView.tsx; ui:components/governance/ontology/OntologyGraphView/ OntologyGraphView.tsx
 - 이 파일이 씀 (1): ui:components/OntologyExplorer/ OntologyExplorer.interface.ts
 - 쓰는 스키마 (2): schema:entity/data/ glossary.json, relationshipType.json
 
@@ -46,6 +46,9 @@
 - 이 파일을 씀 (1): ui:components/OntologyExplorer/ OntologyImportExportModal.tsx
 - 이 파일이 씀 (1): ui:rest/ rdfAPI.ts
 
+## relationsGraphRouting.ts
+- 이 파일을 씀 (1): ui:components/OntologyExplorer/hooks/ useOntologyGraph.ts
+
 ## relationshipTypeUtils.ts
 - 이 파일을 씀 (8): ui:components/OntologyExplorer/ OntologyGraphG6.tsx, OntologyNodeRelationsContent.tsx, OntologyStudio.utils.ts, OntologyTermEditor.tsx, OntologyVisualQueryBuilder.tsx; ui:components/OntologyExplorer/hooks/ useGraphData.ts; ui:components/OntologyExplorer/utils/ graphStyles.ts, hierarchyGraphBuilder.ts
 - 쓰는 스키마 (1): schema:entity/data/ relationshipType.json
@@ -59,4 +62,4 @@
 - 이 파일이 씀 (1): ui:components/OntologyExplorer/utils/ graphConfig.ts
 
 ## textMeasure.ts
-- 이 파일을 씀 (2): ui:components/OntologyExplorer/utils/ graphConfig.ts, graphStyles.ts
+- 이 파일을 씀 (3): ui:components/OntologyExplorer/hooks/ useOntologyGraph.ts; ui:components/OntologyExplorer/utils/ graphConfig.ts, graphStyles.ts

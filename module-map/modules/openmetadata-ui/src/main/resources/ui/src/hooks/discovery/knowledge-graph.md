@@ -29,7 +29,7 @@
 - 이 파일을 씀 (1): ui:hooks/discovery/knowledge-graph/ useKnowledgeGraphCanvas.ts
 
 ## useKnowledgeGraphCanvas.ts
-- 이 파일을 씀 (2): ui:components/discovery/knowledge-graph/ KnowledgeGraph.tsx, KnowledgeGraphOverlays.tsx
+- 이 파일을 씀 (3): ui:components/discovery/knowledge-graph/ KnowledgeGraph.tsx, KnowledgeGraphOverlays.tsx, KnowledgeGraphOverlays.utils.ts
 - 이 파일이 씀 (11): ui:constants/discovery/ knowledge-graph.constants.ts; ui:context/UntitledUIThemeProvider/ theme-provider.tsx; ui:hooks/discovery/knowledge-graph/ KnowledgeGraphCanvas.utils.ts, KnowledgeGraphNode.tsx, ensureG6NodeRegistered.ts, useCanvasResize.ts, useCanvasRings.ts, useCanvasSelection.ts, useCanvasWheel.ts; ui:interface/discovery/ knowledge-graph.interface.ts; ui:utils/discovery/knowledge-graph/ knowledge-graph.utils.ts
 
 ## useKnowledgeGraphColumns.ts
@@ -39,13 +39,12 @@
 
 ## useKnowledgeGraphData.ts
 - 이 파일을 씀 (3): ui:components/discovery/knowledge-graph/ KnowledgeGraph.tsx; ui:hooks/discovery/knowledge-graph/ useKnowledgeGraphExplorer.ts, useKnowledgeGraphOntology.ts
-- 이 파일이 씀 (2): ui:rest/ rdfAPI.interface.ts, rdfAPI.ts
+- 이 파일이 씀 (3): ui:rest/ rdfAPI.interface.ts, rdfAPI.ts; ui:utils/discovery/knowledge-graph/ knowledgeGraphPresentation.utils.ts
 
 ## useKnowledgeGraphExplorer.ts
 - 이 파일을 씀 (1): ui:components/discovery/knowledge-graph/ KnowledgeGraph.tsx
-- 이 파일이 씀 (7): ui:hooks/discovery/knowledge-graph/ useKnowledgeGraphColumns.ts, useKnowledgeGraphData.ts, useKnowledgeGraphOntology.ts; ui:interface/discovery/ knowledge-graph.interface.ts; ui:utils/discovery/knowledge-graph/ knowledge-graph.utils.ts, knowledgeGraphOntology.utils.ts, knowledgeGraphPresentation.utils.ts
+- 이 파일이 씀 (6): ui:hooks/discovery/knowledge-graph/ useKnowledgeGraphColumns.ts, useKnowledgeGraphData.ts, useKnowledgeGraphOntology.ts; ui:interface/discovery/ knowledge-graph.interface.ts; ui:utils/discovery/knowledge-graph/ knowledge-graph.utils.ts, knowledgeGraphPresentation.utils.ts
 
 ## useKnowledgeGraphOntology.ts
 - 이 파일을 씀 (1): ui:hooks/discovery/knowledge-graph/ useKnowledgeGraphExplorer.ts
-- 이 파일이 씀 (6): ui:hooks/discovery/knowledge-graph/ useKnowledgeGraphData.ts; ui:interface/discovery/ knowledge-graph.interface.ts; ui:rest/ glossaryAPI.ts; ui:utils/discovery/knowledge-graph/ knowledge-graph.utils.ts, knowledgeGraphOntology.utils.ts, knowledgeGraphPresentation.utils.ts
-- 쓰는 스키마 (1): schema:entity/data/ glossaryTerm.json
+- 이 파일이 씀 (5): ui:hooks/discovery/knowledge-graph/ useKnowledgeGraphData.ts; ui:interface/discovery/ knowledge-graph.interface.ts; ui:utils/discovery/knowledge-graph/ knowledge-graph.utils.ts, knowledgeGraphOntology.utils.ts, knowledgeGraphPresentation.utils.ts

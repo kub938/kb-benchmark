@@ -4,8 +4,8 @@
 
 ## ChangePreviewUtils.java
 - 이 파일을 씀 (3): service:governance/approval/ ApprovalDecisionService.java, ChangeRequestTasks.java; service:governance/workflows/elements/nodes/userTask/ CreateTask.java
-- 이 파일이 씀 (3): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
-- 쓰는 스키마 (1): schema:type/ entityHistory.json
+- 이 파일이 씀 (5): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:secrets/masker/ McpServerMasker.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 쓰는 스키마 (2): schema:entity/ai/ mcpServer.json; schema:type/ entityHistory.json
 
 ## FieldChangeValueExtractor.java
 - 이 파일을 씀 (1): service:governance/workflows/elements/nodes/automatedTask/impl/ CheckChangeDescriptionTaskImpl.java

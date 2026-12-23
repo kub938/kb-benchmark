@@ -8,7 +8,7 @@ AI 앱 모드의 바깥 틀. AppShell 이 사이드바, 배너, 라우트 콘텐
 
 ## AppShell.tsx
 - 이 파일을 씀 (1): ui:components/platform/ai-shell/AppModeRoutes/ AppModeRoutes.tsx
-- 이 파일이 씀 (8): ui-core:components/application/page-layout/ page-layout.tsx; ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/discovery/personal-space/PersonaFullscreenPortal/ PersonaFullscreenPortal.tsx; ui:components/discovery/personal-space/PersonalSpaceModal/ PersonalSpaceModal.tsx; ui:components/discovery/personal-space/Profile/tabs/personas/ Personas.utils.ts; ui:components/platform/ai-shell/ appModeExtensions.ts; ui:components/platform/ai-shell/Sidebar/ Sidebar.tsx; ui:hooks/ useSettingsHash.ts
+- 이 파일이 씀 (9): ui-core:components/application/page-layout/ page-layout.tsx; ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/discovery/personal-space/PersonaFullscreenPortal/ PersonaFullscreenPortal.tsx; ui:components/discovery/personal-space/PersonalSpaceModal/ PersonalSpaceModal.tsx; ui:components/discovery/personal-space/Profile/tabs/personas/ Personas.utils.ts; ui:components/platform/ai-shell/ appModeExtensions.ts; ui:components/platform/ai-shell/Sidebar/ Sidebar.tsx; ui:hooks/ useSettingsHash.ts, useSettingsLinkInterceptor.ts
 
 ## appModeExtensions.ts
 - 이 파일을 씀 (4): ui:components/platform/ai-shell/ AppShell.tsx; ui:components/platform/ai-shell/AppModeRoutes/ AppModeRoutes.tsx; ui:components/platform/ai-shell/Sidebar/ MainPanel.tsx, Rail.tsx

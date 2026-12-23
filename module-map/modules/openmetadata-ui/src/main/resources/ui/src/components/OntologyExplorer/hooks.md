@@ -1,6 +1,6 @@
 # openmetadata-ui/src/main/resources/ui/src/components/OntologyExplorer/hooks
 
-온톨로지 탐색기용 훅 모음. useOntologyExplorer, useOntologyGraph(G6 레이아웃), useGraphData, useOntologyEditLease, useOntologyBulkJobs 등이 있다.
+온톨로지 탐색기의 React 훅 모음. useOntologyExplorer 상태, useGraphData 그래프 데이터, useOntologyGraph G6 연동, useOntologyBulkJobs 일괄 작업 조회를 다룬다.
 
 ## useGraphData.ts
 - 이 파일을 씀 (1): ui:components/OntologyExplorer/ OntologyGraphG6.tsx
@@ -16,11 +16,6 @@
 - 이 파일이 씀 (3): ui:components/OntologyExplorer/ OntologyBulkAuthoring.utils.ts; ui:hooks/ usePollingEffect.ts; ui:rest/ ontologyAPI.ts
 - 쓰는 스키마 (1): schema:api/data/ ontologyBulkJob.json
 
-## useOntologyEditLease.ts
-- 이 파일을 씀 (4): ui:components/OntologyExplorer/ OntologyEditLeaseStatus.tsx, OntologyMemoryReviewPanel.tsx; ui:pages/OntologyExplorerPage/ OntologyExplorerPage.tsx, OntologyExplorerPage.utils.ts
-- 이 파일이 씀 (2): ui:rest/ ontologyAPI.ts; ui:utils/ StringUtils.ts
-- 쓰는 스키마 (1): schema:type/ ontologyEditLock.json
-
 ## useOntologyExplorer.ts
 - 이 파일을 씀 (1): ui:components/OntologyExplorer/ OntologyExplorer.tsx
 - 이 파일이 씀 (13): ui:components/OntologyExplorer/ OntologyExplorer.constants.ts, OntologyExplorer.interface.ts, OntologyStudio.utils.ts; ui:components/OntologyExplorer/hooks/ useOntologyGraphDerived.ts; ui:components/OntologyExplorer/utils/ graphBuilders.ts; ui:enums/ entity.enum.ts; ui:pages/TasksPage/ TasksPage.interface.ts; ui:rest/ glossaryAPI.ts, metricsAPI.ts, ontologyAPI.ts, rdfAPI.ts; ui:utils/ RouterUtils.ts, ToastUtils.ts
@@ -28,7 +23,7 @@
 
 ## useOntologyGraph.ts
 - 이 파일을 씀 (1): ui:components/OntologyExplorer/ OntologyGraphG6.tsx
-- 이 파일이 씀 (10): ui:components/OntologyExplorer/ OntologyExplorer.constants.ts, OntologyExplorer.interface.ts, PortOverlay.interface.ts; ui:components/OntologyExplorer/utils/ graphBuilders.ts, graphConfig.ts, graphStyles.ts, layoutCalculations.ts, studioGraphLayout.ts; ui:utils/ EntityUtilClassBase.ts, ServiceUtilClassBase.ts
+- 이 파일이 씀 (12): ui:components/OntologyExplorer/ OntologyExplorer.constants.ts, OntologyExplorer.interface.ts, PortOverlay.interface.ts; ui:components/OntologyExplorer/utils/ graphBuilders.ts, graphConfig.ts, graphStyles.ts, layoutCalculations.ts, relationsGraphRouting.ts, studioGraphLayout.ts, textMeasure.ts; ui:utils/ EntityUtilClassBase.ts, ServiceUtilClassBase.ts
 
 ## useOntologyGraphDerived.ts
 - 이 파일을 씀 (1): ui:components/OntologyExplorer/hooks/ useOntologyExplorer.ts

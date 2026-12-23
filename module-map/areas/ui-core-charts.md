@@ -7,6 +7,7 @@
 ## ui-core:charts
 ECharts 기반 차트 컴포넌트. LineChart, AreaChart, BarChart, PieChart, ComposedChart, GeoMapChart와 테마, 팔레트, 툴팁, 포인트 탐색 훅을 제공한다.
 - 파일 21개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(echart.tsx, theme.ts); 이름은 그대로
 - 이어진 모듈: ui-core:charts/options, ui:components/Visualisations/Chart, ui:components/DataInsight, ui:components/DataContract/ContractExecutionChart
 
 ## ui-core:charts/options

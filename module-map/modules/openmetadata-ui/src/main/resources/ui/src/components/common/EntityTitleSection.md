@@ -4,7 +4,7 @@
 
 ## EntityTitleSection.interface.ts
 - 이 파일을 씀 (1): ui:components/common/EntityTitleSection/ EntityTitleSection.tsx
-- 이 파일이 씀 (1): ui:enums/ entity.enum.ts
+- 이 파일이 씀 (2): ui-core:components/base/tooltip/ tooltip.tsx; ui:enums/ entity.enum.ts
 
 ## EntityTitleSection.tsx
 - 이 파일을 씀 (1): ui:components/Explore/EntitySummaryPanel/ EntitySummaryPanel.component.tsx

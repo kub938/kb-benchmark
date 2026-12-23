@@ -5,14 +5,14 @@ Feeds, threads, tasks, announcements, activity, conversations, suggestions, webs
 경로 앞의 service:, ui:, ui-core:, schema: 는 줄인 표시다. 고를 때 이대로 적으면 된다.
 
 ## service:jdbi3
-JDBI3 저장소와 DAO 계층. EntityRepository 를 기반으로 TableRepository, GlossaryRepository, ClassificationRepository 같은 엔티티별 저장소와 CollectionDAO, ListFilter 가 DB 조회·저장을 맡는다.
-- 이 영역의 파일 9개 (폴더 전체 187개): ActivityAuditDAOs.java, ActivityStreamRepository.java, AnnouncementRepository.java, ConversationFilter.java, ConversationRepository.java, FeedDAOs.java, TaskBucketSql.java, TaskFormSchemaRepository.java, TaskRepository.java
+jdbi3 저장소 계층. EntityRepository 와 테이블·대시보드·용어집·태그·KPI 등 엔티티별 Repository, CollectionDAO, ListFilter 가 DB 저장과 조회, 필드 채우기를 맡는다.
+- 이 영역의 파일 10개 (폴더 전체 201개): ActivityAuditDAOs.java, ActivityStreamRepository.java, AnnouncementRepository.java, ConversationFilter.java, ConversationRepository.java, FeedDAOs.java, TaskBucketSql.java, TaskFormSchemaRepository.java, TaskListOrder.java, TaskRepository.java
 - 이어진 모듈: schema:type, service:security/policyevaluator, service:util, service:security
 
 ## service:resources/activity
 ActivityResource 가 활동 스트림 API 를 제공한다. 엔티티별·사용자별 활동 이벤트, 내 피드와 팔로우 피드, 활동 수, 반응(addReaction)을 다룬다.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ActivityResource.java); 새 이름: viewableOnly, authorizeTargetView, authorizeEntityLinkView, listReplies, addReply, getMentionsFeed; 없어진 이름: getTeamIds, getEffectiveDomains, getEffectiveDomainsByFqn
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ActivityResource.java); 새 이름: viewableOnly, authorizeTargetView, authorizeEntityLinkView, feedSubject, listReplies, addReply, getMentionsFeed; 없어진 이름: getTeamIds, getEffectiveDomains, getEffectiveDomainsByFqn
 - 이어진 모듈: service:security, service:security/policyevaluator, schema:type, service:jdbi3
 
 ## service:resources/feeds
@@ -28,8 +28,8 @@ ActivityResource 가 활동 스트림 API 를 제공한다. 엔티티별·사용
 - 이어진 모듈: service:jdbi3, schema:type, service:security, service:security/policyevaluator
 
 ## service:socket
-WebSocket 알림 전달. WebSocketManager, Jetty12WebSocketHandler, 다중 서버 중계(DbWebSocketRelay, RedisWebSocketRelay), SocketAddressFilter 인증과 OpenMetadataAssetServlet 정적 화면 제공을 맡는다.
-- 파일 11개
+WebSocket 푸시 알림. WebSocketManager 가 사용자 소켓에 메시지를 보내고 SocketAddressFilter 가 핸드셰이크 인증을, Redis·DB 릴레이가 서버 간 전달을 맡는다.
+- 파일 13개
 - 이어진 모듈: service:, service:security/session, service:security, service:cache
 
 ## service:socket/messages
@@ -43,12 +43,11 @@ Server-Sent Events 연결을 관리하는 SseConnectionRegistry. 기능별로 �
 - 이어진 모듈: service:logstorage/stream, service:resources/services/ingestionpipelines
 
 ## service:tasks
-Task 엔티티의 워크플로 처리. TaskWorkflowHandler, TaskFieldValidator, TaskFormSchemaValidator, SuggestionHandler(제안 적용), TaskIdGenerator, 담당자 정리 로직을 맡는다.
-- 파일 9개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(SuggestionHandler.java, TaskFormExecutionResolver.java, TaskWorkflowHandler.java, TaskWorkflowLifecycleResolver.java); 새 이름: isWorkflowStillRunning, routedResolution, writesItsOwnEntityStage, isEntityEventWorkflow
-- 이어진 모듈: service:jdbi3, schema:type, service:, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
+Task 처리 지원. TaskWorkflowHandler 가 Task 와 워크플로를 연결하고 TaskFieldValidator, TaskFormSchemaValidator, TaskReviewVotes, SuggestionHandler 가 검증과 제안 적용을 맡는다.
+- 파일 10개
+- 이어진 모듈: service:jdbi3, schema:type, service:governance/workflows, service:
 
 ## service:util
-서버 공용 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, AsyncService, ChildFieldResolver, 정리 작업(EntityRelationshipCleanup), CSV·삭제·이동 메시지, URL 검증과 설명 새니타이저를 둔다.
-- 이 영역의 파일 1개 (폴더 전체 92개): ActivityStreamPartitionManager.java
+서버 공용 유틸. EntityUtil, FullyQualifiedName, EntityETag, AsyncService, DescriptionSanitizer, ChildFieldResolver, FlowableCleanup, OutboundUrlPolicy, ODCSConverter 등이 있다.
+- 이 영역의 파일 1개 (폴더 전체 93개): ActivityStreamPartitionManager.java
 - 이어진 모듈: service:, service:jdbi3/locator

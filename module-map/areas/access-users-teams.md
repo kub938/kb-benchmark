@@ -20,12 +20,11 @@
 봇 목록 화면. BotListV1 컴포넌트가 커서 기반 페이지네이션으로 봇을 조회해 표로 보여 준다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(BotListV1.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:constants, ui:enums, schema:type
+- 이어진 모듈: ui:utils, ui:constants, schema:type, ui-core:components/base/buttons
 
 ## ui:components/Settings/Team/TeamDetails
-팀 상세 화면. TeamDetailsV1 이 팀 정보, 사용자, 자산 탭을 구성하고 TeamHierarchy 가 팀 계층 표, RolesAndPoliciesList 가 팀의 역할과 정책을 보여 준다.
-- 파일 6개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 5개 바뀜(RolesAndPoliciesList.tsx, TeamDetailsV1.tsx, TeamDetailsV1.utils.tsx, TeamHierarchy.tsx, team.interface.ts); 이름은 그대로
+팀 상세 화면 TeamDetailsV1. 팀 탭, TeamHierarchy 드래그 이동 계층 표, RolesAndPoliciesList 역할·정책 목록, getTabs 를 담당한다.
+- 파일 7개
 - 이어진 모듈: ui:utils, ui:enums, schema:entity/teams, ui:components/Settings/Team/TeamDetails/TeamsHeaderSection
 
 ## ui:components/Settings/Team/TeamDetails/TeamsHeaderSection
@@ -38,7 +37,7 @@
 팀 상세의 사용자 탭. UserTab 컴포넌트가 팀 소속 사용자를 조회해 표로 보여 주고 사용자 추가와 제거를 처리한다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(UserTab.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, schema:entity/teams, ui:constants, ui:enums
+- 이어진 모듈: ui:utils, schema:entity/teams, ui:components/common/EmptyPlaceholder, ui:constants
 
 ## ui:components/Settings/Team/TeamImportResult
 팀 CSV 가져오기 결과 화면. TeamImportResult 컴포넌트가 TeamCSVRecord 별 성공과 실패를 표로 보여 준다.
@@ -86,7 +85,7 @@
 내비게이션 바의 사용자 프로필 아이콘 메뉴. UserProfileIcon 컴포넌트가 사용자 이름, 팀, 페르소나 전환, 로그아웃을 보여 준다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(UserProfileIcon.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, schema:entity, ui-core:components/base/badges, ui-core:components/base/dropdown
+- 이어진 모듈: ui:utils, ui-core:icons, schema:entity, ui-core:components/base/badges
 
 ## ui:components/Settings/Users/UserProfilePersona
 사용자 프로필의 페르소나 영역. UserProfilePersona 컴포넌트가 사용자에게 지정된 페르소나를 보여 주고 변경하게 한다.
@@ -116,31 +115,31 @@
 사용자 프로필 화면에서 사용자에게 직접 지정된 역할을 보여주고 편집하는 UserProfileRoles 컴포넌트.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(UserProfileRoles.component.tsx); 이름은 그대로
-- 이어진 모듈: schema:entity/teams, ui-core:components/base/buttons, ui:utils, ui-core:
+- 이어진 모듈: schema:entity/teams, ui:utils, ui-core:, ui-core:components/application/popover
 
 ## ui:components/Settings/Users/UsersProfile/UserProfileTeams
 사용자 프로필 화면에서 사용자가 속한 팀 목록을 보여주고 편집하는 UserProfileTeams 컴포넌트.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(UserProfileTeams.component.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:components/base/buttons, schema:entity, schema:entity/teams, ui-core:components/application/popover
+- 이어진 모듈: schema:entity, schema:entity/teams, ui-core:components/application/popover, ui-core:components/base/box
 
 ## ui:components/Settings/Users/UsersTab
 사용자 설정 화면의 탭에서 사용자 목록을 보여주는 UsersTab 컴포넌트.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(UsersTabs.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:enums, schema:entity, schema:entity/teams, ui-core:components/application/modals
+- 이어진 모듈: schema:entity, schema:entity/teams, ui-core:components/application/modals, ui-core:components/base/buttons
 
 ## ui:context/PermissionProvider
 로그인한 사용자의 리소스별 권한을 불러와 제공하는 PermissionProvider 와 usePermissionProvider 훅. UIPermission, OperationPermission 을 정의한다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(PermissionProvider.interface.ts, PermissionProvider.tsx); 없어진 이름: ResourceEntity, EntityPermissionMap
-- 이어진 모듈: ui:utils, ui:components/discovery/personal-space/Profile/tabs/notification, ui:components/discovery/personal-space/Profile/tabs/access-control, ui:components/discovery/personal-space/Profile/tabs/members
+- 이어진 모듈: ui:utils, ui:components/discovery/personal-space/Profile/tabs/notification, ui:components/discovery/personal-space/Profile/tabs/members, ui:components/discovery/personal-space/Profile/tabs/access-control
 
 ## ui:pages/BotDetailsPage
 봇(Bot) 상세 페이지. 봇 토큰, 설명, 연결된 사용자 정보를 보여주고 수정한다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(BotDetailsPage.tsx); 이름은 그대로
-- 이어진 모듈: ui:enums, ui:hooks, ui:rest, schema:entity
+- 이어진 모듈: ui:components/common/EmptyPlaceholder, ui:enums, ui:hooks, ui:rest
 
 ## ui:pages/BotsPageV1
 봇 목록 페이지 BotsPageV1. 봇을 조회하고 추가하거나 삭제한다.
@@ -157,7 +156,7 @@
 온라인 사용자 페이지. OnlineUsersPage.tsx 가 현재 접속 중인 사용자 목록을 보여준다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(OnlineUsersPage.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:constants, ui:enums, ui:components/common/ErrorWithPlaceholder
+- 이어진 모듈: ui:utils, ui:constants, ui:components/common/EmptyPlaceholder, ui:components/common/Table
 
 ## ui:pages/PoliciesPage/AddPolicyPage
 정책 추가 페이지. AddPolicyPage.tsx 가 정책 이름과 규칙을 입력받아 새 정책을 만든다.
@@ -175,13 +174,13 @@
 정책(Policy) 목록 화면 PoliciesListPage. 정책을 표로 보여 주고 추가, 삭제 같은 관리 동작을 연결한다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(PoliciesListPage.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:constants, ui:enums, ui-core:components/base/buttons
+- 이어진 모듈: ui:utils, ui:constants, ui-core:components/base/buttons, ui:components/common/Table
 
 ## ui:pages/RolesPage/AddAttributeModal
 역할(Role)에 정책이나 팀 같은 항목을 연결할 때 쓰는 AddAttributeModal. 선택 가능한 항목을 모달로 보여 주고 고른 값을 돌려준다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AddAttributeModal.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui-core:icons, ui:enums, schema:entity/policies
+- 이어진 모듈: ui:utils, ui-core:icons, schema:entity/policies, schema:entity/teams
 
 ## ui:pages/RolesPage/AddRolePage
 새 역할(Role)을 만드는 AddRolePage. 이름, 설명, 정책 선택을 폼으로 받아 역할 생성 API 를 호출한다.
@@ -193,13 +192,13 @@
 역할 상세 화면 RolesDetailPage 와 목록 컴포넌트 RolesDetailPageList. 역할에 연결된 정책, 팀, 사용자를 탭으로 보여 주고 수정한다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(RolesDetailPage.tsx, RolesDetailPageList.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:enums, ui:rest, schema:type
+- 이어진 모듈: ui:utils, ui:rest, schema:type, ui-core:components/base/buttons
 
 ## ui:pages/RolesPage/RolesListPage
 역할(Role) 목록 화면 RolesListPage. 역할을 표로 나열하고 새 역할 추가와 삭제 동작을 연결한다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(RolesListPage.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:constants, ui:enums, ui-core:components/base/buttons
+- 이어진 모듈: ui:utils, ui:constants, ui-core:components/base/buttons, ui:components/common/Table
 
 ## ui:pages/TeamsPage
 팀(Team) 관리 화면 TeamsPage 와 팀 생성 폼 AddTeamForm. 팀 계층, 사용자, 역할을 보여 주고 팀을 만든다(AddTeamFormType).
@@ -211,13 +210,13 @@
 팀 정보를 CSV 로 가져오는 ImportTeamsPage. 가져오기 유형(ImportType)을 고르고 파일 업로드와 결과 검증을 처리한다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ImportTeamsPage.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:components/common/TitleBreadcrumb, ui:enums, schema:entity/teams
+- 이어진 모듈: ui:utils, ui:components/common/EmptyPlaceholder, ui:components/common/TitleBreadcrumb, schema:entity/teams
 
 ## ui:pages/UserListPage
 사용자 목록 화면 UserListPageV1 과 샘플 데이터 MockUserPageData. 사용자를 검색하고 추가, 삭제하며 MOCK_USER_DATA 를 갖는다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(UserListPageV1.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:constants, ui:enums, ui-core:components/base/buttons
+- 이어진 모듈: ui:utils, ui:constants, ui-core:components/base/buttons, ui:components/common/EmptyPlaceholder
 
 ## ui:pages/UserPage
 사용자 프로필 화면 UserPage.component. 사용자 정보, 역할, 팀, 활동 피드를 보여 주고 수정한다.

@@ -1,6 +1,6 @@
 # openmetadata-ui-core-components/src/main/resources/ui/src/stories
 
-코어 컴포넌트 Storybook 스토리. Accordion, Alert, Avatar, Badge, Charts, Input, Modal, Table, Select, Toast 등 컴포넌트별 사용 예와 변형을 보여 준다.
+UI 코어 컴포넌트의 Storybook 예제. Accordion, Alert, Avatar, Badge, Button, Table, Modal, Select, Tree, Charts 등 컴포넌트별 사용 사례를 보여 준다.
 
 ## Accordion.stories.tsx
 - 이 파일이 씀 (1): ui-core:components/application/accordion/ accordion.tsx
@@ -52,6 +52,9 @@
 
 ## Combobox.stories.tsx
 - 이 파일이 씀 (3): ui-core:components/application/modals/ modal.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/select/ select.tsx
+
+## ConfirmPopover.stories.tsx
+- 이 파일이 씀 (7): ui-core:components/application/confirm-popover/ confirm-popover.tsx; ui-core:components/base/buttons/ button-utility.tsx, button.tsx; ui-core:components/base/input/ input.tsx; ui-core:components/base/radio-buttons/ radio-buttons.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ index.ts
 
 ## DatePickerTrigger.stories.tsx
 - 이 파일이 씀 (3): ui-core:components/application/date-picker/ date-picker.tsx; ui-core:components/base/input/ input.tsx, label.tsx
@@ -120,7 +123,7 @@
 - 이 파일이 씀 (2): ui-core:components/application/progress-steps/ progress-steps.tsx; ui-core:icons/ index.ts
 
 ## RadioButtons.stories.tsx
-- 이 파일이 씀 (1): ui-core:components/base/radio-buttons/ radio-buttons.tsx
+- 이 파일이 씀 (2): ui-core:components/base/box/ box.tsx; ui-core:components/base/radio-buttons/ radio-buttons.tsx
 
 ## RunHistoryBar.stories.tsx
 - 이 파일이 씀 (1): ui-core:components/base/progress-indicators/ run-history-bar.tsx

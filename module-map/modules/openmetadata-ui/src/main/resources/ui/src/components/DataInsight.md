@@ -13,7 +13,7 @@
 
 ## DataInsightChartCard.tsx
 - 이 파일을 씀 (1): ui:components/DataInsight/DataAssetsTab/ DataAssetsTab.component.tsx
-- 이 파일이 씀 (25): ui-core:charts/ line-chart.tsx, use-chart-palette.ts; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/grid/ grid.tsx; ui-core:components/base/skeleton/ skeleton-paragraph.tsx; ui:components/DataInsight/ DataInsightProgressBar.tsx, EmptyGraphPlaceholder.tsx, EntitySummaryProgressBar.component.tsx; ui:components/PageHeader/ PageHeader.component.tsx; ui:components/common/SearchBarComponent/ SearchBar.component.tsx; ui:constants/ DataInsight.constants.ts, explore.constants.ts; ui:enums/ DataInsight.enum.ts, search.enum.ts; ui:pages/DataInsightPage/ DataInsightProvider.tsx; ui:rest/ DataInsightAPI.ts; ui:utils/ ChartUtils.tsx, DataInsightChartUtils.tsx, DataInsightPureUtils.ts, RouterUtils.ts, SearchClassBase.ts, ToastUtils.ts; ui:utils/common/ layout.utils.ts; ui:utils/date-time/ DateTimeUtils.ts
+- 이 파일이 씀 (25): ui-core:charts/ line-chart.tsx, use-chart-palette.ts; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/grid/ grid.tsx; ui-core:components/base/skeleton/ skeleton-paragraph.tsx; ui:components/DataInsight/ DataInsightProgressBar.tsx, EmptyGraphPlaceholder.tsx, EntitySummaryProgressBar.component.tsx; ui:components/DataInsight/DataInsightProvider/ DataInsightProvider.tsx; ui:components/PageHeader/ PageHeader.component.tsx; ui:components/common/SearchBarComponent/ SearchBar.component.tsx; ui:constants/ DataInsight.constants.ts, explore.constants.ts; ui:enums/ DataInsight.enum.ts, search.enum.ts; ui:rest/ DataInsightAPI.ts; ui:utils/ ChartUtils.tsx, DataInsightChartUtils.tsx, DataInsightPureUtils.ts, RouterUtils.ts, SearchClassBase.ts, ToastUtils.ts; ui:utils/common/ layout.utils.ts; ui:utils/date-time/ DateTimeUtils.ts
 - 쓰는 스키마 (1): schema:api/dataInsight/kpi/ createKpiRequest.json
 
 ## DataInsightProgressBar.tsx
@@ -22,12 +22,12 @@
 
 ## DataInsightSummary.tsx
 - 이 파일을 씀 (1): ui:pages/DataInsightPage/DataInsightHeader/ DataInsightHeader.component.tsx
-- 이 파일이 씀 (16): ui-core:components/base/grid/ grid.tsx; ui-core:components/foundations/ typography.tsx; ui:components/common/PopOverCard/ UserPopOverCard.tsx; ui:components/common/SummaryCard/ SummaryCard.component.tsx; ui:constants/ DataInsight.constants.ts; ui:enums/ DataInsight.enum.ts; ui:interface/ data-insight.interface.ts; ui:pages/DataInsightPage/ DataInsightProvider.tsx; ui:rest/ DataInsightAPI.ts, teamsAPI.ts; ui:utils/ DataInsightPureUtils.ts, DataInsightUtils.tsx, EntityNameUtils.ts, ToastUtils.ts, useRequiredParams.ts; ui:utils/common/ layout.utils.ts
+- 이 파일이 씀 (16): ui-core:components/base/grid/ grid.tsx; ui-core:components/foundations/ typography.tsx; ui:components/DataInsight/DataInsightProvider/ DataInsightProvider.tsx; ui:components/common/PopOverCard/ UserPopOverCard.tsx; ui:components/common/SummaryCard/ SummaryCard.component.tsx; ui:constants/ DataInsight.constants.ts; ui:enums/ DataInsight.enum.ts; ui:interface/ data-insight.interface.ts; ui:rest/ DataInsightAPI.ts, teamsAPI.ts; ui:utils/ DataInsightPureUtils.ts, DataInsightUtils.tsx, EntityNameUtils.ts, ToastUtils.ts, useRequiredParams.ts; ui:utils/common/ layout.utils.ts
 - 쓰는 스키마 (4): schema:dataInsight/ dataInsightChart.json, dataInsightChartResult.json; schema:dataInsight/type/ mostActiveUsers.json; schema:entity/teams/ team.json
 
 ## EmptyGraphPlaceholder.tsx
 - 이 파일을 씀 (7): ui:components/DataInsight/ DailyActiveUsersChart.tsx, DataInsightChartCard.tsx, KPIChart.tsx, PageViewsByEntitiesChart.tsx, TopActiveUsers.tsx, TopViewEntities.tsx; ui:pages/DataInsightPage/ KPIList.tsx
-- 이 파일이 씀 (6): ui-core:components/base/tooltip/ tooltip.tsx; ui-core:components/foundations/ typography.tsx; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolder.tsx; ui:constants/ docs.constants.ts; ui:enums/ common.enum.ts; ui:utils/i18next/ LocalUtil.tsx
+- 이 파일이 씀 (6): ui-core:components/base/tooltip/ tooltip.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Database01.tsx; ui:components/common/EmptyPlaceholder/ NoDataPlaceholder.tsx; ui:constants/ docs.constants.ts; ui:utils/i18next/ LocalUtil.tsx
 
 ## EntitySummaryProgressBar.component.tsx
 - 이 파일을 씀 (2): ui:components/DataInsight/ DataInsightChartCard.tsx, TotalEntityInsightSummary.component.tsx
@@ -35,7 +35,7 @@
 
 ## KPIChart.tsx
 - 이 파일을 씀 (1): ui:pages/DataInsightPage/DataInsightHeader/ DataInsightHeader.component.tsx
-- 이 파일이 씀 (25): ui-core:charts/ line-chart.tsx, palette.ts, types.ts, use-chart-palette.ts; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/grid/ grid.tsx; ui-core:components/base/skeleton/ skeleton-paragraph.tsx; ui-core:icons/ Plus.tsx; ui:components/DataInsight/ EmptyGraphPlaceholder.tsx, KPILatestResultsV1.tsx; ui:components/PageHeader/ PageHeader.component.tsx; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolder.tsx; ui:constants/ DataInsight.constants.ts, constants.ts; ui:enums/ common.enum.ts; ui:interface/ data-insight.interface.ts; ui:rest/ DataInsightAPI.ts, KpiAPI.ts; ui:utils/ DataInsightChartUtils.tsx, ToastUtils.ts; ui:utils/KPI/ KPIUtils.ts; ui:utils/common/ layout.utils.ts; ui:utils/date-time/ DateTimeUtils.ts
+- 이 파일이 씀 (24): ui-core:charts/ line-chart.tsx, palette.ts, types.ts, use-chart-palette.ts; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/grid/ grid.tsx; ui-core:components/base/skeleton/ skeleton-paragraph.tsx; ui-core:icons/ Plus.tsx; ui:components/DataInsight/ EmptyGraphPlaceholder.tsx, KPILatestResultsV1.tsx; ui:components/PageHeader/ PageHeader.component.tsx; ui:components/common/EmptyPlaceholder/ NoDataPlaceholder.tsx, PermissionPlaceholder.tsx; ui:constants/ DataInsight.constants.ts, constants.ts; ui:interface/ data-insight.interface.ts; ui:rest/ DataInsightAPI.ts, KpiAPI.ts; ui:utils/ DataInsightChartUtils.tsx, ToastUtils.ts; ui:utils/KPI/ KPIUtils.ts; ui:utils/common/ layout.utils.ts; ui:utils/date-time/ DateTimeUtils.ts
 - 쓰는 스키마 (1): schema:dataInsight/kpi/ kpi.json
 
 ## KPILatestResultsV1.tsx

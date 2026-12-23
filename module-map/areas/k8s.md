@@ -41,5 +41,5 @@ OMJob, CronOMJob 커스텀 리소스의 모델. OMJobSpec 과 OMJobStatus, OMJob
 ## service:clients/pipeline/k8s
 Kubernetes 에서 수집 파이프라인을 Job, CronJob, OMJob 으로 배포하고 실행하는 K8sPipelineClient. 설정 파싱, 파드 로그 조회(readPodLogsWithContainerFallback), API 오류 상태 판별, 리소스 모델도 있다.
 - 파일 7개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(K8sPipelineClient.java); 이름은 그대로
-- 이어진 모듈: service:jdbi3, openmetadata-spec/src/main/java/org/openmetadata/sdk/exception, schema:entity/services/ingestionPipelines, common/src/main/java/org/openmetadata/common/utils
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(K8sPipelineClient.java, OMJob.java); 없어진 이름: OMJobStatus, createDefault
+- 이어진 모듈: service:jdbi3, openmetadata-spec/src/main/java/org/openmetadata/sdk/exception, schema:entity/services/ingestionPipelines, schema:security/ssl
