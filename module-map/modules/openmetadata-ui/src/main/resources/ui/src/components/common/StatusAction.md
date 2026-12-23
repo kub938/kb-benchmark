@@ -4,3 +4,4 @@
 
 ## StatusAction.tsx
 - 이 파일을 씀 (1): ui:components/Glossary/GlossaryTermTab/ GlossaryTermTab.component.tsx
+- 이 파일이 씀 (3): ui-core:components/base/buttons/ button.tsx; ui-core:icons/ CheckCircle.tsx, XCircle.tsx

@@ -7,5 +7,4 @@
 - 이 파일이 씀 (1): ui:interface/ FormUtils.interface.ts
 
 ## FormItemLabel.tsx
-- 이 파일을 씀 (2): ui:components/Modals/StyleModal/ StyleModal.component.tsx; ui:utils/ formUtils.tsx
-- 이 파일이 씀 (4): ui:components/common/Form/ Form.interface.ts; ui:constants/ constants.ts; ui:hooks/ useApplicationStore.ts; ui:interface/ FormUtils.interface.ts
+- 이 파일이 씀 (5): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui-core:icons/ InfoCircle.tsx; ui:components/common/Form/ Form.interface.ts; ui:interface/ FormUtils.interface.ts

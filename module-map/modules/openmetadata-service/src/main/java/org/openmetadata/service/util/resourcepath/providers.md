@@ -9,7 +9,7 @@
 - 이 파일이 씀 (1): service:util/resourcepath/providers/ NotificationTemplateResourcePathProvider.java
 
 ## EmailEnvelopeResourcePathProvider.java
-- 이 파일을 씀 (2): service:notifications/channels/email/ EmailHtmlRenderer.java; service:util/resourcepath/providers/ DefaultEmailEnvelopeResourcePathProvider.java
+- 이 파일을 씀 (2): service:alerting/channel/email/ EmailHtmlRenderer.java; service:util/resourcepath/providers/ DefaultEmailEnvelopeResourcePathProvider.java
 - 이 파일이 씀 (1): service:util/resourcepath/ ResourcePathProvider.java
 
 ## NotificationTemplateResourcePathProvider.java

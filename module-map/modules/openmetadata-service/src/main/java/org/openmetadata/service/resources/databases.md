@@ -3,7 +3,7 @@
 데이터베이스, 스키마, 테이블, 저장 프로시저 REST API. TableResource 가 테이블·컬럼·프로파일을 다루고, DatabaseUtil 이 컬럼 제약과 데이터 타입을 검증한다.
 
 ## DatabaseMapper.java
-- 이 파일을 씀 (1): service:resources/databases/ DatabaseResource.java
+- 이 파일을 씀 (2): service:openlineage/ OpenLineageEntityCreator.java; service:resources/databases/ DatabaseResource.java
 - 이 파일이 씀 (3): service:/ Entity.java; service:mapper/ EntityMapper.java; service:util/ EntityUtil.java
 - 쓰는 스키마 (2): schema:api/data/ createDatabase.json; schema:entity/data/ database.json
 
@@ -14,7 +14,7 @@
 - API (1): ui:rest/ databaseAPI.ts
 
 ## DatabaseSchemaMapper.java
-- 이 파일을 씀 (1): service:resources/databases/ DatabaseSchemaResource.java
+- 이 파일을 씀 (2): service:openlineage/ OpenLineageEntityCreator.java; service:resources/databases/ DatabaseSchemaResource.java
 - 이 파일이 씀 (3): service:/ Entity.java; service:mapper/ EntityMapper.java; service:util/ EntityUtil.java
 - 쓰는 스키마 (2): schema:api/data/ createDatabaseSchema.json; schema:entity/data/ databaseSchema.json
 
@@ -25,7 +25,7 @@
 - API (1): ui:rest/ databaseAPI.ts
 
 ## DatabaseUtil.java
-- 이 파일을 씀 (4): service:jdbi3/ DashboardDataModelRepository.java, TableRepository.java; service:resources/databases/ TableMapper.java; service:resources/datamodels/ DashboardDataModelMapper.java
+- 이 파일을 씀 (5): service:jdbi3/ DashboardDataModelRepository.java, TableRepository.java; service:openlineage/ OpenLineageEntityCreator.java; service:resources/databases/ TableMapper.java; service:resources/datamodels/ DashboardDataModelMapper.java
 - 이 파일이 씀 (1): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java
 - 쓰는 스키마 (1): schema:entity/data/ table.json
 
@@ -45,7 +45,7 @@
 - API (1): ui:rest/ storedProceduresAPI.ts
 
 ## TableMapper.java
-- 이 파일을 씀 (1): service:resources/databases/ TableResource.java
+- 이 파일을 씀 (2): service:openlineage/ OpenLineageEntityCreator.java; service:resources/databases/ TableResource.java
 - 이 파일이 씀 (4): service:/ Entity.java; service:mapper/ EntityMapper.java; service:resources/databases/ DatabaseUtil.java; service:util/ EntityUtil.java
 - 쓰는 스키마 (4): schema:api/data/ createTable.json; schema:api/tests/ createCustomMetric.json; schema:entity/data/ table.json; schema:tests/ customMetric.json
 

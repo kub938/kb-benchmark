@@ -4,7 +4,7 @@
 
 ## avatar-add-button.tsx
 - 이 파일을 씀 (1): ui-core:components/base/avatar/base-components/ index.tsx
-- 이 파일이 씀 (2): ui-core:components/base/tooltip/ tooltip.tsx; ui-core:utils/ cx.ts
+- 이 파일이 씀 (3): ui-core:components/base/tooltip/ tooltip.tsx; ui-core:icons/ index.ts; ui-core:utils/ cx.ts
 
 ## avatar-company-icon.tsx
 - 이 파일을 씀 (1): ui-core:components/base/avatar/base-components/ index.tsx

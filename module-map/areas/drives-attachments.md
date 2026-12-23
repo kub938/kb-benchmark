@@ -10,8 +10,8 @@ Drives, files, folders, spreadsheets, attachments.
 - 이어진 모듈: schema:attachments, service:jdbi3, service:resources/drive, service:config
 
 ## service:jdbi3
-JDBI 기반 저장소 계층. EntityRepository 를 상속한 엔티티별 Repository 와 CollectionDAO 및 도메인별 DAO 가 DB 저장, 관계, 필드 채우기를 맡는다.
-- 이 영역의 파일 7개 (폴더 전체 175개): ContextFileContentRepository.java, ContextFileRepository.java, DirectoryRepository.java, FileRepository.java, FolderRepository.java, SpreadsheetRepository.java, WorksheetRepository.java
+JDBI3 저장소와 DAO 계층. EntityRepository 를 기반으로 TableRepository, GlossaryRepository, ClassificationRepository 같은 엔티티별 저장소와 CollectionDAO, ListFilter 가 DB 조회·저장을 맡는다.
+- 이 영역의 파일 7개 (폴더 전체 187개): ContextFileContentRepository.java, ContextFileRepository.java, DirectoryRepository.java, FileRepository.java, FolderRepository.java, SpreadsheetRepository.java, WorksheetRepository.java
 - 이어진 모듈: schema:type, schema:entity/data, service:util, openmetadata-service/src/main/java/org/openmetadata/csv
 
 ## service:resources/attachments
@@ -21,13 +21,12 @@ AttachmentResource 가 첨부 파일 업로드, 다운로드, 삭제와 FQN 별 
 - 이어진 모듈: service:security/policyevaluator, service:attachments, service:jdbi3, openmetadata-spec/src/main/java/org/openmetadata/sdk/exception
 
 ## service:resources/drive
-컨텍스트 파일과 폴더 REST API. ContextFileResource 가 파일 목록·조회·일괄 삭제·이동·다운로드를 맡고 ContextFileUploadSupport 가 업로드 크기와 파일 형식을 처리한다.
-- 파일 5개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ContextFileResource.java); 이름은 그대로
+Context Center 파일과 폴더 REST API. ContextFileResource와 FolderResource가 업로드, 이동, 일괄 삭제·다운로드를 처리하고 ContextFileVisibility가 공유 설정에 따라 가시성을 제한한다.
+- 파일 6개
 - 이어진 모듈: service:jdbi3, schema:entity/data, schema:api/data, schema:type
 
 ## service:resources/drives
 드라이브 자산 REST API. DirectoryResource, FileResource, SpreadsheetResource, WorksheetResource 가 목록·조회·일괄 생성과 갱신·삭제·복원을 처리한다.
 - 파일 8개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(DirectoryResource.java, FileResource.java, SpreadsheetResource.java, WorksheetResource.java); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(DirectoryResource.java, FileResource.java, SpreadsheetResource.java, WorksheetResource.java); 새 이름: WorksheetColumnList, getColumnsByFQN
 - 이어진 모듈: schema:type, service:jdbi3, schema:api/data, schema:entity/data

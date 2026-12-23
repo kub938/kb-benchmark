@@ -4,4 +4,5 @@
 
 ## DefaultOperationalConfigProvider.java
 - 이 파일을 씀 (1): service:/ OpenMetadataApplicationConfig.java
+- 이 파일이 씀 (4): service:config/source/ ConfigTemplateKind.java, RawConfigCapture.java; service:exception/ SystemSettingsException.java; service:util/ OpenMetadataBaseUrlValidator.java
 - 쓰는 스키마 (4): schema:configuration/ openMetadataBaseUrlConfiguration.json, opertionalConfiguration.json, opsConfig.json; schema:email/ smtpSettings.json

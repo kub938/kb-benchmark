@@ -10,8 +10,8 @@ Knowledge pages, the document store, learning resources.
 - 이어진 모듈: service:jdbi3, service:rdf, service:resources/docstore, schema:entity/docStore
 
 ## service:jdbi3
-JDBI 기반 저장소 계층. EntityRepository 를 상속한 엔티티별 Repository 와 CollectionDAO 및 도메인별 DAO 가 DB 저장, 관계, 필드 채우기를 맡는다.
-- 이 영역의 파일 4개 (폴더 전체 175개): DocumentRepository.java, KnowledgeAssetDAOs.java, KnowledgePageRepository.java, LearningResourceRepository.java
+JDBI3 저장소와 DAO 계층. EntityRepository 를 기반으로 TableRepository, GlossaryRepository, ClassificationRepository 같은 엔티티별 저장소와 CollectionDAO, ListFilter 가 DB 조회·저장을 맡는다.
+- 이 영역의 파일 4개 (폴더 전체 187개): DocumentRepository.java, KnowledgeAssetDAOs.java, KnowledgePageRepository.java, LearningResourceRepository.java
 - 이어진 모듈: schema:type, service:util, service:, service:context/center
 
 ## service:resources/docstore
@@ -24,7 +24,7 @@ JDBI 기반 저장소 계층. EntityRepository 를 상속한 엔티티별 Reposi
 지식 페이지 REST API. KnowledgePageResource 가 페이지 목록과 검색 기반 조회, 계층 구조(listHierarchy) 조회, 생성·수정을 처리하고 KnowledgePageMapper 가 변환한다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(KnowledgePageResource.java); 이름은 그대로
-- 이어진 모듈: schema:type, service:jdbi3, schema:api/data, schema:entity/data
+- 이어진 모듈: schema:type, service:jdbi3, service:security, schema:api/data
 
 ## service:resources/learning
 LearningResourceResource 가 학습 리소스 REST API 를 제공한다. 학습 자료의 목록·조회·생성·수정·삭제·복원과 초기 데이터 적재(initialize)를 맡는다.

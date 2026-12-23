@@ -4,7 +4,7 @@
 
 ## DataProductDescriptionField.tsx
 - 이 파일을 씀 (1): ui:components/common/atoms/domain/ui/ useDomainCardTemplates.tsx
-- 이 파일이 씀 (5): ui-core:components/base/box/ box.tsx; ui-core:components/foundations/ typography.tsx; ui:components/common/RichTextEditor/ RichTextEditorPreviewerV1.tsx; ui:constants/ constants.ts; ui:utils/ BlockEditorPureUtils.ts
+- 이 파일이 씀 (5): ui-core:components/base/box/ box.tsx; ui-core:components/foundations/ typography.tsx; ui:constants/ constants.ts; ui:utils/ BlockEditorPureUtils.ts, RichTextStringUtils.ts
 
 ## domainFieldRenderers.tsx
 - 이 파일을 씀 (3): ui:components/DataProduct/ DataProductListPage.tsx; ui:components/common/atoms/domain/ui/ useDomainCardTemplates.tsx, useDomainTableColumns.tsx
@@ -13,7 +13,7 @@
 
 ## useDataProductFilters.tsx
 - 이 파일을 씀 (1): ui:components/DataProduct/ DataProductListPage.tsx
-- 이 파일이 씀 (6): ui:components/Explore/ ExplorePage.interface.ts; ui:components/common/atoms/filters/ useQuickFiltersWithComponent.tsx; ui:constants/ DataProduct.constants.ts; ui:enums/ Assets.enum.ts, search.enum.ts; ui:interface/ search.interface.ts
+- 이 파일이 씀 (6): ui:components/Explore/ ExplorePage.interface.ts; ui:components/common/atoms/filters/ useQuickFiltersWithComponent.tsx; ui:enums/ Assets.enum.ts, search.enum.ts; ui:interface/ search.interface.ts; ui:utils/DataProduct/ DataProductClassBase.ts
 
 ## useDomainCardTemplates.tsx
 - 이 파일을 씀 (3): ui:components/DataProduct/ DataProductListPage.tsx; ui:components/Domain/SubDomainsTable/ SubDomainsTable.component.tsx; ui:components/DomainListing/ DomainListPage.tsx
@@ -27,7 +27,7 @@
 
 ## useDomainFilters.tsx
 - 이 파일을 씀 (2): ui:components/Domain/SubDomainsTable/ SubDomainsTable.component.tsx; ui:components/DomainListing/ DomainListPage.tsx
-- 이 파일이 씀 (6): ui:components/Explore/ ExplorePage.interface.ts; ui:components/common/atoms/filters/ useQuickFiltersWithComponent.tsx; ui:constants/ Domain.constants.ts; ui:enums/ Assets.enum.ts, search.enum.ts; ui:interface/ search.interface.ts
+- 이 파일이 씀 (6): ui:components/Explore/ ExplorePage.interface.ts; ui:components/common/atoms/filters/ useQuickFiltersWithComponent.tsx; ui:enums/ Assets.enum.ts, search.enum.ts; ui:interface/ search.interface.ts; ui:utils/Domain/ DomainClassBase.ts
 
 ## useDomainRenderers.tsx
 - 이 파일을 씀 (1): ui:components/common/atoms/domain/compositions/ useDomainListing.tsx
@@ -36,5 +36,5 @@
 
 ## useDomainTableColumns.tsx
 - 이 파일을 씀 (2): ui:components/Domain/SubDomainsTable/ SubDomainsTable.component.tsx; ui:components/DomainListing/ DomainListPage.tsx
-- 이 파일이 씀 (2): ui:components/common/EntityListingTable/ EntityListingTable.interface.ts; ui:components/common/atoms/domain/ui/ domainFieldRenderers.tsx
+- 이 파일이 씀 (3): ui:components/common/EntityListingTable/ EntityListingTable.interface.ts; ui:components/common/atoms/domain/ui/ domainFieldRenderers.tsx; ui:utils/Domain/ DomainClassBase.ts
 - 쓰는 스키마 (1): schema:entity/domains/ domain.json

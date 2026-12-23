@@ -7,7 +7,7 @@
 
 ## CommonEntitySummaryInfoV1.tsx
 - 이 파일을 씀 (1): ui:components/common/OverviewSection/ OverviewSection.tsx
-- 이 파일이 씀 (3): ui-core:components/foundations/ typography.tsx; ui:components/common/OverviewSection/ CommonEntitySummaryInfoV1.interface.ts; ui:constants/ constants.ts
+- 이 파일이 씀 (4): ui-core:components/base/buttons/ button.tsx; ui-core:components/foundations/ typography.tsx; ui:components/common/OverviewSection/ CommonEntitySummaryInfoV1.interface.ts; ui:constants/ constants.ts
 
 ## OverviewSection.interface.ts
 - 이 파일을 씀 (1): ui:components/common/OverviewSection/ OverviewSection.tsx

@@ -1,9 +1,13 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/monitoring
 
-서버 모니터링과 메트릭. MicrometerBundle, OpenMetadataMetrics, RequestLatencyContext 가 요청 지연과 DB·검색 지표를 수집하고 IngestionProgressTracker 가 수집 진행을 추적한다.
+Micrometer 기반 메트릭과 모니터링. MicrometerBundle, JdbiMetricsPlugin, Jetty 메트릭, RequestLatencyContext 요청 지연 측정, IngestionProgressTracker, 서비스 상태 점검 Job을 제공한다.
+
+## DatabseAndSearchServiceStatusJob.java
+- 이 파일을 씀 (1): service:monitoring/ ServicesStatusJobHandler.java
+- 이 파일이 씀 (5): service:/ Entity.java; service:apps/bundles/searchIndex/ SearchIndexMetrics.java; service:monitoring/ ServicesStatusJobHandler.java; service:search/ SearchHealthStatus.java, SearchRepository.java
 
 ## EventMonitorConfiguration.java
-- 이 파일을 씀 (4): service:/ OpenMetadataApplication.java, OpenMetadataApplicationConfig.java; service:events/scheduled/ ServicesStatusJobHandler.java; service:monitoring/ MicrometerBundle.java
+- 이 파일을 씀 (4): service:/ OpenMetadataApplication.java, OpenMetadataApplicationConfig.java; service:monitoring/ MicrometerBundle.java, ServicesStatusJobHandler.java
 - 쓰는 스키마 (1): schema:monitoring/ eventMonitorProvider.json
 
 ## IngestionProgressTracker.java
@@ -41,7 +45,7 @@
 - 이 파일이 씀 (3): service:monitoring/ MetricUtils.java, OpenMetadataMetrics.java, RequestLatencyContext.java
 
 ## MicrometerBundle.java
-- 이 파일을 씀 (1): service:resources/services/ingestionpipelines/ IngestionPipelineResource.java
+- 이 파일을 씀 (2): service:/ OpenMetadataApplication.java; service:resources/services/ingestionpipelines/ IngestionPipelineResource.java
 - 이 파일이 씀 (11): service:/ OpenMetadataApplicationConfig.java; service:apps/bundles/searchIndex/ ReindexingMetrics.java; service:monitoring/ EventMonitorConfiguration.java, IngestionProgressTracker.java, LatencyPhaseFilter.java, MetricsRequestFilter.java, OntologyMetrics.java, OpenMetadataMetrics.java, RequestLatencyContext.java, StreamableLogsMetrics.java, UserMetricsServlet.java
 
 ## OntologyMetrics.java
@@ -52,7 +56,7 @@
 - 이 파일이 씀 (1): service:monitoring/ MetricUtils.java
 
 ## RequestLatencyContext.java
-- 이 파일을 씀 (23): service:jdbi3/ ContainerRepository.java, EntityRepository.java, TableRepository.java; service:lineage/ LineageSceneTasks.java; service:monitoring/ LatencyPhaseFilter.java, MetricsRequestFilter.java, MicrometerBundle.java; service:rdf/ RdfLiveWriter.java; service:resources/ EntityResource.java; service:resources/filters/ ETagResponseFilter.java; service:search/ SearchRepository.java; service:search/elasticsearch/ ElasticSearchAggregationManager.java, ElasticSearchDataInsightAggregatorManager.java, ElasticSearchSearchManager.java, EsUtils.java; service:search/opensearch/ OpenSearchAggregationManager.java, OpenSearchDataInsightAggregatorManager.java, OpenSearchSearchManager.java, OsUtils.java; service:security/ DefaultAuthorizer.java, JwtFilter.java; service:util/ RequestEntityCache.java; service:util/jdbi/ OMSqlLogger.java
+- 이 파일을 씀 (24): service:jdbi3/ ContainerRepository.java, EntityRepository.java, TableRepository.java; service:lineage/ LineageSceneTasks.java; service:monitoring/ LatencyPhaseFilter.java, MetricsRequestFilter.java, MicrometerBundle.java; service:rdf/ RdfLiveWriter.java; service:resources/ EntityResource.java; service:resources/filters/ ETagResponseFilter.java; service:search/ SearchEntityTypeCounts.java, SearchRepository.java; service:search/elasticsearch/ ElasticSearchAggregationManager.java, ElasticSearchDataInsightAggregatorManager.java, ElasticSearchSearchManager.java, EsUtils.java; service:search/opensearch/ OpenSearchAggregationManager.java, OpenSearchDataInsightAggregatorManager.java, OpenSearchSearchManager.java, OsUtils.java; service:security/ DefaultAuthorizer.java, JwtFilter.java; service:util/ RequestEntityCache.java; service:util/jdbi/ OMSqlLogger.java
 - 이 파일이 씀 (1): service:monitoring/ MetricUtils.java
 
 ## RequestMetricsFilter.java
@@ -64,6 +68,10 @@
 - 이 파일을 씀 (1): service:jdbi3/ IngestionPipelineRepository.java
 - 이 파일이 씀 (3): service:monitoring/ IngestionProgressTracker.java; service:resources/services/ingestionpipelines/ ProgressSseManager.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (1): schema:entity/services/ingestionPipelines/ serviceProgressEvent.json
+
+## ServicesStatusJobHandler.java
+- 이 파일을 씀 (5): service:/ OpenMetadataApplication.java; service:jdbi3/ SystemRepository.java; service:monitoring/ DatabseAndSearchServiceStatusJob.java; service:search/elasticsearch/ ElasticSearchGenericManager.java; service:search/opensearch/ OpenSearchGenericManager.java
+- 이 파일이 씀 (2): service:monitoring/ DatabseAndSearchServiceStatusJob.java, EventMonitorConfiguration.java
 
 ## StreamableLogsMetrics.java
 - 이 파일을 씀 (4): service:logstorage/ LogStorageFactory.java, S3LogStorage.java; service:monitoring/ MicrometerBundle.java; service:resources/services/ingestionpipelines/ IngestionPipelineResource.java

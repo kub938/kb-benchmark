@@ -8,4 +8,4 @@
 ## use-clipboard.ts
 
 ## use-resize-observer.ts
-- 이 파일을 씀 (3): ui-core:components/base/autocomplete/ autocomplete.tsx; ui-core:components/base/select/ multi-select.tsx; ui-core:components/base/slider/ slider.tsx
+- 이 파일을 씀 (4): ui-core:components/application/modals/ modal.tsx; ui-core:components/base/autocomplete/ autocomplete.tsx; ui-core:components/base/select/ multi-select.tsx; ui-core:components/base/slider/ slider.tsx

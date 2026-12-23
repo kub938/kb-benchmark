@@ -1,14 +1,18 @@
 # openmetadata-ui/src/main/resources/ui/src/components/Learning/ResourcePlayer
 
-학습 리소스를 재생하는 ResourcePlayerModal 과 그 안에서 쓰는 VideoPlayer, StorylaneTour, ArticleViewer 뷰어 컴포넌트.
+학습 리소스 재생기. ResourcePlayerModal 안에서 VideoPlayer, PdfViewer, ArticleViewer, StorylaneTour 로 리소스 유형별 내용을 보여 준다.
 
 ## ArticleViewer.component.tsx
 - 이 파일을 씀 (1): ui:components/Learning/ResourcePlayer/ ResourcePlayerModal.component.tsx
-- 이 파일이 씀 (4): ui:components/common/RichTextEditor/ RichTextEditorPreviewerV1.tsx; ui:rest/ learningResourceAPI.ts; ui:utils/ ToastUtils.ts, sanitize.utils.ts
+- 이 파일이 씀 (10): ui-core:components/base/alert/ alert.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ LinkExternal01.tsx; ui:components/common/Loader/ Loader.tsx; ui:components/common/RichTextEditor/ RichTextEditorPreviewerV1.tsx; ui:rest/ learningResourceAPI.ts; ui:utils/ ToastUtils.ts, sanitize.utils.ts
+
+## PdfViewer.tsx
+- 이 파일을 씀 (1): ui:components/Learning/ResourcePlayer/ ResourcePlayerModal.component.tsx
+- 이 파일이 씀 (6): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ LinkExternal01.tsx; ui:rest/ learningResourceAPI.ts; ui:utils/ StringUtils.ts
 
 ## ResourcePlayerModal.component.tsx
-- 이 파일을 씀 (2): ui:components/Learning/LearningDrawer/ LearningDrawer.component.tsx; ui:pages/LearningResourcesPage/ LearningResourcesPage.tsx
-- 이 파일이 씀 (12): ui-core:components/application/modals/ modal.tsx; ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/foundations/ typography.tsx; ui:components/Learning/ Learning.interface.ts; ui:components/Learning/ResourcePlayer/ ArticleViewer.component.tsx, ResourcePlayerModal.interface.ts, StorylaneTour.component.tsx, VideoPlayer.component.tsx; ui:constants/ Learning.constants.ts; ui:rest/ learningResourceAPI.ts
+- 이 파일을 씀 (3): ui:components/Learning/LearningDrawer/ LearningDrawer.component.tsx; ui:components/discovery/personal-space/Profile/tabs/platform-settings/ LearningResourcesSettings.tsx; ui:pages/LearningResourcesPage/ LearningResourcesPage.tsx
+- 이 파일이 씀 (17): ui-core:components/application/modals/ modal.tsx; ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Maximize01.tsx, Minimize01.tsx, XClose.tsx; ui:components/Learning/ Learning.interface.ts; ui:components/Learning/ResourcePlayer/ ArticleViewer.component.tsx, PdfViewer.tsx, ResourcePlayerModal.interface.ts, StorylaneTour.component.tsx, VideoPlayer.component.tsx; ui:constants/ Learning.constants.ts; ui:rest/ learningResourceAPI.ts; ui:utils/platform/ learning.utils.ts
 
 ## ResourcePlayerModal.interface.ts
 - 이 파일을 씀 (1): ui:components/Learning/ResourcePlayer/ ResourcePlayerModal.component.tsx
@@ -16,8 +20,8 @@
 
 ## StorylaneTour.component.tsx
 - 이 파일을 씀 (1): ui:components/Learning/ResourcePlayer/ ResourcePlayerModal.component.tsx
-- 이 파일이 씀 (1): ui:rest/ learningResourceAPI.ts
+- 이 파일이 씀 (2): ui:components/common/Loader/ Loader.tsx; ui:rest/ learningResourceAPI.ts
 
 ## VideoPlayer.component.tsx
 - 이 파일을 씀 (1): ui:components/Learning/ResourcePlayer/ ResourcePlayerModal.component.tsx
-- 이 파일이 씀 (1): ui:rest/ learningResourceAPI.ts
+- 이 파일이 씀 (2): ui:components/common/Loader/ Loader.tsx; ui:rest/ learningResourceAPI.ts

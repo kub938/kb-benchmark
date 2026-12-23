@@ -4,7 +4,7 @@
 
 ## agents.utils.ts
 - 이 파일을 씀 (6): ui:components/ServiceAgents/components/ AgentCard.component.tsx, AgentOverflowMenu.component.tsx, DeploymentSummaryCard.component.tsx, RunHistoryDrawer.component.tsx, RunStepRow.component.tsx; ui:components/ServiceAgents/components/shared/ StatusPill.component.tsx
-- 이 파일이 씀 (2): ui:components/ServiceAgents/ AgentsPage.interface.ts; ui:utils/date-time/ DateTimeUtils.ts
+- 이 파일이 씀 (9): ui-core:icons/ BookClosed.tsx, Code01.tsx, Database01.tsx, Grid01.tsx, LayersThree01.tsx, Shield01.tsx, Zap.tsx; ui:components/ServiceAgents/ AgentsPage.interface.ts; ui:utils/date-time/ DateTimeUtils.ts
 
 ## agentsDataMapper.ts
 - 이 파일을 씀 (3): ui:components/ServiceAgents/hooks/ useAgentLogs.ts, useAgentRuns.ts, useMetadataAgents.ts

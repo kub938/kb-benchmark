@@ -19,7 +19,7 @@
 
 ## OMFieldSelect.tsx
 - 이 파일을 씀 (1): ui:utils/ QueryBuilderOMConfig.tsx
-- 이 파일이 씀 (2): ui-core:/ index.ts; ui-core:components/base/select/ select.tsx
+- 이 파일이 씀 (3): ui-core:/ index.ts; ui-core:components/base/select/ select.tsx; ui:utils/queryBuilder/ types.ts
 
 ## OMMultiSelectWidget.tsx
 - 이 파일을 씀 (1): ui:utils/ QueryBuilderOMConfig.tsx

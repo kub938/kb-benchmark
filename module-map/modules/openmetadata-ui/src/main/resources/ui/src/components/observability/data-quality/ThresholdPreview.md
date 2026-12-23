@@ -4,7 +4,7 @@
 
 ## ThresholdPreview.tsx
 - 이 파일을 씀 (1): ui:components/DataQuality/AddDataQualityTest/components/ TestCaseFormBody.tsx
-- 이 파일이 씀 (5): ui-core:components/application/form-field/ form-item-label.tsx; ui-core:components/base/alert/ alert.tsx; ui:components/observability/data-quality/ThresholdPreview/ ThresholdPreview.types.ts; ui:utils/i18next/ LocalUtil.tsx; ui:utils/observability/data-quality/ testCaseThreshold.utils.ts
+- 이 파일이 씀 (5): ui-core:components/application/form-field/ form-item-label.tsx; ui-core:components/base/alert/ alert.tsx; ui:components/observability/data-quality/ThresholdPreview/ ThresholdPreview.types.ts; ui:utils/observability/data-quality/ testCaseThreshold.utils.ts, testCaseThresholdSentence.utils.ts
 
 ## ThresholdPreview.types.ts
 - 이 파일을 씀 (1): ui:components/observability/data-quality/ThresholdPreview/ ThresholdPreview.tsx

@@ -1,6 +1,6 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/resources/teams
 
-사용자, 팀, 역할, 페르소나를 관리하는 REST API. UserResource, TeamResource, RoleResource, PersonaResource 가 CRUD 를 처리하고 토큰, 팀 계층, AI 컨텍스트 규칙도 다룬다.
+사용자, 팀, 역할, 페르소나를 관리하는 REST API. UserResource, TeamResource, RoleResource, PersonaResource 가 CRUD 를 처리하고 토큰, 팀 계층, AI 컨텍스트 상태(listAiContextStatus)를 다룬다. UserMapper 가 사용자 생성 요청을 엔티티로 바꾸고, 권한 상승 패치(isPrivilegedUserPatchPath, hasRoleElevation)와 셀프 가입 여부(isSelfSignUpEnabled)를 확인한다.
 
 ## PersonaMapper.java
 - 이 파일을 씀 (1): service:resources/teams/ PersonaResource.java
@@ -10,7 +10,7 @@
 ## PersonaResource.java
 - 이 파일을 씀 (1): service:jdbi3/ PersonaRepository.java
 - 이 파일이 씀 (16): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:aicontext/ AIContextMarkdown.java, PersonaContextAccess.java, PersonaContextBuilder.java, PersonaContextCache.java; service:jdbi3/ ListFilter.java, PersonaRepository.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/teams/ PersonaMapper.java; service:security/ Authorizer.java; service:security/policyevaluator/ OperationContext.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java, ResultList.java
-- 쓰는 스키마 (7): schema:api/teams/ createPersona.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:entity/teams/ persona.json; schema:type/ entityHistory.json, include.json, personaContext.json, personaContextDefinition.json
+- 쓰는 스키마 (8): schema:api/teams/ createPersona.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:entity/teams/ persona.json; schema:type/ entityHistory.json, include.json, personaContext.json, personaContextDefinition.json, personaContextStatus.json
 - API (1): ui:rest/ PersonaAPI.ts
 
 ## RoleMapper.java
@@ -31,7 +31,7 @@
 
 ## TeamResource.java
 - 이 파일을 씀 (1): service:jdbi3/ TeamRepository.java
-- 이 파일이 씀 (14): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java, OpenMetadataApplicationConfig.java; service:jdbi3/ ListFilter.java, TeamRepository.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/teams/ TeamMapper.java; service:security/ Authorizer.java; service:security/policyevaluator/ OperationContext.java; service:util/ CSVExportResponse.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java, ResultList.java
+- 이 파일이 씀 (15): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java, OpenMetadataApplicationConfig.java; service:jdbi3/ ListFilter.java, TeamRepository.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/teams/ TeamMapper.java; service:security/ Authorizer.java, DefaultAuthorizer.java; service:security/policyevaluator/ OperationContext.java; service:util/ CSVExportResponse.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java, ResultList.java
 - 쓰는 스키마 (12): schema:api/ bulkAssets.json; schema:api/data/ restoreEntity.json; schema:api/teams/ createTeam.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:entity/teams/ team.json, teamHierarchy.json; schema:type/ bulkOperationResult.json, changeEvent.json, csvImportResult.json, entityHistory.json, entityReference.json, include.json
 - API (2): ui:rest/ csvAPI.ts, teamsAPI.ts
 
@@ -40,7 +40,7 @@
 - 쓰는 스키마 (2): schema:api/teams/ createUser.json; schema:entity/teams/ user.json
 
 ## UserResource.java
-- 이 파일을 씀 (4): service:jdbi3/ UserRepository.java; service:security/auth/ BasicAuthenticator.java, BotTokenCache.java, UserTokenCache.java
+- 이 파일을 씀 (5): service:jdbi3/ UserRepository.java; service:security/auth/ BasicAuthenticator.java, BotTokenCache.java, TestLoginCredentialHandler.java, UserTokenCache.java
 - 이 파일이 씀 (52): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java, OpenMetadataApplicationConfig.java; service:auth/ JwtResponse.java; service:exception/ CatalogExceptionMessage.java, CustomExceptionMessage.java, EntityNotFoundException.java; service:jdbi3/ CollectionDAO.java, ListFilter.java, RoleRepository.java, TeamRepository.java, TokenRepository.java, UserPreferencesRepository.java, UserRepository.java, EntityRepository.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:secrets/ ExternalSecretsManager.java, SecretsManager.java, SecretsManagerFactory.java; service:secrets/masker/ EntityMaskerFactory.java; service:security/ AuthServeletHandlerRegistry.java, AuthorizationException.java, Authorizer.java, CatalogPrincipal.java, DefaultAuthorizer.java; service:security/auth/ AuthenticatorHandler.java, BotTokenCache.java, CatalogSecurityContext.java, SecurityConfigurationManager.java, UserTokenCache.java; service:security/jwt/ JWTTokenGenerator.java; service:security/mask/ PIIMasker.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java, SubjectContext.java; service:security/saml/ JwtTokenCacheManager.java; service:security/session/ SessionService.java; service:util/ CSVExportResponse.java, EntityUtil.java, PasswordUtil.java, RestUtil.java, TokenUtil.java, UserUtil.java; service:util/email/ EmailUtil.java, TemplateConstants.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java, TokenInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ EntityInterfaceUtil.java, JsonUtils.java, ResultList.java
 - 쓰는 스키마 (29): schema:api/data/ restoreEntity.json; schema:api/teams/ createUser.json, userPreferences.json; schema:api/teams/preferences/ appModePreference.json; schema:auth/ basicAuth.json, changePasswordRequest.json, createPersonalToken.json, emailRequest.json, emailVerificationToken.json, generateToken.json, jwtAuth.json, loginRequest.json, logoutRequest.json, passwordResetRequest.json, personalAccessToken.json, registrationRequest.json, revokePersonalToken.json, revokeToken.json, serviceTokenEnum.json, tokenRefreshRequest.json; schema:configuration/ authenticationConfiguration.json, authorizerConfiguration.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:entity/teams/ user.json; schema:type/ csvImportResult.json, entityHistory.json, entityReference.json, entityRelationship.json, include.json
 - API (4): ui:rest/ auth-API.ts, csvAPI.ts, teamsAPI.ts, userAPI.ts

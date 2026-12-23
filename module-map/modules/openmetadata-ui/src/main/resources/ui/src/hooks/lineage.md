@@ -1,6 +1,9 @@
 # openmetadata-ui/src/main/resources/ui/src/hooks/lineage
 
-리니지 화면의 플랫폼 뷰와 시간 범위를 정의하는 LineagePlatformView, LineageTimeRange 타입.
+리니지 화면용 타입(LineagePlatformView, LineageTimeRange)과 전체 화면 리니지를 페이지 콘텐츠 영역에 맞추는 useFullScreenBounds 훅.
 
 ## types.ts
-- 이 파일을 씀 (8): ui:components/Entity/EntityLineage/ CustomControls.component.tsx, LineageTimeFilter.interface.ts; ui:components/Entity/EntityLineage/LineageLayers/ LineageLayers.tsx; ui:components/Entity/EntityLineage/LineageSearchSelect/ LineageSearchSelect.tsx; ui:components/Lineage/Lineage/ Lineage.tsx; ui:hooks/ useLineageStore.ts; ui:pages/PlatformLineage/ PlatformLineage.tsx; ui:utils/ EntityLineageNodeUtils.ts
+- 이 파일을 씀 (8): ui:components/Entity/EntityLineage/ LineageTimeFilter.interface.ts; ui:components/Entity/EntityLineage/LineageLayers/ LineageLayers.tsx; ui:components/Entity/EntityLineage/LineageSearchSelect/ LineageSearchSelect.tsx; ui:components/Lineage/EntityLineageCanvas/ EntityLineageCanvas.tsx; ui:components/Lineage/Lineage/ Lineage.tsx; ui:hooks/ useLineageStore.ts; ui:pages/PlatformLineage/ PlatformLineage.tsx; ui:utils/ EntityLineageNodeUtils.ts
+
+## useFullScreenBounds.ts
+- 이 파일을 씀 (1): ui:components/Lineage/Lineage/ Lineage.tsx

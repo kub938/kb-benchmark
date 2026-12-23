@@ -11,5 +11,5 @@
 
 ## PodManager.java
 - 이 파일을 씀 (1): openmetadata-k8s-operator/src/main/java/org/openmetadata/operator/controller/ OMJobReconciler.java
-- 이 파일이 씀 (6): openmetadata-k8s-operator/src/main/java/org/openmetadata/operator/model/ OMJobResource.java, OMJobSpec.java, OMJobStatus.java; openmetadata-k8s-operator/src/main/java/org/openmetadata/operator/util/ EnvVarUtils.java, KubernetesNameBuilder.java, LabelBuilder.java
+- 이 파일이 씀 (7): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; openmetadata-k8s-operator/src/main/java/org/openmetadata/operator/model/ OMJobResource.java, OMJobSpec.java, OMJobStatus.java; openmetadata-k8s-operator/src/main/java/org/openmetadata/operator/util/ EnvVarUtils.java, KubernetesNameBuilder.java, LabelBuilder.java
 - 쓰는 스키마 (1): schema:entity/services/ingestionPipelines/ ingestionPipeline.json

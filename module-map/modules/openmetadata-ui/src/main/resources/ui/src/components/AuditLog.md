@@ -4,7 +4,7 @@
 
 ## AuditLogFilters.component.tsx
 - 이 파일을 씀 (2): ui:components/AuditLog/ index.ts; ui:pages/AuditLogsPage/ AuditLogsPage.tsx
-- 이 파일이 씀 (17): ui:components/AuditLog/ AuditLogFilters.interface.ts; ui:components/SearchDropdown/ SearchDropdown.interface.ts; ui:components/common/DatePickerMenu/ DatePickerMenu.component.tsx; ui:components/common/FilterSelectDropdown/ FilterSelectDropdown.tsx; ui:constants/ auditLog.constant.ts; ui:enums/ search.enum.ts; ui:rest/ searchAPI.ts; ui:types/ auditLogs.interface.ts; ui:utils/ APIUtils.ts, AuditLogUtils.ts, DatePickerMenuUtils.tsx, EntityIconUtils.tsx, EntityNameUtils.ts, ExplorePureUtils.ts, SearchClassBase.ts, SearchPureUtils.ts; ui:utils/i18next/ LocalUtil.tsx
+- 이 파일이 씀 (18): ui-core:components/base/box/ box.tsx; ui:components/AuditLog/ AuditLogFilters.interface.ts; ui:components/SearchDropdown/ SearchDropdown.interface.ts; ui:components/common/DatePickerMenu/ DatePickerMenu.component.tsx; ui:components/common/FilterSelectDropdown/ FilterSelectDropdown.tsx; ui:constants/ auditLog.constant.ts; ui:enums/ search.enum.ts; ui:rest/ searchAPI.ts; ui:types/ auditLogs.interface.ts; ui:utils/ APIUtils.ts, AuditLogUtils.ts, DatePickerMenuUtils.tsx, EntityIconUtils.tsx, EntityNameUtils.ts, ExplorePureUtils.ts, SearchClassBase.ts, SearchPureUtils.ts; ui:utils/i18next/ LocalUtil.tsx
 - 쓰는 스키마 (1): schema:entity/teams/ user.json
 
 ## AuditLogFilters.interface.ts

@@ -4,4 +4,4 @@
 
 ## Tour.tsx
 - 이 파일을 씀 (1): ui:pages/TourPage/ TourPage.component.tsx
-- 이 파일이 씀 (4): ui:components/Modals/TourEndModal/ TourEndModal.tsx; ui:context/TourProvider/ TourProvider.tsx; ui:enums/ tour.enum.ts; ui:hooks/ useApplicationStore.ts
+- 이 파일이 씀 (6): ui-core:components/base/buttons/ button.tsx; ui:components/Modals/TourEndModal/ TourEndModal.tsx; ui:context/TourProvider/ TourProvider.tsx; ui:enums/ tour.enum.ts; ui:hooks/ useApplicationStore.ts; ui:utils/i18next/ LocalUtil.tsx

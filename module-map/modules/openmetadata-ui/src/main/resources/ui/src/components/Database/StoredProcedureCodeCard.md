@@ -4,5 +4,5 @@
 
 ## StoredProcedureCodeCard.tsx
 - 이 파일을 씀 (3): ui:components/Database/StoredProcedureVersion/ StoredProcedureVersion.component.tsx; ui:utils/ StoredProceduresUtils.tsx; ui:utils/GenericWidget/ GenericWidgetUtils.tsx
-- 이 파일이 씀 (4): ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/Customization/GenericProvider/ GenericContext.ts; ui:components/Database/SchemaEditor/ SchemaEditor.tsx; ui:enums/ codemirror.enum.ts
+- 이 파일이 씀 (5): ui-core:components/base/card/ card.tsx; ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/Customization/GenericProvider/ GenericContext.ts; ui:components/Database/SchemaEditor/ SchemaEditor.tsx; ui:enums/ codemirror.enum.ts
 - 쓰는 스키마 (1): schema:entity/data/ storedProcedure.json

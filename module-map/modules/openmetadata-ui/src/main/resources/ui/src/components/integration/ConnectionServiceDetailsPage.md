@@ -1,21 +1,50 @@
 # openmetadata-ui/src/main/resources/ui/src/components/integration/ConnectionServiceDetailsPage
 
-연결 서비스 상세 페이지. ConnectionServiceDetailsPage, DataAssetsTab 과 getConnectionsRootBreadcrumb, getServiceCategoryBreadcrumb 로 서비스 상세와 브레드크럼을 그린다.
+연결(Connections) 서비스 상세 페이지. 서비스의 데이터 자산 탭, 파일·스프레드시트 탭, 팔로우 버튼, 자식 자산 조회와 개수(useServiceAssetCounts), 브레드크럼을 담는다.
 
 ## ConnectionServiceDetailsPage.tsx
 - 이 파일을 씀 (1): ui:components/integration/ConnectionServiceDetailsPage/ index.tsx
-- 이 파일이 씀 (49): ui-core:components/application/page-layout/ page-layout.tsx; ui-core:components/application/tabs/ tabs.tsx; ui-core:components/base/badges/ badges.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/dropdown/ dropdown.tsx; ui-core:components/foundations/ typography.tsx; ui-core:components/foundations/featured-icon/ featured-icon.tsx; ui:components/Entity/EntityExportModalProvider/ EntityExportModalProvider.component.tsx; ui:components/Modals/EntityNameModal/ EntityNameModal.component.tsx, EntityNameModal.interface.ts; ui:components/Settings/Applications/ApplicationsProvider/ ApplicationsProvider.tsx; ui:components/Settings/Services/ServiceConnectionDetails/ ServiceConnectionDetails.component.tsx; ui:components/common/DeleteWidget/ DeleteEntityModal.tsx; ui:components/common/EntityPageInfos/AnnouncementDrawer/ AnnouncementDrawer.tsx; ui:components/common/HeaderBreadcrumb/ HeaderBreadcrumb.component.tsx; ui:components/common/Loader/ Loader.tsx; ui:components/common/TestConnection/ TestConnection.tsx; ui:components/integration/ConnectionServiceDetailsPage/ DataAssetsTab.tsx, connectionsBreadcrumb.utils.ts; ui:components/integration/ConnectionServiceDetailsPage/DataAssetHeaderDetailsRow/ DataAssetHeaderDetailsRow.tsx; ui:components/integration/hooks/ useSlotInset.ts; ui:constants/ Export.constants.ts, constants.ts; ui:context/PermissionProvider/ PermissionProvider.interface.ts, PermissionProvider.tsx; ui:enums/ entity.enum.ts, service.enum.ts; ui:hooks/ useTableFilters.ts; ui:hooks/paging/ usePaging.ts; ui:interface/ service.interface.ts; ui:interface/platform/ service.interface.ts; ui:rest/ SearchIndexAPI.ts, apiCollectionsAPI.ts, dashboardAPI.ts, databaseAPI.ts, mlModelAPI.ts, pipelineAPI.ts, serviceAPI.ts, storageAPI.ts, topicsAPI.ts; ui:utils/ ConnectionsRouterClassBase.ts, EntityDisplayUtils.tsx, EntityNameUtils.ts, EntityPureUtils.ts, ExtensionPointTypes.ts, PermissionDerivation.ts, PermissionsUtils.ts, ServicePureUtils.ts, ToastUtils.ts
-- 쓰는 스키마 (6): schema:entity/ type.json; schema:entity/classification/ tag.json; schema:entity/domains/ dataProduct.json; schema:type/ include.json, paging.json, tagLabel.json
+- 이 파일이 씀 (52): ui-core:components/application/page-layout/ page-layout.tsx; ui-core:components/application/tabs/ tabs.tsx; ui-core:components/base/badges/ badges.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/dropdown/ dropdown.tsx; ui-core:components/foundations/ typography.tsx; ui-core:components/foundations/featured-icon/ featured-icon.tsx; ui-core:icons/ Settings01.tsx; ui:components/Dashboard/DataModel/DataModels/ DataModelsTable.tsx; ui:components/Entity/EntityExportModalProvider/ EntityExportModalProvider.component.tsx; ui:components/Modals/EntityNameModal/ EntityNameModal.component.tsx, EntityNameModal.interface.ts; ui:components/Settings/Applications/ApplicationsProvider/ ApplicationsProvider.tsx; ui:components/Settings/Services/ServiceConnectionDetails/ ServiceConnectionDetails.component.tsx; ui:components/common/AnnouncementsWidget/ AnnouncementsWidgetV3Body.component.tsx; ui:components/common/DeleteWidget/ DeleteEntityModal.tsx; ui:components/common/EntityPageInfos/AnnouncementDrawer/ AnnouncementDrawer.tsx; ui:components/common/HeaderBreadcrumb/ HeaderBreadcrumb.component.tsx; ui:components/common/HeaderVersionButton/ HeaderVersionButton.component.tsx; ui:components/common/Loader/ Loader.tsx; ui:components/common/TestConnection/ TestConnection.tsx; ui:components/integration/ConnectionServiceDetailsPage/ DataAssetsTab.tsx, ServiceDriveAssetTabs.tsx, ServiceFollowButton.tsx, connectionServiceChildren.utils.ts, connectionsBreadcrumb.utils.ts, useActiveAnnouncements.ts, useServiceAssetCounts.ts; ui:components/integration/ConnectionServiceDetailsPage/DataAssetHeaderDetailsRow/ DataAssetHeaderDetailsRow.tsx; ui:components/integration/hooks/ useSlotInset.ts; ui:constants/ Export.constants.ts, constants.ts; ui:context/PermissionProvider/ PermissionProvider.interface.ts, PermissionProvider.tsx; ui:enums/ entity.enum.ts, service.enum.ts; ui:hooks/ useTableFilters.ts; ui:hooks/paging/ usePaging.ts; ui:interface/ service.interface.ts; ui:interface/platform/ service.interface.ts; ui:rest/ serviceAPI.ts; ui:utils/ ConnectionsRouterClassBase.ts, DatasetDetailsUtils.ts, EntityDisplayUtils.tsx, EntityNameUtils.ts, EntityPureUtils.ts, ExtensionPointTypes.ts, PermissionDerivation.ts, PermissionsUtils.ts, RouterUtils.ts, ServicePureUtils.ts, ToastUtils.ts
+- 쓰는 스키마 (5): schema:entity/ type.json; schema:entity/classification/ tag.json; schema:entity/domains/ dataProduct.json; schema:type/ include.json, tagLabel.json
 
 ## DataAssetsTab.tsx
 - 이 파일을 씀 (1): ui:components/integration/ConnectionServiceDetailsPage/ ConnectionServiceDetailsPage.tsx
-- 이 파일이 씀 (12): ui-core:components/application/accordion/ accordion.tsx; ui:components/common/EntityDescription/ Description.tsx; ui:components/common/GlossaryTermsSection/ GlossaryTermsSection.tsx; ui:components/common/TagsSection/ TagsSection.tsx; ui:context/PermissionProvider/ PermissionProvider.interface.ts; ui:enums/ service.enum.ts; ui:hooks/paging/ usePaging.ts; ui:interface/ service.interface.ts; ui:interface/platform/ service.interface.ts; ui:pages/ServiceDetailsPage/ ServiceMainTabContent.tsx; ui:utils/ PermissionDerivation.ts, ServicePureUtils.ts
-- 쓰는 스키마 (3): schema:entity/domains/ dataProduct.json; schema:type/ paging.json, tagLabel.json
+- 이 파일이 씀 (13): ui-core:components/application/accordion/ accordion.tsx; ui:components/common/DataProductsSection/ DataProductsSection.tsx; ui:components/common/EntityDescription/ Description.tsx; ui:components/common/GlossaryTermsSection/ GlossaryTermsSection.tsx; ui:components/common/TagsSection/ TagsSection.tsx; ui:context/PermissionProvider/ PermissionProvider.interface.ts; ui:enums/ service.enum.ts; ui:hooks/paging/ usePaging.ts; ui:interface/ service.interface.ts; ui:interface/platform/ service.interface.ts; ui:pages/ServiceDetailsPage/ ServiceMainTabContent.tsx; ui:utils/ PermissionDerivation.ts, ServicePureUtils.ts
+- 쓰는 스키마 (4): schema:entity/ type.json; schema:entity/domains/ dataProduct.json; schema:type/ paging.json, tagLabel.json
+
+## ServiceDriveAssetTabs.tsx
+- 이 파일을 씀 (1): ui:components/integration/ConnectionServiceDetailsPage/ ConnectionServiceDetailsPage.tsx
+- 이 파일이 씀 (4): ui:components/DriveService/File/FilesTable/ FilesTable.tsx; ui:components/DriveService/Spreadsheet/SpreadsheetsTable/ SpreadsheetsTable.tsx; ui:components/integration/ConnectionServiceDetailsPage/ useServiceDriveAssets.ts; ui:enums/ entity.enum.ts
+- 쓰는 스키마 (2): schema:entity/data/ file.json, spreadsheet.json
+
+## ServiceFollowButton.tsx
+- 이 파일을 씀 (1): ui:components/integration/ConnectionServiceDetailsPage/ ConnectionServiceDetailsPage.tsx
+- 이 파일이 씀 (5): ui:components/DataAssets/DataAssetsHeader/ FollowStarIcon.component.tsx, StatItem.component.tsx; ui:hooks/ useApplicationStore.ts; ui:rest/ serviceAPI.ts; ui:utils/ ToastUtils.ts
+- 쓰는 스키마 (1): schema:entity/ type.json
+
+## connectionServiceChildren.utils.ts
+- 이 파일을 씀 (2): ui:components/integration/ConnectionServiceDetailsPage/ ConnectionServiceDetailsPage.tsx, useServiceAssetCounts.ts
+- 이 파일이 씀 (12): ui:enums/ entity.enum.ts, service.enum.ts; ui:interface/platform/ service.interface.ts; ui:rest/ SearchIndexAPI.ts, apiCollectionsAPI.ts, dashboardAPI.ts, databaseAPI.ts, driveAPI.ts, mlModelAPI.ts, pipelineAPI.ts, storageAPI.ts, topicsAPI.ts
+- 쓰는 스키마 (2): schema:entity/data/ directory.json; schema:type/ include.json
 
 ## connectionsBreadcrumb.utils.ts
 - 이 파일을 씀 (1): ui:components/integration/ConnectionServiceDetailsPage/ ConnectionServiceDetailsPage.tsx
-- 이 파일이 씀 (3): ui-core:components/application/breadcrumbs/ breadcrumbs.tsx; ui:components/integration/ connections.constants.ts; ui:components/integration/ConnectionsPage/ ConnectionsPage.constants.ts
+- 이 파일이 씀 (4): ui-core:components/application/breadcrumbs/ breadcrumbs.tsx; ui:components/integration/ connections.constants.ts; ui:components/integration/ConnectionsPage/ ConnectionsPage.constants.ts; ui:constants/ ServiceType.constant.ts
 
 ## index.tsx
 - 이 파일을 씀 (1): ui:components/integration/ connections.module.tsx
 - 이 파일이 씀 (1): ui:components/integration/ConnectionServiceDetailsPage/ ConnectionServiceDetailsPage.tsx
+
+## useActiveAnnouncements.ts
+- 이 파일을 씀 (1): ui:components/integration/ConnectionServiceDetailsPage/ ConnectionServiceDetailsPage.tsx
+- 이 파일이 씀 (4): ui:enums/ entity.enum.ts; ui:rest/ announcementsAPI.ts; ui:utils/ EntityPureUtils.ts, ToastUtils.ts
+
+## useServiceAssetCounts.ts
+- 이 파일을 씀 (1): ui:components/integration/ConnectionServiceDetailsPage/ ConnectionServiceDetailsPage.tsx
+- 이 파일이 씀 (2): ui:components/integration/ConnectionServiceDetailsPage/ connectionServiceChildren.utils.ts; ui:enums/ service.enum.ts
+- 쓰는 스키마 (1): schema:type/ include.json
+
+## useServiceDriveAssets.ts
+- 이 파일을 씀 (1): ui:components/integration/ConnectionServiceDetailsPage/ ServiceDriveAssetTabs.tsx
+- 이 파일이 씀 (8): ui:components/common/NextPrevious/ NextPrevious.interface.ts; ui:constants/ constants.ts; ui:enums/ entity.enum.ts; ui:hooks/ useTableFilters.ts; ui:hooks/paging/ usePaging.ts; ui:rest/ driveAPI.ts; ui:utils/ DatasetDetailsUtils.ts, ToastUtils.ts
+- 쓰는 스키마 (3): schema:entity/data/ file.json, spreadsheet.json; schema:type/ include.json

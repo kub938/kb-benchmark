@@ -4,10 +4,11 @@
 
 ## Mention.ts
 - 이 파일을 씀 (1): ui:utils/ BlockEditorExtensionsClassBase.ts
+- 이 파일이 씀 (1): ui:constants/ regex.constants.ts
 
 ## MentionList.tsx
 - 이 파일을 씀 (1): ui:components/BlockEditor/Extensions/mention/ mentionSuggestions.ts
-- 이 파일이 씀 (3): ui:components/BlockEditor/ BlockEditor.interface.ts; ui:components/common/ProfilePicture/ ProfilePicture.tsx; ui:utils/ BlockEditorPureUtils.ts
+- 이 파일이 씀 (5): ui-core:components/base/box/ box.tsx; ui-core:components/foundations/ typography.tsx; ui:components/BlockEditor/ BlockEditor.interface.ts; ui:components/common/ProfilePicture/ ProfilePicture.tsx; ui:utils/ BlockEditorPureUtils.ts
 
 ## mentionSuggestions.ts
 - 이 파일을 씀 (1): ui:utils/ BlockEditorExtensionsClassBase.ts

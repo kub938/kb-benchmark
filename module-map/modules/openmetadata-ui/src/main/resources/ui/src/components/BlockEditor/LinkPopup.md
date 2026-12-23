@@ -4,3 +4,4 @@
 
 ## LinkPopup.tsx
 - 이 파일을 씀 (1): ui:components/BlockEditor/ EditorSlots.tsx
+- 이 파일이 씀 (2): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx

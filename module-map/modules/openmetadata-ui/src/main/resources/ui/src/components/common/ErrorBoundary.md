@@ -8,4 +8,4 @@
 
 ## ErrorFallback.tsx
 - 이 파일을 씀 (1): ui:components/common/ErrorBoundary/ ErrorBoundary.tsx
-- 이 파일이 씀 (2): ui:constants/ constants.ts; ui:utils/i18next/ LocalUtil.tsx
+- 이 파일이 씀 (7): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ RefreshCw01.tsx; ui:constants/ constants.ts; ui:utils/BrandData/ BrandClassBase.ts; ui:utils/i18next/ LocalUtil.tsx

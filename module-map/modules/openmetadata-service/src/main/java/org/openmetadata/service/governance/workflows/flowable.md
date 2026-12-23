@@ -7,7 +7,7 @@ Flowable 워크플로 공통 기반. BaseDelegate 가 예외 처리를 감싸고
 
 ## MainWorkflow.java
 - 이 파일을 씀 (2): service:governance/workflows/ Workflow.java; service:migration/utils/v170/ MigrationUtil.java
-- 이 파일이 씀 (7): service:governance/workflows/ Workflow.java, WorkflowVariableHandler.java; service:governance/workflows/elements/ Edge.java, NodeFactory.java, NodeInterface.java; service:governance/workflows/elements/nodes/endEvent/ EndEvent.java; openmetadata-spec/src/main/java/org/openmetadata/schema/governance/workflows/elements/ WorkflowNodeDefinitionInterface.java
+- 이 파일이 씀 (9): service:governance/approval/ GovernanceApprovalRegistry.java; service:governance/workflows/ BatchExecutionPlan.java, Workflow.java, WorkflowVariableHandler.java; service:governance/workflows/elements/ Edge.java, NodeFactory.java, NodeInterface.java; service:governance/workflows/elements/nodes/endEvent/ EndEvent.java; openmetadata-spec/src/main/java/org/openmetadata/schema/governance/workflows/elements/ WorkflowNodeDefinitionInterface.java
 - 쓰는 스키마 (2): schema:governance/workflows/ workflowDefinition.json; schema:governance/workflows/elements/ edge.json
 
 ## TriggerWorkflow.java

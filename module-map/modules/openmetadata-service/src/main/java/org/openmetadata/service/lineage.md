@@ -3,7 +3,7 @@
 리니지 장면(scene) 조회와 권한 처리. LineageSceneResolver 가 검색 인덱스에서 자산·필드·엣지를 모아 그래프를 만들고 LineagePermissionFilter 가 볼 수 없는 노드를 제거한다.
 
 ## LineageGraphPruner.java
-- 이 파일을 씀 (2): service:jdbi3/ LineageRepository.java; service:lineage/ LineagePermissionFilter.java
+- 이 파일을 씀 (3): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ ColumnLineageScope.java; service:jdbi3/ LineageRepository.java; service:lineage/ LineagePermissionFilter.java
 - 이 파일이 씀 (1): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java
 - 쓰는 스키마 (2): schema:type/ entityLineage.json, entityReference.json
 
@@ -13,9 +13,9 @@
 - 쓰는 스키마 (9): schema:api/lineage/ esLineageData.json, hydrateLineageRequest.json, hydrateLineageResponse.json, nodeInformation.json, searchLineageResult.json; schema:entity/policies/accessControl/ resourceDescriptor.json, resourcePermission.json; schema:type/ entityReference.json, include.json
 
 ## LineagePermissionFilter.java
-- 이 파일을 씀 (2): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ GetEntityTool.java, GetLineageTool.java
-- 이 파일이 씀 (10): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:jdbi3/ EntityRepository.java; service:lineage/ LineageGraphPruner.java; service:security/ Authorizer.java; service:security/policyevaluator/ BulkFieldHydrator.java, OperationContext.java, ResourceContext.java, SubjectContext.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java
-- 쓰는 스키마 (4): schema:entity/policies/accessControl/ resourceDescriptor.json; schema:type/ entityLineage.json, entityReference.json, include.json
+- 이 파일을 씀 (3): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ GetEntityTool.java, GetLineageTool.java; service:resources/lineage/ LineageResource.java
+- 이 파일이 씀 (5): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:lineage/ LineageGraphPruner.java; service:security/ Authorizer.java, ViewPermissionFilter.java; service:security/policyevaluator/ SubjectContext.java
+- 쓰는 스키마 (3): schema:entity/policies/accessControl/ resourceDescriptor.json; schema:type/ entityLineage.json, entityReference.json
 
 ## LineageSceneCache.java
 - 이 파일을 씀 (3): service:jdbi3/ LineageRepository.java; service:lineage/ LineageSceneRequest.java, LineageSceneResolver.java

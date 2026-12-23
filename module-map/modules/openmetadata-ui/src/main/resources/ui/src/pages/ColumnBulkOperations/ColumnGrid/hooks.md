@@ -4,7 +4,7 @@
 
 ## useColumnGridFilters.tsx
 - 이 파일을 씀 (1): ui:pages/ColumnBulkOperations/ColumnGrid/ ColumnGrid.component.tsx
-- 이 파일이 씀 (13): ui-core:components/base/buttons/ button.tsx; ui-core:components/base/dropdown/ dropdown.tsx; ui-core:components/foundations/ typography.tsx; ui:components/Explore/ ExplorePage.interface.ts; ui:components/common/atoms/filters/ useQuickFiltersWithComponent.tsx; ui:enums/ AdvancedSearch.enum.ts, Assets.enum.ts, search.enum.ts; ui:interface/ search.interface.ts; ui:pages/ColumnBulkOperations/ColumnGrid/constants/ ColumnGrid.constants.ts; ui:utils/ EntityIconUtils.tsx, ExplorePureUtils.ts, SearchClassBase.ts
+- 이 파일이 씀 (14): ui-core:components/base/buttons/ button.tsx; ui-core:components/base/dropdown/ dropdown.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Plus.tsx; ui:components/Explore/ ExplorePage.interface.ts; ui:components/common/atoms/filters/ useQuickFiltersWithComponent.tsx; ui:enums/ AdvancedSearch.enum.ts, Assets.enum.ts, search.enum.ts; ui:interface/ search.interface.ts; ui:pages/ColumnBulkOperations/ColumnGrid/constants/ ColumnGrid.constants.ts; ui:utils/ EntityIconUtils.tsx, ExplorePureUtils.ts, SearchClassBase.ts
 
 ## useColumnGridListingData.tsx
 - 이 파일을 씀 (1): ui:pages/ColumnBulkOperations/ColumnGrid/ ColumnGrid.component.tsx

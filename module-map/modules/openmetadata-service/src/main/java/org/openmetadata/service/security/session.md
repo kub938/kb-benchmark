@@ -1,6 +1,6 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/security/session
 
-사용자 세션 저장과 관리. SessionService 가 세션 생성, 활성화, 갱신 리스, 만료를 처리하고 JdbcSessionStore 와 RedisSessionStore 가 UserSession 을 저장하며 SessionCookieUtil 이 쿠키를 다룬다.
+사용자 세션 저장과 관리. SessionService 가 세션 생성, 활성화, 갱신 리스, 만료를 처리하고 제공자 토큰 갱신(ProviderTokenUpdate, withProviderTokens)을 반영한다. JdbcSessionStore 와 RedisSessionStore 가 UserSession 을 저장하고 SessionCookieUtil 이 쿠키를 다룬다.
 
 ## JdbcSessionStore.java
 - 이 파일을 씀 (1): service:security/session/ SessionStoreFactory.java

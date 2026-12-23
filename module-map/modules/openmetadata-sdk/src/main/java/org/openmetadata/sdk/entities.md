@@ -1,6 +1,6 @@
 # openmetadata-sdk/src/main/java/org/openmetadata/sdk/entities
 
-SDK 의 엔티티별 정적 래퍼. Table, Dashboard, Database, Glossary, Pipeline, Team, User 등의 create, retrieve, update, delete, list 를 EntityBase 의 기본 클라이언트로 호출한다.
+SDK의 엔티티별 정적 래퍼. Table, Dashboard, Database, User 등마다 create, retrieve, retrieveByName, update, patch, delete, list와 비동기 변형을 제공한다.
 
 ## APICollection.java
 - 이 파일이 씀 (7): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadata.java, OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions/ OpenMetadataException.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/models/ ListParams.java, ListResponse.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/ EntityServiceBase.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/apiservice/ APICollectionService.java
@@ -138,9 +138,6 @@ SDK 의 엔티티별 정적 래퍼. Table, Dashboard, Database, Glossary, Pipeli
 - 이 파일이 씀 (5): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadata.java, OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions/ OpenMetadataException.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/models/ ListParams.java, ListResponse.java
 
 ## TestDefinition.java
-- 이 파일이 씀 (6): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadata.java, OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions/ OpenMetadataException.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/models/ ListParams.java, ListResponse.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/ EntityServiceBase.java
-
-## TestSuite.java
 - 이 파일이 씀 (6): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadata.java, OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions/ OpenMetadataException.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/models/ ListParams.java, ListResponse.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/ EntityServiceBase.java
 
 ## Topic.java

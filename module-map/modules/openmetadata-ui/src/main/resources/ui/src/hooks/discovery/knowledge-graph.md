@@ -43,7 +43,7 @@
 
 ## useKnowledgeGraphExplorer.ts
 - 이 파일을 씀 (1): ui:components/discovery/knowledge-graph/ KnowledgeGraph.tsx
-- 이 파일이 씀 (8): ui:hooks/discovery/knowledge-graph/ useKnowledgeGraphColumns.ts, useKnowledgeGraphData.ts, useKnowledgeGraphOntology.ts; ui:interface/discovery/ knowledge-graph-relations.interface.ts, knowledge-graph.interface.ts; ui:utils/discovery/knowledge-graph/ knowledge-graph.utils.ts, knowledgeGraphOntology.utils.ts, knowledgeGraphPresentation.utils.ts
+- 이 파일이 씀 (7): ui:hooks/discovery/knowledge-graph/ useKnowledgeGraphColumns.ts, useKnowledgeGraphData.ts, useKnowledgeGraphOntology.ts; ui:interface/discovery/ knowledge-graph.interface.ts; ui:utils/discovery/knowledge-graph/ knowledge-graph.utils.ts, knowledgeGraphOntology.utils.ts, knowledgeGraphPresentation.utils.ts
 
 ## useKnowledgeGraphOntology.ts
 - 이 파일을 씀 (1): ui:hooks/discovery/knowledge-graph/ useKnowledgeGraphExplorer.ts

@@ -5,6 +5,7 @@ CSV 가져오기·내보내기 비동기 작업 API. CsvAsyncJobResource 가 작
 ## CsvAsyncJobResource.java
 - 이 파일을 씀 (1): service:/ OpenMetadataApplication.java
 - 이 파일이 씀 (7): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:csv/ CsvAsyncJob.java, CsvAsyncJobManager.java, CsvExportPayload.java, CsvExportSpool.java; service:security/ DefaultAuthorizer.java; service:security/policyevaluator/ SubjectContext.java
+- 쓰는 스키마 (1): schema:type/ csvImportResult.json
 - API (1): ui:rest/ csvAPI.ts
 
 ## CsvDocumentationResource.java

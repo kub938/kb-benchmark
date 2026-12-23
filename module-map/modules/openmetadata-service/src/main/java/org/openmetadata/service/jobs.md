@@ -7,7 +7,7 @@
 - 이 파일이 씀 (3): service:csv/ CsvAsyncJobManager.java; service:jobs/ GenericBackgroundWorker.java, JobDAO.java
 
 ## BackgroundJobException.java
-- 이 파일을 씀 (7): service:csv/ CsvImportExportJobHandler.java; service:jobs/ EnumCleanupHandler.java, GenericBackgroundWorker.java, JobDAO.java, JobHandler.java, JobHandlerRegistry.java; service:ontology/ OntologyBulkJobHandler.java
+- 이 파일을 씀 (9): service:context/center/ ContextMemoryExtractionJobHandler.java; service:csv/ CsvImportExportJobHandler.java; service:jobs/ EnumCleanupHandler.java, GenericBackgroundWorker.java, JobDAO.java, JobHandler.java, JobHandlerRegistry.java; service:ontology/ OntologyBulkJobHandler.java, OntologyMemoryDerivationJobHandler.java
 
 ## BackgroundJobLog.java
 - 이 파일을 씀 (2): service:csv/ CsvAsyncJobManager.java; service:jobs/ JobDAO.java
@@ -23,12 +23,12 @@
 - 쓰는 스키마 (2): schema:entity/teams/ user.json; schema:jobs/ backgroundJob.json
 
 ## JobDAO.java
-- 이 파일을 씀 (8): service:/ Entity.java, OpenMetadataApplication.java; service:csv/ CsvAsyncJobManager.java; service:jdbi3/ EntityRepository.java, TypeRepository.java; service:jobs/ BackgroundJobCleanupScheduler.java, GenericBackgroundWorker.java; service:ontology/ OntologyBulkJobManager.java
+- 이 파일을 씀 (14): service:/ Entity.java, OpenMetadataApplication.java; service:context/center/ ContextFileProcessingService.java, PageContextProcessingEngine.java; service:csv/ CsvAsyncJobManager.java; service:jdbi3/ EntityRepository.java, TypeRepository.java; service:jobs/ BackgroundJobCleanupScheduler.java, GenericBackgroundWorker.java; service:ontology/ OntologyAiAvailability.java, OntologyBulkJobManager.java, OntologyMemoryDerivationJobHandler.java, OntologyMemoryDerivationQueue.java; service:resources/ontology/ OntologyAiResource.java
 - 이 파일이 씀 (8): service:jdbi3/locator/ ConnectionAwareSqlQuery.java, ConnectionAwareSqlUpdate.java, ConnectionType.java; service:jobs/ BackgroundJobException.java, BackgroundJobLog.java, JobHandler.java; service:util/jdbi/ BindJson.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (1): schema:jobs/ backgroundJob.json
 
 ## JobHandler.java
-- 이 파일을 씀 (6): service:csv/ CsvImportExportJobHandler.java; service:jobs/ EnumCleanupHandler.java, GenericBackgroundWorker.java, JobDAO.java, JobHandlerRegistry.java; service:ontology/ OntologyBulkJobHandler.java
+- 이 파일을 씀 (8): service:context/center/ ContextMemoryExtractionJobHandler.java; service:csv/ CsvImportExportJobHandler.java; service:jobs/ EnumCleanupHandler.java, GenericBackgroundWorker.java, JobDAO.java, JobHandlerRegistry.java; service:ontology/ OntologyBulkJobHandler.java, OntologyMemoryDerivationJobHandler.java
 - 이 파일이 씀 (1): service:jobs/ BackgroundJobException.java
 - 쓰는 스키마 (1): schema:jobs/ backgroundJob.json
 

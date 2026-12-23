@@ -4,8 +4,8 @@
 
 ## CommonWidgets.hooks.tsx
 - 이 파일을 씀 (3): ui:components/DataAssets/CommonWidgets/widgets/ DescriptionWidget.tsx, GlossaryWidget.tsx, TagsWidget.tsx
-- 이 파일이 씀 (10): ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/Customization/GenericProvider/ GenericContext.ts; ui:components/DataAssets/CommonWidgets/ CommonWidgets.types.ts; ui:components/Glossary/GlossaryUpdateConfirmationModal/ GlossaryUpdateConfirmationModal.tsx; ui:constants/ Feeds.constants.ts; ui:enums/ entity.enum.ts; ui:utils/ EntityVersionUtils.interface.ts, EntityVersionUtilsPure.ts, TablePureUtils.ts, TagsPureUtils.ts
-- 쓰는 스키마 (2): schema:entity/data/ glossaryTerm.json; schema:type/ tagLabel.json
+- 이 파일이 씀 (12): ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/Customization/GenericProvider/ GenericContext.ts; ui:components/DataAssets/CommonWidgets/ CommonWidgets.types.ts; ui:components/Glossary/GlossaryUpdateConfirmationModal/ GlossaryUpdateConfirmationModal.tsx; ui:constants/ Feeds.constants.ts; ui:enums/ entity.enum.ts; ui:rest/ settingConfigAPI.ts; ui:utils/ EntityVersionUtils.interface.ts, EntityVersionUtilsPure.ts, TablePureUtils.ts, TagsPureUtils.ts, ToastUtils.ts
+- 쓰는 스키마 (3): schema:entity/data/ glossaryTerm.json; schema:settings/ settings.json; schema:type/ tagLabel.json
 
 ## CommonWidgets.registry.ts
 - 이 파일을 씀 (1): ui:components/DataAssets/CommonWidgets/ CommonWidgets.tsx
@@ -21,5 +21,5 @@
 - 쓰는 스키마 (2): schema:entity/ type.json; schema:entity/data/ table.json
 
 ## CommonWidgets.utils.ts
-- 이 파일을 씀 (2): ui:components/DataAssets/CommonWidgets/ CommonWidgets.registry.ts, CommonWidgets.tsx
+- 이 파일을 씀 (5): ui:components/Customization/CustomizeTabWidget/ CustomizeTabWidget.tsx; ui:components/Customization/GenericWidget/ GenericWidget.tsx; ui:components/DataAssets/CommonWidgets/ CommonWidgets.registry.ts, CommonWidgets.tsx; ui:components/common/CustomPropertyTable/ CustomPropertyTable.tsx
 - 이 파일이 씀 (1): ui:enums/ CustomizeDetailPage.enum.ts

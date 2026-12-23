@@ -5,8 +5,8 @@ Dashboards, charts, dashboard data models.
 경로 앞의 service:, ui:, ui-core:, schema: 는 줄인 표시다. 고를 때 이대로 적으면 된다.
 
 ## service:jdbi3
-JDBI 기반 저장소 계층. EntityRepository 를 상속한 엔티티별 Repository 와 CollectionDAO 및 도메인별 DAO 가 DB 저장, 관계, 필드 채우기를 맡는다.
-- 이 영역의 파일 4개 (폴더 전체 175개): ChartRepository.java, DashboardDataModelRepository.java, DashboardRepository.java, DashboardServiceRepository.java
+JDBI3 저장소와 DAO 계층. EntityRepository 를 기반으로 TableRepository, GlossaryRepository, ClassificationRepository 같은 엔티티별 저장소와 CollectionDAO, ListFilter 가 DB 조회·저장을 맡는다.
+- 이 영역의 파일 4개 (폴더 전체 187개): ChartRepository.java, DashboardDataModelRepository.java, DashboardRepository.java, DashboardServiceRepository.java
 - 이어진 모듈: schema:type, service:util, schema:entity/services, service:
 
 ## service:resources/charts
