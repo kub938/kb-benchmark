@@ -4,7 +4,7 @@
 
 ## LineageSearchSelect.tsx
 - 이 파일을 씀 (1): ui:components/Entity/EntityLineage/ CustomControls.component.tsx
-- 이 파일이 씀 (15): ui-core:/ index.ts; ui-core:components/base/box/ box.tsx; ui-core:components/base/select/ select.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ ChevronRight.tsx; ui:components/Entity/EntityLineage/LineageSearchSelect/ LineageSearchSelect.utils.ts; ui:components/Lineage/Lineage/ LineageHandlersContext.tsx; ui:constants/ Lineage.constants.ts; ui:hooks/ useLineageStore.ts; ui:hooks/lineage/ types.ts; ui:utils/ EntityIconUtils.tsx, EntityLineageNodeUtils.ts, EntityNameUtils.ts, SearchClassBase.ts, ServiceUtilClassBase.ts
+- 이 파일이 씀 (20): ui-core:/ index.ts; ui-core:components/base/box/ box.tsx; ui-core:components/base/select/ select.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ ChevronRight.tsx; ui:components/Entity/EntityLineage/LineageSearchSelect/ LineageSearchSelect.utils.ts; ui:components/Lineage/Lineage/ LineageHandlersContext.tsx; ui:constants/ Lineage.constants.ts; ui:hooks/ useDomainStore.ts, useLineageStore.ts; ui:hooks/lineage/ types.ts; ui:interface/ lineage.interface.ts; ui:rest/ lineageAPI.ts; ui:utils/ EntityIconUtils.tsx, EntityLineageNodeUtils.ts, EntityNameUtils.ts, SearchClassBase.ts, ServiceUtilClassBase.ts; ui:utils/Lineage/ LineageQuery.utils.ts, LineageUtils.tsx
 
 ## LineageSearchSelect.utils.ts
 - 이 파일을 씀 (1): ui:components/Entity/EntityLineage/LineageSearchSelect/ LineageSearchSelect.tsx

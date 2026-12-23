@@ -24,7 +24,7 @@ AI 모드 사이드바. Sidebar, Rail, MainPanel, SubPanel 과 navConfig 가 메
 
 ## Sidebar.tsx
 - 이 파일을 씀 (1): ui:components/platform/ai-shell/ AppShell.tsx
-- 이 파일이 씀 (14): ui:components/platform/ai-shell/ AppModule.types.ts, sharedAppModules.ts, useIntent.ts; ui:components/platform/ai-shell/Sidebar/ ContextCenterSubNavSections.tsx, MainPanel.tsx, Rail.tsx, SubPanel.tsx, SubRail.tsx, navConfig.ts, useContextCenterBadges.ts, useCustomizedMainNav.ts, useSidebarState.ts; ui:components/platform/ai-shell/state/ useActiveModule.ts; ui:context/PermissionProvider/ PermissionProvider.tsx
+- 이 파일이 씀 (15): ui:components/platform/ai-shell/ AppModule.types.ts, sharedAppModules.ts, useIntent.ts; ui:components/platform/ai-shell/Sidebar/ ContextCenterSubNavSections.tsx, MainPanel.tsx, Rail.tsx, SubPanel.tsx, SubRail.tsx, navConfig.ts, sidebarCustomization.ts, useContextCenterBadges.ts, useCustomizedMainNav.ts, useSidebarState.ts; ui:components/platform/ai-shell/state/ useActiveModule.ts; ui:context/PermissionProvider/ PermissionProvider.tsx
 
 ## SidebarBrand.tsx
 - 이 파일을 씀 (2): ui:components/platform/ai-shell/Sidebar/ MainPanel.tsx, Rail.tsx
@@ -32,7 +32,7 @@ AI 모드 사이드바. Sidebar, Rail, MainPanel, SubPanel 과 navConfig 가 메
 
 ## SidebarSearchButton.tsx
 - 이 파일을 씀 (1): ui:components/platform/ai-shell/Sidebar/ MainPanel.tsx
-- 이 파일이 씀 (4): ui-core:components/foundations/ typography.tsx; ui-core:icons/ Search.tsx; ui:components/platform/ai-shell/GlobalSearch/ GlobalSearch.constants.ts, useGlobalSearchStore.ts
+- 이 파일이 씀 (5): ui-core:components/base/badges/ badges.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Search.tsx; ui:components/platform/ai-shell/GlobalSearch/ GlobalSearch.constants.ts, useGlobalSearchStore.ts
 
 ## SubPanel.tsx
 - 이 파일을 씀 (1): ui:components/platform/ai-shell/Sidebar/ Sidebar.tsx
@@ -54,12 +54,12 @@ AI 모드 사이드바. Sidebar, Rail, MainPanel, SubPanel 과 navConfig 가 메
 - 이 파일이 씀 (1): ui:components/platform/ai-shell/ AppModule.types.ts
 
 ## sidebarCustomization.ts
-- 이 파일을 씀 (3): ui:components/platform/ai-shell/Sidebar/ MainPanel.tsx, Rail.tsx, useCustomizedMainNav.ts
+- 이 파일을 씀 (5): ui:components/platform/ai-shell/Sidebar/ MainPanel.tsx, Rail.tsx, Sidebar.tsx, useCustomizedMainNav.ts; ui:pages/CustomizeAppModeSidebarPage/ CustomizeAppModeSidebarPage.utils.ts
 - 이 파일이 씀 (1): ui:components/platform/ai-shell/Sidebar/ navConfig.ts
 - 쓰는 스키마 (1): schema:system/ui/ uiCustomization.json
 
 ## sidebarPreference.utils.ts
-- 이 파일을 씀 (2): ui:components/discovery/personal-space/Profile/tabs/preferences/ PreferencesPanel.tsx; ui:components/platform/ai-shell/Sidebar/ useSidebarState.ts
+- 이 파일을 씀 (1): ui:components/platform/ai-shell/Sidebar/ useSidebarState.ts
 - 이 파일이 씀 (1): ui:components/platform/ai-shell/Sidebar/ appModeSidebar.constants.ts
 
 ## useActiveNavKey.ts

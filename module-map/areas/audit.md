@@ -7,16 +7,16 @@ Audit logs.
 ## service:audit
 감사 로그 기록과 조회. AuditLogConsumer 가 change_event 를 audit_log 로 옮기고, AuditLogRepository 가 로그를 쓰고 검색, 내보내기하며, AppAuditProjection 이 앱 변경을 정리한다.
 - 파일 7개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AuditLogRepository.java); 새 이름: addFieldValue
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AuditLogRepository.java); 새 이름: addFieldValue, showThrough, appendEntityId
 - 이어진 모듈: schema:type, service:jdbi3, service:, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
 
 ## service:jdbi3
-엔티티 저장소 계층. EntityRepository 와 엔티티별 Repository, CollectionDAO 와 DAO 인터페이스가 DB 조회와 저장을 맡고, 태그 적용과 컬럼, 활동 스트림, 리니지, 컨텍스트 메모리를 처리한다.
-- 이 영역의 파일 1개 (폴더 전체 211개): AuditReportRepository.java
+JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Table, Glossary, Metric, ContextMemory 등), CollectionDAO, ListFilter 가 엔터티 저장과 조회를 맡는다.
+- 이 영역의 파일 1개 (폴더 전체 217개): AuditReportRepository.java
 - 이어진 모듈: service:resources/ai, service:, service:util, schema:entity/ai
 
 ## service:resources/audit
 AuditLogResource 가 감사 로그 목록 조회와 내보내기 작업을 제공한다. 내보내기 작업 상태 확인, 결과 다운로드 스트리밍, 접근 권한 검사를 맡는다.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AuditLogResource.java); 새 이름: readsUserEmails
-- 이어진 모듈: service:csv, service:security/policyevaluator, service:, service:audit
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AuditLogResource.java); 새 이름: readsUserEmails, authorizeChangeSetOperations, holdsAuditLogPermission
+- 이어진 모듈: service:csv, service:security/policyevaluator, service:security, schema:type

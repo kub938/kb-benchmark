@@ -6,6 +6,6 @@
 - 이 파일을 씀 (4): ui:components/discovery/personal-space/Profile/tabs/custom-properties/ CustomPropertiesDetailPage.tsx; ui:components/discovery/personal-space/Profile/tabs/governance/ GovernanceGlossaryList.tsx, GovernanceIntakeList.tsx; ui:components/platform/settings/announcements/SystemAnnouncementsTable/ SystemAnnouncementsTable.tsx
 
 ## useEntityPopoverData.ts
-- 이 파일을 씀 (5): ui:components/common/PopOverCard/ PopoverContent.component.tsx, PopoverTitle.component.tsx, TeamPopoverContent.component.tsx, TeamPopoverTitle.component.tsx, UserPopOverCard.tsx
+- 이 파일을 씀 (1): ui:components/common/PopOverCard/ UserPopOverCard.tsx
 - 이 파일이 씀 (6): ui:enums/ entity.enum.ts, user.enum.ts; ui:hooks/ useApplicationStore.ts; ui:rest/ teamsAPI.ts, userAPI.ts; ui:utils/ UserDataUtils.ts
 - 쓰는 스키마 (2): schema:entity/teams/ team.json, user.json

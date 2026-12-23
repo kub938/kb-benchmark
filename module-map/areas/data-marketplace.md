@@ -36,7 +36,7 @@
 데이터 마켓플레이스의 검색 입력창 MarketplaceSearchBar.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(MarketplaceSearchBar.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:components/DataMarketplace/MarketplaceSearchResults, ui:hooks, ui-core:components/base/input, ui-core:components/base/select
+- 이어진 모듈: ui-core:icons, ui:components/DataMarketplace/MarketplaceSearchResults, ui:hooks, ui-core:components/base/input
 
 ## ui:components/DataMarketplace/MarketplaceSearchInput
 데이터 마켓플레이스 검색 입력. MarketplaceSearchInput이 URL과 맞춰 둔 현재 검색어를 받아 입력창을 그린다.

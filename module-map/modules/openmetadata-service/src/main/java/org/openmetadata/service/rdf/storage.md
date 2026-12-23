@@ -11,7 +11,7 @@ RDF 저장소 구현. JenaFusekiStorage 와 QLeverStorage 가 엔티티와 관�
 
 ## ForwardingRdfStorage.java
 - 이 파일을 씀 (3): service:rdf/ AssertedGraphTrackingRdfStorage.java; service:rdf/rebuild/ RebuildingRdfStorage.java; service:rdf/storage/ InferenceInvalidatingRdfStorage.java
-- 이 파일이 씀 (6): service:rdf/ RdfWriteMode.java; service:rdf/storage/ CompactionResult.java, RdfEntityWriteResult.java, RdfEntityWriteStrategy.java, RdfStorageInterface.java, StorageFacts.java
+- 이 파일이 씀 (7): service:rdf/ RdfWriteMode.java; service:rdf/storage/ CompactionResult.java, RdfEntityWriteResult.java, RdfEntityWriteStrategy.java, RdfStorageInterface.java, StorageFacts.java; service:security/listaccess/ AccessScope.java
 
 ## FusekiCompaction.java
 - 이 파일을 씀 (1): service:rdf/storage/ JenaFusekiStorage.java
@@ -27,8 +27,8 @@ RDF 저장소 구현. JenaFusekiStorage 와 QLeverStorage 가 엔티티와 관�
 
 ## JenaFusekiStorage.java
 - 이 파일을 씀 (6): service:rdf/agent/ AgentSparqlFailures.java; service:rdf/storage/ QLeverStorage.java, RdfEntityScope.java, RdfEntityWritePlanner.java, RdfStorageFactory.java, RdfWriteRetry.java
-- 이 파일이 씀 (25): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:monitoring/ OntologyMetrics.java; service:rdf/ RdfGraphSerializer.java, RdfRepository.java, RdfSerializationFormat.java, RdfWriteMode.java, UnsupportedRdfSerializationException.java; service:rdf/storage/ ChunkedGraphReplace.java, CompactionResult.java, FusekiCompaction.java, FusekiWriteCapabilities.java, RdfEntityScope.java, RdfEntityWritePlanner.java, RdfEntityWriteResult.java, RdfEntityWriteStrategy.java, RdfStorageCircuitOpenException.java, RdfStorageInterface.java, RdfStorageLowDiskException.java, RdfStorageMaintenanceException.java, RdfWriteOutcomeUnknownException.java, RdfWriteRetry.java, SerializedRdfPayload.java, StorageFacts.java, UnionDefaultGraphProbe.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
-- 쓰는 스키마 (1): schema:api/configuration/ rdfConfiguration.json
+- 이 파일이 씀 (30): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:monitoring/ OntologyMetrics.java; service:rdf/ KnowledgeGraphAccess.java, RdfGraphSerializer.java, RdfRepository.java, RdfSerializationFormat.java, RdfWriteMode.java, UnsupportedRdfSerializationException.java; service:rdf/storage/ ChunkedGraphReplace.java, CompactionResult.java, FusekiCompaction.java, FusekiWriteCapabilities.java, RdfEntityScope.java, RdfEntityWritePlanner.java, RdfEntityWriteResult.java, RdfEntityWriteStrategy.java, RdfStorageCircuitOpenException.java, RdfStorageInterface.java, RdfStorageLowDiskException.java, RdfStorageMaintenanceException.java, RdfStorageUnsupportedException.java, RdfWriteOutcomeUnknownException.java, RdfWriteRetry.java, SerializedRdfPayload.java, StorageFacts.java, UnionDefaultGraphProbe.java; service:security/listaccess/ AccessScope.java, ListAccess.java, PushdownPlan.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 쓰는 스키마 (2): schema:api/configuration/ rdfConfiguration.json; schema:entity/policies/accessControl/ resourceDescriptor.json
 
 ## QLeverStorage.java
 - 이 파일이 씀 (4): service:rdf/storage/ JenaFusekiStorage.java, RdfEntityWriteResult.java, RdfEntityWriteStrategy.java, RdfStorageInterface.java
@@ -64,7 +64,7 @@ RDF 저장소 구현. JenaFusekiStorage 와 QLeverStorage 가 엔티티와 관�
 
 ## RdfStorageInterface.java
 - 이 파일을 씀 (15): service:apps/bundles/rdf/ RdfBatchProcessor.java; service:apps/bundles/rdf/sink/ RdfBulkSink.java; service:rdf/ AssertedGraphTrackingRdfStorage.java, OntologyActiveGraph.java, RdfRepository.java; service:rdf/rebuild/ RdfDatasetManager.java, RdfMutation.java, RebuildingRdfStorage.java; service:rdf/sql2sparql/ SqlToSparqlService.java; service:rdf/storage/ ForwardingRdfStorage.java, InferenceInvalidatingRdfStorage.java, JenaFusekiStorage.java, QLeverStorage.java, RdfStorageFactory.java, SerializedRdfPayload.java
-- 이 파일이 씀 (5): service:rdf/ RdfWriteMode.java; service:rdf/storage/ CompactionResult.java, RdfEntityWriteResult.java, RdfEntityWriteStrategy.java, StorageFacts.java
+- 이 파일이 씀 (8): service:rdf/ KnowledgeGraphAccess.java, RdfWriteMode.java; service:rdf/storage/ CompactionResult.java, RdfEntityWriteResult.java, RdfEntityWriteStrategy.java, RdfStorageUnsupportedException.java, StorageFacts.java; service:security/listaccess/ AccessScope.java
 - 쓰는 스키마 (1): schema:api/configuration/ rdfConfiguration.json
 
 ## RdfStorageLowDiskException.java
@@ -76,10 +76,10 @@ RDF 저장소 구현. JenaFusekiStorage 와 QLeverStorage 가 엔티티와 관�
 - 이 파일이 씀 (1): service:rdf/storage/ RdfStorageLowDiskException.java
 
 ## RdfStorageUnsupportedException.java
-- 이 파일을 씀 (2): service:rdf/ RdfLiveWriteStore.java; service:rdf/storage/ FusekiWriteCapabilities.java
+- 이 파일을 씀 (5): service:rdf/ RdfLiveWriteStore.java, RdfRepository.java; service:rdf/storage/ FusekiWriteCapabilities.java, JenaFusekiStorage.java, RdfStorageInterface.java
 
 ## RdfWriteOutcomeUnknownException.java
-- 이 파일을 씀 (4): service:rdf/inference/ InferenceMaterializer.java; service:rdf/rebuild/ RdfRebuildStore.java; service:rdf/storage/ JenaFusekiStorage.java, RdfWriteRetry.java
+- 이 파일을 씀 (3): service:rdf/rebuild/ RdfRebuildStore.java; service:rdf/storage/ JenaFusekiStorage.java, RdfWriteRetry.java
 
 ## RdfWriteRetry.java
 - 이 파일을 씀 (1): service:rdf/storage/ JenaFusekiStorage.java

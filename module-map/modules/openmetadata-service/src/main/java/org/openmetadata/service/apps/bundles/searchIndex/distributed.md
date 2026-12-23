@@ -25,7 +25,7 @@
 
 ## DistributedSearchIndexCoordinator.java
 - 이 파일을 씀 (6): service:apps/bundles/searchIndex/ SearchIndexApp.java; service:apps/bundles/searchIndex/distributed/ DistributedJobParticipant.java, DistributedJobStatsAggregator.java, DistributedSearchIndexExecutor.java, JobRecoveryManager.java, PartitionWorker.java
-- 이 파일이 씀 (16): service:/ Entity.java; service:apps/bundles/searchIndex/ ReindexingConfiguration.java, SearchIndexEntityTypes.java; service:apps/bundles/searchIndex/distributed/ EntityCompletionTracker.java, IndexJobStatus.java, PartitionCalculator.java, PartitionStatus.java, SearchIndexJob.java, SearchIndexPartition.java, ServerIdentityResolver.java; service:jdbi3/ CollectionDAO.java, EntityRepository.java, ListFilter.java, SearchReindexDAOs.java; service:util/ RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (14): service:/ Entity.java; service:apps/bundles/searchIndex/ ReindexingConfiguration.java, SearchIndexEntityTypes.java; service:apps/bundles/searchIndex/distributed/ EntityCompletionTracker.java, IndexJobStatus.java, PartitionCalculator.java, PartitionStatus.java, SearchIndexJob.java, SearchIndexPartition.java, ServerIdentityResolver.java; service:jdbi3/ CollectionDAO.java, EntityRepository.java, SearchReindexDAOs.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (1): schema:system/ eventPublisherJob.json
 
 ## DistributedSearchIndexExecutor.java
@@ -75,5 +75,5 @@
 - 이 파일이 씀 (1): service:apps/bundles/searchIndex/distributed/ PartitionStatus.java
 
 ## ServerIdentityResolver.java
-- 이 파일을 씀 (13): service:/ OpenMetadataApplication.java; service:apps/bundles/insights/ DataInsightsApp.java; service:apps/bundles/rdf/ RdfIndexApp.java; service:apps/bundles/searchIndex/distributed/ DistributedSearchIndexCoordinator.java, DistributedSearchIndexExecutor.java, JobRecoveryManager.java, PartitionWorker.java; service:apps/scheduler/ OmAppJobListener.java; service:rdf/ RdfRepository.java, RdfUpdater.java; service:rdf/inference/ InferenceRunLock.java; service:resources/ai/ AuditPackGenerator.java; service:search/vector/ ChunkSetHealLease.java
+- 이 파일을 씀 (12): service:/ OpenMetadataApplication.java; service:apps/bundles/insights/ DataInsightsApp.java; service:apps/bundles/rdf/ RdfIndexApp.java; service:apps/bundles/searchIndex/distributed/ DistributedSearchIndexCoordinator.java, DistributedSearchIndexExecutor.java, JobRecoveryManager.java, PartitionWorker.java; service:apps/scheduler/ OmAppJobListener.java; service:rdf/ RdfRepository.java, RdfUpdater.java; service:resources/ai/ AuditPackGenerator.java; service:search/vector/ ChunkSetHealLease.java
 - 이 파일이 씀 (1): service:apps/scheduler/ AppScheduler.java

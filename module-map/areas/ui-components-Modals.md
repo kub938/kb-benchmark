@@ -12,6 +12,7 @@
 ## ui:components/Modals/ChangeParentHierarchy
 용어집 용어의 부모를 바꾸는 ChangeParentHierarchy 모달. 이동 결과는 MoveGlossaryTermWebsocketResponse 로 받는다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ChangeParentHierarchy.component.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, schema:entity/data, ui:components/common/GlossaryTermPicker, ui-core:components/application/modals
 
 ## ui:components/Modals/ConfirmationModal
@@ -27,6 +28,7 @@
 ## ui:components/Modals/EntityNameModal
 엔티티 이름과 표시 이름을 수정하는 EntityNameModal. 추가 필드와 검증 규칙(EntityNameValidationRule)을 받을 수 있다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(EntityNameModal.component.tsx); 이름은 그대로
 - 이어진 모듈: ui:components/common/DisplayName, ui:components/common/EntityPageInfos/ManageButton, ui:components/Database/ColumnDetailPanel, ui:components/Database/SchemaTable
 
 ## ui:components/Modals/IconColorModal
@@ -47,6 +49,7 @@
 ## ui:components/Modals/ModalWithCustomProperty
 커스텀 속성 값을 입력하고 수정하는 ModalWithCustomPropertyEditor 모달과 ExtensionDataProps 관련 타입.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ModalWithMarkdownEditor.interface.ts); 이름은 그대로
 - 이어진 모듈: ui:utils/CSV, ui:components/common/CustomPropertyTable, schema:entity, ui:utils
 
 ## ui:components/Modals/ModalWithFunctionEditor

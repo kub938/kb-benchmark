@@ -4,4 +4,4 @@
 
 ## LimitBanner.tsx
 - 이 파일을 씀 (1): ui:components/AppContainer/ AppContainer.tsx
-- 이 파일이 씀 (5): ui-core:components/base/buttons/ button-utility.tsx; ui-core:icons/ Alert.tsx, XClose.tsx; ui:context/LimitsProvider/ useLimitsStore.ts; ui:utils/ SettingsModalLinkUtils.ts
+- 이 파일이 씀 (6): ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Alert.tsx, XClose.tsx; ui:context/LimitsProvider/ useLimitsStore.ts; ui:utils/ SettingsModalLinkUtils.ts

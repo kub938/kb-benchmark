@@ -3,7 +3,7 @@
 이벤트와 알림 템플릿 REST API. EventResource 가 변경 이벤트를 조회하고 NotificationTemplateResource 가 템플릿의 목록·생성·수정과 미리보기 권한을 처리한다.
 
 ## EventResource.java
-- 이 파일이 씀 (6): service:/ Entity.java; service:jdbi3/ ChangeEventRepository.java; service:resources/ Collection.java; service:security/ Authorizer.java; service:util/ RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
+- 이 파일이 씀 (7): service:/ Entity.java; service:glossary/ GlossaryTermPropertyVisibility.java; service:jdbi3/ ChangeEventRepository.java; service:resources/ Collection.java; service:security/ Authorizer.java; service:util/ RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
 - 쓰는 스키마 (1): schema:type/ changeEvent.json
 
 ## NotificationTemplateMapper.java

@@ -7,7 +7,7 @@
 - 이 파일이 씀 (5): ui-core:components/base/buttons/ button.tsx; ui-core:components/base/dropdown/ dropdown.tsx; ui-core:icons/ ChevronDown.tsx, Plus.tsx; ui:components/common/QueryBuilder/QueryBuilderCanvas/ QueryBuilderCanvas.types.ts
 
 ## QueryBuilderCanvas.constants.ts
-- 이 파일을 씀 (3): ui:components/ContextCenter/PersonaAIContext/ContextRuleEditor/ RuleQueryBuilderField.component.tsx; ui:components/common/QueryBuilder/ QueryBuilder.tsx; ui:components/common/QueryBuilder/QueryBuilderCanvas/ QueryBuilderRuleRow.tsx
+- 이 파일을 씀 (4): ui:components/ContextCenter/PersonaAIContext/ContextRuleEditor/ RuleQueryBuilderField.component.tsx; ui:components/common/QueryBuilder/ QueryBuilder.tsx; ui:components/common/QueryBuilder/QueryBuilderCanvas/ QueryBuilderRuleRow.tsx; ui:components/discovery/explore/CustomPropertyQuickFilter/ CustomPropertyQuickFilter.tsx
 - 이 파일이 씀 (1): ui:components/common/QueryBuilder/QueryBuilderCanvas/ QueryBuilderCanvas.types.ts
 
 ## QueryBuilderCanvas.tsx
@@ -15,12 +15,12 @@
 - 이 파일이 씀 (7): ui-core:components/base/box/ box.tsx; ui:components/common/QueryBuilder/QueryBuilderCanvas/ QueryBuilderAddGroup.tsx, QueryBuilderCanvas.types.ts, QueryBuilderCanvas.utils.ts, QueryBuilderConjunctionHint.tsx, QueryBuilderGroupCard.tsx, QueryBuilderGroupConnector.tsx
 
 ## QueryBuilderCanvas.types.ts
-- 이 파일을 씀 (12): ui:components/common/QueryBuilder/ QueryBuilder.tsx, QueryBuilder.types.ts; ui:components/common/QueryBuilder/QueryBuilderCanvas/ QueryBuilderAddGroup.tsx, QueryBuilderCanvas.constants.ts, QueryBuilderCanvas.tsx, QueryBuilderCanvas.utils.ts, QueryBuilderConjunctionHint.tsx, QueryBuilderControl.tsx, QueryBuilderGroupCard.tsx, QueryBuilderGroupConnector.tsx, QueryBuilderGroupHeader.tsx, QueryBuilderRuleRow.tsx
+- 이 파일을 씀 (14): ui:components/common/QueryBuilder/ QueryBuilder.tsx, QueryBuilder.types.ts; ui:components/common/QueryBuilder/QueryBuilderCanvas/ QueryBuilderAddGroup.tsx, QueryBuilderCanvas.constants.ts, QueryBuilderCanvas.tsx, QueryBuilderCanvas.utils.ts, QueryBuilderConjunctionHint.tsx, QueryBuilderControl.tsx, QueryBuilderGroupCard.tsx, QueryBuilderGroupConnector.tsx, QueryBuilderGroupHeader.tsx, QueryBuilderRuleRow.tsx; ui:components/discovery/explore/CustomPropertyQuickFilter/ CustomPropertyQuickFilter.tsx, CustomPropertyQuickFilter.utils.ts
 - 이 파일이 씀 (1): ui:utils/queryBuilder/ types.ts
 
 ## QueryBuilderCanvas.utils.ts
-- 이 파일을 씀 (4): ui:components/common/QueryBuilder/QueryBuilderCanvas/ QueryBuilderCanvas.tsx, QueryBuilderGroupCard.tsx, QueryBuilderGroupHeader.tsx, QueryBuilderRuleRow.tsx
-- 이 파일이 씀 (2): ui:components/common/QueryBuilder/QueryBuilderCanvas/ QueryBuilderCanvas.types.ts; ui:utils/queryBuilder/ types.ts
+- 이 파일을 씀 (6): ui:components/common/QueryBuilder/QueryBuilderCanvas/ QueryBuilderCanvas.tsx, QueryBuilderGroupCard.tsx, QueryBuilderGroupHeader.tsx, QueryBuilderRuleRow.tsx; ui:components/discovery/explore/CustomPropertyQuickFilter/ CustomPropertyQuickFilter.tsx, CustomPropertyQuickFilter.utils.ts
+- 이 파일이 씀 (3): ui:components/common/QueryBuilder/QueryBuilderCanvas/ QueryBuilderCanvas.types.ts; ui:enums/ AdvancedSearch.enum.ts; ui:utils/queryBuilder/ types.ts
 
 ## QueryBuilderConjunctionHint.tsx
 - 이 파일을 씀 (2): ui:components/common/QueryBuilder/QueryBuilderCanvas/ QueryBuilderCanvas.tsx, QueryBuilderGroupHeader.tsx
@@ -44,7 +44,7 @@
 
 ## QueryBuilderRuleRow.tsx
 - 이 파일을 씀 (1): ui:components/common/QueryBuilder/QueryBuilderCanvas/ QueryBuilderGroupCard.tsx
-- 이 파일이 씀 (8): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx; ui-core:icons/ XClose.tsx; ui:components/common/QueryBuilder/QueryBuilderCanvas/ QueryBuilderCanvas.constants.ts, QueryBuilderCanvas.types.ts, QueryBuilderCanvas.utils.ts, QueryBuilderControl.tsx, QueryBuilderValueCell.tsx
+- 이 파일이 씀 (9): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx; ui-core:icons/ XClose.tsx; ui:components/common/QueryBuilder/QueryBuilderCanvas/ QueryBuilderCanvas.constants.ts, QueryBuilderCanvas.types.ts, QueryBuilderCanvas.utils.ts, QueryBuilderControl.tsx, QueryBuilderValueCell.tsx; ui:utils/queryBuilder/ types.ts
 
 ## QueryBuilderValueCell.tsx
 - 이 파일을 씀 (1): ui:components/common/QueryBuilder/QueryBuilderCanvas/ QueryBuilderRuleRow.tsx

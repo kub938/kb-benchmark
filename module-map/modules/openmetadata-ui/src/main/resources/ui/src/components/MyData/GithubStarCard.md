@@ -4,4 +4,4 @@
 
 ## GithubStarCard.component.tsx
 - 이 파일을 씀 (1): ui:components/NavBar/ PopupAlertClassBase.ts
-- 이 파일이 씀 (15): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx, close-button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/skeleton/ skeleton.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Star01.tsx; ui:constants/ constants.ts, docs.constants.ts; ui:hooks/ useApplicationStore.ts; ui:hooks/useCustomLocation/ useCustomLocation.ts; ui:rest/ commonAPI.ts; ui:utils/ RouterUtils.ts, WhatsNewModal.util.ts; ui:utils/Version/ Version.ts
+- 이 파일이 씀 (16): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx, close-button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/skeleton/ skeleton.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Star01.tsx, StartFilledGithub.tsx; ui:constants/ constants.ts, docs.constants.ts; ui:hooks/ useApplicationStore.ts; ui:hooks/useCustomLocation/ useCustomLocation.ts; ui:rest/ commonAPI.ts; ui:utils/ RouterUtils.ts, WhatsNewModal.util.ts; ui:utils/Version/ Version.ts

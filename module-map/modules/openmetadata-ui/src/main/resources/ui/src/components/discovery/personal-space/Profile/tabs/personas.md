@@ -17,7 +17,7 @@
 
 ## PersonaUsersTab.tsx
 - 이 파일을 씀 (1): ui:components/discovery/personal-space/Profile/tabs/personas/ PersonaDetail.tsx
-- 이 파일이 씀 (18): ui-core:/ index.ts; ui-core:components/application/confirm-popover/ confirm-popover.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx, button.tsx; ui-core:components/base/skeleton/ skeleton.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Trash01.tsx; ui:components/common/EmptyPlaceholder/ NoDataPlaceholder.tsx; ui:components/common/PopOverCard/ UserPopOverCard.tsx; ui:components/common/UserTeamSelectableList/ UserTeamSelectableList.component.tsx; ui:constants/ HelperTextUtil.ts; ui:enums/ search.enum.ts; ui:rest/ searchAPI.ts; ui:utils/ EntityNameUtils.ts, SearchPureUtils.ts, ToastUtils.ts, UsersPureUtils.ts
+- 이 파일이 씀 (19): ui-core:/ index.ts; ui-core:components/application/confirm-popover/ confirm-popover.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx, button.tsx; ui-core:components/base/skeleton/ skeleton.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Trash01.tsx; ui:components/common/EmptyPlaceholder/ NoDataPlaceholder.tsx; ui:components/common/PopOverCard/ UserPopOverCard.tsx; ui:components/common/UserTeamSelectableList/ UserTeamSelectableList.component.tsx; ui:constants/ HelperTextUtil.ts; ui:enums/ search.enum.ts; ui:rest/ searchAPI.ts; ui:utils/ EntityNameUtils.ts, SearchPureUtils.ts, ToastUtils.ts, UserRoleUtils.ts, UsersPureUtils.ts
 - 쓰는 스키마 (2): schema:entity/ type.json; schema:entity/teams/ user.json
 
 ## Personas.types.ts

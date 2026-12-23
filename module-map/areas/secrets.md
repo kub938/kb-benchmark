@@ -34,6 +34,7 @@ Fernet 암호화. Fernet 이 문자열 비밀값을 암호화하고 복호화하
 ## service:fernet/rotation
 Fernet 키 교체 도구. FernetKeyRotation 이 SQL 테이블과 Redis 의 저장된 토큰을 기본 키로 다시 암호화하고, FernetSweep 과 FernetTokens 가 토큰을 찾아 분류한다.
 - 파일 20개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(VersionsStore.java); 새 이름: bindableId
 - 이어진 모듈: service:fernet, service:cache, service:jdbi3/locator, service:security/session
 
 ## service:migration/utils/v208
@@ -49,17 +50,19 @@ Fernet 키 교체 도구. FernetKeyRotation 이 SQL 테이블과 Redis 의 저�
 ## service:migration/utils/v210
 2.1.0 마이그레이션. Conversation V2 전환, 작업 필드 경로 변환, 웹훅 비밀값 암호화, 알림 목적지 id 부여, 사용자 첫 접속 플래그, 사용자 정의 속성 참조와 서비스 FQN 복구 등을 처리한다.
 - 이 영역의 파일 3개 (폴더 전체 40개): AuthenticationSecretsEncryptionMigration.java, StoredWebhookSecrets.java, WebhookSecretsMigration.java
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ServiceLineagePipelineHopRepairMigration.java); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(DeltaLakeRetirementMigration.java, OntologyMigration.java, ServiceLineagePipelineHopRepairMigration.java); 새 이름: connectPipelineServiceClient, convertOnce, convert, hasRelationshipTypes, repairUnresolvedInverses, dropDuplicateNames, isSystemDefined, resolveUnresolvedInverses, resolveInverse, pointAtResolvedType, addInverse, copyDirectionalConstraints 외 18개; 없어진 이름: upsert, upsertSql
 - 이어진 모듈: service:jdbi3, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, service:fernet, service:migration/mysql/v210
 
 ## service:resources/events/subscription
 알림 구독(EventSubscription) REST 리소스. EventSubscriptionResource 가 알림 조회, 생성, 수정과 테스트 전송을 맡고 DestinationTestSecrets 가 테스트 목적지의 비밀값을 처리한다.
 - 이 영역의 파일 1개 (폴더 전체 3개): DestinationTestSecrets.java
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(EventSubscriptionResource.java); 새 이름: eventView, shownEvent, shownChangeEvents, shownFailures, shownDiagnostics
 - 이어진 모듈: service:alerting/channel, service:security/policyevaluator, service:, service:jdbi3
 
 ## service:resources/services/ingestionpipelines
 수집 파이프라인(IngestionPipeline) REST API. IngestionPipelineResource 가 생성, 조회, 배포, 실행을 맡고 IngestionPipelineSecrets, IngestionPipelineTriggers, ProgressSseManager 로 비밀값, 실행 권한, 진행률 SSE 를 처리한다.
 - 이 영역의 파일 1개 (폴더 전체 8개): IngestionPipelineSecrets.java
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(IngestionPipelineResource.java); 이름은 그대로
 - 이어진 모듈: service:, service:secrets, service:security, service:security/policyevaluator
 
 ## service:secrets
@@ -68,8 +71,8 @@ Fernet 키 교체 도구. FernetKeyRotation 이 SQL 테이블과 Redis 의 저�
 - 이어진 모듈: service:jdbi3, service:exception, schema:security/secrets, service:util
 
 ## service:secrets/converter
-서비스 연결 설정을 구체 클래스로 변환하는 ClassConverter 모음. ClassConverterFactory 가 서비스별 변환기(BigQuery, Mysql, Airflow, Tableau 등)를 골라 Object 필드를 실제 타입으로 바꾼다.
-- 파일 60개
+서비스 연결 설정의 비밀 값 처리용 변환기. ClassConverterFactory 가 서비스 종류별 ConnectionClassConverter(Mysql, BigQuery, Databricks 등)를 골라 구체 클래스로 바꾼다.
+- 파일 61개
 - 이어진 모듈: schema:entity/services/connections/database, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, schema:security/credentials, schema:entity/services/connections/database/common
 
 ## service:secrets/masker

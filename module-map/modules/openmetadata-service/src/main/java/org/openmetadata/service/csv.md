@@ -12,7 +12,7 @@ CSV 가져오기와 내보내기 비동기 작업. CsvAsyncJobManager 가 작업
 - 이 파일이 씀 (1): service:csv/ CsvAsyncJobLog.java
 
 ## CsvAsyncJobArgs.java
-- 이 파일을 씀 (7): service:csv/ CsvAsyncJobManager.java, CsvImportExportJobHandler.java; service:jdbi3/ TestCaseRepository.java; service:resources/audit/ AuditLogResource.java; service:resources/dqtests/ TestCaseResource.java; service:resources/lineage/ LineageResource.java; service:resources/search/ SearchResource.java
+- 이 파일을 씀 (8): service:csv/ CsvAsyncJobManager.java, CsvImportExportJobHandler.java; service:jdbi3/ LineageRepository.java, TestCaseRepository.java; service:resources/audit/ AuditLogResource.java; service:resources/dqtests/ TestCaseResource.java; service:resources/lineage/ LineageResource.java; service:resources/search/ SearchResource.java
 - 이 파일이 씀 (1): service:csv/ CsvAsyncJob.java
 - 쓰는 스키마 (1): schema:api/lineage/ lineageDirection.json
 
@@ -20,8 +20,8 @@ CSV 가져오기와 내보내기 비동기 작업. CsvAsyncJobManager 가 작업
 - 이 파일을 씀 (2): service:csv/ CsvAsyncJob.java, CsvAsyncJobManager.java
 
 ## CsvAsyncJobManager.java
-- 이 파일을 씀 (11): service:/ OpenMetadataApplication.java; service:csv/ CsvImportExportJobHandler.java; service:jdbi3/ ColumnRepository.java; service:jobs/ BackgroundJobCleanupScheduler.java; service:resources/ EntityResource.java; service:resources/audit/ AuditLogResource.java; service:resources/columns/ ColumnResource.java; service:resources/csv/ CsvAsyncJobResource.java; service:resources/dqtests/ TestCaseResource.java; service:resources/lineage/ LineageResource.java; service:resources/search/ SearchResource.java
-- 이 파일이 씀 (14): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:csv/ CsvAsyncJob.java, CsvAsyncJobArgs.java, CsvAsyncJobLog.java, CsvExportPayload.java, CsvExportSpool.java, CsvImportExportJobHandler.java, CsvJobCancelledException.java; service:jobs/ BackgroundJobLog.java, BackgroundJobTypes.java, JobDAO.java; service:security/ ImpersonationContext.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일을 씀 (12): service:/ OpenMetadataApplication.java; service:csv/ CsvImportExportJobHandler.java; service:jdbi3/ ColumnRepository.java; service:jobs/ BackgroundJobCleanupScheduler.java; service:ontology/ OntologyBulkJobManager.java; service:resources/ EntityResource.java; service:resources/audit/ AuditLogResource.java; service:resources/columns/ ColumnResource.java; service:resources/csv/ CsvAsyncJobResource.java; service:resources/dqtests/ TestCaseResource.java; service:resources/lineage/ LineageResource.java; service:resources/search/ SearchResource.java
+- 이 파일이 씀 (17): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:config/ BackgroundJobLimitsConfiguration.java; service:csv/ CsvAsyncJob.java, CsvAsyncJobArgs.java, CsvAsyncJobLog.java, CsvExportPayload.java, CsvExportSpool.java, CsvImportExportJobHandler.java, CsvJobCancelledException.java; service:jobs/ BackgroundJobLog.java, BackgroundJobTypes.java, JobDAO.java; service:security/ ImpersonationContext.java; service:util/ FullyQualifiedName.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ EntityInterfaceUtil.java, JsonUtils.java
 - 쓰는 스키마 (2): schema:jobs/ backgroundJob.json; schema:type/ csvImportResult.json
 
 ## CsvExportPayload.java

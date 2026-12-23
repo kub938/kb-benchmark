@@ -7,7 +7,7 @@ Data insights, KPIs, report data, web analytics.
 ## service:apps/bundles/insights
 Data Insights 앱. DataInsightsApp 이 데이터 자산 데이터 스트림을 만들고 인사이트를 계산하며, DataInsightsReportApp 이 KPI 와 자산 현황 리포트를 팀과 관리자에게 보낸다.
 - 파일 3개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DataInsightsApp.java); 새 이름: getOrCreateEntityStats, getOrCreateJobStats
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(DataInsightsApp.java, DataInsightsReportApp.java); 새 이름: getOrCreateEntityStats, getOrCreateJobStats, validateConfigForSave
 - 이어진 모듈: service:jdbi3, service:apps/bundles/insights/workflows/dataAssets, service:apps/scheduler, service:search
 
 ## service:apps/bundles/insights/processors
@@ -105,14 +105,14 @@ PaginatedWebAnalyticEventDataSource. 웹 분석 이벤트를 커서와 keyset �
 - 이어진 모듈: service:jdbi3, schema:analytics, schema:system, service:
 
 ## service:dataInsight
-Data Insight 차트용 검색 집계기. 미사용 자산, 일간 활성 사용자, 가장 많이 본 엔티티, 페이지 조회수 등을 시간 버킷으로 집계한다.
-- 파일 10개
+Data Insight 차트 집계. MostViewedEntitiesAggregator, DailyActiveUsersAggregator, UnusedAssetsAggregator 등이 조회수와 사용량을 집계하고 DataInsightReportAccess 가 읽기를 제한한다.
+- 파일 12개
 - 이어진 모듈: service:search/elasticsearch/dataInsightAggregators, service:search/opensearch/dataInsightAggregator, schema:dataInsight/type, schema:dataInsight
 
 ## service:jdbi3
-엔티티 저장소 계층. EntityRepository 와 엔티티별 Repository, CollectionDAO 와 DAO 인터페이스가 DB 조회와 저장을 맡고, 태그 적용과 컬럼, 활동 스트림, 리니지, 컨텍스트 메모리를 처리한다.
-- 이 영역의 파일 5개 (폴더 전체 211개): DataInsightChartRepository.java, DataInsightSystemChartRepository.java, KpiRepository.java, ReportDataRepository.java, WebAnalyticEventRepository.java
-- 이어진 모듈: service:util, schema:type, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, schema:dataInsight/custom
+JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Table, Glossary, Metric, ContextMemory 등), CollectionDAO, ListFilter 가 엔터티 저장과 조회를 맡는다.
+- 이 영역의 파일 5개 (폴더 전체 217개): DataInsightChartRepository.java, DataInsightSystemChartRepository.java, KpiRepository.java, ReportDataRepository.java, WebAnalyticEventRepository.java
+- 이어진 모듈: service:util, schema:type, service:search, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
 
 ## service:resources/analytics
 웹 분석 이벤트(WebAnalyticEventResource)와 리포트 데이터(ReportDataResource)를 저장하고 조회하는 REST API. 목록 조회, 생성, 이전 데이터 삭제를 제공한다.
@@ -123,6 +123,7 @@ Data Insight 차트용 검색 집계기. 미사용 자산, 일간 활성 사용�
 ## service:resources/datainsight
 데이터 인사이트 차트 REST API. DataInsightChartResource 가 차트 정의의 목록·생성·수정·삭제와 결과 조회를 처리하고 DataInsightChartMapper 가 변환한다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DataInsightChartResource.java); 이름은 그대로
 - 이어진 모듈: service:jdbi3, schema:dataInsight, service:, service:resources
 
 ## service:resources/datainsight/system
@@ -138,19 +139,24 @@ KPI REST API. KpiResource 가 KPI 의 목록·조회·생성·수정·삭제와 
 - 이어진 모듈: service:jdbi3, schema:dataInsight/kpi, service:, service:resources
 
 ## service:search
-검색 엔진 계층. SearchRepository 와 클라이언트 인터페이스, 컬럼 그리드 집계(ColumnAggregator), 쿼리 필터 파서(QueryFilterParser), 인덱스 재생성(DefaultRecreateHandler), 상속 필드 전파, 온톨로지 용어 검색을 다룬다.
-- 이 영역의 파일 2개 (폴더 전체 70개): DataInsightAggregatorClient.java, DataInsightMetricFilter.java
-- 이어진 모듈: schema:dataInsight/custom, service:search/elasticsearch/dataInsightAggregators, service:search/opensearch/dataInsightAggregator, service:search/elasticsearch
+검색 계층 공통 코드. SearchRepository, SearchGateway, ReadPolicyFactory 가 읽기 정책을 만들고, ColumnAggregator 와 QueryFilterParser, 인덱스 재생성과 매핑 버전 추적을 맡는다.
+- 이 영역의 파일 2개 (폴더 전체 78개): DataInsightAggregatorClient.java, DataInsightMetricFilter.java
+- 이어진 모듈: service:search/elasticsearch/dataInsightAggregators, service:search/opensearch/dataInsightAggregator, service:search/elasticsearch, service:search/opensearch
 
 ## service:search/elasticsearch
-Elasticsearch 구현체. ElasticSearchClient 와 검색, 인덱스, 엔티티, 집계 매니저, ESLineageGraphBuilder, 쿼리와 하이라이트 빌더, 벌크 싱크, 샤드 실패 감지 클라이언트로 구성된다.
-- 이 영역의 파일 1개 (폴더 전체 23개): ElasticSearchDataInsightAggregatorManager.java
-- 이어진 모듈: service:search/elasticsearch/dataInsightAggregators, schema:dataInsight/custom, service:jdbi3, common/src/main/java/org/openmetadata/common/utils
+Elasticsearch 구현. ElasticSearchClient 와 SearchManager, EntityManager, IndexManager, ColumnAggregator, ESLineageGraphBuilder 가 검색, 색인, 집계, 리니지 그래프를 처리한다.
+- 이 영역의 파일 1개 (폴더 전체 24개): ElasticSearchDataInsightAggregatorManager.java
+- 이어진 모듈: service:search/elasticsearch/dataInsightAggregators, service:search, schema:dataInsight/custom, service:dataInsight
 
 ## service:search/opensearch
-OpenSearch 구현체. OpenSearchClient, 검색·엔티티·색인 관리자, OSLineageGraphBuilder, RBAC 쿼리, 컬럼 집계, 색인 Sink와 프로세서로 Elasticsearch 쪽과 같은 기능을 제공한다.
-- 이 영역의 파일 1개 (폴더 전체 23개): OpenSearchDataInsightAggregatorManager.java
-- 이어진 모듈: service:search/opensearch/dataInsightAggregator, schema:dataInsight/custom, service:jdbi3, common/src/main/java/org/openmetadata/common/utils
+OpenSearch 구현. OpenSearchClient 와 SearchManager, EntityManager, IndexManager, ColumnAggregator, OSLineageGraphBuilder 가 검색, 색인, 집계, 리니지 그래프를 처리한다.
+- 이 영역의 파일 1개 (폴더 전체 24개): OpenSearchDataInsightAggregatorManager.java
+- 이어진 모듈: service:search/opensearch/dataInsightAggregator, service:search, schema:dataInsight/custom, service:dataInsight
+
+## service:search/security
+검색 결과의 접근 제어 필터. RBACConditionEvaluator 와 SearchPolicyPushdown 이 정책을 쿼리로 바꾸고, FieldVisibility 와 ContextMemorySearchVisibility 가 필드와 메모리를 숨긴다.
+- 이 영역의 파일 3개 (폴더 전체 11개): DataInsightCopyIndexes.java, DataInsightSnapshotFields.java, DataInsightSnapshotPolicy.java
+- 이어진 모듈: service:search, service:, service:security/listaccess
 
 ## service:util
 서버 공용 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, DescriptionSanitizer, AsyncService, EmailUtil 외에 엔티티 관계 정리, 파티션 관리, CSV 내보내기와 가져오기 메시지 모델이 있다.

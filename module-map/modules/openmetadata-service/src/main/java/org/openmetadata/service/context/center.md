@@ -1,6 +1,6 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/context/center
 
-Context Center 의 지식 조각 추출. 업로드 파일과 문서에서 텍스트를 뽑아 LLM 으로 ContextMemory 를 만들고, 중복 판별과 재조정, 출처 문서 보관, 공유 범위 변경 시 메모리 처리를 맡는다.
+Context Center 의 파일과 문서에서 지식 조각(ContextMemory)을 추출하는 서비스. ContextMemoryExtractor, ContextMemoryReconciler, 중복 탐지와 출처 공개 범위 처리를 맡는다.
 
 ## AiProvider.java
 - 이 파일을 씀 (7): service:context/center/ AiProviderHolder.java, LlmAiProvider.java, ContextFileProcessingService.java, MemoryGlossaryDerivationQueue.java, PageContextProcessingEngine.java, PageContextProcessingEngineHolder.java; service:resources/context/ ContextMemoryResource.java
@@ -15,6 +15,11 @@ Context Center 의 지식 조각 추출. 업로드 파일과 문서에서 텍스
 ## ArchivedWithSources.java
 - 이 파일을 씀 (3): service:context/center/ MemorySourceLifecycle.java; service:context/review/ MemoryConflictResolution.java; service:jdbi3/ ContextMemoryRepository.java
 - 이 파일이 씀 (2): service:jdbi3/ CollectionDAO.java, CoreRelationshipDAOs.java
+
+## ContextFilePassageService.java
+- 이 파일을 씀 (1): service:resources/drive/ ContextFileResource.java
+- 이 파일이 씀 (9): service:/ Entity.java; service:jdbi3/ ContextFileRepository.java; service:resources/drive/ ContextFileVisibility.java; service:search/ SearchRepository.java; service:search/vector/ VectorDocBuilder.java, VectorIndexService.java; service:search/vector/client/ EmbeddingUnavailableException.java; service:search/vector/utils/ TextChunkManager.java; service:security/ DefaultAuthorizer.java
+- 쓰는 스키마 (2): schema:api/data/ contextFilePassages.json; schema:entity/data/ contextFile.json
 
 ## ContextFileProcessingService.java
 - 이 파일을 씀 (2): service:context/center/ ContextMemoryExtractionJobHandler.java; service:resources/drive/ ContextFileResource.java

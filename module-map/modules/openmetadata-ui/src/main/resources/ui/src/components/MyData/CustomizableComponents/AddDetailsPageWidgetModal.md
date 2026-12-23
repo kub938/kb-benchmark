@@ -12,7 +12,7 @@
 
 ## AddDetailsPageWidgetModal.tsx
 - 이 파일을 씀 (1): ui:components/Customization/CustomizeTabWidget/ CustomizeTabWidget.tsx
-- 이 파일이 씀 (10): ui-core:components/application/modals/ modal.tsx; ui-core:components/application/tabs/ tabs.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Database01.tsx; ui:components/MyData/CustomizableComponents/AddDetailsPageWidgetModal/ AddCustomPropertiesWidgetTabContent.tsx, AddDetailsPageWidgetTabContent.tsx; ui:components/common/EmptyPlaceholder/ NoDataPlaceholder.tsx; ui:constants/ CustomizeWidgets.constants.ts; ui:enums/ CustomizeDetailPage.enum.ts; ui:interface/ customization.interface.ts
+- 이 파일이 씀 (10): ui-core:components/application/modals/ modal.tsx; ui-core:components/application/tabs/ tabs.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Database.tsx; ui:components/MyData/CustomizableComponents/AddDetailsPageWidgetModal/ AddCustomPropertiesWidgetTabContent.tsx, AddDetailsPageWidgetTabContent.tsx; ui:components/common/EmptyPlaceholder/ NoDataPlaceholder.tsx; ui:constants/ CustomizeWidgets.constants.ts; ui:enums/ CustomizeDetailPage.enum.ts; ui:interface/ customization.interface.ts
 
 ## AddDetailsPageWidgetTabContent.interface.ts
 - 이 파일을 씀 (1): ui:components/MyData/CustomizableComponents/AddDetailsPageWidgetModal/ AddDetailsPageWidgetTabContent.tsx

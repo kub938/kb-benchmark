@@ -9,7 +9,7 @@
 
 ## DataQualityTestRows.tsx
 - 이 파일을 씀 (1): ui:components/MyData/Widgets/DataQualityWidget/ DataQualityWidget.tsx
-- 이 파일이 씀 (13): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/foundations/ typography.tsx; ui-core:components/foundations/featured-icon/ featured-icon.tsx; ui-core:icons/ Database01.tsx; ui:components/MyData/Widgets/DataQualityWidget/ DataQualityTestRows.constants.ts, DataQualityTestRows.utils.ts; ui:enums/ TestSuite.enum.ts, entity.enum.ts; ui:utils/ FeedUtilsPure.ts, ObservabilityRouterClassBase.ts, RouterUtils.ts, dataQualityFilters.ts
+- 이 파일이 씀 (13): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/foundations/ typography.tsx; ui-core:components/foundations/featured-icon/ featured-icon.tsx; ui-core:icons/ Database.tsx; ui:components/MyData/Widgets/DataQualityWidget/ DataQualityTestRows.constants.ts, DataQualityTestRows.utils.ts; ui:enums/ TestSuite.enum.ts, entity.enum.ts; ui:utils/ FeedUtilsPure.ts, ObservabilityRouterClassBase.ts, RouterUtils.ts, dataQualityFilters.ts
 - 쓰는 스키마 (1): schema:tests/ testCase.json
 
 ## DataQualityTestRows.utils.ts

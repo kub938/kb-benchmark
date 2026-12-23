@@ -8,7 +8,7 @@
 
 ## AppModeSwitcher.tsx
 - 이 파일을 씀 (2): ui:components/MyData/LeftSidebar/ LeftSidebar.component.tsx; ui:components/platform/ai-shell/Sidebar/ UserProfileCard.tsx
-- 이 파일이 씀 (15): ui-core:components/application/hover-card/ hover-card.tsx; ui-core:components/application/popover/ popover.tsx; ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Check.tsx, ChevronRight.tsx, ChevronUp.tsx; ui:components/AppModeSwitcher/ AppModeSwitcher.constants.ts, AppModeSwitcher.types.ts, ClassicDeprecationNotice.tsx; ui:constants/ appMode.constants.ts; ui:hooks/ useAppMode.ts; ui:hooks/currentUserStore/ useCurrentUserStore.ts
+- 이 파일이 씀 (17): ui-core:components/application/hover-card/ hover-card.tsx; ui-core:components/application/popover/ popover.tsx; ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ AppModeAi.tsx, AppModeClassic.tsx, Check.tsx, ChevronRight.tsx, ChevronUp.tsx; ui:components/AppModeSwitcher/ AppModeSwitcher.constants.ts, AppModeSwitcher.types.ts, ClassicDeprecationNotice.tsx; ui:constants/ appMode.constants.ts; ui:hooks/ useAppMode.ts; ui:hooks/currentUserStore/ useCurrentUserStore.ts
 
 ## AppModeSwitcher.types.ts
 - 이 파일을 씀 (2): ui:components/AppModeSwitcher/ AppModeSwitcher.constants.ts, AppModeSwitcher.tsx

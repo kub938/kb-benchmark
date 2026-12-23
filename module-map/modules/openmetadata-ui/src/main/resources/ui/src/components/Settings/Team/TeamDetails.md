@@ -27,7 +27,7 @@
 
 ## TeamHierarchy.tsx
 - 이 파일을 씀 (1): ui:components/Settings/Team/TeamDetails/ TeamDetailsV1.tsx
-- 이 파일이 씀 (19): ui-core:components/application/modals/ simple-modal.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/skeleton/ skeleton.tsx; ui-core:components/base/toggle/ toggle.tsx; ui-core:components/foundations/ typography.tsx; ui:components/Settings/Team/TeamDetails/ team.interface.ts; ui:components/Settings/Team/TeamDetails/TeamsHeaderSection/ TeamHierarchyNameCell.tsx; ui:components/common/EmptyPlaceholder/ NoSearchResultsPlaceholder.tsx; ui:components/common/Table/ Table.interface.ts, TableV2.tsx; ui:enums/ entity.enum.ts; ui:rest/ teamsAPI.ts; ui:utils/ EntityNameUtils.ts, TableColumn.util.tsx, TableUtils.tsx, TeamUtils.ts, ToastUtils.ts; ui:utils/i18next/ LocalUtil.tsx
+- 이 파일이 씀 (20): ui-core:components/application/modals/ simple-modal.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/skeleton/ skeleton.tsx; ui-core:components/base/toggle/ toggle.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Reorder.tsx; ui:components/Settings/Team/TeamDetails/ team.interface.ts; ui:components/Settings/Team/TeamDetails/TeamsHeaderSection/ TeamHierarchyNameCell.tsx; ui:components/common/EmptyPlaceholder/ NoSearchResultsPlaceholder.tsx; ui:components/common/Table/ Table.interface.ts, TableV2.tsx; ui:enums/ entity.enum.ts; ui:rest/ teamsAPI.ts; ui:utils/ EntityNameUtils.ts, TableColumn.util.tsx, TableUtils.tsx, TeamUtils.ts, ToastUtils.ts; ui:utils/i18next/ LocalUtil.tsx
 - 쓰는 스키마 (2): schema:entity/teams/ team.json; schema:type/ include.json
 
 ## team.interface.ts

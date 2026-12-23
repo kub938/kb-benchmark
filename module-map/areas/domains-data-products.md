@@ -33,11 +33,12 @@
 데이터 프로덕트 상세 화면. DataProductsDetailsPage 가 탭(DataProductTabs)별로 개요, 입출력 포트 등 데이터 프로덕트 정보를 보여준다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DataProductsDetailsPage.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui-core:icons, ui:hooks, ui:constants
+- 이어진 모듈: ui:utils, ui-core:icons, ui:hooks, ui:enums
 
 ## ui:components/DataProducts/DataProductsPage
 데이터 프로덕트 목록 페이지. DataProductsPage 컴포넌트가 데이터 프로덕트를 조회해 목록으로 보여준다.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DataProductsPage.component.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:hooks, ui:components/common/EmptyPlaceholder, ui:enums
 
 ## ui:components/DataProducts/DataProductsSelectList
@@ -53,12 +54,14 @@
 ## ui:components/DataProducts/InputOutputPortsTab/PortsLineageView
 데이터 프로덕트 입출력 포트의 리니지 그래프 보기 PortsLineageView. DataProductNode 와 PortNode 로 데이터 프로덕트와 포트를 노드로 그린다.
 - 파일 4개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DataProductNode.component.tsx); 이름은 그대로
 - 이어진 모듈: ui-core:icons, ui:components/Entity/EntityLineage, ui:components/SearchedData, ui:utils
 
 ## ui:components/DataProducts/InputOutputPortsTab/PortsListView
 데이터 프로덕트 입출력 포트의 목록 보기 PortsListView. 포트를 목록으로 보여 주고 ref 로 외부에서 제어한다.
 - 파일 2개
-- 이어진 모듈: ui:utils, ui:components/DataProducts/InputOutputPortsTab, ui:components/common/NextPrevious, schema:type
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(PortsListView.component.tsx); 이름은 그대로
+- 이어진 모듈: ui:utils, schema:type, ui:components/DataProducts/InputOutputPortsTab, ui:components/common/NextPrevious
 
 ## ui:components/DataProducts/ODPSImportModal
 ODPS(Open Data Product Specification) 가져오기 모달 ODPSImportModal. ODPS 파일로 데이터 프로덕트를 가져오는 화면이다.
@@ -73,6 +76,7 @@ ODPS(Open Data Product Specification) 가져오기 모달 ODPSImportModal. ODPS 
 ## ui:components/Domain/AddDomainForm
 도메인을 새로 만드는 폼. AddDomainForm 이 DOMAIN_FORM_DEFAULTS 와 transformDomainFormData 로 값을 만들고 확장 속성 입력 필드를 렌더링한다.
 - 파일 4개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AddDomainFormExtensionFields.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui-core:components/application/form-field, ui:constants, ui:enums
 
 ## ui:components/Domain/DomainDetailPage
@@ -83,7 +87,8 @@ ODPS(Open Data Product Specification) 가져오기 모달 ODPSImportModal. ODPS 
 ## ui:components/Domain/DomainDetails
 도메인 상세 화면 본체. DomainDetails 가 DomainDetailsProps 로 헤더, 탭, 소유자와 편집 동작을 구성한다.
 - 파일 2개
-- 이어진 모듈: ui:utils, ui-core:icons, ui:constants, ui:enums
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DomainDetails.component.tsx); 이름은 그대로
+- 이어진 모듈: ui:utils, ui-core:icons, ui:enums, ui:hooks
 
 ## ui:components/Domain/DomainExpertsWidget
 도메인의 전문가(Experts)를 보여주고 수정하는 위젯. DomainExpertWidget 컴포넌트가 담당한다.

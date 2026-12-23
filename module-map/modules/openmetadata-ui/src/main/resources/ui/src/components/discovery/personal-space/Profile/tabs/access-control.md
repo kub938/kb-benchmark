@@ -1,6 +1,6 @@
 # openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/access-control
 
-프로필 설정의 접근 제어 탭. 역할과 정책 목록·상세, 규칙 폼과 표, 감사 로그와 필터, 권한 디버거, 사용자 권한 화면(AccessControlPanel)을 담당한다.
+프로필의 접근 제어 탭. 역할·정책·규칙 목록과 폼, 감사 로그, 디버거, 사용자 권한, PolicyEnforcementSection 을 담당한다.
 
 ## AccessControl.constants.ts
 - 이 파일을 씀 (9): ui:components/discovery/personal-space/Profile/tabs/access-control/ AccessControlAddPolicyForm.tsx, AccessControlAuditLogFilters.tsx, AccessControlAuditLogsPanel.tsx, AccessControlDebuggerPanel.tsx, AccessControlRuleForm.tsx, AccessControlRuleFormPage.tsx; ui:pages/PoliciesPage/AddPolicyPage/ AddPolicyPage.tsx; ui:pages/PoliciesPage/PoliciesDetailPage/ AddRulePage.tsx, EditRulePage.tsx
@@ -42,7 +42,7 @@
 
 ## AccessControlLanding.tsx
 - 이 파일을 씀 (1): ui:components/discovery/personal-space/Profile/tabs/access-control/ AccessControlPanel.tsx
-- 이 파일이 씀 (11): ui-core:components/base/box/ box.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ AuditLogs.tsx, PermissionDebugger.tsx, Policy.tsx, Role.tsx; ui:components/discovery/personal-space/Profile/tabs/access-control/ AccessControl.types.ts, AccessControl.utils.ts; ui:constants/ LandingIcon.constants.ts; ui:hooks/ authHooks.ts
+- 이 파일이 씀 (12): ui-core:components/base/box/ box.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ AuditLogs.tsx, PermissionDebugger.tsx, Policy.tsx, Role.tsx; ui:components/discovery/personal-space/Profile/tabs/access-control/ AccessControl.types.ts, AccessControl.utils.ts, PolicyEnforcementSection.tsx; ui:constants/ LandingIcon.constants.ts; ui:hooks/ authHooks.ts
 
 ## AccessControlPanel.tsx
 - 이 파일을 씀 (1): ui:components/discovery/personal-space/Profile/ profileNavConfig.tsx
@@ -87,3 +87,12 @@
 ## AccessControlUserPermissions.tsx
 - 이 파일을 씀 (1): ui:components/discovery/personal-space/Profile/tabs/access-control/ AccessControlDebuggerPanel.tsx
 - 이 파일이 씀 (10): ui-core:components/application/accordion/ accordion.tsx; ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/foundations/ typography.tsx; ui:components/common/Loader/ Loader.tsx; ui:components/discovery/personal-space/Profile/tabs/access-control/ AccessControl.utils.ts; ui:rest/ permissionAPI.ts; ui:utils/ EntityNameUtils.ts, ToastUtils.ts
+
+## PolicyEnforcement.constants.ts
+- 이 파일을 씀 (1): ui:components/discovery/personal-space/Profile/tabs/access-control/ PolicyEnforcementSection.tsx
+- 이 파일이 씀 (4): ui-core:icons/ Brackets.tsx, Ontology.tsx, Search.tsx; ui:rest/ rbacPreferencesAPI.ts
+
+## PolicyEnforcementSection.tsx
+- 이 파일을 씀 (2): ui:components/discovery/personal-space/Profile/tabs/access-control/ AccessControlLanding.tsx; ui:pages/GlobalSettingPage/GlobalSettingCategory/ GlobalSettingCategoryPage.tsx
+- 이 파일이 씀 (9): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/toggle/ toggle.tsx; ui-core:components/foundations/ typography.tsx; ui:components/discovery/personal-space/Profile/tabs/access-control/ PolicyEnforcement.constants.ts; ui:constants/ LandingIcon.constants.ts; ui:rest/ rbacPreferencesAPI.ts; ui:utils/ ToastUtils.ts
+- 쓰는 스키마 (1): schema:configuration/ rbacPreferences.json

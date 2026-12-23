@@ -56,7 +56,7 @@ Elasticsearch 집계 변환기 모음. ElasticAggregationsBuilder 가 terms, avg
 
 ## ElasticTopHitsAggregations.java
 - 이 파일을 씀 (1): service:search/elasticsearch/aggregations/ ElasticAggregationsBuilder.java
-- 이 파일이 씀 (3): service:search/ SearchAggregationNode.java, SearchSourceBuilderFactory.java; service:search/elasticsearch/aggregations/ ElasticAggregations.java
+- 이 파일이 씀 (4): service:search/ SearchAggregationNode.java, SearchSourceBuilderFactory.java; service:search/elasticsearch/aggregations/ ElasticAggregations.java; service:search/security/ FieldVisibility.java
 
 ## ElasticValueCountAggregations.java
 - 이 파일을 씀 (1): service:search/elasticsearch/aggregations/ ElasticAggregationsBuilder.java

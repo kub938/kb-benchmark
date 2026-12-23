@@ -7,23 +7,25 @@
 ## ui:components/Explore
 Explore 페이지의 고급 검색 모달, 빠른 필터(ExploreQuickFilters), 정렬 드롭다운(SortingDropDown)과 ExploreProps 등 탐색 화면 타입을 둔다.
 - 파일 5개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(ExplorePage.interface.ts, ExploreQuickFilters.interface.ts, ExploreQuickFilters.tsx, SortingDropDown.tsx); 새 이름: ExploreTabItem
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(ExplorePage.interface.ts, ExploreQuickFilters.interface.ts, ExploreQuickFilters.tsx, SortingDropDown.tsx); 새 이름: ExploreTabItem, PostAggregation
 - 이어진 모듈: schema:entity/data, ui:utils, schema:entity/services, ui:enums
 
 ## ui:components/Explore/AdvanceSearchProvider
 탐색(Explore) 화면의 고급 검색 컨텍스트. AdvanceSearchProvider 컴포넌트와 useAdvanceSearch 훅이 고급 검색 조건과 커스텀 속성 enum 설정을 제공한다.
 - 파일 3개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AdvanceSearchProvider.component.tsx, AdvanceSearchProvider.interface.ts); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:components/WorkflowDefinitions/WorkflowBuilder/forms, ui:components/Explore, ui:utils/queryBuilder
 
 ## ui:components/Explore/AppliedFilterText
 탐색 화면에서 적용된 검색 필터를 텍스트로 표시하는 AppliedFilterText 컴포넌트.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AppliedFilterText.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:icons, ui-core:components/base/box, ui-core:components/base/buttons, ui-core:components/foundations
+- 이어진 모듈: ui-core:icons, ui-core:components/base/box, ui-core:components/base/buttons, ui-core:components/base/card
 
 ## ui:components/Explore/EntitySummaryPanel
 Explore 페이지에서 엔티티를 선택하면 열리는 요약 패널. EntitySummaryPanel 이 검색 결과 원본(SearchSourceDetails)으로 엔티티별 요약을 그린다.
 - 파일 3개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(EntitySummaryPanel.component.tsx, EntitySummaryPanel.interface.ts); 이름은 그대로
 - 이어진 모듈: ui:rest, ui:utils, schema:entity, schema:settings
 
 ## ui:components/Explore/EntitySummaryPanel/APIEndpointSummary
@@ -47,6 +49,7 @@ Explore 페이지에서 엔티티를 선택하면 열리는 요약 패널. Entit
 ## ui:components/Explore/EntitySummaryPanel/CustomPropertiesSection
 엔티티 요약 패널의 커스텀 속성 섹션. CustomPropertiesSection 이 엔티티 타입의 커스텀 속성 정의와 값을 보여 준다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(CustomPropertiesSection.tsx); 이름은 그대로
 - 이어진 모듈: schema:entity, ui:components/common/EmptyPlaceholder, ui-core:components/base/box, ui-core:components/base/input
 
 ## ui:components/Explore/EntitySummaryPanel/DataProductSummary
@@ -76,6 +79,7 @@ Explore 페이지에서 엔티티를 선택하면 열리는 요약 패널. Entit
 ## ui:components/Explore/EntitySummaryPanel/LineageTab
 엔티티 요약 패널의 리니지 탭. LineageTabContent 가 업스트림과 다운스트림 연결 자산을 목록으로 보여 준다.
 - 파일 3개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(LineageTabContent.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui-core:icons, schema:entity, ui-core:components/application/owner
 
 ## ui:components/Explore/EntitySummaryPanel/SummaryList
@@ -99,7 +103,7 @@ SummaryList 의 개별 항목을 그리는 SummaryListItems 컴포넌트. 이름
 ## ui:components/Explore/ExploreQueryFilterChips
 탐색 화면에서 적용된 쿼리 필터를 칩으로 보여주고 제거할 수 있게 하는 ExploreQueryFilterChips 컴포넌트.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ExploreQueryFilterChips.component.tsx); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(ExploreQueryFilterChips.component.tsx, ExploreQueryFilterChips.interface.ts); 이름은 그대로
 - 이어진 모듈: ui:utils, ui-core:components/base/badges, ui-core:components/base/box, ui-core:components/base/buttons
 
 ## ui:components/Explore/ExploreSortDropdown
@@ -129,7 +133,7 @@ Explore 페이지의 정렬 드롭다운. ExploreSortDropdown 이 검색 결과�
 상단의 전역 검색창 GlobalSearchBar. 입력어로 엔티티를 검색해 추천 목록을 보이고 탐색 화면으로 이동시킨다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(GlobalSearchBar.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui-core:icons, ui:components/AppBar, ui:hooks
+- 이어진 모듈: ui-core:icons, ui:utils, ui:components/AppBar, ui:hooks
 
 ## ui:components/SearchDropdown
 검색 드롭다운 컴포넌트의 SearchDropdownProps 타입을 정의한다.
@@ -196,16 +200,21 @@ AI 사이드바의 데이터 탐색 진입점인 Explore 앱 모듈. exploreModu
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(explore.module.tsx); 이름은 그대로
 - 이어진 모듈: ui-core:icons, ui:components/platform/ai-shell, ui:constants, ui:utils
 
+## ui:components/discovery/explore/CustomPropertyQuickFilter
+탐색 화면의 커스텀 속성 빠른 필터 CustomPropertyQuickFilter. countFilterConditions, getCustomPropertyFilterText 로 조건 수와 표시 문구를 만든다.
+- 파일 2개
+- 이어진 모듈: ui:components/common/QueryBuilder/QueryBuilderCanvas, ui-core:components/application/filter-select, ui:components/ExploreV1, ui:enums
+
 ## ui:components/discovery/explore/ExploreHeader
 Explore 화면 상단의 검색과 빠른 필터. ExploreSearchInput, ExploreQuickFilters(QUICK_FILTERS, buildQuickFilterQuery), 검색 결과 카드 ExploreSearchCard 를 둔다.
 - 파일 8개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(ExploreSearchCard.tsx, ExploreSearchInput.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:components/base/box, ui:utils, ui:enums, ui-core:icons
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(ExploreSearchCard.tsx, ExploreSearchCardInfo.tsx, ExploreSearchInput.tsx, ExploreSearchInput.utils.ts); 새 이름: isSearchFocusShortcut
+- 이어진 모듈: ui-core:icons, ui-core:components/base/box, ui:utils, ui:enums
 
 ## ui:components/platform/ai-shell/GlobalSearch
-AI 모드 전역 검색. GlobalSearchModal 이 입력, 탭·필터 바, 결과 목록과 행, 자산 요약 패널, 최근 항목, 키보드 이동을 제공하고 useGlobalSearchResults 가 검색을 실행한다.
-- 파일 20개
-- 이어진 모듈: ui:utils, ui-core:icons, ui:enums, ui-core:components/base/buttons
+AI 모드 전역 검색 GlobalSearchModal. 입력, 탭·필터 바, 결과 목록, 자산 요약 패널과 useGlobalSearchResults, 최근 항목 훅을 둔다.
+- 파일 22개
+- 이어진 모듈: ui-core:icons, ui:utils, ui:enums, ui-core:components/base/box
 
 ## ui:context/GlobalSearchProvider/GlobalSearchSuggestions
 전역 검색 추천 결과의 엔티티별 소스 타입(TableSource, DashboardSource, GlossarySource 등)을 정의한다.
@@ -213,14 +222,14 @@ AI 모드 전역 검색. GlobalSearchModal 이 입력, 탭·필터 바, 결과 �
 - 이어진 모듈: ui:utils, ui:components/AppBar, ui:interface
 
 ## ui:hooks/discovery/context-center
-컨텍스트 센터 메모리 훅. 메모리 동작 권한, 충돌 검토 목록, 문서 메모리 추출 상태(useMemoryExtraction), 상태 사유 해석을 제공한다.
-- 파일 4개
-- 이어진 모듈: ui:utils, ui:components/ContextCenter/MemoriesView, ui:constants, ui:rest
+Context Center 훅. useFolderTreeFilter, useMemoryActionPermissions, useMemoryConflictReviews, useMemoryExtraction, useMemoryStatusReason.
+- 파일 5개
+- 이어진 모듈: ui:utils, ui:constants, ui:rest, ui:components/ContextCenter/DocumentsView
 
 ## ui:hooks/discovery/knowledge-graph
 지식 그래프 캔버스를 G6 로 그리는 훅. useKnowledgeGraphCanvas, 데이터·컬럼·온톨로지 조회 훅, 선택·확대·링 상태와 KnowledgeGraphNode 를 둔다.
 - 파일 12개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 5개 바뀜(useCanvasResize.ts, useKnowledgeGraphCanvas.ts, useKnowledgeGraphData.ts, useKnowledgeGraphExplorer.ts, useKnowledgeGraphOntology.ts); 없어진 이름: useKnowledgeGraphConceptDetails
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 6개 바뀜(KnowledgeGraphCanvas.utils.ts, useCanvasResize.ts, useKnowledgeGraphCanvas.ts, useKnowledgeGraphData.ts, useKnowledgeGraphExplorer.ts, useKnowledgeGraphOntology.ts); 새 이름: focusNodeCard; 없어진 이름: useKnowledgeGraphConceptDetails
 - 이어진 모듈: ui:utils/discovery/knowledge-graph, ui:interface/discovery, ui:components/discovery/knowledge-graph, ui:rest
 
 ## ui:hooks/discovery/personal-space
@@ -235,7 +244,6 @@ AI 모드 전역 검색. GlobalSearchModal 이 입력, 탭·필터 바, 결과 �
 - 이어진 모듈: ui:utils, ui:enums, ui:hooks, ui:components/AppRouter
 
 ## ui:pages/SearchSettingsPage
-검색 설정 화면 SearchSettingsPage. 엔티티별 검색 필드와 가중치 설정을 불러와 수정하고 저장하며 상태 타입은 searchSettings.interface 에 있다.
-- 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(SearchSettingsPage.tsx, searchSettings.interface.ts); 이름은 그대로
+검색 설정 페이지 SearchSettingsPage. 엔티티별 검색 설정 상태와 카테고리 설정을 편집한다.
+- 파일 3개
 - 이어진 모듈: ui:utils, ui:constants, schema:configuration, ui:components/common/TitleBreadcrumb

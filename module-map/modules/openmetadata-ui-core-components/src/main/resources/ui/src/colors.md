@@ -6,7 +6,7 @@
 - 이 파일을 씀 (3): ui-core:colors/ index.ts; ui-core:components/application/form-field/fields/ color-picker-field.tsx, icon-picker-field.tsx
 
 ## defaultColors.ts
-- 이 파일을 씀 (3): ui-core:colors/ index.ts; ui:components/MyData/Widgets/Common/TopicWidget/ Sparkline.tsx, TestStatusBar.tsx
+- 이 파일을 씀 (4): ui-core:colors/ index.ts; ui-core:components/base/sparkline/ sparkline.tsx; ui:components/MyData/Widgets/Common/TopicWidget/ Sparkline.tsx, TestStatusBar.tsx
 - 이 파일이 씀 (1): ui-core:/ types.ts
 
 ## entityPalette.ts

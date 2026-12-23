@@ -19,7 +19,7 @@
 - 쓰는 스키마 (4): schema:entity/policies/accessControl/ resourceDescriptor.json; schema:tests/ basic.json, testCase.json; schema:type/ include.json
 
 ## TestCaseMapper.java
-- 이 파일을 씀 (3): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ CreateTestCaseTool.java; service:datacontract/odcs/ ODCSTestCaseMaterializer.java; service:resources/dqtests/ TestCaseResource.java
+- 이 파일을 씀 (4): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ CreateTestCaseTool.java; service:datacontract/odcs/ ODCSTestCaseMaterializer.java; service:resources/dqtests/ TestCaseResource.java; service:tasks/ TestCaseSuggestion.java
 - 이 파일이 씀 (4): service:/ Entity.java; service:mapper/ EntityMapper.java; service:resources/feeds/ MessageParser.java; service:util/ EntityUtil.java
 - 쓰는 스키마 (2): schema:api/tests/ createTestCase.json; schema:tests/ testCase.json
 
@@ -37,7 +37,7 @@
 ## TestCaseResource.java
 - 설명: 테스트 케이스 REST API. /search/list 의 listFromSearch 가 q 와 필터를 받아 buildSearchListFilter 로 SearchListFilter 를 만들고 executeTestCaseSearch 로 listInternalFromSearch 를 부른다. q 는 검증 없이 그대로 전달된다. (⚠ 이 설명을 쓴 뒤 코드가 바뀜)
 - 이 파일을 씀 (1): service:jdbi3/ TestCaseRepository.java
-- 이 파일이 씀 (34): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:csv/ CsvAsyncJob.java, CsvAsyncJobArgs.java, CsvAsyncJobManager.java; service:jdbi3/ EntityRepository.java, ListFilter.java, TestCaseRepository.java, Filter.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/dqtests/ TestCaseMapper.java, TestCaseResultMapper.java, TestCaseWriteAuthRequests.java; service:resources/feeds/ MessageParser.java; service:search/ SearchListFilter.java, SearchSortFilter.java; service:security/ AuthRequest.java, AuthorizationLogic.java, Authorizer.java, ViewPermissionFilter.java; service:security/mask/ PIIMasker.java; service:security/policyevaluator/ CreateResourceContext.java, OperationContext.java, ResourceContext.java, ResourceContextInterface.java, TestCaseResourceContext.java; service:util/ CSVExportResponse.java, EntityUtil.java, RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java, ResultList.java
+- 이 파일이 씀 (37): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:csv/ CsvAsyncJob.java, CsvAsyncJobArgs.java, CsvAsyncJobManager.java; service:jdbi3/ EntityRepository.java, ListFilter.java, TestCaseRepository.java, Filter.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/dqtests/ TestCaseMapper.java, TestCaseResultMapper.java, TestCaseWriteAuthRequests.java; service:resources/feeds/ MessageParser.java; service:search/ SearchListFilter.java, SearchSortFilter.java; service:security/ AuthRequest.java, AuthorizationLogic.java, Authorizer.java, ImpersonationContext.java, ViewPermissionFilter.java; service:security/mask/ PIIMasker.java; service:security/policyevaluator/ CreateResourceContext.java, OperationContext.java, ResourceContext.java, ResourceContextInterface.java, TestCaseResourceContext.java; service:util/ CSVExportResponse.java, EntityETag.java, EntityUtil.java, JsonPatchUtils.java, RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java, ResultList.java
 - 쓰는 스키마 (18): schema:api/data/ restoreEntity.json; schema:api/tests/ bundleSuiteBulkAddRequest.json, bundleSuiteBulkAddRequestBulkAll.json, bundleSuiteBulkAddRequestBulkByIds.json, bundleSuiteBulkRemoveRequest.json, createLogicalTestCases.json, createTestCase.json; schema:entity/data/ table.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:entity/teams/ user.json; schema:tests/ basic.json, testCase.json, testSuite.json; schema:type/ bulkCreateResult.json, changeEventType.json, csvImportResult.json, entityHistory.json, include.json
 - API (2): ui:rest/ importExportAPI.ts, testAPI.ts
 
@@ -53,8 +53,8 @@
 
 ## TestCaseWriteAuthRequests.java
 - 이 파일을 씀 (3): service:jdbi3/ TestCaseRepository.java; service:resources/data/ ODCSTestCaseWriteGuard.java; service:resources/dqtests/ TestCaseResource.java
-- 이 파일이 씀 (7): service:/ Entity.java; service:resources/feeds/ MessageParser.java; service:security/ AuthRequest.java; service:security/policyevaluator/ CreateResourceContext.java, OperationContext.java, ResourceContextInterface.java, TestCaseResourceContext.java
-- 쓰는 스키마 (2): schema:entity/policies/accessControl/ resourceDescriptor.json; schema:tests/ testCase.json
+- 이 파일이 씀 (16): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ EntityRepository.java, TestCaseRepository.java; service:resources/feeds/ MessageParser.java; service:resources/tags/ TagLabelUtil.java; service:security/ AuthRequest.java; service:security/policyevaluator/ CreateResourceContext.java, OperationContext.java, ResourceContext.java, ResourceContextInterface.java, TestCaseResourceContext.java; service:util/ EntityUtil.java, JsonPatchUtils.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 쓰는 스키마 (5): schema:entity/policies/accessControl/ resourceDescriptor.json; schema:tests/ testCase.json; schema:type/ entityReference.json, include.json, tagLabel.json
 
 ## TestDefinitionMapper.java
 - 이 파일을 씀 (1): service:resources/dqtests/ TestDefinitionResource.java

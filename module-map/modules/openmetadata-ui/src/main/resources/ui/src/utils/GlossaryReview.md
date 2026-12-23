@@ -8,6 +8,6 @@
 - 쓰는 스키마 (2): schema:entity/context/ memoryDerivation.json; schema:entity/data/ glossaryTerm.json
 
 ## GlossaryReview.utils.ts
-- 이 파일을 씀 (5): ui:components/Glossary/GlossaryHeader/ GlossaryHeader.component.tsx; ui:components/Glossary/GlossaryTermTab/ GlossaryTermTab.component.tsx; ui:components/governance/glossary/GlossaryReview/ ProposalCard.tsx, ProposalStatusBadge.tsx; ui:hooks/governance/glossary/ useGlossaryProposals.ts
-- 이 파일이 씀 (4): ui:constants/ constants.ts; ui:rest/ tasksAPI.ts; ui:utils/ GlossaryPureUtils.ts; ui:utils/GlossaryReview/ GlossaryReview.types.ts
+- 이 파일을 씀 (6): ui:components/Glossary/GlossaryTermTab/ GlossaryTermTab.component.tsx; ui:components/governance/glossary/GlossaryReview/ GlossaryTermAiDraftNotice.tsx, ProposalCard.tsx, ProposalEvidence.tsx, ProposalStatusBadge.tsx; ui:hooks/governance/glossary/ useGlossaryProposals.ts
+- 이 파일이 씀 (5): ui:constants/ constants.ts; ui:enums/ entity.enum.ts; ui:rest/ tasksAPI.ts; ui:utils/ GlossaryPureUtils.ts; ui:utils/GlossaryReview/ GlossaryReview.types.ts
 - 쓰는 스키마 (4): schema:entity/context/ memoryDerivation.json; schema:entity/data/ glossaryTerm.json; schema:entity/teams/ user.json; schema:type/ entityReference.json

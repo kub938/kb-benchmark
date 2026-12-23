@@ -7,7 +7,7 @@
 ## ui:components/WorkflowDefinitions/WorkflowBuilder
 워크플로 정의 빌더 캔버스. WorkflowCanvas, CustomNodes(시작·종료·자동·사용자 태스크 노드), 노드 설정 사이드바, 연결 조건 모달, 실행 이력, 헤더와 컨트롤을 구성한다.
 - 파일 13개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(WorkflowHeader.tsx); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(NodeConfigSidebar.tsx, WorkflowHeader.tsx); 이름은 그대로
 - 이어진 모듈: ui-core:icons, ui:utils, ui-core:components/foundations, ui:interface
 
 ## ui:components/WorkflowDefinitions/WorkflowBuilder/common
@@ -19,6 +19,7 @@
 ## ui:components/WorkflowDefinitions/WorkflowBuilder/forms
 워크플로 빌더의 노드·트리거 설정 폼. UserApprovalForm, CollectMetadataForm, CheckConditionForm, 트리거 설정과 Cron 빌더, 데이터 자산 필터 폼을 담는다.
 - 파일 25개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 7개 바뀜(CronExpressionBuilder.tsx, DataAssetFiltersSection.tsx, DataCompletenessForm.tsx, SinkTaskForm.tsx, TriggerConfigSection.tsx, UserApprovalForm.constants.ts 외 1개); 새 이름: NoApproverOption
 - 이어진 모듈: ui:contexts, ui:utils, schema:governance/workflows/elements, ui-core:components/foundations
 
 ## ui:components/WorkflowDefinitions/WorkflowBuilder/forms/ConditionBuilder
@@ -47,7 +48,8 @@ Intake Form(수집 양식) 관리 페이지. IntakeFormsPage 와 IntakeFormsTabl
 ## ui:pages/WorkflowDefinitions/WorkflowBuilder
 워크플로우를 노드로 설계하는 WorkflowBuilder. 워크플로우 정의를 편집하고 저장한다.
 - 파일 1개
-- 이어진 모듈: ui:components/WorkflowDefinitions/WorkflowBuilder, ui:hooks, ui:utils, ui:components/AppRouter
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(WorkflowBuilder.tsx); 이름은 그대로
+- 이어진 모듈: ui:hooks, ui:utils, ui:components/WorkflowDefinitions/WorkflowBuilder, ui:components/AppRouter
 
 ## ui:pages/WorkflowDefinitions/WorkflowDetails
 워크플로우 상세 화면의 탭 종류를 정의하는 workflow-details.interface. WorkflowDetailsTabs 열거형을 선언한다.
@@ -58,4 +60,4 @@ Intake Form(수집 양식) 관리 페이지. IntakeFormsPage 와 IntakeFormsTabl
 워크플로우 목록 페이지. WorkflowsPage, WorkflowList(WorkflowListItem), WorkflowsPageSection 으로 워크플로우 정의 목록과 상단 확장 영역을 구성한다.
 - 파일 3개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(WorkflowsPage.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui-core:icons, ui:components/common/EmptyPlaceholder, schema:governance/workflows
+- 이어진 모듈: ui:utils, ui-core:icons, ui:components/common/EmptyPlaceholder, ui:enums

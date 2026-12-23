@@ -31,7 +31,7 @@
 Metric 엔티티 상세 페이지를 구성하는 MetricDetails 컴포넌트와 MetricDetailsProps 타입을 둔다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(MetricDetails.interface.ts, MetricDetails.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:hooks, ui:constants, schema:entity/data
+- 이어진 모듈: ui:utils, ui:hooks, schema:entity/data, ui-core:components/base/buttons
 
 ## ui:components/Metric/MetricExpression
 Metric 상세에서 계산식(expression)을 표시하고 편집하는 MetricExpression 컴포넌트.
@@ -60,7 +60,7 @@ Metric 상세에서 계산식(expression)을 표시하고 편집하는 MetricExp
 Metric 의 시맨틱 항목 목록을 렌더링하는 MetricSemanticList 컴포넌트와 MetricSemanticItem, MetricSemanticListProps 타입.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(MetricSemanticList.interface.ts, MetricSemanticList.tsx); 이름은 그대로
-- 이어진 모듈: schema:entity/data, ui-core:components/base/buttons, ui-core:components/base/badges, ui-core:components/base/box
+- 이어진 모듈: schema:entity/data, ui-core:components/base/buttons, ui:utils/MetricEntityUtils, ui-core:components/base/badges
 
 ## ui:components/Metric/MetricStatusPill
 메트릭의 승인 상태(과도기와 이력 상태 포함)를 알약 모양으로 표시하는 MetricStatusPill 컴포넌트.

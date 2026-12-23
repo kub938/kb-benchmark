@@ -22,7 +22,7 @@
 
 ## OrderedLaneExecutor.java
 - 이 파일을 씀 (3): service:events/lifecycle/ EntityLifecycleEventDispatcher.java, OrderedLaneBatchTask.java, OrderedLaneTask.java
-- 이 파일이 씀 (2): service:events/lifecycle/ OrderedLaneBatchTask.java, OrderedLaneTask.java
+- 이 파일이 씀 (3): service:events/lifecycle/ OrderedLaneBatchTask.java, OrderedLaneTask.java; service:util/ PerRequestContextCleaner.java
 
 ## OrderedLaneTask.java
 - 이 파일을 씀 (2): service:events/lifecycle/ EntityLifecycleEventDispatcher.java, OrderedLaneExecutor.java

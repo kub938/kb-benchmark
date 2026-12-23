@@ -18,7 +18,8 @@
 ## ui:components/DataQuality/AddDataQualityTest/components
 데이터 품질 테스트 케이스 생성 폼. TestCaseFormDrawer 와 TestCaseFormBody 가 테스트 정의, 파라미터(ParameterFields), 테이블 비교(TableDiffFields), 스케줄을 받고 transformTestCaseFormData 가 요청 본문을 만든다.
 - 파일 11개
-- 이어진 모듈: ui:utils, ui-core:components/application/form-field, schema:tests, ui:constants
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 5개 바뀜(ParameterFields.tsx, TableDiffFields.tsx, TestCaseFormBody.tsx, TestCaseFormDrawer.tsx, TestCaseSchedulerSection.tsx); 이름은 그대로
+- 이어진 모듈: ui:utils, ui-core:components/application/form-field, ui:constants, schema:tests
 
 ## ui:components/DataQuality/AddTestCaseList
 번들 테스트 스위트에 테스트 케이스를 추가하는 목록. AddTestCaseList 와 필터 컴포넌트, 선택 항목을 정리하는 AddTestCaseListForm.utils 가 있다.
@@ -36,13 +37,13 @@
 번들 테스트 스위트 생성 폼. BundleSuiteFormDrawer 와 BundleSuiteFormBody, buildCreateTestSuite·buildBundlePipelinePayload 로 요청 데이터를 만든다.
 - 파일 4개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(BundleSuiteForm.interface.ts, BundleSuiteFormBody.tsx, BundleSuiteFormDrawer.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, schema:tests, ui-core:components/application/form-field, ui:components/DataQuality/AddTestCaseList
+- 이어진 모듈: ui:utils, schema:tests, ui:constants, ui-core:components/application/form-field
 
 ## ui:components/DataQuality/ChartWidgets
 데이터 품질 차트 위젯 공통 상수. 테스트 상태 파이 차트의 구간 순서(TEST_CASE_STATUS_PIE_SEGMENT_ORDER 등)를 정의한다.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ChartWidgets.constants.ts); 새 이름: EMPTY_CHART_DATA, TEST_CASE_STATUS_CHART_STATUS
-- 이어진 모듈: schema:entity/feed, ui-core:charts, ui:components/DataQuality/ChartWidgets/EntityHealthStatusPieChartWidget, ui:components/DataQuality/ChartWidgets/IncidentTimeChartWidget
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ChartWidgets.constants.ts); 새 이름: EMPTY_CHART_DATA, TEST_CASE_STATUS_CHART_STATUS, STATUS_ICON_CLASS, STATUS_ICON_COLOR_CLASS
+- 이어진 모듈: schema:entity/feed, ui-core:charts, ui:components/DataQuality/ChartWidgets/DataStatisticWidget, ui:components/DataQuality/ChartWidgets/EntityHealthStatusPieChartWidget
 
 ## ui:components/DataQuality/ChartWidgets/DataAssetsCoveragePieChartWidget
 데이터 품질 대시보드의 데이터 자산 커버리지 파이 차트 위젯. DataAssetsCoveragePieChartWidget 이 테스트 적용 범위를 보여준다.
@@ -102,7 +103,7 @@
 커스텀 메트릭 입력 폼. CustomMetricForm 컴포넌트, CustomMetricFormDrawer 서랍 화면과 CustomMetricFormProps 타입을 둔다.
 - 파일 3개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(CustomMetricFormDrawer.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, schema:entity/data, schema:tests, ui-core:components/base/box
+- 이어진 모듈: ui:utils, schema:entity/data, schema:tests, ui-core:components/base/input
 
 ## ui:components/DataQuality/DataQualityDashboard
 데이터 품질 대시보드 본체. DataQualityDashboard 가 섹션(DqDashboardSectionContent)을 그리고 useDataQualityDashboardFilters 로 필터를 관리한다.
@@ -161,7 +162,7 @@
 인시던트 관리자의 심각도(Severity) 표시와 변경 UI. InlineSeverity 컬럼 칩, SeverityModal 선택 모달, getSeverityLabel 이 심각도 라벨을 만든다.
 - 파일 5개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(Severity.component.tsx); 이름은 그대로
-- 이어진 모듈: schema:tests, ui:components/observability/IncidentManager/IncidentGroups, ui-core:components/foundations, ui:constants
+- 이어진 모듈: ui:components/observability/IncidentManager/IncidentGroups, schema:tests, ui-core:components/foundations, ui:constants
 
 ## ui:components/DataQuality/IncidentManager/SqlQueryTab
 테스트 케이스 상세의 SQL 쿼리 탭. SqlQueryTab 이 테스트에 쓰인 SQL 을 보여주고 수정을 연다.
@@ -179,7 +180,7 @@
 테스트 케이스 상세의 인시던트 탭. TestCaseIncidentTab 이 인시던트 상태 이력과 작업 목록을 보여준다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(TestCaseIncidentTab.component.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:icons, ui:constants, ui:hooks, ui:pages/IncidentManager/IncidentManagerDetailPage
+- 이어진 모듈: ui-core:icons, ui:components/ActivityFeed/ActivityFeedProvider, ui:constants, ui:hooks
 
 ## ui:components/DataQuality/IncidentManager/TestCaseResultTab
 인시던트 관리의 테스트 케이스 결과 탭. useTestCaseResultTab이 테스트 정의, 권한, 파라미터, 버전별 설명·태그를 준비하고 편집 가능 여부를 판단한다.
@@ -208,6 +209,7 @@
 ## ui:components/DataQuality/IncidentManager/TestCaseStatus/InlineIncidentStatus
 인시던트 상태를 인라인으로 바꾸는 팝오버 부품. ChipTrigger 가 상태 칩을, FailureReasonChipGroup 이 실패 사유 칩을, IncidentStatusPopoverShell 과 Header 가 팝오버 틀을 그린다.
 - 파일 5개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ChipTrigger.component.tsx); 이름은 그대로
 - 이어진 모듈: ui-core:icons, ui:components/DataQuality/IncidentManager/TestCaseStatus, ui-core:components/base/box, ui-core:components/base/buttons
 
 ## ui:components/DataQuality/SummaryPannel
@@ -237,8 +239,8 @@
 ## ui:components/DataQuality/TestSuite/TestSuiteList
 데이터 품질의 테스트 스위트 목록 탭. TestSuites 와 TestSuitesTable, useTestSuitesData·useTestSuiteFilters 훅이 조회, 필터, 정렬을 맡는다.
 - 파일 7개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 5개 바뀜(TestSuiteListPanel.component.tsx, TestSuites.component.tsx, TestSuitesTable.component.tsx, useTestSuiteFilters.ts, useTestSuitesData.ts); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:pages/DataQuality, ui-core:icons, ui:enums
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 6개 바뀜(TestSuiteListPanel.component.tsx, TestSuites.component.tsx, TestSuitesTable.component.tsx, useTestSuiteFilters.ts, useTestSuitesData.ts, useTestSuitesListPage.ts); 이름은 그대로
+- 이어진 모듈: ui:pages/DataQuality, ui:utils, ui-core:icons, ui:enums
 
 ## ui:components/DataQuality/TestSuite/TestSuitePipelineTab
 테스트 스위트 상세의 파이프라인 탭. TestSuitePipelineTab 이 스위트에 연결된 수집 파이프라인 목록을 보여준다.
@@ -290,7 +292,7 @@ AI 알림(Alerts) 화면. 알림 목록·상세·편집 모달, 알림 폼과 �
 ## ui:components/observability/DataQuality/Dashboard
 Data Quality 대시보드 탭 DataQualityDashboard. 필터 막대(DqFilterBar), 필터 칩, 섹션 카드(DqSectionCard)로 구성된다.
 - 파일 7개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(DqFilterChip.tsx, dqFilterChip.utils.ts); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(DataQualityDashboard.tsx, DqFilterChip.tsx, dqFilterChip.utils.ts); 이름은 그대로
 - 이어진 모듈: ui:components/DataQuality/DataQualityDashboard, ui-core:components/base/box, ui-core:icons, ui:components/common/GlossaryTermPicker
 
 ## ui:components/observability/DataQuality/TestCases
@@ -374,12 +376,12 @@ Observability 공통 필터 칩 컴포넌트. FilterBar 와 FilterChip 이 변�
 데이터 품질 페이지. DataQualityProvider 와 useDataQualityProvider 가 탭·차트 필터 상태를 공유하고, DataQualityPage 가 탭 화면을 구성한다.
 - 파일 4개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(DataQualityClassBase.ts, DataQualityPage.interface.ts, DataQualityPage.tsx, DataQualityProvider.tsx); 없어진 이름: DataQualityPageTabs, DataQualitySubTabs, DataQualityDashboardChartFilters
-- 이어진 모듈: ui:components/DataQuality/TestSuite/TestSuiteList, ui:utils, ui:components/DataQuality/TestCases, schema:tests
+- 이어진 모듈: ui:utils, ui:components/DataQuality/TestSuite/TestSuiteList, ui:components/DataQuality/TestCases, schema:tests
 
 ## ui:pages/DataQualitySettingsPage
 데이터 품질 차원을 관리하는 설정 페이지. DataQualitySettingsPage 와 DimensionForm 으로 만들고 수정하며 DeleteDimensionModal 로 삭제한다.
 - 파일 3개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DataQualitySettingsPage.tsx); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(DataQualitySettingsPage.tsx, DeleteDimensionModal.tsx, DimensionForm.tsx); 이름은 그대로
 - 이어진 모듈: ui:constants, ui:utils, ui-core:components/foundations, ui-core:icons
 
 ## ui:pages/IncidentManager

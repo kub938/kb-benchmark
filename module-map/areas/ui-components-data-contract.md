@@ -4,6 +4,21 @@
 
 경로 앞의 service:, ui:, ui-core:, schema: 는 줄인 표시다. 고를 때 이대로 적으면 된다.
 
+## ui:components/data-contract/ContractDetailSections
+데이터 계약 상세 화면의 섹션들을 그리는 ContractDetailSections 컴포넌트.
+- 파일 1개
+- 이어진 모듈: ui:utils, ui:utils/DataContract, schema:entity/data, schema:entity/datacontract
+
+## ui:components/data-contract/ContractDiffText
+데이터 계약 버전 비교에서 변경된 텍스트를 diff 스타일로 보여주는 ContractDiffText 컴포넌트.
+- 파일 2개
+- 이어진 모듈: ui:components/DataContract/ContractSLACard, ui:components/DataContract/ContractSchemaTable, ui:components/DataContract/ContractSecurity, ui:components/DataContract/ContractSemantics
+
+## ui:components/data-contract/ContractYamlDiff
+데이터 계약 두 버전의 YAML 차이를 줄 단위로 보여주는 ContractYamlDiff 컴포넌트.
+- 파일 1개
+- 이어진 모듈: ui:utils/DataContract, schema:entity/data, ui-core:components/base/box, ui-core:components/base/card
+
 ## ui:components/data-contract/ODCSExportModal
 데이터 계약을 ODCS 형식으로 내보내는 모달 ODCSExportModal.
 - 파일 1개

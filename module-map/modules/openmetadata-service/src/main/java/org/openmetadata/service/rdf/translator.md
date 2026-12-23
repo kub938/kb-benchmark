@@ -42,7 +42,7 @@
 
 ## RdfPropertyMapper.java
 - 이 파일을 씀 (3): service:rdf/ RdfIndexingFields.java; service:rdf/storage/ RdfEntityScope.java; service:rdf/translator/ JsonLdTranslator.java
-- 이 파일이 씀 (16): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:rdf/ RdfOwnedResources.java, RdfUtils.java; service:rdf/translator/ LiveReferenceFilter.java, LiveTagLookup.java, RdfActivityMapper.java, RdfContextRegistry.java, RdfJsonNode.java, RdfQualityMapper.java, RdfTableKeyMapper.java, RdfTestResultMapper.java, RdfUsageMapper.java, ReferenceScope.java; service:util/ FullyQualifiedName.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java
+- 이 파일이 씀 (18): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:rdf/ RdfOwnedResources.java, RdfUtils.java; service:rdf/translator/ LiveReferenceFilter.java, LiveTagLookup.java, RdfActivityMapper.java, RdfContextRegistry.java, RdfJsonNode.java, RdfQualityMapper.java, RdfTableKeyMapper.java, RdfTestResultMapper.java, RdfUsageMapper.java, ReferenceScope.java; service:search/ SearchIndexUtils.java; service:util/ FullyQualifiedName.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java, ServiceEntityInterface.java
 
 ## RdfQualityMapper.java
 - 이 파일을 씀 (1): service:rdf/translator/ RdfPropertyMapper.java

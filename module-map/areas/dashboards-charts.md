@@ -5,15 +5,15 @@ Dashboards, charts, dashboard data models.
 경로 앞의 service:, ui:, ui-core:, schema: 는 줄인 표시다. 고를 때 이대로 적으면 된다.
 
 ## service:jdbi3
-엔티티 저장소 계층. EntityRepository 와 엔티티별 Repository, CollectionDAO 와 DAO 인터페이스가 DB 조회와 저장을 맡고, 태그 적용과 컬럼, 활동 스트림, 리니지, 컨텍스트 메모리를 처리한다.
-- 이 영역의 파일 4개 (폴더 전체 211개): ChartRepository.java, DashboardDataModelRepository.java, DashboardRepository.java, DashboardServiceRepository.java
+JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Table, Glossary, Metric, ContextMemory 등), CollectionDAO, ListFilter 가 엔터티 저장과 조회를 맡는다.
+- 이 영역의 파일 4개 (폴더 전체 217개): ChartRepository.java, DashboardDataModelRepository.java, DashboardRepository.java, DashboardServiceRepository.java
 - 이어진 모듈: schema:type, service:util, schema:entity/services, service:
 
 ## service:resources/charts
 차트 엔티티 REST API. ChartResource 가 차트의 목록·조회·버전·일괄 생성과 갱신·오래된 항목 삭제를 처리하고 ChartMapper 가 생성 요청을 변환한다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ChartResource.java); 이름은 그대로
-- 이어진 모듈: schema:type, service:jdbi3, schema:api/data, service:
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(ChartMapper.java, ChartResource.java); 새 이름: dashboards
+- 이어진 모듈: schema:type, service:jdbi3, schema:api/data, common/src/main/java/org/openmetadata/common/utils
 
 ## service:resources/dashboards
 대시보드 엔티티 REST API. DashboardResource 가 대시보드의 목록·조회·버전·일괄 생성과 갱신·오래된 항목 삭제를 처리하고 DashboardMapper 가 변환한다.
