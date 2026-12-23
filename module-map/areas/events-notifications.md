@@ -35,8 +35,8 @@ Data Insight 이메일 보고서 템플릿 모델. 전체 자산 수 변화를 �
 - 이어진 모듈: service:apps/bundles/insights, service:util/email
 
 ## service:events/subscription
-알림 구독 조건 평가. AlertUtil 이 조건식을 검증하고 이벤트 통과 여부를 판단하며 AlertsRuleEvaluator 가 소유자, FQN, 이벤트 유형 등의 규칙 함수를 제공한다.
-- 파일 3개
+알림(구독) 규칙을 평가하는 서버 모듈. AlertUtil 이 조건식을 검증하고 shouldTriggerAlert 로 발송 여부를 정하며, AlertsRuleEvaluator 가 소스·소유자·FQN·이벤트 유형 조건을 판정한다. EventsSubscriptionRegistry 와 ResourceEventTypes 는 리소스별 알림 필터 설명자와 지원 이벤트 유형을 제공한다.
+- 파일 4개
 - 이어진 모듈: schema:events, schema:type, service:notifications/recipients/downstream/impl, service:notifications/recipients/strategy/impl
 
 ## service:jdbi3
@@ -52,7 +52,8 @@ Data Insight 이메일 보고서 템플릿 모델. 전체 자산 수 변화를 �
 ## service:resources/events/subscription
 이벤트 구독(알림) REST API. EventSubscriptionResource 가 구독의 목록·생성·수정·버전 이력을 처리하고 EventSubscriptionMapper 가 소비자 클래스를 검증한다.
 - 파일 2개
-- 이어진 모듈: schema:events, schema:events/api, service:apps/bundles/changeEvent, service:jdbi3
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(EventSubscriptionResource.java); 이름은 그대로
+- 이어진 모듈: schema:events, schema:events/api, service:apps/bundles/changeEvent, service:events/subscription
 
 ## service:util
 서버 공통 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, AsyncService, JsonPatchUtils, DescriptionSanitizer, 고아 데이터 정리, CSV 가져오기·내보내기 메시지 모델을 담는다.

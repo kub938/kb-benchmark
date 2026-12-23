@@ -48,7 +48,7 @@
 - 쓰는 스키마 (1): schema:configuration/ elasticSearchConfiguration.json
 
 ## EntityBuilderConstant.java
-- 이 파일을 씀 (14): service:jdbi3/ DataProductRepository.java, DomainRepository.java, EntityTimeSeriesRepository.java, TeamRepository.java; service:search/ SearchIndexUtils.java; service:search/elasticsearch/ ElasticSearchSearchManager.java, ElasticSearchSourceBuilderFactory.java; service:search/indexes/ ContainerIndex.java, DashboardDataModelIndex.java, QueryIndex.java, SearchIndex.java, TopicIndex.java; service:search/opensearch/ OpenSearchSearchManager.java, OpenSearchSourceBuilderFactory.java
+- 이 파일을 씀 (15): service:jdbi3/ DataProductRepository.java, DomainRepository.java, EntityTimeSeriesRepository.java, TeamRepository.java; service:search/ SearchIndexUtils.java; service:search/elasticsearch/ ElasticSearchSearchManager.java, ElasticSearchSourceBuilderFactory.java; service:search/indexes/ ContainerIndex.java, DashboardDataModelIndex.java, QueryIndex.java, SearchIndex.java, TestCaseIndex.java, TopicIndex.java; service:search/opensearch/ OpenSearchSearchManager.java, OpenSearchSourceBuilderFactory.java
 
 ## EntityManagementClient.java
 - 이 파일을 씀 (3): service:search/ SearchClient.java; service:search/elasticsearch/ ElasticSearchEntityManager.java; service:search/opensearch/ OpenSearchEntityManager.java

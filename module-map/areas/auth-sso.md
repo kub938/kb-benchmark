@@ -112,4 +112,5 @@ SAML 로그인 후 돌아오는 콜백 화면. getSamlCallbackParams 로 URL 의
 ## ui:utils
 UI 전반에서 쓰는 공용 유틸 모음. 고급 검색(AdvancedSearchUtils), 엔티티 상세·리니지·피드·거버넌스, 에이전트 진행률, 인증(AuthProvider.util), 블록 에디터, 도메인, 글로서리 도우미 함수와 ClassBase 를 담는다.
 - 이 영역의 파일 1개 (폴더 전체 310개): AuthProvider.util.ts
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 5개 바뀜(ClassificationUtils.tsx, DataProductUtils.tsx, DomainUtils.tsx, IconUtils.tsx, StringUtils.ts); 없어진 이름: renderIcon
 - 이어진 모듈: ui:components/Auth/AuthProviders, ui:constants, ui:components/SettingsSso/SsoTestLogin, schema:configuration

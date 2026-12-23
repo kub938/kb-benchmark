@@ -4,7 +4,7 @@
 
 ## HashList.tsx
 - 이 파일을 씀 (1): ui:components/BlockEditor/Extensions/hashtag/ hashtagSuggestion.ts
-- 이 파일이 씀 (4): ui:components/BlockEditor/ BlockEditor.interface.ts; ui:utils/ BlockEditorPureUtils.ts, EntityIconUtils.tsx, SearchClassBase.ts
+- 이 파일이 씀 (7): ui-core:components/base/box/ box.tsx; ui-core:components/foundations/ typography.tsx; ui:components/BlockEditor/ BlockEditor.interface.ts; ui:utils/ BlockEditorPureUtils.ts, EntityIconUtils.tsx, SearchClassBase.ts, TooltipUtils.tsx
 
 ## hashtagSuggestion.ts
 - 이 파일을 씀 (1): ui:utils/ BlockEditorExtensionsClassBase.ts

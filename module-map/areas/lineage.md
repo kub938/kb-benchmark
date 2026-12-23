@@ -27,6 +27,7 @@ OpenLineage 이벤트를 리니지로 바꾸는 모듈. OpenLineageMapper 가 �
 ## service:search
 검색 계층의 공통 모듈. SearchRepository 와 SearchClient 인터페이스, 인덱스 재생성(DefaultRecreateHandler), 재색인 재시도 큐, 필터 파서, 랭킹 도우미, 컬럼 집계를 담는다.
 - 이 영역의 파일 1개 (폴더 전체 51개): LineagePathPreserver.java
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(EntityBuilderConstant.java, SearchSourceBuilderFactory.java); 이름은 그대로
 - 이어진 모듈: schema:api/lineage, service:search/elasticsearch, service:search/lineage, service:search/opensearch
 
 ## service:search/lineage
@@ -117,4 +118,5 @@ OpenLineage 이벤트를 리니지로 바꾸는 모듈. OpenLineageMapper 가 �
 ## ui:utils
 UI 전반에서 쓰는 공용 유틸 모음. 고급 검색(AdvancedSearchUtils), 엔티티 상세·리니지·피드·거버넌스, 에이전트 진행률, 인증(AuthProvider.util), 블록 에디터, 도메인, 글로서리 도우미 함수와 ClassBase 를 담는다.
 - 이 영역의 파일 1개 (폴더 전체 310개): EntityLineageUtils.tsx
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 5개 바뀜(ClassificationUtils.tsx, DataProductUtils.tsx, DomainUtils.tsx, IconUtils.tsx, StringUtils.ts); 없어진 이름: renderIcon
 - 이어진 모듈: ui:constants, ui:components/Entity/EntityLineage, ui:components/Entity/EntityLineage/LoadMoreNode, ui:components/Lineage

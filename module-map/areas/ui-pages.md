@@ -17,6 +17,7 @@
 ## ui:pages/AddNotificationPage
 알림(Notification Alert)을 새로 만들거나 수정하는 AddNotificationPage 와 로딩 상태 인터페이스.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AddNotificationPage.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:constants, schema:events, ui:context/PermissionProvider
 
 ## ui:pages/ColumnBulkOperations

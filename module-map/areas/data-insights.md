@@ -127,16 +127,19 @@ KPI REST API. KpiResource 가 KPI 의 목록·조회·생성·수정·삭제와 
 ## service:search
 검색 계층의 공통 모듈. SearchRepository 와 SearchClient 인터페이스, 인덱스 재생성(DefaultRecreateHandler), 재색인 재시도 큐, 필터 파서, 랭킹 도우미, 컬럼 집계를 담는다.
 - 이 영역의 파일 1개 (폴더 전체 51개): DataInsightAggregatorClient.java
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(EntityBuilderConstant.java, SearchSourceBuilderFactory.java); 이름은 그대로
 - 이어진 모듈: schema:dataInsight/custom, service:search/elasticsearch, service:search/opensearch, schema:dataInsight
 
 ## service:search/elasticsearch
 Elasticsearch 용 검색 구현. ElasticSearchClient 와 Search/Entity/Index 관리자, 계보 그래프 빌더, 컬럼 집계기, 소스 빌더 팩토리, 색인 Sink 와 프로세서를 담는다.
 - 이 영역의 파일 1개 (폴더 전체 19개): ElasticSearchDataInsightAggregatorManager.java
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(ElasticQueryBuilder.java, ElasticSearchSearchManager.java, ElasticSearchSourceBuilderFactory.java); 새 이름: simpleQueryStringQuery; 없어진 이름: buildDataQualitySearchBuilderV2
 - 이어진 모듈: service:search/elasticsearch/dataInsightAggregators, schema:dataInsight/custom, service:jdbi3, common/src/main/java/org/openmetadata/common/utils
 
 ## service:search/opensearch
 OpenSearch 용 검색 구현. OpenSearchClient 와 Search/Entity/Index 관리자, OSLineageGraphBuilder, 컬럼 집계기, 소스 빌더 팩토리, 색인 Sink 와 프로세서, 벡터가 아닌 일반 질의 도우미를 담는다.
 - 이 영역의 파일 1개 (폴더 전체 20개): OpenSearchDataInsightAggregatorManager.java
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(OpenSearchQueryBuilder.java, OpenSearchSearchManager.java, OpenSearchSourceBuilderFactory.java); 새 이름: simpleQueryStringQuery; 없어진 이름: buildDataQualitySearchBuilderV2
 - 이어진 모듈: service:search/opensearch/dataInsightAggregator, schema:dataInsight/custom, service:jdbi3, common/src/main/java/org/openmetadata/common/utils
 
 ## service:util

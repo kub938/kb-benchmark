@@ -77,6 +77,7 @@ Anthropic, OpenAI, Bedrock, Google Gemini 에 대한 LLM 채팅 완성 클라이
 ## service:search
 검색 계층의 공통 모듈. SearchRepository 와 SearchClient 인터페이스, 인덱스 재생성(DefaultRecreateHandler), 재색인 재시도 큐, 필터 파서, 랭킹 도우미, 컬럼 집계를 담는다.
 - 파일 51개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(EntityBuilderConstant.java, SearchSourceBuilderFactory.java); 이름은 그대로
 - 이어진 모듈: service:jdbi3, service:search/indexes, service:search/elasticsearch, service:search/opensearch
 
 ## service:search/capability
@@ -87,6 +88,7 @@ Anthropic, OpenAI, Bedrock, Google Gemini 에 대한 LLM 채팅 완성 클라이
 ## service:search/elasticsearch
 Elasticsearch 용 검색 구현. ElasticSearchClient 와 Search/Entity/Index 관리자, 계보 그래프 빌더, 컬럼 집계기, 소스 빌더 팩토리, 색인 Sink 와 프로세서를 담는다.
 - 파일 19개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(ElasticQueryBuilder.java, ElasticSearchSearchManager.java, ElasticSearchSourceBuilderFactory.java); 새 이름: simpleQueryStringQuery; 없어진 이름: buildDataQualitySearchBuilderV2
 - 이어진 모듈: service:search, service:search/opensearch, service:search/elasticsearch/dataInsightAggregators, schema:api/lineage
 
 ## service:search/elasticsearch/aggregations
@@ -112,6 +114,7 @@ Elasticsearch 용 쿼리 빌더 ElasticQueryBuilder 와 ElasticQueryBuilderFacto
 ## service:search/indexes
 엔티티를 검색 문서로 변환하는 인덱스 클래스 모음. SearchIndex 를 구현한 TableIndex, DashboardIndex, GlossaryTermIndex 등이 buildSearchIndexDocInternal 로 문서를 만들고 계보와 태그 믹스인을 쓴다.
 - 파일 78개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(TestCaseIndex.java); 이름은 그대로
 - 이어진 모듈: service:search, service:, schema:type, schema:entity/data
 
 ## service:search/lineage
@@ -132,6 +135,7 @@ Elasticsearch 용 쿼리 빌더 ElasticQueryBuilder 와 ElasticQueryBuilderFacto
 ## service:search/opensearch
 OpenSearch 용 검색 구현. OpenSearchClient 와 Search/Entity/Index 관리자, OSLineageGraphBuilder, 컬럼 집계기, 소스 빌더 팩토리, 색인 Sink 와 프로세서, 벡터가 아닌 일반 질의 도우미를 담는다.
 - 파일 20개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(OpenSearchQueryBuilder.java, OpenSearchSearchManager.java, OpenSearchSourceBuilderFactory.java); 새 이름: simpleQueryStringQuery; 없어진 이름: buildDataQualitySearchBuilderV2
 - 이어진 모듈: service:search, service:search/elasticsearch, service:search/opensearch/dataInsightAggregator, schema:api/lineage
 
 ## service:search/opensearch/aggregations
