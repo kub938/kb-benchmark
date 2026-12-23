@@ -11,5 +11,6 @@
 - 쓰는 스키마 (2): schema:entity/activity/ activityEvent.json; schema:entity/feed/ thread.json
 
 ## TaskListV1.component.tsx
+- 설명: 작업 카드 목록. isLoading 이면 Loader, taskList 가 비면 emptyPlaceholderText 안내, 아니면 TaskFeedCardFromTask 를 그린다. 선택된 작업이 없으면 첫 작업을 onTaskClick 으로 자동 선택한다. ActivityFeedTab 이 렌더한다.
 - 이 파일을 씀 (2): ui:components/ActivityFeed/ActivityFeedTab/ ActivityFeedTab.component.tsx; ui:components/DataQuality/IncidentManager/TestCaseIncidentTab/ TestCaseIncidentTab.component.tsx
 - 이 파일이 씀 (5): ui:components/ActivityFeed/TaskFeedCard/ TaskFeedCardFromTask.component.tsx; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolderNew.tsx; ui:components/common/Loader/ Loader.tsx; ui:enums/ common.enum.ts; ui:rest/ tasksAPI.ts

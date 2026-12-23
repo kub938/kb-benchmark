@@ -7,6 +7,7 @@
 ## ui:components/Alerts/AlertDetails/AlertConfigDetails
 알림(Alert) 상세의 설정 정보 영역. AlertConfigDetails 컴포넌트와 AlertConfigLoadingState 타입을 담는다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AlertConfigDetails.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:rest, schema:events, ui:context/PermissionProvider
 
 ## ui:components/Alerts/AlertDetails/AlertDiagnosticInfo
@@ -67,7 +68,8 @@
 ## ui:components/Alerts/ObservabilityFormFiltersItem
 옵저버빌리티 알림 폼에서 필터 조건을 설정하는 ObservabilityFormFiltersItem 컴포넌트와 ObservabilityFormFiltersItemProps 타입.
 - 파일 2개
-- 이어진 모듈: schema:events, schema:events/api, ui:components/Alerts/AlertDetails/AlertConfigDetails, ui:components/common/FormCardSection
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(ObservabilityFormFiltersItem.interface.ts, ObservabilityFormFiltersItem.tsx); 이름은 그대로
+- 이어진 모듈: schema:events, schema:events/api, schema:type, ui:components/Alerts/AlertDetails/AlertConfigDetails
 
 ## ui:components/Alerts/ObservabilityFormTriggerItem
 옵저버빌리티 알림 폼에서 알림을 일으키는 트리거 조건을 설정하는 ObservabilityFormTriggerItem 컴포넌트와 Props 타입.

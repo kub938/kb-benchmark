@@ -52,6 +52,7 @@ AvatarCarousel 안에서 아바타 하나를 그리는 AvatarCarouselItem 컴포
 ## ui:components/common/CertificationTag
 자산의 인증(Certification) 정보를 태그 형태로 보여주는 CertificationTag 컴포넌트.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(CertificationTag.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, schema:entity/data, ui:components/DataAssets/DataAssetsHeader, ui:components/ExploreV1/ExploreSearchCard
 
 ## ui:components/common/CertificationWidget
@@ -197,6 +198,7 @@ DeferredWidget 컴포넌트. 래퍼가 화면 뷰포트에 들어올 때까지 �
 ## ui:components/common/DomainSelectableTree
 도메인 계층을 트리로 보여 주고 선택하게 하는 DomainSelectableTree 와 새 UI 용 DomainSelectableTreeNew 컴포넌트.
 - 파일 3개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(DomainSelectableTree.tsx, DomainSelectableTreeNew.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, schema:entity/domains, ui-core:components/base/buttons, ui-core:components/base/input
 
 ## ui:components/common/DomainsSection
@@ -393,6 +395,11 @@ JSON 스키마로 서비스 연결 같은 폼을 그리는 FormBuilder 컴포넌
 페이지 헤더의 바깥 틀을 그리는 HeaderShell 컴포넌트. HeaderShellVariant 와 HeaderShellPadding 으로 모양과 여백을 정한다.
 - 파일 2개
 - 이어진 모듈: ui:components/common/EntityDetailHeader, ui-core:components/base/box, ui-core:components/base/card, ui-core:components/foundations
+
+## ui:components/common/Icon
+화면에서 공통으로 쓰는 Icon 컴포넌트(Icon.tsx). IconProps 를 받아 아이콘을 렌더링하고 배치와 스타일을 적용한다.
+- 파일 1개
+- 이어진 모듈: ui:utils, ui-core:components/base/skeleton, ui:components/Certification, ui:components/Tag/TagsV1
 
 ## ui:components/common/IconButtons
 편집, 요청, 댓글, 삭제, 추가, 펼침/접힘 등 자주 쓰는 아이콘 버튼 모음. EditIconButton, DeleteIconButton, PlusIconButton 등을 내보낸다.
@@ -827,7 +834,8 @@ UserTeamSelectableList 안에서 사용자·팀을 검색하는 입력창 UserTe
 ## ui:components/common/atoms/TagChip
 태그를 칩 모양으로 보여주는 TagChip 컴포넌트. TagChipProps 를 받는다.
 - 파일 2개
-- 이어진 모듈: ui:utils, ui-core:components/base/box, ui-core:components/base/buttons, ui-core:components/foundations
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(TagChip.tsx); 이름은 그대로
+- 이어진 모듈: ui-core:components/base/box, ui-core:components/base/buttons, ui-core:components/foundations, ui:components/Tag/TagsViewer
 
 ## ui:components/common/atoms/actions
 엔티티 삭제 확인과 삭제 호출을 core-components 로 처리하는 useDelete 훅.

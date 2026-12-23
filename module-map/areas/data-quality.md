@@ -12,6 +12,7 @@ Test cases, suites, definitions, results, incidents, profiles.
 ## service:resources/dqtests
 데이터 품질 테스트 REST API. TestCaseResource, TestSuiteResource, TestDefinitionResource 와 테스트 결과, 사건 해결 상태(TestCaseResolutionStatusResource)를 다룬다.
 - 파일 11개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(TestCaseResource.java, TestCaseResultResource.java); 이름은 그대로
 - 이어진 모듈: schema:tests, service:jdbi3, service:security/policyevaluator, service:security
 
 ## service:resources/entityProfiles

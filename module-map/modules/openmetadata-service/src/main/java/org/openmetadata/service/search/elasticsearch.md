@@ -23,7 +23,7 @@ Elasticsearch 용 검색 구현. ElasticSearchClient 와 Search/Entity/Index 관
 - 짝 구현 (1): service:search/opensearch/ OpenSearchHighlightBuilder.java
 
 ## ElasticQueryBuilder.java
-- 설명: Elasticsearch 쿼리 빌더 헬퍼. queryStringQuery 오버로드가 문자열을 QueryStringQuery 로 감싸며 필드, operator, fuzziness 를 설정한다. 검색어를 변환하지 않는다. ElasticSearchSourceBuilderFactory 가 쓴다.
+- 설명: Elasticsearch 쿼리 빌더 헬퍼. queryStringQuery 오버로드가 문자열을 QueryStringQuery 로 감싸며 필드, operator, fuzziness 를 설정한다. 검색어를 변환하지 않는다. ElasticSearchSourceBuilderFactory 가 쓴다. (⚠ 이 설명을 쓴 뒤 코드가 바뀜)
 - 이 파일을 씀 (1): service:search/elasticsearch/ ElasticSearchSourceBuilderFactory.java
 - 짝 구현 (1): service:search/opensearch/ OpenSearchQueryBuilder.java
 
@@ -89,14 +89,14 @@ Elasticsearch 용 검색 구현. ElasticSearchClient 와 Search/Entity/Index 관
 - 짝 구현 (1): service:search/opensearch/ OpenSearchRequestBuilder.java
 
 ## ElasticSearchSearchManager.java
-- 설명: Elasticsearch 검색 실행기. listWithOffset 이 q 가 있으면 ElasticSearchSourceBuilderFactory.getSearchSourceBuilderV2 로 요청을 만들고 필터와 RBAC 조건, 정렬, 페이징을 붙여 client.search 를 호출한다. SearchRepository.listWithOffset 이 호출한다.
+- 설명: Elasticsearch 검색 실행기. listWithOffset 이 q 가 있으면 ElasticSearchSourceBuilderFactory.getSearchSourceBuilderV2 로 요청을 만들고 필터와 RBAC 조건, 정렬, 페이징을 붙여 client.search 를 호출한다. SearchRepository.listWithOffset 이 호출한다. (⚠ 이 설명을 쓴 뒤 코드가 바뀜)
 - 이 파일을 씀 (1): service:search/elasticsearch/ ElasticSearchClient.java
 - 이 파일이 씀 (31): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:jdbi3/ ListFilter.java, TableRepository.java, TestCaseResultRepository.java, EntityRepository.java; service:monitoring/ RequestLatencyContext.java; service:resources/settings/ SettingsCache.java; service:search/ EntityBuilderConstant.java, SearchClient.java, SearchManagementClient.java, SearchRankingHelper.java, SearchResultListMapper.java, SearchSortFilter.java, SearchSourceBuilderFactory.java, SearchUtils.java; service:search/elasticsearch/ ElasticSearchRequestBuilder.java, ElasticSearchSourceBuilderFactory.java, EsUtils.java; service:search/elasticsearch/queries/ ElasticQueryBuilder.java, ElasticQueryBuilderFactory.java; service:search/lineage/ LineageDomainFilter.java; service:search/nlq/ NLQService.java; service:search/queries/ OMQueryBuilder.java; service:search/security/ ContextMemorySearchVisibility.java, RBACConditionEvaluator.java; service:security/policyevaluator/ SubjectContext.java; service:util/ FullyQualifiedName.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java; openmetadata-spec/src/main/java/org/openmetadata/sdk/exception/ SearchException.java, SearchIndexNotFoundException.java
 - 쓰는 스키마 (6): schema:api/lineage/ esLineageData.json; schema:configuration/ searchSettings.json; schema:entity/data/ table.json; schema:settings/ settings.json; schema:type/ entityHierarchy.json, include.json
 - 짝 구현 (1): service:search/opensearch/ OpenSearchSearchManager.java
 
 ## ElasticSearchSourceBuilderFactory.java
-- 설명: Elasticsearch 용 검색 요청 조립기. getSearchSourceBuilderV2 가 인덱스 종류(isDataQualityIndex 등)로 빌더를 고르고, testCase·testSuite 는 buildTestCaseSearchV2 가 buildSearchQueryBuilderV2 로 퍼지 필드는 query_string, 나머지는 multi_match 로 묶는다. 검색어 이스케이프는 없다. ElasticSearchSearchManager 가 호출하고 ElasticQueryBuilder 를 쓴다.
+- 설명: Elasticsearch 용 검색 요청 조립기. getSearchSourceBuilderV2 가 인덱스 종류(isDataQualityIndex 등)로 빌더를 고르고, testCase·testSuite 는 buildTestCaseSearchV2 가 buildSearchQueryBuilderV2 로 퍼지 필드는 query_string, 나머지는 multi_match 로 묶는다. 검색어 이스케이프는 없다. ElasticSearchSearchManager 가 호출하고 ElasticQueryBuilder 를 쓴다. (⚠ 이 설명을 쓴 뒤 코드가 바뀜)
 - 이 파일을 씀 (2): service:search/elasticsearch/ ElasticSearchAggregationManager.java, ElasticSearchSearchManager.java
 - 이 파일이 씀 (17): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:search/ CustomPropertySearchFields.java, EntityBuilderConstant.java, SearchRankingHelper.java, SearchSourceBuilderFactory.java, SearchUtils.java; service:search/elasticsearch/ ElasticAggregationBuilder.java, ElasticHighlightBuilder.java, ElasticQueryBuilder.java, ElasticSearchRequestBuilder.java; service:search/indexes/ ContextMemoryIndex.java, SearchIndex.java, TestCaseIndex.java, TestCaseResolutionStatusIndex.java, TestCaseResultIndex.java, UserIndex.java
 - 쓰는 스키마 (1): schema:configuration/ searchSettings.json

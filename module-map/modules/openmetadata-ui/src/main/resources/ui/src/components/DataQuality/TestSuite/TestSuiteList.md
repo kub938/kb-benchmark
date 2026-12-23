@@ -26,7 +26,7 @@
 
 ## useTestSuitesData.ts
 - 이 파일을 씀 (1): ui:components/DataQuality/TestSuite/TestSuiteList/ useTestSuitesListPage.ts
-- 이 파일이 씀 (12): ui:components/common/NextPrevious/ NextPrevious.interface.ts; ui:constants/ constants.ts; ui:context/PermissionProvider/ PermissionProvider.interface.ts; ui:enums/ TestSuite.enum.ts, common.enum.ts, entity.enum.ts; ui:hooks/paging/ usePaging.ts; ui:pages/DataQuality/ DataQualityPage.interface.ts; ui:rest/ testAPI.ts; ui:utils/ PermissionsUtils.ts, StringUtils.ts, ToastUtils.ts
+- 이 파일이 씀 (11): ui:components/common/NextPrevious/ NextPrevious.interface.ts; ui:constants/ constants.ts; ui:context/PermissionProvider/ PermissionProvider.interface.ts; ui:enums/ TestSuite.enum.ts, common.enum.ts, entity.enum.ts; ui:hooks/paging/ usePaging.ts; ui:pages/DataQuality/ DataQualityPage.interface.ts; ui:rest/ testAPI.ts; ui:utils/ PermissionsUtils.ts, ToastUtils.ts
 - 쓰는 스키마 (2): schema:entity/policies/ policy.json; schema:tests/ testCase.json
 
 ## useTestSuitesListPage.ts
