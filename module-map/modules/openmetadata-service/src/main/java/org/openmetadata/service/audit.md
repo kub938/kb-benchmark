@@ -1,6 +1,11 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/audit
 
-감사 로그. AuditLogConsumer 가 change_event 를 audit_log 로 옮기고 AuditLogRepository 가 기록과 조회, 내보내기를 맡으며 AuditFieldValues 가 변경 필드 값을 표시한다.
+감사 로그 기록과 조회. AuditLogConsumer 가 change_event 를 audit_log 로 옮기고, AuditLogRepository 가 로그를 쓰고 검색, 내보내기하며, AppAuditProjection 이 앱 변경을 정리한다.
+
+## AppAuditProjection.java
+- 이 파일을 씀 (1): service:audit/ AuditLogRepository.java
+- 이 파일이 씀 (3): service:jdbi3/ AppRepository.java; openmetadata-spec/src/main/java/org/openmetadata/schema/exception/ JsonParsingException.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 쓰는 스키마 (1): schema:type/ changeEvent.json
 
 ## AuditFieldValues.java
 - 이 파일을 씀 (1): service:audit/ AuditLogRepository.java
@@ -24,5 +29,5 @@
 
 ## AuditLogRepository.java
 - 이 파일을 씀 (10): service:/ Entity.java, OpenMetadataApplication.java; service:audit/ AuditLogConsumer.java; service:csv/ CsvImportExportJobHandler.java; service:resources/audit/ AuditLogResource.java; service:security/ AuthenticationCodeFlowHandler.java; service:security/auth/ BasicAuthServletHandler.java, BasicAuthenticator.java, LdapAuthServletHandler.java, SamlAuthServletHandler.java
-- 이 파일이 씀 (14): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:audit/ AuditFieldValues.java, AuditLogEntry.java, AuditLogRecord.java; service:events/ AuditLogger.java; service:jdbi3/ CollectionDAO.java, ActivityAuditDAOs.java; service:resources/databases/ DatasourceConfig.java; service:util/ AsyncService.java, FullyQualifiedName.java, RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java, ResultList.java
+- 이 파일이 씀 (16): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:audit/ AppAuditProjection.java, AuditFieldValues.java, AuditLogEntry.java, AuditLogRecord.java; service:events/ AuditLogger.java; service:jdbi3/ CollectionDAO.java, ActivityAuditDAOs.java; service:resources/databases/ DatasourceConfig.java; service:security/mask/ PIIMasker.java; service:util/ AsyncService.java, FullyQualifiedName.java, RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java, ResultList.java
 - 쓰는 스키마 (5): schema:type/ changeEvent.json, changeEventType.json, entityHistory.json, entityReference.json, include.json

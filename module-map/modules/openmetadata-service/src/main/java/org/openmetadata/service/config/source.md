@@ -16,7 +16,7 @@
 - 쓰는 스키마 (2): schema:configuration/ configSourceConfiguration.json; schema:settings/ settings.json
 
 ## ConfigTemplateKind.java
-- 이 파일을 씀 (6): openmetadata-service/src/main/java/org/openmetadata/ DefaultOperationalConfigProvider.java; service:/ OpenMetadataApplication.java; service:config/source/ ConfigTemplates.java, DualSourceSetting.java, RawConfigCapture.java; service:util/ OpenMetadataOperations.java
+- 이 파일을 씀 (7): openmetadata-service/src/main/java/org/openmetadata/ DefaultOperationalConfigProvider.java; service:/ OpenMetadataApplication.java; service:config/source/ ConfigTemplates.java, DeploymentConfig.java, DualSourceSetting.java, RawConfigCapture.java; service:util/ OpenMetadataOperations.java
 
 ## ConfigTemplates.java
 - 이 파일을 씀 (2): service:config/source/ DeploymentConfig.java, RawConfigCapture.java
@@ -24,7 +24,7 @@
 
 ## DeploymentConfig.java
 - 이 파일을 씀 (5): service:/ OpenMetadataApplication.java; service:config/source/ ConfigSources.java, DeploymentConfigReconciler.java; service:resources/settings/ SettingsCache.java; service:util/ OpenMetadataOperations.java
-- 이 파일이 씀 (7): service:/ OpenMetadataApplicationConfig.java; service:config/source/ ConfigSourceGroup.java, ConfigTemplates.java, DeploymentSetting.java, DeploymentTemplate.java, DualSourceSetting.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (8): service:/ OpenMetadataApplicationConfig.java; service:config/source/ ConfigSourceGroup.java, ConfigTemplateKind.java, ConfigTemplates.java, DeploymentSetting.java, DeploymentTemplate.java, DualSourceSetting.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (2): schema:configuration/ configSourceConfiguration.json; schema:settings/ settings.json
 
 ## DeploymentConfigReconciler.java

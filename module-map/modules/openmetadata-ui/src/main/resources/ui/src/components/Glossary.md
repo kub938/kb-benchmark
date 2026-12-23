@@ -13,6 +13,6 @@
 - 쓰는 스키마 (2): schema:entity/data/ glossary.json, glossaryTerm.json
 
 ## useGlossary.store.ts
-- 이 파일을 씀 (10): ui:components/Customization/GenericWidget/ GenericWidget.tsx; ui:components/Glossary/ GlossaryV1.component.tsx; ui:components/Glossary/GlossaryDetails/ GlossaryDetails.component.tsx; ui:components/Glossary/GlossaryHeader/ GlossaryHeader.component.tsx; ui:components/Glossary/GlossaryTermTab/ GlossaryTermTab.component.tsx, GlossaryTermTab.interface.ts; ui:components/Glossary/GlossaryTerms/ GlossaryTermsV1.component.tsx; ui:components/Glossary/GlossaryVersion/ GlossaryVersion.component.tsx; ui:pages/Glossary/GlossaryPage/ GlossaryPage.component.tsx; ui:utils/ GlossaryPureUtils.ts
+- 이 파일을 씀 (11): ui:components/Customization/GenericWidget/ GenericWidget.tsx; ui:components/Glossary/ GlossaryV1.component.tsx; ui:components/Glossary/GlossaryDetails/ GlossaryDetails.component.tsx; ui:components/Glossary/GlossaryHeader/ GlossaryHeader.component.tsx; ui:components/Glossary/GlossaryTermTab/ GlossaryTermTab.component.tsx, GlossaryTermTab.interface.ts, GlossaryTermTab.utils.ts; ui:components/Glossary/GlossaryTerms/ GlossaryTermsV1.component.tsx; ui:components/Glossary/GlossaryVersion/ GlossaryVersion.component.tsx; ui:pages/Glossary/GlossaryPage/ GlossaryPage.component.tsx; ui:utils/ GlossaryPureUtils.ts
 - 이 파일이 씀 (2): ui:rest/ glossaryAPI.ts; ui:utils/ GlossaryPureUtils.ts
 - 쓰는 스키마 (2): schema:entity/data/ glossary.json, glossaryTerm.json

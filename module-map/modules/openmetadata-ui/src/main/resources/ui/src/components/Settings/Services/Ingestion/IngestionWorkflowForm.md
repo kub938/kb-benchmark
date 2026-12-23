@@ -9,5 +9,5 @@
 
 ## ProfileSampleConfigField.tsx
 - 이 파일을 씀 (1): ui:components/Settings/Services/Ingestion/IngestionWorkflowForm/ IngestionWorkflowForm.tsx
-- 이 파일이 씀 (11): ui-core:/ index.ts; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/grid/ grid.tsx; ui-core:components/base/input/ input.tsx; ui-core:components/base/toggle/ toggle.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Plus.tsx, Trash01.tsx; ui:constants/ profiler.constant.ts; ui:utils/ ProfileSampleConfigUtils.ts
+- 이 파일이 씀 (12): ui-core:/ index.ts; ui-core:components/base/buttons/ button-utility.tsx, button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/grid/ grid.tsx; ui-core:components/base/input/ input.tsx; ui-core:components/base/toggle/ toggle.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Plus.tsx, Trash01.tsx; ui:constants/ profiler.constant.ts; ui:utils/ ProfileSampleConfigUtils.ts
 - 쓰는 스키마 (1): schema:metadataIngestion/ databaseServiceProfilerPipeline.json

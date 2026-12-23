@@ -3,7 +3,7 @@
 알림 처리 이력 원장. AlertLedger, AlertProgress, AlertRecord, DestinationOutcome, HealthStreak 로 알림이 읽은 위치와 대상별 전송 결과, 대기 건수를 기록한다.
 
 ## AlertLedger.java
-- 이 파일을 씀 (5): service:alerting/ AlertDiagnostics.java, AlertPublisher.java; service:events/consumer/ AbstractEventConsumer.java, AlertTick.java; service:events/consumer/ledger/ AlertRecord.java
+- 이 파일을 씀 (4): service:alerting/ AlertPublisher.java; service:events/consumer/ AbstractEventConsumer.java, AlertTick.java; service:events/consumer/ledger/ AlertRecord.java
 - 이 파일이 씀 (8): service:/ Entity.java; service:events/consumer/ AlertTelemetry.java; service:events/consumer/ledger/ AlertRecord.java, DestinationOutcome.java, HealthStreak.java, LedgerKeys.java; service:jdbi3/ EventSubscriptionDAOs.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (8): schema:events/ alertEventInProgress.json, alertGapWait.json, alertHealth.json, alertMetrics.json, destinationHealth.json, eventSubscription.json, eventSubscriptionOffset.json; schema:type/ changeEvent.json
 
@@ -15,7 +15,7 @@
 ## AlertRecord.java
 - 이 파일을 씀 (9): service:alerting/ AlertDiagnostics.java; service:events/consumer/ AlertTick.java; service:events/consumer/ledger/ AlertLedger.java, AlertProgress.java; service:events/consumer/schedule/ AlertJobs.java, AlertReconciler.java, EventSubscriptionScheduler.java; service:jdbi3/ EventSubscriptionRepository.java; service:migration/utils/v210/ AlertBacklogMigration.java
 - 이 파일이 씀 (6): service:/ Entity.java; service:events/consumer/ledger/ AlertLedger.java, LedgerKeys.java; service:jdbi3/ CollectionDAO.java, EventSubscriptionDAOs.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
-- 쓰는 스키마 (4): schema:events/ alertHealth.json, alertMetrics.json, eventSubscription.json, eventSubscriptionOffset.json
+- 쓰는 스키마 (5): schema:events/ alertHealth.json, alertMetrics.json, destinationHealth.json, eventSubscription.json, eventSubscriptionOffset.json
 
 ## DestinationOutcome.java
 - 이 파일을 씀 (7): service:alerting/delivery/ ChannelDispatch.java, ChannelResult.java, TickHealth.java, UnservedDestination.java; service:events/consumer/ AlertTelemetry.java; service:events/consumer/ledger/ AlertLedger.java, HealthStreak.java

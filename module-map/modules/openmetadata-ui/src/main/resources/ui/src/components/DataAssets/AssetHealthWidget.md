@@ -13,7 +13,7 @@
 
 ## AssetHealthWidget.constant.ts
 - 이 파일을 씀 (3): ui:components/DataAssets/AssetHealthWidget/ AssetHealthRowItem.component.tsx, AssetHealthWidget.component.tsx, AssetHealthWidget.utils.ts
-- 이 파일이 씀 (5): ui-core:icons/ Activity.tsx, AlertTriangle.tsx, File04.tsx, Shield01.tsx; ui:components/DataAssets/AssetHealthWidget/ AssetHealthWidget.interface.ts
+- 이 파일이 씀 (5): ui-core:icons/ Activity.tsx, Alert.tsx, File04.tsx, Shield01.tsx; ui:components/DataAssets/AssetHealthWidget/ AssetHealthWidget.interface.ts
 - 쓰는 스키마 (2): schema:entity/data/ dataContract.json; schema:entity/services/ingestionPipelines/ ingestionPipeline.json
 
 ## AssetHealthWidget.interface.ts

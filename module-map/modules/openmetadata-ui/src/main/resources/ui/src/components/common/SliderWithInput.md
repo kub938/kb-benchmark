@@ -7,4 +7,4 @@
 
 ## SliderWithInput.tsx
 - 이 파일을 씀 (1): ui:components/Database/Profiler/TableProfiler/ProfilerSettingsModal/ ProfilerSettingsModal.tsx
-- 이 파일이 씀 (7): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/input/ number-input.tsx; ui-core:components/base/slider/ slider.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui-core:icons/ XClose.tsx; ui:components/common/SliderWithInput/ SliderWithInput.interface.ts
+- 이 파일이 씀 (6): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/base/input/ number-input.tsx; ui-core:components/base/slider/ slider.tsx; ui-core:icons/ XClose.tsx; ui:components/common/SliderWithInput/ SliderWithInput.interface.ts

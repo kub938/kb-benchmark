@@ -9,5 +9,5 @@
 
 ## RolesDetailPageList.component.tsx
 - 이 파일을 씀 (1): ui:pages/RolesPage/RolesDetailPage/ RolesDetailPage.tsx
-- 이 파일이 씀 (7): ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui:components/common/Table/ Table.interface.ts, TableV2.tsx; ui:utils/ EntityNameUtils.ts, RouterUtils.ts, TableColumn.util.tsx
+- 이 파일이 씀 (7): ui-core:components/base/buttons/ button-utility.tsx; ui-core:icons/ MinusCircle.tsx; ui:components/common/Table/ Table.interface.ts, TableV2.tsx; ui:utils/ EntityNameUtils.ts, RouterUtils.ts, TableColumn.util.tsx
 - 쓰는 스키마 (1): schema:type/ entityReference.json

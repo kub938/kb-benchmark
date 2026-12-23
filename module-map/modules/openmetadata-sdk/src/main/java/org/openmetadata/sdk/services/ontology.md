@@ -70,7 +70,7 @@ SDK 의 온톨로지 REST 클라이언트. OntologyService, OntologyChangeSetSer
 ## OntologyService.java
 - 이 파일을 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
 - 이 파일이 씀 (4): openmetadata-sdk/src/main/java/org/openmetadata/sdk/network/ HttpClient.java, HttpMethod.java, RequestOptions.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/ EntityServiceBase.java
-- 쓰는 스키마 (11): schema:api/data/ activateOntologyRelease.json, captureOntologyRelease.json, createOntology.json, nativeOntologyImportDetection.json, nativeOntologyImportPreview.json, nativeOntologyImportSummary.json, ontologyWorkingDiff.json, previewNativeOntologyImport.json; schema:entity/data/ ontology.json, ontologyRelease.json; schema:type/ ontologyState.json
+- 쓰는 스키마 (12): schema:api/data/ activateOntologyRelease.json, captureOntologyRelease.json, createOntology.json, nativeOntologyImportDetection.json, nativeOntologyImportPreview.json, nativeOntologyImportSummary.json, ontologyProfileReport.json, ontologyWorkingDiff.json, previewNativeOntologyImport.json; schema:entity/data/ ontology.json, ontologyRelease.json; schema:type/ ontologyState.json
 
 ## RelationshipTypeService.java
 - 이 파일을 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java

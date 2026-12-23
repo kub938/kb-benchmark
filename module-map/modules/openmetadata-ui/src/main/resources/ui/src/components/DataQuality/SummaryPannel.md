@@ -4,7 +4,7 @@
 
 ## PieChartSummaryPanel.component.tsx
 - 이 파일을 씀 (2): ui:components/DataQuality/TestCases/ TestCases.component.tsx; ui:components/DataQuality/TestSuite/TestSuiteList/ TestSuites.component.tsx
-- 이 파일이 씀 (6): ui-core:charts/ types.ts; ui-core:components/base/grid/ grid.tsx; ui:components/DataQuality/SummaryPannel/ SummaryPanel.interface.ts, useTestSummaryCards.ts; ui:components/DataQuality/SummaryPannel/SummaryPieChartCard/ SummaryPieChartCard.component.tsx; ui:utils/common/ layout.utils.ts
+- 이 파일이 씀 (9): ui-core:charts/ types.ts; ui-core:components/base/grid/ grid.tsx; ui-core:icons/ All.tsx, DataHealthScore.tsx, EntityReferenceType.tsx; ui:components/DataQuality/SummaryPannel/ SummaryPanel.interface.ts, useTestSummaryCards.ts; ui:components/DataQuality/SummaryPannel/SummaryPieChartCard/ SummaryPieChartCard.component.tsx; ui:utils/common/ layout.utils.ts
 
 ## SummaryDonut.component.tsx
 - 이 파일을 씀 (2): ui:components/DataQuality/SummaryPannel/SummaryPieChartCard/ SummaryPieChartCard.component.tsx; ui:components/observability/DataQuality/ DqSummaryPanel.tsx

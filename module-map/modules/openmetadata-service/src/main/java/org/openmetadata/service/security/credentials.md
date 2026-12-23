@@ -63,7 +63,7 @@
 - 이 파일이 씀 (1): service:security/credentials/ Sha256Words.java
 
 ## TokenDigest.java
-- 이 파일을 씀 (5): service:security/credentials/ CheckDecision.java, CredentialRecord.java, CredentialVerifier.java, JdbiCredentialSource.java, VerifiedCredentials.java
+- 이 파일을 씀 (6): service:security/credentials/ CheckDecision.java, CredentialRecord.java, CredentialVerifier.java, JdbiCredentialSource.java, VerifiedCredentials.java; service:security/saml/ JwtTokenCacheManager.java
 - 이 파일이 씀 (1): service:security/credentials/ Sha256Words.java
 
 ## VerifiedCredentials.java

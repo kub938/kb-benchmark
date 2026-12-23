@@ -7,7 +7,7 @@
 - 이 파일이 씀 (2): service:events/consumer/ ConsumerJob.java; service:events/consumer/schedule/ AlertJobs.java
 
 ## AlertJobs.java
-- 이 파일을 씀 (8): service:apps/ ApplicationHandler.java; service:events/consumer/ AbstractEventConsumer.java, AlertTick.java; service:events/consumer/schedule/ AlertJobView.java, AlertReconciler.java, EventSubscriptionScheduler.java; service:jdbi3/ EventSubscriptionRepository.java; service:resources/events/subscription/ EventSubscriptionResource.java
+- 이 파일을 씀 (7): service:events/consumer/ AbstractEventConsumer.java, AlertTick.java; service:events/consumer/schedule/ AlertJobView.java, AlertReconciler.java, EventSubscriptionScheduler.java; service:jdbi3/ EventSubscriptionRepository.java; service:resources/events/subscription/ EventSubscriptionResource.java
 - 이 파일이 씀 (6): service:events/consumer/ AlertRows.java, ConsumerJob.java; service:events/consumer/ledger/ AlertRecord.java; service:events/consumer/schedule/ AlertJobView.java, EventSubscriptionScheduler.java; service:util/ PostCommitActionQueue.java
 - 쓰는 스키마 (1): schema:events/ eventSubscription.json
 

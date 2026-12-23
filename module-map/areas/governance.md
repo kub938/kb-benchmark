@@ -15,13 +15,13 @@ Governance workflows, approvals, intake forms, rules.
 - 이어진 모듈: schema:governance/changeRequest, service:jdbi3, schema:type, service:governance/workflows
 
 ## service:governance/workflows
-거버넌스 워크플로 엔진(Flowable). WorkflowHandler 가 프로세스를 배포·실행하고 WorkflowInstanceListener, WorkflowFailureListener, 온톨로지 승인 워크플로가 상태를 기록한다.
-- 파일 29개
-- 이어진 모듈: service:jdbi3, service:governance/workflows/elements/nodes/automatedTask/impl, service:governance/workflows/elements/nodes/userTask/impl, service:governance/workflows/elements/nodes/automatedTask
+거버넌스 워크플로 엔진. WorkflowHandler 가 Flowable 엔진과 배포, 실행을 관리하고, 실패와 종료 리스너, 트리거 필드, 온톨로지 승인 워크플로, 인스턴스 종료를 처리한다.
+- 파일 31개
+- 이어진 모듈: service:jdbi3, service:governance/workflows/elements/nodes/automatedTask/impl, service:governance/workflows/elements/nodes/userTask/impl, schema:type
 
 ## service:governance/workflows/elements
-워크플로 요소의 공통 구조. NodeFactory 와 NodeFactoryRegistry 가 노드를, TriggerFactory 가 트리거를 만들고 Edge 가 노드를 잇는다.
-- 파일 6개
+워크플로 정의를 Flowable 요소로 만드는 계층. NodeFactory 와 NodeFactoryRegistry 가 노드를 생성하고 TriggerFactory 가 트리거를 만들며 Edge 가 연결 조건을 추가한다.
+- 파일 7개
 - 이어진 모듈: service:governance/workflows/elements/nodes/automatedTask, schema:governance/workflows/elements/nodes/automatedTask, service:governance/workflows, service:governance/workflows/elements/triggers
 
 ## service:governance/workflows/elements/nodes/automatedTask
@@ -80,8 +80,8 @@ WebhookSinkProvider 가 엔티티 데이터를 HTTP 웹훅으로 보낸다. 재�
 - 이어진 모듈: service:governance/workflows/elements/nodes/userTask, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, schema:type
 
 ## service:governance/workflows/elements/nodes/userTask/impl
-워크플로 사용자 승인 태스크 구현. SetApprovalAssigneesImpl 이 승인 담당자를 정하고 ExpireOnTimerImpl 이 만료를, ResolveHeldChangeImpl 이 보류된 변경 요청 처리를 맡는다.
-- 파일 9개
+승인 사용자 작업 구현. SetApprovalAssigneesImpl 이 담당자를 정하고, OwnerCascade 가 소유자 대체 규칙을 적용하며, ApprovalOutcomeRecorder 가 단계별 결정을 기록하고 ExpireOnTimerImpl 이 만료를 처리한다.
+- 파일 12개
 - 이어진 모듈: service:governance/workflows, service:governance/workflows/elements/nodes/userTask, service:jdbi3, service:governance/approval
 
 ## service:governance/workflows/elements/triggers
@@ -120,14 +120,14 @@ Flowable 실행 잠금을 푸는 SQL 매퍼. UnlockExecutionSql 과 UnlockJobSql
 - 이어진 모듈: service:governance/approval, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, schema:type, common/src/main/java/org/openmetadata/common/utils
 
 ## service:jdbi3
-jdbi3 저장소 계층. EntityRepository 와 테이블·대시보드·용어집·태그·KPI 등 엔티티별 Repository, CollectionDAO, ListFilter 가 DB 저장과 조회, 필드 채우기를 맡는다.
-- 이 영역의 파일 6개 (폴더 전체 201개): GovernanceDAOs.java, WorkflowDefinitionRepository.java, WorkflowDocStoreDAOs.java, WorkflowInstanceRepository.java, WorkflowInstanceStateRepository.java, WorkflowRepository.java
-- 이어진 모듈: service:governance/workflows, service:governance/approval, schema:governance/workflows, service:jdbi3/locator
+엔티티 저장소 계층. EntityRepository 와 엔티티별 Repository, CollectionDAO 와 DAO 인터페이스가 DB 조회와 저장을 맡고, 태그 적용과 컬럼, 활동 스트림, 리니지, 컨텍스트 메모리를 처리한다.
+- 이 영역의 파일 6개 (폴더 전체 211개): GovernanceDAOs.java, WorkflowDefinitionRepository.java, WorkflowDocStoreDAOs.java, WorkflowInstanceRepository.java, WorkflowInstanceStateRepository.java, WorkflowRepository.java
+- 이어진 모듈: service:governance/workflows, service:governance/approval, schema:governance/workflows, service:util
 
 ## service:resources/governance
 거버넌스 REST API. ChangeRequestResource 변경 요청, IntakeFormResource 인테이크 양식, WorkflowDefinitionResource 워크플로 정의, 워크플로 인스턴스와 상태 조회를 제공한다.
 - 파일 7개
-- 이어진 모듈: service:jdbi3, service:security/policyevaluator, service:resources, schema:api/governance
+- 이어진 모듈: service:jdbi3, service:security/policyevaluator, service:resources, service:
 
 ## service:rules
 엔티티 규칙(RuleEngine)을 JsonLogic 으로 평가하는 모듈. LogicOps 가 사용자 정의 연산을 더하고 RuleEngine 이 생성·수정 시 시맨틱 규칙을 검사해 RuleValidationException 을 던진다.
@@ -135,6 +135,6 @@ jdbi3 저장소 계층. EntityRepository 와 테이블·대시보드·용어집�
 - 이어진 모듈: schema:type, service:jdbi3, common/src/main/java/org/openmetadata/common/utils, service:
 
 ## service:util
-서버 공용 유틸. EntityUtil, FullyQualifiedName, EntityETag, AsyncService, DescriptionSanitizer, ChildFieldResolver, FlowableCleanup, OutboundUrlPolicy, ODCSConverter 등이 있다.
-- 이 영역의 파일 2개 (폴더 전체 93개): IntakeFormUtil.java, IntakeFormValidator.java
+서버 공용 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, DescriptionSanitizer, AsyncService, EmailUtil 외에 엔티티 관계 정리, 파티션 관리, CSV 내보내기와 가져오기 메시지 모델이 있다.
+- 이 영역의 파일 2개 (폴더 전체 102개): IntakeFormUtil.java, IntakeFormValidator.java
 - 이어진 모듈: service:jdbi3, common/src/main/java/org/openmetadata/common/utils, schema:governance, service:

@@ -10,11 +10,11 @@
 - 이 파일을 씀 (5): ui:components/WorkflowDefinitions/WorkflowBuilder/forms/ConditionBuilder/ ConditionBuilder.constants.ts, ConditionBuilder.tsx, conditionBuilderTransformer.ts, conditionBuilderValueFetchers.ts, index.ts
 
 ## ConditionBuilder.tsx
-- 이 파일을 씀 (3): ui:components/WorkflowDefinitions/WorkflowBuilder/forms/ CheckChangeDescriptionForm.tsx, index.ts; ui:components/WorkflowDefinitions/WorkflowBuilder/forms/ConditionBuilder/ index.ts
-- 이 파일이 씀 (15): ui-core:/ index.ts; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/input/ input.tsx; ui-core:components/base/select/ select.tsx; ui-core:components/base/toggle/ toggle.tsx; ui-core:icons/ Plus.tsx, Trash01.tsx; ui:components/WorkflowDefinitions/WorkflowBuilder/forms/ConditionBuilder/ ConditionBuilder.constants.ts, ConditionBuilder.interface.ts, conditionBuilderTransformer.ts; ui:components/common/GlossaryTermPicker/ GlossaryTagSuggestionUtils.tsx, GlossaryTermPicker.tsx; ui:constants/ char.constants.ts; ui:contexts/ WorkflowModeContext.tsx
+- 이 파일을 씀 (2): ui:components/WorkflowDefinitions/WorkflowBuilder/forms/ CheckChangeDescriptionForm.tsx; ui:components/WorkflowDefinitions/WorkflowBuilder/forms/ConditionBuilder/ index.ts
+- 이 파일이 씀 (16): ui-core:/ index.ts; ui-core:components/base/buttons/ button-utility.tsx, button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/input/ input.tsx; ui-core:components/base/select/ select.tsx; ui-core:components/base/toggle/ toggle.tsx; ui-core:icons/ Plus.tsx, Trash01.tsx; ui:components/WorkflowDefinitions/WorkflowBuilder/forms/ConditionBuilder/ ConditionBuilder.constants.ts, ConditionBuilder.interface.ts, conditionBuilderTransformer.ts; ui:components/common/GlossaryTermPicker/ GlossaryTagSuggestionUtils.tsx, GlossaryTermPicker.tsx; ui:constants/ char.constants.ts; ui:contexts/ WorkflowModeContext.tsx
 
 ## conditionBuilderTransformer.ts
-- 이 파일을 씀 (4): ui:components/WorkflowDefinitions/WorkflowBuilder/forms/ CheckChangeDescriptionForm.tsx, index.ts; ui:components/WorkflowDefinitions/WorkflowBuilder/forms/ConditionBuilder/ ConditionBuilder.tsx, index.ts
+- 이 파일을 씀 (3): ui:components/WorkflowDefinitions/WorkflowBuilder/forms/ CheckChangeDescriptionForm.tsx; ui:components/WorkflowDefinitions/WorkflowBuilder/forms/ConditionBuilder/ ConditionBuilder.tsx, index.ts
 - 이 파일이 씀 (1): ui:components/WorkflowDefinitions/WorkflowBuilder/forms/ConditionBuilder/ ConditionBuilder.interface.ts
 
 ## conditionBuilderValueFetchers.ts

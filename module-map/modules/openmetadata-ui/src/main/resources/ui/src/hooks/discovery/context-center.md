@@ -1,8 +1,23 @@
 # openmetadata-ui/src/main/resources/ui/src/hooks/discovery/context-center
 
-컨텍스트 센터의 메모리 충돌 검토를 조회하는 훅 useMemoryConflictReviews. 관리자에게는 전체, 그 외에는 본인과 팀에 배정된 열린 검토를 돌려준다.
+컨텍스트 센터 메모리 훅. 메모리 동작 권한, 충돌 검토 목록, 문서 메모리 추출 상태(useMemoryExtraction), 상태 사유 해석을 제공한다.
+
+## useMemoryActionPermissions.ts
+- 이 파일을 씀 (3): ui:components/ContextCenter/MemoriesView/ MemoriesView.component.tsx, MemoriesView.interface.ts; ui:pages/ContextCenterPage/ContextCenterMemoriesPage/ ContextCenterMemoriesPage.tsx
+- 이 파일이 씀 (5): ui:context/PermissionProvider/ PermissionProvider.interface.ts; ui:enums/ permissions.enum.ts; ui:hooks/ useApplicationStore.ts; ui:hooks/useEntityPermissions/ useBulkEntityPermissions.ts; ui:utils/ PermissionDerivation.ts
+- 쓰는 스키마 (1): schema:entity/context/ contextMemory.json
 
 ## useMemoryConflictReviews.ts
 - 이 파일을 씀 (1): ui:pages/ContextCenterPage/ContextCenterMemoriesPage/ ContextCenterMemoriesPage.tsx
 - 이 파일이 씀 (2): ui:rest/ tasksAPI.ts; ui:utils/ ContextCenterQueryKeys.ts
 - 쓰는 스키마 (2): schema:api/tasks/ createTask.json; schema:entity/tasks/ task.json
+
+## useMemoryExtraction.ts
+- 이 파일을 씀 (3): ui:components/ContextCenter/DocumentsView/ DocumentsView.component.tsx; ui:components/discovery/context-center/MemoryExtractionButton/ MemoryExtractionButton.tsx; ui:components/discovery/context-center/MemoryExtractionMenuItem/ MemoryExtractionMenuItem.tsx
+- 이 파일이 씀 (7): ui:constants/ Auth.constants.ts, ContextCenter.constants.ts; ui:hooks/ useApplicationStore.ts; ui:rest/ contextMemoryAPI.ts; ui:utils/ ContextCenterQueryKeys.ts, ToastUtils.ts; ui:utils/discovery/context-center/ memoryExtraction.utils.ts
+- 쓰는 스키마 (1): schema:entity/ type.json
+
+## useMemoryStatusReason.ts
+- 이 파일을 씀 (2): ui:components/ContextCenter/CreateMemoryModal/ CreateMemoryModal.component.tsx; ui:components/ContextCenter/MemoriesView/ MemoriesView.component.tsx
+- 이 파일이 씀 (4): ui:constants/ ContextCenter.constants.ts; ui:rest/ contextMemoryAPI.ts; ui:utils/ ContextCenterQueryKeys.ts, EntityNameUtils.ts
+- 쓰는 스키마 (2): schema:entity/context/ contextMemory.json; schema:type/ entityHistory.json

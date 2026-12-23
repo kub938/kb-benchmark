@@ -1,6 +1,6 @@
 # openmetadata-ui/src/main/resources/ui/src/components/common/CustomPropertyTable/CustomPropertyCard
 
-커스텀 속성 카드 UI. CustomPropertyCard 와 CardList, 유형별 렌더러, 검색·정렬 바, 편집 모달, 버전 목록, PropertyValueChip 값 칩을 제공한다.
+엔티티의 커스텀 속성 카드 화면. CustomPropertyCard 와 CustomPropertyCardList 가 속성을 검색·정렬해 보여 주고, 편집 모달, 값 칩(PropertyValueChip), 버전 비교 목록을 제공한다.
 
 ## CollapsibleChipList.interface.ts
 - 이 파일을 씀 (1): ui:components/common/CustomPropertyTable/CustomPropertyCard/ CollapsibleChipList.tsx
@@ -20,10 +20,10 @@
 
 ## CustomPropertyCard.tsx
 - 이 파일을 씀 (3): ui:components/common/CustomPropertyTable/CustomPropertiesWidget/ CustomPropertiesRightPanel.tsx, CustomPropertyLayoutEditor.tsx; ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyCardList.tsx
-- 이 파일이 씀 (14): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Plus.tsx; ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyCard.constants.ts, CustomPropertyCard.interface.ts, CustomPropertyCard.utils.ts, CustomPropertyEditModal.tsx, CustomPropertyHeader.tsx, CustomPropertyRenderers.ts; ui:components/common/WidgetActionButton/ WidgetActionButton.tsx; ui:utils/ EntityNameUtils.ts, ToastUtils.ts
+- 이 파일이 씀 (15): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx, button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Edit01.tsx, Plus.tsx; ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyCard.constants.ts, CustomPropertyCard.interface.ts, CustomPropertyCard.utils.ts, CustomPropertyEditModal.tsx, CustomPropertyHeader.tsx, CustomPropertyRenderers.ts; ui:utils/ EntityNameUtils.ts, ToastUtils.ts
 
 ## CustomPropertyCard.utils.ts
-- 이 파일을 씀 (15): ui:components/Settings/CustomProperty/ CustomPropertyTable.utils.ts; ui:components/common/CustomPropertyTable/CustomPropertiesWidget/ CustomPropertiesRightPanel.tsx, CustomPropertiesWidget.utils.ts, CustomPropertyListItem.tsx, CustomPropertyListItem.utils.ts, CustomPropertyPicker.tsx; ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyCard.tsx, CustomPropertyCardList.tsx, CustomPropertyEditModal.tsx, CustomPropertyHeader.tsx, CustomPropertyVersionList.tsx; ui:components/common/CustomPropertyTable/CustomPropertyCard/renderers/ DatePropertyValue.tsx, TextPropertyValue.tsx; ui:components/discovery/personal-space/Profile/customProperties/ CustomPropertiesList.tsx, CustomPropertyRow.tsx
+- 이 파일을 씀 (16): ui:components/Database/SchemaTable/ ColumnCustomPropertyCell.tsx; ui:components/Settings/CustomProperty/ CustomPropertyTable.utils.ts; ui:components/common/CustomPropertyTable/CustomPropertiesWidget/ CustomPropertiesRightPanel.tsx, CustomPropertiesWidget.utils.ts, CustomPropertyListItem.tsx, CustomPropertyListItem.utils.ts, CustomPropertyPicker.tsx; ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyCard.tsx, CustomPropertyCardList.tsx, CustomPropertyEditModal.tsx, CustomPropertyHeader.tsx, CustomPropertyVersionList.tsx; ui:components/common/CustomPropertyTable/CustomPropertyCard/renderers/ DatePropertyValue.tsx, TextPropertyValue.tsx; ui:components/discovery/personal-space/Profile/customProperties/ CustomPropertiesList.tsx, CustomPropertyRow.tsx
 - 이 파일이 씀 (3): ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyCard.constants.ts, CustomPropertyCard.interface.ts; ui:constants/ CustomProperty.constants.ts
 - 쓰는 스키마 (1): schema:type/ customProperty.json
 
@@ -40,7 +40,7 @@
 - 쓰는 스키마 (1): schema:type/ customProperty.json
 
 ## CustomPropertyEditModal.tsx
-- 이 파일을 씀 (2): ui:components/common/CustomPropertyTable/CustomPropertiesWidget/ CustomPropertyListItem.tsx; ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyCard.tsx
+- 이 파일을 씀 (3): ui:components/Database/SchemaTable/ ColumnCustomPropertyCell.tsx; ui:components/common/CustomPropertyTable/CustomPropertiesWidget/ CustomPropertyListItem.tsx; ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyCard.tsx
 - 이 파일이 씀 (6): ui-core:components/application/modals/ modal.tsx; ui-core:components/base/buttons/ button.tsx; ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyCard.utils.ts, CustomPropertyEditModal.interface.ts, CustomPropertyRenderers.ts; ui:utils/ EntityNameUtils.ts
 
 ## CustomPropertyHeader.tsx
@@ -48,7 +48,7 @@
 - 이 파일이 씀 (9): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/foundations/ typography.tsx; ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyCard.constants.ts, CustomPropertyCard.interface.ts, CustomPropertyCard.utils.ts, CustomPropertyRenderers.ts; ui:utils/ BlockEditorPureUtils.ts, EntityNameUtils.ts
 
 ## CustomPropertyRenderers.ts
-- 이 파일을 씀 (4): ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyCard.tsx, CustomPropertyEditModal.tsx, CustomPropertyHeader.tsx; ui:components/discovery/personal-space/Profile/customProperties/ CustomPropertyRow.tsx
+- 이 파일을 씀 (5): ui:components/Database/SchemaTable/ ColumnCustomPropertyCell.tsx; ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyCard.tsx, CustomPropertyEditModal.tsx, CustomPropertyHeader.tsx; ui:components/discovery/personal-space/Profile/customProperties/ CustomPropertyRow.tsx
 - 이 파일이 씀 (11): ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyCard.interface.ts; ui:components/common/CustomPropertyTable/CustomPropertyCard/renderers/ DatePropertyValue.tsx, EntityReferencePropertyValue.tsx, EnumPropertyValue.tsx, HyperlinkPropertyValue.tsx, MarkdownPropertyValue.tsx, SqlPropertyValue.tsx, TablePropertyValue.tsx, TextPropertyValue.tsx, TimeIntervalPropertyValue.tsx; ui:constants/ CustomProperty.constants.ts
 
 ## CustomPropertySearchSortBar.tsx
@@ -61,7 +61,11 @@
 
 ## CustomPropertyVersionList.tsx
 - 이 파일을 씀 (1): ui:components/common/CustomPropertyTable/ CustomPropertyTable.tsx
-- 이 파일이 씀 (6): ui-core:components/base/card/ card.tsx; ui:components/common/CustomPropertyTable/CustomPropertiesWidget/ CustomPropertyListItem.tsx, CustomPropertyListItem.utils.ts; ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyCard.utils.ts, CustomPropertyVersionList.interface.ts; ui:components/common/RichTextEditor/ RichTextEditorPreviewerV1.tsx
+- 이 파일이 씀 (5): ui-core:components/base/card/ card.tsx; ui:components/common/CustomPropertyTable/CustomPropertiesWidget/ CustomPropertyListItem.tsx; ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyCard.utils.ts, CustomPropertyVersionList.interface.ts, CustomPropertyVersionValue.tsx
+
+## CustomPropertyVersionValue.tsx
+- 이 파일을 씀 (2): ui:components/common/CustomPropertyTable/CustomPropertiesWidget/ CustomPropertiesRightPanel.tsx; ui:components/common/CustomPropertyTable/CustomPropertyCard/ CustomPropertyVersionList.tsx
+- 이 파일이 씀 (2): ui:components/common/CustomPropertyTable/CustomPropertiesWidget/ CustomPropertyListItem.utils.ts; ui:components/common/RichTextEditor/ RichTextEditorPreviewerV1.tsx
 - 쓰는 스키마 (1): schema:type/ customProperty.json
 
 ## PropertyValueChip.interface.ts

@@ -4,5 +4,5 @@
 
 ## EntitySummaryDetails.tsx
 - 이 파일을 씀 (2): ui:components/Database/TableDataCardBody/ TableDataCardBody.tsx; ui:components/MyData/RightSidebar/ FollowingWidget.tsx
-- 이 파일이 씀 (5): ui-core:components/base/tooltip/ tooltip.tsx; ui:components/common/ProfilePicture/ ProfilePicture.tsx; ui:constants/ constants.ts; ui:hooks/ useApplicationStore.ts; ui:utils/ TeamUtils.ts
+- 이 파일이 씀 (9): ui-core:components/base/tooltip/ tooltip.tsx; ui-core:icons/ Globe01.tsx, InfoCircle.tsx, LinkExternal01.tsx, Teams.tsx; ui:components/common/ProfilePicture/ ProfilePicture.tsx; ui:constants/ constants.ts; ui:hooks/ useApplicationStore.ts; ui:utils/ TeamUtils.ts
 - 쓰는 스키마 (2): schema:entity/data/ dashboard.json; schema:type/ tagLabel.json

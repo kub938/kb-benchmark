@@ -7,4 +7,5 @@
 ## ui:components/PageLayoutV1
 페이지 공통 레이아웃 PageLayoutV1 과 엔티티 탭 그리드 클래스 상수를 제공한다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(PageLayoutV1.constants.ts); 이름은 그대로
 - 이어진 모듈: ui:pages/PoliciesPage/PoliciesDetailPage, ui:pages/APICollectionPage, ui-core:components/base/box, ui-core:components/base/grid

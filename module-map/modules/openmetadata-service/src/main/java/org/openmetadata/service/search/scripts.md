@@ -7,5 +7,5 @@
 - 이 파일이 씀 (2): service:search/capability/ EntityIndexCapability.java; service:search/scripts/ SoftDeleteScript.java
 
 ## SoftDeleteScript.java
-- 이 파일을 씀 (3): service:search/ SearchRepository.java; service:search/scripts/ IndexUpdateScript.java; service:search/validation/ IndexMappingValidator.java
+- 이 파일을 씀 (2): service:search/ SearchRepository.java; service:search/scripts/ IndexUpdateScript.java
 - 이 파일이 씀 (2): service:search/capability/ EntityIndexCapability.java; service:search/scripts/ IndexUpdateScript.java

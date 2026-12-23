@@ -4,7 +4,7 @@
 
 ## PersonaSelectableList.component.tsx
 - 이 파일을 씀 (2): ui:components/Settings/Team/TeamDetails/TeamsHeaderSection/ TeamsInfo.component.tsx; ui:components/Settings/Users/UserProfilePersona/ UserProfilePersona.component.tsx
-- 이 파일이 씀 (12): ui-core:/ index.ts; ui-core:components/application/popover/ popover.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/foundations/ typography.tsx; ui:components/MyData/Persona/PersonaSelectableList/ PersonaSelectableList.interface.ts; ui:components/common/WidgetActionButton/ WidgetActionButton.tsx; ui:constants/ constants.ts; ui:enums/ entity.enum.ts; ui:rest/ PersonaAPI.ts; ui:utils/ EntityNameUtils.ts, EntityReferenceUtils.ts
+- 이 파일이 씀 (15): ui-core:/ index.ts; ui-core:components/application/popover/ popover.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ CloseCircleFilled.tsx, Edit01.tsx, Persona.tsx, Save.tsx; ui:components/MyData/Persona/PersonaSelectableList/ PersonaSelectableList.interface.ts; ui:constants/ constants.ts; ui:enums/ entity.enum.ts; ui:rest/ PersonaAPI.ts; ui:utils/ EntityNameUtils.ts, EntityReferenceUtils.ts
 - 쓰는 스키마 (1): schema:entity/ type.json
 
 ## PersonaSelectableList.interface.ts

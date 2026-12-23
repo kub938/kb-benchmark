@@ -5,61 +5,78 @@ Secrets managers and the encrypted connection fields they protect.
 경로 앞의 service:, ui:, ui-core:, schema: 는 줄인 표시다. 고를 때 이대로 적으면 된다.
 
 ## service:alerting/channel
-알림 채널의 공통 골격. Channel, Channels 레지스트리, Destination 과 DestinationValidation, ChannelDelivery, IsolatedSends 가 목적지 검증과 대상별 개별 발송을 처리한다.
-- 이 영역의 파일 1개 (폴더 전체 19개): DestinationSecrets.java
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DestinationValidation.java); 이름은 그대로
-- 이어진 모듈: common/src/main/java/org/openmetadata/common/utils, service:jdbi3, service:resources/events/subscription, schema:events
+알림 목적지 전송 채널. Channel 과 Transport 로 전송 방식을 나누고, DestinationSecrets 와 ConfigSecrets 가 웹훅 비밀값을 암호화하고 마스킹하며, DestinationValidation 이 설정을 검증한다.
+- 이 영역의 파일 5개 (폴더 전체 25개): ConfigSecrets.java, DestinationSecretGuards.java, DestinationSecrets.java, ProfileWebhookSecrets.java, WebhookSecrets.java
+- 이어진 모듈: service:jdbi3, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, service:alerting/channel/webhook, service:fernet
 
 ## service:alerting/channel/webhook
 웹훅 알림 채널. WebhookChannel, GenericPublisher 가 변경 이벤트를 JSON 으로 HTTP 엔드포인트에 보내며 WebhookRequests 가 헤더·서명·OAuth2 토큰을, WebhookConfigRules 가 설정 검증을 맡는다.
 - 이 영역의 파일 1개 (폴더 전체 7개): SecretWebhookConfigRules.java
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(WebhookAddresses.java, WebhookRequests.java); 새 이름: withoutReceivers, literally
-- 이어진 모듈: schema:entity/events/authentication, common/src/main/java/org/openmetadata/common/utils, service:alerting/channel/gchat, service:alerting/channel/slack
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(SecretWebhookConfigRules.java, WebhookAddresses.java, WebhookConfigRules.java, WebhookRequests.java); 새 이름: secretFields, ofProfile, withoutReceivers, literally; 없어진 이름: encryptSecrets, encryptedBearer, encryptedOAuth2, store, encrypted, decryptWebhookSecretKey
+- 이어진 모듈: service:alerting/channel, service:alerting/channel/gchat, service:alerting/channel/slack, service:alerting/channel/teams
 
 ## service:config/source
 배포 설정과 DB 에 모두 있는 설정의 출처 조정. DeploymentConfigReconciler, SettingsMerge 가 서버 시작 때 병합하고 SettingsChangeWatcher 가 다른 서버의 변경을 감지한다.
 - 이 영역의 파일 1개 (폴더 전체 42개): SettingsSecrets.java
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(SettingsSecrets.java); 새 이름: rejectForeignEncryptedSecrets
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 6개 바뀜(DeploymentConfig.java, DeploymentConfigReconciler.java, DeploymentSettingPreparer.java, MergeContext.java, SettingsMerge.java, SettingsSecrets.java); 새 이름: restoreBlankNestedSecrets, secretsUnder, maskedSecrets, rejectForeignEncryptedSecrets
 - 이어진 모듈: common/src/main/java/org/openmetadata/annotations, service:fernet, service:jdbi3, service:migration/utils/v210
 
 ## service:exception
-서버 예외 클래스와 예외 매퍼 모음. EntityNotFoundException, CatalogExceptionMessage, CatalogGenericExceptionMapper, BadRequestException 등이 HTTP 오류 응답을 만든다.
-- 이 영역의 파일 2개 (폴더 전체 37개): SecretsManagerException.java, SecretsManagerUpdateException.java
+서버 예외 클래스와 응답 매퍼. EntityNotFoundException, BadRequestException 같은 예외와 CatalogExceptionMessage 오류 문구, CatalogGenericExceptionMapper 가 HTTP 응답을 만든다.
+- 이 영역의 파일 2개 (폴더 전체 38개): SecretsManagerException.java, SecretsManagerUpdateException.java
 - 이어진 모듈: service:secrets, service:security, openmetadata-spec/src/main/java/org/openmetadata/sdk/exception
 
 ## service:fernet
-Fernet 대칭키로 비밀 값을 암호화하고 복호화하는 Fernet 클래스. encrypt, decrypt, encryptIfApplies, 기본 키로 복호화하는 decryptWithPrimaryKey 를 제공한다.
-- 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(Fernet.java); 이름은 그대로
-- 이어진 모듈: service:secrets/masker, service:, service:alerting/channel/webhook, service:secrets
+Fernet 암호화. Fernet 이 문자열 비밀값을 암호화하고 복호화하며, KeyRing 이 설정된 키 목록에서 기본 키로 봉인하고 여러 키로 토큰을 열어 본다.
+- 파일 3개
+- 이어진 모듈: service:fernet/rotation, service:secrets/masker, service:alerting/channel, service:secrets
+
+## service:fernet/rotation
+Fernet 키 교체 도구. FernetKeyRotation 이 SQL 테이블과 Redis 의 저장된 토큰을 기본 키로 다시 암호화하고, FernetSweep 과 FernetTokens 가 토큰을 찾아 분류한다.
+- 파일 20개
+- 이어진 모듈: service:fernet, service:cache, service:jdbi3/locator, service:security/session
+
+## service:migration/utils/v208
+2.0.8 마이그레이션. MigrationUtil 이 워크플로와 데이터 계약의 JSON Logic 규칙을 고치고, 연결 비밀값 암호화, 데이터 제품 도메인 포함 관계 복구, MySQL 인덱스와 콜레이션 정리를 한다.
+- 이 영역의 파일 1개 (폴더 전체 7개): ConnectionSecretsEncryptionMigration.java
+- 이어진 모듈: service:fernet, service:jdbi3/locator, service:migration/mysql/v208, service:migration/postgres/v208
+
+## service:migration/utils/v209
+2.0.9 마이그레이션. ServiceVersionSecretsMasking 이 서비스 버전 이력의 평문 비밀값을 가리고 WorkflowEventTypeRedeployMigration 이 워크플로를 다시 배포한다.
+- 이 영역의 파일 2개 (폴더 전체 3개): ServiceSecretPaths.java, ServiceVersionSecretsMasking.java
+- 이어진 모듈: service:jdbi3/locator, service:migration/mysql/v209, service:migration/mysql/v210, service:migration/postgres/v209
 
 ## service:migration/utils/v210
-2.1.0 데이터 마이그레이션 모음. Conversation V2 이전, CreationAudit 백필, 커스텀 프로퍼티 참조 이동, 알림 consumer id, 인증 시크릿 암호화, 검색 설정 보정을 수행한다.
-- 이 영역의 파일 1개 (폴더 전체 22개): AuthenticationSecretsEncryptionMigration.java
-- 이어진 모듈: service:jdbi3, service:config/source, service:fernet, service:migration/mysql/v210
+2.1.0 마이그레이션. Conversation V2 전환, 작업 필드 경로 변환, 웹훅 비밀값 암호화, 알림 목적지 id 부여, 사용자 첫 접속 플래그, 사용자 정의 속성 참조와 서비스 FQN 복구 등을 처리한다.
+- 이 영역의 파일 3개 (폴더 전체 40개): AuthenticationSecretsEncryptionMigration.java, StoredWebhookSecrets.java, WebhookSecretsMigration.java
+- 이어진 모듈: service:jdbi3, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, service:fernet, service:migration/mysql/v210
+
+## service:resources/events/subscription
+알림 구독(EventSubscription) REST 리소스. EventSubscriptionResource 가 알림 조회, 생성, 수정과 테스트 전송을 맡고 DestinationTestSecrets 가 테스트 목적지의 비밀값을 처리한다.
+- 이 영역의 파일 1개 (폴더 전체 3개): DestinationTestSecrets.java
+- 이어진 모듈: service:alerting/channel, service:security/policyevaluator, service:, service:jdbi3
 
 ## service:resources/services/ingestionpipelines
-수집 파이프라인 REST API. IngestionPipelineResource 가 파이프라인 CRUD, 배포, 실행, 로그, 상태를 처리하고 IngestionPipelineSecrets, ProgressSseManager 가 보안과 진행 스트림을 맡는다.
-- 이 영역의 파일 1개 (폴더 전체 7개): IngestionPipelineSecrets.java
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AgentTypeResolver.java, IngestionPipelineResource.java); 새 이름: masked, snapshotRedaction, addFollowerInternal, deleteFollowerInternal
+수집 파이프라인(IngestionPipeline) REST API. IngestionPipelineResource 가 생성, 조회, 배포, 실행을 맡고 IngestionPipelineSecrets, IngestionPipelineTriggers, ProgressSseManager 로 비밀값, 실행 권한, 진행률 SSE 를 처리한다.
+- 이 영역의 파일 1개 (폴더 전체 8개): IngestionPipelineSecrets.java
 - 이어진 모듈: service:, service:secrets, service:security, service:security/policyevaluator
 
 ## service:secrets
-시크릿 매니저. SecretsManager 추상과 AWS, AWS SSM, Azure KV, GCP, Kubernetes, DB, 인메모리 구현이 서비스 연결 비밀을 암호화·저장·조회하고 SecretsManagerFactory가 선택한다.
-- 파일 15개
+비밀값 관리자. SecretsManager 추상 클래스와 AWS, AWS SSM, Azure KV, GCP, Kubernetes, DB, InMemory 구현이 서비스 연결과 인증 정보를 암호화, 복호화하며 OwnedSecrets 가 소유자별 키를 만든다.
+- 파일 22개
 - 이어진 모듈: service:jdbi3, service:exception, schema:security/secrets, service:util
 
 ## service:secrets/converter
-서비스 연결 설정을 구체 클래스로 변환하는 ClassConverter 모음. ClassConverterFactory가 BigQuery, Hive, Postgres 등 커넥션별 컨버터를 골라 Object 필드를 실제 타입으로 바꾼다.
-- 파일 55개
-- 이어진 모듈: schema:entity/services/connections/database, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, schema:security/credentials, schema:entity/services/connections/pipeline
+서비스 연결 설정을 구체 클래스로 변환하는 ClassConverter 모음. ClassConverterFactory 가 서비스별 변환기(BigQuery, Mysql, Airflow, Tableau 등)를 골라 Object 필드를 실제 타입으로 바꾼다.
+- 파일 60개
+- 이어진 모듈: schema:entity/services/connections/database, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, schema:security/credentials, schema:entity/services/connections/database/common
 
 ## service:secrets/masker
-비밀값 마스킹. EntityMasker, PasswordEntityMasker 가 서비스 연결·인증 정보를 가리거나 복원하고 WorkflowDefinitionMasker, McpServerMasker 가 워크플로와 MCP 서버 비밀을 처리한다.
-- 파일 7개
-- 이어진 모듈: service:jdbi3, service:secrets, openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools, service:fernet
+API 응답의 비밀값 마스킹. EntityMasker 와 PasswordEntityMasker 가 서비스 연결, 인증 방식, 수집 파이프라인, 워크플로의 비밀을 가리고 복원하며 WorkflowDefinitionMasker, McpServerMasker, ConnectionSecretsGuard 가 보조한다.
+- 파일 8개
+- 이어진 모듈: service:jdbi3, service:secrets, service:util, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
 
 ## service:util
-서버 공용 유틸. EntityUtil, FullyQualifiedName, EntityETag, AsyncService, DescriptionSanitizer, ChildFieldResolver, FlowableCleanup, OutboundUrlPolicy, ODCSConverter 등이 있다.
-- 이 영역의 파일 1개 (폴더 전체 93개): AwsCredentialsUtil.java
+서버 공용 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, DescriptionSanitizer, AsyncService, EmailUtil 외에 엔티티 관계 정리, 파티션 관리, CSV 내보내기와 가져오기 메시지 모델이 있다.
+- 이 영역의 파일 1개 (폴더 전체 102개): AwsCredentialsUtil.java
 - 이어진 모듈: service:llm, service:search/opensearch, service:search/vector/client, schema:security/credentials

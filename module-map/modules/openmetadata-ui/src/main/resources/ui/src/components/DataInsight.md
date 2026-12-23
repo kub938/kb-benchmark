@@ -13,12 +13,12 @@
 
 ## DataInsightChartCard.tsx
 - 이 파일을 씀 (1): ui:components/DataInsight/DataAssetsTab/ DataAssetsTab.component.tsx
-- 이 파일이 씀 (25): ui-core:charts/ line-chart.tsx, use-chart-palette.ts; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/grid/ grid.tsx; ui-core:components/base/skeleton/ skeleton-paragraph.tsx; ui:components/DataInsight/ DataInsightProgressBar.tsx, EmptyGraphPlaceholder.tsx, EntitySummaryProgressBar.component.tsx; ui:components/DataInsight/DataInsightProvider/ DataInsightProvider.tsx; ui:components/PageHeader/ PageHeader.component.tsx; ui:components/common/SearchBarComponent/ SearchBar.component.tsx; ui:constants/ DataInsight.constants.ts, explore.constants.ts; ui:enums/ DataInsight.enum.ts, search.enum.ts; ui:rest/ DataInsightAPI.ts; ui:utils/ ChartUtils.tsx, DataInsightChartUtils.tsx, DataInsightPureUtils.ts, RouterUtils.ts, SearchClassBase.ts, ToastUtils.ts; ui:utils/common/ layout.utils.ts; ui:utils/date-time/ DateTimeUtils.ts
+- 이 파일이 씀 (26): ui-core:charts/ line-chart.tsx, use-chart-palette.ts; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/grid/ grid.tsx; ui-core:components/base/skeleton/ skeleton-paragraph.tsx; ui-core:icons/ ChevronRight.tsx; ui:components/DataInsight/ DataInsightProgressBar.tsx, EmptyGraphPlaceholder.tsx, EntitySummaryProgressBar.component.tsx; ui:components/DataInsight/DataInsightProvider/ DataInsightProvider.tsx; ui:components/PageHeader/ PageHeader.component.tsx; ui:components/common/SearchBarComponent/ SearchBar.component.tsx; ui:constants/ DataInsight.constants.ts, explore.constants.ts; ui:enums/ DataInsight.enum.ts, search.enum.ts; ui:rest/ DataInsightAPI.ts; ui:utils/ ChartUtils.tsx, DataInsightChartUtils.tsx, DataInsightPureUtils.ts, RouterUtils.ts, SearchClassBase.ts, ToastUtils.ts; ui:utils/common/ layout.utils.ts; ui:utils/date-time/ DateTimeUtils.ts
 - 쓰는 스키마 (1): schema:api/dataInsight/kpi/ createKpiRequest.json
 
 ## DataInsightProgressBar.tsx
 - 이 파일을 씀 (1): ui:components/DataInsight/ DataInsightChartCard.tsx
-- 이 파일이 씀 (3): ui-core:components/base/progress-indicators/ progress-indicators.tsx; ui:components/DataInsight/ CustomStatistic.tsx; ui:hooks/insights/ useDataInsightChartColors.ts
+- 이 파일이 씀 (4): ui-core:components/base/progress-indicators/ progress-indicators.tsx; ui-core:icons/ CheckCircle02.tsx; ui:components/DataInsight/ CustomStatistic.tsx; ui:hooks/insights/ useDataInsightChartColors.ts
 
 ## DataInsightSummary.tsx
 - 이 파일을 씀 (1): ui:pages/DataInsightPage/DataInsightHeader/ DataInsightHeader.component.tsx

@@ -12,5 +12,5 @@
 
 ## DataQualityIndicator.utils.ts
 - 이 파일을 씀 (2): ui:components/DataQuality/DataQualityIndicator/ DataQualityIndicator.tsx; ui:pages/TableDetailsPageV1/ TableDetailsPageV1.tsx
-- 이 파일이 씀 (1): ui:components/DataQuality/DataQualityIndicator/ DataQualityIndicator.types.ts
+- 이 파일이 씀 (2): ui:components/DataQuality/DataQualityIndicator/ DataQualityIndicator.types.ts; ui:constants/ TestSuite.constant.ts
 - 쓰는 스키마 (1): schema:tests/ testCaseResolutionStatus.json

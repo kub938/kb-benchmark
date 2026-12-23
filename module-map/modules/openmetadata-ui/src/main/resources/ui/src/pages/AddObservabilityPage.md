@@ -3,9 +3,9 @@
 관찰 가능성(Observability) 알림을 추가하는 페이지 AddObservabilityPage. 알림 폼 데이터와 리소스, 템플릿 관련 인터페이스를 함께 정의한다.
 
 ## AddObservabilityPage.interface.ts
-- 이 파일을 씀 (19): ui:components/Alerts/DestinationFormItem/ DestinationFormItem.component.tsx, DestinationFormItemFormBridge.tsx; ui:components/observability/Alerts/ AlertAiDestinationConfigFields.component.tsx, AlertAiForm.component.tsx, AlertAiFormFields.constants.ts, AlertAiFormFields.interface.ts, AlertAiFormFieldsPureUtils.ts, AlertAiFormFieldsValidationUtils.ts, AlertEditModal.component.tsx; ui:pages/AddObservabilityPage/ AddObservabilityPage.tsx; ui:pages/AddObservabilityPage/components/ ObservabilityAlertForm.tsx, ObservabilityAlertFormFields.tsx; ui:pages/AddObservabilityPage/hooks/ useAlertFormData.ts, useAlertResources.ts, useObservabilityAlertForm.ts, useObservabilityAlertResources.ts, useObservabilityAlertTemplates.ts; ui:utils/Alerts/ AlertsUtilPure.ts, ClassicAlertForm.utils.ts
-- 이 파일이 씀 (6): ui:components/common/InlineAlert/ InlineAlert.interface.ts; ui:context/PermissionProvider/ PermissionProvider.interface.ts; ui:enums/ permissions.enum.ts; ui:hooks/ useAlertSelection.ts; ui:utils/ AlertsClassBase.interface.ts, AlertsClassBase.ts
-- 쓰는 스키마 (2): schema:entity/events/ notificationTemplate.json; schema:events/ eventSubscription.json
+- 이 파일을 씀 (5): ui:pages/AddObservabilityPage/ AddObservabilityPage.tsx; ui:pages/AddObservabilityPage/components/ ObservabilityAlertForm.tsx, ObservabilityAlertFormFields.tsx; ui:pages/AddObservabilityPage/hooks/ useObservabilityAlertForm.ts, useObservabilityAlertResources.ts
+- 이 파일이 씀 (2): ui:interface/observability/ alertForm.interface.ts; ui:utils/ AlertsClassBase.interface.ts
+- 쓰는 스키마 (1): schema:events/ eventSubscription.json
 
 ## AddObservabilityPage.tsx
 - 이 파일을 씀 (2): ui:components/AppRouter/ AuthenticatedAppRouter.tsx, SettingsRouter.tsx

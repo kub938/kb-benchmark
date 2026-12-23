@@ -4,7 +4,7 @@
 
 ## AiSidebarEditor.tsx
 - 이 파일을 씀 (1): ui:components/discovery/personal-space/Profile/tabs/personas/customize/ PersonaCustomizeView.tsx
-- 이 파일이 씀 (13): ui-core:/ index.ts; ui-core:components/base/box/ box.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/toggle/ toggle.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ DotsGrid.tsx; ui:components/discovery/personal-space/Profile/tabs/personas/customize/ customizeEditor.types.ts, customizeEditor.utils.ts; ui:components/platform/ai-shell/ sharedAppModules.ts; ui:components/platform/ai-shell/Sidebar/ appModeSidebar.constants.ts, navConfig.ts; ui:pages/CustomizeAppModeSidebarPage/ CustomizeAppModeSidebarPage.utils.ts; ui:utils/ ToastUtils.ts
+- 이 파일이 씀 (12): ui-core:/ index.ts; ui-core:components/base/box/ box.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/toggle/ toggle.tsx; ui-core:components/foundations/ typography.tsx; ui:components/discovery/personal-space/Profile/tabs/personas/customize/ customizeEditor.types.ts, customizeEditor.utils.ts; ui:components/platform/ai-shell/ sharedAppModules.ts; ui:components/platform/ai-shell/Sidebar/ appModeSidebar.constants.ts, navConfig.ts; ui:pages/CustomizeAppModeSidebarPage/ CustomizeAppModeSidebarPage.utils.ts; ui:utils/ ToastUtils.ts
 - 쓰는 스키마 (1): schema:system/ui/ uiCustomization.json
 
 ## AppLayoutEditor.tsx
@@ -29,7 +29,7 @@
 
 ## NavigationEditor.tsx
 - 이 파일을 씀 (1): ui:components/discovery/personal-space/Profile/tabs/personas/customize/ PersonaCustomizeView.tsx
-- 이 파일이 씀 (13): ui-core:/ index.ts; ui-core:components/base/box/ box.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/toggle/ toggle.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ DotsGrid.tsx; ui:components/Settings/Applications/ApplicationsProvider/ ApplicationsProvider.tsx; ui:components/discovery/personal-space/Profile/tabs/personas/customize/ NavigationEditor.utils.ts, customizeEditor.types.ts, customizeEditor.utils.ts; ui:utils/ SettingsNavigationPageUtils.tsx, ToastUtils.ts; ui:utils/CustomizaNavigation/ CustomizeNavigation.ts
+- 이 파일이 씀 (12): ui-core:/ index.ts; ui-core:components/base/box/ box.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/toggle/ toggle.tsx; ui-core:components/foundations/ typography.tsx; ui:components/Settings/Applications/ApplicationsProvider/ ApplicationsProvider.tsx; ui:components/discovery/personal-space/Profile/tabs/personas/customize/ NavigationEditor.utils.ts, customizeEditor.types.ts, customizeEditor.utils.ts; ui:utils/ SettingsNavigationPageUtils.tsx, ToastUtils.ts; ui:utils/CustomizaNavigation/ CustomizeNavigation.ts
 - 쓰는 스키마 (1): schema:system/ui/ uiCustomization.json
 
 ## NavigationEditor.utils.ts
@@ -38,7 +38,7 @@
 
 ## PersonaCustomizeView.tsx
 - 이 파일을 씀 (2): ui:components/discovery/personal-space/PersonaFullscreenPortal/ PersonaFullscreenPortal.tsx; ui:components/discovery/personal-space/Profile/tabs/personas/ PersonasPanel.tsx
-- 이 파일이 씀 (20): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui:components/common/EmptyPlaceholder/ NoDataPlaceholder.tsx; ui:components/common/Loader/ Loader.tsx; ui:components/discovery/personal-space/Profile/tabs/personas/ Personas.utils.ts; ui:components/discovery/personal-space/Profile/tabs/personas/customize/ AiSidebarEditor.tsx, AppLayoutEditor.tsx, EntityCustomizeOverlay.tsx, LandingPageEditor.tsx, MarketplaceEditor.tsx, NavigationEditor.tsx, customizeEditor.types.ts; ui:enums/ Axios.enum.ts, entity.enum.ts; ui:pages/CustomizablePage/ CustomizeStore.ts; ui:rest/ DocStoreAPI.ts, PersonaAPI.ts; ui:rest/queries/ docStoreQuery.ts; ui:utils/ EntityNameUtils.ts, ToastUtils.ts
+- 이 파일이 씀 (21): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui:components/common/EmptyPlaceholder/ NoDataPlaceholder.tsx; ui:components/common/Loader/ Loader.tsx; ui:components/discovery/personal-space/Profile/tabs/personas/ Personas.utils.ts; ui:components/discovery/personal-space/Profile/tabs/personas/customize/ AiSidebarEditor.tsx, AppLayoutEditor.tsx, EntityCustomizeOverlay.tsx, LandingPageEditor.tsx, MarketplaceEditor.tsx, NavigationEditor.tsx, customizeEditor.types.ts; ui:enums/ Axios.enum.ts, entity.enum.ts; ui:hooks/ useAppMode.ts; ui:pages/CustomizablePage/ CustomizeStore.ts; ui:rest/ DocStoreAPI.ts, PersonaAPI.ts; ui:rest/queries/ docStoreQuery.ts; ui:utils/ EntityNameUtils.ts, ToastUtils.ts
 - 쓰는 스키마 (3): schema:entity/docStore/ document.json; schema:entity/teams/ persona.json; schema:system/ui/ page.json
 
 ## SubCategoryGrid.tsx

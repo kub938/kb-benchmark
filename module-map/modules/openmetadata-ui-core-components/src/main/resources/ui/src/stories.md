@@ -1,6 +1,6 @@
 # openmetadata-ui-core-components/src/main/resources/ui/src/stories
 
-UI 코어 컴포넌트의 Storybook 예제. Accordion, Alert, Avatar, Badge, Button, Table, Modal, Select, Tree, Charts 등 컴포넌트별 사용 사례를 보여 준다.
+UI 코어 컴포넌트의 Storybook 스토리 모음. Accordion, Autocomplete, Badge, Modal, Pagination, Table, Owner 등 컴포넌트별 사용 예시와 상태 변형을 보여 준다.
 
 ## Accordion.stories.tsx
 - 이 파일이 씀 (1): ui-core:components/application/accordion/ accordion.tsx
@@ -9,7 +9,7 @@ UI 코어 컴포넌트의 Storybook 예제. Accordion, Alert, Avatar, Badge, But
 - 이 파일이 씀 (3): ui-core:components/base/alert/ alert.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:icons/ index.ts
 
 ## AppNavigation.stories.tsx
-- 이 파일이 씀 (4): ui-core:components/application/app-navigation/base-components/ nav-account-card.tsx, nav-item-button.tsx, nav-list.tsx; ui-core:icons/ index.ts
+- 이 파일이 씀 (5): ui-core:components/application/app-navigation/base-components/ nav-account-card.tsx, nav-item-button.tsx, nav-list.tsx; ui-core:components/base/buttons/ button-utility.tsx; ui-core:icons/ index.ts
 
 ## Autocomplete.stories.tsx
 - 이 파일이 씀 (2): ui-core:components/base/autocomplete/ autocomplete.tsx; ui-core:components/base/select/ select.tsx
@@ -18,10 +18,10 @@ UI 코어 컴포넌트의 Storybook 예제. Accordion, Alert, Avatar, Badge, But
 - 이 파일이 씀 (3): ui-core:components/base/avatar/ avatar-label-group.tsx, avatar-profile-photo.tsx, avatar.tsx
 
 ## Badge.stories.tsx
-- 이 파일이 씀 (2): ui-core:components/base/badges/ badges.tsx; ui-core:icons/ index.ts
+- 이 파일이 씀 (3): ui-core:components/base/avatar/ avatar.tsx; ui-core:components/base/badges/ badges.tsx; ui-core:icons/ index.ts
 
 ## BaseButton.stories.tsx
-- 이 파일이 씀 (2): ui-core:components/base/buttons/ button.tsx; ui-core:icons/ index.ts
+- 이 파일이 씀 (3): ui-core:components/base/buttons/ button-utility.tsx, button.tsx; ui-core:icons/ index.ts
 
 ## Box.stories.tsx
 - 이 파일이 씀 (1): ui-core:components/base/box/ box.tsx
@@ -104,6 +104,9 @@ UI 코어 컴포넌트의 Storybook 예제. Accordion, Alert, Avatar, Badge, But
 ## Modal.stories.tsx
 - 이 파일이 씀 (9): ui-core:components/application/modals/ modal.tsx; ui-core:components/base/badges/ badges.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/input/ input.tsx; ui-core:components/base/select/ select-item.tsx, select.tsx; ui-core:components/base/textarea/ textarea.tsx; ui-core:components/foundations/featured-icon/ featured-icon.tsx; ui-core:icons/ index.ts
 
+## Owner.stories.tsx
+- 이 파일이 씀 (1): ui-core:components/application/owner/ owner.tsx
+
 ## PageHeader.stories.tsx
 - 이 파일이 씀 (6): ui-core:components/application/breadcrumbs/ breadcrumbs.tsx; ui-core:components/application/page-header/ page-header.tsx; ui-core:components/base/avatar/ avatar.tsx; ui-core:components/base/badges/ badges.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:icons/ index.ts
 
@@ -111,7 +114,7 @@ UI 코어 컴포넌트의 Storybook 예제. Accordion, Alert, Avatar, Badge, But
 - 이 파일이 씀 (2): ui-core:components/application/page-layout/ page-layout.tsx; ui-core:icons/ index.ts
 
 ## Pagination.stories.tsx
-- 이 파일이 씀 (1): ui-core:components/application/pagination/ pagination.tsx
+- 이 파일이 씀 (3): ui-core:components/application/pagination/ pagination-dot.tsx, pagination.constants.ts, pagination.tsx
 
 ## Popover.stories.tsx
 - 이 파일이 씀 (4): ui-core:components/application/popover/ popover.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/select/ select.tsx; ui-core:components/foundations/ typography.tsx
@@ -138,7 +141,7 @@ UI 코어 컴포넌트의 Storybook 예제. Accordion, Alert, Avatar, Badge, But
 - 이 파일이 씀 (1): ui-core:components/base/skeleton/ skeleton-paragraph.tsx
 
 ## SlideoutMenu.stories.tsx
-- 이 파일이 씀 (2): ui-core:components/application/slideout-menus/ slideout-menu.tsx; ui-core:components/base/buttons/ button.tsx
+- 이 파일이 씀 (3): ui-core:components/application/slideout-menus/ slideout-menu.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/select/ select.tsx
 
 ## Slider.stories.tsx
 - 이 파일이 씀 (1): ui-core:components/base/slider/ slider.tsx

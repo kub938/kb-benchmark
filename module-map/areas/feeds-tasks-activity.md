@@ -5,9 +5,9 @@ Feeds, threads, tasks, announcements, activity, conversations, suggestions, webs
 경로 앞의 service:, ui:, ui-core:, schema: 는 줄인 표시다. 고를 때 이대로 적으면 된다.
 
 ## service:jdbi3
-jdbi3 저장소 계층. EntityRepository 와 테이블·대시보드·용어집·태그·KPI 등 엔티티별 Repository, CollectionDAO, ListFilter 가 DB 저장과 조회, 필드 채우기를 맡는다.
-- 이 영역의 파일 10개 (폴더 전체 201개): ActivityAuditDAOs.java, ActivityStreamRepository.java, AnnouncementRepository.java, ConversationFilter.java, ConversationRepository.java, FeedDAOs.java, TaskBucketSql.java, TaskFormSchemaRepository.java, TaskListOrder.java, TaskRepository.java
-- 이어진 모듈: schema:type, service:security/policyevaluator, service:util, service:security
+엔티티 저장소 계층. EntityRepository 와 엔티티별 Repository, CollectionDAO 와 DAO 인터페이스가 DB 조회와 저장을 맡고, 태그 적용과 컬럼, 활동 스트림, 리니지, 컨텍스트 메모리를 처리한다.
+- 이 영역의 파일 10개 (폴더 전체 211개): ActivityAuditDAOs.java, ActivityStreamRepository.java, AnnouncementRepository.java, ConversationFilter.java, ConversationRepository.java, FeedDAOs.java, TaskBucketSql.java, TaskFormSchemaRepository.java, TaskListOrder.java, TaskRepository.java
+- 이어진 모듈: schema:type, service:util, service:security/policyevaluator, service:security
 
 ## service:resources/activity
 ActivityResource 가 활동 스트림 API 를 제공한다. 엔티티별·사용자별 활동 이벤트, 내 피드와 팔로우 피드, 활동 수, 반응(addReaction)을 다룬다.
@@ -16,21 +16,19 @@ ActivityResource 가 활동 스트림 API 를 제공한다. 엔티티별·사용
 - 이어진 모듈: service:security, service:security/policyevaluator, schema:type, service:jdbi3
 
 ## service:resources/feeds
-피드 관련 REST API. AnnouncementResource 와 ConversationResource 가 공지와 대화·답글·반응을, TaskFormSchemaResource 가 태스크 폼 스키마를 다루고 MessageParser 가 엔티티 링크를 해석한다.
-- 파일 5개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AnnouncementResource.java, ConversationResource.java); 새 이름: authorizeSystemAnnouncementWrite
+공지(Announcement), 대화(Conversation), 제안, 태스크 폼 스키마를 다루는 피드 REST API. AnnouncementVisibility 가 공지 조회 가능 여부를 가르고 MessageParser 가 EntityLink 를 파싱한다.
+- 파일 6개
 - 이어진 모듈: service:jdbi3, schema:type, service:, service:governance/workflows/elements/nodes/automatedTask/impl
 
 ## service:resources/tasks
-작업(Task)을 관리하는 REST API. TaskResource 가 목록, 개수, 내게 할당·소유·생성한 작업, 데이터 접근 요청, 버전을 조회하고 생성, 수정, 해결을 처리한다.
-- 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(TaskResource.java); 새 이름: applyTaskSearch, requireCreatableThroughApi, authorizeViewOnAboutEntity, rejectServerOpenedTaskEdit, requireEditableThroughApi, requireClosable, isServerOpenedType, updateTaskInBulk
-- 이어진 모듈: service:jdbi3, schema:type, service:security, service:security/policyevaluator
+태스크(Task) REST API. TaskResource 가 태스크 목록, 검색, 내 태스크, 데이터 접근 요청, 승인과 해결을 처리하고 TaskAboutVisibility 가 태스크 대상 엔티티의 조회 권한을 따져 걸러낸다.
+- 파일 2개
+- 이어진 모듈: service:jdbi3, service:security, schema:type, service:security/policyevaluator
 
 ## service:socket
-WebSocket 푸시 알림. WebSocketManager 가 사용자 소켓에 메시지를 보내고 SocketAddressFilter 가 핸드셰이크 인증을, Redis·DB 릴레이가 서버 간 전달을 맡는다.
-- 파일 13개
-- 이어진 모듈: service:, service:security/session, service:security, service:cache
+웹소켓 푸시 피드. WebSocketManager 가 사용자별 소켓을 관리하고 SocketAddressFilter 가 핸드셰이크 토큰을 검증하며 Redis, DB, Noop WebSocketRelay 가 서버 간 전달을 맡는다. OpenMetadataAssetServlet 은 UI 정적 파일을 서빙한다.
+- 파일 16개
+- 이어진 모듈: service:, service:security/session, service:exception, service:security
 
 ## service:socket/messages
 웹소켓으로 전송하는 차트 데이터 스트림 메시지 모델 ChartDataStreamMessage.
@@ -43,11 +41,11 @@ Server-Sent Events 연결을 관리하는 SseConnectionRegistry. 기능별로 �
 - 이어진 모듈: service:logstorage/stream, service:resources/services/ingestionpipelines
 
 ## service:tasks
-Task 처리 지원. TaskWorkflowHandler 가 Task 와 워크플로를 연결하고 TaskFieldValidator, TaskFormSchemaValidator, TaskReviewVotes, SuggestionHandler 가 검증과 제안 적용을 맡는다.
-- 파일 10개
-- 이어진 모듈: service:jdbi3, schema:type, service:governance/workflows, service:
+태스크 워크플로 지원. TaskWorkflowHandler 가 태스크 해결과 승인을 처리하고 TaskFieldValidator, TaskFormSchemaValidator 가 필드와 폼 스키마를 검증하며 TaskReviewVotes 가 다중 승인 투표를 집계한다.
+- 파일 11개
+- 이어진 모듈: service:jdbi3, schema:type, service:governance/workflows, service:util
 
 ## service:util
-서버 공용 유틸. EntityUtil, FullyQualifiedName, EntityETag, AsyncService, DescriptionSanitizer, ChildFieldResolver, FlowableCleanup, OutboundUrlPolicy, ODCSConverter 등이 있다.
-- 이 영역의 파일 1개 (폴더 전체 93개): ActivityStreamPartitionManager.java
+서버 공용 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, DescriptionSanitizer, AsyncService, EmailUtil 외에 엔티티 관계 정리, 파티션 관리, CSV 내보내기와 가져오기 메시지 모델이 있다.
+- 이 영역의 파일 1개 (폴더 전체 102개): ActivityStreamPartitionManager.java
 - 이어진 모듈: service:, service:jdbi3/locator

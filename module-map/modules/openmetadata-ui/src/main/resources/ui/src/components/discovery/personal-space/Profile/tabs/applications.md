@@ -4,7 +4,7 @@
 
 ## AppConfigForm.tsx
 - 이 파일을 씀 (4): ui:components/Settings/Applications/AppDetails/ ApplicationsClassBase.ts; ui:components/discovery/personal-space/Profile/tabs/applications/ AppDetail.tsx, AppInstall.tsx, McpConfigForm.tsx
-- 이 파일이 씀 (15): ui-core:components/application/form-field/ field-doc-context.tsx, field-doc-popover.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/toggle/ toggle.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Hint.tsx; ui:components/Settings/Applications/AppDetails/ ApplicationsClassBase.ts; ui:components/common/FormBuilderV1/ FormBuilderV1.tsx, formBuilderV1LabelUtils.ts; ui:components/common/FormBuilderV1/templates/ CoreFieldTemplate.tsx; ui:components/discovery/personal-space/Profile/tabs/applications/ AppFooter.tsx; ui:components/discovery/personal-space/Profile/tabs/platform-settings/ useFormFieldDocs.ts; ui:utils/ JSONSchemaFormUtils.ts
+- 이 파일이 씀 (17): ui-core:components/application/form-field/ field-doc-context.tsx, field-doc-popover.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/toggle/ toggle.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Hint.tsx; ui:components/Settings/Applications/AppDetails/ ApplicationsClassBase.ts; ui:components/common/FormBuilderV1/ FormBuilderV1.tsx, formBuilderV1LabelUtils.ts; ui:components/common/FormBuilderV1/templates/ CoreFieldTemplate.tsx; ui:components/discovery/personal-space/Profile/components/ UnsavedChangesPrompt.tsx; ui:components/discovery/personal-space/Profile/tabs/applications/ AppFooter.tsx; ui:hooks/ useFormFieldDocs.ts; ui:hooks/discovery/personal-space/ useUnsavedChangesPrompt.ts; ui:utils/ JSONSchemaFormUtils.ts
 - 쓰는 스키마 (3): schema:entity/ type.json; schema:entity/applications/ app.json; schema:entity/applications/marketplace/ appMarketPlaceDefinition.json
 
 ## AppDetail.constants.ts
@@ -26,7 +26,7 @@
 
 ## AppScheduleEdit.tsx
 - 이 파일을 씀 (1): ui:components/discovery/personal-space/Profile/tabs/applications/ AppDetail.tsx
-- 이 파일이 씀 (7): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui:components/Settings/Applications/AppSchedule/ useAppScheduleOptions.ts; ui:components/Settings/Services/AddIngestion/Steps/ ScheduleInterval.tsx; ui:components/discovery/personal-space/Profile/tabs/applications/ AppFooter.tsx, Applications.types.ts; ui:utils/ ApplicationUtils.tsx
+- 이 파일이 씀 (9): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui:components/Settings/Applications/AppSchedule/ useAppScheduleOptions.ts; ui:components/Settings/Services/AddIngestion/Steps/ ScheduleInterval.tsx; ui:components/discovery/personal-space/Profile/components/ UnsavedChangesPrompt.tsx; ui:components/discovery/personal-space/Profile/tabs/applications/ AppFooter.tsx, Applications.types.ts; ui:hooks/discovery/personal-space/ useUnsavedChangesPrompt.ts; ui:utils/ ApplicationUtils.tsx
 
 ## ApplicationCard.tsx
 - 이 파일을 씀 (2): ui:components/discovery/personal-space/Profile/tabs/applications/ ApplicationsList.tsx, MarketplaceList.tsx
@@ -34,7 +34,7 @@
 
 ## Applications.types.ts
 - 이 파일을 씀 (9): ui:components/discovery/personal-space/Profile/tabs/applications/ AppDetail.tsx, AppInstall.tsx, AppScheduleEdit.tsx, Applications.utils.ts, ApplicationsList.tsx, ApplicationsPanel.tsx, MarketplaceAppDetail.tsx, MarketplaceList.tsx, McpConfigForm.tsx
-- 이 파일이 씀 (1): ui:components/discovery/personal-space/Profile/ profileNavConfig.tsx
+- 이 파일이 씀 (2): ui:components/discovery/personal-space/Profile/ profileNavConfig.tsx; ui:utils/ SettingsHistory.utils.ts
 - 쓰는 스키마 (1): schema:entity/applications/ app.json
 
 ## Applications.utils.ts
@@ -49,7 +49,7 @@
 
 ## ApplicationsPanel.tsx
 - 이 파일을 씀 (1): ui:components/discovery/personal-space/Profile/ profileNavConfig.tsx
-- 이 파일이 씀 (16): ui-core:components/application/breadcrumbs/ breadcrumbs.tsx; ui-core:components/base/box/ box.tsx; ui-core:icons/ GridView.tsx, Lock01.tsx; ui:components/common/EmptyPlaceholder/ PermissionPlaceholder.tsx; ui:components/discovery/personal-space/Profile/ profileNavConfig.tsx; ui:components/discovery/personal-space/Profile/tabs/applications/ AppDetail.tsx, AppFooter.tsx, AppInstall.tsx, Applications.types.ts, Applications.utils.ts, ApplicationsList.tsx, MarketplaceAppDetail.tsx, MarketplaceList.tsx; ui:hooks/ authHooks.ts, useSettingsHash.ts
+- 이 파일이 씀 (17): ui-core:components/application/breadcrumbs/ breadcrumbs.tsx; ui-core:components/base/box/ box.tsx; ui-core:icons/ GridView.tsx, Lock01.tsx; ui:components/common/EmptyPlaceholder/ PermissionPlaceholder.tsx; ui:components/discovery/personal-space/Profile/ profileNavConfig.tsx; ui:components/discovery/personal-space/Profile/tabs/applications/ AppDetail.tsx, AppFooter.tsx, AppInstall.tsx, Applications.types.ts, Applications.utils.ts, ApplicationsList.tsx, MarketplaceAppDetail.tsx, MarketplaceList.tsx; ui:hooks/ authHooks.ts, useSettingsHash.ts; ui:utils/ SettingsHistory.utils.ts
 
 ## MarketplaceAppDetail.tsx
 - 이 파일을 씀 (1): ui:components/discovery/personal-space/Profile/tabs/applications/ ApplicationsPanel.tsx
@@ -58,7 +58,7 @@
 
 ## MarketplaceList.tsx
 - 이 파일을 씀 (1): ui:components/discovery/personal-space/Profile/tabs/applications/ ApplicationsPanel.tsx
-- 이 파일이 씀 (11): ui-core:components/base/box/ box.tsx; ui-core:components/base/grid/ grid.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ GridView.tsx; ui:components/common/EmptyPlaceholder/ NoDataPlaceholder.tsx; ui:components/discovery/personal-space/Profile/tabs/applications/ ApplicationCard.tsx, Applications.types.ts, ApplicationsList.tsx; ui:hooks/ useCursorPagedList.ts; ui:rest/ applicationMarketPlaceAPI.ts; ui:utils/ EntityNameUtils.ts
+- 이 파일이 씀 (12): ui-core:components/base/box/ box.tsx; ui-core:components/base/grid/ grid.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ GridView.tsx; ui:components/common/EmptyPlaceholder/ NoDataPlaceholder.tsx; ui:components/discovery/personal-space/Profile/tabs/applications/ ApplicationCard.tsx, Applications.types.ts, ApplicationsList.tsx; ui:constants/ constants.ts; ui:hooks/ useCursorPagedList.ts; ui:rest/ applicationMarketPlaceAPI.ts; ui:utils/ EntityNameUtils.ts
 
 ## McpConfigForm.tsx
 - 이 파일을 씀 (1): ui:components/discovery/personal-space/Profile/tabs/applications/ AppDetail.tsx

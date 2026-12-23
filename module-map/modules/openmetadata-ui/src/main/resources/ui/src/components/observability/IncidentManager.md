@@ -4,10 +4,9 @@
 
 ## IncidentManagerPage.tsx
 - 이 파일을 씀 (1): ui:components/observability/ObservabilityModule/ observability.module.tsx
-- 이 파일이 씀 (13): ui-core:components/application/page-layout/ page-layout.tsx; ui:components/Learning/LearningIcon/ LearningIcon.component.tsx; ui:components/common/EmptyPlaceholder/ PermissionPlaceholder.tsx; ui:components/common/HeaderBreadcrumb/ HeaderBreadcrumb.component.tsx; ui:components/observability/ observabilityBreadcrumb.utils.ts; ui:components/observability/IncidentManager/ IncidentManagerPageWidgets.tsx; ui:components/observability/IncidentManager/IncidentGroups/ IncidentGroupsView.tsx; ui:components/observability/ObservabilityPageShell/ ObservabilityPageShell.tsx; ui:constants/ Learning.constants.ts, PageHeaders.constant.ts; ui:context/PermissionProvider/ PermissionProvider.tsx; ui:utils/ PermissionDerivation.ts, PermissionsUtils.ts
+- 이 파일이 씀 (14): ui-core:components/application/page-layout/ page-layout.tsx; ui:components/Learning/LearningIcon/ LearningIcon.component.tsx; ui:components/common/DocumentTitle/ DocumentTitle.tsx; ui:components/common/EmptyPlaceholder/ PermissionPlaceholder.tsx; ui:components/common/HeaderBreadcrumb/ HeaderBreadcrumb.component.tsx; ui:components/observability/ observability.constants.ts, observabilityBreadcrumb.utils.ts; ui:components/observability/IncidentManager/ IncidentManagerPageWidgets.tsx; ui:components/observability/IncidentManager/IncidentGroups/ IncidentGroupsView.tsx; ui:constants/ Learning.constants.ts, PageHeaders.constant.ts; ui:context/PermissionProvider/ PermissionProvider.tsx; ui:utils/ PermissionDerivation.ts, PermissionsUtils.ts
 - 쓰는 스키마 (1): schema:entity/policies/ policy.json
 
 ## IncidentManagerPageWidgets.tsx
 - 이 파일을 씀 (1): ui:components/observability/IncidentManager/ IncidentManagerPage.tsx
-- 이 파일이 씀 (5): ui:components/DataQuality/ChartWidgets/IncidentTimeChartWidget/ IncidentTimeChartWidget.component.tsx; ui:components/DataQuality/ChartWidgets/IncidentTypeAreaChartWidget/ IncidentTypeAreaChartWidget.component.tsx; ui:constants/ profiler.constant.ts; ui:enums/ DataQuality.enum.ts; ui:utils/date-time/ DateTimeUtils.ts
-- 쓰는 스키마 (1): schema:tests/ testCaseResolutionStatus.json
+- 이 파일이 씀 (6): ui:components/DataQuality/ChartWidgets/IncidentTimeChartWidget/ IncidentTimeChartWidget.component.tsx; ui:components/DataQuality/ChartWidgets/IncidentTypeAreaChartWidget/ IncidentTypeAreaChartWidget.component.tsx; ui:constants/ TestSuite.constant.ts, profiler.constant.ts; ui:enums/ DataQuality.enum.ts; ui:utils/date-time/ DateTimeUtils.ts

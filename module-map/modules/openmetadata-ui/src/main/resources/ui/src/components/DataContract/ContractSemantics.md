@@ -4,5 +4,5 @@
 
 ## ContractSemantics.component.tsx
 - 이 파일을 씀 (1): ui:components/DataContract/ContractDetailTab/ ContractDetail.tsx
-- 이 파일이 씀 (9): ui-core:components/base/box/ box.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ CheckCircle.tsx, MinusCircle.tsx, XCircle.tsx; ui:components/common/RichTextEditor/ RichTextEditorPreviewNew.tsx; ui:components/common/StatusBadge/ StatusBadgeV2.component.tsx; ui:utils/DataContract/ DataContractUtils.ts
+- 이 파일이 씀 (10): ui-core:components/base/box/ box.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ CheckCircle.tsx, Inherit.tsx, MinusCircle.tsx, XCircle.tsx; ui:components/common/RichTextEditor/ RichTextEditorPreviewNew.tsx; ui:components/common/StatusBadge/ StatusBadgeV2.component.tsx; ui:utils/DataContract/ DataContractUtils.ts
 - 쓰는 스키마 (2): schema:entity/data/ dataContract.json; schema:entity/datacontract/ dataContractResult.json

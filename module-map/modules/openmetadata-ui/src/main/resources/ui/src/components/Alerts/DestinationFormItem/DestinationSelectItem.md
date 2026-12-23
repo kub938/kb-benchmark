@@ -8,7 +8,7 @@
 
 ## DestinationSelectItem.tsx
 - 이 파일을 씀 (1): ui:components/Alerts/DestinationFormItem/ DestinationFormItem.component.tsx
-- 이 파일이 씀 (14): ui-core:/ index.ts; ui-core:components/base/alert/ alert.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/grid/ grid.tsx; ui-core:components/base/input/ input.tsx; ui-core:components/base/toggle/ toggle.tsx; ui-core:icons/ XClose.tsx; ui:components/Alerts/DestinationFormItem/DestinationSelectItem/ DestinationSelectItem.interface.ts, DestinationSelectItem.utils.ts; ui:components/Alerts/DestinationFormItem/DestinationSelectItem/DestinationConfigField/ DestinationConfigField.tsx; ui:hooks/ useAlertSelection.ts; ui:utils/ ObservabilityUtils.tsx; ui:utils/Alerts/ AlertsUtil.tsx, AlertsUtilPure.ts
+- 이 파일이 씀 (14): ui-core:/ index.ts; ui-core:components/base/alert/ alert.tsx; ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/base/grid/ grid.tsx; ui-core:components/base/input/ input.tsx; ui-core:components/base/toggle/ toggle.tsx; ui-core:icons/ XClose.tsx; ui:components/Alerts/DestinationFormItem/DestinationSelectItem/ DestinationSelectItem.interface.ts, DestinationSelectItem.utils.ts; ui:components/Alerts/DestinationFormItem/DestinationSelectItem/DestinationConfigField/ DestinationConfigField.tsx; ui:hooks/ useAlertSelection.ts; ui:utils/ ObservabilityUtils.tsx; ui:utils/Alerts/ AlertsUtil.tsx, AlertsUtilPure.ts
 - 쓰는 스키마 (1): schema:events/ eventSubscription.json
 
 ## DestinationSelectItem.utils.ts

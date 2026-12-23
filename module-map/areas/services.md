@@ -5,14 +5,14 @@ Service entities and their connection schemas.
 경로 앞의 service:, ui:, ui-core:, schema: 는 줄인 표시다. 고를 때 이대로 적으면 된다.
 
 ## service:jdbi3
-jdbi3 저장소 계층. EntityRepository 와 테이블·대시보드·용어집·태그·KPI 등 엔티티별 Repository, CollectionDAO, ListFilter 가 DB 저장과 조회, 필드 채우기를 맡는다.
-- 이 영역의 파일 20개 (폴더 전체 201개): APIServiceRepository.java, AssetEditService.java, AssetTagLabelService.java, DashboardServiceRepository.java, DataAssetServiceDAOs.java, DatabaseServiceRepository.java, DriveServiceRepository.java, LLMServiceRepository.java, McpServiceRepository.java, MessagingServiceRepository.java, MetadataServiceRepository.java, MlModelServiceRepository.java, PipelineServiceRepository.java, SearchServiceRepository.java, SecurityServiceRepository.java, ServiceEntityRepository.java, ServiceHealthProvider.java, ServicesOverviewRepository.java, ServicesOverviewRequest.java, StorageServiceRepository.java
+엔티티 저장소 계층. EntityRepository 와 엔티티별 Repository, CollectionDAO 와 DAO 인터페이스가 DB 조회와 저장을 맡고, 태그 적용과 컬럼, 활동 스트림, 리니지, 컨텍스트 메모리를 처리한다.
+- 이 영역의 파일 20개 (폴더 전체 211개): APIServiceRepository.java, AssetEditService.java, AssetTagLabelService.java, DashboardServiceRepository.java, DataAssetServiceDAOs.java, DatabaseServiceRepository.java, DriveServiceRepository.java, LLMServiceRepository.java, McpServiceRepository.java, MessagingServiceRepository.java, MetadataServiceRepository.java, MlModelServiceRepository.java, PipelineServiceRepository.java, SearchServiceRepository.java, SecurityServiceRepository.java, ServiceEntityRepository.java, ServiceHealthProvider.java, ServicesOverviewRepository.java, ServicesOverviewRequest.java, StorageServiceRepository.java
 - 이어진 모듈: schema:entity/services, schema:type, service:, service:util
 
 ## service:resources/services
 서비스 리소스 공통 기반. ServiceEntityResource 가 연결 설정의 복호화와 마스킹 해제를 맡고 ServicesOverviewResource 가 서비스 유형 전반의 개요를 조회한다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ServiceEntityResource.java); 새 이름: filterPipelines, canEditConnection, snapshotRedaction, patchInternal, readsStoredSecrets, mayRetargetConnection, patchMayChangeConnection, requireSecretsReenteredOnRetarget, delete, deleteByName, restoreEntity, addFollowerInternal 외 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ServiceEntityResource.java); 새 이름: getEntitySpecificOperations, filterPipelines, canEditConnection, decryptServiceForList, snapshotRedaction, create, patchInternal, mayRetargetConnection, patchMayChangeConnection, requireSecretsReenteredOnRetarget, delete, deleteByName 외 5개
 - 이어진 모듈: schema:type, service:jdbi3, service:security, service:security/policyevaluator
 
 ## service:resources/services/apiservices
@@ -45,10 +45,9 @@ TestConnectionDefinitionResource 가 연결 테스트 정의 REST API 를 제공
 - 이어진 모듈: schema:type, schema:entity/services, service:jdbi3, service:resources
 
 ## service:resources/services/ingestionpipelines
-수집 파이프라인 REST API. IngestionPipelineResource 가 파이프라인 CRUD, 배포, 실행, 로그, 상태를 처리하고 IngestionPipelineSecrets, ProgressSseManager 가 보안과 진행 스트림을 맡는다.
-- 파일 7개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AgentTypeResolver.java, IngestionPipelineResource.java); 새 이름: masked, snapshotRedaction, addFollowerInternal, deleteFollowerInternal
-- 이어진 모듈: service:security/policyevaluator, schema:entity/services/ingestionPipelines, service:security, service:
+수집 파이프라인(IngestionPipeline) REST API. IngestionPipelineResource 가 생성, 조회, 배포, 실행을 맡고 IngestionPipelineSecrets, IngestionPipelineTriggers, ProgressSseManager 로 비밀값, 실행 권한, 진행률 SSE 를 처리한다.
+- 파일 8개
+- 이어진 모듈: service:security/policyevaluator, service:security, schema:entity/services/ingestionPipelines, service:
 
 ## service:resources/services/ingestionpipelines/run
 엔티티 단위 파이프라인 실행. EntityPipelineRunner 가 엔티티를 소유한 파이프라인을 찾아 테이블 필터나 테스트 케이스 이름으로 소스 설정을 좁혀 실행한다.

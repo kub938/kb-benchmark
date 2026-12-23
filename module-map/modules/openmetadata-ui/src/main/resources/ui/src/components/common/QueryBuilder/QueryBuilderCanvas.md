@@ -40,11 +40,11 @@
 
 ## QueryBuilderGroupHeader.tsx
 - 이 파일을 씀 (1): ui:components/common/QueryBuilder/QueryBuilderCanvas/ QueryBuilderGroupCard.tsx
-- 이 파일이 씀 (8): ui-core:components/application/tabs/ tabs.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:icons/ Trash01.tsx; ui:components/common/QueryBuilder/QueryBuilderCanvas/ QueryBuilderCanvas.types.ts, QueryBuilderCanvas.utils.ts, QueryBuilderConjunctionHint.tsx, QueryBuilderControl.tsx
+- 이 파일이 씀 (8): ui-core:components/application/tabs/ tabs.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx; ui-core:icons/ Trash01.tsx; ui:components/common/QueryBuilder/QueryBuilderCanvas/ QueryBuilderCanvas.types.ts, QueryBuilderCanvas.utils.ts, QueryBuilderConjunctionHint.tsx, QueryBuilderControl.tsx
 
 ## QueryBuilderRuleRow.tsx
 - 이 파일을 씀 (1): ui:components/common/QueryBuilder/QueryBuilderCanvas/ QueryBuilderGroupCard.tsx
-- 이 파일이 씀 (8): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:icons/ XClose.tsx; ui:components/common/QueryBuilder/QueryBuilderCanvas/ QueryBuilderCanvas.constants.ts, QueryBuilderCanvas.types.ts, QueryBuilderCanvas.utils.ts, QueryBuilderControl.tsx, QueryBuilderValueCell.tsx
+- 이 파일이 씀 (8): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx; ui-core:icons/ XClose.tsx; ui:components/common/QueryBuilder/QueryBuilderCanvas/ QueryBuilderCanvas.constants.ts, QueryBuilderCanvas.types.ts, QueryBuilderCanvas.utils.ts, QueryBuilderControl.tsx, QueryBuilderValueCell.tsx
 
 ## QueryBuilderValueCell.tsx
 - 이 파일을 씀 (1): ui:components/common/QueryBuilder/QueryBuilderCanvas/ QueryBuilderRuleRow.tsx

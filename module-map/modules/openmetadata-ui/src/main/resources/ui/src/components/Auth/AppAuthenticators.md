@@ -4,7 +4,7 @@
 
 ## Auth0Authenticator.tsx
 - 이 파일을 씀 (1): ui:components/Auth/AppAuthenticators/ LazyAuthenticators.tsx
-- 이 파일이 씀 (6): ui:components/Auth/AuthProviders/ AuthProvider.interface.ts, AuthProvider.tsx; ui:utils/ SwTokenStorageUtils.ts; ui:utils/Auth/AuthCoordinator/ AuthCoordinator.ts, ReauthRequiredError.ts, types.ts
+- 이 파일이 씀 (7): ui:components/Auth/AuthProviders/ AuthProvider.interface.ts, AuthProvider.tsx; ui:utils/ AuthProvider.util.ts, SwTokenStorageUtils.ts; ui:utils/Auth/AuthCoordinator/ AuthCoordinator.ts, ReauthRequiredError.ts, types.ts
 
 ## BasicAuthAuthenticator.tsx
 - 이 파일을 씀 (1): ui:components/Auth/AppAuthenticators/ LazyAuthenticators.tsx

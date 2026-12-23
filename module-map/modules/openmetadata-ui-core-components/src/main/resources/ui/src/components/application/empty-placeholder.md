@@ -12,7 +12,7 @@
 
 ## empty-placeholder.tsx
 - 이 파일을 씀 (11): ui-core:components/ index.ts; ui-core:stories/ EmptyPlaceholder.stories.tsx, FieldDocPanel.stories.tsx; ui:components/common/EmptyPlaceholder/ CreatePlaceholder.tsx, EmptyPlaceholder.interface.ts, FeaturesPlaceholder.tsx, NoDataPlaceholder.tsx, NoFilteredResultsPlaceholder.tsx, NoSearchResultsPlaceholder.tsx, PermissionPlaceholder.tsx, SomethingWentWrongPlaceholder.tsx
-- 이 파일이 씀 (3): ui-core:components/application/empty-placeholder/ blank-empty-placeholder.tsx, empty-placeholder-shell.tsx, features-empty-placeholder.tsx
+- 이 파일이 씀 (4): ui-core:components/application/empty-placeholder/ blank-empty-placeholder.tsx, empty-placeholder-shell.tsx, features-empty-placeholder.tsx; ui-core:components/foundations/ typography.tsx
 
 ## features-empty-placeholder.tsx
 - 이 파일을 씀 (1): ui-core:components/application/empty-placeholder/ empty-placeholder.tsx

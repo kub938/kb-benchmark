@@ -5,8 +5,8 @@
 경로 앞의 service:, ui:, ui-core:, schema: 는 줄인 표시다. 고를 때 이대로 적으면 된다.
 
 ## ui:components/AppRouter
-UI 라우팅. AppRouter, AuthenticatedAppRouter, SettingsRouter, EntityRouter, DomainRouter 와 withActivityFeed, withAdvanceSearch 래퍼가 인증 여부별 경로를 나눈다.
-- 파일 17개
+UI 라우팅. AppRouter 가 인증 여부로 AuthenticatedAppRouter 와 UnAuthenticatedAppRouter 를 나누고 도메인, 분류, 엔티티, 설정 라우터와 AdminProtectedRoute 가 경로를 보호한다. withSuspenseFallback 등 HOC 도 있다.
+- 파일 16개
 - 이어진 모듈: ui:utils, ui:constants, ui:components/DataAssets/CommonWidgets/widgets, ui:hooks
 
 ## ui:components/AppRouter/ContextCenterRouter
@@ -28,6 +28,7 @@ UI 라우팅. AppRouter, AuthenticatedAppRouter, SettingsRouter, EntityRouter, D
 ## ui:components/Auth/AppAuthenticators
 인증 방식별 Authenticator 컴포넌트 모음. Auth0, Basic, Msal, Oidc, Okta, GenericAuthenticator 와 이를 지연 로딩하는 LazyAuthenticators 가 있다.
 - 파일 7개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(Auth0Authenticator.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils/Auth/AuthCoordinator, ui:components/Auth/AuthProviders, ui:utils, ui:components/common/Loader
 
 ## ui:components/Auth/AppCallbacks/Auth0Callback
@@ -43,8 +44,8 @@ Okta 로그인 콜백 화면. OktaCallback이 콜백을 처리하고 오류 시 
 ## ui:components/Auth/AuthProviders
 클라이언트 인증 제공자. AuthProvider와 useAuthProvider, Basic·Okta·Auth0·MSAL 제공자, 지연 로딩 래퍼, 로그인 후 앱 모드 초기화를 맡는다.
 - 파일 6개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AuthProvider.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:components/Auth/AppAuthenticators, ui:rest, ui:utils/Auth/AuthCoordinator
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(AuthProvider.tsx, BasicAuthProvider.tsx, LazyAuthProviderWrappers.tsx); 이름은 그대로
+- 이어진 모듈: ui:utils, ui:components/Auth/AppAuthenticators, ui:rest, ui:hooks
 
 ## ui:components/SettingsSso
 SSO 설정 화면(SettingsSso). useSsoConfiguration 이 설정 저장과 오류 필드 스크롤을 맡고 useSecuritySettingsSource 가 배포가 소유한 설정을 읽기 전용으로 둔다.
@@ -55,12 +56,13 @@ SSO 설정 화면(SettingsSso). useSsoConfiguration 이 설정 저장과 오류 
 ## ui:components/SettingsSso/ProviderSelector
 SSO 설정에서 인증 제공자(ProviderOption)를 고르는 ProviderSelector 컴포넌트.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ProviderSelector.tsx); 이름은 그대로
 - 이어진 모듈: schema:settings, ui-core:components/base/buttons, ui-core:components/foundations, ui-core:icons
 
 ## ui:components/SettingsSso/SSOConfigurationForm
 SSO 인증 설정을 입력하는 SSOConfigurationForm 폼. 배열 필드 템플릿과 SsoRolesSelectField 역할 선택 필드를 함께 둔다.
 - 파일 4개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(SSOConfigurationForm.tsx); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(SSOConfigurationForm.tsx, SsoConfigurationFormArrayFieldTemplate.tsx); 이름은 그대로
 - 이어진 모듈: ui:components/SettingsSso, ui:utils, ui-core:components/foundations, schema:settings
 
 ## ui:components/SettingsSso/SSODocPanel
@@ -77,6 +79,7 @@ SSO 설정 폼에서 필드를 그리는 SSOFieldTemplate 컴포넌트.
 ## ui:components/SettingsSso/SSOGroupedFieldTemplate
 SSO 설정 폼의 필드를 FieldGroup 단위로 묶어 그려주는 SSOGroupedFieldTemplate 템플릿.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(SSOGroupedFieldTemplate.tsx); 이름은 그대로
 - 이어진 모듈: ui:constants, ui-core:components/application/accordion, ui-core:components/base/box, ui-core:components/base/buttons
 
 ## ui:components/SettingsSso/SsoProviderIcon
@@ -87,6 +90,7 @@ SSO 제공자별 아이콘을 그리는 SsoProviderIcon 컴포넌트.
 ## ui:components/SettingsSso/SsoTestLogin
 SSO 설정 저장 전에 후보 구성으로 로그인을 시험하는 Test Login 팝업. SsoTestLoginModal, useSsoTestLogin, getCandidateUserManagerConfig, runSsoTestCallback 이 팝업과 콜백을 처리한다.
 - 파일 7개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(SsoTestLogin.interface.ts, SsoTestLogin.utils.ts, SsoTestLoginModal.tsx); 새 이름: SsoTestLoginContentProps, TimelineRowProps, StageTimelineProps, ResolvedIdentityProps, labelConfigurationPaths, SsoTestLoginContent
 - 이어진 모듈: ui:utils, schema:system, ui:components/Auth/AuthProviders, ui:components/SettingsSso
 
 ## ui:components/common/LoginButton
@@ -95,8 +99,8 @@ SSO 설정 저장 전에 후보 구성으로 로그인을 시험하는 Test Logi
 - 이어진 모듈: ui-core:components/base/buttons, ui:pages/LoginPage
 
 ## ui:hooks
-UI 공용 React 훅 모음. 인증(useAuth), 앱 모드, 도메인과 검색 스토어, 데이터 자산 개요, 알림 선택, 워크플로, 리니지, 엔티티 로그, FQN(useFqn) 등을 다룬다.
-- 이 영역의 파일 3개 (폴더 전체 93개): authHooks.ts, useAuthenticatedFile.ts, useAuthenticatedImage.ts
+UI 공용 훅 모음. 권한·인증, 앱 모드(useAppMode), FQN, 리니지 저장소, 탐색 캐시, 도메인 저장소, 워크플로 상태, 커스텀 속성, 도메인·데이터 제품 개요, 데이터 품질 요약 훅을 담는다.
+- 이 영역의 파일 3개 (폴더 전체 99개): authHooks.ts, useAuthenticatedFile.ts, useAuthenticatedImage.ts
 - 이어진 모듈: ui:components/discovery/personal-space/Profile/tabs/members, ui:components/discovery/personal-space/Profile/components, ui:components/discovery/personal-space/Profile/tabs/access-control, ui:components/discovery/personal-space/Profile/tabs/applications
 
 ## ui:pages/ForgotPassword
@@ -105,8 +109,8 @@ UI 공용 React 훅 모음. 인증(useAuth), 앱 모드, 도메인과 검색 스
 - 이어진 모듈: ui:constants, ui-core:components/application/form-field, ui-core:components/base/box, ui-core:components/base/buttons
 
 ## ui:pages/LoginPage
-로그인 페이지. SignInPage 가 로그인 화면과 인증 방식별 버튼을 보여주고, LoginCarousel 이 소개 캐러셀을 그린다.
-- 파일 2개
+로그인 페이지. SignInPage 가 로그인 화면을 그리고, 로그인 실패 시 서버가 넘긴 쿼리 파라미터로 오류 메시지를 보여 준다. LoginCarousel 과 자동 리디렉션 판단 함수(shouldAutoRedirectToProvider)가 있다.
+- 파일 3개
 - 이어진 모듈: ui:constants, ui-core:components/application/form-field, ui:components/Auth/AuthProviders, ui:components/Layout/CarouselLayout
 
 ## ui:pages/LogoutPage
@@ -131,6 +135,6 @@ SAML 로그인 콜백 페이지 SamlCallback. getSamlCallbackParams 로 응답 �
 - 이어진 모듈: ui-core:components/application/form-field, ui:constants, ui:components/AppRouter, ui:utils
 
 ## ui:utils
-UI 유틸리티 함수 모음. 고급 검색, 엔티티 표시와 FQN, 리니지, 블록 에디터, 인증 공급자, 알림, 에이전트 진행률, 글로서리, 데이터 인사이트 등 기능별 헬퍼가 있다.
-- 이 영역의 파일 1개 (폴더 전체 336개): AuthProvider.util.ts
+UI 공용 유틸리티 모음. 엔티티별 상세·요약 유틸, 고급 검색, 리니지 캔버스, 알림, 인증 설정, 블록 에디터, 컨텍스트 센터, 글로서리, 인제스천 등의 헬퍼와 ClassBase 를 담는다.
+- 이 영역의 파일 1개 (폴더 전체 340개): AuthProvider.util.ts
 - 이어진 모듈: ui:components/Auth/AppAuthenticators, ui:components/Auth/AuthProviders, ui:constants, ui:utils/Auth/AuthCoordinator

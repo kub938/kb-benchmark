@@ -17,12 +17,13 @@ Configuration, settings, system and health endpoints, limits, monitoring, loggin
 ## service:config
 서버 설정 클래스와 보안 헤더. AlertingConfiguration, CacheConfiguration, S3Configuration 등 설정 모델과 OMWebBundle, ReferrerPolicyHeaderFactory 가 HTTP 헤더를 설정한다.
 - 파일 13개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AlertingConfiguration.java); 이름은 그대로
 - 이어진 모듈: service:, service:config/web, service:attachments, service:jdbi3
 
 ## service:config/source
 배포 설정과 DB 에 모두 있는 설정의 출처 조정. DeploymentConfigReconciler, SettingsMerge 가 서버 시작 때 병합하고 SettingsChangeWatcher 가 다른 서버의 변경을 감지한다.
 - 파일 42개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(SettingsSecrets.java); 새 이름: rejectForeignEncryptedSecrets
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 6개 바뀜(DeploymentConfig.java, DeploymentConfigReconciler.java, DeploymentSettingPreparer.java, MergeContext.java, SettingsMerge.java, SettingsSecrets.java); 새 이름: restoreBlankNestedSecrets, secretsUnder, maskedSecrets, rejectForeignEncryptedSecrets
 - 이어진 모듈: schema:settings, service:jdbi3, schema:configuration, service:
 
 ## service:config/web
@@ -31,8 +32,8 @@ HTTP 보안 헤더와 CORS 설정. CspHeaderFactory, HstsHeaderFactory, FrameOpt
 - 이어진 모듈: service:config, service:socket, service:exception, service:security
 
 ## service:jdbi3
-jdbi3 저장소 계층. EntityRepository 와 테이블·대시보드·용어집·태그·KPI 등 엔티티별 Repository, CollectionDAO, ListFilter 가 DB 저장과 조회, 필드 채우기를 맡는다.
-- 이 영역의 파일 3개 (폴더 전체 201개): StoredSecurityConfiguration.java, SystemRepository.java, SystemTokenDAOs.java
+엔티티 저장소 계층. EntityRepository 와 엔티티별 Repository, CollectionDAO 와 DAO 인터페이스가 DB 조회와 저장을 맡고, 태그 적용과 컬럼, 활동 스트림, 리니지, 컨텍스트 메모리를 처리한다.
+- 이 영역의 파일 4개 (폴더 전체 211개): StoredSecurityConfiguration.java, SystemRepository.java, SystemSettingItemPatch.java, SystemTokenDAOs.java
 - 이어진 모듈: schema:configuration, service:config/source, service:security/auth/validator, service:util
 
 ## service:limits
@@ -48,7 +49,8 @@ jdbi3 저장소 계층. EntityRepository 와 테이블·대시보드·용어집�
 ## service:monitoring
 Micrometer 기반 메트릭과 모니터링. MicrometerBundle, JdbiMetricsPlugin, Jetty 메트릭, RequestLatencyContext 요청 지연 측정, IngestionProgressTracker, 서비스 상태 점검 Job을 제공한다.
 - 파일 20개
-- 이어진 모듈: service:jdbi3, service:, service:rdf, service:search/elasticsearch
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(IngestionProgressTracker.java, OntologyMetrics.java, ServiceProgressStreamer.java, UserMetricsServlet.java); 새 이름: ServiceProgressSnapshot, recordCompaction, recordLastCompaction, compactionMeters, compactionTimer, CompactionMeters, record
+- 이어진 모듈: service:jdbi3, service:, service:rdf, service:resources/services/ingestionpipelines
 
 ## service:resources/limits
 LimitsResource 가 기능별 사용 제한을 조회하는 API(getLimitsForaFeature)와 인증 설정(getAuthConfig)을 제공한다.
@@ -58,12 +60,12 @@ LimitsResource 가 기능별 사용 제한을 조회하는 API(getLimitsForaFeat
 ## service:resources/settings
 시스템 설정 캐시. SettingsCache가 설정을 초기화·조회하고 기본값을 만들며, SettingsSnapshotTransactionHandler가 트랜잭션 시작을 캐시에 알려 일관된 스냅샷을 유지한다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(SettingsCache.java); 새 이름: storeMergedSearchSettings
 - 이어진 모듈: schema:configuration, service:config/source, service:jdbi3, service:
 
 ## service:resources/system
 시스템 설정과 설정 화면에 쓰는 REST API. SystemResource 가 검색 설정과 용어 관계 유형을 다루고 ConfigResource 가 인증·로그인 설정을 주며 IndexResource 가 index.html 을 서빙한다.
 - 파일 5개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(ConfigResource.java, IndexResource.java, SearchSettingsHandler.java, SystemResource.java); 새 이름: getSilentCallbackFile, getSilentCallbackEtag, annotateHighlightableFields, listConfiguredSearchFieldsAsAllowed, allowedFieldsFor, validateHighlightFields, storedHighlightFields, unsupportedHighlightMessage, canonicalSettingName, storedSearchSettings, forResponse, getSettingsSource 외 22개
 - 이어진 모듈: schema:configuration, schema:system, ui:rest, service:jdbi3
 
 ## service:resources/version
@@ -77,8 +79,8 @@ Swagger UI 와 OpenAPI 명세 제공. SwaggerBundle 이 Dropwizard 에 등록되
 - 이어진 모듈: service:
 
 ## service:util
-서버 공용 유틸. EntityUtil, FullyQualifiedName, EntityETag, AsyncService, DescriptionSanitizer, ChildFieldResolver, FlowableCleanup, OutboundUrlPolicy, ODCSConverter 등이 있다.
-- 이 영역의 파일 2개 (폴더 전체 93개): OMMicroMeterBundler.java, StartupTimer.java
+서버 공용 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, DescriptionSanitizer, AsyncService, EmailUtil 외에 엔티티 관계 정리, 파티션 관리, CSV 내보내기와 가져오기 메시지 모델이 있다.
+- 이 영역의 파일 2개 (폴더 전체 102개): OMMicroMeterBundler.java, StartupTimer.java
 - 이어진 모듈: service:
 
 ## service:util/dbtune

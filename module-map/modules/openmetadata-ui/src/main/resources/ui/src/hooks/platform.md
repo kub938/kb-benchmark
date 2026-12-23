@@ -21,5 +21,5 @@
 
 ## useSystemAnnouncements.ts
 - 이 파일을 씀 (5): ui:components/platform/settings/announcements/AnnouncementsNotificationSection/ AnnouncementsNotificationSection.tsx; ui:components/platform/settings/announcements/SystemAnnouncementForm/ SystemAnnouncementForm.tsx; ui:components/platform/settings/announcements/SystemAnnouncementFormLoader/ SystemAnnouncementFormLoader.tsx; ui:components/platform/settings/announcements/SystemAnnouncementsTable/ SystemAnnouncementsTable.tsx; ui:pages/platform/settings/SystemAnnouncementsPage/ SystemAnnouncementsPage.tsx
-- 이 파일이 씀 (4): ui:constants/platform/ systemAnnouncements.constants.ts; ui:rest/ announcementsAPI.ts; ui:utils/ ToastUtils.ts; ui:utils/platform/ systemAnnouncements.utils.ts
+- 이 파일이 씀 (6): ui:constants/platform/ systemAnnouncements.constants.ts; ui:hooks/paging/ usePageSizeState.ts; ui:rest/ announcementsAPI.ts; ui:rest/queries/ criticalAnnouncementsQuery.ts; ui:utils/ ToastUtils.ts; ui:utils/platform/ systemAnnouncements.utils.ts
 - 쓰는 스키마 (1): schema:entity/feed/ announcement.json

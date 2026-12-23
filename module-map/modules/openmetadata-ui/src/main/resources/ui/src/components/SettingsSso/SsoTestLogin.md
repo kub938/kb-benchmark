@@ -4,11 +4,11 @@ SSO 설정 저장 전에 후보 구성으로 로그인을 시험하는 Test Logi
 
 ## SsoTestLogin.interface.ts
 - 이 파일을 씀 (4): ui:components/SettingsSso/ useSsoConfiguration.ts; ui:components/SettingsSso/SsoTestLogin/ SsoTestLoginCredentialsForm.tsx, SsoTestLoginModal.tsx, useSsoTestLogin.ts
-- 이 파일이 씀 (1): ui:rest/ securityConfigAPI.ts
+- 이 파일이 씀 (2): ui:components/SettingsSso/SsoTestLogin/ SsoTestLogin.utils.ts; ui:rest/ securityConfigAPI.ts
 - 쓰는 스키마 (1): schema:system/ testLoginResult.json
 
 ## SsoTestLogin.utils.ts
-- 이 파일을 씀 (3): ui:components/SettingsSso/ useSsoConfiguration.ts; ui:components/SettingsSso/SsoTestLogin/ SsoTestLoginModal.tsx, useSsoTestLogin.ts
+- 이 파일을 씀 (5): ui:components/SettingsSso/ useSsoConfiguration.ts; ui:components/SettingsSso/SSOConfigurationForm/ SSOConfigurationForm.tsx; ui:components/SettingsSso/SsoTestLogin/ SsoTestLogin.interface.ts, SsoTestLoginModal.tsx, useSsoTestLogin.ts
 - 이 파일이 씀 (1): ui:components/common/TestConnection/TestConnectionModal/ TestConnectionModal.interface.ts
 - 쓰는 스키마 (2): schema:settings/ settings.json; schema:system/ testLoginResult.json
 
@@ -18,7 +18,7 @@ SSO 설정 저장 전에 후보 구성으로 로그인을 시험하는 Test Logi
 
 ## SsoTestLoginModal.tsx
 - 이 파일을 씀 (2): ui:components/SettingsSso/SSOConfigurationForm/ SSOConfigurationForm.tsx; ui:components/discovery/personal-space/Profile/tabs/sso/ SsoConfigureForm.tsx
-- 이 파일이 씀 (10): ui-core:components/application/modals/ modal.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/divider/ divider.tsx; ui-core:components/foundations/ typography.tsx; ui:components/SettingsSso/SsoTestLogin/ SsoTestLogin.interface.ts, SsoTestLogin.utils.ts, SsoTestLoginCredentialsForm.tsx; ui:components/common/InlineAlert/ InlineAlert.tsx; ui:components/common/Loader/ Loader.tsx; ui:utils/ TestConnectionModalUtils.tsx
+- 이 파일이 씀 (11): ui-core:components/application/modals/ modal.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/divider/ divider.tsx; ui-core:components/foundations/ typography.tsx; ui:components/SettingsSso/SsoTestLogin/ SsoTestLogin.interface.ts, SsoTestLogin.utils.ts, SsoTestLoginCredentialsForm.tsx; ui:components/common/InlineAlert/ InlineAlert.tsx; ui:components/common/Loader/ Loader.tsx; ui:utils/ TestConnectionModalUtils.tsx
 - 쓰는 스키마 (1): schema:system/ testLoginResult.json
 
 ## candidateUserManagerConfig.ts

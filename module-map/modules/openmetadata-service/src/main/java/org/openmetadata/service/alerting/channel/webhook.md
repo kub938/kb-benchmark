@@ -14,12 +14,11 @@
 
 ## SecretWebhookConfigRules.java
 - 이 파일을 씀 (4): service:alerting/channel/gchat/ GChatChannel.java; service:alerting/channel/slack/ SlackChannel.java; service:alerting/channel/teams/ TeamsChannel.java; service:alerting/channel/webhook/ WebhookChannel.java
-- 이 파일이 씀 (4): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:alerting/channel/webhook/ WebhookConfigRules.java; service:fernet/ Fernet.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
-- 쓰는 스키마 (4): schema:entity/events/ webhook.json; schema:entity/events/authentication/ webhookBearerAuth.json, webhookOAuth2Config.json; schema:events/ eventSubscription.json
+- 이 파일이 씀 (2): service:alerting/channel/ WebhookSecrets.java; service:alerting/channel/webhook/ WebhookConfigRules.java
 
 ## WebhookAddresses.java
 - 이 파일을 씀 (4): service:alerting/channel/gchat/ GChatChannel.java; service:alerting/channel/slack/ SlackChannel.java; service:alerting/channel/teams/ TeamsChannel.java; service:alerting/channel/webhook/ WebhookChannel.java
-- 이 파일이 씀 (6): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:alerting/audience/ AddressDirectory.java, Recipient.java, WebhookRecipient.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ SubscriptionAction.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (7): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:alerting/audience/ AddressDirectory.java, Recipient.java, WebhookRecipient.java; service:alerting/channel/ ProfileWebhookSecrets.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ SubscriptionAction.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (5): schema:entity/events/ webhook.json; schema:entity/teams/ team.json, user.json; schema:events/ eventSubscription.json; schema:type/ profile.json
 
 ## WebhookChannel.java
@@ -29,10 +28,10 @@
 
 ## WebhookConfigRules.java
 - 이 파일을 씀 (6): service:alerting/channel/gchat/ GChatChannel.java; service:alerting/channel/slack/ SlackChannel.java; service:alerting/channel/teams/ TeamsChannel.java; service:alerting/channel/webhook/ HttpWebhookTransport.java, SecretWebhookConfigRules.java, WebhookChannel.java
-- 이 파일이 씀 (5): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:alerting/channel/ ConfigRules.java, DestinationConfig.java; service:util/ URLValidator.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (6): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:alerting/channel/ ConfigRules.java, DestinationConfig.java, DestinationSecrets.java; service:util/ URLValidator.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (3): schema:entity/events/ webhook.json; schema:entity/events/authentication/ webhookOAuth2Config.json; schema:events/ eventSubscription.json
 
 ## WebhookRequests.java
 - 이 파일을 씀 (5): service:alerting/channel/gchat/ GChatPublisher.java; service:alerting/channel/slack/ SlackEventPublisher.java; service:alerting/channel/teams/ MSTeamsPublisher.java; service:alerting/channel/webhook/ GenericPublisher.java, HttpWebhookTransport.java
-- 이 파일이 씀 (7): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:alerting/channel/ Destination.java; service:events/consumer/ EventPublisherException.java; service:fernet/ Fernet.java; service:security/ SecurityUtil.java; service:util/ OAuth2TokenManager.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (6): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:alerting/channel/ Destination.java; service:events/consumer/ EventPublisherException.java; service:security/ SecurityUtil.java; service:util/ OAuth2TokenManager.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (6): schema:entity/events/ webhook.json; schema:entity/events/authentication/ webhookBearerAuth.json, webhookOAuth2Config.json; schema:events/ statusContext.json, testDestinationStatus.json; schema:type/ changeEvent.json

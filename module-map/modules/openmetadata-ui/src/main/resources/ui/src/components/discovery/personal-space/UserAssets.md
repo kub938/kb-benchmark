@@ -17,7 +17,7 @@
 
 ## UserAssetStats.tsx
 - 이 파일을 씀 (1): ui:components/discovery/personal-space/UserAssets/ UserAssetsView.tsx
-- 이 파일이 씀 (11): ui-core:components/base/buttons/ button.tsx; ui-core:components/base/grid/ grid.tsx; ui-core:icons/ AlertTriangle.tsx, CodeSquare02.tsx, HeartRounded.tsx, Star04.tsx; ui:components/discovery/personal-space/UserAssets/ StatCard.tsx, useUserAssetStats.ts; ui:constants/ constants.ts; ui:enums/ entity.enum.ts; ui:utils/ RouterUtils.ts
+- 이 파일이 씀 (11): ui-core:components/base/buttons/ button.tsx; ui-core:components/base/grid/ grid.tsx; ui-core:icons/ Alert.tsx, CodeSquare02.tsx, HeartRounded.tsx, Star04.tsx; ui:components/discovery/personal-space/UserAssets/ StatCard.tsx, useUserAssetStats.ts; ui:constants/ constants.ts; ui:enums/ entity.enum.ts; ui:utils/ RouterUtils.ts
 - 쓰는 스키마 (1): schema:entity/teams/ user.json
 
 ## UserAssets.constants.ts
@@ -36,7 +36,7 @@
 
 ## UserAssetsView.tsx
 - 이 파일을 씀 (2): ui:components/discovery/personal-space/MyData/ MyData.tsx; ui:components/discovery/personal-space/Profile/tabs/members/ UserDetailTabContent.tsx
-- 이 파일이 씀 (14): ui-core:/ index.ts; ui-core:components/base/box/ box.tsx; ui-core:components/base/input/ input.tsx; ui-core:icons/ FilterLines.tsx, Search.tsx; ui:components/Explore/EntitySummaryPanel/ EntitySummaryPanel.component.tsx; ui:components/common/EmptyPlaceholder/ SomethingWentWrongPlaceholder.tsx; ui:components/discovery/personal-space/UserAssets/ UserAssetCardList.tsx, UserAssetStats.tsx, UserAssets.constants.ts, UserAssets.utils.ts, UserAssetsEmpty.tsx, useUserAssetsList.ts; ui:hooks/common/ useDebouncedValue.ts
+- 이 파일이 씀 (15): ui-core:/ index.ts; ui-core:components/base/box/ box.tsx; ui-core:components/base/input/ input.tsx; ui-core:icons/ FilterLines.tsx, Search.tsx; ui:components/Explore/EntitySummaryPanel/ EntitySummaryPanel.component.tsx, EntitySummaryPanel.constants.ts; ui:components/common/EmptyPlaceholder/ SomethingWentWrongPlaceholder.tsx; ui:components/discovery/personal-space/UserAssets/ UserAssetCardList.tsx, UserAssetStats.tsx, UserAssets.constants.ts, UserAssets.utils.ts, UserAssetsEmpty.tsx, useUserAssetsList.ts; ui:hooks/common/ useDebouncedValue.ts
 - 쓰는 스키마 (1): schema:entity/teams/ user.json
 
 ## useUserAssetCount.ts

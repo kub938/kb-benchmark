@@ -4,21 +4,16 @@
 
 경로 앞의 service:, ui:, ui-core:, schema: 는 줄인 표시다. 고를 때 이대로 적으면 된다.
 
-## ui:components/Modals
-여러 모달에서 공통으로 쓰는 닫기 아이콘 CloseIcon 컴포넌트와 CloseIconInterface 타입을 둔다.
-- 파일 2개
-- 이어진 모듈: ui:components/ActivityFeed/ActivityFeedPanel, ui:components/Entity/EntityVersionTimeLine
-
 ## ui:components/Modals/AnnouncementModal
 공지(announcement) 추가·수정 모달. AnnouncementForm 이 제목, 날짜, 유형, 색, 설명을 입력받고 announcementFormUtils 가 길이와 날짜를 검증·변환한다.
 - 파일 7개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AnnouncementTypeField.component.tsx); 이름은 그대로
-- 이어진 모듈: schema:entity/feed, ui:components/platform/settings/announcements/SystemAnnouncementForm, ui:utils, ui-core:components/base/input
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(AnnouncementForm.component.tsx, AnnouncementTypeField.component.tsx, announcementFormUtils.ts); 새 이름: applyAnnouncementTypeChange
+- 이어진 모듈: ui:utils, schema:entity/feed, ui:components/platform/settings/announcements/SystemAnnouncementForm, ui-core:components/base/input
 
 ## ui:components/Modals/ChangeParentHierarchy
 용어집 용어의 부모를 바꾸는 ChangeParentHierarchy 모달. 이동 결과는 MoveGlossaryTermWebsocketResponse 로 받는다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(ChangeParentHierarchy.component.tsx, ChangeParentHierarchy.interface.ts); 없어진 이름: MoveGlossaryTermWebsocketResponse
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(ChangeParentHierarchy.component.tsx, ChangeParentHierarchy.interface.ts); 새 이름: MOVE_POLL_INTERVAL_MS, MOVE_POLL_MAX_ATTEMPTS; 없어진 이름: MoveGlossaryTermWebsocketResponse
 - 이어진 모듈: ui:utils, schema:entity/data, ui:components/common/GlossaryTermPicker, ui-core:components/application/modals
 
 ## ui:components/Modals/ConfirmationModal
@@ -31,7 +26,7 @@
 수집(ingestion) 파이프라인 배포 중 진행 상태를 보여 주는 DeployIngestionLoaderModal 컴포넌트.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DeployIngestionLoaderModal.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:components/application/modals, ui-core:components/foundations, ui:components/DataQuality/AddDataQualityTest, ui:components/Settings/Services/AddIngestion
+- 이어진 모듈: ui-core:icons, ui-core:components/application/modals, ui-core:components/foundations, ui:components/Settings/Services/AddIngestion
 
 ## ui:components/Modals/EntityNameModal
 엔티티 이름과 표시 이름을 수정하는 EntityNameModal. 추가 필드와 검증 규칙(EntityNameValidationRule)을 받을 수 있다.
@@ -114,4 +109,4 @@
 새 버전 소식(What's New)을 알리는 WhatsNewAlert 알림 컴포넌트.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(WhatsNewAlert.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui-core:components/base/box, ui-core:components/base/buttons, ui-core:components/base/card
+- 이어진 모듈: ui-core:components/base/buttons, ui:utils, ui-core:components/base/box, ui-core:components/base/card

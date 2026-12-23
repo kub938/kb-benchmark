@@ -12,4 +12,4 @@
 
 ## EntityMarkdownLink.tsx
 - 이 파일을 씀 (1): ui:components/common/MarkdownEditor/ markdownComponents.tsx
-- 이 파일이 씀 (6): ui:components/common/MarkdownEditor/EntityMarkdownLink/ DocumentMarkdownLink.tsx, EntityMarkdownLink.interface.ts; ui:components/common/PopOverCard/ EntityPopOverCard.tsx; ui:constants/ constants.ts; ui:enums/ entity.enum.ts; ui:utils/ EntityUtilClassBase.ts
+- 이 파일이 씀 (7): ui:components/common/MarkdownEditor/EntityMarkdownLink/ DocumentMarkdownLink.tsx, EntityMarkdownLink.interface.ts; ui:components/common/PopOverCard/ EntityPopOverCard.tsx; ui:constants/ constants.ts; ui:enums/ entity.enum.ts; ui:utils/ EntityUtilClassBase.ts, SettingsHashUtils.ts

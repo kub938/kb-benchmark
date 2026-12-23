@@ -7,8 +7,8 @@
 - 이 파일이 씀 (7): ui-core:colors/ colorValidation.ts, entityPalette.ts; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ index.ts; ui-core:utils/ cx.ts
 
 ## cover-image-upload-field.tsx
-- 이 파일을 씀 (2): ui-core:components/application/form-field/ form-field.types.ts, render-field-element.tsx
-- 이 파일이 씀 (6): ui-core:components/application/file-upload/ file-upload.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ index.ts; ui-core:utils/ cx.ts
+- 이 파일을 씀 (4): ui-core:components/ index.ts; ui-core:components/application/form-field/ form-field.types.ts, render-field-element.tsx; ui:components/common/CoverImage/ EditCoverImageModal.tsx
+- 이 파일이 씀 (7): ui-core:components/application/file-upload/ file-upload.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx, button.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ index.ts; ui-core:utils/ cx.ts
 
 ## icon-picker-field.tsx
 - 이 파일을 씀 (2): ui-core:components/ index.ts; ui-core:components/application/form-field/ render-field-element.tsx

@@ -4,7 +4,7 @@
 
 ## CuratedAssetRows.tsx
 - 이 파일을 씀 (1): ui:components/MyData/Widgets/CuratedAssetsSummaryWidget/ CuratedAssetsSummaryWidget.tsx
-- 이 파일이 씀 (5): ui-core:components/foundations/ typography.tsx; ui-core:components/foundations/featured-icon/ featured-icon.tsx; ui:hooks/ useCuratedAssets.ts; ui:utils/ EntityUtilClassBase.ts, ServiceUtilClassBase.ts
+- 이 파일이 씀 (6): ui-core:components/foundations/ typography.tsx; ui-core:components/foundations/featured-icon/ featured-icon.tsx; ui:hooks/ useCuratedAssets.ts; ui:interface/ search.interface.ts; ui:utils/ SearchClassBase.ts, ServiceUtilClassBase.ts
 
 ## CuratedAssetsSummaryWidget.tsx
 - 이 파일을 씀 (1): ui:utils/ CustomizeMyDataPageWidgetUtils.tsx

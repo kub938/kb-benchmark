@@ -4,7 +4,7 @@ Observability 공통 필터 칩 컴포넌트. FilterBar 와 FilterChip 이 변�
 
 ## FilterBar.tsx
 - 이 파일을 씀 (1): ui:components/observability/DataQuality/TestCases/ TestCases.tsx
-- 이 파일이 씀 (7): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/dropdown/ dropdown.tsx; ui-core:icons/ PlusCircle.tsx, XCircle.tsx; ui:components/DataQuality/TestCases/ FilterChip.interface.ts; ui:components/observability/common/FilterChip/ FilterChip.tsx
+- 이 파일이 씀 (7): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/dropdown/ dropdown.tsx; ui-core:icons/ Plus.tsx, XCircle.tsx; ui:components/DataQuality/TestCases/ FilterChip.interface.ts; ui:components/observability/common/FilterChip/ FilterChip.tsx
 
 ## FilterChip.tsx
 - 이 파일을 씀 (1): ui:components/observability/common/FilterChip/ FilterBar.tsx

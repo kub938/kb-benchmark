@@ -8,4 +8,4 @@
 
 ## InfoLabel.tsx
 - 이 파일을 씀 (1): ui:components/WorkflowDefinitions/WorkflowBuilder/common/ FormField.tsx
-- 이 파일이 씀 (2): ui-core:components/foundations/ typography.tsx; ui-core:icons/ InfoCircle.tsx
+- 이 파일이 씀 (3): ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ InfoCircle.tsx
