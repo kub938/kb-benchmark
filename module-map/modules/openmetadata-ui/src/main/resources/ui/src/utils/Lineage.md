@@ -1,6 +1,6 @@
 # openmetadata-ui/src/main/resources/ui/src/utils/Lineage
 
-리니지 유틸. 서버 쿼리 필터·검색(LineageQuery.utils), 아키텍처 레이어 매칭, 컬럼 변환 파싱, 캔버스 엣지 히트 테스트와 엣지 상세 갱신.
+리니지 그래프 유틸리티. 서버 조회 쿼리(LineageQuery.utils), 아키텍처 레이어 매칭·편집, 컬럼 변환 파싱, 캔버스 엣지 적중 판정과 저장된 엣지 갱신을 맡는다.
 
 ## CanvasHitTest.utils.ts
 - 이 파일을 씀 (1): ui:hooks/ useCanvasEdgeRenderer.ts
@@ -11,6 +11,7 @@
 - 쓰는 스키마 (3): schema:api/lineage/ lineageDirection.json; schema:entity/data/ table.json; schema:type/ tagLabel.json
 
 ## LineageQuery.utils.ts
+- 설명: 리니지 서버 요청을 만든다. getLoadMoreRequest 가 필터 여부에 따라 루트 기준(parentFqn) 또는 부모 기준 요청을 만들고, 검색 쿼리와 reveal 병합도 맡는다. Lineage.tsx 가 쓴다.
 - 이 파일을 씀 (4): ui:components/Entity/EntityLineage/ CustomControls.component.tsx; ui:components/Entity/EntityLineage/LineageSearchSelect/ LineageSearchSelect.tsx; ui:components/Lineage/Lineage/ Lineage.tsx; ui:rest/ lineageAPI.ts
 - 이 파일이 씀 (5): ui:components/Explore/ ExplorePage.interface.ts; ui:interface/ lineage.interface.ts, queryFilter.interface.ts, search.interface.ts; ui:utils/ ExplorePureUtils.ts
 - 쓰는 스키마 (1): schema:api/lineage/ lineageDirection.json
@@ -20,7 +21,11 @@
 - 이 파일이 씀 (10): ui-core:components/application/breadcrumbs/ breadcrumbs.tsx; ui-core:icons/ ArrowLeft.tsx, ArrowRight.tsx, Column.tsx, Table.tsx; ui:components/LineageTable/ LineageTable.interface.ts; ui:constants/ constants.ts; ui:enums/ entity.enum.ts; ui:interface/ lineage.interface.ts; ui:utils/i18next/ LocalUtil.tsx
 
 ## architectureLayer.utils.ts
-- 이 파일을 씀 (4): ui:components/Entity/EntityLineage/ CanvasEdgeRenderer.component.tsx, CustomNodeV1.component.tsx; ui:components/Entity/EntityLineage/ArchitectureLayerTag/ ArchitectureLayerTag.component.tsx; ui:hooks/lineage/ useArchitectureLayers.ts
+- 이 파일을 씀 (5): ui:components/Entity/EntityLineage/ CanvasEdgeRenderer.component.tsx, CustomNodeV1.component.tsx; ui:components/Entity/EntityLineage/ArchitectureLayerTag/ ArchitectureLayerTag.component.tsx; ui:components/Settings/ArchitectureLayersEditor/ ArchitectureLayersEditor.tsx; ui:hooks/lineage/ useArchitectureLayers.ts
+- 쓰는 스키마 (1): schema:configuration/ lineageSettings.json
+
+## architectureLayerEditor.utils.ts
+- 이 파일을 씀 (3): ui:components/Settings/ArchitectureLayersEditor/ ArchitectureLayersEditor.tsx; ui:components/discovery/personal-space/Profile/tabs/platform-settings/ LineageSettingsForm.tsx; ui:pages/LineageConfigPage/ LineageConfigPage.tsx
 - 쓰는 스키마 (1): schema:configuration/ lineageSettings.json
 
 ## columnTransformation.utils.ts

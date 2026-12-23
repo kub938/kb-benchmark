@@ -33,7 +33,7 @@ Redis 기반 캐시 계층. CachedEntityDao, CachedReadBundle, CachedSearchLayer
 - 이 파일을 씀 (20): service:aicontext/ PersonaContextCache.java; service:apps/ ApplicationHandler.java; service:apps/bundles/cache/ CacheWarmupApp.java; service:cache/ AncestorsCache.java, BundleWarmupBatcher.java, CacheBundle.java, CachedEntityDao.java, CachedLineage.java, CachedReadBundle.java, CachedRelationshipDao.java, CachedSearchLayer.java, CachedTagUsageDao.java, ChildrenPageCache.java, ListCountCache.java, NoopCacheProvider.java, NotFoundCache.java, RedisCacheProvider.java; service:resources/ EntityResource.java; service:resources/system/ SystemResource.java; service:security/session/ SessionStoreFactory.java
 
 ## CacheValueCodec.java
-- 이 파일을 씀 (4): service:apps/bundles/cache/ CacheWarmupApp.java; service:cache/ BundleWarmupBatcher.java, CachedEntityDao.java, CachedReadBundle.java
+- 이 파일을 씀 (5): service:apps/bundles/cache/ CacheWarmupApp.java; service:cache/ BundleWarmupBatcher.java, CachedEntityDao.java, CachedReadBundle.java; service:fernet/rotation/ RedisTokenStore.java
 
 ## CachedEntityDao.java
 - 이 파일을 씀 (3): service:cache/ CacheBundle.java; service:jdbi3/ EntityRepository.java, ContainerRepository.java

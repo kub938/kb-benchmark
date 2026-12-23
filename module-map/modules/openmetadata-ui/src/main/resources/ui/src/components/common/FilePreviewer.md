@@ -1,21 +1,25 @@
 # openmetadata-ui/src/main/resources/ui/src/components/common/FilePreviewer
 
-파일 미리보기 FilePreviewer. resolveRenderer 가 형식에 따라 이미지, PDF, 마크다운, 텍스트 렌더러를 고르고 미지원 형식은 별도로 표시한다.
+파일 미리보기 공통 컴포넌트. FilePreviewer 가 resolveRenderer 로 CSV, 이미지, PDF, 마크다운, 텍스트 렌더러를 고르고 parseCsvPreview 로 CSV 를 읽는다.
+
+## CsvRenderer.tsx
+- 이 파일을 씀 (1): ui:components/common/FilePreviewer/ FilePreviewer.tsx
+- 이 파일이 씀 (4): ui-core:/ index.ts; ui-core:components/foundations/ typography.tsx; ui:components/common/FilePreviewer/ FilePreviewer.types.ts, FilePreviewer.utils.ts
 
 ## FilePreviewer.constants.ts
-- 이 파일을 씀 (2): ui:components/common/FilePreviewer/ MarkdownRenderer.tsx, TextRenderer.tsx
+- 이 파일을 씀 (3): ui:components/common/FilePreviewer/ FilePreviewer.utils.ts, MarkdownRenderer.tsx, TextRenderer.tsx
 
 ## FilePreviewer.tsx
 - 이 파일을 씀 (1): ui:components/ContextCenter/DocumentsView/FilePreviewModal/ FilePreviewModal.tsx
-- 이 파일이 씀 (8): ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/common/FilePreviewer/ FilePreviewer.types.ts, FilePreviewer.utils.ts, ImageRenderer.tsx, MarkdownRenderer.tsx, PdfRenderer.tsx, TextRenderer.tsx, UnsupportedRenderer.tsx
+- 이 파일이 씀 (9): ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/common/FilePreviewer/ CsvRenderer.tsx, FilePreviewer.types.ts, FilePreviewer.utils.ts, ImageRenderer.tsx, MarkdownRenderer.tsx, PdfRenderer.tsx, TextRenderer.tsx, UnsupportedRenderer.tsx
 
 ## FilePreviewer.types.ts
-- 이 파일을 씀 (8): ui:components/ContextCenter/DocumentsView/ DocumentsView.component.tsx; ui:components/common/FilePreviewer/ FilePreviewer.tsx, FilePreviewer.utils.ts, ImageRenderer.tsx, MarkdownRenderer.tsx, PdfRenderer.tsx, TextRenderer.tsx, UnsupportedRenderer.tsx
+- 이 파일을 씀 (9): ui:components/ContextCenter/DocumentsView/ DocumentsView.component.tsx; ui:components/common/FilePreviewer/ CsvRenderer.tsx, FilePreviewer.tsx, FilePreviewer.utils.ts, ImageRenderer.tsx, MarkdownRenderer.tsx, PdfRenderer.tsx, TextRenderer.tsx, UnsupportedRenderer.tsx
 - 쓰는 스키마 (1): schema:entity/data/ contextFile.json
 
 ## FilePreviewer.utils.ts
-- 이 파일을 씀 (2): ui:components/ContextCenter/DocumentsView/ DocumentsView.component.tsx; ui:components/common/FilePreviewer/ FilePreviewer.tsx
-- 이 파일이 씀 (1): ui:components/common/FilePreviewer/ FilePreviewer.types.ts
+- 이 파일을 씀 (3): ui:components/ContextCenter/DocumentsView/ DocumentsView.component.tsx; ui:components/common/FilePreviewer/ CsvRenderer.tsx, FilePreviewer.tsx
+- 이 파일이 씀 (2): ui:components/common/FilePreviewer/ FilePreviewer.constants.ts, FilePreviewer.types.ts
 - 쓰는 스키마 (1): schema:entity/data/ contextFile.json
 
 ## ImageRenderer.tsx

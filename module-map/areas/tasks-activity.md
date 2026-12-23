@@ -282,16 +282,19 @@ Task 데이터로 만든 피드 카드 TaskFeedCardFromTask. 작업 요청을 �
 ## ui:pages/TasksPage/UpdateDescriptionPage
 설명 변경 요청 작업을 처리하는 UpdateDescriptionPage. 현재 설명과 제안 설명을 비교하고 수정해 작업을 반영한다.
 - 파일 1개
-- 이어진 모듈: ui:utils, ui:pages/TasksPage/shared, ui-core:components/application/form-field, ui:constants
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(UpdateDescriptionPage.tsx); 이름은 그대로
+- 이어진 모듈: ui:utils, ui:pages/TasksPage/shared, ui-core:components/application/form-field, ui:rest
 
 ## ui:pages/TasksPage/UpdateTagPage
 태그 변경 요청 작업을 처리하는 UpdateTagPage. 현재 태그와 제안 태그를 비교하고 수정해 작업을 반영한다.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(UpdateTagPage.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:pages/TasksPage/shared, schema:entity/data, ui-core:components/application/form-field
 
 ## ui:pages/TasksPage/shared
 작업(Task) 페이지 공용 컴포넌트. 담당자(Assignees), 설명과 태그 제안 탭, 변경 비교(DiffViewNew, TagsDiffView), 승인 피드백, 폼 레이아웃과 페이로드 스키마 필드를 담는다.
 - 파일 11개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DescriptionTabs.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:components/common/RichTextEditor, ui-core:components/foundations, ui-core:icons
 
 ## ui:pages/TasksPage/shared/DiffView

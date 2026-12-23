@@ -68,7 +68,7 @@
 - 쓰는 스키마 (1): schema:system/ validationResponse.json
 
 ## HexColorField.tsx
-- 이 파일을 씀 (1): ui:components/discovery/personal-space/Profile/tabs/platform-settings/ ThemeSettingsForm.tsx
+- 이 파일을 씀 (2): ui:components/Settings/ArchitectureLayersEditor/ ArchitectureLayersEditor.tsx; ui:components/discovery/personal-space/Profile/tabs/platform-settings/ ThemeSettingsForm.tsx
 - 이 파일이 씀 (3): ui-core:components/base/box/ box.tsx; ui-core:components/base/input/ input.tsx; ui:constants/ regex.constants.ts
 
 ## LearningResourceSettings.utils.ts
@@ -92,7 +92,7 @@
 
 ## LineageSettingsForm.tsx
 - 이 파일을 씀 (1): ui:components/discovery/personal-space/Profile/tabs/platform-settings/ PlatformSettingsPanel.tsx
-- 이 파일이 씀 (13): ui-core:components/application/form-field/ form-field.tsx, form-field.types.ts; ui-core:components/base/box/ box.tsx; ui:components/common/EmptyPlaceholder/ SomethingWentWrongPlaceholder.tsx; ui:components/discovery/personal-space/Profile/tabs/platform-settings/ LineageSettings.tsx, PlatformSettings.types.ts, PlatformSettings.utils.ts, SettingsFormLayout.tsx, useSettingsFetch.ts; ui:hooks/ useApplicationStore.ts, useFormFieldDocs.ts; ui:rest/ settingConfigAPI.ts; ui:utils/ ToastUtils.ts
+- 이 파일이 씀 (16): ui-core:components/application/form-field/ form-field.tsx, form-field.types.ts; ui-core:components/base/box/ box.tsx; ui-core:components/base/form/ hook-form.tsx; ui:components/Settings/ArchitectureLayersEditor/ ArchitectureLayersEditor.tsx; ui:components/common/EmptyPlaceholder/ SomethingWentWrongPlaceholder.tsx; ui:components/discovery/personal-space/Profile/tabs/platform-settings/ LineageSettings.tsx, PlatformSettings.types.ts, PlatformSettings.utils.ts, SettingsFormLayout.tsx, useSettingsFetch.ts; ui:hooks/ useApplicationStore.ts, useFormFieldDocs.ts; ui:rest/ settingConfigAPI.ts; ui:utils/ ToastUtils.ts; ui:utils/Lineage/ architectureLayerEditor.utils.ts
 - 쓰는 스키마 (2): schema:configuration/ lineageSettings.json; schema:settings/ settings.json
 
 ## LoginSettings.tsx

@@ -149,8 +149,8 @@ Handlebars 헬퍼의 공통 인터페이스 HandlebarsHelper. 알림 템플릿 �
 ## service:events/lifecycle
 엔티티 생명주기 이벤트 디스패처. EntityLifecycleEventDispatcher 가 생성, 수정, 삭제 이벤트를 핸들러에 전달하고, OrderedLaneExecutor 가 엔티티별 순서를 지키며 비동기로 실행한다.
 - 파일 6개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(OrderedLaneExecutor.java); 이름은 그대로
-- 이어진 모듈: service:jdbi3, schema:type, service:events/lifecycle/handlers, service:search/vector
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(EntityLifecycleEventDispatcher.java, OrderedLaneBatchTask.java, OrderedLaneExecutor.java); 새 이름: runPart, shed, tellShed, shed
+- 이어진 모듈: service:jdbi3, schema:type, service:search/vector, service:events/lifecycle/handlers
 
 ## service:events/lifecycle/handlers
 엔티티 생명주기 핸들러. SearchIndexHandler 가 검색 문서를 갱신하고 DomainSyncHandler 가 도메인을 동기화하며 IncidentTcrsSyncHandler 가 인시던트 상태를 옮긴다.

@@ -6,7 +6,7 @@
 - 이 파일을 씀 (8): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ CompanyContextTool.java, SemanticSearchTool.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/util/ VectorPagingContract.java; service:aicontext/ AIContextFinder.java; service:context/center/ SemanticMemoryDuplicateFinder.java; service:resources/search/ VectorSearchResource.java; service:search/vector/ AbstractVectorIndexService.java, VectorIndexService.java
 
 ## EmbeddedEntityTypes.java
-- 이 파일을 씀 (6): service:apps/bundles/searchIndex/ EmbeddingEnricher.java; service:search/ RecreateWithEmbeddings.java, SearchIndexRetryWorker.java; service:search/vector/ AbstractVectorIndexService.java, VectorEmbeddingHandler.java; service:util/ OpenMetadataOperations.java
+- 이 파일을 씀 (8): service:apps/bundles/searchIndex/ EmbeddingEnricher.java; service:search/ RecreateWithEmbeddings.java, SearchIndexRetryWorker.java, SearchRepository.java; service:search/vector/ AbstractVectorIndexService.java, ChildChunkAccessRefresh.java, VectorEmbeddingHandler.java; service:util/ OpenMetadataOperations.java
 - 이 파일이 씀 (1): service:search/ OntologyTermSearch.java
 
 ## TextChunkManager.java
