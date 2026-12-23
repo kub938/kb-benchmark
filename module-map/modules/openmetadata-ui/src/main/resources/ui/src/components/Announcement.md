@@ -21,7 +21,7 @@
 
 ## AnnouncementThreadBody.component.tsx
 - 이 파일을 씀 (1): ui:components/common/EntityPageInfos/AnnouncementDrawer/ AnnouncementDrawer.tsx
-- 이 파일이 씀 (9): ui-core:components/foundations/ typography.tsx; ui:components/Announcement/ Announcement.interface.ts, AnnouncementDeleteDialog.tsx, AnnouncementThreads.tsx; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolder.tsx; ui:constants/ Feeds.constants.ts; ui:enums/ common.enum.ts; ui:rest/ announcementsAPI.ts; ui:utils/ ToastUtils.ts
+- 이 파일이 씀 (8): ui-core:icons/ Announcement02.tsx; ui:components/Announcement/ Announcement.interface.ts, AnnouncementDeleteDialog.tsx, AnnouncementThreads.tsx; ui:components/common/EmptyPlaceholder/ NoDataPlaceholder.tsx; ui:constants/ Feeds.constants.ts; ui:rest/ announcementsAPI.ts; ui:utils/ ToastUtils.ts
 
 ## AnnouncementThreads.tsx
 - 이 파일을 씀 (1): ui:components/Announcement/ AnnouncementThreadBody.component.tsx

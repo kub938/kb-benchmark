@@ -31,5 +31,5 @@ FormBuilderV1 의 core UI 입력 위젯. 체크박스, 날짜(YYYY-MM-DD), 입�
 - 이 파일이 씀 (2): ui-core:components/base/textarea/ textarea.tsx; ui:components/common/FormBuilderV1/widgets/ coreWidgetUtils.ts
 
 ## coreWidgetUtils.ts
-- 이 파일을 씀 (7): ui:components/common/FormBuilderV1/widgets/ CoreCheckboxWidget.tsx, CoreDateWidget.tsx, CoreInputWidget.tsx, CorePasswordWidget.tsx, CoreRadioWidget.tsx, CoreSelectWidget.tsx, CoreTextAreaWidget.tsx
+- 이 파일을 씀 (8): ui:components/common/FormBuilderV1/fields/ CoreBooleanField.tsx; ui:components/common/FormBuilderV1/widgets/ CoreCheckboxWidget.tsx, CoreDateWidget.tsx, CoreInputWidget.tsx, CorePasswordWidget.tsx, CoreRadioWidget.tsx, CoreSelectWidget.tsx, CoreTextAreaWidget.tsx
 - 이 파일이 씀 (1): ui:components/common/FormBuilderV1/ formBuilderV1LabelUtils.ts

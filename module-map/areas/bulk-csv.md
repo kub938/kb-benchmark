@@ -19,8 +19,8 @@ CSV 가져오기와 내보내기 비동기 작업. CsvAsyncJobManager 가 작업
 ## service:jobs
 백그라운드 작업 실행기. GenericBackgroundWorker 가 background_jobs 를 가져와 JobHandler 로 실행하고 BackgroundJobCleanupScheduler 가 오래된 작업을 정리한다.
 - 파일 8개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(BackgroundJobCleanupScheduler.java, GenericBackgroundWorker.java, JobDAO.java); 새 이름: requeueStaleMemoryJobs, isMemoryJob, enqueuePageMemoryJob, enqueueFileMemoryJob, enqueueOntologyMemoryDerivationJob, enqueueOntologyMemoryDerivationBatch, findLatestFinishedOntologyMemoryJob; 없어진 이름: runCleanupSafely
-- 이어진 모듈: service:, service:ontology, schema:jobs, service:csv
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(BackgroundJobCleanupScheduler.java, GenericBackgroundWorker.java, JobDAO.java); 새 이름: requeueStaleMemoryJobs, isMemoryJob, enqueuePageMemoryJob, enqueueFileMemoryJob, countInFlightMemoryGlossaryJobs, enqueueMemoryGlossaryDerivationJob, enqueueMemoryGlossaryDerivationBatch; 없어진 이름: runCleanupSafely
+- 이어진 모듈: service:, service:context/center, schema:jobs, service:csv
 
 ## service:resources/csv
 CSV 가져오기·내보내기 비동기 작업 API. CsvAsyncJobResource 가 작업 목록, 상태, 결과 스트리밍, 취소를 맡고 CsvDocumentationResource 가 CSV 형식 문서를 제공한다.
@@ -29,6 +29,6 @@ CSV 가져오기·내보내기 비동기 작업 API. CsvAsyncJobResource 가 작
 - 이어진 모듈: service:csv, service:, service:security, schema:type
 
 ## service:util
-서버 공용 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, AsyncService, ChildFieldResolver, 정리 작업(EntityRelationshipCleanup), CSV·삭제·이동 메시지, URL 검증과 설명 새니타이저를 둔다.
-- 이 영역의 파일 6개 (폴더 전체 92개): BulkAssetsOperationMessage.java, BulkAssetsOperationResponse.java, CSVExportMessage.java, CSVExportResponse.java, CSVImportMessage.java, CSVImportResponse.java
+서버 공용 유틸. EntityUtil, FullyQualifiedName, EntityETag, AsyncService, DescriptionSanitizer, ChildFieldResolver, FlowableCleanup, OutboundUrlPolicy, ODCSConverter 등이 있다.
+- 이 영역의 파일 6개 (폴더 전체 93개): BulkAssetsOperationMessage.java, BulkAssetsOperationResponse.java, CSVExportMessage.java, CSVExportResponse.java, CSVImportMessage.java, CSVImportResponse.java
 - 이어진 모듈: service:resources, service:csv, service:resources/databases, service:resources/teams

@@ -4,7 +4,7 @@
 
 ## WorkflowHistory.component.tsx
 - 이 파일을 씀 (2): ui:components/Glossary/GlossaryTermTab/ GlossaryTermTab.component.tsx; ui:utils/GlossaryTerm/ GlossaryTermWidgetUtils.tsx
-- 이 파일이 씀 (11): ui-core:components/application/empty-placeholder/ empty-placeholder.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/foundations/ typography.tsx; ui:components/Customization/GenericProvider/ GenericContext.ts; ui:components/Glossary/GlossaryTerms/tabs/WorkFlowTab/ WorkflowHistory.utils.ts; ui:components/common/Loader/ Loader.tsx; ui:utils/ EntityNameUtils.ts, ToastUtils.ts; ui:utils/GlossaryTerm/ GlossaryTermReferenceUtils.tsx; ui:utils/date-time/ DateTimeUtils.ts
+- 이 파일이 씀 (11): ui-core:components/base/box/ box.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/foundations/ typography.tsx; ui:components/Customization/GenericProvider/ GenericContext.ts; ui:components/Glossary/GlossaryTerms/tabs/WorkFlowTab/ WorkflowHistory.utils.ts; ui:components/common/EmptyPlaceholder/ NoDataPlaceholder.tsx; ui:components/common/Loader/ Loader.tsx; ui:utils/ EntityNameUtils.ts, ToastUtils.ts; ui:utils/GlossaryTerm/ GlossaryTermReferenceUtils.tsx; ui:utils/date-time/ DateTimeUtils.ts
 - 쓰는 스키마 (2): schema:entity/data/ glossaryTerm.json; schema:governance/workflows/ workflowInstanceState.json
 
 ## WorkflowHistory.utils.ts

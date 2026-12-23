@@ -26,18 +26,14 @@ RouteVisibilityProvider 가 현재 라우트가 화면에 보이는지 알려 �
 - 파일 1개
 - 이어진 모듈: ui:components/common/DocumentTitle, ui:components/common/atoms/compositions, ui:components/observability/IncidentManager/IncidentGroups, ui:components/platform/ai-shell/KeepAliveRoutes
 
-## ui:context/TourProvider
-제품 투어(온보딩 가이드) 상태를 React Context로 공유한다. TourContext 와 useTourProvider 훅으로 투어 진행 여부와 현재 단계를 제공한다.
-- 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(TourProvider.tsx); 이름은 그대로
-- 이어진 모듈: ui:enums, ui:components/AppBar, ui:components/AppRouter, ui:components/AppTour
-
 ## ui:context/UntitledUIThemeProvider
 UI 테마(라이트/다크/시스템)와 브랜드 색상을 관리하는 ThemeProvider 와 useTheme 훅. applyThemeToRoot, applyBrandCssVars 로 루트 CSS 변수를 바꾼다.
 - 파일 4개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(theme-provider.utils.ts); 이름은 그대로
 - 이어진 모듈: ui:components/discovery/personal-space/Profile/tabs/preferences, ui:hooks, ui:components/AppRouter, ui:components/Entity/EntityLineage
 
 ## ui:context/WebSocketProvider
 웹소켓 연결을 Context 로 제공하는 WebSocketContext 와 useWebSocketConnector 훅. 서버 알림과 실시간 이벤트 수신에 쓰인다.
 - 파일 1개
-- 이어진 모듈: ui:components/AppRouter, ui:components/DataAssets/AssetsSelectionModal, ui:components/Glossary/GlossaryTerms/tabs, ui:components/Modals/ChangeParentHierarchy
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(WebSocketProvider.tsx); 이름은 그대로
+- 이어진 모듈: ui:utils, ui:components/AppRouter, ui:components/DataAssets/AssetsSelectionModal, ui:components/Glossary/GlossaryTerms/tabs

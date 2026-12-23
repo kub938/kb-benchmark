@@ -19,6 +19,7 @@
 ## ui:components/DataQuality/AddDataQualityTest/components
 데이터 품질 테스트 케이스 추가 폼 부품. TestCaseFormBody, TestCaseFormDrawer, TestCaseSchedulerSection, ParameterFields, TableDiffFields와 transformTestCaseFormData 페이로드 변환을 둔다.
 - 파일 10개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(TestCaseFormBody.tsx, TestCaseFormDrawer.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui-core:components/application/form-field, schema:tests, ui:constants
 
 ## ui:components/DataQuality/AddTestCaseList
@@ -101,7 +102,8 @@
 ## ui:components/DataQuality/CustomMetricForm
 커스텀 메트릭 입력 폼. CustomMetricForm 컴포넌트, CustomMetricFormDrawer 서랍 화면과 CustomMetricFormProps 타입을 둔다.
 - 파일 3개
-- 이어진 모듈: ui:utils, schema:entity/data, schema:tests, ui-core:components/base/input
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(CustomMetricFormDrawer.tsx); 이름은 그대로
+- 이어진 모듈: ui:utils, schema:entity/data, schema:tests, ui-core:components/base/box
 
 ## ui:components/DataQuality/DataQualityDashboard
 데이터 품질 대시보드 본체. DataQualityDashboard 가 섹션(DqDashboardSectionContent)을 그리고 useDataQualityDashboardFilters 로 필터를 관리한다.
@@ -123,7 +125,7 @@
 인시던트 관리 화면의 차원(Dimensionality) 탭. DimensionalityTab 이 차원별 테스트 결과를 보여준다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DimensionalityTab.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:components/DataQuality/IncidentManager/DimensionalityTab/DimensionalityHeatmap, ui:components/common/StatusBadge, ui:enums
+- 이어진 모듈: ui:utils, ui:components/DataQuality/IncidentManager/DimensionalityTab/DimensionalityHeatmap, ui:components/common/StatusBadge, ui:pages/IncidentManager/IncidentManagerDetailPage
 
 ## ui:components/DataQuality/IncidentManager/DimensionalityTab/DimensionalityHeatmap
 차원별 테스트 결과를 일별 히트맵으로 보여주는 DimensionalityHeatmap. 결과 변환은 DimensionalityHeatmap.utils, 스크롤은 useScrollIndicator 가 맡는다.
@@ -154,10 +156,9 @@
 - 이어진 모듈: ui:components/observability/TestCaseDetail/RunTestCaseButton, schema:tests, ui-core:components/base/badges, ui-core:components/base/box
 
 ## ui:components/DataQuality/IncidentManager/Severity
-테스트 케이스 인시던트 심각도(Severity) 표시와 변경 UI. Severity, InlineSeverity, SeverityModal 컴포넌트로 구성된다.
-- 파일 4개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(InlineSeverity.component.tsx, Severity.component.tsx, Severity.interface.ts, SeverityModal.component.tsx); 이름은 그대로
-- 이어진 모듈: schema:tests, ui-core:components/foundations, ui:constants, schema:entity/policies
+인시던트 관리자의 심각도(Severity) 표시와 변경 UI. InlineSeverity 컬럼 칩, SeverityModal 선택 모달, getSeverityLabel 이 심각도 라벨을 만든다.
+- 파일 5개
+- 이어진 모듈: schema:tests, ui:components/observability/IncidentManager/IncidentGroups, ui-core:components/foundations, ui:constants
 
 ## ui:components/DataQuality/IncidentManager/SqlQueryTab
 테스트 케이스 상세의 SQL 쿼리 탭. SqlQueryTab 이 테스트에 쓰인 SQL 을 보여주고 수정을 연다.
@@ -228,7 +229,8 @@
 ## ui:components/DataQuality/TestCases
 데이터 품질 테스트 케이스 목록 화면(TestCases). 목록 조회 useTestCaseList, 필터 useTestCaseFilters, 행 수정 useTestCaseActions 훅과 ClassicTestCaseFilter 를 둔다.
 - 파일 11개
-- 이어진 모듈: ui:constants, ui:utils, ui:pages/DataQuality, ui:enums
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(TestCases.component.tsx, useTestCaseFilterOptions.tsx); 이름은 그대로
+- 이어진 모듈: ui:constants, ui:utils, ui:pages/DataQuality, ui-core:components/base/box
 
 ## ui:components/DataQuality/TestSuite/TestSuiteList
 데이터 품질의 테스트 스위트 목록 탭. TestSuites 와 TestSuitesTable, useTestSuitesData·useTestSuiteFilters 훅이 조회, 필터, 정렬을 맡는다.
@@ -240,11 +242,12 @@
 테스트 스위트 상세의 파이프라인 탭. TestSuitePipelineTab 이 스위트에 연결된 수집 파이프라인 목록을 보여준다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(TestSuitePipelineTab.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:enums, ui-core:icons, ui:components/common/ErrorWithPlaceholder
+- 이어진 모듈: ui:utils, ui-core:icons, ui:enums, ui:components/common/NextPrevious
 
 ## ui:components/IncidentManager
 인시던트 관리자 목록 화면(IncidentManager). 목록 조회, URL 필터, 담당자 옵션, 행별 권한, 심각도·상태·담당자 변경을 각각 훅으로 나눠 맡는다.
 - 파일 10개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(IncidentManager.component.tsx, IncidentManagerTable.component.tsx, useIncidentFilterOptions.ts); 새 이름: useIncidentAssignees
 - 이어진 모듈: ui:utils, ui:rest, schema:tests, ui:constants
 
 ## ui:components/TestLibrary/TestDefinitionForm
@@ -257,7 +260,7 @@
 테스트 라이브러리의 테스트 정의 목록 화면. 데이터, 필터, 모달, 행별 권한을 각 훅으로 나누고 TestDefinitionTable 이 표를 그린다.
 - 파일 8개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 7개 바뀜(TestDefinitionList.component.tsx, TestDefinitionTable.component.tsx, TestDefinitionTable.interface.ts, useTestDefinitionData.ts, useTestDefinitionFilters.ts, useTestDefinitionListPage.ts 외 1개); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:constants, schema:tests, ui:components/common/NextPrevious
+- 이어진 모듈: ui:utils, ui:constants, schema:tests, ui:components/common/EmptyPlaceholder
 
 ## ui:components/observability
 Observability 모듈의 공통 상수와 브레드크럼. OBSERVABILITY_ROUTES, 알럿 수 쿼리 키, getObservabilityRootBreadcrumb 이 있다.
@@ -267,7 +270,8 @@ Observability 모듈의 공통 상수와 브레드크럼. OBSERVABILITY_ROUTES, 
 ## ui:components/observability/Alerts
 AI 알림(Alerts) 화면. 알림 목록·상세·편집 모달, 알림 폼과 대상(destination) 입력, 규칙 섹션, 검증, 진단·최근 이벤트 탭, 이벤트 개수를 맡는다.
 - 파일 25개
-- 이어진 모듈: ui:utils, ui-core:icons, schema:events, ui:constants
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 17개 바뀜(AlertAiDestinationSection.component.tsx, AlertAiEventCounts.tsx, AlertAiForm.component.tsx, AlertAiFormFields.component.tsx, AlertAiFormFields.constants.ts, AlertAiFormFields.interface.ts 외 11개); 새 이름: AlertAiRuleSectionProps; 없어진 이름: getRuleEventTypes, getAlertAiFqnSearchIndexes, getAlertAiSourceItems, NOTIFICATION_ALERT_KIND
+- 이어진 모듈: ui-core:icons, ui:utils, schema:events, ui:constants
 
 ## ui:components/observability/DataQuality
 데이터 품질 페이지와 요약 패널. DataQualityPage 가 탭을 구성하고 DqSummaryPanel 이 테스트 상태별 요약 카드를 그린다.
@@ -278,13 +282,14 @@ AI 알림(Alerts) 화면. 알림 목록·상세·편집 모달, 알림 폼과 �
 ## ui:components/observability/DataQuality/Dashboard
 Data Quality 대시보드 탭 DataQualityDashboard. 필터 막대(DqFilterBar), 필터 칩, 섹션 카드(DqSectionCard)로 구성된다.
 - 파일 7개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(DataQualityDashboard.tsx, DqFilterChip.tsx, DqSectionCard.tsx); 이름은 그대로
 - 이어진 모듈: ui:components/DataQuality/DataQualityDashboard, ui-core:components/base/box, ui-core:icons, ui:components/common/GlossaryTermPicker
 
 ## ui:components/observability/DataQuality/TestCases
 데이터 품질의 Test Cases 탭. TestCases 가 useTestCaseListPage 훅으로 필터 바, 요약, 테스트 케이스 표를 구성한다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(TestCases.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:components/DataQuality/TestCases, ui:components/observability/DataQuality, ui:pages/DataQuality
+- 이어진 모듈: ui:components/DataQuality/TestCases, ui:utils, ui:components/observability/DataQuality, ui:pages/DataQuality
 
 ## ui:components/observability/DataQuality/TestSuites
 데이터 품질의 Test Suites 탭. TestSuites 가 테스트 스위트 목록을 보여준다.
@@ -296,11 +301,12 @@ Data Quality 대시보드 탭 DataQualityDashboard. 필터 막대(DqFilterBar), 
 인시던트 매니저 페이지. IncidentManagerPage 와 IncidentManagerPageWidgets 가 인시던트 목록과 위젯을 구성한다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(IncidentManagerPage.tsx); 이름은 그대로
-- 이어진 모듈: ui:constants, ui:enums, ui:utils, schema:entity/policies
+- 이어진 모듈: ui:constants, ui:utils, schema:entity/policies, schema:tests
 
 ## ui:components/observability/IncidentManager/IncidentGroups
 인시던트 관리의 그룹 보기. 차원별로 묶은 IncidentGroupsView, 그룹 상세·드로어, 필터, 추세 스파크라인, 상태 일괄 변경(useIncidentGroupBulkUpdate)과 실패 모달을 맡는다.
 - 파일 24개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 15개 바뀜(IncidentGroupBulk.utils.ts, IncidentGroupDetail.tsx, IncidentGroupDrawer.tsx, IncidentGroupRelatedBadge.tsx, IncidentGroups.constants.ts, IncidentGroups.utils.ts 외 9개); 새 이름: INCIDENT_GROUP_SORT_FIELD_PARAM, INCIDENT_GROUP_SORT_TYPE_PARAM, parseIncidentGroupSort
 - 이어진 모듈: ui-core:icons, schema:tests, ui:utils, ui:constants
 
 ## ui:components/observability/ObservabilityLayout
@@ -324,11 +330,12 @@ Observability 페이지 공통 셸. ObservabilityPageShell 이 페이지 제목,
 테스트 케이스 상세 페이지. TestCaseDetail 이 테스트 케이스 정보, 결과, 인시던트를 보여주고 TestCaseDetailProps 타입을 둔다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(TestCaseDetail.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:components/DataQuality/IncidentManager/IncidentManagerPageHeader, ui:enums, ui:pages/IncidentManager/IncidentManagerDetailPage
+- 이어진 모듈: ui:utils, ui:pages/IncidentManager/IncidentManagerDetailPage, ui:components/DataQuality/IncidentManager/IncidentManagerPageHeader, ui:components/common/EmptyPlaceholder
 
 ## ui:components/observability/TestCaseDetail/RunTestCaseButton
 테스트 케이스 상세의 실행 버튼 RunTestCaseButton. useRunTestCase 가 권한, 실행 가능한 파이프라인(getRunnablePipeline), 진행 중 여부와 비활성 사유를 계산한다.
 - 파일 3개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(useRunTestCase.ts); 이름은 그대로
 - 이어진 모듈: ui:utils, schema:entity/services/ingestionPipelines, schema:tests, ui:components/DataQuality/IncidentManager/RunExecutionError
 
 ## ui:components/observability/TestLibrary
@@ -341,7 +348,7 @@ Test Library 페이지. TestLibraryPage 가 테스트 정의 목록을 보여주
 테스트 스위트 상세 페이지. TestSuiteDetail 이 스위트의 테스트 케이스와 편집 권한(EditTests, EditAll)에 따른 동작을 처리한다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(TestSuiteDetail.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:components/DataQuality/AddTestCaseList, ui:components/observability, ui:enums
+- 이어진 모듈: ui:utils, ui:components/DataQuality/AddTestCaseList, ui:components/common/EmptyPlaceholder, ui:components/observability
 
 ## ui:components/observability/common/FilterChip
 Observability 공통 필터 칩 컴포넌트. FilterBar 와 FilterChip 이 변형(FilterChipVariant)별 필터 UI 를 그린다.
@@ -364,6 +371,7 @@ Observability 공통 필터 칩 컴포넌트. FilterBar 와 FilterChip 이 변�
 ## ui:pages/DataQualitySettingsPage
 데이터 품질 차원을 관리하는 설정 페이지. DataQualitySettingsPage 와 DimensionForm 으로 만들고 수정하며 DeleteDimensionModal 로 삭제한다.
 - 파일 3개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DataQualitySettingsPage.tsx); 이름은 그대로
 - 이어진 모듈: ui:constants, ui:utils, ui-core:components/foundations, schema:tests
 
 ## ui:pages/IncidentManager
@@ -381,7 +389,8 @@ Observability 공통 필터 칩 컴포넌트. FilterBar 와 FilterChip 이 변�
 ## ui:pages/ProfilerConfigurationPage
 프로파일러 설정 페이지. ProfilerConfigurationPage 가 데이터 타입별 메트릭 설정을 편집하고, utils 의 getProfilerConfigurationValues, getProfilerConfigurationPayload 가 폼 값과 요청 본문을 변환한다.
 - 파일 3개
-- 이어진 모듈: ui:constants, ui:utils, schema:configuration, schema:settings
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ProfilerConfigurationClassBase.ts); 새 이름: SparkAgentConfigProps
+- 이어진 모듈: ui:components/discovery/personal-space/Profile/tabs/platform-settings, ui:constants, ui:utils, schema:configuration
 
 ## ui:pages/TestCaseVersionPage
 테스트 케이스의 버전 이력을 비교해 보여 주는 TestCaseVersionPage. 선택한 버전의 정의와 변경 내용을 표시한다.
@@ -409,4 +418,5 @@ Observability 공통 필터 칩 컴포넌트. FilterBar 와 FilterChip 이 변�
 ## ui:pages/TestSuiteIngestionPage
 테스트 스위트의 수집 파이프라인을 추가, 수정하는 TestSuiteIngestionPage. 스케줄과 설정을 받아 파이프라인을 저장한다.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(TestSuiteIngestionPage.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:components/DataQuality/AddDataQualityTest, ui:components/common/TitleBreadcrumb, ui:rest

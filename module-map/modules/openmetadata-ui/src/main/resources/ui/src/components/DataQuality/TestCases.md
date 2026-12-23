@@ -19,10 +19,10 @@
 
 ## TestCases.component.tsx
 - 이 파일을 씀 (1): ui:pages/DataQuality/ DataQualityClassBase.ts
-- 이 파일이 씀 (22): ui-core:components/application/empty-placeholder/ empty-placeholder-shell.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/dropdown/ dropdown.tsx; ui-core:components/base/grid/ grid.tsx; ui-core:icons/ ChevronRight.tsx, Plus.tsx; ui:components/DataQuality/SummaryPannel/ PieChartSummaryPanel.component.tsx; ui:components/DataQuality/TestCases/ ClassicTestCaseFilter.tsx, TestCaseListTableHeader.component.tsx, TestCases.utils.ts, useTestCaseListPage.tsx; ui:components/Database/Profiler/DataQualityTab/ DataQualityTab.tsx; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolder.tsx; ui:constants/ DataQuality.constants.ts, profiler.constant.ts; ui:enums/ common.enum.ts; ui:pages/DataQuality/ DataQualityPage.interface.ts, DataQualityProvider.tsx; ui:utils/ ObservabilityRouterClassBase.ts, PermissionDerivation.ts, PermissionsUtils.ts
+- 이 파일이 씀 (21): ui-core:components/application/empty-placeholder/ empty-placeholder-shell.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/dropdown/ dropdown.tsx; ui-core:components/base/grid/ grid.tsx; ui-core:icons/ ChevronRight.tsx, Plus.tsx; ui:components/DataQuality/SummaryPannel/ PieChartSummaryPanel.component.tsx; ui:components/DataQuality/TestCases/ ClassicTestCaseFilter.tsx, TestCaseListTableHeader.component.tsx, TestCases.utils.ts, useTestCaseListPage.tsx; ui:components/Database/Profiler/DataQualityTab/ DataQualityTab.tsx; ui:components/common/EmptyPlaceholder/ PermissionPlaceholder.tsx; ui:constants/ DataQuality.constants.ts, profiler.constant.ts; ui:pages/DataQuality/ DataQualityPage.interface.ts, DataQualityProvider.tsx; ui:utils/ ObservabilityRouterClassBase.ts, PermissionDerivation.ts, PermissionsUtils.ts
 
 ## TestCases.utils.ts
-- 이 파일을 씀 (1): ui:components/DataQuality/TestCases/ TestCases.component.tsx
+- 이 파일을 씀 (2): ui:components/DataQuality/TestCases/ TestCases.component.tsx; ui:components/observability/DataQuality/TestCases/ TestCases.tsx
 - 이 파일이 씀 (1): ui-core:components/application/empty-placeholder/ empty-placeholder-shell.tsx
 
 ## useTestCaseActions.ts

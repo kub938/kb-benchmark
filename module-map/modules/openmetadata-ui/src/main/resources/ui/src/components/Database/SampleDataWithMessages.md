@@ -8,5 +8,5 @@
 
 ## SampleDataWithMessages.tsx
 - 이 파일을 씀 (2): ui:components/Topic/TopicDetails/ TopicDetails.component.tsx; ui:utils/ SearchIndexUtils.tsx
-- 이 파일이 씀 (12): ui-core:components/base/grid/ grid.tsx; ui-core:components/foundations/ typography.tsx; ui:components/Database/SampleDataWithMessages/ MessageCard.tsx; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolder.tsx; ui:components/common/Loader/ Loader.tsx; ui:constants/ docs.constants.ts; ui:enums/ entity.enum.ts; ui:hooks/ useApplicationStore.ts; ui:rest/ SearchIndexAPI.ts, topicsAPI.ts; ui:utils/common/ layout.utils.ts; ui:utils/i18next/ LocalUtil.tsx
+- 이 파일이 씀 (11): ui-core:components/base/grid/ grid.tsx; ui:components/Database/SampleDataWithMessages/ MessageCard.tsx; ui:components/common/EmptyPlaceholder/ NoDataPlaceholder.tsx; ui:components/common/Loader/ Loader.tsx; ui:constants/ docs.constants.ts; ui:enums/ entity.enum.ts; ui:hooks/ useApplicationStore.ts; ui:rest/ SearchIndexAPI.ts, topicsAPI.ts; ui:utils/common/ layout.utils.ts; ui:utils/i18next/ LocalUtil.tsx
 - 쓰는 스키마 (2): schema:entity/data/ searchIndex.json, topic.json

@@ -13,7 +13,7 @@
 
 ## AuditLogList.component.tsx
 - 이 파일을 씀 (3): ui:components/AuditLog/ index.ts; ui:components/discovery/personal-space/Profile/tabs/access-control/ AccessControlAuditLogsPanel.tsx; ui:pages/AuditLogsPage/ AuditLogsPage.tsx
-- 이 파일이 씀 (16): ui-core:components/application/empty-placeholder/ empty-placeholder.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/skeleton/ skeleton.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ NoSearch.tsx; ui:components/AuditLog/ AuditLogList.interface.ts; ui:components/common/ProfilePicture/ ProfilePicture.tsx; ui:components/common/RichTextEditor/ RichTextEditorPreviewerV1.tsx; ui:enums/ entity.enum.ts; ui:utils/ BlockEditorPureUtils.ts, EntityLinkUtils.ts, EntityNameUtils.ts, Fqn.ts, RouterUtils.ts, StringUtils.ts; ui:utils/date-time/ DateTimeUtils.ts
+- 이 파일이 씀 (19): ui-core:components/base/box/ box.tsx; ui-core:components/base/skeleton/ skeleton.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ NoSearch.tsx; ui:components/AuditLog/ AuditLogList.interface.ts; ui:components/common/EmptyPlaceholder/ NoDataPlaceholder.tsx, NoFilteredResultsPlaceholder.tsx, NoSearchResultsPlaceholder.tsx; ui:components/common/ProfilePicture/ ProfilePicture.tsx; ui:components/common/RichTextEditor/ RichTextEditorPreviewerV1.tsx; ui:enums/ entity.enum.ts; ui:utils/ BlockEditorPureUtils.ts, EntityLinkUtils.ts, EntityNameUtils.ts, Fqn.ts, RouterUtils.ts, SettingsModalLinkUtils.ts, StringUtils.ts; ui:utils/date-time/ DateTimeUtils.ts
 - 쓰는 스키마 (1): schema:type/ changeEvent.json
 
 ## AuditLogList.interface.ts

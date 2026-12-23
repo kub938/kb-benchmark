@@ -8,4 +8,4 @@
 
 ## Suggestions.tsx
 - 이 파일을 씀 (2): ui:components/GlobalSearchBar/ GlobalSearchBar.tsx; ui:components/discovery/explore/ExploreHeader/ ExploreSearchInput.tsx
-- 이 파일이 씀 (14): ui-core:components/base/buttons/ button.tsx; ui-core:components/foundations/ typography.tsx; ui:components/common/Loader/ Loader.tsx; ui:constants/ constants.ts; ui:context/GlobalSearchProvider/GlobalSearchSuggestions/ GlobalSearchSuggestions.interface.ts; ui:context/TourProvider/ TourProvider.tsx; ui:enums/ search.enum.ts; ui:interface/ search.interface.ts; ui:rest/ searchAPI.ts; ui:utils/ SearchClassBase.ts, SearchUtils.tsx, StringUtils.ts, ToastUtils.ts; ui:utils/i18next/ LocalUtil.tsx
+- 이 파일이 씀 (13): ui-core:components/base/buttons/ button.tsx; ui-core:components/foundations/ typography.tsx; ui:components/common/Loader/ Loader.tsx; ui:constants/ constants.ts; ui:context/GlobalSearchProvider/GlobalSearchSuggestions/ GlobalSearchSuggestions.interface.ts; ui:enums/ search.enum.ts; ui:interface/ search.interface.ts; ui:rest/ searchAPI.ts; ui:utils/ SearchClassBase.ts, SearchUtils.tsx, StringUtils.ts, ToastUtils.ts; ui:utils/i18next/ LocalUtil.tsx

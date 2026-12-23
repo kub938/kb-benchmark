@@ -8,7 +8,7 @@
 데이터 프로덕트 목록 페이지 DataProductListPage. DataProductListPageProps 로 목록 화면을 구성한다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DataProductListPage.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:icons, ui:components/common/atoms/navigation, ui:components/common/atoms/domain/ui, ui:utils
+- 이어진 모듈: ui-core:icons, ui:components/common/atoms/navigation, ui:utils, ui:components/common/atoms/domain/ui
 
 ## ui:components/DataProduct/hooks
 데이터 프로덕트 생성 서랍 useDataProductCreateDrawer 훅(커버 이미지 업로드 포함)과 목록 데이터를 불러오는 useDataProductListingData 훅.
@@ -43,7 +43,7 @@
 데이터 프로덕트 목록 페이지. DataProductsPage 컴포넌트가 데이터 프로덕트를 조회해 목록으로 보여준다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DataProductsPage.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:hooks, ui:enums, schema:entity/domains
+- 이어진 모듈: ui:utils, ui:hooks, schema:entity/domains, schema:type
 
 ## ui:components/DataProducts/DataProductsSelectList
 데이터 제품 선택 목록. DataProductsSelectList와 DataProductSelectOption 타입 인터페이스를 제공한다.
@@ -54,13 +54,13 @@
 데이터 프로덕트의 입력/출력 포트 탭. InputOutputPortsTab 이 포트 목록 보기와 계보(Lineage) 보기를 전환해 보여준다.
 - 파일 3개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(InputOutputPortsTab.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:enums, schema:entity/domains, ui:components/DataProducts/InputOutputPortsTab/PortsListView
+- 이어진 모듈: ui:utils, schema:entity/domains, ui:components/DataProducts/InputOutputPortsTab/PortsListView, ui:context/PermissionProvider
 
 ## ui:components/DataProducts/InputOutputPortsTab/PortsLineageView
 데이터 프로덕트 포트를 계보 그래프로 그리는 화면. PortsLineageView 와 DataProductNode, PortNode 노드 컴포넌트로 구성된다.
 - 파일 5개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(DataProductNode.component.tsx, PortNode.component.tsx, PortsLineageView.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:components/Entity/EntityLineage, ui-core:components/foundations, ui-core:icons, ui:components/SearchedData
+- 이어진 모듈: ui:components/Entity/EntityLineage, ui-core:icons, ui:components/SearchedData, ui:utils
 
 ## ui:components/DataProducts/InputOutputPortsTab/PortsListView
 데이터 프로덕트의 입출력 포트를 목록으로 보여주는 PortsListView. PortsListViewRef 로 부모가 목록을 제어한다.
@@ -88,7 +88,7 @@ ODPS 형식 데이터 프로덕트 정의를 가져오는 가져오기 모달. O
 도메인 상세 페이지의 진입 컴포넌트. DomainDetailPage 가 도메인 데이터를 불러와 DomainDetails 화면에 넘긴다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DomainDetailPage.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:hooks, ui:enums, schema:entity/domains
+- 이어진 모듈: ui:utils, ui:hooks, ui:components/common/EmptyPlaceholder, schema:entity/domains
 
 ## ui:components/Domain/DomainDetails
 도메인 상세 화면 본체. DomainDetails 가 DomainDetailsProps 로 헤더, 탭, 소유자와 편집 동작을 구성한다.
@@ -123,6 +123,7 @@ ODPS 형식 데이터 프로덕트 정의를 가져오는 가져오기 모달. O
 ## ui:components/Domain/DomainVersion
 도메인의 버전 이력 비교 화면. DomainVersion 컴포넌트가 도메인 버전별 변경 내용을 보여준다.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DomainVersion.component.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, schema:entity/domains, schema:type, ui:components/AppRouter
 
 ## ui:components/Domain/SubDomainsTable
@@ -137,9 +138,8 @@ ODPS 형식 데이터 프로덕트 정의를 가져오는 가져오기 모달. O
 - 이어진 모듈: schema:entity/domains, ui:components/Domain/SubDomainsTable, ui:components/common/atoms/domain/compositions, ui:components/common/atoms/shared
 
 ## ui:components/DomainListing
-도메인 목록 페이지. DomainListPage 가 도메인 목록을 보여주고 DomainListPageProps 로 설정을 받는다.
-- 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DomainListPage.tsx); 이름은 그대로
+도메인 목록 페이지 화면. DomainListPage 가 도메인 카드를 보여 주고 getDomainListCardStyle 이 카드 스타일을 정한다.
+- 파일 3개
 - 이어진 모듈: ui:components/common/atoms/navigation, ui-core:icons, ui:components/common/atoms/domain/ui, ui:components/DomainListing/hooks
 
 ## ui:components/DomainListing/components

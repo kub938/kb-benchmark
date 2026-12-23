@@ -102,7 +102,7 @@ SDK 의 엔티티별 유창한 API. Tables, Databases, Glossaries, Domains, Data
 - 쓰는 스키마 (2): schema:configuration/ glossaryTermRelationSettings.json; schema:type/ relationshipTypeUsage.json
 
 ## GlossaryTerms.java
-- 이 파일이 씀 (7): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/collections/ GlossaryTermCollection.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/common/ EntityRestorer.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/models/ ListParams.java, ListResponse.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/ EntityServiceBase.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/glossary/ GlossaryTermService.java
+- 이 파일이 씀 (8): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/collections/ GlossaryTermCollection.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/common/ EntityRestorer.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/request/ BulkCreateRequest.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/models/ ListParams.java, ListResponse.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/ EntityServiceBase.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/glossary/ GlossaryTermService.java
 - 쓰는 스키마 (4): schema:api/data/ createGlossaryTerm.json, glossaryTermRelationGraph.json; schema:entity/data/ glossaryTerm.json; schema:type/ tagLabel.json
 
 ## LLMServices.java
@@ -205,7 +205,7 @@ SDK 의 엔티티별 유창한 API. Tables, Databases, Glossaries, Domains, Data
 - 쓰는 스키마 (2): schema:api/teams/ createTeam.json; schema:entity/teams/ team.json
 
 ## TestCases.java
-- 이 파일이 씀 (4): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/models/ ListParams.java, ListResponse.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/ EntityServiceBase.java
+- 이 파일이 씀 (5): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/request/ BulkCreateRequest.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/models/ ListParams.java, ListResponse.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/ EntityServiceBase.java
 - 쓰는 스키마 (4): schema:api/tests/ createTestCase.json; schema:entity/data/ table.json; schema:tests/ testCase.json; schema:type/ entityReference.json
 
 ## Topics.java

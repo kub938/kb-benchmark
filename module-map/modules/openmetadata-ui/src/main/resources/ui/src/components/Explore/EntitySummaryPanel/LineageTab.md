@@ -11,7 +11,7 @@
 
 ## LineageTabContent.tsx
 - 이 파일을 씀 (3): ui:components/Database/ColumnDetailPanel/ ColumnDetailPanel.component.tsx; ui:components/Explore/EntitySummaryPanel/ EntitySummaryPanel.component.tsx; ui:components/Explore/EntitySummaryPanel/LineageTab/ index.ts
-- 이 파일이 씀 (17): ui-core:components/application/owner/ owner.tsx; ui-core:components/application/tabs/ tabs.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui-core:components/foundations/ typography.tsx; ui:components/Explore/EntitySummaryPanel/LineageTab/ LineageTabContent.constants.ts, LineageTabContent.interface.ts; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolderNew.tsx; ui:components/common/SearchBarComponent/ SearchBar.component.tsx; ui:enums/ common.enum.ts, entity.enum.ts; ui:utils/ EntityDisplayUtils.tsx, EntityLineageNodeUtils.ts, EntityLinkUtils.ts, EntityNameUtils.ts, EntityUtils.interface.ts, SearchClassBase.ts; ui:utils/Lineage/ LineageUtils.tsx
+- 이 파일이 씀 (16): ui-core:components/application/owner/ owner.tsx; ui-core:components/application/tabs/ tabs.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui-core:components/foundations/ typography.tsx; ui:components/Explore/EntitySummaryPanel/LineageTab/ LineageTabContent.constants.ts, LineageTabContent.interface.ts; ui:components/common/EmptyPlaceholder/ PanelEmptyPlaceholder.tsx; ui:components/common/SearchBarComponent/ SearchBar.component.tsx; ui:enums/ entity.enum.ts; ui:utils/ EntityDisplayUtils.tsx, EntityLineageNodeUtils.ts, EntityLinkUtils.ts, EntityNameUtils.ts, EntityUtils.interface.ts, SearchClassBase.ts; ui:utils/Lineage/ LineageUtils.tsx
 - 쓰는 스키마 (1): schema:entity/ type.json
 
 ## index.ts

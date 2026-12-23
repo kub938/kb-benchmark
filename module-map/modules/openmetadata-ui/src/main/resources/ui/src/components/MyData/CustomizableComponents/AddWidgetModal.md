@@ -7,7 +7,7 @@
 - 쓰는 스키마 (1): schema:entity/docStore/ document.json
 
 ## AddWidgetModal.tsx
-- 이 파일이 씀 (16): ui-core:components/application/modals/ modal.tsx; ui-core:components/application/tabs/ tabs.tsx; ui-core:components/base/box/ box.tsx; ui-core:icons/ Check.tsx; ui:components/MyData/CustomizableComponents/AddWidgetModal/ AddWidgetModal.interface.ts, AddWidgetTabContent.tsx; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolder.tsx; ui:components/common/Loader/ Loader.tsx; ui:constants/ constants.ts; ui:enums/ CustomizablePage.enum.ts, common.enum.ts; ui:hooks/ useVisitedTabs.ts; ui:rest/ DocStoreAPI.ts; ui:utils/ CustomizableLandingPagePureUtils.ts, ToastUtils.ts; ui:utils/CustomizePage/ CustomizePageEntityTabUtils.ts
+- 이 파일이 씀 (16): ui-core:components/application/modals/ modal.tsx; ui-core:components/application/tabs/ tabs.tsx; ui-core:components/base/box/ box.tsx; ui-core:icons/ Check.tsx, Database01.tsx; ui:components/MyData/CustomizableComponents/AddWidgetModal/ AddWidgetModal.interface.ts, AddWidgetTabContent.tsx; ui:components/common/EmptyPlaceholder/ NoDataPlaceholder.tsx; ui:components/common/Loader/ Loader.tsx; ui:constants/ constants.ts; ui:enums/ CustomizablePage.enum.ts; ui:hooks/ useVisitedTabs.ts; ui:rest/ DocStoreAPI.ts; ui:utils/ CustomizableLandingPagePureUtils.ts, ToastUtils.ts; ui:utils/CustomizePage/ CustomizePageEntityTabUtils.ts
 - 쓰는 스키마 (1): schema:entity/docStore/ document.json
 
 ## AddWidgetTabContent.tsx

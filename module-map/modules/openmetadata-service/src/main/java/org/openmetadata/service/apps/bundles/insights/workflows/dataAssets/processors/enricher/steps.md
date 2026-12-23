@@ -44,6 +44,7 @@
 - 쓰는 스키마 (1): schema:type/ tagLabel.json
 
 ## TierStep.java
+- 설명: 데이터 인사이트 문서에 tier 키를 넣는다. tags 에서 Tier 로 시작하는 첫 태그 FQN 을 쓰고 없으면 NoTier(tag, glossaryTerm, dataProduct 제외)를 넣는다. 워크플로 규칙 평가 경로와는 이어져 있지 않다.
 - 이 파일을 씀 (1): service:apps/bundles/insights/workflows/dataAssets/processors/ DataInsightsEntityEnricherProcessor.java
 - 이 파일이 씀 (4): service:/ Entity.java; service:apps/bundles/insights/workflows/dataAssets/processors/enricher/ EnrichmentStep.java, EnrichmentTarget.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java
 - 쓰는 스키마 (1): schema:type/ tagLabel.json

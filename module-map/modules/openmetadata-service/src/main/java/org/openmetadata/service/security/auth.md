@@ -1,6 +1,6 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/security/auth
 
-로그인 방식별 인증 처리. BasicAuthenticator, LdapAuthenticator, SamlAuthServletHandler, 로그인 시도 제한, 사용자·봇 토큰 캐시와 관리자용 Test Login 흐름(TestLogin*)을 맡는다.
+인증 방식별 핸들러. BasicAuthenticator, LdapAuthenticator, SamlAuthServletHandler, SecurityConfigurationManager, LoginAttemptCache 와 Test Login 흐름(TestLoginService)을 맡는다.
 
 ## ActiveProviderValidator.java
 - 이 파일을 씀 (3): service:config/source/ SettingsSourceService.java; service:jdbi3/ SystemRepository.java; service:resources/system/ SystemResource.java
@@ -23,18 +23,13 @@
 - 쓰는 스키마 (15): schema:api/teams/ createUser.json; schema:auth/ basicAuth.json, changePasswordRequest.json, emailVerificationToken.json, jwtAuth.json, loginRequest.json, passwordResetRequest.json, passwordResetToken.json, refreshToken.json, registrationRequest.json, serviceTokenEnum.json, tokenRefreshRequest.json; schema:configuration/ authenticationConfiguration.json, authorizerConfiguration.json; schema:entity/teams/ user.json
 
 ## BotTokenCache.java
-- 이 파일을 씀 (3): service:jdbi3/ UserRepository.java; service:resources/teams/ UserResource.java; service:security/ JwtFilter.java
-- 이 파일이 씀 (9): service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ UserRepository.java; service:resources/teams/ UserResource.java; service:secrets/ SecretsManager.java, SecretsManagerFactory.java; service:security/auth/ CredentialTokenState.java; service:util/ EntityUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (9): service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ UserRepository.java; service:resources/teams/ UserResource.java; service:secrets/ SecretsManager.java, SecretsManagerFactory.java; service:util/ EntityUtil.java, FreshReadScope.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (3): schema:auth/ jwtAuth.json; schema:entity/teams/ user.json; schema:type/ include.json
 
 ## CatalogSecurityContext.java
 - 이 파일을 씀 (40): openmetadata-mcp/src/main/java/org/openmetadata/mcp/ McpServer.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/prompts/ DefaultPromptsContext.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ CommonUtils.java, CompanyContextTool.java, CreateEntityTool.java, CreateTestCaseTool.java, DefaultToolContext.java, DescribeEntityTypeTool.java, EntityNeighborhoodTool.java, FindByTagTool.java, FindContextTool.java, GetConceptContextTool.java, GetEntityTool.java, GetLineageTool.java, GetPersonaContextTool.java, GetUserContextTool.java, LineageTool.java, McpTool.java, OntologyDescribeTool.java, PatchEntityTool.java, PersonaSearchScope.java, RdfMcpTool.java, RootCauseAnalysisTool.java, SearchMetadataTool.java, SemanticSearchTool.java, ShaclValidateTool.java, SparqlQueryTool.java, TestDefinitionsTool.java, TypedMcpTool.java; service:resources/rdf/ RdfResource.java; service:resources/teams/ UserResource.java; service:security/ CatalogOpenIdAuthorizationRequestFilter.java, DefaultAuthorizer.java, ImpersonationRestrictionFilter.java, JwtFilter.java, NoopFilter.java, SecurityUtil.java; service:security/auth/ UserActivityFilter.java; service:util/ EntityUtil.java, UserUtil.java
 - 이 파일이 씀 (1): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java
 - 쓰는 스키마 (1): schema:type/ entityReference.json
-
-## CredentialTokenState.java
-- 이 파일을 씀 (2): service:security/auth/ BotTokenCache.java, UserTokenCache.java
-- 이 파일이 씀 (4): service:cache/ CacheBundle.java, CacheConfig.java, CacheKeys.java, CacheProvider.java
 
 ## JdbiTestLoginSessionStore.java
 - 이 파일을 씀 (2): service:security/auth/ TestLoginRoundTrip.java, TestLoginSessionSweeper.java
@@ -68,7 +63,7 @@
 
 ## SamlAuthServletHandler.java
 - 이 파일을 씀 (3): openmetadata-mcp/src/main/java/org/openmetadata/mcp/server/auth/provider/ UserSSOOAuthProvider.java; service:security/ AuthServeletHandlerFactory.java; service:security/saml/ SamlAssertionConsumerServlet.java
-- 이 파일이 씀 (21): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:audit/ AuditLogRepository.java; service:auth/ JwtResponse.java; service:exception/ AuthenticationException.java; service:jdbi3/ UserRepository.java; service:security/ AuthServeletHandler.java, AuthServeletHandlerRegistry.java, EmailFirstUserProvisioner.java, SamlIdentityResolver.java, SecurityUtil.java; service:security/jwt/ JWTTokenGenerator.java; service:security/policyevaluator/ SubjectCache.java; service:security/saml/ SamlSettingsHolder.java; service:security/session/ SessionRefreshInProgressException.java, SessionService.java, SessionStatus.java, UserSession.java; service:util/ TokenUtil.java, UserUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (22): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:audit/ AuditLogRepository.java; service:auth/ JwtResponse.java; service:exception/ AuthenticationException.java; service:jdbi3/ UserRepository.java; service:security/ AuthServeletHandler.java, AuthServeletHandlerRegistry.java, EmailFirstUserProvisioner.java, SamlIdentityResolver.java, SecurityUtil.java; service:security/jwt/ JWTTokenGenerator.java; service:security/policyevaluator/ SubjectCache.java; service:security/saml/ SamlResponseValidator.java, SamlSettingsHolder.java; service:security/session/ SessionRefreshInProgressException.java, SessionService.java, SessionStatus.java, UserSession.java; service:util/ TokenUtil.java, UserUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (9): schema:api/teams/ createUser.json; schema:auth/ jwtAuth.json, refreshToken.json, serviceTokenEnum.json; schema:configuration/ authenticationConfiguration.json, authorizerConfiguration.json; schema:entity/teams/ user.json; schema:security/client/ samlSSOClientConfig.json; schema:type/ include.json
 
 ## SecurityConfigurationManager.java
@@ -115,8 +110,8 @@
 - 쓰는 스키마 (1): schema:system/ testLoginResult.json
 
 ## TestLoginSessionSweeper.java
-- 이 파일을 씀 (1): service:/ OpenMetadataApplication.java
 - 이 파일이 씀 (1): service:security/auth/ JdbiTestLoginSessionStore.java
+- 이 파일을 씀 (1): service:/ OpenMetadataApplication.java
 
 ## TestLoginSessions.java
 - 이 파일을 씀 (4): service:security/ AuthCallbackServlet.java; service:security/auth/ JdbiTestLoginSessionStore.java, TestLoginRoundTrip.java; service:security/saml/ SamlAssertionConsumerServlet.java
@@ -134,6 +129,4 @@
 - 이 파일이 씀 (2): service:/ Entity.java; service:jdbi3/ UserRepository.java
 
 ## UserTokenCache.java
-- 이 파일을 씀 (3): service:jdbi3/ UserRepository.java; service:resources/teams/ UserResource.java; service:security/ JwtFilter.java
-- 이 파일이 씀 (8): service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ TokenRepository.java, UserRepository.java; service:resources/teams/ UserResource.java; service:security/auth/ CredentialTokenState.java; service:util/ EntityUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ TokenInterface.java
-- 쓰는 스키마 (4): schema:auth/ emailVerificationToken.json, personalAccessToken.json; schema:entity/teams/ user.json; schema:type/ include.json
+- 이 파일이 씀 (1): service:security/credentials/ Credentials.java

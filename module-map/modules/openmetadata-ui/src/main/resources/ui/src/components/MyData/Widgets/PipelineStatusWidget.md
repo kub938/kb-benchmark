@@ -14,5 +14,5 @@
 
 ## PipelineStatusWidget.tsx
 - 이 파일을 씀 (1): ui:utils/ CustomizeMyDataPageWidgetUtils.tsx
-- 이 파일이 씀 (15): ui-core:components/foundations/ typography.tsx; ui-core:icons/ index.ts; ui:components/MyData/Widgets/Common/TopicWidget/ TopicCard.tsx, TopicFilterChips.tsx, topics.types.ts; ui:components/MyData/Widgets/PipelineStatusWidget/ PipelineStatusRow.tsx, PipelineStatusWidget.constants.ts; ui:components/integration/ConnectionsPage/ useAddServiceAction.ts; ui:enums/ Explore.enum.ts, service.enum.ts; ui:hooks/ usePipelineStatus.ts; ui:interface/ customization.interface.ts; ui:utils/ CustomizeMyDataPageClassBase.ts, RouterUtils.ts; ui:utils/date-time/ DateTimeUtils.ts
+- 이 파일이 씀 (14): ui:components/MyData/Widgets/Common/TopicWidget/ TopicCard.tsx, TopicFilterChips.tsx, topicRowStyles.ts, topics.types.ts; ui:components/MyData/Widgets/PipelineStatusWidget/ PipelineStatusRow.tsx, PipelineStatusWidget.constants.ts; ui:components/integration/ConnectionsPage/ useAddServiceAction.ts; ui:enums/ Explore.enum.ts, service.enum.ts; ui:hooks/ usePipelineStatus.ts; ui:interface/ customization.interface.ts; ui:utils/ CustomizeMyDataPageClassBase.ts, RouterUtils.ts; ui:utils/date-time/ DateTimeUtils.ts
 - 쓰는 스키마 (1): schema:type/ pipelineSummary.json

@@ -8,6 +8,7 @@
 
 ## WelcomeScreen.constants.ts
 - 이 파일을 씀 (1): ui:components/MyData/WelcomeScreen/ WelcomeScreen.component.tsx
+- 이 파일이 씀 (1): ui:utils/BrandData/ BrandClassBase.ts
 
 ## WelcomeScreenGate.tsx
 - 이 파일을 씀 (1): ui:components/discovery/personal-space/ personalSpace.module.tsx

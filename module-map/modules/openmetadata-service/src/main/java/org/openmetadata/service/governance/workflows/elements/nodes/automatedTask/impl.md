@@ -21,14 +21,15 @@
 - 쓰는 스키마 (2): schema:type/ entityHistory.json, include.json
 
 ## CheckEntityAttributesImpl.java
+- 설명: Check Condition 노드 구현. checkAttributes 가 attributesOf 로 엔티티를 JsonUtils.getMap Map 으로 바꾸고(data product 는 outputPortsCount, assetsCount 추가) RuleEngine.apply 로 rules 를 평가한다. MetadataCollectionService 도 attributesOf 를 쓴다. Map 에는 tier 키가 없다.
 - 이 파일을 씀 (2): service:governance/workflows/elements/nodes/automatedTask/ CheckEntityAttributesTask.java; service:governance/workflows/metadata/ MetadataCollectionService.java
 - 이 파일이 씀 (9): service:/ Entity.java; service:governance/workflows/ Workflow.java, WorkflowHandler.java, WorkflowVariableHandler.java; service:governance/workflows/elements/nodes/automatedTask/impl/ BatchEntities.java; service:resources/feeds/ MessageParser.java; service:rules/ RuleEngine.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (2): schema:type/ entityRelationship.json, include.json
 
 ## CollectMetadataImpl.java
 - 이 파일을 씀 (1): service:governance/workflows/elements/nodes/automatedTask/ CollectMetadataTask.java
-- 이 파일이 씀 (7): service:/ Entity.java; service:governance/workflows/ Workflow.java, WorkflowVariableHandler.java; service:governance/workflows/metadata/ MetadataCollectionService.java; service:jdbi3/ TaskRepository.java; service:resources/feeds/ MessageParser.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
-- 쓰는 스키마 (2): schema:governance/workflows/elements/nodes/automatedTask/ collectMetadataTask.json; schema:type/ include.json
+- 이 파일이 씀 (8): service:/ Entity.java; service:governance/workflows/ Workflow.java, WorkflowVariableHandler.java; service:governance/workflows/metadata/ MetadataCollectionService.java; service:jdbi3/ TaskRepository.java; service:resources/feeds/ MessageParser.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 쓰는 스키마 (3): schema:governance/workflows/elements/nodes/automatedTask/ collectMetadataTask.json; schema:type/ include.json, metadataCompletionPayload.json
 
 ## DataCompletenessImpl.java
 - 이 파일을 씀 (1): service:governance/workflows/elements/nodes/automatedTask/ DataCompletenessTask.java
@@ -42,12 +43,12 @@
 
 ## RollbackEntityImpl.java
 - 이 파일을 씀 (1): service:governance/workflows/elements/nodes/automatedTask/ RollbackEntityTask.java
-- 이 파일이 씀 (12): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:governance/ EntityStatusAdapter.java; service:governance/workflows/ Workflow.java, WorkflowVariableHandler.java; service:governance/workflows/elements/nodes/automatedTask/impl/ BatchEntities.java; service:jdbi3/ EntityRepository.java; service:resources/feeds/ MessageParser.java; service:security/policyevaluator/ SubjectContext.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (13): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:governance/ EntityStatusAdapter.java; service:governance/workflows/ Workflow.java, WorkflowVariableHandler.java; service:governance/workflows/elements/nodes/automatedTask/impl/ BatchEntities.java; service:jdbi3/ EntityRepository.java; service:resources/feeds/ MessageParser.java; service:security/ ChangeActor.java; service:security/policyevaluator/ SubjectContext.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (4): schema:type/ entityHistory.json, entityReference.json, include.json, status.json
 
 ## SetEntityAttributeImpl.java
 - 이 파일을 씀 (1): service:governance/workflows/elements/nodes/automatedTask/ SetEntityAttributeTask.java
-- 이 파일이 씀 (9): service:/ Entity.java; service:governance/workflows/ Workflow.java, WorkflowEventConsumer.java, WorkflowHandler.java, WorkflowVariableHandler.java; service:governance/workflows/elements/nodes/automatedTask/impl/ BatchEntities.java; service:resources/feeds/ MessageParser.java; service:util/ EntityFieldUtils.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java
+- 이 파일이 씀 (12): service:/ Entity.java; service:governance/workflows/ EntityStatusWorkflows.java, Workflow.java, WorkflowEventConsumer.java, WorkflowHandler.java, WorkflowVariableHandler.java; service:governance/workflows/elements/nodes/automatedTask/impl/ BatchEntities.java; service:governance/workflows/metadata/ MetadataCollectionService.java; service:jdbi3/ TaskRepository.java; service:resources/feeds/ MessageParser.java; service:util/ EntityFieldUtils.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java
 - 쓰는 스키마 (1): schema:type/ include.json
 
 ## SetEntityCertificationImpl.java

@@ -4,7 +4,6 @@
 
 ## IngestionStatusCount.constants.ts
 - 이 파일을 씀 (1): ui:components/Settings/Services/Ingestion/IngestionListTable/IngestionStatusCount/ IngestionStatusCount.tsx
-- 이 파일이 씀 (1): ui-core:components/base/badges/ badge-types.ts
 
 ## IngestionStatusCount.interface.ts
 - 이 파일을 씀 (1): ui:components/Settings/Services/Ingestion/IngestionListTable/IngestionStatusCount/ IngestionStatusCount.tsx
@@ -12,4 +11,4 @@
 
 ## IngestionStatusCount.tsx
 - 이 파일을 씀 (2): ui:components/DataQuality/TestSuite/TestSuitePipelineTab/ TestSuitePipelineTab.component.tsx; ui:components/Settings/Services/Ingestion/IngestionListTable/ IngestionListTable.tsx
-- 이 파일이 씀 (5): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui:components/Settings/Services/Ingestion/IngestionListTable/IngestionStatusCount/ IngestionStatusCount.constants.ts, IngestionStatusCount.interface.ts; ui:utils/ IngestionConfigUtils.ts
+- 이 파일이 씀 (4): ui-core:components/base/box/ box.tsx; ui:components/Settings/Services/Ingestion/IngestionListTable/IngestionStatusCount/ IngestionStatusCount.constants.ts, IngestionStatusCount.interface.ts; ui:utils/ IngestionConfigUtils.ts

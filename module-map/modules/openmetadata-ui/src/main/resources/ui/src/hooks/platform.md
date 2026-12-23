@@ -15,7 +15,7 @@
 - 이 파일이 씀 (3): ui:constants/platform/ personaAppLayout.constants.ts; ui:hooks/platform/ usePersonaDocument.ts; ui:utils/CustomizePage/ PersonaPage.utils.ts
 
 ## useSettingsSource.ts
-- 이 파일을 씀 (8): ui:components/Settings/Applications/McpApplicationConfiguration/ McpApplicationConfiguration.tsx; ui:components/SettingsSso/ useSecuritySettingsSource.ts; ui:components/discovery/personal-space/Profile/tabs/platform-settings/ useDeploymentManagedFields.ts; ui:pages/Configuration/EditUrlConfiguration/ EditUrlConfigurationPage.tsx; ui:pages/Configuration/UrlConfiguration/ UrlConfigurationPage.tsx; ui:pages/EditEmailConfigPage/ EditEmailConfigPage.component.tsx; ui:pages/EmailConfigSettingsPage/ EmailConfigSettingsPage.component.tsx; ui:pages/Settings/DefaultAppModePage/ DefaultAppModePage.tsx
+- 이 파일을 씀 (8): ui:components/Settings/Applications/McpApplicationConfiguration/ useMcpConfiguration.ts; ui:components/SettingsSso/ useSecuritySettingsSource.ts; ui:components/discovery/personal-space/Profile/tabs/platform-settings/ useDeploymentManagedFields.ts; ui:pages/Configuration/EditUrlConfiguration/ EditUrlConfigurationPage.tsx; ui:pages/Configuration/UrlConfiguration/ UrlConfigurationPage.tsx; ui:pages/EditEmailConfigPage/ EditEmailConfigPage.component.tsx; ui:pages/EmailConfigSettingsPage/ EmailConfigSettingsPage.component.tsx; ui:pages/Settings/DefaultAppModePage/ DefaultAppModePage.tsx
 - 이 파일이 씀 (1): ui:rest/ settingConfigAPI.ts
 - 쓰는 스키마 (2): schema:settings/ settings.json; schema:system/ settingsSourceResponse.json
 

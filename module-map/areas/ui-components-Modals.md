@@ -12,6 +12,7 @@
 ## ui:components/Modals/AnnouncementModal
 공지(announcement) 추가·수정 모달. AnnouncementForm 이 제목, 날짜, 유형, 색, 설명을 입력받고 announcementFormUtils 가 길이와 날짜를 검증·변환한다.
 - 파일 7개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AnnouncementTypeField.component.tsx); 이름은 그대로
 - 이어진 모듈: schema:entity/feed, ui:components/platform/settings/announcements/SystemAnnouncementForm, ui:utils, ui-core:components/base/input
 
 ## ui:components/Modals/ChangeParentHierarchy
@@ -23,7 +24,7 @@
 ## ui:components/Modals/ConfirmationModal
 여러 페이지에서 삭제 등 작업 확인에 쓰는 ConfirmationModal 컴포넌트와 ConfirmationModalProps 타입.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ConfirmationModal.tsx); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(ConfirmationModal.interface.ts, ConfirmationModal.tsx); 이름은 그대로
 - 이어진 모듈: ui-core:components/application/modals, ui-core:components/base/buttons, ui-core:components/foundations, ui:components/ActivityFeed/Shared
 
 ## ui:components/Modals/DeployIngestionLoaderModal
@@ -102,12 +103,6 @@
 태그와 용어 스타일(색, 아이콘)을 입력받는 StyleModal 의 속성 정의(StyleModalProps, StyleWithInput).
 - 파일 1개
 - 이어진 모듈: schema:type, ui:components/Modals/IconColorModal
-
-## ui:components/Modals/TourEndModal
-제품 투어가 끝났을 때 표시하는 TourEndModal 컴포넌트와 TourEndModalProps 타입.
-- 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(TourEndModal.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:components/application/modals, ui-core:components/base/buttons, ui-core:components/base/grid, ui-core:components/foundations
 
 ## ui:components/Modals/UnsavedChangesModal
 저장하지 않은 변경이 있을 때 나가기 전에 확인하는 UnsavedChangesModal 컴포넌트.

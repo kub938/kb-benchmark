@@ -23,7 +23,7 @@ RDF 저장소 백엔드. JenaFusekiStorage, QLeverStorage 가 RdfStorageInterfac
 - 쓰는 스키마 (1): schema:api/configuration/ rdfConfiguration.json
 
 ## RdfPayloadTooLargeException.java
-- 이 파일을 씀 (2): service:rdf/rebuild/ RdfMutation.java; service:rdf/storage/ SerializedRdfPayload.java
+- 이 파일을 씀 (3): service:rdf/ OntologyActiveGraph.java; service:rdf/rebuild/ RdfMutation.java; service:rdf/storage/ SerializedRdfPayload.java
 
 ## RdfStorageCircuitOpenException.java
 - 이 파일을 씀 (3): service:rdf/agent/ AgentSparqlFailures.java; service:rdf/storage/ JenaFusekiStorage.java, RdfWriteRetry.java
@@ -34,7 +34,7 @@ RDF 저장소 백엔드. JenaFusekiStorage, QLeverStorage 가 RdfStorageInterfac
 - 쓰는 스키마 (1): schema:api/configuration/ rdfConfiguration.json
 
 ## RdfStorageInterface.java
-- 이 파일을 씀 (14): service:apps/bundles/rdf/ RdfBatchProcessor.java; service:apps/bundles/rdf/sink/ RdfBulkSink.java; service:rdf/ AssertedGraphTrackingRdfStorage.java, RdfRepository.java; service:rdf/rebuild/ RdfDatasetManager.java, RdfMutation.java, RebuildingRdfStorage.java; service:rdf/sql2sparql/ SqlToSparqlService.java; service:rdf/storage/ ForwardingRdfStorage.java, InferenceInvalidatingRdfStorage.java, JenaFusekiStorage.java, QLeverStorage.java, RdfStorageFactory.java, SerializedRdfPayload.java
+- 이 파일을 씀 (15): service:apps/bundles/rdf/ RdfBatchProcessor.java; service:apps/bundles/rdf/sink/ RdfBulkSink.java; service:rdf/ AssertedGraphTrackingRdfStorage.java, OntologyActiveGraph.java, RdfRepository.java; service:rdf/rebuild/ RdfDatasetManager.java, RdfMutation.java, RebuildingRdfStorage.java; service:rdf/sql2sparql/ SqlToSparqlService.java; service:rdf/storage/ ForwardingRdfStorage.java, InferenceInvalidatingRdfStorage.java, JenaFusekiStorage.java, QLeverStorage.java, RdfStorageFactory.java, SerializedRdfPayload.java
 - 이 파일이 씀 (1): service:rdf/ RdfWriteMode.java
 - 쓰는 스키마 (1): schema:api/configuration/ rdfConfiguration.json
 

@@ -3,7 +3,8 @@
 프로파일러 설정 페이지. ProfilerConfigurationPage 가 데이터 타입별 메트릭 설정을 편집하고, utils 의 getProfilerConfigurationValues, getProfilerConfigurationPayload 가 폼 값과 요청 본문을 변환한다.
 
 ## ProfilerConfigurationClassBase.ts
-- 이 파일을 씀 (4): ui:components/Settings/Services/Ingestion/IngestionWorkflowForm/ IngestionWorkflowForm.tsx; ui:components/discovery/personal-space/Profile/tabs/platform-settings/ ProfilerSettings.tsx; ui:pages/ProfilerConfigurationPage/ ProfilerConfigurationPage.tsx; ui:utils/ IngestionWorkflowUtils.ts
+- 이 파일을 씀 (6): ui:components/Settings/Services/Ingestion/IngestionWorkflowForm/ IngestionWorkflowForm.tsx; ui:components/discovery/personal-space/Profile/tabs/platform-settings/ PlatformSettings.constants.ts, ProfilerSettings.tsx, ProfilerSettingsForm.tsx; ui:pages/ProfilerConfigurationPage/ ProfilerConfigurationPage.tsx; ui:utils/ IngestionWorkflowUtils.ts
+- 이 파일이 씀 (1): ui:components/discovery/personal-space/Profile/tabs/platform-settings/ PlatformSettings.types.ts
 
 ## ProfilerConfigurationPage.tsx
 - 이 파일을 씀 (1): ui:components/AppRouter/ SettingsRouter.tsx

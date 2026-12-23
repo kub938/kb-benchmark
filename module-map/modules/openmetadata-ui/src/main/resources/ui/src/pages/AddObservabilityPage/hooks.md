@@ -1,6 +1,11 @@
 # openmetadata-ui/src/main/resources/ui/src/pages/AddObservabilityPage/hooks
 
-관찰성 알림 추가 페이지의 폼 훅. useAlertFormData, useAlertResources, useObservabilityAlertForm 이 알림 소스, 템플릿, 저장을 처리한다.
+관찰 가능성 알림 추가 페이지의 훅. useObservabilityAlertForm, useAlertFormData 가 폼과 저장을, useAlertResources 와 템플릿 훅이 선택한 소스의 지원 범위와 템플릿을 다룬다.
+
+## useAlertFormAccess.ts
+- 이 파일을 씀 (1): ui:pages/AddObservabilityPage/ AddObservabilityPage.tsx
+- 이 파일이 씀 (5): ui:context/PermissionProvider/ PermissionProvider.tsx; ui:enums/ permissions.enum.ts; ui:hooks/ useFqn.ts; ui:hooks/useEntityPermissions/ useEntityPermissions.ts; ui:utils/ PermissionsUtils.ts
+- 쓰는 스키마 (1): schema:entity/policies/ policy.json
 
 ## useAlertFormData.ts
 - 이 파일을 씀 (3): ui:components/observability/Alerts/ AlertDetailsPage.tsx, AlertEditModal.component.tsx; ui:pages/AddObservabilityPage/hooks/ useObservabilityAlertForm.ts
@@ -9,7 +14,7 @@
 
 ## useAlertResources.ts
 - 이 파일을 씀 (1): ui:pages/AddObservabilityPage/hooks/ useAlertFormData.ts
-- 이 파일이 씀 (7): ui:hooks/ useAlertSelection.ts; ui:pages/AddObservabilityPage/ AddObservabilityPage.interface.ts, ObservabilityAlertForm.utils.ts; ui:rest/ alertsAPI.ts, observabilityAPI.ts; ui:utils/ ToastUtils.ts; ui:utils/Alerts/ AlertSelectionUtil.ts
+- 이 파일이 씀 (3): ui:hooks/ useAlertSelection.ts; ui:pages/AddObservabilityPage/ AddObservabilityPage.interface.ts; ui:utils/Alerts/ AlertSelectionUtil.ts
 - 쓰는 스키마 (2): schema:events/ eventSubscription.json; schema:events/api/ alertCapabilitiesRequest.json
 
 ## useObservabilityAlertForm.ts

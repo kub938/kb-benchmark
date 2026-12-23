@@ -1,14 +1,17 @@
 # openmetadata-ui-core-components/src/main/resources/ui/src/components/base/select
 
-선택 입력 컴포넌트. Select, ComboBox, MultiSelect, TagSelect, NativeSelect, Popover, SelectListBox(가상화)와 SelectItem을 제공한다.
+UI 코어의 선택 컴포넌트. Select, ComboBox, MultiSelect, TagSelect, SelectListBox, NativeSelect, Popover 와 Tab 키 포커스 옵션 처리 forgetFocusedOptionOnTab 을 담는다.
 
 ## combobox.tsx
 - 이 파일을 씀 (2): ui-core:components/ index.ts; ui-core:components/base/select/ select.tsx
-- 이 파일이 씀 (10): ui-core:components/base/avatar/ avatar.tsx; ui-core:components/base/input/ hint-text.tsx, label.tsx; ui-core:components/base/select/ popover.tsx, select-list-box.tsx, select.tsx; ui-core:icons/ index.ts; ui-core:utils/ cx.ts, is-react-component.ts, tailwindClasses.ts
+- 이 파일이 씀 (11): ui-core:components/base/avatar/ avatar.tsx; ui-core:components/base/input/ hint-text.tsx, label.tsx; ui-core:components/base/select/ popover.tsx, select-list-box.tsx, select.tsx; ui-core:i18n/ useCoreTranslation.ts; ui-core:icons/ index.ts; ui-core:utils/ cx.ts, is-react-component.ts, tailwindClasses.ts
+
+## forget-focused-option.ts
+- 이 파일을 씀 (2): ui-core:components/base/autocomplete/ autocomplete.tsx; ui-core:components/base/select/ multi-select.tsx
 
 ## multi-select.tsx
 - 이 파일을 씀 (1): ui-core:components/ index.ts
-- 이 파일이 씀 (11): ui-core:components/base/avatar/ avatar.tsx; ui-core:components/base/badges/ badge-types.ts; ui-core:components/base/input/ hint-text.tsx, label.tsx; ui-core:components/base/select/ popover.tsx, select-item.tsx, select.tsx; ui-core:components/base/tags/base-components/ tag-close-x.tsx; ui-core:hooks/ use-resize-observer.ts; ui-core:icons/ index.ts; ui-core:utils/ cx.ts
+- 이 파일이 씀 (12): ui-core:components/base/avatar/ avatar.tsx; ui-core:components/base/badges/ badge-types.ts; ui-core:components/base/input/ hint-text.tsx, label.tsx; ui-core:components/base/select/ forget-focused-option.ts, popover.tsx, select-item.tsx, select.tsx; ui-core:components/base/tags/base-components/ tag-close-x.tsx; ui-core:hooks/ use-resize-observer.ts; ui-core:icons/ index.ts; ui-core:utils/ cx.ts
 
 ## popover.tsx
 - 이 파일을 씀 (9): ui-core:components/ index.ts; ui-core:components/base/autocomplete/ autocomplete.tsx; ui-core:components/base/select/ combobox.tsx, multi-select.tsx, select.tsx, tag-select.tsx; ui:components/DataMarketplace/MarketplaceSearchBar/ MarketplaceSearchBar.component.tsx; ui:components/GlobalSearchBar/ GlobalSearchBar.tsx; ui:components/discovery/explore/ExploreHeader/ ExploreSearchInput.tsx

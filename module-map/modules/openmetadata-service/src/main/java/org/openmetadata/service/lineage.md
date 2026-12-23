@@ -13,7 +13,7 @@
 - 쓰는 스키마 (9): schema:api/lineage/ esLineageData.json, hydrateLineageRequest.json, hydrateLineageResponse.json, nodeInformation.json, searchLineageResult.json; schema:entity/policies/accessControl/ resourceDescriptor.json, resourcePermission.json; schema:type/ entityReference.json, include.json
 
 ## LineagePermissionFilter.java
-- 이 파일을 씀 (3): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ GetEntityTool.java, GetLineageTool.java; service:resources/lineage/ LineageResource.java
+- 이 파일을 씀 (4): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ GetEntityTool.java, GetLineageTool.java, RootCauseAnalysisTool.java; service:resources/lineage/ LineageResource.java
 - 이 파일이 씀 (5): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:lineage/ LineageGraphPruner.java; service:security/ Authorizer.java, ViewPermissionFilter.java; service:security/policyevaluator/ SubjectContext.java
 - 쓰는 스키마 (3): schema:entity/policies/accessControl/ resourceDescriptor.json; schema:type/ entityLineage.json, entityReference.json
 

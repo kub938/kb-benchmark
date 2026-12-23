@@ -3,7 +3,7 @@
 엔티티 관련 응답 타입. 비동기 삭제(AsyncDeleteResponse), CSV 내보내기/가져오기 응답, 차트 타입, 투표(QueryVote) 인터페이스가 있다.
 
 ## asyncDelete.interface.ts
-- 이 파일을 씀 (4): ui:components/NavBar/ NavBar.tsx; ui:context/AsyncDeleteProvider/ AsyncDeleteProvider.interface.ts, AsyncDeleteProvider.tsx; ui:rest/ miscAPI.ts
+- 이 파일을 씀 (5): ui:components/NavBar/ NavBar.tsx; ui:context/AsyncDeleteProvider/ AsyncDeleteProvider.interface.ts, AsyncDeleteProvider.tsx; ui:rest/ metricsAPI.ts, miscAPI.ts
 
 ## chart.interface.ts
 - 이 파일을 씀 (2): ui:components/Database/TableTags/ TableTags.interface.ts; ui:rest/ chartAPI.ts

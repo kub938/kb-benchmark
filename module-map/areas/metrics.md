@@ -7,6 +7,7 @@
 ## ui:components/Metric/AddMetric
 메트릭 추가 폼과 생성 서랍(AddMetricForm, useMetricCreateDrawer). transformMetricFormData 가 폼 값을 CreateMetric payload 로 바꾸고 접수 폼을 불러온다.
 - 파일 5개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AddMetricForm.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:rest, schema:entity, ui-core:components/application/form-field
 
 ## ui:components/Metric/MetricAssetsTab
@@ -69,7 +70,7 @@ Metric 의 시맨틱 항목 목록을 렌더링하는 MetricSemanticList 컴포�
 ## ui:components/Metric/MetricVersion
 메트릭 버전 이력 화면. MetricVersion 이 변경 전후를 비교하고 getMetricVersionFieldDiff 와 getMetricVersionTags 가 필드별 차이를 만든다.
 - 파일 3개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(MetricVersion.tsx); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(MetricVersion.tsx, MetricVersion.utils.ts); 이름은 그대로
 - 이어진 모듈: ui:utils, schema:type, schema:entity/data, ui:components/common/TabsLabel
 
 ## ui:components/Metric/RelatedMetrics
@@ -82,10 +83,10 @@ Metric 의 연관 지표 목록을 보여 주는 RelatedMetrics 와 연관 지�
 메트릭 상세 페이지. MetricDetailsPage.tsx 가 메트릭의 정보와 탭을 불러와 보여준다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(MetricDetailsPage.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:enums, ui:hooks, schema:entity/data
+- 이어진 모듈: ui:utils, ui:enums, ui:components/common/EmptyPlaceholder, ui:hooks
 
 ## ui:pages/MetricsPage/MetricListPage
 메트릭 목록 페이지. MetricListPage.tsx 가 메트릭을 목록으로 보여주고 필터링한다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(MetricListPage.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:icons, ui:utils, ui:enums, ui-core:components/foundations
+- 이어진 모듈: ui-core:icons, ui:utils, ui:components/common/EmptyPlaceholder, ui:enums

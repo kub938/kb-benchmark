@@ -6,7 +6,7 @@
 - 이 파일이 씀 (8): ui-core:components/application/modals/ modal.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/foundations/ typography.tsx; ui-core:components/foundations/featured-icon/ featured-icon.tsx; ui-core:icons/ CheckCircle.tsx; ui:components/common/atoms/drawer/ ShowHintToggle.tsx; ui:constants/common/ formHint.constants.ts
 
 ## ShowHintToggle.tsx
-- 이 파일을 씀 (4): ui:components/DataQuality/AddDataQualityTest/components/ TestCaseFormDrawer.tsx; ui:components/TestLibrary/TestDefinitionForm/ TestDefinitionForm.component.tsx; ui:components/common/atoms/drawer/ AiFormModal.tsx; ui:components/observability/Alerts/ AlertEditModal.component.tsx
+- 이 파일을 씀 (5): ui:components/DataQuality/AddDataQualityTest/components/ TestCaseFormDrawer.tsx; ui:components/DataQuality/CustomMetricForm/ CustomMetricFormDrawer.tsx; ui:components/TestLibrary/TestDefinitionForm/ TestDefinitionForm.component.tsx; ui:components/common/atoms/drawer/ AiFormModal.tsx; ui:components/observability/Alerts/ AlertEditModal.component.tsx
 - 이 파일이 씀 (4): ui-core:components/base/box/ box.tsx; ui-core:components/base/toggle/ toggle.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Lightbulb05.tsx
 
 ## index.ts

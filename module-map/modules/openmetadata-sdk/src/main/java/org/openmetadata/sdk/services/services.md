@@ -1,6 +1,6 @@
 # openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/services
 
-SDK의 서비스 엔티티 클라이언트 모음. 데이터베이스, 대시보드, 메시징, 파이프라인, 스토리지, 검색, API, LLM, Drive, ML 모델, 메타데이터 서비스를 만든다.
+SDK 의 서비스 엔티티 클라이언트. DatabaseServiceService, DashboardServiceService, PipelineServiceService, MessagingServiceService 등 서비스 종류별 create 와 조회를 맡는다.
 
 ## APIServiceService.java
 - 이 파일을 씀 (2): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/entities/ APIService.java
@@ -26,6 +26,11 @@ SDK의 서비스 엔티티 클라이언트 모음. 데이터베이스, 대시보
 - 이 파일을 씀 (2): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/ LLMServices.java
 - 이 파일이 씀 (4): openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions/ OpenMetadataException.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/network/ HttpClient.java, HttpMethod.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/ EntityServiceBase.java
 - 쓰는 스키마 (1): schema:api/services/ createLLMService.json
+
+## McpServiceService.java
+- 이 파일을 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
+- 이 파일이 씀 (4): openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions/ OpenMetadataException.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/network/ HttpClient.java, HttpMethod.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/ EntityServiceBase.java
+- 쓰는 스키마 (2): schema:api/services/ createMcpService.json; schema:entity/services/ mcpService.json
 
 ## MessagingServiceService.java
 - 이 파일을 씀 (2): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/builders/ MessagingServiceBuilder.java

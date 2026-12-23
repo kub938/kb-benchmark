@@ -1,6 +1,6 @@
 # openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools
 
-MCP 서버가 노출하는 도구 모음. SearchMetadataTool, GetEntityTool, CreateEntityTool, PatchEntityTool, GetLineageTool, SparqlQueryTool 등이 엔티티 검색·조회·생성·수정과 리니지, RDF 질의를 처리한다.
+MCP 서버의 도구 모음. CreateEntityTool, PatchEntityTool, GetEntityTool, SearchMetadataTool, GetLineageTool 과 SPARQL·온톨로지·SHACL 지식그래프 도구를 제공하고 DefaultToolContext 가 호출한다.
 
 ## AgentSparqlToolErrors.java
 - 이 파일을 씀 (2): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ RdfMcpTool.java, SparqlQueryTool.java
@@ -14,8 +14,8 @@ MCP 서버가 노출하는 도구 모음. SearchMetadataTool, GetEntityTool, Cre
 
 ## CommonUtils.java
 - 이 파일을 씀 (8): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ CompanyContextTool.java, CreateEntityTool.java, CreateTestCaseTool.java, DescribeEntityTypeTool.java, GetEntityTool.java, GetLineageTool.java, PatchEntityTool.java, SparqlQueryTool.java
-- 이 파일이 씀 (14): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ McpResponseUtils.java; service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ TeamRepository.java, UserRepository.java, EntityRepository.java; service:resources/context/ ContextMemoryVisibility.java; service:security/ Authorizer.java; service:security/auth/ CatalogSecurityContext.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ CreateEntity.java, EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
-- 쓰는 스키마 (6): schema:entity/policies/accessControl/ resourceDescriptor.json; schema:entity/teams/ team.json, user.json; schema:type/ entityReference.json, include.json, tagLabel.json
+- 이 파일이 씀 (15): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ McpResponseUtils.java; service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ TeamRepository.java, UserRepository.java, EntityRepository.java; service:resources/context/ ContextMemoryEvidenceAccess.java, ContextMemoryVisibility.java; service:security/ Authorizer.java; service:security/auth/ CatalogSecurityContext.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ CreateEntity.java, EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 쓰는 스키마 (7): schema:entity/context/ contextMemory.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:entity/teams/ team.json, user.json; schema:type/ entityReference.json, include.json, tagLabel.json
 
 ## CompanyContextTool.java
 - 이 파일을 씀 (1): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ DefaultToolContext.java
@@ -34,7 +34,7 @@ MCP 서버가 노출하는 도구 모음. SearchMetadataTool, GetEntityTool, Cre
 
 ## DefaultToolContext.java
 - 이 파일을 씀 (2): openmetadata-mcp/src/main/java/org/openmetadata/mcp/ McpServer.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ SemanticSearchTool.java
-- 이 파일이 씀 (30): openmetadata-mcp/src/main/java/org/openmetadata/mcp/ McpUtils.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ CompanyContextTool.java, CreateEntityTool.java, CreateTestCaseTool.java, DescribeEntityTypeTool.java, EntityNeighborhoodTool.java, FindByTagTool.java, FindContextTool.java, GetConceptContextTool.java, GetEntityTool.java, GetLineageTool.java, GetPersonaContextTool.java, GetUserContextTool.java, LineageTool.java, McpTool.java, OntologyDescribeTool.java, PatchEntityTool.java, RootCauseAnalysisTool.java, SearchMetadataTool.java, SemanticSearchTool.java, ShaclValidateTool.java, SparqlQueryTool.java, TestDefinitionsTool.java, RdfMcpTool.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/util/ McpResponseTrim.java; service:limits/ Limits.java; service:security/ AuthorizationException.java, Authorizer.java; service:security/auth/ CatalogSecurityContext.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (31): openmetadata-mcp/src/main/java/org/openmetadata/mcp/ McpUtils.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ CompanyContextTool.java, CreateEntityTool.java, CreateTestCaseTool.java, DescribeEntityTypeTool.java, EntityNeighborhoodTool.java, FindByTagTool.java, FindContextTool.java, GetConceptContextTool.java, GetEntityTool.java, GetLineageTool.java, GetPersonaContextTool.java, GetUserContextTool.java, LineageTool.java, McpTool.java, OntologyDescribeTool.java, PatchEntityTool.java, RootCauseAnalysisTool.java, SearchMetadataTool.java, SemanticSearchTool.java, ShaclValidateTool.java, SparqlQueryTool.java, TestDefinitionsTool.java, RdfMcpTool.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/util/ McpResponseTrim.java; service:limits/ Limits.java; service:security/ AuthorizationException.java, Authorizer.java; service:security/auth/ CatalogSecurityContext.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java; openmetadata-spec/src/main/java/org/openmetadata/sdk/exception/ WebServiceException.java
 - 쓰는 스키마 (1): schema:entity/applications/mcp/ mcpToolCallUsage.json
 
 ## DescribeEntityTypeTool.java
@@ -45,7 +45,7 @@ MCP 서버가 노출하는 도구 모음. SearchMetadataTool, GetEntityTool, Cre
 ## EntityCreationSpec.java
 - 이 파일을 씀 (2): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ CreateEntityTool.java, DescribeEntityTypeTool.java
 - 이 파일이 씀 (5): service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ EntityRepository.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java, ServiceEntityInterface.java
-- 쓰는 스키마 (4): schema:entity/classification/ tag.json; schema:entity/context/ contextMemory.json; schema:entity/data/ page.json; schema:entity/domains/ domain.json
+- 쓰는 스키마 (5): schema:entity/classification/ tag.json; schema:entity/context/ contextMemory.json; schema:entity/data/ dataContract.json, page.json; schema:entity/domains/ domain.json
 
 ## EntityNeighborhoodTool.java
 - 이 파일을 씀 (1): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ DefaultToolContext.java
@@ -59,7 +59,7 @@ MCP 서버가 노출하는 도구 모음. SearchMetadataTool, GetEntityTool, Cre
 
 ## FindContextTool.java
 - 이 파일을 씀 (1): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ DefaultToolContext.java
-- 이 파일이 씀 (12): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ McpTool.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/util/ McpParams.java; service:/ Entity.java; service:aicontext/ AIContextFinder.java, AIContextFinderAccess.java, AIContextMarkdown.java; service:limits/ Limits.java; service:security/ Authorizer.java, DefaultAuthorizer.java; service:security/auth/ CatalogSecurityContext.java; service:security/policyevaluator/ SubjectContext.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (13): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ McpTool.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/util/ McpParams.java, McpResponseTrim.java; service:/ Entity.java; service:aicontext/ AIContextFinder.java, AIContextFinderAccess.java, AIContextMarkdown.java; service:limits/ Limits.java; service:security/ Authorizer.java, DefaultAuthorizer.java; service:security/auth/ CatalogSecurityContext.java; service:security/policyevaluator/ SubjectContext.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 
 ## GetConceptContextTool.java
 - 이 파일을 씀 (1): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ DefaultToolContext.java
@@ -68,8 +68,8 @@ MCP 서버가 노출하는 도구 모음. SearchMetadataTool, GetEntityTool, Cre
 
 ## GetEntityTool.java
 - 이 파일을 씀 (1): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ DefaultToolContext.java
-- 이 파일이 씀 (20): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ CommonUtils.java, McpTool.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/util/ McpParams.java, McpResponseTrim.java; service:/ Entity.java; service:aicontext/ AIContextBuilder.java, AIContextMarkdown.java; service:jdbi3/ LineageRepository.java; service:limits/ Limits.java; service:lineage/ LineagePermissionFilter.java; service:search/vector/ OpenSearchVectorService.java; service:security/ Authorizer.java, DefaultAuthorizer.java; service:security/auth/ CatalogSecurityContext.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java, SubjectContext.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
-- 쓰는 스키마 (5): schema:entity/policies/accessControl/ resourceDescriptor.json; schema:type/ aiContext.json, entityLineage.json, entityReference.json, include.json
+- 이 파일이 씀 (22): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ CommonUtils.java, McpTool.java, MetricVariants.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/util/ McpParams.java, McpResponseTrim.java; service:/ Entity.java; service:aicontext/ AIContextBuilder.java, AIContextMarkdown.java; service:jdbi3/ LineageRepository.java; service:limits/ Limits.java; service:lineage/ LineagePermissionFilter.java; service:search/vector/ OpenSearchVectorService.java; service:security/ Authorizer.java, DefaultAuthorizer.java; service:security/auth/ CatalogSecurityContext.java; service:security/mask/ PIIMasker.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java, SubjectContext.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 쓰는 스키마 (7): schema:entity/data/ metric.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:entity/teams/ user.json; schema:type/ aiContext.json, entityLineage.json, entityReference.json, include.json
 
 ## GetLineageTool.java
 - 이 파일을 씀 (2): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ DefaultToolContext.java, LineageEdgePager.java
@@ -106,8 +106,8 @@ MCP 서버가 노출하는 도구 모음. SearchMetadataTool, GetEntityTool, Cre
 
 ## McpResponseUtils.java
 - 이 파일을 씀 (5): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ CommonUtils.java, CreateEntityTool.java, CreateTestCaseTool.java, McpChangeEventUtil.java, PatchEntityTool.java
-- 이 파일이 씀 (3): service:secrets/masker/ WorkflowDefinitionMasker.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
-- 쓰는 스키마 (3): schema:governance/workflows/ workflowDefinition.json; schema:type/ changeEventType.json, entityHistory.json
+- 이 파일이 씀 (10): service:/ Entity.java; service:jdbi3/ ServiceEntityRepository.java; service:secrets/masker/ EntityMasker.java, EntityMaskerFactory.java, McpServerMasker.java, PasswordEntityMasker.java, WorkflowDefinitionMasker.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java, ServiceEntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 쓰는 스키마 (9): schema:entity/ai/ mcpServer.json; schema:entity/automations/ workflow.json; schema:entity/services/ serviceType.json; schema:entity/services/ingestionPipelines/ ingestionPipeline.json; schema:entity/teams/ user.json; schema:events/ eventSubscription.json; schema:governance/workflows/ workflowDefinition.json; schema:type/ changeEventType.json, entityHistory.json
 
 ## McpTool.java
 - 이 파일을 씀 (16): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ CompanyContextTool.java, CreateEntityTool.java, CreateTestCaseTool.java, DefaultToolContext.java, DescribeEntityTypeTool.java, FindContextTool.java, GetEntityTool.java, GetLineageTool.java, GetPersonaContextTool.java, GetUserContextTool.java, LineageTool.java, PatchEntityTool.java, RootCauseAnalysisTool.java, SearchMetadataTool.java, SemanticSearchTool.java, TestDefinitionsTool.java
@@ -117,6 +117,11 @@ MCP 서버가 노출하는 도구 모음. SearchMetadataTool, GetEntityTool, Cre
 - 이 파일을 씀 (7): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ EntityNeighborhoodTool.java, FindByTagTool.java, GetConceptContextTool.java, McpEntityReference.java, OntologyDescribeTool.java, ShaclValidateTool.java, SparqlQueryTool.java
 - 이 파일이 씀 (2): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/util/ McpParams.java
 
+## MetricVariants.java
+- 이 파일을 씀 (1): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ GetEntityTool.java
+- 이 파일이 씀 (9): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/util/ McpResponseTrim.java; service:/ Entity.java; service:jdbi3/ MetricRepository.java; service:security/ AuthorizationException.java, Authorizer.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 쓰는 스키마 (5): schema:api/data/ createMetric.json; schema:entity/data/ metric.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:type/ entityReference.json, include.json
+
 ## OntologyDescribeTool.java
 - 이 파일을 씀 (1): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ DefaultToolContext.java
 - 이 파일이 씀 (9): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ McpToolParameters.java, RdfBody.java, RdfMcpTool.java; service:rdf/ OntologyDocument.java, RdfIriValidator.java, RdfRepository.java, RdfSerializationFormat.java; service:security/ Authorizer.java; service:security/auth/ CatalogSecurityContext.java
@@ -124,7 +129,7 @@ MCP 서버가 노출하는 도구 모음. SearchMetadataTool, GetEntityTool, Cre
 
 ## PatchEntityTool.java
 - 이 파일을 씀 (1): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ DefaultToolContext.java
-- 이 파일이 씀 (16): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ CommonUtils.java, McpChangeEventUtil.java, McpResponseUtils.java, McpTool.java; service:/ Entity.java; service:jdbi3/ EntityRepository.java; service:limits/ Limits.java; service:security/ Authorizer.java, ImpersonationContext.java; service:security/auth/ CatalogSecurityContext.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java, ResourceContextInterface.java; service:util/ RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java
+- 이 파일이 씀 (17): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ CommonUtils.java, McpChangeEventUtil.java, McpResponseUtils.java, McpTool.java; service:/ Entity.java; service:jdbi3/ EntityRepository.java, ServiceEntityRepository.java; service:limits/ Limits.java; service:security/ Authorizer.java, ImpersonationContext.java; service:security/auth/ CatalogSecurityContext.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java, ResourceContextInterface.java; service:util/ RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java
 - 쓰는 스키마 (1): schema:type/ changeSummaryMap.json
 
 ## PersonaSearchScope.java
@@ -155,7 +160,7 @@ MCP 서버가 노출하는 도구 모음. SearchMetadataTool, GetEntityTool, Cre
 
 ## RootCauseAnalysisTool.java
 - 이 파일을 씀 (1): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ DefaultToolContext.java
-- 이 파일이 씀 (21): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ McpTool.java, SearchMetadataTool.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/util/ McpParams.java, McpResponseTrim.java, ResponseBudget.java; service:/ Entity.java; service:jdbi3/ EntityTimeSeriesRepository.java, TestCaseResultRepository.java; service:limits/ Limits.java; service:search/ EntityBuilderConstant.java, SearchListFilter.java, SearchUtils.java; service:security/ Authorizer.java, DefaultAuthorizer.java; service:security/auth/ CatalogSecurityContext.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java, SubjectContext.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java, ResultList.java
+- 이 파일이 씀 (22): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ McpTool.java, SearchMetadataTool.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/util/ McpParams.java, McpResponseTrim.java, ResponseBudget.java; service:/ Entity.java; service:jdbi3/ EntityTimeSeriesRepository.java, TestCaseResultRepository.java; service:limits/ Limits.java; service:lineage/ LineagePermissionFilter.java; service:search/ EntityBuilderConstant.java, SearchListFilter.java, SearchUtils.java; service:security/ Authorizer.java, DefaultAuthorizer.java; service:security/auth/ CatalogSecurityContext.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java, SubjectContext.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java, ResultList.java
 - 쓰는 스키마 (7): schema:api/lineage/ lineageDirection.json, searchLineageRequest.json, searchLineageResult.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:tests/ basic.json; schema:type/ entityLineage.json, entityReference.json
 
 ## SearchMetadataTool.java

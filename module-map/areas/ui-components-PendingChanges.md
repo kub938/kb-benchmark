@@ -7,6 +7,7 @@
 ## ui:components/PendingChanges
 자산의 승인 대기 변경 요청 표시기(ChangeRequestsIndicator). Enforce 모드 워크플로가 걸린 자산 유형의 대기 요청을 보여 준다.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ChangeRequestsIndicator.component.tsx); 이름은 그대로
 - 이어진 모듈: ui:hooks, ui:rest, schema:governance/changeRequest, ui-core:components/base/badges
 
 ## ui:components/PendingChanges/ChangeRequestChanges

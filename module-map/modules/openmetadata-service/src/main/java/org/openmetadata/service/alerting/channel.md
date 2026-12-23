@@ -17,7 +17,7 @@
 - 이 파일이 씀 (1): service:alerting/channel/ Channel.java
 
 ## ChannelResolution.java
-- 이 파일을 씀 (5): service:alerting/channel/ Channels.java, DestinationSecrets.java, DestinationValidation.java; service:alerting/delivery/ AlertFactory.java, TickChannels.java
+- 이 파일을 씀 (6): service:alerting/ AlertLimits.java; service:alerting/channel/ Channels.java, DestinationSecrets.java, DestinationValidation.java; service:alerting/delivery/ AlertFactory.java, TickChannels.java
 - 이 파일이 씀 (3): service:alerting/channel/ Channel.java, Channels.java, Destination.java
 - 쓰는 스키마 (1): schema:events/ eventSubscription.json
 
@@ -69,7 +69,7 @@
 - 쓰는 스키마 (3): schema:events/ statusContext.json, subscriptionStatus.json, testDestinationStatus.json
 
 ## DestinationValidation.java
-- 이 파일을 씀 (2): service:jdbi3/ EventSubscriptionRepository.java; service:resources/events/subscription/ EventSubscriptionResource.java
+- 이 파일을 씀 (3): service:alerting/ TemplatePreview.java; service:jdbi3/ EventSubscriptionRepository.java; service:resources/events/subscription/ EventSubscriptionResource.java
 - 이 파일이 씀 (5): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:alerting/channel/ Channel.java, ChannelResolution.java, ConfigRules.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (1): schema:events/ eventSubscription.json
 

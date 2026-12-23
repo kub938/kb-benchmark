@@ -4,7 +4,7 @@
 
 ## AuthCoordinator.ts
 - 이 파일을 씀 (10): ui:components/Auth/AppAuthenticators/ Auth0Authenticator.tsx, BasicAuthAuthenticator.tsx, GenericAuthenticator.tsx, MsalAuthenticator.tsx, OidcAuthenticator.tsx, OktaAuthenticator.tsx; ui:components/Auth/AuthProviders/ AuthProvider.tsx; ui:hooks/ useApplicationStore.ts; ui:utils/ SseStreamUtils.ts; ui:utils/Auth/AuthCoordinator/ index.ts
-- 이 파일이 씀 (8): ui:utils/ AuthProvider.util.ts, SwTokenStorageUtils.ts; ui:utils/Auth/AuthCoordinator/ CrossTabLock.ts, ProactiveTimer.ts, RefreshQueue.ts, VisibilityWatcher.ts, eventBus.ts, types.ts
+- 이 파일이 씀 (9): ui:utils/ AuthProvider.util.ts, SwTokenStorageUtils.ts; ui:utils/Auth/AuthCoordinator/ CrossTabLock.ts, ProactiveTimer.ts, ReauthGuard.ts, RefreshQueue.ts, VisibilityWatcher.ts, eventBus.ts, types.ts
 
 ## CrossTabLock.ts
 - 이 파일을 씀 (1): ui:utils/Auth/AuthCoordinator/ AuthCoordinator.ts
@@ -13,7 +13,7 @@
 - 이 파일을 씀 (1): ui:utils/Auth/AuthCoordinator/ AuthCoordinator.ts
 
 ## ReauthGuard.ts
-- 이 파일을 씀 (1): ui:components/Auth/AuthProviders/ AuthProvider.tsx
+- 이 파일을 씀 (2): ui:components/Auth/AuthProviders/ AuthProvider.tsx; ui:utils/Auth/AuthCoordinator/ AuthCoordinator.ts
 - 이 파일이 씀 (2): ui:utils/ AuthProvider.util.ts, SwTokenStorageUtils.ts
 
 ## ReauthRequiredError.ts

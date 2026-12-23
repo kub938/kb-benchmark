@@ -4,7 +4,7 @@
 
 ## AppModeSwitcher.tsx
 - 이 파일을 씀 (1): ui:components/platform/ai-shell/Sidebar/ UserProfileCard.tsx
-- 이 파일이 씀 (11): ui-core:components/application/hover-card/ hover-card.tsx; ui-core:components/application/popover/ popover.tsx; ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Check.tsx, ChevronUp.tsx; ui:components/AppModeSwitcher/ ClassicDeprecationNotice.tsx; ui:constants/ appMode.constants.ts; ui:hooks/ useAppMode.ts; ui:hooks/currentUserStore/ useCurrentUserStore.ts
+- 이 파일이 씀 (12): ui-core:components/application/hover-card/ hover-card.tsx; ui-core:components/application/popover/ popover.tsx; ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Check.tsx, ChevronRight.tsx, ChevronUp.tsx; ui:components/AppModeSwitcher/ ClassicDeprecationNotice.tsx; ui:constants/ appMode.constants.ts; ui:hooks/ useAppMode.ts; ui:hooks/currentUserStore/ useCurrentUserStore.ts
 
 ## ClassicDeprecationNotice.tsx
 - 이 파일을 씀 (4): ui:components/AppModeSwitcher/ AppModeSwitcher.tsx, InterfaceModeMenuItem.tsx; ui:components/discovery/personal-space/Profile/tabs/platform-settings/ AppModeSettingsForm.tsx; ui:pages/Settings/DefaultAppModePage/ DefaultAppModePage.tsx

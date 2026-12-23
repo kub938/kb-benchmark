@@ -23,7 +23,7 @@
 - 쓰는 스키마 (1): schema:security/secrets/ secretsManagerProvider.json
 
 ## DBSecretsManager.java
-- 이 파일을 씀 (1): service:secrets/ SecretsManagerFactory.java
+- 이 파일을 씀 (2): service:jdbi3/ IngestionPipelineRepository.java; service:secrets/ SecretsManagerFactory.java
 - 이 파일이 씀 (1): service:secrets/ SecretsManager.java
 - 쓰는 스키마 (1): schema:security/secrets/ secretsManagerProvider.json
 
@@ -48,7 +48,7 @@
 - 쓰는 스키마 (1): schema:security/secrets/ secretsManagerProvider.json
 
 ## SecretsManager.java
-- 이 파일을 씀 (24): service:clients/pipeline/k8s/ K8sPipelineClient.java; service:jdbi3/ IngestionPipelineRepository.java, ServiceEntityRepository.java, UserRepository.java, WorkflowRepository.java; service:resources/apps/ AppResource.java; service:resources/automations/ WorkflowResource.java; service:resources/services/ ServiceEntityResource.java; service:resources/services/ingestionpipelines/ IngestionPipelineSecrets.java; service:resources/teams/ UserResource.java; service:secrets/ AWSSSMSecretsManager.java, AWSSecretsManager.java, AzureKVSecretsManager.java, DBSecretsManager.java, ExternalSecretsManager.java, KubernetesSecretsManager.java, SecretsManagerFactory.java, SecretsManagerUpdateService.java, AWSBasedSecretsManager.java, GCPSecretsManager.java; service:secrets/masker/ WorkflowDefinitionMasker.java; service:security/auth/ BotTokenCache.java; service:util/ OpenMetadataConnectionBuilder.java, OpenMetadataOperations.java
+- 이 파일을 씀 (27): service:clients/pipeline/k8s/ K8sPipelineClient.java; service:jdbi3/ IngestionPipelineRepository.java, ServiceEntityRepository.java, UserRepository.java, WorkflowRepository.java; service:resources/apps/ AppResource.java; service:resources/automations/ WorkflowResource.java; service:resources/services/ ServiceEntityResource.java; service:resources/services/ingestionpipelines/ IngestionPipelineSecrets.java; service:resources/teams/ UserResource.java; service:secrets/ AWSSSMSecretsManager.java, AWSSecretsManager.java, AzureKVSecretsManager.java, DBSecretsManager.java, ExternalSecretsManager.java, KubernetesSecretsManager.java, SecretsManagerFactory.java, SecretsManagerUpdateService.java, AWSBasedSecretsManager.java, GCPSecretsManager.java; service:secrets/masker/ ConnectionSecretsGuard.java, WorkflowDefinitionMasker.java; service:security/auth/ BotTokenCache.java; service:security/credentials/ CredentialVerifier.java, JdbiCredentialSource.java; service:util/ OpenMetadataConnectionBuilder.java, OpenMetadataOperations.java
 - 이 파일이 씀 (12): common/src/main/java/org/openmetadata/annotations/ PasswordField.java; common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:exception/ InvalidServiceConnectionException.java, SecretsManagerException.java; service:fernet/ Fernet.java; service:secrets/ SecretsUtil.java; service:secrets/converter/ ClassConverterFactory.java, ClassConverter.java; service:util/ AuthenticationMechanismBuilder.java, IngestionPipelineBuilder.java, ReflectionUtil.java; openmetadata-spec/src/main/java/org/openmetadata/sdk/exception/ WebServiceException.java
 - 쓰는 스키마 (10): schema:auth/ basicAuth.json, jwtAuth.json; schema:entity/automations/ workflow.json; schema:entity/services/ serviceType.json; schema:entity/services/connections/metadata/ openMetadataConnection.json; schema:entity/services/ingestionPipelines/ ingestionPipeline.json; schema:entity/teams/ user.json; schema:security/client/ openMetadataJWTClientConfig.json; schema:security/secrets/ secretsManagerConfiguration.json, secretsManagerProvider.json
 
@@ -66,7 +66,7 @@
 - 쓰는 스키마 (3): schema:entity/automations/ workflow.json; schema:entity/services/ingestionPipelines/ ingestionPipeline.json; schema:entity/teams/ user.json
 
 ## SecretsUtil.java
-- 이 파일을 씀 (3): service:resources/services/ ServiceEntityResource.java; service:secrets/ SecretsManager.java; service:secrets/masker/ PasswordEntityMasker.java
+- 이 파일을 씀 (4): service:resources/services/ ServiceEntityResource.java; service:secrets/ SecretsManager.java; service:secrets/masker/ ConnectionSecretsGuard.java, PasswordEntityMasker.java
 - 이 파일이 씀 (4): service:exception/ InvalidServiceConnectionException.java; service:secrets/converter/ ClassConverterFactory.java, ClassConverter.java; service:util/ ReflectionUtil.java
 - 쓰는 스키마 (1): schema:entity/services/ serviceType.json
 

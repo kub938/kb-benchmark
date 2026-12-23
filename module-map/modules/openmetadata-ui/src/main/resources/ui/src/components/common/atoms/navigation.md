@@ -6,7 +6,7 @@
 - 이 파일을 씀 (2): ui:components/DataProduct/ DataProductListPage.interface.ts; ui:components/DomainListing/ DomainListPage.interface.ts
 
 ## useListSearchInput.tsx
-- 이 파일을 씀 (6): ui:components/DataMarketplace/MarketplaceSearchInput/ MarketplaceSearchInput.component.tsx; ui:components/DataProduct/ DataProductListPage.tsx; ui:components/DomainListing/ DomainListPage.tsx; ui:components/TestLibrary/TestDefinitionList/ TestDefinitionList.component.tsx; ui:components/observability/TestLibrary/ TestDefinitionFilterBar.tsx; ui:pages/TestSuiteDetailsPage/ TestSuiteDetailsPage.component.tsx
+- 이 파일을 씀 (7): ui:components/DataMarketplace/MarketplaceSearchInput/ MarketplaceSearchInput.component.tsx; ui:components/DataProduct/ DataProductListPage.tsx; ui:components/DomainListing/ DomainListPage.tsx; ui:components/TestLibrary/TestDefinitionList/ TestDefinitionList.component.tsx; ui:components/observability/TestLibrary/ TestDefinitionFilterBar.tsx; ui:components/observability/TestSuiteDetail/ TestSuiteDetail.tsx; ui:pages/TestSuiteDetailsPage/ TestSuiteDetailsPage.component.tsx
 - 이 파일이 씀 (2): ui-core:components/base/buttons/ close-button.tsx; ui-core:icons/ Search.tsx
 
 ## usePageHeader.tsx

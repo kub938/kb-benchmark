@@ -3,7 +3,7 @@
 여러 모달에서 공통으로 쓰는 닫기 아이콘 CloseIcon 컴포넌트와 CloseIconInterface 타입을 둔다.
 
 ## CloseIcon.component.tsx
-- 이 파일을 씀 (3): ui:components/ActivityFeed/ActivityFeedPanel/ ActivityPanelHeader.tsx, FeedPanelHeader.tsx; ui:components/Entity/EntityVersionTimeLine/ EntityVersionTimeLine.tsx
+- 이 파일을 씀 (2): ui:components/ActivityFeed/ActivityFeedPanel/ FeedPanelHeader.tsx; ui:components/Entity/EntityVersionTimeLine/ EntityVersionTimeLine.tsx
 - 이 파일이 씀 (1): ui:components/Modals/ CloseIcon.interface.ts
 
 ## CloseIcon.interface.ts

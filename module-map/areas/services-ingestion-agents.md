@@ -42,7 +42,7 @@
 서비스 인사이트의 AgentsStatusWidget. 서비스에 연결된 에이전트의 실행 상태 정보(AgentsInfo)를 보여준다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AgentsStatusWidget.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:components/ServiceInsights, ui:enums, schema:governance/workflows
+- 이어진 모듈: ui:utils, ui:components/ServiceInsights, schema:governance/workflows, ui-core:components/application/accordion
 
 ## ui:components/ServiceInsights/PlatformInsightsWidget
 서비스 인사이트의 PlatformInsightsWidget. ChartData 로 플랫폼 인사이트 지표를 차트로 보여준다.
@@ -59,7 +59,7 @@
 ## ui:components/Settings/Applications/AppDetails
 애플리케이션 상세 화면. AppDetails 가 설정, 스케줄, 최근 실행, 라이브 인덱싱 탭을 그리고 ApplicationsClassBase 가 앱 로고와 스키마를 로드한다.
 - 파일 4개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AppDetails.component.tsx, ApplicationsClassBase.ts); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(AppDetails.component.tsx, ApplicationsClassBase.assets.ts, ApplicationsClassBase.ts); 이름은 그대로
 - 이어진 모듈: ui-core:icons, ui:utils, ui:components/discovery/personal-space/Profile/tabs/applications, schema:entity/applications
 
 ## ui:components/Settings/Applications/AppInstallVerifyCard
@@ -88,14 +88,13 @@
 ## ui:components/Settings/Applications/AppRunsHistory
 애플리케이션 실행 이력 표. AppRunsHistory 컴포넌트가 AppRunRecordWithId 목록을 조회해 상태와 실행 시간을 보여 준다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AppRunsHistory.component.tsx); 이름은 그대로
-- 이어진 모듈: schema:entity/applications, ui:utils, ui:components/Settings/Applications/AppDetails, ui:components/Settings/Applications/AppSchedule
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AppRunsHistory.component.tsx, AppRunsHistory.interface.ts); 이름은 그대로
+- 이어진 모듈: schema:entity/applications, ui:components/Settings/Applications/AppSchedule, ui:utils, ui:components/Settings/Applications/AppDetails
 
 ## ui:components/Settings/Applications/AppSchedule
-애플리케이션 실행 스케줄 설정 화면. AppSchedule 컴포넌트가 AppScheduleProps 로 크론 주기를 선택하고 저장한다.
-- 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AppSchedule.component.tsx, AppScheduleProps.interface.ts); 이름은 그대로
-- 이어진 모듈: schema:entity/applications, ui:components/Settings/Applications/AppDetails, ui:components/Settings/Applications/AppRunsHistory, ui-core:components/application/modals
+애플리케이션 스케줄 선택 컴포넌트 AppSchedule. useAppScheduleOptions 가 제공할 실행 주기 옵션을 정한다.
+- 파일 3개
+- 이어진 모듈: schema:entity/applications, ui:components/Settings/Applications/AppRunsHistory, ui:components/Settings/Applications/AppDetails, ui:components/discovery/personal-space/Profile/tabs/applications
 
 ## ui:components/Settings/Applications/ApplicationCard
 애플리케이션 목록에서 앱 하나를 카드로 보여 주는 ApplicationCard 컴포넌트. ApplicationCardProps 로 앱 정보를 받는다.
@@ -121,10 +120,9 @@
 - 이어진 모듈: ui:utils, ui-core:components/base/box, ui-core:components/base/buttons, ui-core:components/foundations
 
 ## ui:components/Settings/Applications/McpApplicationConfiguration
-MCP 애플리케이션 설정 폼. McpApplicationConfiguration 컴포넌트가 Base URL 과 허용 origin 목록을 편집한다.
-- 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(McpApplicationConfiguration.tsx); 이름은 그대로
-- 이어진 모듈: ui:components/Settings/Applications/AppDetails, ui:utils, schema:configuration, schema:settings
+MCP 애플리케이션 설정 화면. McpApplicationConfiguration 이 useMcpConfiguration 으로 기본 URL 과 허용 origin 을 읽고 저장한다.
+- 파일 2개
+- 이어진 모듈: schema:configuration, ui:components/Settings/Applications/AppDetails, ui:utils, schema:settings
 
 ## ui:components/Settings/Applications/plugins
 애플리케이션 플러그인 인터페이스. AppPlugin 과 PluginRouteProps 가 플러그인 경로와 사이드바 항목이 붙을 위치(RoutePosition)를 정의한다.
@@ -135,7 +133,7 @@ MCP 애플리케이션 설정 폼. McpApplicationConfiguration 컴포넌트가 B
 서비스 목록 화면. Services 컴포넌트가 데이터베이스, 메시징 등 서비스 유형별 서비스를 조회해 표나 카드로 보여 준다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(Services.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:constants, ui:components/common/RichTextEditor, ui:enums
+- 이어진 모듈: ui:utils, ui:constants, ui:components/common/RichTextEditor, ui:interface
 
 ## ui:components/Settings/Services/AddIngestion
 인제스천 파이프라인 추가와 편집 화면. AddIngestion 컴포넌트가 단계별로 워크플로 설정을 받고 AddIngestionHandle 로 외부에서 제어된다.
@@ -180,7 +178,7 @@ MCP 애플리케이션 설정 폼. McpApplicationConfiguration 컴포넌트가 B
 서비스 추가의 서비스 유형 선택 단계. SelectServiceType 컴포넌트가 SelectServiceTypeProps 로 유형 목록에서 하나를 고르게 한다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(SelectServiceType.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, schema:entity/services, ui:constants, ui:enums
+- 이어진 모듈: ui:utils, schema:entity/services, ui:constants, ui-core:components/base/select
 
 ## ui:components/Settings/Services/Ingestion
 서비스의 인제스천 탭. Ingestion 컴포넌트가 파이프라인 목록을 보여 주고 AddIngestionButton 이 파이프라인 유형별 추가 버튼을 제공한다.
@@ -197,7 +195,8 @@ MCP 애플리케이션 설정 폼. McpApplicationConfiguration 컴포넌트가 B
 ## ui:components/Settings/Services/Ingestion/IngestionListTable/IngestionStatusCount
 인제스천 목록 표의 실행 상태 개수 셀(IngestionStatusCount). 상태별 배지 색(STATUS_BADGE_COLOR)으로 개수를 보여 준다.
 - 파일 3개
-- 이어진 모듈: ui-core:components/base/badges, schema:entity/services/ingestionPipelines, ui-core:components/base/box, ui:components/DataQuality/TestSuite/TestSuitePipelineTab
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(IngestionStatusCount.constants.ts, IngestionStatusCount.tsx); 새 이름: STATUS_TILE_CLASS; 없어진 이름: STATUS_BADGE_COLOR
+- 이어진 모듈: schema:entity/services/ingestionPipelines, ui-core:components/base/box, ui:components/DataQuality/TestSuite/TestSuitePipelineTab, ui:components/Settings/Services/Ingestion/IngestionListTable
 
 ## ui:components/Settings/Services/Ingestion/IngestionListTable/PipelineActions
 인제스천 파이프라인 행의 동작 버튼. PipelineActions 와 PipelineActionsDropdown 이 실행, 편집, 삭제, 배포, 중지 동작을 제공한다.
@@ -227,7 +226,7 @@ MCP 애플리케이션 설정 폼. McpApplicationConfiguration 컴포넌트가 B
 인제스천 워크플로 설정 폼. IngestionWorkflowForm 이 파이프라인 스키마로 폼을 그리고 ProfileSampleConfigField 가 프로파일 샘플링 설정을 입력받는다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(IngestionWorkflowForm.tsx, ProfileSampleConfigField.tsx); 이름은 그대로
-- 이어진 모듈: ui:components/common/FormBuilderV1/widgets, ui:components/common/FormBuilderV1/templates, ui:utils, ui-core:components/base/buttons
+- 이어진 모듈: ui:components/common/FormBuilderV1/widgets, ui:utils, ui:components/common/FormBuilderV1/templates, ui-core:components/base/buttons
 
 ## ui:components/Settings/Services/Ingestion/MetadataAgentsWidget
 서비스의 메타데이터 에이전트 목록 위젯. MetadataAgentsWidget 컴포넌트가 에이전트 파이프라인을 요약해 보여 준다.
@@ -243,7 +242,7 @@ MCP 애플리케이션 설정 폼. McpApplicationConfiguration 컴포넌트가 B
 ## ui:components/Settings/Services/ServiceConfig
 서비스 연결 설정과 필터 설정 폼. ConnectionConfigForm 이 연결 정보를 받고 FiltersConfigForm 이 FilterCondition 으로 필터 패턴 정규식을 만든다.
 - 파일 12개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 6개 바뀜(FilterConditionChip.tsx, FilterConditionComposer.tsx, FilterSectionCard.tsx, FiltersConfigForm.constants.ts, FiltersConfigForm.tsx, FiltersConfigForm.utils.ts); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 7개 바뀜(FilterConditionChip.tsx, FilterConditionComposer.tsx, FilterSectionCard.tsx, FiltersConfigForm.constants.ts, FiltersConfigForm.tsx, FiltersConfigForm.types.ts 외 1개); 이름은 그대로
 - 이어진 모듈: ui-core:icons, ui:utils, ui:interface, ui:components/common/Form/JSONSchema/JSONSchemaTemplate
 
 ## ui:components/Settings/Services/ServiceConnectionDetails
@@ -272,6 +271,7 @@ Airflow 에서 온 메시지를 배너로 보여주는 AirflowMessageBanner 컴�
 ## ui:components/common/FormBuilderV1/fields
 FormBuilderV1 의 JSON 스키마 폼 필드 컴포넌트. CoreArrayField, CoreBooleanField, CoreEnumMultiSelectField(All 옵션 포함), CoreOneOfField, LayoutGridField 가 있다.
 - 파일 5개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(CoreArrayField.tsx, CoreBooleanField.tsx); 이름은 그대로
 - 이어진 모듈: ui:components/common/FormBuilderV1, ui-core:, ui-core:components/base/input, ui-core:icons
 
 ## ui:components/common/FormBuilderV1/templates
@@ -283,6 +283,7 @@ FormBuilderV1 의 코어 템플릿. 배열, 필드, 오류, 객체 필드를 그
 ## ui:components/common/FormBuilderV1/widgets
 FormBuilderV1 의 core UI 입력 위젯. 체크박스, 날짜(YYYY-MM-DD), 입력, 비밀번호, 라디오, 셀렉트, 텍스트 영역 위젯과 getWidgetLabel, getWidgetHint 를 제공한다.
 - 파일 8개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 8개 바뀜(CoreCheckboxWidget.tsx, CoreDateWidget.tsx, CoreInputWidget.tsx, CorePasswordWidget.tsx, CoreRadioWidget.tsx, CoreSelectWidget.tsx 외 2개); 새 이름: getWidgetAriaProps
 - 이어진 모듈: ui:components/common/FormBuilderV1, ui-core:components/base/input, ui:components/Settings/Services/Ingestion/IngestionWorkflowForm, ui-core:
 
 ## ui:components/common/LogViewerModal
@@ -321,8 +322,8 @@ Connections 앱 모듈. connectionsModule 과 CONNECTIONS_ROUTES 가 /service/<�
 - 이어진 모듈: ui:utils, ui:components/integration/ConnectionServiceDetailsPage, ui:components/AppRouter, ui:components/Settings/Applications/plugins
 
 ## ui:components/integration/ConnectionServiceDetailsPage
-연결(Connections) 서비스 상세 페이지. 서비스의 데이터 자산 탭, 파일·스프레드시트 탭, 팔로우 버튼, 자식 자산 조회와 개수(useServiceAssetCounts), 브레드크럼을 담는다.
-- 파일 10개
+연결(Connections) 서비스 상세 페이지. 데이터 자산, 파일, 스프레드시트 탭과 개수(useServiceAssetCounts), 팔로우 버튼, 공지 배너, 브레드크럼을 구성한다.
+- 파일 11개
 - 이어진 모듈: ui:utils, ui:rest, ui:enums, schema:type
 
 ## ui:components/integration/ConnectionServiceDetailsPage/DataAssetHeaderDetailsRow
@@ -406,9 +407,11 @@ Airflow 연결 상태를 조회해 하위 화면에 전달하는 AirflowStatusPr
 ## ui:pages/ServiceDetailsPage
 서비스 상세 페이지. ServiceDetailsPage 가 탭과 서비스 정보를 구성하고, ServiceMainTabContent 가 서비스 하위 항목(데이터베이스 등) 목록 패널을 보여 준다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(ServiceDetailsPage.tsx, ServiceMainTabContent.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:rest, schema:entity/services, ui:constants
 
 ## ui:pages/ServicesPage
 서비스 종류별 서비스 목록을 보여 주는 ServicesPage. 서비스를 나열하고 새 서비스 추가와 삭제 동작을 연결한다.
 - 파일 1개
-- 이어진 모듈: ui:utils, ui:constants, ui:components/common/TitleBreadcrumb, ui:enums
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ServicesPage.tsx); 이름은 그대로
+- 이어진 모듈: ui:utils, ui:constants, ui:components/AppRouter, ui:components/common/TitleBreadcrumb

@@ -4,5 +4,5 @@
 
 ## ActivityFeedActions.tsx
 - 이 파일을 씀 (2): ui:components/ActivityFeed/ActivityFeedCardNew/ ActivityFeedcardNew.component.tsx, CommentCard.component.tsx
-- 이 파일이 씀 (7): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx; ui:components/ActivityFeed/ActivityFeedProvider/ ActivityFeedProvider.tsx; ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/Modals/ConfirmationModal/ ConfirmationModal.tsx; ui:hooks/ useApplicationStore.ts; ui:utils/ FeedUtilsPure.ts
+- 이 파일이 씀 (8): ui-core:components/base/dropdown/ dropdown.tsx; ui-core:icons/ Edit01.tsx, Trash01.tsx; ui:components/ActivityFeed/ActivityFeedProvider/ ActivityFeedProvider.tsx; ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/Modals/ConfirmationModal/ ConfirmationModal.tsx; ui:hooks/ useApplicationStore.ts; ui:utils/ FeedUtilsPure.ts
 - 쓰는 스키마 (1): schema:entity/feed/ conversation.json

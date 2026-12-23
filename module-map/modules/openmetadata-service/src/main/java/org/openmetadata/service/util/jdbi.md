@@ -19,7 +19,7 @@ JDBI 설정과 DB 접근 보조. JdbiUtils 초기화, BindFQN, BindJson, BindUUI
 - 이 파일이 씀 (1): service:util/ FullyQualifiedName.java
 
 ## BindJson.java
-- 이 파일을 씀 (19): service:jdbi3/ AccessControlDAOs.java, ActivityAuditDAOs.java, AiGovernanceDAOs.java, ClassificationTagDAOs.java, CollectionDAO.java, CoreRelationshipDAOs.java, EntityDAO.java, EntityTimeSeriesDAO.java, EventSubscriptionDAOs.java, FeedDAOs.java, IndexMappingVersionDAO.java, KnowledgeAssetDAOs.java, MigrationDAO.java, OAuthDAOs.java, SearchReindexDAOs.java, SystemTokenDAOs.java, TimeSeriesDAOs.java, WorkflowDocStoreDAOs.java; service:jobs/ JobDAO.java
+- 이 파일을 씀 (21): service:jdbi3/ AccessControlDAOs.java, ActivityAuditDAOs.java, AiGovernanceDAOs.java, ClassificationTagDAOs.java, CollectionDAO.java, CoreRelationshipDAOs.java, EntityDAO.java, EntityTimeSeriesDAO.java, EventSubscriptionDAOs.java, FeedDAOs.java, IndexMappingVersionDAO.java, KnowledgeAssetDAOs.java, MigrationDAO.java, OAuthDAOs.java, OntologyConceptBindingDAO.java, OntologyReleaseDAO.java, SearchReindexDAOs.java, SystemTokenDAOs.java, TimeSeriesDAOs.java, WorkflowDocStoreDAOs.java; service:jobs/ JobDAO.java
 - 이 파일이 씀 (1): service:util/ JsonStorageUtils.java
 
 ## BindJsonContains.java
@@ -31,7 +31,7 @@ JDBI 설정과 DB 접근 보조. JdbiUtils 초기화, BindFQN, BindJson, BindUUI
 - 이 파일이 씀 (1): service:util/ FullyQualifiedName.java
 
 ## BindUUID.java
-- 이 파일을 씀 (9): service:jdbi3/ AccessControlDAOs.java, CoreRelationshipDAOs.java, DeletionLockDAO.java, EntityDAO.java, EntityDataDAOs.java, GovernanceDAOs.java, RdfInfraDAOs.java, SystemTokenDAOs.java, WorkflowDocStoreDAOs.java
+- 이 파일을 씀 (13): service:jdbi3/ AccessControlDAOs.java, CoreRelationshipDAOs.java, DeletionLockDAO.java, EntityDAO.java, EntityDataDAOs.java, GovernanceDAOs.java, OntologyConceptBindingDAO.java, OntologyReferenceDAO.java, OntologyReleaseDAO.java, OntologyStateDAO.java, RdfInfraDAOs.java, SystemTokenDAOs.java, WorkflowDocStoreDAOs.java
 
 ## DatabaseAuthenticationProvider.java
 - 이 파일을 씀 (3): service:util/jdbi/ AwsRdsDatabaseAuthenticationProvider.java, AzureDatabaseAuthenticationProvider.java, DatabaseAuthenticationProviderFactory.java

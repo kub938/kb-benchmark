@@ -19,7 +19,7 @@
 - API (1): ui:rest/ ingestionPipelineAPI.ts
 
 ## IngestionPipelineSecrets.java
-- 이 파일을 씀 (2): service:resources/services/ingestionpipelines/ IngestionPipelineResource.java; service:resources/services/ingestionpipelines/run/ EntityPipelineRunner.java
+- 이 파일을 씀 (3): service:governance/workflows/elements/nodes/automatedTask/createAndRunIngestionPipeline/ CreateIngestionPipelineImpl.java; service:resources/services/ingestionpipelines/ IngestionPipelineResource.java; service:resources/services/ingestionpipelines/run/ EntityPipelineRunner.java
 - 이 파일이 씀 (10): service:/ Entity.java, OpenMetadataApplicationConfig.java; service:secrets/ SecretsManager.java, SecretsManagerFactory.java; service:secrets/masker/ EntityMaskerFactory.java; service:security/ AuthorizationException.java, Authorizer.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java; service:util/ OpenMetadataConnectionBuilder.java
 - 쓰는 스키마 (3): schema:entity/policies/accessControl/ resourceDescriptor.json; schema:entity/services/connections/metadata/ openMetadataConnection.json; schema:entity/services/ingestionPipelines/ ingestionPipeline.json
 

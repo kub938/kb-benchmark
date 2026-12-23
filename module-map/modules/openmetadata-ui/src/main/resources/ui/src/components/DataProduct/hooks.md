@@ -9,5 +9,5 @@
 
 ## useDataProductListingData.tsx
 - 이 파일을 씀 (1): ui:components/DataProduct/ DataProductListPage.tsx
-- 이 파일이 씀 (11): ui-core:components/base/avatar/ avatar.tsx; ui-core:components/foundations/ typography.tsx; ui:components/common/atoms/compositions/ useListingData.tsx; ui:components/common/atoms/shared/ types.ts; ui:constants/ constants.ts; ui:enums/ search.enum.ts; ui:hooks/ useMarketplaceStore.ts; ui:utils/ EntityNameUtils.ts, IconUtils.tsx, TagsPureUtils.ts; ui:utils/DataProduct/ DataProductClassBase.ts
+- 이 파일이 씀 (12): ui-core:components/base/avatar/ avatar.tsx; ui-core:components/foundations/ typography.tsx; ui:components/common/atoms/compositions/ useListingData.tsx; ui:components/common/atoms/shared/ types.ts; ui:constants/ constants.ts; ui:enums/ search.enum.ts; ui:hooks/ useMarketplaceStore.ts; ui:interface/ search.interface.ts; ui:utils/ EntityNameUtils.ts, IconUtils.tsx, TagsPureUtils.ts; ui:utils/DataProduct/ DataProductClassBase.ts
 - 쓰는 스키마 (1): schema:entity/domains/ dataProduct.json

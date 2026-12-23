@@ -18,5 +18,6 @@
 - 쓰는 스키마 (2): schema:entity/applications/ app.json; schema:governance/workflows/elements/triggers/ periodicBatchEntityTrigger.json
 
 ## WorkflowTriggerFilters.java
+- 설명: 트리거와 ApprovalGate 가 공유하는 필드·엔티티 필터 의미. fieldTriggers 는 include/exclude 필드를, matchesExclusionFilter 는 엔티티 또는 미리 만든 Map 에 대해 RuleEngine.apply 를 부른다. ApprovalGate 가 호출한다.
 - 이 파일을 씀 (3): service:governance/approval/ ApprovalGate.java, GovernanceApprovalRegistry.java; service:governance/workflows/elements/triggers/impl/ FilterEntityImpl.java
 - 이 파일이 씀 (5): service:/ Entity.java; service:governance/workflows/ WorkflowTriggerFieldsRegistry.java; service:rules/ RuleEngine.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java

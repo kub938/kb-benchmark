@@ -5,8 +5,8 @@ UI 전반에서 쓰는 공용 유틸 함수 모음 영역.
 경로 앞의 service:, ui:, ui-core:, schema: 는 줄인 표시다. 고를 때 이대로 적으면 된다.
 
 ## ui:utils
-UI 공용 유틸리티 모음. 엔티티, 검색, 리니지, 인증, 알림, 용어집, 데이터 인사이트, 인제스션, 날짜 등의 변환과 ClassBase 확장 클래스를 담는다.
-- 이 영역의 파일 330개 (폴더 전체 332개): APIServiceUtils.ts, APIUtils.ts, AdvancedSearchClassBase.ts, AdvancedSearchPureUtils.ts, AdvancedSearchUtils.tsx, AgentsProgressPureUtils.ts, AgentsStatusWidgetPureUtils.ts, AgentsStatusWidgetUtils.tsx, AlertsClassBase.interface.ts, AlertsClassBase.ts, AnnouncementsUtils.ts, ApplicationRoutesClassBase.ts, ApplicationUtils.tsx, AsyncUtils.ts, AuditLogUtils.ts, BlockEditorExtensionsClassBase.ts, BlockEditorPureUtils.ts, BlockEditorUtils.ts, BotsUtils.tsx, BrowserNotificationUtils.ts, CanvasButtonUtils.ts, CanvasUtils.ts, ChartDetailsClassBase.ts, ChartDetailsUtils.tsx, ChartUtils.tsx, ClassificationPureUtils.ts, ClassificationUtils.tsx, CodeMirror.utils.ts, ColorUtils.ts, ColumnUpdateUtils.interface.ts, ColumnUpdateUtils.ts, ConnectionsRouterClassBase.ts, ContainerDetailPureUtils.ts, ContainerDetailUtils.tsx, ContainerDetailsClassBase.ts, ContextCenterClassBase.ts, ContextCenterPureUtils.ts, ContextCenterQueryKeys.ts, CoreObjectFieldTemplateUtils.ts, CoverImageUploadUtils.tsx, CredentialFileField.utils.ts, CronExpressionUtils.ts, CronUtils.ts, CuratedAssetsPureUtils.ts, CuratedAssetsUtils.tsx, CustomProperty.utils.ts, CustomizableLandingPagePureUtils.ts, CustomizableLandingPageUtils.tsx, CustomizeColumnUtils.tsx, CustomizeMyDataPageClassBase.ts, CustomizeMyDataPageImageUtils.ts, CustomizeMyDataPageWidgetUtils.tsx, DashboardDataModelClassBase.ts, DashboardDataModelUtils.tsx, DashboardDetailsClassBase.ts, DashboardDetailsUtils.tsx, DashboardServiceUtils.ts, DataAssetServiceUtils.tsx, DataAssetSummaryPanelPureUtils.ts, DataAssetSummaryPanelUtils.tsx, DataAssetsHeader.utils.tsx, DataAssetsVersionHeaderUtils.tsx, DataInsightChartUtils.tsx, DataInsightPureUtils.ts, DataInsightUtils.tsx, DataModelsUtils.ts, DataProductPureUtils.ts, DataProductUtils.tsx, DataQualityDimensionUtils.ts, DatabaseSchemaClassBase.ts, DatabaseSchemaDetailsUtils.tsx, DatabaseSchemaDropdownOptions.tsx, DatabaseSchemaTabsUtils.tsx, DatabaseServicePureUtils.ts, DatabaseServiceUtils.tsx, DatasetDetailsUtils.ts, DatePickerMenuUtils.tsx, DirectoryClassBase.ts, DirectoryDetailsUtils.tsx, DocumentationLinksClassBase.ts, DomainFilterUtils.ts, DomainRestrictionUtils.ts, DomainSyncUtils.ts, DomainUtils.tsx, DriveServiceUtils.ts, EdgeMidpointUtils.ts, EdgeStyleUtils.ts, EmailConfigUtils.ts, EntityBreadcrumbIconUtils.tsx, EntityBreadcrumbPureUtils.ts, EntityByFqnUtils.ts, EntityColumnUtils.tsx, EntityDataBreadcrumbUtils.ts, EntityDetailComponentUtils.tsx, EntityDiffPureUtils.ts, EntityDiffUtils.tsx, EntityDisplayPureUtils.tsx, EntityDisplayUtils.tsx, EntityGovernanceBreadcrumbUtils.ts, EntityIconUtils.tsx, EntityLineageEdgeUtils.ts, EntityLineageLayoutUtils.ts, EntityLineageNodeUtils.ts, EntityLineagePureUtils.ts, EntityLink.ts, EntityLinkUtils.ts, EntityNameUtils.ts, EntityPatchUtils.ts, EntityPermissionUtils.ts, EntityPureUtils.ts, EntityReferenceUtils.ts, EntityRightPanelClassBase.ts, EntitySearchUtils.tsx, EntityServiceBreadcrumbUtils.ts, EntityServiceIconUtils.tsx, EntitySortUtils.ts, EntityStatusUtils.ts, EntitySummaryPanelPureUtils.ts, EntitySummaryPanelPureUtilsV1.ts, EntitySummaryPanelUtils.tsx, EntitySummaryPanelUtilsV1.interface.ts, EntitySummaryPanelUtilsV1.tsx, EntityUpdateUtils.ts, EntityUtilClassBase.ts, EntityUtils.interface.ts, EntityValidationUtils.ts, EntityVersionClassBase.ts, EntityVersionUtils.interface.ts, EntityVersionUtils.tsx, EntityVersionUtilsPure.ts, EntityVoteUtils.ts, EnvironmentUtils.ts, ExplorePureUtils.ts, ExploreUtils.tsx, ExportUtilClassBase.ts, ExtensionPointRegistry.ts, ExtensionPointTypes.ts, FeedElementUtils.tsx, FeedUtils.tsx, FeedUtilsPure.ts, FileClassBase.ts, FileDetailsUtils.tsx, FilterQueryUtils.ts, FormDrawerUtils.ts, Fqn.ts, FqnUtils.ts, GlobalSettingsClassBase.ts, GlobalSettingsUtils.tsx, GlossaryPureUtils.ts, GlossaryUtils.tsx, HistoryUtils.ts, IconUtils.tsx, IngestionConfigUtils.ts, IngestionListTableUtils.tsx, IngestionLogsUtils.ts, IngestionUtils.tsx, IngestionWorkflowUtils.ts, IntakeFormExtensionUtils.ts, IntakeFormUtils.ts, InteractiveTargetUtils.ts, JSONLogicSearchClassBase.ts, JSONSchemaFormUtils.ts, KeyboardUtil.ts, KnowledgeComponentUtils.tsx, KnowledgePagePureUtils.ts, KnowledgePageUtils.tsx, LandingPageWidgetIconUtils.interface.ts, LandingPageWidgetIconUtils.tsx, LayoutUtils.ts, LazyTagComponents.tsx, LeftSidebarClassBase.ts, LeftSidebarUtils.ts, LocationUtils.ts, MessagingServiceUtils.ts, MetadataServiceUtils.ts, MlModelDetailsUtils.tsx, MlModelVersionUtils.ts, MlmodelServiceUtils.ts, NavbarUtilClassBase.ts, NavbarUtils.tsx, NavigatorUtils.ts, NodeIconUtils.tsx, NodeUtils.ts, NumberUtils.ts, ObjectUtils.ts, ObservabilityRouterClassBase.ts, ObservabilityUtils.tsx, OidcTokenStorage.ts, OktaCustomStorage.ts, OntologyExplorerClassBase.interface.ts, OntologyExplorerClassBase.ts, OntologyImportUtils.ts, PaginationUtils.ts, PermissionDerivation.ts, PermissionsUtils.ts, PersonaAIContextUtils.ts, PersonaClassBase.ts, PersonaSessionUtils.ts, PipelineClassBase.ts, PipelineDetailsUtils.tsx, PipelineServiceUtils.ts, PipelineStatusUtils.ts, PipelineVersionUtils.ts, PlaywrightUtils.ts, ProfileSampleConfigUtils.ts, ProfilerMetricsClassBase.ts, ProfilerUtils.ts, QueryBuilderOMConfig.tsx, QueryBuilderPureUtils.ts, QueryClassBase.ts, RecentActivityUtils.ts, RecordUtils.ts, RichTextStringUtils.ts, RouterPaths.ts, RouterUtils.ts, RuleEnforcementUtils.ts, SSOURLUtils.ts, SSOUtilClassBase.ts, SSOUtils.ts, SchemaEditor.utils.ts, SchemaVersionUtils.ts, ScrollUtils.ts, SearchClassBase.ts, SearchIndexDetailsClassBase.ts, SearchIndexUtils.tsx, SearchIndexVersionUtils.ts, SearchPureUtils.ts, SearchServiceUtils.ts, SearchSettingsClassBase.ts, SearchSettingsUtils.ts, SearchUtils.tsx, SecurityServiceUtils.ts, ServiceConnectionDetailsUtils.tsx, ServiceConnectionUtils.ts, ServiceIconUtils.ts, ServiceInsightsTabPureUtils.ts, ServiceInsightsTabUtils.tsx, ServiceInsightsWidgets.tsx, ServiceMainTabContentUtils.tsx, ServicePureUtils.ts, ServiceUtilClassBase.ts, ServiceUtils.tsx, SettingsNavigationPageUtils.tsx, Skeleton.utils.ts, SpreadsheetClassBase.ts, SpreadsheetDetailsUtils.tsx, SseStreamUtils.ts, SsoTestLoginPopup.ts, StorageServiceUtils.ts, StoredProcedureClassBase.ts, StoredProceduresUtils.tsx, StringUtils.ts, SwMessenger.ts, SwTokenStorage.ts, SwTokenStorageUtils.ts, TableClassBase.ts, TableColumn.util.tsx, TableDropdownOptions.tsx, TableProfilerUtils.interface.ts, TableProfilerUtils.ts, TablePureUtils.ts, TableTabsUtils.tsx, TableUtils.interface.ts, TableUtils.tsx, TagClassBase.ts, TagsPureUtils.ts, TagsUtils.tsx, TaskActionUtils.ts, TaskAssigneeUtils.ts, TaskCommentUtils.ts, TaskEntityFetchUtils.ts, TaskFieldUtils.ts, TaskFormDesignerUtils.ts, TaskFormSchemaRegistry.ts, TaskFormSchemaUtils.ts, TaskNavigationUtils.ts, TaskPayloadUtils.ts, TaskUtils.ts, TeamUtils.ts, TestCaseUtils.tsx, TestConnectionModalUtils.tsx, TestConnectionUtils.ts, TestDefinitionUtils.ts, TestSuiteUtils.ts, ThemeUtils.ts, ToastUtils.ts, TooltipUtils.tsx, TopicClassBase.ts, TopicDetailsUtils.tsx, TourUtils.tsx, TreeSelect.utils.ts, UploadAttachmentUtils.ts, UserClassBase.ts, UserDataUtils.ts, Users.util.tsx, UsersPureUtils.ts, ViewportUtils.ts, WebAnalyticsSessionUtils.ts, WebAnalyticsUtils.ts, WhatsNewModal.util.ts, WorkflowBuilderUtils.ts, WorkflowClassBase.ts, WorkflowConfigUtils.ts, WorkflowEdgeTheme.ts, WorkflowLayout.ts, WorkflowNodeConfigUtils.ts, WorkflowRouterUtils.ts, WorkflowSerializationUtils.ts, WorkflowSerializer.ts, WorkflowValidationUtils.ts, WorksheetClassBase.ts, WorksheetDetailsUtils.tsx, appModeSession.ts, curatedRule.ts, dataQualityFilters.ts, elasticsearchQueryBuilder.ts, executionUtils.tsx, extensionPoints.ts, formPureUtils.ts, formUtils.tsx, isPlaywrightBuild.ts, loadConnectionSchema.ts, logsPolling.ts, myTaskBuckets.ts, ownerRenderUtils.tsx, ownerUtils.ts, permissionPolicy.ts, queryCacheUtils.ts, sanitize.utils.ts, useRequiredParams.ts
+UI 유틸리티 함수 모음. 고급 검색, 엔티티 표시와 FQN, 리니지, 블록 에디터, 인증 공급자, 알림, 에이전트 진행률, 글로서리, 데이터 인사이트 등 기능별 헬퍼가 있다.
+- 이 영역의 파일 334개 (폴더 전체 336개): APIServiceUtils.ts, APIUtils.ts, AdvancedSearchClassBase.ts, AdvancedSearchPureUtils.ts, AdvancedSearchUtils.tsx, AgentsProgressPureUtils.ts, AgentsStatusWidgetPureUtils.ts, AgentsStatusWidgetUtils.tsx, AlertsClassBase.interface.ts, AlertsClassBase.ts, AnnouncementsUtils.ts, ApplicationRoutesClassBase.ts, ApplicationUtils.tsx, AsyncUtils.ts, AuditLogUtils.ts, BlockEditorExtensionsClassBase.ts, BlockEditorPureUtils.ts, BlockEditorUtils.ts, BotsUtils.tsx, BrowserNotificationUtils.ts, CanvasButtonUtils.ts, CanvasUtils.ts, ChartDetailsClassBase.ts, ChartDetailsUtils.tsx, ChartUtils.tsx, ClassificationPureUtils.ts, ClassificationUtils.tsx, CodeMirror.utils.ts, ColorUtils.ts, ColumnUpdateUtils.interface.ts, ColumnUpdateUtils.ts, CommentComposerUtils.ts, ConnectionsRouterClassBase.ts, ContainerDetailPureUtils.ts, ContainerDetailUtils.tsx, ContainerDetailsClassBase.ts, ContextCenterClassBase.ts, ContextCenterPureUtils.ts, ContextCenterQueryKeys.ts, CoreObjectFieldTemplateUtils.ts, CoverImageUploadUtils.tsx, CredentialFileField.utils.ts, CronExpressionUtils.ts, CronUtils.ts, CuratedAssetsPureUtils.ts, CuratedAssetsUtils.tsx, CursorPaging.utils.ts, CustomProperty.utils.ts, CustomizableLandingPagePureUtils.ts, CustomizableLandingPageUtils.tsx, CustomizeColumnUtils.tsx, CustomizeMyDataPageClassBase.ts, CustomizeMyDataPageImageUtils.ts, CustomizeMyDataPageWidgetUtils.tsx, DashboardDataModelClassBase.ts, DashboardDataModelUtils.tsx, DashboardDetailsClassBase.ts, DashboardDetailsUtils.tsx, DashboardServiceUtils.ts, DataAssetServiceUtils.tsx, DataAssetSummaryPanelPureUtils.ts, DataAssetSummaryPanelUtils.tsx, DataAssetsHeader.utils.tsx, DataAssetsVersionHeaderUtils.tsx, DataInsightChartUtils.tsx, DataInsightPureUtils.ts, DataInsightUtils.tsx, DataModelsUtils.ts, DataProductPureUtils.ts, DataProductUtils.tsx, DataQualityDimensionUtils.ts, DatabaseSchemaClassBase.ts, DatabaseSchemaDetailsUtils.tsx, DatabaseSchemaDropdownOptions.tsx, DatabaseSchemaTabsUtils.tsx, DatabaseServicePureUtils.ts, DatabaseServiceUtils.tsx, DatasetDetailsUtils.ts, DatePickerMenuUtils.tsx, DirectoryClassBase.ts, DirectoryDetailsUtils.tsx, DocumentationLinksClassBase.ts, DomainFilterUtils.ts, DomainRestrictionUtils.ts, DomainSyncUtils.ts, DomainUtils.tsx, DriveServiceUtils.ts, EdgeMidpointUtils.ts, EdgeStyleUtils.ts, EmailConfigUtils.ts, EntityBreadcrumbIconUtils.tsx, EntityBreadcrumbPureUtils.ts, EntityByFqnUtils.ts, EntityColumnUtils.tsx, EntityDataBreadcrumbUtils.ts, EntityDetailComponentUtils.tsx, EntityDiffPureUtils.ts, EntityDiffUtils.tsx, EntityDisplayPureUtils.tsx, EntityDisplayUtils.tsx, EntityGovernanceBreadcrumbUtils.ts, EntityIconUtils.tsx, EntityLineageEdgeUtils.ts, EntityLineageLayoutUtils.ts, EntityLineageNodeUtils.ts, EntityLineagePureUtils.ts, EntityLink.ts, EntityLinkUtils.ts, EntityNameUtils.ts, EntityPatchUtils.ts, EntityPermissionUtils.ts, EntityPureUtils.ts, EntityReferenceUtils.ts, EntityRightPanelClassBase.ts, EntitySearchUtils.tsx, EntityServiceBreadcrumbUtils.ts, EntityServiceIconUtils.tsx, EntitySortUtils.ts, EntityStatusUtils.ts, EntitySummaryPanelPureUtils.ts, EntitySummaryPanelPureUtilsV1.ts, EntitySummaryPanelUtils.tsx, EntitySummaryPanelUtilsV1.interface.ts, EntitySummaryPanelUtilsV1.tsx, EntityUpdateUtils.ts, EntityUtilClassBase.ts, EntityUtils.interface.ts, EntityValidationUtils.ts, EntityVersionClassBase.ts, EntityVersionUtils.interface.ts, EntityVersionUtils.tsx, EntityVersionUtilsPure.ts, EntityVoteUtils.ts, EnvironmentUtils.ts, ExplorePureUtils.ts, ExploreUtils.tsx, ExportUtilClassBase.ts, ExtensionPointRegistry.ts, ExtensionPointTypes.ts, FeedElementUtils.tsx, FeedUtils.tsx, FeedUtilsPure.ts, FileClassBase.ts, FileDetailsUtils.tsx, FilterQueryUtils.ts, FormDrawerUtils.ts, Fqn.ts, FqnUtils.ts, GlobalSettingsClassBase.ts, GlobalSettingsUtils.tsx, GlossaryPureUtils.ts, GlossaryUtils.tsx, HistoryUtils.ts, IconUtils.tsx, IngestionConfigUtils.ts, IngestionListTableUtils.tsx, IngestionLogsUtils.ts, IngestionUtils.tsx, IngestionWorkflowUtils.ts, IntakeFormExtensionUtils.ts, IntakeFormUtils.ts, InteractiveTargetUtils.ts, JSONLogicSearchClassBase.ts, JSONSchemaFormUtils.ts, KeyboardUtil.ts, KnowledgeComponentUtils.tsx, KnowledgePagePureUtils.ts, KnowledgePageUtils.tsx, LandingPageWidgetIconUtils.interface.ts, LandingPageWidgetIconUtils.tsx, LayoutUtils.ts, LazyTagComponents.tsx, LeftSidebarClassBase.ts, LeftSidebarUtils.ts, LocationUtils.ts, MessagingServiceUtils.ts, MetadataServiceUtils.ts, MlModelDetailsUtils.tsx, MlModelVersionUtils.ts, MlmodelServiceUtils.ts, NavbarUtilClassBase.ts, NavbarUtils.tsx, NavigatorUtils.ts, NodeIconUtils.tsx, NodeUtils.ts, NumberUtils.ts, ObjectUtils.ts, ObservabilityRouterClassBase.ts, ObservabilityUtils.tsx, OidcTokenStorage.ts, OktaCustomStorage.ts, OntologyExplorerClassBase.interface.ts, OntologyExplorerClassBase.ts, OntologyImportUtils.ts, PaginationUtils.ts, PermissionDerivation.ts, PermissionsUtils.ts, PersonaAIContextUtils.ts, PersonaClassBase.ts, PersonaSessionUtils.ts, PipelineClassBase.ts, PipelineDetailsUtils.tsx, PipelineServiceUtils.ts, PipelineStatusUtils.ts, PipelineVersionUtils.ts, PlaywrightUtils.ts, ProductTourClassBase.ts, ProfileSampleConfigUtils.ts, ProfilerMetricsClassBase.ts, ProfilerUtils.ts, QueryBuilderOMConfig.tsx, QueryBuilderPureUtils.ts, QueryClassBase.ts, RecentActivityUtils.ts, RecordUtils.ts, RichTextStringUtils.ts, RouterPaths.ts, RouterUtils.ts, RuleEnforcementUtils.ts, SSOURLUtils.ts, SSOUtilClassBase.ts, SSOUtils.ts, SchemaEditor.utils.ts, SchemaVersionUtils.ts, ScrollUtils.ts, SearchClassBase.ts, SearchIndexDetailsClassBase.ts, SearchIndexUtils.tsx, SearchIndexVersionUtils.ts, SearchPureUtils.ts, SearchServiceUtils.ts, SearchSettingsClassBase.ts, SearchSettingsUtils.ts, SearchUtils.tsx, SecurityServiceUtils.ts, ServiceConnectionDetailsUtils.tsx, ServiceConnectionUtils.ts, ServiceIconUtils.ts, ServiceInsightsTabPureUtils.ts, ServiceInsightsTabUtils.tsx, ServiceInsightsWidgets.tsx, ServiceMainTabContentUtils.tsx, ServicePureUtils.ts, ServiceUtilClassBase.ts, ServiceUtils.tsx, SettingsHashUtils.ts, SettingsModalLinkUtils.ts, SettingsNavigationPageUtils.tsx, Skeleton.utils.ts, SpreadsheetClassBase.ts, SpreadsheetDetailsUtils.tsx, SseStreamUtils.ts, SsoTestLoginPopup.ts, StorageServiceUtils.ts, StoredProcedureClassBase.ts, StoredProceduresUtils.tsx, StringUtils.ts, SwMessenger.ts, SwTokenStorage.ts, SwTokenStorageUtils.ts, TableClassBase.ts, TableColumn.util.tsx, TableDropdownOptions.tsx, TableProfilerUtils.interface.ts, TableProfilerUtils.ts, TablePureUtils.ts, TableTabsUtils.tsx, TableUtils.interface.ts, TableUtils.tsx, TagClassBase.ts, TagsPureUtils.ts, TagsUtils.tsx, TaskActionUtils.ts, TaskAssigneeUtils.ts, TaskCommentUtils.ts, TaskEntityFetchUtils.ts, TaskFieldUtils.ts, TaskFormDesignerUtils.ts, TaskFormSchemaRegistry.ts, TaskFormSchemaUtils.ts, TaskNavigationUtils.ts, TaskPayloadUtils.ts, TaskUtils.ts, TeamUtils.ts, TestCaseUtils.tsx, TestConnectionModalUtils.tsx, TestConnectionUtils.ts, TestDefinitionUtils.ts, TestSuiteUtils.ts, ThemeUtils.ts, ToastUtils.ts, TooltipUtils.tsx, TopicClassBase.ts, TopicDetailsUtils.tsx, TreeSelect.utils.ts, UploadAttachmentUtils.ts, UserClassBase.ts, UserDataUtils.ts, Users.util.tsx, UsersPureUtils.ts, ViewportUtils.ts, WebAnalyticsSessionUtils.ts, WebAnalyticsUtils.ts, WhatsNewModal.util.ts, WorkflowBuilderUtils.ts, WorkflowClassBase.ts, WorkflowConfigUtils.ts, WorkflowEdgeTheme.ts, WorkflowLayout.ts, WorkflowNodeConfigUtils.ts, WorkflowRouterUtils.ts, WorkflowSerializationUtils.ts, WorkflowSerializer.ts, WorkflowValidationUtils.ts, WorksheetClassBase.ts, WorksheetDetailsUtils.tsx, appModeSession.ts, curatedRule.ts, dataQualityFilters.ts, elasticsearchQueryBuilder.ts, executionUtils.tsx, extensionPoints.ts, formPureUtils.ts, formUtils.tsx, isPlaywrightBuild.ts, loadConnectionSchema.ts, logsPolling.ts, myTaskBuckets.ts, ownerRenderUtils.tsx, ownerUtils.ts, permissionPolicy.ts, queryCacheUtils.ts, sanitize.utils.ts, useRequiredParams.ts
 - 이어진 모듈: ui:enums, schema:entity/data, ui:constants, ui:rest
 
 ## ui:utils/APICollection
@@ -22,29 +22,30 @@ API 엔드포인트 상세 페이지의 탭과 위젯을 구성한다. getApiEnd
 ## ui:utils/Alerts
 알림(Alert) 폼 유틸리티. AlertSelectionUtil 이 소스별 선택 지원을 계산하고 AlertSourceSearch 가 이름 검색을 하며 AlertsUtil, ClassicAlertForm.utils 가 옵션과 폼 값을 만든다.
 - 파일 5개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 5개 바뀜(AlertSelectionUtil.ts, AlertSourceSearch.ts, AlertsUtil.tsx, AlertsUtilPure.ts, ClassicAlertForm.utils.ts); 새 이름: shouldShowRuleSection, getAlertSourceChanges, formatEventCount; 없어진 이름: SourceOfTheCatalog, getSourceOptionsFromResourceList, getAlertSourceChanges
 - 이어진 모듈: ui:utils, ui:components/observability/Alerts, ui:constants, schema:events/api
 
 ## ui:utils/Assets
 자산(Asset) 목록과 검색에 쓰는 유틸. getAPIfromSource 로 엔티티 유형별 API 를 고르고, getEntityFqnQueryFilter 로 FQN 기반 검색 필터를 만들며 아이콘을 렌더링한다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AssetsUtils.tsx); 이름은 그대로
-- 이어진 모듈: ui:rest, schema:entity/data, ui:utils, ui:components/discovery/personal-space/Profile/panels/CustomPropertiesPanel
+- 이어진 모듈: ui:rest, schema:entity/data, ui:utils, ui:components/discovery/personal-space/Profile/tabs/custom-properties
 
 ## ui:utils/Auth/AuthCoordinator
 인증 토큰 갱신을 조율하는 AuthCoordinator. CrossTabLock 으로 탭 간 잠금을, RefreshQueue, ProactiveTimer, ReauthGuard 로 갱신과 재인증을, VisibilityWatcher 로 탭 가시성을 다룬다.
 - 파일 10개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AuthCoordinator.ts); 이름은 그대로
 - 이어진 모듈: ui:components/Auth/AppAuthenticators, ui:components/Auth/AuthProviders, ui:utils, ui:hooks
 
 ## ui:utils/BrandData
 브랜드 정보(로고, 제품명 등)를 제공하는 BrandClassBase 클래스. 화면에 표시할 브랜드 설정을 확장할 수 있게 둔 기본 클래스다.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(BrandClassBase.ts); 이름은 그대로
-- 이어진 모듈: ui:components/Modals/TourEndModal, ui:components/Modals/WhatsNewModal/WhatsNewAlert, ui:components/MyData/WelcomeScreen, ui:components/NavBar
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(BrandClassBase.ts); 새 이름: WelcomeTheme
+- 이어진 모듈: ui:components/MyData/WelcomeScreen, ui:components/Modals/WhatsNewModal/WhatsNewAlert, ui:components/NavBar, ui:components/common/BrandImage
 
 ## ui:utils/CSV
-CSV 가져오기·내보내기와 일괄 편집 화면용 유틸. CSV.utils 의 셀 편집기와 가져오기 결과 분류, CSVPureUtils 의 CSV 문자열 변환, 메트릭 일괄 편집 grid(fetchMetricBulkEditGrid)를 담는다.
-- 파일 5개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(CSV.utils.tsx, CSVPureUtils.ts, CSVUtilsClassBase.tsx, EntityBulkEditConfigClassBase.ts); 새 이름: EnumColumnOption
+CSV 가져오기와 일괄 편집 유틸리티. 가져오기 결과 행 분류, 그리드 행 병합(mergeGridRows), 메트릭 일괄 편집 목록(fetchMetricBulkEditGrid), 컬럼 편집기 설정을 다룬다.
+- 파일 6개
 - 이어진 모듈: ui-core:icons, ui:rest, ui:utils, ui:enums
 
 ## ui:utils/CommonWidget
@@ -79,6 +80,7 @@ CSV 가져오기·내보내기와 일괄 편집 화면용 유틸. CSV.utils 의 
 ## ui:utils/CustomizePage
 커스터마이즈 페이지 유틸리티. 엔티티 탭과 위젯 기본 레이아웃(CustomizePageDispatchUtils), 그리드 드래그, 페르소나 문서 변환(PersonaPage.utils)을 다룬다.
 - 파일 6개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(CustomizePageDispatchUtils.ts, CustomizePagePureUtils.ts, GridLayoutDragUtils.ts); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:enums, schema:system/ui, ui:constants
 
 ## ui:utils/DataContract
@@ -90,6 +92,7 @@ CSV 가져오기·내보내기와 일괄 편집 화면용 유틸. CSV.utils 의 
 ## ui:utils/DataMarketplace
 데이터 마켓플레이스 페이지 설정. DataMarketplaceClassBase 와 getDataMarketplaceWidgetsFromKey 로 키에 맞는 위젯을 반환한다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DataMarketplaceClassBase.ts); 이름은 그대로
 - 이어진 모듈: ui:enums, schema:entity/domains, ui:components/DataMarketplace/MarketplaceDataProductsWidget, ui:components/DataMarketplace/MarketplaceDomainsWidget
 
 ## ui:utils/DataProduct
@@ -101,6 +104,7 @@ CSV 가져오기·내보내기와 일괄 편집 화면용 유틸. CSV.utils 의 
 ## ui:utils/DataQuality
 데이터 품질 유틸리티. 테스트 케이스 필터와 패치 생성(DataQualityPureUtils), 인시던트 재오픈, 테스트 요약 차트 데이터, 툴팁, 폼 필드 문서 파싱을 제공한다.
 - 파일 8개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(FormFieldDocs.ts, TestSummaryGraphUtils.ts); 이름은 그대로
 - 이어진 모듈: ui:utils, schema:tests, ui:rest, ui:components/Database/Profiler/TestSummary
 
 ## ui:utils/Database
@@ -113,7 +117,7 @@ CSV 가져오기·내보내기와 일괄 편집 화면용 유틸. CSV.utils 의 
 엔티티 삭제 위젯 유틸. hardDeleteEntity 가 엔티티를 영구 삭제하고 성공·실패 토스트를 띄우며 DeleteWidgetClassBase 로 삭제 옵션을 확장한다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DeleteWidgetClassBase.ts); 이름은 그대로
-- 이어진 모듈: ui:components/discovery/personal-space/Profile/tabs/access-control, ui:components/discovery/personal-space/Profile/tabs/notification, ui:enums, ui:utils
+- 이어진 모듈: ui:components/common/DeleteWidget, ui:enums, ui:utils, ui:utils/i18next
 
 ## ui:utils/Domain
 도메인 상세 페이지 설정. DomainClassBase 의 탭 구성, getDomainDryRunImpacts 로 도메인 변경 시 영향 미리보기, LazyDataQualityDashboard 지연 로딩을 제공한다.
@@ -140,7 +144,7 @@ CSV 가져오기·내보내기와 일괄 편집 화면용 유틸. CSV.utils 의 
 ## ui:utils/Export
 화면 내보내기 유틸리티. downloadFile 로 파일을 받고 exportPNGImageFromElement 로 요소를 PNG 로 저장하며 내보낼 스타일을 고른다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ExportUtils.ts); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ExportUtils.ts); 새 이름: downloadCsv
 - 이어진 모듈: ui:components/Entity/EntityExportModalProvider, ui:components/OntologyExplorer, ui:utils, ui:components/DataProducts/DataProductsDetailsPage
 
 ## ui:utils/GenericWidget
@@ -152,7 +156,13 @@ CSV 가져오기·내보내기와 일괄 편집 화면용 유틸. CSV.utils 의 
 ## ui:utils/Glossary
 용어집 상세 페이지 탭 구성 유틸리티. GlossaryTermClassBase 와 getGlossaryTermDetailPageTabs 가 용어집 용어 상세 탭을 만든다.
 - 파일 2개
-- 이어진 모듈: ui:components/common/TabsLabel, ui:components/Glossary/GlossaryTerms/tabs, schema:entity/data, schema:system/ui
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(GlossaryTermUtils.tsx); 이름은 그대로
+- 이어진 모듈: ui:components/common/TabsLabel, schema:entity/data, schema:system/ui, ui:components/ActivityFeed/ActivityFeedTab
+
+## ui:utils/GlossaryReview
+용어집 제안 검토 유틸리티. GlossaryProposal 타입과 getProposalSource, toProposals, canDecideProposal, getDeciders 로 제안자와 결정 권한을 판단한다.
+- 파일 2개
+- 이어진 모듈: ui:components/governance/glossary/GlossaryReview, schema:entity/context, schema:entity/data, ui:hooks/governance/glossary
 
 ## ui:utils/GlossaryTerm
 글로서리 용어 참조와 위젯 유틸. 용어와 EntityReference 상호 변환(convertTermsToEntityReferences), createGlossaryTermEntityLink, getGlossaryTermWidgetFromKey 를 제공한다.
@@ -180,7 +190,7 @@ KPI 화면 유틸. KPIChartType 과 지표 옵션(KPIMetricTypeOptions), filterC
 ## ui:utils/Lineage
 리니지 유틸리티. 컬럼 단위 노드 준비, 영향·의존성 옵션, 캔버스 간선 클릭 위치 찾기(findClosestCanvasEdge)를 담당한다.
 - 파일 3개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(LineageUtils.tsx); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(LineagePureUtils.ts, LineageUtils.tsx); 이름은 그대로
 - 이어진 모듈: ui:components/LineageTable, ui:interface, ui-core:icons, schema:api/lineage
 
 ## ui:utils/Lineage/Layout
@@ -204,6 +214,7 @@ KPI 화면 유틸. KPIChartType 과 지표 옵션(KPIMetricTypeOptions), filterC
 ## ui:utils/MetricEntityUtils
 메트릭 화면 유틸리티. 상세 탭 구성, 유형·세분성 배지 표시, 계층 트리 행(MetricHierarchyUtils), 연결 자산 쿼리 필터를 만든다.
 - 파일 5개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(MetricDisplayUtils.ts); 새 이름: getMetricLanguageLabel
 - 이어진 모듈: ui:enums, schema:entity/data, schema:system/ui, ui:components/ActivityFeed/ActivityFeedTab
 
 ## ui:utils/MlModel
@@ -234,6 +245,7 @@ ML 모델 상세 페이지 설정. MlModelClassBase 가 MlModelDetailPageTabProp
 ## ui:utils/Query
 검색 쿼리 유틸. createQueryFilter 로 쿼리 필터를 만들고 parseSearchParams, stringifySearchParams 로 URL 검색 파라미터를 변환하며 fetchFilterOptions 로 필터 옵션을 조회한다.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(QueryUtils.ts); 이름은 그대로
 - 이어진 모듈: ui:components/Database/TableQueries, ui:components/SearchDropdown, ui:components/common/QueryCount, ui:constants
 
 ## ui:utils/QuillLink
@@ -249,6 +261,7 @@ SPARQL 유틸리티. SparqlInference.utils 가 RDF 상태의 추론 수준을 �
 ## ui:utils/Suggestion
 태스크와 제안(Suggestion) 유틸. getSuggestionByType, getUniqueSuggestions 로 제안을 유형별로 고르고 중복을 제거하며 getSuggestionTypeBasedOnData 로 유형을 판별한다.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(SuggestionUtils.tsx); 이름은 그대로
 - 이어진 모듈: ui:components/Suggestions/SuggestionsProvider, schema:type, ui:types
 
 ## ui:utils/TableTags
@@ -275,6 +288,7 @@ SPARQL 유틸리티. SparqlInference.utils 가 RDF 상태의 추론 수준을 �
 ## ui:utils/discovery/knowledge-graph
 지식 그래프 유틸리티. ELK 와 방사형 노드 배치, 엣지 라우팅, 엔티티 유형 그룹, 관계 유형 그룹, 온톨로지 속성, 내보내기 행, 노드 이동 링크를 계산한다.
 - 파일 8개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 5개 바뀜(knowledge-graph.utils.ts, knowledgeGraphLayout.utils.ts, knowledgeGraphNavigation.utils.ts, knowledgeGraphOntology.utils.ts, knowledgeGraphPresentation.utils.ts); 없어진 이름: addDeclaredOntologyProperties
 - 이어진 모듈: ui:components/discovery/knowledge-graph, ui:hooks/discovery/knowledge-graph, ui:utils, ui:enums
 
 ## ui:utils/governance/lifecycle
@@ -282,15 +296,21 @@ SPARQL 유틸리티. SparqlInference.utils 가 RDF 상태의 추론 수준을 �
 - 파일 1개
 - 이어진 모듈: ui:utils, schema:api/governance, ui:components/WorkflowDefinitions/WorkflowBuilder/forms, ui:rest
 
+## ui:utils/governance/ontology
+온톨로지 스튜디오 유틸리티. 모델(OntologyStudioModel), 범위, 관계 유형 카탈로그, 데이터 그래프, SPARQL 쿼리 생성, 개념 바인딩, 새 클래스 변경 세트, 페이지 순회를 다룬다.
+- 파일 9개
+- 이어진 모듈: schema:entity/data, schema:api/data, ui:components/governance/ontology/OntologyConceptInspector, ui:components/governance/ontology/OntologyNewClassPanel
+
 ## ui:utils/i18next
 다국어(i18next) 모듈. t, translateWithNestedKeys 로 번역 키를 변환하고 getInitOptions, languageSelectOptions 로 i18next 초기화와 언어 선택 옵션을 제공한다.
 - 파일 4개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(LocalUtil.interface.ts, LocalUtilClassBase.ts, i18nextUtil.ts); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:constants, ui:components/common/ErrorWithPlaceholder, ui:components/discovery/personal-space/AIUserMenu
+- 이어진 모듈: ui:utils, ui:constants, ui:components/discovery/personal-space/AIUserMenu, ui:components/NavBar
 
 ## ui:utils/observability/data-quality
 테스트 케이스 임계값 유틸리티. testCaseThreshold.utils 가 임계값 단위와 의미, 차원 파라미터를 다루고 testCaseThresholdSentence.utils 가 임계값 미리보기 문장을 만든다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(testCaseThreshold.utils.ts, testCaseThresholdSentence.utils.ts); 이름은 그대로
 - 이어진 모듈: ui:components/DataQuality/AddDataQualityTest/components, schema:tests, ui:components/DataQuality/IncidentManager/RunDetailsCard, ui:components/DataQuality/IncidentManager/TestCaseResultTab/TestCaseConfigurationCard
 
 ## ui:utils/platform
@@ -298,10 +318,14 @@ SPARQL 유틸리티. SparqlInference.utils 가 RDF 상태의 추론 수준을 �
 - 파일 3개
 - 이어진 모듈: ui:components/SettingsSso, ui:components/discovery/personal-space/Profile/tabs/platform-settings, ui:constants, ui:utils
 
+## ui:utils/product-tour
+제품 투어 유틸리티. onVisiblePage 와 getTourStepIndexForPath 로 단계를 정하고 productTourMock.utils 가 요청을 모의 픽스처(findTourFixture)와 맞춘다.
+- 파일 2개
+- 이어진 모듈: ui:interface/product-tour, ui:components/product-tour/ProductTour, ui:constants/product-tour
+
 ## ui:utils/queryBuilder
-쿼리 빌더 유틸리티. 설정 생성, 트리 불러오기, ElasticSearch 와 JSON Logic 변환(formatters), 건수 조회, 탐색 URL 파라미터 생성을 한다.
-- 파일 6개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(formatters.ts, types.ts); 새 이름: QUERY_BUILDER_POPOVER_CLASS; 없어진 이름: QUERY_BUILDER_VALUE_POPOVER_CLASS
+쿼리 빌더 유틸리티. 설정(buildQueryBuilderConfig), 트리 로딩, Elasticsearch 와 JSONLogic 변환(toElasticSearchQuery), 건수 조회, 탐색 URL 생성(getQueryBuilderExploreUrl)을 다룬다.
+- 파일 7개
 - 이어진 모듈: ui:utils, ui:components/common/QueryBuilder, ui:enums, ui:components/Explore/AdvanceSearchProvider
 
 ## ui:utils/queryBuilderWidgets
