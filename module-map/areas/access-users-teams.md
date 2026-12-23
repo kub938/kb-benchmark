@@ -8,13 +8,13 @@
 프로필 화면에서 사용자 상세 정보를 보여주는 ProfileSectionUserDetailsCard 카드 컴포넌트.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ProfileSectionUserDetailsCard.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:hooks, ui:utils, ui-core:components/base/buttons, ui:components/Settings/Users
+- 이어진 모듈: ui-core:icons, ui:hooks, ui:utils, ui-core:components/base/buttons
 
 ## ui:components/Settings/Bot/BotDetails
 봇(Bot) 상세 화면. BotDetails 가 봇 정보를 보여 주고 AuthMechanism 과 AuthMechanismForm 이 봇 인증 토큰과 방식을 관리한다.
 - 파일 4개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(AuthMechanism.tsx, AuthMechanismForm.tsx, BotDetails.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, schema:entity/teams, ui-core:components/base/buttons, ui-core:components/foundations
+- 이어진 모듈: ui:utils, schema:entity/teams, ui-core:icons, ui-core:components/base/buttons
 
 ## ui:components/Settings/Bot/BotListV1
 봇 목록 화면. BotListV1 컴포넌트가 커서 기반 페이지네이션으로 봇을 조회해 표로 보여 준다.
@@ -25,7 +25,8 @@
 ## ui:components/Settings/Team/TeamDetails
 팀 상세 화면 TeamDetailsV1. 팀 탭, TeamHierarchy 드래그 이동 계층 표, RolesAndPoliciesList 역할·정책 목록, getTabs 를 담당한다.
 - 파일 7개
-- 이어진 모듈: ui:utils, ui:enums, schema:entity/teams, ui:components/Settings/Team/TeamDetails/TeamsHeaderSection
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(RolesAndPoliciesList.tsx, TeamDetailsV1.tsx); 이름은 그대로
+- 이어진 모듈: ui:utils, ui:enums, ui-core:icons, schema:entity/teams
 
 ## ui:components/Settings/Team/TeamDetails/TeamsHeaderSection
 팀 상세 상단 영역. TeamsInfo 가 팀 정보, TeamsSubscription 이 구독 웹훅, TeamsHeadingLabel 이 제목을 보여 주고 TeamHierarchyNameCell 이 계층 표의 이름 셀을 그린다.
@@ -37,13 +38,13 @@
 팀 상세의 사용자 탭. UserTab 컴포넌트가 팀 소속 사용자를 조회해 표로 보여 주고 사용자 추가와 제거를 처리한다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(UserTab.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, schema:entity/teams, ui:components/common/EmptyPlaceholder, ui:constants
+- 이어진 모듈: ui:utils, ui-core:icons, schema:entity/teams, ui:components/common/EmptyPlaceholder
 
 ## ui:components/Settings/Team/TeamImportResult
 팀 CSV 가져오기 결과 화면. TeamImportResult 컴포넌트가 TeamCSVRecord 별 성공과 실패를 표로 보여 준다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(TeamImportResult.component.tsx); 이름은 그대로
-- 이어진 모듈: schema:type, ui:components/common/Table, ui-core:components/base/box, ui-core:components/foundations
+- 이어진 모듈: schema:type, ui-core:icons, ui:components/common/Table, ui-core:components/base/box
 
 ## ui:components/Settings/Team/TeamsSelectable
 팀을 선택하는 TeamsSelectable 컴포넌트와 buildTeamsSelectableTree 가 만드는 팀 트리. TeamsSelectableNew 신형 버전도 있다.
@@ -55,7 +56,7 @@
 사용자 CSV 가져오기 결과 화면. UserImportResult 컴포넌트가 UserCSVRecord 별 성공과 실패를 표로 보여 준다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(UserImportResult.component.tsx); 이름은 그대로
-- 이어진 모듈: schema:type, ui:components/common/Table, ui-core:components/base/box, ui-core:components/foundations
+- 이어진 모듈: schema:type, ui-core:icons, ui:components/common/Table, ui-core:components/base/box
 
 ## ui:components/Settings/Users
 사용자 프로필 화면. Users 컴포넌트가 UserPageTabs 탭으로 활동, 자산, 토큰을 보여 주고 ChangePasswordForm 이 비밀번호 변경을 받는다.
@@ -79,13 +80,13 @@
 사용자 생성 폼. CreateUser 컴포넌트가 이메일, 팀, 역할, 봇 여부 등 CreateUserFormData 를 받아 제출한다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(CreateUser.component.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:components/application/form-field, ui-core:icons, ui:rest, ui:utils
+- 이어진 모듈: ui-core:components/application/form-field, ui:rest, ui:utils, schema:api/teams
 
 ## ui:components/Settings/Users/UserProfileIcon
 내비게이션 바의 사용자 프로필 아이콘 메뉴. UserProfileIcon 컴포넌트가 사용자 이름, 팀, 페르소나 전환, 로그아웃을 보여 준다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(UserProfileIcon.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui-core:icons, schema:entity, ui-core:components/base/badges
+- 이어진 모듈: ui-core:icons, ui:utils, schema:entity, ui-core:components/base/badges
 
 ## ui:components/Settings/Users/UserProfilePersona
 사용자 프로필의 페르소나 영역. UserProfilePersona 컴포넌트가 사용자에게 지정된 페르소나를 보여 주고 변경하게 한다.
@@ -109,19 +110,19 @@
 사용자 프로필 화면에서 팀이나 폴리시를 통해 상속받은 역할을 보여주는 UserProfileInheritedRoles 컴포넌트.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(UserProfileInheritedRoles.component.tsx); 이름은 그대로
-- 이어진 모듈: schema:entity/teams, ui-core:components/base/divider, ui-core:components/foundations, ui:components/Settings/Users/UsersProfile/UserProfileRoles
+- 이어진 모듈: schema:entity/teams, ui-core:components/base/divider, ui-core:components/foundations, ui-core:icons
 
 ## ui:components/Settings/Users/UsersProfile/UserProfileRoles
 사용자 프로필 화면에서 사용자에게 직접 지정된 역할을 보여주고 편집하는 UserProfileRoles 컴포넌트.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(UserProfileRoles.component.tsx); 이름은 그대로
-- 이어진 모듈: schema:entity/teams, ui:utils, ui-core:, ui-core:components/application/popover
+- 이어진 모듈: ui-core:icons, schema:entity/teams, ui:utils, ui-core:
 
 ## ui:components/Settings/Users/UsersProfile/UserProfileTeams
 사용자 프로필 화면에서 사용자가 속한 팀 목록을 보여주고 편집하는 UserProfileTeams 컴포넌트.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(UserProfileTeams.component.tsx); 이름은 그대로
-- 이어진 모듈: schema:entity, schema:entity/teams, ui-core:components/application/popover, ui-core:components/base/box
+- 이어진 모듈: ui-core:icons, schema:entity, schema:entity/teams, ui-core:components/application/popover
 
 ## ui:components/Settings/Users/UsersTab
 사용자 설정 화면의 탭에서 사용자 목록을 보여주는 UsersTab 컴포넌트.
@@ -168,7 +169,7 @@
 정책 상세·규칙 페이지. PoliciesDetailPage 와 PoliciesDetailsList 가 규칙 목록을 보이고, AddRulePage, EditRulePage 가 규칙을 추가하고 수정한다.
 - 파일 4개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(AddRulePage.tsx, EditRulePage.tsx, PoliciesDetailPage.tsx, PoliciesDetailsList.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui-core:components/base/buttons, ui:constants, ui:components/discovery/personal-space/Profile/tabs/access-control
+- 이어진 모듈: ui:utils, ui-core:components/base/buttons, ui:constants, ui-core:icons
 
 ## ui:pages/PoliciesPage/PoliciesListPage
 정책(Policy) 목록 화면 PoliciesListPage. 정책을 표로 보여 주고 추가, 삭제 같은 관리 동작을 연결한다.
@@ -216,7 +217,7 @@
 사용자 목록 화면 UserListPageV1 과 샘플 데이터 MockUserPageData. 사용자를 검색하고 추가, 삭제하며 MOCK_USER_DATA 를 갖는다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(UserListPageV1.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:constants, ui-core:components/base/buttons, ui:components/common/EmptyPlaceholder
+- 이어진 모듈: ui:utils, ui:constants, ui-core:components/base/buttons, ui-core:icons
 
 ## ui:pages/UserPage
 사용자 프로필 화면 UserPage.component. 사용자 정보, 역할, 팀, 활동 피드를 보여 주고 수정한다.

@@ -9,7 +9,7 @@
 
 ## ChannelDispatch.java
 - 이 파일을 씀 (1): service:alerting/delivery/ TickChannels.java
-- 이 파일이 씀 (19): service:alerting/audience/ RecipientResolver.java, Recipients.java; service:alerting/channel/ Channel.java, DeliveryMemory.java, Destination.java, IsolatedSends.java, SendStatus.java, ConfigRules.java; service:alerting/content/ EventContent.java; service:alerting/delivery/ ChannelResult.java, Target.java, TargetResolver.java, TickHealth.java; service:events/consumer/ AlertingSettings.java, EventPublisherException.java, TickMemory.java; service:events/consumer/ledger/ DestinationOutcome.java; service:exception/ CatalogExceptionMessage.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ SubscriptionAction.java
+- 이 파일이 씀 (20): service:alerting/audience/ RecipientResolver.java, Recipients.java; service:alerting/channel/ Channel.java, DeliveryMemory.java, Destination.java, DestinationSecrets.java, IsolatedSends.java, SendStatus.java, ConfigRules.java; service:alerting/content/ EventContent.java; service:alerting/delivery/ ChannelResult.java, Target.java, TargetResolver.java, TickHealth.java; service:events/consumer/ AlertingSettings.java, EventPublisherException.java, TickMemory.java; service:events/consumer/ledger/ DestinationOutcome.java; service:exception/ CatalogExceptionMessage.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ SubscriptionAction.java
 - 쓰는 스키마 (3): schema:events/ eventSubscription.json, subscriptionStatus.json; schema:type/ changeEvent.json
 
 ## ChannelResult.java

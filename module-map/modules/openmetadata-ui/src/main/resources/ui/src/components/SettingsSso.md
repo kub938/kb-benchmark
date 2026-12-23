@@ -15,4 +15,4 @@ SSO 설정 화면(SettingsSso). useSsoConfiguration 이 설정 저장과 오류 
 ## useSsoConfiguration.ts
 - 이 파일을 씀 (2): ui:components/SettingsSso/SSOConfigurationForm/ SSOConfigurationForm.tsx; ui:components/discovery/personal-space/Profile/tabs/sso/ SsoConfigureForm.tsx
 - 이 파일이 씀 (13): ui:components/SettingsSso/SSOConfigurationForm/ SSOConfigurationForm.interface.ts; ui:components/SettingsSso/SsoTestLogin/ SsoTestLogin.interface.ts, SsoTestLogin.utils.ts, useSsoTestLogin.ts; ui:constants/ SSO.constant.ts; ui:hooks/ useApplicationStore.ts; ui:rest/ securityConfigAPI.ts; ui:utils/ SSOUtils.ts, StringUtils.ts, SwTokenStorageUtils.ts, ToastUtils.ts, formPureUtils.ts; ui:utils/platform/ settingsSource.utils.ts
-- 쓰는 스키마 (3): schema:entity/teams/ user.json; schema:settings/ settings.json; schema:system/ testLoginResult.json
+- 쓰는 스키마 (4): schema:entity/teams/ user.json; schema:security/client/ samlSSOClientConfig.json; schema:settings/ settings.json; schema:system/ testLoginResult.json

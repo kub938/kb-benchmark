@@ -4,4 +4,4 @@
 
 ## GlobalSettingsItem.tsx
 - 이 파일을 씀 (1): ui:pages/SearchSettingsPage/ SearchSettingsPage.tsx
-- 이 파일이 씀 (4): ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/base/input/ input.tsx; ui-core:components/foundations/ typography.tsx; ui:components/common/InlineEdit/ InlineEdit.component.tsx
+- 이 파일이 씀 (5): ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/base/input/ input.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Edit01.tsx; ui:components/common/InlineEdit/ InlineEdit.component.tsx

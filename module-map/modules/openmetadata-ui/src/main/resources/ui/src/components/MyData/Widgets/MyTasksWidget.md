@@ -13,7 +13,7 @@
 
 ## MyTasksWidget.constants.ts
 - 이 파일을 씀 (3): ui:components/MyData/Widgets/MyTasksWidget/ MyTaskRow.tsx, MyTasksWidget.tsx; ui:components/discovery/personal-space/Profile/tabs/members/ useMembersUserDetailHeader.tsx
-- 이 파일이 씀 (7): ui-core:icons/ AlertTriangle.tsx, CheckCircle.tsx, ClipboardCheck.tsx, Key01.tsx; ui-core:icons-static/ types.ts; ui:components/MyData/Widgets/Common/TopicWidget/ topicRowStyles.ts; ui:utils/ myTaskBuckets.ts
+- 이 파일이 씀 (7): ui-core:icons/ Alert.tsx, CheckCircle.tsx, ClipboardCheck.tsx, Key01.tsx; ui-core:icons-static/ types.ts; ui:components/MyData/Widgets/Common/TopicWidget/ topicRowStyles.ts; ui:utils/ myTaskBuckets.ts
 
 ## MyTasksWidget.tsx
 - 이 파일을 씀 (1): ui:utils/ CustomizeMyDataPageWidgetUtils.tsx

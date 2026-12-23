@@ -7,4 +7,4 @@
 
 ## SelectionCardGroup.tsx
 - 이 파일을 씀 (1): ui:components/DataQuality/AddDataQualityTest/components/ TestCaseFormBody.tsx
-- 이 파일이 씀 (4): ui-core:components/base/box/ box.tsx; ui-core:components/base/card/ card.tsx; ui:components/common/Badge/ Badge.component.tsx; ui:components/common/SelectionCardGroup/ SelectionCardGroup.interface.ts
+- 이 파일이 씀 (5): ui-core:components/base/box/ box.tsx; ui-core:components/base/card/ card.tsx; ui-core:icons/ Check.tsx; ui:components/common/Badge/ Badge.component.tsx; ui:components/common/SelectionCardGroup/ SelectionCardGroup.interface.ts

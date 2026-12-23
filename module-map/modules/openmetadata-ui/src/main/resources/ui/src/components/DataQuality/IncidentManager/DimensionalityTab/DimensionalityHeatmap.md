@@ -4,7 +4,7 @@
 
 ## DimensionalityHeatmap.component.tsx
 - 이 파일을 씀 (1): ui:components/DataQuality/IncidentManager/DimensionalityTab/ DimensionalityTab.tsx
-- 이 파일이 씀 (7): ui-core:components/base/tooltip/ tooltip.tsx; ui-core:components/foundations/ typography.tsx; ui:components/DataQuality/IncidentManager/DimensionalityTab/DimensionalityHeatmap/ DimensionalityHeatmap.interface.ts, DimensionalityHeatmap.utils.ts, HeatmapCellTooltip.component.tsx, useScrollIndicator.hook.ts; ui:components/common/Loader/ Loader.tsx
+- 이 파일이 씀 (10): ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ ChevronLeft.tsx, ChevronRight.tsx; ui:components/DataQuality/IncidentManager/DimensionalityTab/DimensionalityHeatmap/ DimensionalityHeatmap.interface.ts, DimensionalityHeatmap.utils.ts, HeatmapCellTooltip.component.tsx, useScrollIndicator.hook.ts; ui:components/common/Loader/ Loader.tsx
 
 ## DimensionalityHeatmap.constants.ts
 - 이 파일을 씀 (1): ui:components/DataQuality/IncidentManager/DimensionalityTab/DimensionalityHeatmap/ useScrollIndicator.hook.ts

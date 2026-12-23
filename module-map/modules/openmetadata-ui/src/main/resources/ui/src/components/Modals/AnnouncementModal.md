@@ -33,5 +33,5 @@
 
 ## announcementFormUtils.ts
 - 이 파일을 씀 (7): ui:components/Modals/AnnouncementModal/ AddAnnouncementModal.tsx, AnnouncementDateField.tsx, AnnouncementForm.component.tsx, EditAnnouncementModal.tsx; ui:components/platform/settings/announcements/AnnouncementBannerPreview/ AnnouncementBannerPreview.tsx; ui:components/platform/settings/announcements/SystemAnnouncementForm/ SystemAnnouncementForm.tsx, SystemAnnouncementForm.utils.ts
-- 이 파일이 씀 (1): ui:components/Modals/AnnouncementModal/ AnnouncementModal.interface.ts
+- 이 파일이 씀 (2): ui:components/Modals/AnnouncementModal/ AnnouncementModal.interface.ts; ui:utils/ AnnouncementsUtils.ts
 - 쓰는 스키마 (1): schema:entity/feed/ announcement.json

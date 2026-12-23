@@ -4,7 +4,7 @@
 
 ## Voting.component.tsx
 - 이 파일을 씀 (3): ui:components/DataProducts/DataProductsDetailsPage/ DataProductsDetailsPage.component.tsx; ui:components/Domain/DomainDetails/ DomainDetails.component.tsx; ui:components/Glossary/GlossaryHeader/ GlossaryHeader.component.tsx
-- 이 파일이 씀 (5): ui-core:icons/ ThumbsDown.tsx, ThumbsUp.tsx; ui:components/DataAssets/DataAssetsHeader/ StatItem.component.tsx; ui:components/Entity/Voting/ voting.interface.ts; ui:interface/entity/ vote.interface.ts
+- 이 파일이 씀 (7): ui-core:icons/ ThumbsDown.tsx, ThumbsDownFilled.tsx, ThumbsUp.tsx, ThumbsUpFilled.tsx; ui:components/DataAssets/DataAssetsHeader/ StatItem.component.tsx; ui:components/Entity/Voting/ voting.interface.ts; ui:interface/entity/ vote.interface.ts
 
 ## voting.interface.ts
 - 이 파일을 씀 (1): ui:components/Entity/Voting/ Voting.component.tsx

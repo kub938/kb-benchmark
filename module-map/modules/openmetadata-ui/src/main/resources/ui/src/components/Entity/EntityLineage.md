@@ -1,6 +1,6 @@
 # openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityLineage
 
-엔티티 리니지 캔버스 화면. CustomNodeV1 노드, CanvasEdgeRenderer 엣지, LineageConfigModal 깊이 설정, LineageTimeFilter 시간 필터, NodeSuggestions 와 컨트롤을 담당한다.
+엔티티 리니지 캔버스. CustomNodeV1 이 노드를, CanvasEdgeRenderer 가 엣지를, CustomControls 가 조작 버튼을 그리며 LineageConfigModal 과 LineageTimeFilter 가 깊이와 시간 범위 설정을 받는다.
 
 ## CanvasButtonPopover.component.tsx
 - 이 파일을 씀 (1): ui:components/Entity/EntityLineage/ CanvasEdgeRenderer.component.tsx
@@ -12,7 +12,7 @@
 
 ## CustomControls.component.tsx
 - 이 파일을 씀 (2): ui:components/Lineage/ Lineage.component.tsx; ui:components/LineageTable/ LineageTable.tsx
-- 이 파일이 씀 (32): ui-core:components/application/tabs/ tabs.tsx; ui-core:components/base/buttons/ button-utility.tsx, button.tsx; ui-core:components/base/dropdown/ dropdown.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ ChevronDown.tsx, Download01.tsx, FilterLines.tsx, Settings01.tsx; ui:components/Entity/EntityLineage/ LineageConfigModal.tsx, LineageTimeFilter.component.tsx; ui:components/Entity/EntityLineage/LineageSearchSelect/ LineageSearchSelect.tsx; ui:components/Explore/ ExplorePage.interface.ts, ExploreQuickFilters.tsx; ui:components/Lineage/Lineage/ LineageHandlersContext.tsx; ui:components/LineageTable/ LineageTable.interface.ts; ui:components/common/SearchBarComponent/ SearchBar.component.tsx; ui:constants/ AdvancedSearch.constants.ts, Export.constants.ts, constants.ts; ui:enums/ AdvancedSearch.enum.ts, entity.enum.ts, search.enum.ts; ui:hooks/ useFqn.ts, useLineageStore.ts; ui:hooks/useCustomLocation/ useCustomLocation.ts; ui:interface/ lineage.interface.ts, queryFilter.interface.ts; ui:rest/ lineageAPI.ts; ui:utils/ ExplorePureUtils.ts, useRequiredParams.ts; ui:utils/Lineage/ LineagePureUtils.ts
+- 이 파일이 씀 (35): ui-core:components/application/tabs/ tabs.tsx; ui-core:components/base/buttons/ button-utility.tsx, button.tsx; ui-core:components/base/dropdown/ dropdown.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ ChevronDown.tsx, Download01.tsx, Expand05.tsx, FilterLines.tsx, Minimize02.tsx, Settings01.tsx; ui:components/Entity/EntityLineage/ LineageConfigModal.tsx, LineageTimeFilter.component.tsx; ui:components/Entity/EntityLineage/LineageSearchSelect/ LineageSearchSelect.tsx; ui:components/Explore/ ExplorePage.interface.ts, ExploreQuickFilters.tsx; ui:components/Lineage/Lineage/ LineageHandlersContext.tsx; ui:components/LineageTable/ LineageTable.interface.ts; ui:components/common/SearchBarComponent/ SearchBar.component.tsx; ui:constants/ AdvancedSearch.constants.ts, Export.constants.ts, constants.ts; ui:enums/ AdvancedSearch.enum.ts, entity.enum.ts, search.enum.ts; ui:hooks/ useFqn.ts, useLineageStore.ts; ui:hooks/lineage/ types.ts; ui:hooks/useCustomLocation/ useCustomLocation.ts; ui:interface/ lineage.interface.ts, queryFilter.interface.ts; ui:rest/ lineageAPI.ts; ui:utils/ ExplorePureUtils.ts, useRequiredParams.ts; ui:utils/Lineage/ LineagePureUtils.ts
 - 쓰는 스키마 (1): schema:api/lineage/ entityCountLineageRequest.json
 
 ## CustomNode.constants.ts
@@ -20,12 +20,12 @@
 
 ## CustomNode.utils.tsx
 - 이 파일을 씀 (4): ui:components/DataProducts/InputOutputPortsTab/PortsLineageView/ DataProductNode.component.tsx, PortNode.component.tsx; ui:components/Entity/EntityLineage/ CustomNodeV1.component.tsx; ui:components/Entity/EntityLineage/NodeChildren/ VirtualColumnList.component.tsx
-- 이 파일이 씀 (15): ui-core:components/base/buttons/ button.tsx; ui-core:components/base/skeleton/ skeleton.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Dataflow01.tsx, Plus.tsx; ui:components/Entity/EntityLineage/ CustomNode.constants.ts; ui:components/Entity/EntityLineage/TestSuiteSummaryWidget/ TestSuiteSummaryWidget.component.tsx; ui:components/Lineage/LineageColumnMenu/ LineageColumnMenu.tsx; ui:enums/ entity.enum.ts; ui:hooks/ useLineageStore.ts; ui:interface/ lineage.interface.ts; ui:utils/ EntityNameUtils.ts, TableUtils.tsx; ui:utils/Lineage/handlers/ columnInteractions.ts; ui:utils/i18next/ LocalUtil.tsx
+- 이 파일이 씀 (16): ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/base/skeleton/ skeleton.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Dataflow01.tsx, Minus.tsx, Plus.tsx; ui:components/Entity/EntityLineage/ CustomNode.constants.ts; ui:components/Entity/EntityLineage/TestSuiteSummaryWidget/ TestSuiteSummaryWidget.component.tsx; ui:components/Lineage/LineageColumnMenu/ LineageColumnMenu.tsx; ui:enums/ entity.enum.ts; ui:hooks/ useLineageStore.ts; ui:interface/ lineage.interface.ts; ui:utils/ EntityNameUtils.ts, TableUtils.tsx; ui:utils/Lineage/handlers/ columnInteractions.ts; ui:utils/i18next/ LocalUtil.tsx
 - 쓰는 스키마 (3): schema:api/lineage/ lineageDirection.json; schema:entity/data/ table.json; schema:tests/ testCase.json
 
 ## CustomNodeV1.component.tsx
 - 이 파일을 씀 (2): ui:components/Lineage/LineageMap/ LineageMap.component.tsx; ui:utils/ EntityLineageUtils.tsx
-- 이 파일이 씀 (14): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui:components/Entity/EntityLineage/ CustomNode.constants.ts, CustomNode.utils.tsx, EntityLineage.interface.ts, LineageNodeLabelV1.tsx; ui:components/Entity/EntityLineage/NodeChildren/ NodeChildren.component.tsx; ui:components/Lineage/Lineage/ LineageHandlersContext.tsx; ui:components/Lineage/LineageMap/ LineageMap.utils.ts; ui:components/Lineage/LineageNodeMenu/ LineageNodeMenu.tsx; ui:constants/ Lineage.constants.ts; ui:enums/ entity.enum.ts; ui:hooks/ useLineageStore.ts
+- 이 파일이 씀 (14): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx; ui-core:icons/ ZoomIn.tsx; ui:components/Entity/EntityLineage/ CustomNode.constants.ts, CustomNode.utils.tsx, EntityLineage.interface.ts, LineageNodeLabelV1.tsx; ui:components/Entity/EntityLineage/NodeChildren/ NodeChildren.component.tsx; ui:components/Lineage/Lineage/ LineageHandlersContext.tsx; ui:components/Lineage/LineageMap/ LineageMap.utils.ts; ui:components/Lineage/LineageNodeMenu/ LineageNodeMenu.tsx; ui:constants/ Lineage.constants.ts; ui:enums/ entity.enum.ts; ui:hooks/ useLineageStore.ts
 - 쓰는 스키마 (2): schema:api/lineage/ lineageDirection.json, lineageScene.json
 
 ## EntityLineage.interface.ts
@@ -39,7 +39,7 @@
 
 ## LineageNodeLabelV1.tsx
 - 이 파일을 씀 (2): ui:components/DataProducts/InputOutputPortsTab/PortsLineageView/ PortNode.component.tsx; ui:components/Entity/EntityLineage/ CustomNodeV1.component.tsx
-- 이 파일이 씀 (20): ui-core:components/application/breadcrumbs/ breadcrumbs.tsx; ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx, button.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Dataflow01.tsx, Table.tsx; ui:components/Entity/EntityLineage/ CustomNode.constants.ts; ui:components/Entity/EntityLineage/TestSuiteSummaryWidget/ TestSuiteSummaryWidget.component.tsx; ui:enums/ entity.enum.ts; ui:hooks/ useLineageStore.ts; ui:interface/ lineage.interface.ts; ui:rest/ testAPI.ts; ui:utils/ EntityBreadcrumbPureUtils.ts, EntityIconUtils.tsx, EntityLineageNodeUtils.ts, EntityNameUtils.ts, EntityServiceIconUtils.tsx; ui:utils/i18next/ LocalUtil.tsx
+- 이 파일이 씀 (21): ui-core:components/application/breadcrumbs/ breadcrumbs.tsx; ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx, button.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Dataflow01.tsx, Table.tsx, Trash01.tsx; ui:components/Entity/EntityLineage/ CustomNode.constants.ts; ui:components/Entity/EntityLineage/TestSuiteSummaryWidget/ TestSuiteSummaryWidget.component.tsx; ui:enums/ entity.enum.ts; ui:hooks/ useLineageStore.ts; ui:interface/ lineage.interface.ts; ui:rest/ testAPI.ts; ui:utils/ EntityBreadcrumbPureUtils.ts, EntityIconUtils.tsx, EntityLineageNodeUtils.ts, EntityNameUtils.ts, EntityServiceIconUtils.tsx; ui:utils/i18next/ LocalUtil.tsx
 - 쓰는 스키마 (2): schema:entity/data/ table.json; schema:tests/ testCase.json
 
 ## LineageTimeFilter.component.tsx
@@ -49,7 +49,3 @@
 ## LineageTimeFilter.interface.ts
 - 이 파일을 씀 (1): ui:components/Entity/EntityLineage/ LineageTimeFilter.component.tsx
 - 이 파일이 씀 (1): ui:hooks/lineage/ types.ts
-
-## NodeSuggestions.component.tsx
-- 이 파일이 씀 (17): ui-core:/ index.ts; ui-core:components/base/box/ box.tsx; ui-core:components/base/select/ select.tsx; ui-core:components/foundations/ typography.tsx; ui:components/SearchedData/ SearchedData.interface.ts; ui:constants/ char.constants.ts, constants.ts; ui:enums/ entity.enum.ts, search.enum.ts; ui:interface/discovery/ explore.interface.ts; ui:rest/ searchAPI.ts; ui:utils/ EntityNameUtils.ts, FqnUtils.ts, ServiceUtilClassBase.ts, TableUtils.tsx, ToastUtils.ts; ui:utils/common/ layout.utils.ts
-- 쓰는 스키마 (1): schema:entity/ type.json

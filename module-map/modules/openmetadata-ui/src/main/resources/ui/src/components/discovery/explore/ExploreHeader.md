@@ -27,7 +27,7 @@ Explore 화면 상단의 검색과 빠른 필터. ExploreSearchInput, ExploreQui
 
 ## ExploreSearchInput.tsx
 - 이 파일을 씀 (2): ui:components/DataMarketplace/MarketplaceSearchInput/ MarketplaceSearchInput.component.tsx; ui:components/discovery/explore/ExploreHeader/ ExploreSearchCard.tsx
-- 이 파일이 씀 (10): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/base/divider/ divider.tsx; ui-core:components/base/input/ input.tsx; ui-core:components/base/select/ popover.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui-core:icons/ Search.tsx; ui:components/AppBar/ Suggestions.tsx; ui:components/discovery/explore/ExploreHeader/ ExploreSearchInput.utils.ts; ui:enums/ search.enum.ts
+- 이 파일이 씀 (10): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/base/divider/ divider.tsx; ui-core:components/base/input/ input.tsx; ui-core:components/base/select/ popover.tsx; ui-core:icons/ Search.tsx, XCircle.tsx; ui:components/AppBar/ Suggestions.tsx; ui:components/discovery/explore/ExploreHeader/ ExploreSearchInput.utils.ts; ui:enums/ search.enum.ts
 
 ## ExploreSearchInput.utils.ts
 - 이 파일을 씀 (1): ui:components/discovery/explore/ExploreHeader/ ExploreSearchInput.tsx

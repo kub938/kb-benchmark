@@ -7,12 +7,13 @@
 ## ui:components/Metric/AddMetric
 메트릭 추가 폼과 생성 서랍(AddMetricForm, useMetricCreateDrawer). transformMetricFormData 가 폼 값을 CreateMetric payload 로 바꾸고 접수 폼을 불러온다.
 - 파일 5개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AddMetricForm.tsx); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AddMetricForm.tsx, useMetricCreateDrawer.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:rest, schema:entity, ui-core:components/application/form-field
 
 ## ui:components/Metric/MetricAssetsTab
 메트릭 상세의 자산 탭. MetricAssetsTab 이 메트릭과 연결된 데이터 자산 목록을 보여준다.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(MetricAssetsTab.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils/MetricEntityUtils, schema:entity/data, ui:components/Explore, ui:components/Explore/EntitySummaryPanel
 
 ## ui:components/Metric/MetricCustomPropertyValue
@@ -59,7 +60,7 @@ Metric 상세에서 계산식(expression)을 표시하고 편집하는 MetricExp
 Metric 의 시맨틱 항목 목록을 렌더링하는 MetricSemanticList 컴포넌트와 MetricSemanticItem, MetricSemanticListProps 타입.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(MetricSemanticList.interface.ts, MetricSemanticList.tsx); 이름은 그대로
-- 이어진 모듈: schema:entity/data, ui-core:components/base/badges, ui-core:components/base/box, ui-core:components/base/buttons
+- 이어진 모듈: schema:entity/data, ui-core:components/base/buttons, ui-core:components/base/badges, ui-core:components/base/box
 
 ## ui:components/Metric/MetricStatusPill
 메트릭의 승인 상태(과도기와 이력 상태 포함)를 알약 모양으로 표시하는 MetricStatusPill 컴포넌트.
@@ -77,7 +78,7 @@ Metric 의 시맨틱 항목 목록을 렌더링하는 MetricSemanticList 컴포�
 Metric 의 연관 지표 목록을 보여 주는 RelatedMetrics 와 연관 지표를 선택하는 RelatedMetricsForm 컴포넌트.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(RelatedMetrics.tsx, RelatedMetricsForm.tsx); 새 이름: RelatedMetricOption
-- 이어진 모듈: ui:utils, ui-core:icons, schema:entity/data, schema:type
+- 이어진 모듈: ui:utils, ui-core:icons, ui-core:components/base/buttons, schema:entity/data
 
 ## ui:pages/MetricsPage/MetricDetailsPage
 메트릭 상세 페이지. MetricDetailsPage.tsx 가 메트릭의 정보와 탭을 불러와 보여준다.

@@ -1,18 +1,12 @@
 # openmetadata-sdk/src/main/java/org/openmetadata/sdk/entities
 
-SDK의 엔티티별 정적 래퍼. Table, Dashboard, Database, User 등마다 create, retrieve, retrieveByName, update, patch, delete, list와 비동기 변형을 제공한다.
-
-## APICollection.java
-- 이 파일이 씀 (7): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadata.java, OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions/ OpenMetadataException.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/models/ ListParams.java, ListResponse.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/ EntityServiceBase.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/apiservice/ APICollectionService.java
+SDK 의 엔티티별 정적 래퍼. Table, Dashboard, Pipeline, User 등이 create, retrieve, update, patch, delete, list 를 REST 클라이언트로 호출한다.
 
 ## APIEndpoint.java
 - 이 파일이 씀 (7): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadata.java, OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions/ OpenMetadataException.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/models/ ListParams.java, ListResponse.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/ EntityServiceBase.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/apiservice/ APIEndpointService.java
 
 ## APIService.java
 - 이 파일이 씀 (7): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadata.java, OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions/ OpenMetadataException.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/models/ ListParams.java, ListResponse.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/ EntityServiceBase.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/services/ APIServiceService.java
-
-## Bot.java
-- 이 파일이 씀 (7): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadata.java, OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions/ OpenMetadataException.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/models/ ListParams.java, ListResponse.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/ EntityServiceBase.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/bots/ BotService.java
 
 ## Chart.java
 - 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
@@ -62,10 +56,6 @@ SDK의 엔티티별 정적 래퍼. Table, Dashboard, Database, User 등마다 cr
 
 ## EventSubscription.java
 - 이 파일이 씀 (7): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadata.java, OpenMetadataClient.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions/ OpenMetadataException.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/models/ ListParams.java, ListResponse.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/ EntityServiceBase.java; openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/events/ EventSubscriptionService.java
-
-## Glossary.java
-- 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
-- 쓰는 스키마 (1): schema:api/data/ createGlossary.json
 
 ## GlossaryTerm.java
 - 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java

@@ -13,7 +13,7 @@
 ## ui:components/common/AgentBadge
 AI 에이전트가 제안한 항목의 제안자를 표시하는 AgentBadge 컴포넌트.
 - 파일 1개
-- 이어진 모듈: ui:components/discovery/personal-space/InboxPage/components, ui-core:components/base/badges, ui-core:icons, ui:components/governance/glossary/GlossaryReview
+- 이어진 모듈: ui-core:components/base/badges, ui-core:icons, ui:components/governance/glossary/GlossaryReview
 
 ## ui:components/common/AirflowSetupGuide
 Airflow 설정 안내 가이드 AirflowSetupGuide 컴포넌트와 속성 인터페이스.
@@ -63,7 +63,8 @@ AvatarCarousel 안에서 아바타 하나를 그리는 AvatarCarouselItem 컴포
 ## ui:components/common/BrandImage
 브랜드 로고 이미지를 보여주는 BrandImage 컴포넌트.
 - 파일 1개
-- 이어진 모듈: ui:components/discovery/personal-space/Profile/tabs/platform-settings, ui:components/MyData/LeftSidebar, ui:components/Settings/Applications/AppInstallVerifyCard, ui:components/Sidebar
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(BrandImage.tsx); 이름은 그대로
+- 이어진 모듈: ui:components/MyData/LeftSidebar, ui:components/Settings/Applications/AppInstallVerifyCard, ui:components/Sidebar, ui:components/discovery/personal-space/Profile/tabs/applications
 
 ## ui:components/common/CertificationTag
 자산의 인증(Certification) 정보를 태그 형태로 보여주는 CertificationTag 컴포넌트.
@@ -75,7 +76,7 @@ AvatarCarousel 안에서 아바타 하나를 그리는 AvatarCarouselItem 컴포
 자산 상세에서 인증(Certification)을 보고 선택해 바꾸는 CertificationWidget 컴포넌트.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(CertificationWidget.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, schema:entity/classification, schema:entity/domains, schema:entity/policies
+- 이어진 모듈: ui-core:icons, ui:utils, schema:entity/classification, schema:entity/domains
 
 ## ui:components/common/Chip
 항목을 칩 형태로 나열하는 Chip 컴포넌트. ChipProps 로 속성을 받는다.
@@ -87,7 +88,7 @@ AvatarCarousel 안에서 아바타 하나를 그리는 AvatarCarouselItem 컴포
 분류(Classification) 태그를 트리로 고르는 ClassificationTagPicker 컴포넌트.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ClassificationTagPicker.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:components/application/tree-select, schema:entity/data, schema:type, ui:components/Tag/TagsContainerV2
+- 이어진 모듈: ui-core:components/application/tree-select, ui:utils, schema:entity/data, schema:type
 
 ## ui:components/common/ClassificationTagPicker/hooks
 분류 태그 트리 데이터를 불러와 만드는 useClassificationTreeData 훅.
@@ -102,32 +103,25 @@ AvatarCarousel 안에서 아바타 하나를 그리는 AvatarCarouselItem 컴포
 - 이어진 모듈: ui-core:components/base/box, ui-core:components/base/buttons, ui-core:components/base/dropdown, ui-core:icons
 
 ## ui:components/common/ColorPicker
-색상을 고르는 ColorPicker 컴포넌트.
-- 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ColorPicker.component.tsx); 새 이름: ColorPickerProps
+색상 선택 컴포넌트 ColorPicker. ColorPickerProps 로 값과 변경 콜백을 받는다.
+- 파일 1개
 - 이어진 모듈: ui-core:components/base/box, ui-core:components/base/input, ui:pages/AppearanceConfigSettingsPage
 
 ## ui:components/common/CommentComposer
 댓글 작성과 수정 컴포넌트. CommentComposer, CommentEditor, CommentEditForm 이 멘션과 마크다운을 지원하는 편집기를 감싼다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(CommentComposer.constants.ts, CommentComposer.tsx); 이름은 그대로
 - 이어진 모듈: ui:components/discovery/personal-space/InboxPage/components, ui-core:components/base/buttons, ui-core:icons, ui:hooks
 
-## ui:components/common/CopyLinkButton
-현재 항목의 링크를 클립보드에 복사하는 CopyLinkButton 버튼.
+## ui:components/common/CopyButton
+텍스트를 클립보드로 복사하는 CopyButton.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(CopyLinkButton.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:components/base/buttons, ui-core:components/base/tooltip, ui:components/APIEndpoint/APIEndpointSchema, ui:components/Container/ContainerDataModel
-
-## ui:components/common/CopyToClipboardButton
-전달받은 텍스트를 클립보드에 복사하는 CopyToClipboardButton 버튼.
-- 파일 1개
-- 이어진 모듈: ui-core:components/base/buttons, ui-core:components/base/tooltip, ui:components/Settings/Applications/AppLogsViewer, ui:components/Settings/Bot/BotDetails
+- 이어진 모듈: ui-core:components/base/buttons, ui-core:icons, ui:components/ContextCenter/DocumentsView, ui:components/Database/SchemaEditor
 
 ## ui:components/common/CoverImage
-자산이나 도메인의 커버 이미지를 보여주고 바꾸는 CoverImage 컴포넌트.
-- 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(CoverImage.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:components/BlockEditor/Extensions/image, ui:components/DataProducts/DataProductsDetailsPage, ui:components/Domain/DomainDetails
+도메인과 데이터 제품 상세의 커버 이미지. CoverImage 가 배너를 그리고 EditCoverImageModal, useEditCoverImage 가 편집을 맡는다.
+- 파일 3개
+- 이어진 모듈: ui-core:icons, schema:entity/domains, ui:utils, ui-core:components/base/buttons
 
 ## ui:components/common/CustomPropertyTable
 엔티티 상세의 커스텀 속성 표 CustomPropertyTable. useCustomPropertyValueSave 가 GenericProvider 또는 호출자가 넘긴 엔티티와 핸들러로 속성 값을 저장한다.
@@ -138,18 +132,19 @@ AvatarCarousel 안에서 아바타 하나를 그리는 AvatarCarouselItem 컴포
 ## ui:components/common/CustomPropertyTable/CustomPropertiesWidget
 커스텀 속성을 사이드 위젯이나 탭으로 보여 주는 CustomPropertiesWidget. 표시 방식·속성 선택 설정 폼, 드래그 레이아웃 편집기(useLayoutReorder), 속성 선택기를 담는다.
 - 파일 27개
-- 이어진 모듈: ui:components/common/CustomPropertyTable/CustomPropertyCard, ui-core:components/base/box, ui-core:components/foundations, ui-core:icons
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(CustomPropertiesRightPanel.interface.ts, CustomPropertiesRightPanel.tsx, CustomPropertyListItem.tsx, CustomPropertyPicker.tsx); 이름은 그대로
+- 이어진 모듈: ui:components/common/CustomPropertyTable/CustomPropertyCard, ui-core:components/base/box, ui-core:icons, schema:type
 
 ## ui:components/common/CustomPropertyTable/CustomPropertyCard
-커스텀 속성 카드 UI. CustomPropertyCard 와 CardList, 유형별 렌더러, 검색·정렬 바, 편집 모달, 버전 목록, PropertyValueChip 값 칩을 제공한다.
-- 파일 17개
+엔티티의 커스텀 속성 카드 화면. CustomPropertyCard 와 CustomPropertyCardList 가 속성을 검색·정렬해 보여 주고, 편집 모달, 값 칩(PropertyValueChip), 버전 비교 목록을 제공한다.
+- 파일 18개
 - 이어진 모듈: ui:components/common/CustomPropertyTable/CustomPropertyCard/renderers, ui-core:icons, ui:components/common/CustomPropertyTable/CustomPropertiesWidget, ui:components/discovery/personal-space/Profile/customProperties
 
 ## ui:components/common/CustomPropertyTable/CustomPropertyCard/renderers
 커스텀 속성 타입별 값 렌더러와 편집기. 날짜, 시간 간격, 엔티티 참조, 열거형, 하이퍼링크, 마크다운, SQL, 텍스트, 테이블 타입의 보기·편집 화면을 맡는다.
 - 파일 15개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 9개 바뀜(DatePropertyValue.tsx, EntityReferencePropertyValue.tsx, EnumPropertyValue.tsx, HyperlinkPropertyValue.tsx, MarkdownPropertyValue.tsx, SqlPropertyValue.tsx 외 3개); 이름은 그대로
-- 이어진 모듈: ui:components/common/CustomPropertyTable/CustomPropertyCard, ui:utils, ui-core:components/base/box, ui:hooks/common
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 10개 바뀜(DatePropertyValue.tsx, EntityReferencePropertyValue.tsx, EnumPropertyValue.tsx, HyperlinkPropertyValue.tsx, MarkdownPropertyValue.tsx, SqlPropertyValue.tsx 외 4개); 이름은 그대로
+- 이어진 모듈: ui:components/common/CustomPropertyTable/CustomPropertyCard, ui:utils, ui:hooks/common, ui-core:components/base/box
 
 ## ui:components/common/CustomPropertyTable/TableTypeProperty
 table 타입 커스텀 속성의 값을 행과 열로 편집하는 TableTypePropertyEditTable 컴포넌트.
@@ -172,23 +167,23 @@ table 타입 커스텀 속성의 값을 행과 열로 편집하는 TableTypeProp
 자산 상세에서 연결된 데이터 제품 목록을 보여주는 DataProductsSection 컴포넌트.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DataProductsSection.tsx); 이름은 그대로
-- 이어진 모듈: schema:entity, ui:constants, ui:hooks, ui:utils
+- 이어진 모듈: ui:utils, schema:entity, ui:constants, ui:hooks
 
 ## ui:components/common/DataQualitySection
-데이터 품질 요약 섹션 UI. DataQualitySection 이 DataQualityStatCard, DataQualityProgressSegment, DataQualityLegendItem 으로 테스트 상태별 통계와 진행 막대를 보여 준다.
-- 파일 6개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(DataQualityLegendItem.tsx, DataQualityProgressSegment.tsx, DataQualitySection.tsx, DataQualityStatCard.tsx); 이름은 그대로
+데이터 품질 섹션. DataQualitySection 이 테스트 상태별 통계 카드(DataQualityStatCard), 진행 막대 구간, 범례를 보여 준다.
+- 파일 5개
 - 이어진 모듈: ui-core:components/foundations, ui-core:components/base/badges, ui:components/Database/ColumnDetailPanel, ui-core:components/base/buttons
 
 ## ui:components/common/DatePickerMenu
 날짜 범위를 고르는 메뉴 컴포넌트 DatePickerMenu. 미리 정해진 기간이나 직접 지정한 기간을 선택하게 한다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DatePickerMenu.component.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:icons, ui:utils/date-time, ui-core:components/application/date-picker, ui-core:components/application/popover
+- 이어진 모듈: ui-core:icons, ui-core:components/base/buttons, ui:utils/date-time, ui-core:components/application/date-picker
 
 ## ui:components/common/DateRangeFilter
 날짜 범위를 고르는 DateRangeFilter 컴포넌트. 목록 필터에 쓰는 트리거와 범위 선택 팝업을 제공하며 sm 크기 입력과 높이를 맞춘다.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DateRangeFilter.tsx); 이름은 그대로
 - 이어진 모듈: ui-core:components/application/date-picker, ui-core:components/base/box, ui-core:components/base/buttons, ui-core:icons
 
 ## ui:components/common/DateTimeDisplay
@@ -200,7 +195,7 @@ table 타입 커스텀 속성의 값을 행과 열로 편집하는 TableTypeProp
 DeferredWidget 컴포넌트. 래퍼가 화면 뷰포트에 들어올 때까지 자식 렌더링을 미뤄 초기 로딩 비용을 줄인다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DeferredWidget.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:components/ActivityFeed/ActivityFeedCard/FeedCardBody, ui:components/MyData/HomeLandingPage
+- 이어진 모듈: ui:components/ActivityFeed/ActivityFeedCard/FeedCardBody, ui:components/Database/TableDescription, ui:components/MyData/HomeLandingPage
 
 ## ui:components/common/DeleteModal
 삭제 확인 모달 DeleteModal 과 DeleteModalProps. 삭제 대상 이름을 보여 주고 확인과 취소를 처리한다.
@@ -213,39 +208,45 @@ DeferredWidget 컴포넌트. 래퍼가 화면 뷰포트에 들어올 때까지 �
 - 파일 4개
 - 이어진 모듈: ui:components/discovery/personal-space/Profile/tabs/access-control, ui:components/common/EntityPageInfos/ManageButton, ui:components/discovery/personal-space/Profile/tabs/members, ui:context/AsyncDeleteProvider
 
+## ui:components/common/DeprecatedFeatureBadge
+더 이상 쓰지 않는 기능을 표시하는 DeprecatedFeatureBadge.
+- 파일 1개
+- 이어진 모듈: ui:pages/IntakeForms, ui-core:components/base/badges, ui-core:components/base/box, ui-core:components/base/tooltip
+
 ## ui:components/common/DescriptionSection
 엔티티 설명을 요약해 보여 주는 DescriptionSection 컴포넌트. 패널이나 카드 안에서 설명 텍스트를 표시한다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DescriptionSection.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:components/base/buttons, ui-core:components/foundations, ui:components/AppRouter, ui:components/DataAssetSummaryPanelV1
+- 이어진 모듈: ui-core:components/base/buttons, ui-core:components/foundations, ui-core:icons, ui:components/AppRouter
 
 ## ui:components/common/DescriptionSourceBadge
 설명의 출처(수동, 자동 생성 등)를 뱃지로 표시하는 DescriptionSourceBadge 컴포넌트.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DescriptionSourceBadge.tsx); 이름은 그대로
-- 이어진 모듈: schema:type, ui-core:components/base/tooltip, ui:components/Database/TableDescription, ui:components/common/DescriptionSection
+- 이어진 모듈: ui-core:icons, schema:type, ui-core:components/base/tooltip, ui:components/Database/TableDescription
 
 ## ui:components/common/DisplayName
 엔티티의 표시 이름과 링크를 보여 주고 수정할 수 있게 하는 DisplayName 컴포넌트.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DisplayName.tsx); 이름은 그대로
-- 이어진 모듈: ui:components/Modals/EntityNameModal, ui:utils, ui-core:components/foundations, ui:components/Dashboard/DataModel/DataModels/ModelTab
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(DisplayName.interface.ts, DisplayName.tsx); 이름은 그대로
+- 이어진 모듈: ui:components/Modals/EntityNameModal, ui:utils, ui-core:components/base/buttons, ui-core:components/foundations
 
 ## ui:components/common/DocumentTitle
 브라우저 문서 제목 관리. DocumentTitleStore 가 우선순위별 제목 요청을 모으고 DocumentTitleProvider 와 DocumentTitleOutlet 이 제목을 적용한다.
 - 파일 3개
-- 이어진 모듈: ui:components/common/ResizablePanels, ui:pages/ContextCenterPage/ContextCenterAIContextPage, ui:pages/SignUp, ui:
+- 이어진 모듈: ui:components/common/ResizablePanels, ui:components/observability/Alerts, ui:pages/ContextCenterPage/ContextCenterAIContextPage, ui:pages/SignUp
 
 ## ui:components/common/DomainFilterChip
 상단 내비게이션에서 고른 도메인으로 목록이 좁혀졌음을 알리는 DomainFilterChip. × 버튼으로 도메인 선택을 해제한다.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DomainFilterChip.component.tsx); 이름은 그대로
 - 이어진 모듈: ui:hooks, ui-core:components/base/badges, ui-core:components/foundations, ui:components/ExploreV1
 
 ## ui:components/common/DomainLabel
 엔티티의 도메인을 라벨로 보여주는 DomainLabel 컴포넌트와, 엔티티 컨텍스트에서 props 를 얻는 useGenericDomainLabel 훅.
 - 파일 3개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(DomainLabel.component.tsx, useGenericDomainLabel.ts); 이름은 그대로
-- 이어진 모듈: ui:utils, schema:entity, ui:components/Classifications/ClassificationDetails, ui:components/DataAssets/CommonWidgets/widgets
+- 이어진 모듈: ui:utils, schema:entity, ui-core:icons, ui:components/DataAssets/CommonWidgets/widgets
 
 ## ui:components/common/DomainMismatchAlert
 열어 본 엔티티가 내비게이션 바의 선택 도메인 밖에 있을 때 알리는 DomainMismatchAlert. 페이지를 숨기지 않고 안내만 한다.
@@ -269,12 +270,6 @@ AI 사이드바와 맞춤 화면에서 도메인 범위를 보여주고 바꾸�
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(DomainSelectableList.component.tsx, DomainSelectableList.interface.ts); 이름은 그대로
 - 이어진 모듈: ui:components/common/DomainSelect, schema:entity, schema:entity/domains, ui-core:components/application/tree-select
-
-## ui:components/common/DomainSelectableTree
-도메인 선택 트리 컴포넌트의 DomainSelectableTreeProps 와 TreeListItem 타입을 정의한다.
-- 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DomainSelectableTree.interface.ts); 없어진 이름: TreeListItem
-- 이어진 모듈: schema:entity
 
 ## ui:components/common/DomainTags
 엔티티에 붙은 도메인을 태그로 표시하는 DomainTags 컴포넌트와 DomainTagsProps 타입.
@@ -300,9 +295,9 @@ AI 사이드바와 맞춤 화면에서 도메인 범위를 보여주고 바꾸�
 - 이어진 모듈: ui-core:icons, schema:system/ui, ui-core:components/base/buttons, ui-core:components/base/dropdown
 
 ## ui:components/common/EmptyPlaceholder
-빈 상태 안내 컴포넌트 모음. NoData, NoSearchResults, NoFilteredResults, Permission, SomethingWentWrong, Create, Features, Panel 플레이스홀더를 제공한다.
+빈 상태 안내 모음. NoDataPlaceholder, NoSearchResultsPlaceholder, PermissionPlaceholder, SomethingWentWrongPlaceholder, CreatePlaceholder 등 상황별 빈 화면을 그린다.
 - 파일 11개
-- 이어진 모듈: ui-core:components/application/empty-placeholder, ui:components/discovery/personal-space/Profile/tabs/members, ui:components/observability/Alerts, ui:components/discovery/personal-space/InboxPage/tabs
+- 이어진 모듈: ui-core:components/application/empty-placeholder, ui:components/discovery/personal-space/Profile/tabs/members, ui:components/observability/Alerts, ui:utils
 
 ## ui:components/common/EntityCardView
 엔티티를 카드 형태로 나열하는 EntityCardView 컴포넌트. EntityCardViewProps 로 항목과 동작을 받는다.
@@ -325,6 +320,7 @@ AI 사이드바와 맞춤 화면에서 도메인 범위를 보여주고 바꾸�
 ## ui:components/common/EntityListingTable
 엔티티 목록을 컬럼 정의(ColumnDef)에 따라 표로 보여 주는 EntityListingTable 컴포넌트.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(EntityListingTable.component.tsx); 이름은 그대로
 - 이어진 모듈: ui:components/DataProduct, ui-core:, ui:components/Domain/SubDomainsTable, ui:components/DomainListing
 
 ## ui:components/common/EntityPageInfos/AnnouncementDrawer
@@ -337,13 +333,13 @@ AI 사이드바와 맞춤 화면에서 도메인 범위를 보여주고 바꾸�
 엔티티 페이지의 관리(Manage) 버튼과 메뉴. ManageButton 이 ManageMenu 를 열고 toManageMenuItems 가 메뉴 항목을 만든다.
 - 파일 3개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(ManageButton.interface.ts, ManageButton.tsx, ManageMenu.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:components/Modals/EntityNameModal, ui:components/common/DeleteWidget, ui-core:icons
+- 이어진 모듈: ui-core:icons, ui:utils, ui:components/Modals/EntityNameModal, ui:components/common/DeleteWidget
 
 ## ui:components/common/EntitySummaryDetails
 엔티티 요약 정보(소유자, 티어, 사용량 등) 항목을 만드는 EntitySummaryDetails 컴포넌트. GetInfoElementsProps 를 받는다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(EntitySummaryDetails.tsx); 이름은 그대로
-- 이어진 모듈: schema:entity/data, schema:type, ui-core:components/base/tooltip, ui:components/Database/TableDataCardBody
+- 이어진 모듈: ui-core:icons, schema:entity/data, schema:type, ui-core:components/base/tooltip
 
 ## ui:components/common/EntityTitleSection
 엔티티 제목과 아이콘을 보여 주는 EntityTitleSection 컴포넌트.
@@ -364,15 +360,14 @@ AI 사이드바와 맞춤 화면에서 도메인 범위를 보여주고 바꾸�
 - 이어진 모듈: ui-core:icons, ui-core:components/base/box, ui-core:components/base/buttons, ui-core:components/base/card
 
 ## ui:components/common/FieldCard
-스키마 필드를 카드로 보여 주는 FieldCard 와 중첩 필드용 NestedFieldCardProps 인터페이스.
-- 파일 3개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(FieldCard.tsx); 이름은 그대로
+스키마 필드를 카드로 그리는 FieldCard 와 중첩 필드용 NestedFieldCard.
+- 파일 2개
 - 이어진 모듈: ui:utils, schema:type, ui-core:components/application/tag, schema:entity/data
 
 ## ui:components/common/FilePreviewer
 파일 미리보기 FilePreviewer. resolveRenderer 가 형식에 따라 이미지, PDF, 마크다운, 텍스트 렌더러를 고르고 미지원 형식은 별도로 표시한다.
 - 파일 9개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(MarkdownRenderer.tsx, PdfRenderer.tsx); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(ImageRenderer.tsx, MarkdownRenderer.tsx, PdfRenderer.tsx); 이름은 그대로
 - 이어진 모듈: schema:entity/data, ui-core:components/foundations, ui:components/ContextCenter/DocumentsView, ui-core:components/base/buttons
 
 ## ui:components/common/FilterSelectDropdown
@@ -396,13 +391,12 @@ AI 사이드바와 맞춤 화면에서 도메인 범위를 보여주고 바꾸�
 자격 증명 방식별 oneOf 분기를 고르게 하는 RJSF 필드 AuthSelectField.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AuthSelectField.tsx); 이름은 그대로
-- 이어진 모듈: ui:components/Settings/Services/ServiceConfig, ui-core:components/foundations, ui-core:icons, ui:utils/i18next
+- 이어진 모듈: ui-core:icons, ui:components/Settings/Services/ServiceConfig, ui-core:components/foundations, ui:utils/i18next
 
 ## ui:components/common/Form/JSONSchema/JSONSchemaTemplate
-RJSF 폼의 배열, 불리언, 객체, 설명, 연결 객체 필드 템플릿 모음. ArrayFieldTemplate, ObjectFieldTemplate, ConnectionObjectFieldTemplate 등을 둔다.
-- 파일 6개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(ArrayFieldTemplate.tsx, ConnectionObjectFieldTemplate.tsx, ObjectFieldTemplate.tsx, WorkflowArrayFieldTemplate.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:icons, ui:components/Settings/Services/ServiceConfig, ui:utils, ui-core:components/base/buttons
+JSON 스키마 기반 폼의 템플릿. ObjectFieldTemplate, BooleanFieldTemplate, DescriptionFieldTemplate, 연결 설정용 ConnectionObjectFieldTemplate, WorkflowArrayFieldTemplate.
+- 파일 5개
+- 이어진 모듈: ui-core:icons, ui:components/Settings/Services/ServiceConfig, ui:utils, ui:components/Database/Profiler/ProfilerSettings
 
 ## ui:components/common/Form/JSONSchema/JSONSchemaTemplate/FieldErrorTemplate
 RJSF 폼 필드의 검증 오류 메시지를 표시하는 FieldErrorTemplate 컴포넌트.
@@ -419,7 +413,7 @@ RJSF 폼에서 코드 편집기로 값을 입력하는 CodeWidget 위젯.
 LDAP 그룹과 역할 매핑을 입력하는 LdapRoleMappingWidget 위젯.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(LdapRoleMappingWidget.tsx); 이름은 그대로
-- 이어진 모듈: schema:entity/teams, ui-core:, ui-core:components/base/box, ui-core:components/base/buttons
+- 이어진 모듈: ui-core:components/base/buttons, ui-core:icons, schema:entity/teams, ui-core:
 
 ## ui:components/common/Form/JSONSchema/JsonSchemaWidgets/ManifestJsonWidget
 매니페스트 JSON 입력 위젯. ManifestJsonWidget 과 parseManifestJson, validateEntry 등이 항목 필수값, 타입, 파티션 컬럼을 검증한다.
@@ -448,7 +442,7 @@ LDAP 그룹과 역할 매핑을 입력하는 LdapRoleMappingWidget 위젯.
 엔티티에 연결된 용어집 용어(Glossary Terms)를 보여 주고 편집하는 요약 패널 섹션 GlossaryTermsSection.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(GlossaryTermsSection.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, schema:type, ui:hooks, ui-core:components/application/tag
+- 이어진 모듈: ui:utils, schema:type, ui-core:components/base/buttons, ui:hooks
 
 ## ui:components/common/HeaderBreadcrumb
 화면 상단의 경로(브레드크럼)를 그리는 HeaderBreadcrumb 컴포넌트. getHomeCrumb, getGlossaryHomeCrumb 가 거버넌스 화면들의 홈 경로 항목을 만든다.
@@ -461,12 +455,6 @@ LDAP 그룹과 역할 매핑을 입력하는 LdapRoleMappingWidget 위젯.
 - 파일 1개
 - 이어진 모듈: ui-core:components/base/buttons, ui-core:components/base/tooltip, ui-core:icons, ui:components/ContextCenter/ArticleDetailHeader
 
-## ui:components/common/IconButtons
-편집, 요청, 댓글, 삭제, 추가, 펼침/접힘 등 자주 쓰는 아이콘 버튼 모음. EditIconButton, DeleteIconButton, PlusIconButton 등을 내보낸다.
-- 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(EditIconButton.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:icons, ui:components/Settings/Team/TeamDetails/TeamsHeaderSection, ui-core:components/base/buttons, ui-core:components/base/tooltip
-
 ## ui:components/common/IconPicker
 도메인·데이터 제품·태그에 쓰는 아이콘을 고르는 IconPicker 의 상수와 타입. DEFAULT_ICON_NAME 과 AVAILABLE_ICONS 가 기본 아이콘과 선택 가능한 아이콘 목록을 정한다.
 - 파일 3개
@@ -477,7 +465,7 @@ LDAP 그룹과 역할 매핑을 입력하는 LdapRoleMappingWidget 위젯.
 사용자나 팀이 상속받은 역할(Roles)을 카드로 보여 주는 InheritedRolesCard 컴포넌트.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(InheritedRolesCard.component.tsx); 이름은 그대로
-- 이어진 모듈: schema:entity/teams, ui-core:components/base/card, ui-core:components/foundations, ui:components/Settings/Bot/BotDetails
+- 이어진 모듈: schema:entity/teams, ui-core:components/base/card, ui-core:components/foundations, ui-core:icons
 
 ## ui:components/common/InlineAlert
 화면 안에 경고, 정보 같은 알림 문구를 인라인으로 띄우는 InlineAlert 컴포넌트. InlineAlertType 으로 알림 종류를 구분한다.
@@ -506,25 +494,25 @@ LDAP 그룹과 역할 매핑을 입력하는 LdapRoleMappingWidget 위젯.
 사용 한도(limit)에 도달했을 때 알려 주는 배너 컴포넌트 LimitBanner.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(LimitBanner.tsx); 이름은 그대로
-- 이어진 모듈: ui:components/AppContainer, ui:context/LimitsProvider, ui:utils
+- 이어진 모듈: ui-core:icons, ui-core:components/base/buttons, ui:components/AppContainer, ui:context/LimitsProvider
 
 ## ui:components/common/LineageSection
 엔티티의 리니지(Lineage) 상·하위 항목을 요약해 보여 주는 LineageSection. LineageItemProps 로 각 항목을 그린다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(LineageSection.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui-core:components/base/buttons, ui-core:components/base/divider, ui-core:components/foundations
+- 이어진 모듈: ui-core:icons, ui:utils, ui-core:components/base/buttons, ui-core:components/base/divider
 
 ## ui:components/common/ListPageHeader
 목록 페이지 헤더. createListPageHeaderRenderer 가 ListPageHeaderConfig 설정으로 헤더 렌더 함수를 만든다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ListPageHeader.tsx); 새 이름: SearchHeaderRow
-- 이어진 모듈: ui-core:components/application/page-layout, ui-core:components/base/box, ui-core:components/base/buttons, ui-core:components/foundations
+- 이어진 모듈: ui-core:icons, ui-core:components/application/page-layout, ui-core:components/base/box, ui-core:components/base/buttons
 
 ## ui:components/common/ListView
 항목을 목록 또는 카드 형태로 전환해 보여 주는 ListView 컴포넌트. ListViewOptions 로 보기 방식을 정한다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(ListView.component.tsx, ListView.interface.ts); 이름은 그대로
-- 이어진 모듈: ui:components/common/NextPrevious, ui:components/common/Table, ui:constants, ui-core:components/base/box
+- 이어진 모듈: ui-core:icons, ui:components/Settings/Services, ui:components/common/NextPrevious, ui:components/common/Table
 
 ## ui:components/common/Loader
 페이지 전체 로딩 표시를 그리는 PageLoader 컴포넌트가 든 Loader 모듈.
@@ -542,7 +530,7 @@ LDAP 그룹과 역할 매핑을 입력하는 LdapRoleMappingWidget 위젯.
 점 세 개 형태의 관리 메뉴 버튼 ManageMenuButton. ManageMenuItem 목록을 받아 드롭다운 메뉴로 보여 준다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ManageMenuButton.component.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:components/base/dropdown, ui-core:components/foundations, ui-core:utils, ui:components/DataQuality/TestCases
+- 이어진 모듈: ui-core:components/base/dropdown, ui-core:components/foundations, ui:components/DataQuality/TestCases, ui:context/LimitsProvider
 
 ## ui:components/common/MarkdownEditor
 마크다운 렌더링에 쓰는 사용자 정의 컴포넌트 모듈. preprocessMarkdownText 가 백틱으로 감싼 엔티티 링크를 풀고 getCustomMarkdownComponents 가 렌더러를 만든다.
@@ -554,7 +542,7 @@ LDAP 그룹과 역할 매핑을 입력하는 LdapRoleMappingWidget 위젯.
 마크다운 안의 엔티티 링크를 렌더링하는 EntityMarkdownLink 와 DocumentMarkdownLink. 채팅에 올린 파일은 저장 자산 id 로 Context Center 문서를 연다.
 - 파일 3개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(EntityMarkdownLink.tsx); 이름은 그대로
-- 이어진 모듈: ui:enums, ui:components/common/MarkdownEditor, ui:components/common/PopOverCard, ui:constants
+- 이어진 모듈: ui:enums, ui:utils, ui:components/common/MarkdownEditor, ui:components/common/PopOverCard
 
 ## ui:components/common/MarkdownEditor/EntityPill
 마크다운 에디터 안에서 엔티티를 알약(pill) 모양으로 보여 주는 EntityPill 컴포넌트.
@@ -578,13 +566,13 @@ LDAP 그룹과 역할 매핑을 입력하는 LdapRoleMappingWidget 위젯.
 페이지를 떠나기 전 이동 여부를 확인하는 NavigationGuardModal 확인 모달.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(NavigationGuardModal.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:components/application/modals, ui-core:components/base/buttons, ui-core:components/foundations/featured-icon, ui:pages/AddServicePage
+- 이어진 모듈: ui-core:components/application/modals, ui-core:components/base/buttons, ui-core:components/foundations/featured-icon, ui-core:icons
 
 ## ui:components/common/NextPrevious
 페이지 번호 기반 목록의 이전/다음 페이지 이동을 그리는 NextPrevious 컴포넌트. PagingProps, PagingHandlerParams 를 쓴다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(NextPrevious.tsx); 이름은 그대로
-- 이어진 모듈: ui:components/DataQuality/TestSuite/TestSuiteList, ui:components/IncidentManager, ui:components/TestLibrary/TestDefinitionList, ui:components/DataProducts/InputOutputPortsTab/PortsListView
+- 이어진 모듈: ui-core:icons, ui:components/DataQuality/TestSuite/TestSuiteList, ui:components/IncidentManager, ui:components/TestLibrary/TestDefinitionList
 
 ## ui:components/common/NextPreviousWithOffset
 오프셋 기반 페이징용 이전/다음 이동을 그리는 NextPreviousWithOffset 컴포넌트. NextPreviousWithOffsetProps 로 offset 과 limit 을 다룬다.
@@ -596,7 +584,7 @@ LDAP 그룹과 역할 매핑을 입력하는 LdapRoleMappingWidget 위젯.
 엔티티 개요(Overview) 섹션과 요약 정보 항목을 그리는 모듈. OverviewSection 과 CommonEntitySummaryInfoV1 이 EntityInfoItemV1 목록을 보여 준다.
 - 파일 4개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(CommonEntitySummaryInfoV1.tsx, OverviewSection.interface.ts); 이름은 그대로
-- 이어진 모듈: ui:constants, ui-core:components/base/buttons, ui-core:components/foundations, ui:components/DataAssetSummaryPanelV1
+- 이어진 모듈: ui-core:components/base/buttons, ui-core:components/foundations, ui-core:icons, ui:components/DataAssetSummaryPanelV1
 
 ## ui:components/common/PersonaSelect
 페르소나 하나를 고르는 PersonaSelect. TreeSelect 기반 단일 선택기이며 DomainSelect 와 같은 방식으로 동작한다.
@@ -604,16 +592,14 @@ LDAP 그룹과 역할 매핑을 입력하는 LdapRoleMappingWidget 위젯.
 - 이어진 모듈: ui-core:components/application/tree-select, ui:utils, schema:entity, schema:entity/teams
 
 ## ui:components/common/PopOverCard
-엔티티, 사용자, 팀 위에 마우스를 올리면 뜨는 팝오버 카드 모듈. UserPopOverCard, EntityPopOverCard 와 UserRoles, UserTeams, TeamPopoverContent 가 내용을 채운다.
-- 파일 9개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 9개 바뀜(EntityPopOverCard.tsx, PopoverContent.component.tsx, PopoverTitle.component.tsx, TeamPopoverContent.component.tsx, TeamPopoverTitle.component.tsx, UserPopOverCard.interface.ts 외 3개); 이름은 그대로
+사용자·팀·엔티티 위에 마우스를 올리면 뜨는 팝오버 카드. UserPopOverCard, EntityPopOverCard 와 사용자의 팀(UserTeams)·역할(UserRoles) 목록을 보여 준다.
+- 파일 10개
 - 이어진 모듈: ui:utils, ui:enums, ui:hooks/popover, schema:entity/teams
 
 ## ui:components/common/ProfilePicture
-사용자 프로필 사진 또는 이니셜 아바타를 그리는 ProfilePicture 컴포넌트.
-- 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ProfilePicture.tsx); 이름은 그대로
-- 이어진 모듈: ui:components/discovery/personal-space/InboxPage/components, ui:utils, ui:components/ActivityFeed/ActivityFeedCardNew, schema:entity/teams
+사용자 프로필 사진 ProfilePicture. ProfilePicture.utils 의 getBotAvatar 가 봇 아바타를 고른다.
+- 파일 2개
+- 이어진 모듈: ui:components/discovery/personal-space/InboxPage/components, ui:utils, schema:entity/teams, ui-core:icons
 
 ## ui:components/common/QueryBuilder
 고급 검색용 쿼리 빌더 QueryBuilder 컴포넌트와 QueryBuilderProps 타입.
@@ -624,6 +610,7 @@ LDAP 그룹과 역할 매핑을 입력하는 LdapRoleMappingWidget 위젯.
 ## ui:components/common/QueryBuilder/QueryBuilderCanvas
 쿼리 빌더 캔버스. QueryBuilderCanvas 가 규칙 행, 그룹 카드, 접속사 힌트, 값 셀을 그리고 QueryBuilderCanvas.utils 가 필드와 연산자를 해석한다.
 - 파일 12개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(QueryBuilderAddGroup.tsx, QueryBuilderGroupCard.tsx, QueryBuilderGroupHeader.tsx, QueryBuilderRuleRow.tsx); 이름은 그대로
 - 이어진 모듈: ui-core:components/base/box, ui-core:icons, ui-core:components/base/buttons, ui:components/common/QueryBuilder
 
 ## ui:components/common/QueryBuilder/QueryBuilderCountBanner
@@ -642,49 +629,48 @@ LDAP 그룹과 역할 매핑을 입력하는 LdapRoleMappingWidget 위젯.
 SQL 쿼리 내용을 읽기 전용으로 보여 주는 QueryViewer 컴포넌트.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(QueryViewer.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui-core:components/base/badges, ui-core:components/base/buttons, ui-core:components/base/card
+- 이어진 모듈: ui:utils, ui-core:components/base/badges, ui-core:components/base/card, ui:components/AppRouter
 
 ## ui:components/common/ResizablePanels
-크기를 끌어서 조절할 수 있는 좌우 패널 레이아웃 ResizablePanels 와 ResizableLeftPanels. ResizablePanelsProps 로 각 패널의 내용과 크기를 정한다.
-- 파일 3개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(ResizableLeftPanels.tsx, ResizablePanels.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:components/base/buttons, ui-core:components/base/card, ui:components/common/DocumentTitle, ui:pages/KPIPage
+크기를 조절할 수 있는 좌우 패널 레이아웃. ResizablePanels 와 ResizableLeftPanels 가 패널 폭을 나누고 getEnforcedMinWidthStyle 이 최소 폭을 적용한다.
+- 파일 4개
+- 이어진 모듈: ui-core:components/base/buttons, ui-core:components/base/card, ui-core:icons, ui:components/common/DocumentTitle
 
 ## ui:components/common/RichTextEditor
 마크다운 서식 입력 에디터 RichTextEditor 와 미리보기 컴포넌트 모음. RichTextEditorPreviewerV1 은 더보기 상태에 따라 내용을 줄여 보이고 TaskDescriptionPreviewer 는 태스크 설명을 보여 준다.
 - 파일 5개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(RichTextEditor.interface.ts, RichTextEditorPreviewNew.tsx, RichTextEditorPreviewerV1.tsx, TaskDescriptionPreviewer.tsx); 이름은 그대로
-- 이어진 모듈: ui:components/discovery/personal-space/Profile/tabs/access-control, ui:components/discovery/personal-space/Profile/tabs/members, ui:utils, ui:components/BlockEditor
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 5개 바뀜(RichTextEditor.interface.ts, RichTextEditor.tsx, RichTextEditorPreviewNew.tsx, RichTextEditorPreviewerV1.tsx, TaskDescriptionPreviewer.tsx); 이름은 그대로
+- 이어진 모듈: ui:components/discovery/personal-space/Profile/tabs/access-control, ui:components/discovery/personal-space/Profile/tabs/members, ui:pages/TasksPage/shared, ui:utils
 
 ## ui:components/common/RolesCard
 사용자나 팀에 할당된 역할(Roles)을 카드로 보여 주는 RolesCard 컴포넌트.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(RolesCard.component.tsx, RolesCard.interfaces.ts); 이름은 그대로
-- 이어진 모듈: schema:entity/teams, ui-core:icons, ui-core:, ui-core:components/base/box
+- 이어진 모듈: ui-core:icons, schema:entity/teams, ui-core:, ui-core:components/base/box
 
 ## ui:components/common/RolesElement
 역할(Role) 하나를 이름 라벨로 보여 주는 RolesElement 컴포넌트.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(RolesElement.component.tsx); 이름은 그대로
-- 이어진 모듈: schema:entity/teams, ui-core:components/foundations, ui:components/common/RolesCard, ui:constants
+- 이어진 모듈: schema:entity/teams, ui-core:components/foundations, ui-core:icons, ui:components/common/RolesCard
 
 ## ui:components/common/SearchBarComponent
 목록 위에서 검색어를 입력하는 SearchBar 컴포넌트. SearchBarProps 로 검색어와 변경 동작을 받는다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(SearchBar.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:components/DataInsight, ui:components/common/Table, ui-core:components/base/input, ui-core:icons
+- 이어진 모듈: ui-core:icons, ui:components/DataInsight, ui:components/common/Table, ui-core:components/base/buttons
 
 ## ui:components/common/SectionWithEdit
 제목과 편집 버튼이 붙은 요약 패널 섹션 틀 SectionWithEdit. SectionWithEditProps 로 제목과 편집 동작을 받는다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(SectionWithEdit.interface.ts, SectionWithEdit.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:components/foundations, ui:components/Entity/EntityInfoDrawer, ui:components/common/DataQualitySection, ui:components/common/IconButtons
+- 이어진 모듈: ui-core:components/base/buttons, ui-core:components/foundations, ui-core:icons, ui:components/Entity/EntityInfoDrawer
 
 ## ui:components/common/SelectableList
 항목을 불러와 목록에서 고르는 SelectableList 컴포넌트. SelectableListProps 로 선택 값과 조회 동작을 받는다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(SelectableList.component.tsx); 이름은 그대로
-- 이어진 모듈: schema:entity/data, ui:utils, schema:type, ui-core:components/base/avatar
+- 이어진 모듈: schema:entity/data, ui-core:components/base/buttons, ui:utils, schema:type
 
 ## ui:components/common/SelectionCardGroup
 옵션을 카드 형태로 나열해 하나를 고르게 하는 SelectionCardGroup 과 SelectionCard. SelectionOption 으로 각 선택지를 정의한다.
@@ -820,7 +806,7 @@ SQL 쿼리 내용을 읽기 전용으로 보여 주는 QueryViewer 컴포넌트.
 엔티티 요약 패널의 태그 영역을 보여주고 편집하는 TagsSection 컴포넌트. TagsSectionProps 를 받는다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(TagsSection.tsx); 이름은 그대로
-- 이어진 모듈: schema:type, ui:utils, ui-core:components/application/tag, ui-core:components/base/buttons
+- 이어진 모듈: schema:type, ui-core:components/base/buttons, ui:utils, ui-core:components/application/tag
 
 ## ui:components/common/TeamTypeSelect
 팀 유형(그룹, 부서 등)을 고르는 TeamTypeSelect 선택 컴포넌트. TeamTypeSelectProps 를 받는다.
@@ -855,18 +841,19 @@ SQL 쿼리 내용을 읽기 전용으로 보여 주는 QueryViewer 컴포넌트.
 엔티티에 티어를 지정하고 현재 티어를 보여주는 TierWidget 컴포넌트.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(TierWidget.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, schema:entity/classification, schema:entity/domains, schema:type
+- 이어진 모듈: ui:utils, ui-core:icons, schema:entity/classification, schema:entity/domains
 
 ## ui:components/common/TitleBreadcrumb
 경로를 따라 이동하는 빵부스러기 TitleBreadcrumb 컴포넌트. TitleLink 와 TitleBreadcrumbProps 를 정의한다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(TitleBreadcrumb.component.tsx); 이름은 그대로
 - 이어진 모듈: ui:pages/PoliciesPage/PoliciesDetailPage, ui:utils, ui:components/DataAssets/DataAssetsVersionHeader, ui:components/Entity/EntityHeader
 
 ## ui:components/common/ToggleExpandButton
 목록이나 트리를 모두 펼치거나 접는 ToggleExpandButton 컴포넌트. ToggleExpandButtonProps 를 받는다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ToggleExpandButton.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:components/base/box, ui-core:components/base/buttons, ui:components/APIEndpoint/APIEndpointSchema, ui:components/Topic/TopicSchema
+- 이어진 모듈: ui-core:icons, ui-core:components/base/buttons, ui:components/APIEndpoint/APIEndpointSchema, ui:components/Topic/TopicSchema
 
 ## ui:components/common/UserChip
 사용자나 팀을 칩으로 보여 주는 UserChip 컴포넌트.
@@ -877,18 +864,19 @@ SQL 쿼리 내용을 읽기 전용으로 보여 주는 QueryViewer 컴포넌트.
 사용자를 검색해 고르는 UserSelectableList 컴포넌트. UserSelectableListProps 로 선택 값과 저장 동작을 받는다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(UserSelectableList.component.tsx, UserSelectableList.interface.ts); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:components/common/AnchoredPopover, ui:constants, ui:enums
+- 이어진 모듈: ui:utils, ui-core:icons, ui:components/common/AnchoredPopover, ui:constants
 
 ## ui:components/common/UserTag
 사용자 이름과 프로필 사진을 작은 태그로 보여주는 UserTag 컴포넌트. UserTags 와 UserTagSize 타입을 정의한다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(UserTag.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:components/MyData/Persona/AddEditPersona, ui:components/DataQuality/IncidentManager/TestCaseStatus, ui:components/common/ProfilePicture, ui:components/common/UserSelectableList
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(UserTag.component.tsx, UserTag.interface.ts); 이름은 그대로
+- 이어진 모듈: ui:components/MyData/Persona/AddEditPersona, ui-core:components/base/buttons, ui-core:icons, ui:components/DataQuality/IncidentManager/TestCaseStatus
 
 ## ui:components/common/UserTeamSelectableList
 사용자와 팀을 고르는 UserTeamSelectableList. searchOptions 로 탭별 검색을, getTabCounts 로 탭별 개수를 계산한다.
 - 파일 3개
-- 이어진 모듈: ui:utils, ui:enums, ui:components/IncidentManager, ui:components/WorkflowDefinitions/WorkflowBuilder/forms
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(UserTeamSelectableList.component.tsx); 이름은 그대로
+- 이어진 모듈: ui:utils, ui:enums, ui-core:icons, ui:components/IncidentManager
 
 ## ui:components/common/ValueRendererOnEditCell
 테이블 셀 편집 모드에서 값 종류에 맞춰 입력 방식을 보여주는 ValueRendererOnEditCell 컴포넌트.
@@ -901,12 +889,6 @@ SQL 쿼리 내용을 읽기 전용으로 보여 주는 QueryViewer 컴포넌트.
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ViewToggle.tsx); 없어진 이름: ViewMode
 - 이어진 모듈: ui-core:icons, schema:type, ui-core:components/base/button-group, ui:components/DataProduct
 
-## ui:components/common/WidgetActionButton
-위젯 머리글의 수정, 추가, 댓글, 요청 버튼인 WidgetEditButton, WidgetPlusButton, WidgetCommentButton, WidgetRequestButton 을 제공한다.
-- 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(WidgetActionButton.interface.ts, WidgetActionButton.tsx); 이름은 그대로
-- 이어진 모듈: ui:components/Glossary/GlossaryTerms/tabs, ui-core:icons, ui:utils, ui-core:components/base/buttons
-
 ## ui:components/common/WidgetCard
 제목과 동작 버튼, 본문을 담는 위젯 카드 WidgetCard 컴포넌트. WidgetCardProps 를 받는다.
 - 파일 2개
@@ -914,9 +896,8 @@ SQL 쿼리 내용을 읽기 전용으로 보여 주는 QueryViewer 컴포넌트.
 - 이어진 모듈: ui:components/Glossary/GlossaryTerms/tabs, ui-core:icons, ui-core:components/base/buttons, ui-core:components/base/card
 
 ## ui:components/common/atoms/ProfilePicture
-사용자 프로필 사진 또는 이름 첫 글자를 보여주는 ProfilePicture 컴포넌트.
-- 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ProfilePicture.tsx); 이름은 그대로
+AI 모드(atoms) 용 프로필 사진 컴포넌트 ProfilePicture.
+- 파일 1개
 - 이어진 모듈: ui:utils, schema:entity/teams, ui-core:components/base/avatar, ui-core:components/foundations
 
 ## ui:components/common/atoms/actions
@@ -934,8 +915,8 @@ SQL 쿼리 내용을 읽기 전용으로 보여 주는 QueryViewer 컴포넌트.
 ## ui:components/common/atoms/data
 목록 데이터를 가져오는 useDataFetching, 선택 상태 useSelectionState, URL 쿼리와 상태를 맞추는 useUrlState 훅.
 - 파일 3개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(useDataFetching.tsx); 이름은 그대로
-- 이어진 모듈: ui:components/common/atoms/compositions, ui:components/common/atoms/shared, ui:utils, ui:components/Explore
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(useDataFetching.tsx, useUrlState.tsx); 이름은 그대로
+- 이어진 모듈: ui:components/common/atoms/compositions, ui:components/common/atoms/shared, ui:constants, ui:utils
 
 ## ui:components/common/atoms/domain/compositions
 도메인 목록 화면의 데이터, 필터, 열, 동작을 묶어 제공하는 useDomainListing 훅.
@@ -946,14 +927,18 @@ SQL 쿼리 내용을 읽기 전용으로 보여 주는 QueryViewer 컴포넌트.
 ## ui:components/common/atoms/domain/ui
 도메인과 데이터 제품 목록의 UI 조각. useDomainColumns, useDomainTableColumns, useDomainFilters 훅과 이름, 유형, 소유자, 전문가, 태그 셀 렌더러(domainFieldRenderers)를 둔다.
 - 파일 8개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(DataProductDescriptionField.tsx, useDataProductFilters.tsx, useDomainFilters.tsx, useDomainTableColumns.tsx); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 5개 바뀜(DataProductDescriptionField.tsx, domainFieldRenderers.tsx, useDataProductFilters.tsx, useDomainFilters.tsx, useDomainTableColumns.tsx); 새 이름: renderDomainsCell
 - 이어진 모듈: ui:utils, schema:entity/domains, ui:enums, ui-core:components/base/box
 
 ## ui:components/common/atoms/drawer
-드로어와 폼 모달을 만드는 훅 모음. useDrawer, useFormDrawer, useCompositeDrawer 와 헤더·본문·푸터 훅, AiFormModal, ShowHintToggle(Form Hint 토글)을 제공한다.
-- 파일 9개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(useDrawerBody.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:components/application/slideout-menus, ui-core:components/foundations, ui-core:components/base/box, ui-core:components/base/buttons
+AI 모드 드로어 훅 모음. useDrawer, useFormDrawer, useCompositeDrawer 와 헤더·본문·푸터 훅, 폼 힌트 토글(ShowHintToggle)을 제공한다.
+- 파일 8개
+- 이어진 모듈: ui-core:components/application/slideout-menus, ui-core:components/base/box, ui:components/common/atoms/drawer/formHint, ui-core:components/foundations
+
+## ui:components/common/atoms/drawer/formHint
+드로어 폼 힌트 열. FormHintHeader, FormHintDoc 이 활성 필드의 마크다운 설명을 보여 주고 FormHintEmptyState 가 빈 상태를 보여 준다.
+- 파일 3개
+- 이어진 모듈: ui:components/common/atoms/drawer, ui:components/observability/Alerts, ui-core:icons, ui:components/discovery/personal-space/Profile/tabs/sso
 
 ## ui:components/common/atoms/filters
 목록 화면의 빠른 필터 선택을 다루는 useFilterSelection 과 useQuickFiltersWithComponent 훅.

@@ -8,7 +8,7 @@
 
 ## items.ts
 - 이 파일을 씀 (1): ui:utils/ BlockEditorExtensionsClassBase.ts
-- 이 파일이 씀 (1): ui:components/BlockEditor/ BlockEditor.interface.ts
+- 이 파일이 씀 (10): ui-core:icons/ Headphones01.tsx, Image01.tsx, StickyNote.tsx, Table.tsx, TextEditorAttachment.tsx, TextEditorCode.tsx, TextEditorMention.tsx, VideoRecorder.tsx; ui-core:icons-static/ types.ts; ui:components/BlockEditor/ BlockEditor.interface.ts
 
 ## renderItems.ts
 - 이 파일을 씀 (1): ui:utils/ BlockEditorExtensionsClassBase.ts

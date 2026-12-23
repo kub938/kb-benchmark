@@ -7,7 +7,7 @@
 
 ## AlertDiagnostics.java
 - 이 파일을 씀 (2): service:jdbi3/ EventSubscriptionRepository.java; service:resources/events/subscription/ EventSubscriptionResource.java
-- 이 파일이 씀 (9): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:alerting/ PendingCounts.java; service:alerting/matching/ AlertMatching.java; service:events/consumer/ AlertRows.java; service:events/consumer/ledger/ AlertLedger.java, AlertProgress.java, AlertRecord.java, PendingCount.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (8): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:alerting/ PendingCounts.java; service:alerting/matching/ AlertMatching.java; service:events/consumer/ AlertRows.java; service:events/consumer/ledger/ AlertProgress.java, AlertRecord.java, PendingCount.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (6): schema:events/ destinationHealth.json, eventSubscription.json, subscriptionStatus.json; schema:events/api/ eventSubscriptionDiagnosticInfo.json, eventsRecord.json; schema:type/ changeEvent.json
 
 ## AlertLimits.java

@@ -10,7 +10,7 @@
 - 이 파일이 씀 (3): ui-core:components/application/toast/ toast-store.ts, toast.tsx; ui-core:utils/ cx.ts
 
 ## toast-store.ts
-- 이 파일을 씀 (8): ui-core:components/ index.ts; ui-core:components/application/toast/ index.ts, toast-provider.tsx, toast.tsx; ui-core:components/application/tree-select/ use-tree-select-data.ts; ui-core:stories/ Toast.stories.tsx; ui:utils/ CoverImageUploadUtils.tsx, ToastUtils.ts
+- 이 파일을 씀 (9): ui-core:components/ index.ts; ui-core:components/application/toast/ index.ts, toast-provider.tsx, toast.tsx; ui-core:components/application/tree-select/ use-tree-select-data.ts; ui-core:stories/ Toast.stories.tsx; ui:components/Auth/AuthProviders/ BasicAuthProvider.tsx; ui:utils/ CoverImageUploadUtils.tsx, ToastUtils.ts
 
 ## toast.tsx
 - 이 파일을 씀 (3): ui-core:components/ index.ts; ui-core:components/application/toast/ index.ts, toast-provider.tsx

@@ -12,12 +12,13 @@ openmetadata.yaml 에서 읽은 LLM 설정을 보관하는 LlmConfigHolder. 다�
 ## service:clients/pipeline
 수집 파이프라인 서비스 클라이언트 공통부. PipelineServiceClientFactory 가 클라이언트를 만들고 MeteredPipelineServiceClient 가 호출에 메트릭을 붙인다.
 - 파일 3개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(MeteredPipelineServiceClient.java); 새 이름: addressesPipelinesByName
 - 이어진 모듈: openmetadata-spec/src/main/java/org/openmetadata/sdk, openmetadata-spec/src/main/java/org/openmetadata/sdk/exception, service:resources/apps, schema:entity/services/ingestionPipelines
 
 ## service:clients/pipeline/airflow
 Airflow REST API 로 수집 파이프라인을 배포, 실행, 삭제, 토글하고 로그와 상태를 가져오는 AirflowRESTClient. SSL 설정과 API 버전 감지도 한다.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AirflowRESTClient.java); 새 이름: triggerFailure, triggerFailureStatus, upstreamStatus
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AirflowRESTClient.java); 새 이름: addressesPipelinesByName, triggerFailure, triggerFailureStatus, upstreamStatus
 - 이어진 모듈: openmetadata-spec/src/main/java/org/openmetadata/sdk, openmetadata-spec/src/main/java/org/openmetadata/sdk/exception, schema:entity/services/ingestionPipelines, service:exception
 
 ## service:clients/pipeline/config
@@ -33,8 +34,8 @@ Airflow REST API 로 수집 파이프라인을 배포, 실행, 삭제, 토글하
 ## service:clients/pipeline/k8s
 Kubernetes 에서 수집 파이프라인을 Job, CronJob, OMJob 으로 배포하고 실행하는 K8sPipelineClient. 설정 파싱, 로그 조회, 리소스 모델도 있다.
 - 파일 7개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(K8sPipelineClient.java, OMJob.java); 없어진 이름: OMJobStatus, createDefault
-- 이어진 모듈: service:jdbi3, openmetadata-spec/src/main/java/org/openmetadata/sdk/exception, schema:entity/services/ingestionPipelines, schema:security/ssl
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(K8sPipelineClient.java, K8sPipelineClientConfig.java, OMJob.java); 새 이름: addressesPipelinesByName, buildAutomationLabels, podAnnotations, deleteOMJobsForPipeline, customObjectNames, deleteOMJobIfExists; 없어진 이름: OMJobStatus, createDefault
+- 이어진 모듈: service:jdbi3, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, openmetadata-spec/src/main/java/org/openmetadata/sdk/exception, schema:entity/services/ingestionPipelines
 
 ## service:clients/pipeline/noop
 수집 파이프라인 서비스를 쓰지 않을 때 쓰는 NoopClient. 배포, 실행, 삭제 등 클라이언트 메서드를 아무 동작 없이 구현한다.
@@ -42,29 +43,32 @@ Kubernetes 에서 수집 파이프라인을 Job, CronJob, OMJob 으로 배포하
 - 이어진 모듈: schema:entity/services/ingestionPipelines, openmetadata-spec/src/main/java/org/openmetadata/schema, openmetadata-spec/src/main/java/org/openmetadata/sdk/exception, openmetadata-spec/src/main/java/org/openmetadata/service/clients/pipeline
 
 ## service:jdbi3
-jdbi3 저장소 계층. EntityRepository 와 테이블·대시보드·용어집·태그·KPI 등 엔티티별 Repository, CollectionDAO, ListFilter 가 DB 저장과 조회, 필드 채우기를 맡는다.
-- 이 영역의 파일 8개 (폴더 전체 201개): IngestionPipelineRepository.java, IngestionPipelineStatusParser.java, TestConnectionDefinitionRepository.java, WorkflowDefinitionRepository.java, WorkflowDocStoreDAOs.java, WorkflowInstanceRepository.java, WorkflowInstanceStateRepository.java, WorkflowRepository.java
+엔티티 저장소 계층. EntityRepository 와 엔티티별 Repository, CollectionDAO 와 DAO 인터페이스가 DB 조회와 저장을 맡고, 태그 적용과 컬럼, 활동 스트림, 리니지, 컨텍스트 메모리를 처리한다.
+- 이 영역의 파일 8개 (폴더 전체 211개): IngestionPipelineRepository.java, IngestionPipelineStatusParser.java, TestConnectionDefinitionRepository.java, WorkflowDefinitionRepository.java, WorkflowDocStoreDAOs.java, WorkflowInstanceRepository.java, WorkflowInstanceStateRepository.java, WorkflowRepository.java
 - 이어진 모듈: service:governance/workflows, service:util, schema:type, service:secrets
 
 ## service:logstorage
 파이프라인 실행 로그를 저장하고 읽는 LogStorageInterface 구현 모듈. S3LogStorage 는 S3 에, DefaultLogStorage 는 PipelineServiceClient 에 위임하며 LogStorageFactory 가 설정으로 고른다.
 - 파일 3개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(S3LogStorage.java); 이름은 그대로
 - 이어진 모듈: openmetadata-spec/src/main/java/org/openmetadata/service/logstorage, service:jdbi3, service:monitoring, openmetadata-spec/src/main/java/org/openmetadata/sdk
 
 ## service:logstorage/stream
 수집 파이프라인 실행 로그를 Server-Sent Events 로 실시간 전달하는 모듈. IngestionLogStreamManager 가 요청을 받고 IngestionLogTailer 가 로그를 읽어 LogStreamSubscriber 에 나눠 보낸다.
 - 파일 9개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(IngestionLogStreamFactory.java); 새 이름: isRunGoing, hasNoFinishedRow; 없어진 이름: isStorageRunKey, streamableLogsEnabled
 - 이어진 모듈: schema:entity/services/ingestionPipelines, service:resources/services/ingestionpipelines, openmetadata-spec/src/main/java/org/openmetadata/sdk, common/src/main/java/org/openmetadata/common/utils
 
 ## service:monitoring
 Micrometer 기반 메트릭과 모니터링. MicrometerBundle, JdbiMetricsPlugin, Jetty 메트릭, RequestLatencyContext 요청 지연 측정, IngestionProgressTracker, 서비스 상태 점검 Job을 제공한다.
 - 이 영역의 파일 2개 (폴더 전체 20개): IngestionProgressTracker.java, ServiceProgressStreamer.java
-- 이어진 모듈: schema:entity/services/ingestionPipelines, service:jdbi3, service:resources/services/ingestionpipelines, common/src/main/java/org/openmetadata/common/utils
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(IngestionProgressTracker.java, OntologyMetrics.java, ServiceProgressStreamer.java, UserMetricsServlet.java); 새 이름: ServiceProgressSnapshot, recordCompaction, recordLastCompaction, compactionMeters, compactionTimer, CompactionMeters, record
+- 이어진 모듈: schema:entity/services/ingestionPipelines, service:resources/services/ingestionpipelines, service:jdbi3, common/src/main/java/org/openmetadata/common/utils
 
 ## service:resources/automations
 자동화 워크플로 REST API. WorkflowResource 가 Workflow 엔티티의 목록·생성·수정·삭제와 runAutomationsWorkflow 실행을 처리하고 WorkflowMapper 가 변환한다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(WorkflowResource.java); 새 이름: typedRequest, authorizeTestConnectionTrigger, authorizeReverseIngestionTrigger, isResolvableService, authorizeQueryRunnerTrigger, unauthorizableTrigger, authorizeSparkEngineTrigger, authorizeIngestionPipelineCreate, readsStoredSecrets, requireSecretsReenteredOnRetarget, snapshotRedaction
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(WorkflowResource.java); 새 이름: typedRequest, authorizeTestConnectionTrigger, authorizeReverseIngestionTrigger, isResolvableService, authorizeQueryRunnerTrigger, requireReadable, deleteOwnQueryRun, requireReadableStored, requireReadableIfStored, isReadable, retainReadableHistory, isRequester 외 8개
 - 이어진 모듈: service:security, schema:entity/automations, service:jdbi3, service:security/policyevaluator
 
 ## service:resources/services/connections
@@ -73,10 +77,9 @@ TestConnectionDefinitionResource 가 연결 테스트 정의 REST API 를 제공
 - 이어진 모듈: service:jdbi3, service:, service:resources, service:limits
 
 ## service:resources/services/ingestionpipelines
-수집 파이프라인 REST API. IngestionPipelineResource 가 파이프라인 CRUD, 배포, 실행, 로그, 상태를 처리하고 IngestionPipelineSecrets, ProgressSseManager 가 보안과 진행 스트림을 맡는다.
-- 파일 7개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AgentTypeResolver.java, IngestionPipelineResource.java); 새 이름: masked, snapshotRedaction, addFollowerInternal, deleteFollowerInternal
-- 이어진 모듈: service:security/policyevaluator, schema:entity/services/ingestionPipelines, service:security, service:
+수집 파이프라인(IngestionPipeline) REST API. IngestionPipelineResource 가 생성, 조회, 배포, 실행을 맡고 IngestionPipelineSecrets, IngestionPipelineTriggers, ProgressSseManager 로 비밀값, 실행 권한, 진행률 SSE 를 처리한다.
+- 파일 8개
+- 이어진 모듈: service:security/policyevaluator, service:security, schema:entity/services/ingestionPipelines, service:
 
 ## service:resources/services/ingestionpipelines/run
 엔티티 단위 파이프라인 실행. EntityPipelineRunner 가 엔티티를 소유한 파이프라인을 찾아 테이블 필터나 테스트 케이스 이름으로 소스 설정을 좁혀 실행한다.
@@ -85,9 +88,9 @@ TestConnectionDefinitionResource 가 연결 테스트 정의 REST API 를 제공
 - 이어진 모듈: openmetadata-spec/src/main/java/org/openmetadata/schema, schema:entity/services/ingestionPipelines, schema:type, service:
 
 ## service:util
-서버 공용 유틸. EntityUtil, FullyQualifiedName, EntityETag, AsyncService, DescriptionSanitizer, ChildFieldResolver, FlowableCleanup, OutboundUrlPolicy, ODCSConverter 등이 있다.
-- 이 영역의 파일 5개 (폴더 전체 93개): IngestionPipelineBuilder.java, OpenMetadataConnectionBuilder.java, OrphanIngestionPipelineCleanup.java, PipelineStatusUtils.java, QueryRunnerMessage.java
-- 이어진 모듈: service:jdbi3, schema:entity/services/ingestionPipelines, service:, service:secrets
+서버 공용 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, DescriptionSanitizer, AsyncService, EmailUtil 외에 엔티티 관계 정리, 파티션 관리, CSV 내보내기와 가져오기 메시지 모델이 있다.
+- 이 영역의 파일 5개 (폴더 전체 102개): IngestionPipelineBuilder.java, OpenMetadataConnectionBuilder.java, OrphanIngestionPipelineCleanup.java, PipelineStatusUtils.java, QueryRunnerMessage.java
+- 이어진 모듈: service:jdbi3, service:, schema:entity/services/ingestionPipelines, schema:metadataIngestion
 
 ## openmetadata-spec/src/main/java/org/openmetadata/sdk
 파이프라인 서비스(Airflow 등) 호출 규약. PipelineServiceClientInterface가 파이프라인 실행·로그·중단을 정의하고 RunOptions가 1회 실행 옵션을 담는다.

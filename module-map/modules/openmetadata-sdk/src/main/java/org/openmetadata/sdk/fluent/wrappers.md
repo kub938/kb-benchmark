@@ -1,6 +1,6 @@
 # openmetadata-sdk/src/main/java/org/openmetadata/sdk/fluent/wrappers
 
-SDK의 Fluent 래퍼. FluentTable, FluentPipeline 등이 withDescription, addTag, withOwners 같은 체이닝 호출로 엔티티를 수정하고 save 로 저장한다.
+SDK 의 FluentTable, FluentDashboard 같은 유창한 래퍼. withDescription, addTag, withOwners 로 엔티티를 바꾸고 save 로 서버에 저장한다.
 
 ## FluentChart.java
 - 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
@@ -18,10 +18,6 @@ SDK의 Fluent 래퍼. FluentTable, FluentPipeline 등이 withDescription, addTag
 - 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
 - 쓰는 스키마 (2): schema:entity/data/ dashboard.json; schema:type/ tagLabel.json
 
-## FluentDashboardDataModel.java
-- 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
-- 쓰는 스키마 (2): schema:entity/data/ dashboardDataModel.json; schema:type/ tagLabel.json
-
 ## FluentDataProduct.java
 - 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
 - 쓰는 스키마 (2): schema:entity/domains/ dataProduct.json; schema:type/ tagLabel.json
@@ -33,10 +29,6 @@ SDK의 Fluent 래퍼. FluentTable, FluentPipeline 등이 withDescription, addTag
 ## FluentGlossary.java
 - 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
 - 쓰는 스키마 (2): schema:entity/data/ glossary.json; schema:type/ tagLabel.json
-
-## FluentGlossaryTerm.java
-- 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java
-- 쓰는 스키마 (2): schema:entity/data/ glossaryTerm.json; schema:type/ tagLabel.json
 
 ## FluentMetric.java
 - 이 파일이 씀 (1): openmetadata-sdk/src/main/java/org/openmetadata/sdk/client/ OpenMetadataClient.java

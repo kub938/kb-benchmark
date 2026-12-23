@@ -14,7 +14,7 @@
 
 ## ReindexFailures.component.tsx
 - 이 파일을 씀 (1): ui:components/Settings/Applications/AppLogsViewer/ AppLogsViewer.component.tsx
-- 이 파일이 씀 (15): ui-core:/ index.ts; ui-core:components/application/slideout-menus/ slideout-menu.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui-core:components/foundations/ typography.tsx; ui:components/Settings/Applications/AppLogsViewer/ ReindexFailures.interface.ts; ui:components/common/CopyToClipboardButton/ CopyToClipboardButton.tsx; ui:components/common/Table/ Table.interface.ts, TableV2.tsx; ui:constants/ Applications.constant.ts; ui:rest/ rdfAPI.ts, searchAPI.ts; ui:utils/ ToastUtils.ts; ui:utils/date-time/ DateTimeUtils.ts
+- 이 파일이 씀 (16): ui-core:/ index.ts; ui-core:components/application/slideout-menus/ slideout-menu.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui-core:components/foundations/ typography.tsx; ui:components/Settings/Applications/AppLogsViewer/ ReindexFailures.interface.ts; ui:components/common/CopyButton/ CopyButton.tsx; ui:components/common/Table/ Table.interface.ts, TableV2.tsx; ui:constants/ Applications.constant.ts; ui:hooks/paging/ useSavedPageSize.ts; ui:rest/ rdfAPI.ts, searchAPI.ts; ui:utils/ ToastUtils.ts; ui:utils/date-time/ DateTimeUtils.ts
 
 ## ReindexFailures.interface.ts
 - 이 파일을 씀 (1): ui:components/Settings/Applications/AppLogsViewer/ ReindexFailures.component.tsx

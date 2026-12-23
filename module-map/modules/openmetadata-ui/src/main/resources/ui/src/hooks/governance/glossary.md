@@ -4,5 +4,5 @@
 
 ## useGlossaryProposals.ts
 - 이 파일을 씀 (3): ui:components/Glossary/ GlossaryV1.component.tsx; ui:components/Glossary/GlossaryHeader/ GlossaryHeader.component.tsx; ui:components/Glossary/GlossaryTermTab/ GlossaryTermTab.component.tsx
-- 이 파일이 씀 (9): ui:/ queryClient.ts; ui:constants/ constants.ts; ui:enums/ entity.enum.ts; ui:rest/ contextMemoryAPI.ts, glossaryAPI.ts, tasksAPI.ts; ui:utils/ TaskNavigationUtils.ts; ui:utils/GlossaryReview/ GlossaryReview.types.ts, GlossaryReview.utils.ts
+- 이 파일이 씀 (8): ui:/ queryClient.ts; ui:enums/ entity.enum.ts; ui:rest/ contextMemoryAPI.ts, glossaryAPI.ts, tasksAPI.ts; ui:utils/ TaskNavigationUtils.ts; ui:utils/GlossaryReview/ GlossaryReview.types.ts, GlossaryReview.utils.ts
 - 쓰는 스키마 (2): schema:entity/context/ memoryDerivation.json; schema:entity/data/ glossaryTerm.json

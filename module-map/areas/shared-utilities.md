@@ -10,9 +10,9 @@ Helpers with no area of their own. The ITs that name them, their callers' areas 
 - 이어진 모듈: service:resources/policies, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, schema:type
 
 ## service:util
-서버 공용 유틸. EntityUtil, FullyQualifiedName, EntityETag, AsyncService, DescriptionSanitizer, ChildFieldResolver, FlowableCleanup, OutboundUrlPolicy, ODCSConverter 등이 있다.
-- 파일 93개
-- 이어진 모듈: service:jdbi3, schema:type, service:, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
+서버 공용 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, DescriptionSanitizer, AsyncService, EmailUtil 외에 엔티티 관계 정리, 파티션 관리, CSV 내보내기와 가져오기 메시지 모델이 있다.
+- 파일 102개
+- 이어진 모듈: service:jdbi3, schema:type, service:, service:ontology
 
 ## service:util/branding
 알림 메시지의 브랜딩 값을 제공하는 모듈. MessageBrandingResolver 가 ServiceLoader 로 MessageBrandingProvider 를 찾고 DefaultMessageBrandingProvider 가 제품 이름과 로고 URL 을 돌려준다.
@@ -25,9 +25,9 @@ MySQL·Postgres DB 튜닝 도구. MysqlAutoTuner, PostgresAutoTuner가 테이블
 - 이어진 모듈: service:util
 
 ## service:util/email
-이메일 발송. EmailUtil 이 계정 인증, 비밀번호 재설정, 알림, 초대 메일을 보내고 DefaultTemplateProvider 가 템플릿을, MailQueues 가 발송 큐를 맡는다.
-- 파일 5개
-- 이어진 모듈: schema:email, service:alerting/channel/email, service:jdbi3, service:security/auth
+이메일 발송. EmailUtil 이 계정 상태, 비밀번호 재설정, 초대, 알림 메일을 만들고 DefaultEmailSender 가 SMTP 로 보내며 DefaultTemplateProvider 가 템플릿을 읽고 MailQueues 가 종류별 큐를 둔다.
+- 파일 7개
+- 이어진 모듈: service:alerting/channel/email, schema:email, service:jdbi3, service:security/auth
 
 ## service:util/http
 사용자가 설정한 URL 로 나가는 HTTP 요청. OutboundHttpClients 가 클라이언트를 만들고 DeadlineConnector 가 한 번의 요청 전체에 시간 제한을 둔다.

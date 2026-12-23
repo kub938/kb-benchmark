@@ -20,7 +20,7 @@
 
 ## AddDetailsPageWidgetTabContent.tsx
 - 이 파일을 씀 (1): ui:components/MyData/CustomizableComponents/AddDetailsPageWidgetModal/ AddDetailsPageWidgetModal.tsx
-- 이 파일이 씀 (10): ui-core:components/base/box/ box.tsx; ui-core:components/base/button-group/ button-group.tsx; ui-core:components/foundations/ typography.tsx; ui:components/MyData/CustomizableComponents/AddDetailsPageWidgetModal/ AddDetailsPageWidgetTabContent.interface.ts, AddWidgetPanel.tsx; ui:constants/ CustomizeWidgets.constants.ts; ui:enums/ CustomizablePage.enum.ts; ui:pages/CustomizablePage/ CustomizeStore.ts; ui:utils/ CustomizableLandingPagePureUtils.ts; ui:utils/CustomizeDetailPage/ CustomizeDetailPageClassBase.ts
+- 이 파일이 씀 (9): ui-core:components/base/box/ box.tsx; ui-core:components/base/button-group/ button-group.tsx; ui-core:components/foundations/ typography.tsx; ui:components/MyData/CustomizableComponents/AddDetailsPageWidgetModal/ AddDetailsPageWidgetTabContent.interface.ts, AddWidgetPanel.tsx; ui:constants/ CustomizeWidgets.constants.ts; ui:pages/CustomizablePage/ CustomizeStore.ts; ui:utils/ CustomizableLandingPagePureUtils.ts; ui:utils/CustomizeDetailPage/ CustomizeDetailPageClassBase.ts
 - 쓰는 스키마 (1): schema:system/ui/ page.json
 
 ## AddWidgetPanel.interface.ts

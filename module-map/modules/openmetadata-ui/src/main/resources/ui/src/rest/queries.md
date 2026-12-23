@@ -1,6 +1,6 @@
 # openmetadata-ui/src/main/resources/ui/src/rest/queries
 
-React Query 용 엔티티 조회 쿼리 정의. 테이블, 대시보드, 토픽, 도메인, 용어집 용어 등의 queryKey, queryFn 과 prefetch 함수를 FQN 기준으로 제공한다.
+React Query 용 엔티티 조회 모듈. 테이블, 대시보드, 도메인, 태그, 용어집 용어 등을 FQN 으로 가져오는 queryKey, queryFn, prefetch 함수와 기본 fields 상수를 정의한다.
 
 ## apiCollectionQuery.ts
 - 이 파일을 씀 (1): ui:pages/APICollectionPage/ APICollectionPage.tsx
@@ -21,6 +21,11 @@ React Query 용 엔티티 조회 쿼리 정의. 테이블, 대시보드, 토픽,
 - 이 파일을 씀 (1): ui:pages/ContainerPage/ ContainerPage.tsx
 - 이 파일이 씀 (2): ui:enums/ entity.enum.ts; ui:rest/ storageAPI.ts
 - 쓰는 스키마 (2): schema:entity/data/ container.json; schema:type/ include.json
+
+## criticalAnnouncementsQuery.ts
+- 이 파일을 씀 (4): ui:components/MyData/HomeLandingPage/ AllAnnouncementsDialog.tsx, AnnouncementsRail.tsx, CriticalAnnouncements.tsx; ui:hooks/platform/ useSystemAnnouncements.ts
+- 이 파일이 씀 (1): ui:rest/ announcementsAPI.ts
+- 쓰는 스키마 (1): schema:entity/feed/ announcement.json
 
 ## dashboardDataModelQuery.ts
 - 이 파일을 씀 (1): ui:pages/DataModelPage/ DataModelPage.component.tsx
@@ -56,6 +61,10 @@ React Query 용 엔티티 조회 쿼리 정의. 테이블, 대시보드, 토픽,
 - 이 파일을 씀 (3): ui:components/DataAssets/AssetsSelectionModal/ useAssetSelectionState.ts; ui:components/Domain/DomainDetailPage/ DomainDetailPage.component.tsx; ui:components/Glossary/GlossaryTerms/tabs/ AssetsTabs.component.tsx
 - 이 파일이 씀 (2): ui:enums/ entity.enum.ts; ui:rest/ domainAPI.ts
 - 쓰는 스키마 (1): schema:entity/domains/ domain.json
+
+## domainStyleQuery.ts
+- 이 파일을 씀 (5): ui:components/DataProducts/DataProductsPage/ DataProductsPage.component.tsx; ui:components/Domain/DomainDetailPage/ DomainDetailPage.component.tsx; ui:components/DomainListing/components/ DomainTreeView.tsx; ui:hooks/governance/domain/ useDomainStyles.ts; ui:utils/ CoverImageUploadUtils.tsx
+- 이 파일이 씀 (1): ui:rest/ domainAPI.ts
 
 ## glossaryTermQuery.ts
 - 이 파일을 씀 (1): ui:pages/Glossary/GlossaryPage/ GlossaryPage.component.tsx
@@ -97,7 +106,7 @@ React Query 용 엔티티 조회 쿼리 정의. 테이블, 대시보드, 토픽,
 - 쓰는 스키마 (2): schema:entity/data/ storedProcedure.json; schema:type/ include.json
 
 ## tableQuery.ts
-- 이 파일을 씀 (2): ui:components/ExploreV1/ExploreSearchCard/ ExploreSearchCard.tsx; ui:pages/TableDetailsPageV1/ TableDetailsPageV1.tsx
+- 이 파일을 씀 (3): ui:components/DataQuality/IncidentManager/RunDetailsCard/ RunDetailsCard.tsx; ui:components/ExploreV1/ExploreSearchCard/ ExploreSearchCard.tsx; ui:pages/TableDetailsPageV1/ TableDetailsPageV1.tsx
 - 이 파일이 씀 (4): ui:enums/ entity.enum.ts; ui:rest/ queryAPI.ts, tableAPI.ts; ui:utils/ DatasetDetailsUtils.ts
 - 쓰는 스키마 (1): schema:entity/data/ table.json
 
@@ -107,7 +116,7 @@ React Query 용 엔티티 조회 쿼리 정의. 테이블, 대시보드, 토픽,
 - 쓰는 스키마 (1): schema:entity/classification/ tag.json
 
 ## testSuiteQuery.ts
-- 이 파일을 씀 (1): ui:pages/TestSuiteDetailsPage/hooks/ useTestSuiteDetailsPage.tsx
+- 이 파일을 씀 (2): ui:components/TestLibrary/TestDefinitionDetailsPanel/ useTestDefinitionTestCases.ts; ui:pages/TestSuiteDetailsPage/hooks/ useTestSuiteDetailsPage.tsx
 - 이 파일이 씀 (3): ui:enums/ entity.enum.ts; ui:rest/ ingestionPipelineAPI.ts, testAPI.ts
 - 쓰는 스키마 (2): schema:entity/services/ingestionPipelines/ ingestionPipeline.json; schema:type/ include.json
 

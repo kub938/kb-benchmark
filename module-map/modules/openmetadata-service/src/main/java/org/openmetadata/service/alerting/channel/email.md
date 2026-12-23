@@ -27,7 +27,7 @@
 
 ## EmailPublisher.java
 - 이 파일을 씀 (1): service:alerting/channel/email/ EmailChannel.java
-- 이 파일이 씀 (16): service:/ Entity.java; service:alerting/audience/ EmailRecipient.java, Recipient.java; service:alerting/channel/ Destination.java, IsolatedSends.java; service:alerting/channel/email/ EmailMessage.java, EmailOutcome.java; service:alerting/content/ EventContent.java, HandlebarsNotificationMessageEngine.java; service:alerting/content/render/ ChannelRenderer.java; service:events/consumer/ AlertingSettings.java, EventPublisherException.java, TickMemory.java; service:exception/ CatalogExceptionMessage.java; service:jdbi3/ NotificationTemplateRepository.java; service:util/email/ EmailUtil.java
+- 이 파일이 씀 (18): service:/ Entity.java; service:alerting/audience/ EmailRecipient.java, Recipient.java; service:alerting/channel/ Destination.java, IsolatedSends.java; service:alerting/channel/email/ EmailMessage.java, EmailOutcome.java; service:alerting/content/ EventContent.java, HandlebarsNotificationMessageEngine.java; service:alerting/content/render/ ChannelRenderer.java; service:events/consumer/ AlertingSettings.java, EventPublisherException.java, TickMemory.java; service:exception/ CatalogExceptionMessage.java; service:jdbi3/ NotificationTemplateRepository.java; service:util/email/ DefaultEmailSender.java, EmailSender.java, EmailUtil.java
 - 쓰는 스키마 (4): schema:events/ emailAlertConfig.json, eventSubscription.json, testDestinationStatus.json; schema:type/ changeEvent.json
 
 ## Mailboxes.java

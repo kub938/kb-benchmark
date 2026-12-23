@@ -15,7 +15,7 @@
 
 ## FilterConditionChip.tsx
 - 이 파일을 씀 (1): ui:components/Settings/Services/ServiceConfig/ FilterSectionCard.tsx
-- 이 파일이 씀 (4): ui-core:components/base/buttons/ button.tsx; ui-core:icons/ XClose.tsx; ui:components/Settings/Services/ServiceConfig/ FiltersConfigForm.types.ts, FiltersConfigForm.utils.ts
+- 이 파일이 씀 (4): ui-core:components/base/buttons/ button-utility.tsx; ui-core:icons/ XClose.tsx; ui:components/Settings/Services/ServiceConfig/ FiltersConfigForm.types.ts, FiltersConfigForm.utils.ts
 
 ## FilterConditionComposer.tsx
 - 이 파일을 씀 (1): ui:components/Settings/Services/ServiceConfig/ FilterSectionCard.tsx

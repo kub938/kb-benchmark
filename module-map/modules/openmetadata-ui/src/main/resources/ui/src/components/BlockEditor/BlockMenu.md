@@ -4,4 +4,4 @@
 
 ## BlockMenu.tsx
 - 이 파일을 씀 (1): ui:components/BlockEditor/ EditorSlots.tsx
-- 이 파일이 씀 (1): ui:components/BlockEditor/Extensions/BlockAndDragDrop/ helpers.ts
+- 이 파일이 씀 (3): ui-core:icons/ Copy01.tsx, Trash01.tsx; ui:components/BlockEditor/Extensions/BlockAndDragDrop/ helpers.ts

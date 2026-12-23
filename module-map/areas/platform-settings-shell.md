@@ -17,10 +17,9 @@
 - 이어진 모듈: ui:hooks, ui:rest, ui:utils, schema:configuration
 
 ## ui:components/AppModeSwitcher
-클래식과 AI 인터페이스 전환 UI. AppModeSwitcher, InterfaceModeMenuItem 메뉴 항목, Classic 폐지 안내 카드(ClassicDeprecationCard)를 제공한다.
-- 파일 3개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AppModeSwitcher.tsx, InterfaceModeMenuItem.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:icons, ui-core:components/base/badges, ui:constants, ui-core:components/application/hover-card
+인터페이스 모드 전환기 AppModeSwitcher. 모드 옵션과 트리거 스타일을 정의하고 ClassicDeprecationNotice 가 Classic 모드 지원 중단 안내 카드를 보여 준다.
+- 파일 4개
+- 이어진 모듈: ui-core:icons, ui-core:components/base/badges, ui-core:components/foundations, ui:constants
 
 ## ui:components/AppSidebar
 화면 왼쪽의 앱 사이드바 메뉴를 그리는 AppSidebar 컴포넌트. 메뉴 항목과 현재 경로 강조를 다룬다.
@@ -28,10 +27,9 @@
 - 이어진 모듈: ui:components/AppContainer, ui:components/MyData/LeftSidebar, ui:components/Sidebar, ui:utils
 
 ## ui:components/AuditLog
-감사 로그(Audit Log) 화면. AuditLogList 가 로그 항목 목록을, AuditLogFilters 가 사용자, 엔티티, 기간 등의 필터를 보여 준다.
+감사 로그(AuditLog) 화면. AuditLogList 가 변경 이력을 필드별 이전, 이후 값으로 그리고 AuditLogFilters 가 이벤트 유형과 사용자 필터를 제공하며 AuditLogList.utils 가 변경 값을 파싱한다.
 - 파일 5개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(AuditLogFilters.component.tsx, AuditLogList.component.tsx, AuditLogList.interface.ts); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:components/common/EmptyPlaceholder, ui:types, ui-core:components/base/box
+- 이어진 모듈: ui:utils, ui:types, ui:components/common/EmptyPlaceholder, ui:enums
 
 ## ui:components/Customization/CustomizeTabWidget
 페이지 커스터마이징 화면에서 탭의 위젯을 끌어 놓아 배치하는 CustomizeTabWidget. tabLayouts 와 leftPanelWidget 이 바뀔 때만 위젯 배열을 다시 만든다.
@@ -72,8 +70,8 @@ Learning 리소스의 카테고리(ResourceCategory), 유형, 난이도와 LEARN
 ## ui:components/Learning/LearningIcon
 학습 리소스를 여는 진입 아이콘 LearningIcon 컴포넌트와 LearningIconProps 타입을 둔다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(LearningIcon.component.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:icons, ui-core:components/application/popover, ui-core:components/base/box, ui-core:components/base/buttons
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(LearningIcon.component.tsx, LearningIcon.interface.ts); 이름은 그대로
+- 이어진 모듈: ui-core:components/base/buttons, ui-core:icons, ui-core:components/application/popover, ui-core:components/base/box
 
 ## ui:components/Learning/LearningResourceCard
 학습 리소스 하나를 카드로 표시하는 LearningResourceCard 컴포넌트와 LearningResourceCardProps 타입을 둔다.
@@ -85,7 +83,7 @@ Learning 리소스의 카테고리(ResourceCategory), 유형, 난이도와 LEARN
 학습 리소스 재생기. ResourcePlayerModal 안에서 VideoPlayer, PdfViewer, ArticleViewer, StorylaneTour 로 리소스 유형별 내용을 보여 준다.
 - 파일 6개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(ArticleViewer.component.tsx, ResourcePlayerModal.component.tsx, StorylaneTour.component.tsx, VideoPlayer.component.tsx); 새 이름: ResourcePlayer
-- 이어진 모듈: ui:utils, ui:rest, ui-core:components/foundations, ui-core:icons
+- 이어진 모듈: ui:utils, ui-core:components/foundations, ui-core:icons, ui:rest
 
 ## ui:components/Learning/ResourceTypeIcon
 학습 리소스 유형(영상, 문서, 투어 등)별 아이콘을 그리는 ResourceTypeIcon 컴포넌트.
@@ -164,8 +162,8 @@ Learning 리소스의 카테고리(ResourceCategory), 유형, 난이도와 LEARN
 - 이어진 모듈: ui-core:components/application/page-header, ui-core:components/base/box, ui-core:components/base/buttons, ui-core:components/foundations
 
 ## ui:components/MyData/HomeLandingPage
-홈 랜딩 페이지(HomeLandingPage). 공지 카드와 중요 공지 배너, 공지 레일, 페르소나별 헤더 색, 닫은 공지를 기억하는 useDismissedAnnouncements, 토픽 보기 모드를 다룬다.
-- 파일 18개
+홈 랜딩 페이지 화면 모음. HomeLandingPage, 공지 배너·카드·레일(AnnouncementsRail), 닫은 공지 저장(useDismissedAnnouncements), 토픽 보기(useTopicsView), 헤더 색상을 다룬다.
+- 파일 17개
 - 이어진 모듈: ui:utils, ui:hooks, ui-core:icons, ui-core:components/foundations
 
 ## ui:components/MyData/LandingPageWidgetRenderer
@@ -195,13 +193,13 @@ Learning 리소스의 카테고리(ResourceCategory), 유형, 난이도와 LEARN
 페르소나를 고르는 선택 목록 컴포넌트. PersonaSelectableList 와 항목 렌더러 PersonaListItemRenderer, props 타입 PersonaSelectableListProps 를 둔다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(PersonaSelectableList.component.tsx, PersonaSelectableList.interface.ts); 이름은 그대로
-- 이어진 모듈: schema:entity, ui:utils, ui-core:, ui-core:components/application/popover
+- 이어진 모듈: ui-core:icons, schema:entity, ui:utils, ui-core:
 
 ## ui:components/MyData/RightSidebar
 내 데이터 화면 오른쪽 사이드바의 AnnouncementsWidget(공지)과 FollowingWidget(팔로우 중인 자산) 위젯을 그린다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AnnouncementsWidget.tsx, FollowingWidget.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:enums, ui-core:components/base/box, ui-core:components/foundations
+- 이어진 모듈: ui:utils, ui:enums, ui:constants, ui:rest
 
 ## ui:components/MyData/WelcomeScreen
 첫 로그인 환영 화면(WelcomeScreen). WelcomeScreenGate 가 AI 모드 홈 경로에서 사용자가 닫기 전까지 대신 보여 준다.
@@ -213,7 +211,7 @@ Learning 리소스의 카테고리(ResourceCategory), 유형, 난이도와 LEARN
 내 데이터 화면의 공지 위젯 AnnouncementsWidgetV1. 공지 카드 목록을 보여주고 위젯 공통 틀을 사용한다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AnnouncementsWidgetV1.component.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:components/base/box, ui-core:components/base/buttons, ui-core:components/foundations, ui-core:icons
+- 이어진 모듈: ui-core:icons, ui-core:components/base/box, ui-core:components/base/buttons, ui-core:components/foundations
 
 ## ui:components/MyData/Widgets/AnnouncementsWidgetV1/AnnouncementCardV1
 공지 위젯에 쓰는 카드 AnnouncementCardV1 과 그 내용부 AnnouncementCardV1Content 컴포넌트.
@@ -224,6 +222,7 @@ Learning 리소스의 카테고리(ResourceCategory), 유형, 난이도와 LEARN
 ## ui:components/MyData/Widgets/Common/TopicWidget
 홈의 '따라잡을 토픽' 카드 위젯 공용 부품. TopicCard 와 헤더·푸터, 필터 칩, 소유자 표시, 플랫폼 상태 행, 스파크라인, KPI 진행 행, 활동 문장(ActivitySentence)을 제공한다.
 - 파일 22개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 6개 바뀜(BucketServiceRow.tsx, FailingServiceRow.tsx, TopicCardControls.tsx, TopicFilterChips.tsx, activityVerb.tsx, topics.types.ts); 없어진 이름: TOGGLE_ICON_CLASS
 - 이어진 모듈: ui-core:components/foundations, ui:components/MyData/Widgets/PlatformHealthWidget, ui:utils, ui:components/MyData/Widgets/MyTasksWidget
 
 ## ui:components/MyData/Widgets/Common/WidgetEmptyState
@@ -271,7 +270,7 @@ Learning 리소스의 카테고리(ResourceCategory), 유형, 난이도와 LEARN
 ## ui:components/MyData/Widgets/CuratedAssetsSummaryWidget
 큐레이트된 자산 요약 위젯. 규칙에 맞는 자산 행(CuratedAssetRows)과 규칙 요약, 같은 규칙으로 탐색을 여는 링크를 보여 준다.
 - 파일 3개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(CuratedRuleSummary.tsx); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(CuratedAssetRows.tsx, CuratedAssetsSummaryWidget.tsx, CuratedRuleSummary.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui-core:components/foundations, ui-core:icons, ui:components/MyData/Widgets/Common/TopicWidget
 
 ## ui:components/MyData/Widgets/CuratedAssetsWidget
@@ -330,7 +329,7 @@ KPI 진행 위젯(KpiProgressWidget). 거버넌스 목표와 진행 속도, 기�
 ## ui:components/MyData/Widgets/MyTasksWidget
 내 태스크 위젯(MyTasksWidget). 열린 태스크와 인시던트 요약, 행 선택과 useBulkResolveTasks 일괄 승인·거절, 태스크 목록 경로를 맡는다.
 - 파일 7개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(MyTaskRow.tsx, MyTasksSelectionBar.tsx, MyTasksWidget.constants.ts, MyTasksWidget.tsx); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 5개 바뀜(MyTaskRow.tsx, MyTasksSelectionBar.tsx, MyTasksWidget.constants.ts, MyTasksWidget.tsx, useBulkResolveTasks.ts); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:components/MyData/Widgets/Common/TopicWidget, ui-core:icons, ui:hooks
 
 ## ui:components/MyData/Widgets/PipelineStatusWidget
@@ -365,13 +364,18 @@ KPI 진행 위젯(KpiProgressWidget). 거버넌스 목표와 진행 속도, 기�
 상단 내비게이션 바 NavBar 컴포넌트와 팝업 알림 설정을 담는 PopupAlertClassBase.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(NavBar.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:hooks, ui:utils/i18next, ui-core:components/base/buttons
+- 이어진 모듈: ui:utils, ui-core:icons, ui:constants, ui:hooks
+
+## ui:components/ProductTour
+제품 투어. ProductTour 가 앱 셸에서 투어 열림 여부를 보고, ProductTourModal 이 Storylane 데모를 모달로 보여 준다.
+- 파일 2개
+- 이어진 모듈: ui-core:icons, ui:components/AppRouter, ui:hooks, ui-core:components/application/modals
 
 ## ui:components/Settings/Alerts/AlertsDetails
 알림(Alert) 상세 화면. AlertDetailsComponent 가 알림 설정과 정보를 보여 준다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AlertDetails.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:components/PageHeader, ui:components/common/TitleBreadcrumb, ui:utils/Alerts, schema:events
+- 이어진 모듈: ui-core:icons, ui:components/PageHeader, ui:components/common/TitleBreadcrumb, ui:utils/Alerts
 
 ## ui:components/Settings/Applications/AppDetails
 애플리케이션 상세 화면. AppDetails 가 설정, 스케줄, 최근 실행, 라이브 인덱싱 탭을 그리고 ApplicationsClassBase 가 앱 로고와 스키마를 로드한다.
@@ -389,7 +393,7 @@ KPI 진행 위젯(KpiProgressWidget). 거버넌스 목표와 진행 속도, 기�
 애플리케이션의 실시간 인덱싱(Live Indexing) 상태를 보여 주는 AppLiveIndexing 컴포넌트.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AppLiveIndexing.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:components/common/StatusBadge, ui:components/common/Table, schema:entity/applications, schema:type
+- 이어진 모듈: ui:components/common/StatusBadge, ui:components/common/Table, ui:utils, schema:entity/applications
 
 ## ui:components/Settings/Applications/AppLogo
 애플리케이션 로고를 그리는 AppLogo 컴포넌트. 앱 카드와 상세 화면에서 쓰인다.
@@ -406,11 +410,12 @@ KPI 진행 위젯(KpiProgressWidget). 거버넌스 목표와 진행 속도, 기�
 애플리케이션 실행 이력 표. AppRunsHistory 컴포넌트가 AppRunRecordWithId 목록을 조회해 상태와 실행 시간을 보여 준다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AppRunsHistory.component.tsx, AppRunsHistory.interface.ts); 이름은 그대로
-- 이어진 모듈: schema:entity/applications, ui:components/Settings/Applications/AppSchedule, ui:utils, ui:components/Settings/Applications/AppDetails
+- 이어진 모듈: schema:entity/applications, ui:components/Settings/Applications/AppSchedule, ui:utils, ui-core:icons
 
 ## ui:components/Settings/Applications/AppSchedule
 애플리케이션 스케줄 선택 컴포넌트 AppSchedule. useAppScheduleOptions 가 제공할 실행 주기 옵션을 정한다.
 - 파일 3개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AppSchedule.component.tsx, AppScheduleProps.interface.ts); 이름은 그대로
 - 이어진 모듈: schema:entity/applications, ui:components/Settings/Applications/AppRunsHistory, ui:components/Settings/Applications/AppDetails, ui:components/discovery/personal-space/Profile/tabs/applications
 
 ## ui:components/Settings/Applications/ApplicationCard
@@ -434,11 +439,13 @@ KPI 진행 위젯(KpiProgressWidget). 거버넌스 목표와 진행 속도, 기�
 ## ui:components/Settings/Applications/MarketPlaceAppDetails
 애플리케이션 마켓플레이스 상세 화면(MarketPlaceAppDetails). 앱 정보 탭과 스크린샷(AppScreenshots)을 보여 준다.
 - 파일 3개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(MarketPlaceAppDetails.component.tsx, MarketPlaceAppDetails.interface.ts); 이름은 그대로
 - 이어진 모듈: ui:utils, ui-core:components/base/box, ui-core:components/base/buttons, ui-core:components/foundations
 
 ## ui:components/Settings/Applications/McpApplicationConfiguration
 MCP 애플리케이션 설정 화면. McpApplicationConfiguration 이 useMcpConfiguration 으로 기본 URL 과 허용 origin 을 읽고 저장한다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(McpApplicationConfiguration.tsx, useMcpConfiguration.ts); 이름은 그대로
 - 이어진 모듈: schema:configuration, ui:components/Settings/Applications/AppDetails, ui:utils, schema:settings
 
 ## ui:components/Settings/Applications/plugins
@@ -450,7 +457,7 @@ MCP 애플리케이션 설정 화면. McpApplicationConfiguration 이 useMcpConf
 봇(Bot) 상세 화면. BotDetails 가 봇 정보를 보여 주고 AuthMechanism 과 AuthMechanismForm 이 봇 인증 토큰과 방식을 관리한다.
 - 파일 4개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(AuthMechanism.tsx, AuthMechanismForm.tsx, BotDetails.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, schema:entity/teams, ui-core:components/base/buttons, ui-core:components/foundations
+- 이어진 모듈: ui:utils, schema:entity/teams, ui-core:icons, ui-core:components/base/buttons
 
 ## ui:components/Settings/Bot/BotListV1
 봇 목록 화면. BotListV1 컴포넌트가 커서 기반 페이지네이션으로 봇을 조회해 표로 보여 준다.
@@ -500,14 +507,14 @@ MCP 애플리케이션 설정 화면. McpApplicationConfiguration 이 useMcpConf
 - 이어진 모듈: ui-core:components/base/grid, ui:components/Settings/SettingItemCard, ui:constants, ui:hooks
 
 ## ui:components/Settings/Services
-서비스 목록 화면. Services 컴포넌트가 데이터베이스, 메시징 등 서비스 유형별 서비스를 조회해 표나 카드로 보여 준다.
-- 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(Services.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:constants, ui:components/common/RichTextEditor, ui:interface
+설정의 서비스 목록 화면 Services. 서비스 카테고리별 목록을 보여 주며 NO_URL_FILTERS 상수를 쓴다.
+- 파일 2개
+- 이어진 모듈: ui:utils, ui:constants, schema:type, ui:components/common/ListView
 
 ## ui:components/Settings/Services/AddIngestion
 인제스천 파이프라인 추가와 편집 화면. AddIngestion 컴포넌트가 단계별로 워크플로 설정을 받고 AddIngestionHandle 로 외부에서 제어된다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AddIngestion.component.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:enums, ui:hooks, schema:api/services/ingestionPipelines
 
 ## ui:components/Settings/Services/AddIngestion/IngestionNameCard
@@ -519,18 +526,19 @@ MCP 애플리케이션 설정 화면. McpApplicationConfiguration 이 useMcpConf
 인제스천 워크플로 폼의 객체 필드 레이아웃. IngestionObjectFieldTemplate 이 RJSF 객체 속성을 접이식 영역으로 그린다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(IngestionObjectFieldTemplate.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:icons, ui:constants, ui-core:components/base/buttons, ui-core:components/base/card
+- 이어진 모듈: ui-core:icons, ui:constants, ui-core:components/base/box, ui-core:components/base/buttons
 
 ## ui:components/Settings/Services/AddIngestion/IngestionOwnersField
 수집(Ingestion) 추가 단계에서 소유자를 고르는 IngestionOwnersField 컴포넌트.
 - 파일 1개
-- 이어진 모듈: ui-core:components/base/input, schema:entity, ui-core:components/application/owner, ui:components/Settings/Services/AddIngestion
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(IngestionOwnersField.tsx); 이름은 그대로
+- 이어진 모듈: ui-core:components/base/input, ui-core:icons, schema:entity, ui-core:components/application/owner
 
 ## ui:components/Settings/Services/AddIngestion/Steps
 수집 스케줄 단계. ScheduleInterval 과 ScheduleSelectionCards 가 주기를 고르고 validateCronExpression 이 크론 표현식을 검증한다.
 - 파일 6개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(ScheduleInterval.tsx, ScheduleSelectionCards.tsx); 이름은 그대로
-- 이어진 모듈: ui:components/DataQuality/AddDataQualityTest/components, ui:constants, ui:utils, ui-core:components/application/form-field
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 5개 바뀜(ScheduleInterval.tsx, ScheduleInterval.types.ts, ScheduleInterval.utils.ts, ScheduleIntervalStep.tsx, ScheduleSelectionCards.tsx); 이름은 그대로
+- 이어진 모듈: ui-core:icons, ui:components/DataQuality/AddDataQualityTest/components, ui:constants, ui:utils
 
 ## ui:components/Settings/Services/AddService/ServiceFlowStepper
 서비스 추가 단계 진행 표시. ServiceFlowStepper 컴포넌트가 서비스 생성 흐름의 현재 단계를 보여 준다.
@@ -554,7 +562,7 @@ MCP 애플리케이션 설정 화면. McpApplicationConfiguration 이 useMcpConf
 서비스의 인제스천 탭. Ingestion 컴포넌트가 파이프라인 목록을 보여 주고 AddIngestionButton 이 파이프라인 유형별 추가 버튼을 제공한다.
 - 파일 4개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(AddIngestionButton.component.tsx, AddIngestionButton.interface.ts, Ingestion.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, schema:entity/services/ingestionPipelines, ui:components/ServiceAgents/components, ui:enums
+- 이어진 모듈: ui:utils, ui-core:icons, schema:entity/services/ingestionPipelines, ui:components/ServiceAgents/components
 
 ## ui:components/Settings/Services/Ingestion/IngestionListTable
 인제스천 파이프라인 표. IngestionListTable 컴포넌트가 ModifiedIngestionPipeline 목록의 상태, 스케줄, 동작 열을 그린다.
@@ -572,7 +580,7 @@ MCP 애플리케이션 설정 화면. McpApplicationConfiguration 이 useMcpConf
 인제스천 파이프라인 행의 동작 버튼. PipelineActions 와 PipelineActionsDropdown 이 실행, 편집, 삭제, 배포, 중지 동작을 제공한다.
 - 파일 4개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(PipelineActions.interface.ts, PipelineActions.tsx, PipelineActionsDropdown.interface.ts, PipelineActionsDropdown.tsx); 이름은 그대로
-- 이어진 모듈: schema:entity/services/ingestionPipelines, ui:utils, schema:entity/policies/accessControl, ui-core:components/base/buttons
+- 이어진 모듈: ui-core:icons, schema:entity/services/ingestionPipelines, ui:utils, schema:entity/policies/accessControl
 
 ## ui:components/Settings/Services/Ingestion/IngestionPipelineList
 인제스천 파이프라인 목록 화면. IngestionPipelineList 컴포넌트가 이름 정렬, 검색, 페이지네이션으로 파이프라인을 조회한다.
@@ -607,6 +615,7 @@ MCP 애플리케이션 설정 화면. McpApplicationConfiguration 이 useMcpConf
 ## ui:components/Settings/Services/ServiceAttributes
 서비스 상세의 속성 카드 ServiceAttributesCard. 편집 권한이 없으면 편집 버튼을 숨긴다.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ServiceAttributesCard.tsx); 이름은 그대로
 - 이어진 모듈: schema:entity/services, ui-core:, ui-core:components/base/buttons, ui-core:components/base/input
 
 ## ui:components/Settings/Services/ServiceConfig
@@ -635,7 +644,8 @@ MCP 애플리케이션 설정 화면. McpApplicationConfiguration 이 useMcpConf
 ## ui:components/Settings/Team/TeamDetails
 팀 상세 화면 TeamDetailsV1. 팀 탭, TeamHierarchy 드래그 이동 계층 표, RolesAndPoliciesList 역할·정책 목록, getTabs 를 담당한다.
 - 파일 7개
-- 이어진 모듈: ui:utils, ui:enums, schema:entity/teams, ui:components/Settings/Team/TeamDetails/TeamsHeaderSection
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(RolesAndPoliciesList.tsx, TeamDetailsV1.tsx); 이름은 그대로
+- 이어진 모듈: ui:utils, ui:enums, ui-core:icons, schema:entity/teams
 
 ## ui:components/Settings/Team/TeamDetails/TeamsHeaderSection
 팀 상세 상단 영역. TeamsInfo 가 팀 정보, TeamsSubscription 이 구독 웹훅, TeamsHeadingLabel 이 제목을 보여 주고 TeamHierarchyNameCell 이 계층 표의 이름 셀을 그린다.
@@ -647,13 +657,13 @@ MCP 애플리케이션 설정 화면. McpApplicationConfiguration 이 useMcpConf
 팀 상세의 사용자 탭. UserTab 컴포넌트가 팀 소속 사용자를 조회해 표로 보여 주고 사용자 추가와 제거를 처리한다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(UserTab.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, schema:entity/teams, ui:components/common/EmptyPlaceholder, ui:constants
+- 이어진 모듈: ui:utils, ui-core:icons, schema:entity/teams, ui:components/common/EmptyPlaceholder
 
 ## ui:components/Settings/Team/TeamImportResult
 팀 CSV 가져오기 결과 화면. TeamImportResult 컴포넌트가 TeamCSVRecord 별 성공과 실패를 표로 보여 준다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(TeamImportResult.component.tsx); 이름은 그대로
-- 이어진 모듈: schema:type, ui:components/common/Table, ui-core:components/base/box, ui-core:components/foundations
+- 이어진 모듈: schema:type, ui-core:icons, ui:components/common/Table, ui-core:components/base/box
 
 ## ui:components/Settings/Team/TeamsSelectable
 팀을 선택하는 TeamsSelectable 컴포넌트와 buildTeamsSelectableTree 가 만드는 팀 트리. TeamsSelectableNew 신형 버전도 있다.
@@ -665,7 +675,7 @@ MCP 애플리케이션 설정 화면. McpApplicationConfiguration 이 useMcpConf
 사용자 CSV 가져오기 결과 화면. UserImportResult 컴포넌트가 UserCSVRecord 별 성공과 실패를 표로 보여 준다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(UserImportResult.component.tsx); 이름은 그대로
-- 이어진 모듈: schema:type, ui:components/common/Table, ui-core:components/base/box, ui-core:components/foundations
+- 이어진 모듈: schema:type, ui-core:icons, ui:components/common/Table, ui-core:components/base/box
 
 ## ui:components/Settings/Users
 사용자 프로필 화면. Users 컴포넌트가 UserPageTabs 탭으로 활동, 자산, 토큰을 보여 주고 ChangePasswordForm 이 비밀번호 변경을 받는다.
@@ -689,13 +699,13 @@ MCP 애플리케이션 설정 화면. McpApplicationConfiguration 이 useMcpConf
 사용자 생성 폼. CreateUser 컴포넌트가 이메일, 팀, 역할, 봇 여부 등 CreateUserFormData 를 받아 제출한다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(CreateUser.component.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:components/application/form-field, ui-core:icons, ui:rest, ui:utils
+- 이어진 모듈: ui-core:components/application/form-field, ui:rest, ui:utils, schema:api/teams
 
 ## ui:components/Settings/Users/UserProfileIcon
 내비게이션 바의 사용자 프로필 아이콘 메뉴. UserProfileIcon 컴포넌트가 사용자 이름, 팀, 페르소나 전환, 로그아웃을 보여 준다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(UserProfileIcon.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui-core:icons, schema:entity, ui-core:components/base/badges
+- 이어진 모듈: ui-core:icons, ui:utils, schema:entity, ui-core:components/base/badges
 
 ## ui:components/Settings/Users/UserProfilePersona
 사용자 프로필의 페르소나 영역. UserProfilePersona 컴포넌트가 사용자에게 지정된 페르소나를 보여 주고 변경하게 한다.
@@ -719,19 +729,19 @@ MCP 애플리케이션 설정 화면. McpApplicationConfiguration 이 useMcpConf
 사용자 프로필 화면에서 팀이나 폴리시를 통해 상속받은 역할을 보여주는 UserProfileInheritedRoles 컴포넌트.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(UserProfileInheritedRoles.component.tsx); 이름은 그대로
-- 이어진 모듈: schema:entity/teams, ui-core:components/base/divider, ui-core:components/foundations, ui:components/Settings/Users/UsersProfile/UserProfileRoles
+- 이어진 모듈: schema:entity/teams, ui-core:components/base/divider, ui-core:components/foundations, ui-core:icons
 
 ## ui:components/Settings/Users/UsersProfile/UserProfileRoles
 사용자 프로필 화면에서 사용자에게 직접 지정된 역할을 보여주고 편집하는 UserProfileRoles 컴포넌트.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(UserProfileRoles.component.tsx); 이름은 그대로
-- 이어진 모듈: schema:entity/teams, ui:utils, ui-core:, ui-core:components/application/popover
+- 이어진 모듈: ui-core:icons, schema:entity/teams, ui:utils, ui-core:
 
 ## ui:components/Settings/Users/UsersProfile/UserProfileTeams
 사용자 프로필 화면에서 사용자가 속한 팀 목록을 보여주고 편집하는 UserProfileTeams 컴포넌트.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(UserProfileTeams.component.tsx); 이름은 그대로
-- 이어진 모듈: schema:entity, schema:entity/teams, ui-core:components/application/popover, ui-core:components/base/box
+- 이어진 모듈: ui-core:icons, schema:entity, schema:entity/teams, ui-core:components/application/popover
 
 ## ui:components/Settings/Users/UsersTab
 사용자 설정 화면의 탭에서 사용자 목록을 보여주는 UsersTab 컴포넌트.
@@ -748,13 +758,13 @@ MCP 애플리케이션 설정 화면. McpApplicationConfiguration 이 useMcpConf
 AI 사이드바의 시작 화면인 Home 앱 모듈. homeModule 이 홈 메뉴 항목과 라우트를 등록한다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(home.module.tsx); 이름은 그대로
-- 이어진 모듈: ui:components/platform/ai-shell, ui:constants, ui:utils
+- 이어진 모듈: ui-core:icons, ui:components/platform/ai-shell, ui:constants, ui:utils
 
 ## ui:components/discovery/personal-space
 개인 공간(Inbox, My Data) 앱 모드 모듈. personalSpaceModule, 라우트 상수, Inbox 열린 태스크 수 쿼리(openTaskCountQuery)와 쿼리 키를 정의한다.
 - 파일 4개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(personalSpace.constants.ts, personalSpace.module.tsx); 새 이름: INBOX_ACTIVITY_FILTER_PARAM, INBOX_MY_ASSETS_ACTIVITY_PATH
-- 이어진 모듈: ui:components/discovery/personal-space/InboxPage, ui:components/MyData/Widgets/MyTasksWidget, ui:components/discovery/personal-space/InboxIconButton, ui:constants
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(inbox.constants.ts, personalSpace.constants.ts, personalSpace.module.tsx); 새 이름: TASK_GROUPING_LABEL_KEY, INBOX_ACTIVITY_FILTER_PARAM, INBOX_MY_ASSETS_ACTIVITY_PATH
+- 이어진 모듈: ui:components/discovery/personal-space/InboxPage, ui:components/discovery/personal-space/InboxPage/components, ui:components/MyData/Widgets/MyTasksWidget, ui:components/discovery/personal-space/InboxIconButton
 
 ## ui:components/discovery/personal-space/AIUserMenu
 AI 모드의 사용자 메뉴 AIUserMenu. 전환 가능한 페르소나(getUserPersonas)와 언어(getLanguageName)를 고르는 항목을 제공한다.
@@ -766,23 +776,23 @@ AI 모드의 사용자 메뉴 AIUserMenu. 전환 가능한 페르소나(getUserP
 사이드바와 접힌 Rail 에 쓰는 인박스 실행 버튼. InboxIconButton 이 인박스로 이동시키고 열린 작업 수 배지를 표시한다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(InboxIconButton.tsx); 이름은 그대로
-- 이어진 모듈: ui:components/discovery/personal-space, ui:hooks, ui-core:components/base/tooltip, ui:components/platform/ai-shell/Sidebar
+- 이어진 모듈: ui-core:icons, ui:components/discovery/personal-space, ui:hooks, ui-core:components/base/tooltip
 
 ## ui:components/discovery/personal-space/InboxPage
-개인 공간의 받은 편지함(Inbox) 페이지. 활동과 태스크 탭, 활동 종류, 태스크 상세 descriptor, 목록 필터, 해결 액션, 타임라인, 무한 스크롤 목록 훅을 담당한다.
-- 파일 23개
-- 이어진 모듈: ui:components/discovery/personal-space/InboxPage/components, schema:type, ui-core:icons, ui:utils
+개인 공간의 Inbox 페이지. InboxPage 가 Activity 와 Triage 탭을 두고 활동 피드와 태스크 큐(useTaskQueue)를 보여 주며, 태스크 상세·해결 동작·타임라인·통계 타일 유틸과 활동·태스크 건수 훅을 담는다.
+- 파일 28개
+- 이어진 모듈: ui:components/discovery/personal-space/InboxPage/components, ui:utils, ui-core:icons, schema:type
 
 ## ui:components/discovery/personal-space/InboxPage/components
-받은 편지함의 하위 컴포넌트. ActivityFeedItem 활동 카드와 스레드, 태스크 목록 항목, TaskDetailPanel 상세, 해결 모달, 담당자 선택, 타임라인, 통계 타일을 그린다.
-- 파일 29개
+Inbox 화면 컴포넌트. ActivityFeedItem, ActivityToolbar, 태스크 목록 항목과 툴바, TaskDetailPanel, TaskActionCommentModal, TaskTransitionFormModal, TaskTitle 등을 그린다.
+- 파일 31개
 - 이어진 모듈: ui-core:icons, ui:components/discovery/personal-space/InboxPage, ui:utils, ui-core:components/base/box
 
 ## ui:components/discovery/personal-space/InboxPage/tabs
 인박스의 두 탭. ActivityTab 이 사용자 활동 목록을, TasksTab 이 작업 목록과 상태별 개수(TASK_STATUS_COUNTS_QUERY_KEY)를 보여준다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(ActivityTab.tsx, TasksTab.tsx); 없어진 이름: TASK_STATUS_COUNTS_QUERY_KEY
-- 이어진 모듈: ui:components/discovery/personal-space/InboxPage, ui:components/discovery/personal-space/InboxPage/components, ui:components/common/EmptyPlaceholder, ui-core:icons
+- 이어진 모듈: ui:components/discovery/personal-space/InboxPage, ui:components/discovery/personal-space/InboxPage/components, ui:components/common/EmptyPlaceholder, ui:utils
 
 ## ui:components/discovery/personal-space/MyData
 개인 공간의 My Data 화면. MyData 가 내 자산과 통계 카드를 묶어 보여준다.
@@ -811,16 +821,18 @@ AI 모드의 사용자 메뉴 AIUserMenu. 전환 가능한 페르소나(getUserP
 ## ui:components/discovery/personal-space/Profile
 개인 공간 프로필 페이지. ProfilePage 와 사이드 내비(profileNavConfig), OwnProfile 내 프로필, OtherUserProfile, ProfileDetailsPanel, 비밀번호 변경 가능 판별을 다룬다.
 - 파일 9개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(ProfileDetailsPanel.tsx, ProfilePage.tsx, profileNavConfig.tsx); 이름은 그대로
 - 이어진 모듈: ui-core:icons, ui:components/discovery/personal-space/Profile/tabs/members, ui:components/discovery/personal-space/Profile/components, ui:hooks
 
 ## ui:components/discovery/personal-space/Profile/components
-프로필 설정 행 컴포넌트. 액세스 토큰, 비밀번호 변경과 강도 표시, 페르소나·팀·역할·도메인 행, 설명·표시 이름 편집, SettingsSection 카드를 제공한다.
-- 파일 19개
-- 이어진 모듈: ui:utils, schema:entity/teams, ui-core:components/foundations, ui:components/discovery/personal-space/Profile/tabs/platform-settings
+개인 프로필 설정 페이지의 행 컴포넌트. 페르소나·팀·역할·도메인 행, 비밀번호 변경과 강도(PasswordStrength), 액세스 토큰, 미저장 변경 안내를 다룬다.
+- 파일 20개
+- 이어진 모듈: ui:utils, schema:entity/teams, ui:components/discovery/personal-space/Profile/tabs/platform-settings, ui-core:components/foundations
 
 ## ui:components/discovery/personal-space/Profile/customProperties
 사용자 프로필의 커스텀 속성 목록. CustomPropertiesList, CustomPropertyRow, UserCustomPropertiesList 가 사용자 접근 권한에 따라 속성을 보여 준다.
 - 파일 6개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(CustomPropertyRow.tsx); 이름은 그대로
 - 이어진 모듈: ui:components/common/CustomPropertyTable/CustomPropertyCard, ui-core:icons, ui:hooks/discovery/personal-space, ui-core:components/base/box
 
 ## ui:components/discovery/personal-space/Profile/tabs
@@ -832,12 +844,14 @@ AI 모드의 사용자 메뉴 AIUserMenu. 전환 가능한 페르소나(getUserP
 ## ui:components/discovery/personal-space/Profile/tabs/access-control
 프로필 설정의 접근 제어 탭. 역할과 정책 목록·상세, 규칙 폼과 표, 감사 로그와 필터, 권한 디버거, 사용자 권한 화면(AccessControlPanel)을 담당한다.
 - 파일 18개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 13개 바뀜(AccessControlAddPolicyForm.tsx, AccessControlAddRoleForm.tsx, AccessControlAuditLogsPanel.tsx, AccessControlLanding.tsx, AccessControlPanel.tsx, AccessControlPoliciesPanel.tsx 외 7개); 이름은 그대로
 - 이어진 모듈: ui:utils, ui-core:icons, ui-core:components/base/buttons, ui:rest
 
 ## ui:components/discovery/personal-space/Profile/tabs/applications
 프로필 설정의 애플리케이션 탭. ApplicationsPanel 목록, 마켓플레이스, AppInstall 설치, AppDetail 상세, 스케줄 편집, AppConfigForm 과 McpConfigForm 설정 폼을 다룬다.
 - 파일 14개
-- 이어진 모듈: ui-core:icons, ui:utils, ui-core:components/base/box, ui-core:components/base/buttons
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 11개 바뀜(AppConfigForm.tsx, AppDetail.tsx, AppInstall.tsx, AppScheduleEdit.tsx, ApplicationCard.tsx, Applications.types.ts 외 5개); 없어진 이름: PAGE_SIZE_OPTIONS
+- 이어진 모듈: ui-core:icons, ui:utils, ui-core:components/base/box, ui:hooks
 
 ## ui:components/discovery/personal-space/Profile/tabs/bots
 프로필 모달의 Bots 탭. 봇 목록, 추가 폼(BotAddForm), 상세, 토큰 발급과 만료 기간 선택(BotTokenSection)을 맡는다.
@@ -848,23 +862,25 @@ AI 모드의 사용자 메뉴 AIUserMenu. 전환 가능한 페르소나(getUserP
 ## ui:components/discovery/personal-space/Profile/tabs/custom-properties
 프로필 설정의 커스텀 속성 관리 탭. 엔티티 유형 그룹 목록, 속성 추가·수정·상세 페이지, 해시 경로 해석(parseCustomPropertiesHash), 페이로드 변환을 담당한다.
 - 파일 9개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 7개 바뀜(CustomPropertiesAddPage.tsx, CustomPropertiesDetailPage.tsx, CustomPropertiesEditPage.tsx, CustomPropertiesLandingPage.tsx, CustomPropertiesPanel.tsx, CustomPropertiesPanel.types.ts 외 1개); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:constants, schema:entity, ui-core:components/base/box
 
 ## ui:components/discovery/personal-space/Profile/tabs/governance
 프로필 모달의 Governance 탭. 용어집(Glossary) 목록과 폼, 인테이크(Intake) 목록과 폼, 랜딩 화면을 제공한다.
 - 파일 8개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 6개 바뀜(Governance.utils.ts, GovernanceGlossaryFormPage.tsx, GovernanceGlossaryList.tsx, GovernanceIntakeFormPage.tsx, GovernanceIntakeList.tsx, GovernanceLanding.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:icons, ui:utils, ui:rest, schema:governance
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 7개 바뀜(Governance.utils.ts, GovernanceGlossaryFormPage.tsx, GovernanceGlossaryList.tsx, GovernanceIntakeFormPage.tsx, GovernanceIntakeList.tsx, GovernanceLanding.tsx 외 1개); 이름은 그대로
+- 이어진 모듈: ui:utils, ui-core:icons, ui:pages/GlossaryTermRelationSettings, ui:rest
 
 ## ui:components/discovery/personal-space/Profile/tabs/members
 프로필 설정의 멤버(Members) 탭. 사용자와 팀 목록·상세, 사용자 생성과 CSV 가져오기, 온라인 사용자, 팀 계층 드래그, 사용자 상세 접근 권한과 헤더 훅을 다룬다.
 - 파일 31개
-- 이어진 모듈: ui:utils, ui-core:icons, ui-core:components/base/box, ui-core:components/base/buttons
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 23개 바뀜(Members.constants.ts, Members.types.ts, Members.utils.ts, MembersAddTeamForm.tsx, MembersAssetsTab.tsx, MembersCreateUserForm.tsx 외 17개); 새 이름: TEAMS_TABLE_SCROLL, TEAMS_PAGE_SIZE_OPTIONS
+- 이어진 모듈: ui:utils, ui-core:icons, ui-core:components/base/buttons, ui:constants
 
 ## ui:components/discovery/personal-space/Profile/tabs/notification
 프로필 모달의 Notification 탭. 알림 규칙 목록·상세·폼, 대상(destination) 설정, 필터 편집기, 최근 이벤트, 진단 정보와 알림 섹션 구성을 맡는다.
 - 파일 15개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 9개 바뀜(Notification.utils.ts, NotificationAlertConfigView.tsx, NotificationAlertDetail.tsx, NotificationAlertForm.tsx, NotificationAlertsPanel.tsx, NotificationLanding.tsx 외 3개); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 12개 바뀜(Notification.utils.ts, NotificationAlertArgFields.tsx, NotificationAlertConfigView.tsx, NotificationAlertDetail.tsx, NotificationAlertForm.tsx, NotificationAlertsPanel.tsx 외 6개); 이름은 그대로
 - 이어진 모듈: ui:utils, ui-core:icons, ui-core:components/base/box, ui:context/PermissionProvider
 
 ## ui:components/discovery/personal-space/Profile/tabs/permissions
@@ -877,22 +893,23 @@ Permissions 탭의 섹션 컴포넌트. MembershipSection, DirectRolesSection, T
 프로필 모달의 Personas 탭. 페르소나 목록, 추가 폼, 상세, 사용자 탭, 커스터마이즈 카테고리 그리드와 전체 화면 카테고리 판단을 맡는다.
 - 파일 9개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 7개 바뀜(PersonaAddForm.tsx, PersonaCustomizeGrid.tsx, PersonaDetail.tsx, PersonaUsersTab.tsx, Personas.utils.ts, PersonasLanding.tsx 외 1개); 이름은 그대로
-- 이어진 모듈: ui-core:icons, ui:utils, ui-core:components/base/box, ui-core:components/base/buttons
+- 이어진 모듈: ui:utils, ui-core:icons, ui-core:components/base/box, ui-core:components/base/buttons
 
 ## ui:components/discovery/personal-space/Profile/tabs/personas/customize
 페르소나 UI 커스터마이즈 편집기. 랜딩 페이지, 마켓플레이스, 내비게이션, AI 사이드바, 앱 레이아웃, 엔티티 페이지를 편집하고 savePersonaDocument 로 저장한다.
 - 파일 11개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(AiSidebarEditor.tsx, AppLayoutEditor.tsx, NavigationEditor.tsx, PersonaCustomizeView.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, schema:system/ui, ui-core:components/base/box, ui-core:icons
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 8개 바뀜(AiSidebarEditor.tsx, AppLayoutEditor.tsx, LandingPageEditor.tsx, MarketplaceEditor.tsx, NavigationEditor.tsx, PersonaCustomizeView.tsx 외 2개); 이름은 그대로
+- 이어진 모듈: ui:utils, schema:system/ui, ui-core:components/base/box, ui-core:components/base/card
 
 ## ui:components/discovery/personal-space/Profile/tabs/platform-settings
-프로필 설정의 플랫폼 설정 탭. 테마, 로그인, 이메일(SMTP), 브랜드 URL, 앱 모드, 프로파일러, 리니지, 데이터 품질 차원, 학습 리소스, 테이블 스키마, 시간 형식, 헬스 체크 설정 폼을 가진다.
-- 파일 46개
-- 이어진 모듈: ui-core:icons, ui:rest, ui:utils, ui-core:components/base/box
+플랫폼 설정 페이지. 이메일, 로그인, 테마, 로고, 시간 형식, 프로파일러, 데이터 품질 차원, 리니지, 테이블 스키마, 학습 리소스, 헬스 체크 설정의 조회 화면과 편집 폼을 담는다.
+- 파일 48개
+- 이어진 모듈: ui-core:icons, ui:utils, ui:rest, ui-core:components/base/box
 
 ## ui:components/discovery/personal-space/Profile/tabs/platform-settings/search
 플랫폼 설정의 검색 설정. 전역 검색 설정, 엔티티별 랭킹과 필드 값 부스트 표, 용어 부스트, 하이브리드 가중치, 매칭 필드, 검색 미리보기를 편집한다.
 - 파일 17개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 8개 바뀜(EntitySearchSettings.tsx, FieldValueBoostTable.tsx, HybridWeightsSection.tsx, MatchingFieldCard.tsx, NumberSettingRow.tsx, SearchPreviewPanel.tsx 외 2개); 이름은 그대로
 - 이어진 모듈: ui-core:icons, ui-core:components/base/box, ui:components/discovery/personal-space/Profile/tabs/platform-settings, schema:configuration
 
 ## ui:components/discovery/personal-space/Profile/tabs/preferences
@@ -902,21 +919,21 @@ Permissions 탭의 섹션 컴포넌트. MembershipSection, DirectRolesSection, T
 - 이어진 모듈: ui:context/UntitledUIThemeProvider, ui:utils/i18next, ui-core:, ui-core:components/application/tabs
 
 ## ui:components/discovery/personal-space/Profile/tabs/sso
-프로필 모달의 SSO 탭. 제공자 선택 그리드, 개요, SsoConfigureForm 설정 폼, 해시 경로 처리로 SSO 구성을 보고 수정한다.
-- 파일 7개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(SsoConfigureForm.tsx, SsoPanel.tsx); 이름은 그대로
-- 이어진 모듈: schema:settings, ui-core:components/base/box, ui-core:components/foundations, ui-core:icons
+SSO 설정 화면. SsoPanel 이 제공자 선택 그리드(SsoProviderGrid), 개요(SsoOverview), 설정 폼(SsoConfigureForm)을 전환하고 해시 경로를 해석한다.
+- 파일 8개
+- 이어진 모듈: schema:settings, ui-core:components/base/box, ui-core:components/foundations, ui:utils
 
 ## ui:components/discovery/personal-space/UserAssets
 사용자가 소유하거나 팔로우한 자산 보기 UserAssetsView. 통계 타일, 검색·유형 필터, 자산 카드 목록과 useUserAssetsList, useUserAssetStats 훅을 가진다.
 - 파일 11개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(UserAssetCard.tsx, UserAssetStats.tsx, UserAssetsView.tsx, useUserAssetsList.ts); 이름은 그대로
 - 이어진 모듈: ui:utils, ui-core:icons, schema:entity/teams, ui-core:components/base/box
 
 ## ui:components/platform/ai-shell
 AI 앱 모드의 바깥 틀. AppShell 이 사이드바, 배너, 라우트 콘텐츠, 오버레이를 배치하고 sharedAppModules 와 useIntent 가 모듈 목록과 인텐트를 다룬다.
 - 파일 5개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AppShell.tsx); 이름은 그대로
-- 이어진 모듈: ui:components/platform/ai-shell/Sidebar, ui:components/platform/ai-shell/AppModeRoutes, ui:utils, ui:components/ContextCenter/ContextCenterLayout
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AppShell.tsx, appModeExtensions.ts); 새 이름: useGlobalSearchSources, useGlobalSearchQueryAction
+- 이어진 모듈: ui:components/platform/ai-shell/Sidebar, ui:components/platform/ai-shell/GlobalSearch, ui:components/platform/ai-shell/AppModeRoutes, ui:hooks
 
 ## ui:components/platform/ai-shell/AINotFoundPage
 AI 앱 모드에서 없는 페이지에 접속했을 때 보여 주는 AINotFoundPage 화면. 점선 리니지 간선이 있는 일러스트를 그린다.
@@ -927,7 +944,13 @@ AI 앱 모드에서 없는 페이지에 접속했을 때 보여 주는 AINotFoun
 ## ui:components/platform/ai-shell/AppModeRoutes
 AI 쉘 앱 모드의 최상위 라우트 컴포넌트 AppModeRoutes. resolveAppModuleRoutes 가 모듈 라우트를 합치고 CLASSIC_ONLY_ROUTE_PATHS 는 클래식 전용 경로를 정한다.
 - 파일 3개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AppModeRoutes.tsx); 이름은 그대로
 - 이어진 모듈: ui:components/platform/ai-shell, ui:components/AppRouter, ui:components/platform/ai-shell/KeepAliveRoutes, ui:constants
+
+## ui:components/platform/ai-shell/GlobalSearch
+AI 모드 전역 검색. GlobalSearchModal 이 입력, 탭·필터 바, 결과 목록과 행, 자산 요약 패널, 최근 항목, 키보드 이동을 제공하고 useGlobalSearchResults 가 검색을 실행한다.
+- 파일 20개
+- 이어진 모듈: ui:utils, ui-core:icons, ui:enums, ui-core:components/base/buttons
 
 ## ui:components/platform/ai-shell/KeepAliveRoutes
 앱 모드에서 방문한 페이지를 유지해 두는 KeepAliveRoutes. isCacheableRoutePath 와 getActiveCacheableRoute 로 캐시 가능한 활성 라우트를 고른다.
@@ -946,10 +969,9 @@ PermissionedLiveRoute 는 리소스 보기 권한을 확인한 뒤에만 앱 모
 - 이어진 모듈: ui:components/AppRouter, ui:components/governance/marketplace, ui:components/platform/ai-shell/LiveRefreshBoundary, ui:context/PermissionProvider
 
 ## ui:components/platform/ai-shell/Sidebar
-AI 셸의 사이드바. Rail, MainPanel, SubPanel, NavItem, MoreNavPopover, UserProfileCard 와 navConfig, 페르소나 사이드바 커스터마이즈, 접기 상태(useMainCollapse)를 맡는다.
-- 파일 18개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 6개 바뀜(ContextCenterSubNavSections.tsx, MainPanel.tsx, Sidebar.tsx, SubPanel.tsx, UserProfileCard.tsx, useSidebarState.ts); 새 이름: useSubCollapse
-- 이어진 모듈: ui:components/platform/ai-shell, ui:rest, ui:constants, ui:utils
+AI 모드 사이드바. Sidebar, Rail, MainPanel, SubPanel 과 navConfig 가 메뉴를 구성하고 sidebarCustomization 이 페르소나별 메뉴 순서와 More 그룹을 적용한다.
+- 파일 19개
+- 이어진 모듈: ui:components/platform/ai-shell, ui-core:icons, ui:rest, ui-core:components/base/buttons
 
 ## ui:components/platform/ai-shell/context
 앱 모드 라우트가 활성화될 때 재검증을 알리는 RouteActivationContext 저장소와, 탭 포커스 시에도 반응하는 useRouteActivation 훅.
@@ -971,6 +993,11 @@ AI 셸의 사이드바. Rail, MainPanel, SubPanel, NavItem, MoreNavPopover, User
 - 파일 1개
 - 이어진 모듈: ui:components/discovery/personal-space/Profile/tabs/platform-settings, schema:system, ui-core:components/application/modals, ui-core:components/base/alert
 
+## ui:components/platform/settings/mcp/McpClientsTable
+플랫폼 설정의 MCP 클라이언트 목록 표 McpClientsTable.
+- 파일 1개
+- 이어진 모듈: schema:api/mcp, ui-core:, ui-core:components/application/modals, ui-core:components/base/box
+
 ## ui:pages/AccessNotAllowedPage
 접근 권한이 없을 때 보여주는 AccessNotAllowedPage 화면.
 - 파일 1개
@@ -981,18 +1008,19 @@ AI 셸의 사이드바. Rail, MainPanel, SubPanel, NavItem, MoreNavPopover, User
 로고, 브랜드 색 등 외관(Appearance) 설정을 편집하는 AppearanceConfigSettingsPage.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AppearanceConfigSettingsPage.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, schema:configuration, ui-core:components/base/input, ui:components/common/TitleBreadcrumb
+- 이어진 모듈: ui:utils, schema:configuration, ui-core:components/base/input, ui-core:icons
 
 ## ui:pages/AuditLogsPage
 감사 로그(Audit Log) 목록을 조회하고 필터링하는 AuditLogsPage.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AuditLogsPage.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:constants, ui-core:components/base/buttons, ui-core:icons
+- 이어진 모듈: ui:utils, ui-core:icons, ui:constants, ui-core:components/base/buttons
 
 ## ui:pages/Configuration/DataAssetRules
 데이터 자산 규칙(Data Asset Rules) 설정 페이지 DataAssetRulesPage.
 - 파일 1개
-- 이어진 모듈: schema:settings, ui:components/AppRouter, ui:components/DataAssetRules, ui:components/PageHeader
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DataAssetRulesPage.tsx); 이름은 그대로
+- 이어진 모듈: ui:components/AppRouter, ui:components/DataAssetRules, ui:components/PageHeader, ui:components/PageLayoutV1
 
 ## ui:pages/Configuration/EditLoginConfiguration
 로그인 설정을 수정하는 EditLoginConfigurationPage.
@@ -1010,7 +1038,7 @@ URL 설정(사이트 주소 등)을 수정하는 EditUrlConfigurationPage.
 로그인 설정의 현재 값을 보여주는 LoginConfigurationPage.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(LoginConfigurationPage.tsx); 이름은 그대로
-- 이어진 모듈: ui:constants, ui:components/common/TitleBreadcrumb, ui:utils, schema:configuration
+- 이어진 모듈: ui:constants, ui-core:icons, ui:components/common/TitleBreadcrumb, ui:utils
 
 ## ui:pages/Configuration/UrlConfiguration
 URL 설정의 현재 값을 보여주는 UrlConfigurationPage.
@@ -1070,7 +1098,7 @@ URL 설정의 현재 값을 보여주는 UrlConfigurationPage.
 학습 리소스 관리 페이지. LearningResourcesPage 가 목록을 보이고, LearningResourceForm 이 리소스를 만들고 수정하는 폼을 제공한다.
 - 파일 3개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(LearningResourceForm.component.tsx, LearningResourcesPage.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:icons, ui-core:components/base/buttons, ui:constants, ui:pages/LearningResourcesPage/hooks
+- 이어진 모듈: ui-core:icons, ui-core:components/base/buttons, ui:pages/LearningResourcesPage/hooks, ui:rest
 
 ## ui:pages/LearningResourcesPage/hooks
 학습 리소스 페이지용 훅. useLearningResources 가 목록을 가져오고, useLearningResourceFilters 가 필터를, useLearningResourceActions 가 작업을 처리한다.
@@ -1100,13 +1128,13 @@ OpenMetadata 상태 점검 페이지. OmHealthPage.tsx 가 서버 구성 요소�
 페르소나 상세 페이지. PersonaDetailsPage 가 페르소나 정보, 소속 사용자, 화면 커스터마이징 설정을 보여준다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(PersonaDetailsPage.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:components/common/EntityPageInfos/ManageButton, ui:enums, ui:hooks
+- 이어진 모듈: ui-core:icons, ui:utils, ui:components/common/EntityPageInfos/ManageButton, ui:enums
 
 ## ui:pages/Persona/PersonaListPage
 페르소나 목록 페이지. PersonaPage 가 페르소나를 목록으로 보여주고 추가 기능을 제공한다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(PersonaPage.tsx); 이름은 그대로
-- 이어진 모듈: ui:components/common/NextPrevious, ui:components/common/TitleBreadcrumb, ui:constants, ui:enums
+- 이어진 모듈: ui:constants, ui:components/common/NextPrevious, ui:components/common/TitleBreadcrumb, ui:enums
 
 ## ui:pages/Settings/DefaultAppModePage
 설정 메뉴의 기본 앱 모드를 정하는 DefaultAppModePage.
@@ -1134,12 +1162,14 @@ API 문서를 보여 주는 SwaggerPage 와 RapiDoc 을 감싼 RapiDocReact 컴�
 ## ui:pages/platform/persona/PersonaAppLayoutPage
 페르소나 앱 레이아웃 설정 페이지. PersonaAppLayoutPage 에서 페르소나별 랜딩 페이지와 페이지 보기 모드 선호 항목을 편집한다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(PersonaAppLayoutPage.tsx); 이름은 그대로
 - 이어진 모듈: ui-core:components/base/buttons, ui-core:icons, ui:utils/CustomizePage, schema:entity/docStore
 
 ## ui:pages/platform/settings/SystemAnnouncementFormPage
 시스템 공지를 추가, 수정, 복제하는 설정 페이지. SystemAnnouncementFormPage 가 공지 폼을 보여 주고 저장한다.
 - 파일 1개
-- 이어진 모듈: ui-core:components/application/page-layout, ui:components/AppRouter, ui:components/common/DocumentTitle, ui:components/common/HeaderBreadcrumb
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(SystemAnnouncementFormPage.tsx); 이름은 그대로
+- 이어진 모듈: ui:hooks, ui-core:components/application/page-layout, ui:components/AppRouter, ui:components/common/DocumentTitle
 
 ## ui:pages/platform/settings/SystemAnnouncementsPage
 설정의 알림 > 공지 목록 페이지. SystemAnnouncementsPage 가 시스템 공지를 조회하고 상태별로 나열하며 편집과 삭제로 이어 준다.

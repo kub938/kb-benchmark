@@ -8,5 +8,5 @@
 
 ## WorkflowStats.java
 - 이 파일을 씀 (5): service:apps/bundles/insights/ DataInsightsApp.java; service:apps/bundles/insights/workflows/ DataInsightsWorkflow.java; service:apps/bundles/insights/workflows/costAnalysis/ CostAnalysisWorkflow.java; service:apps/bundles/insights/workflows/dataAssets/ DataAssetsWorkflow.java; service:apps/bundles/insights/workflows/webAnalytics/ WebAnalyticsWorkflow.java
-- 이 파일이 씀 (1): service:workflows/searchIndex/ ReindexingUtil.java
+- 이 파일이 씀 (2): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:workflows/searchIndex/ ReindexingUtil.java
 - 쓰는 스키마 (1): schema:system/ eventPublisherJob.json

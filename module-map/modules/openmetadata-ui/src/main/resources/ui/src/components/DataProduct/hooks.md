@@ -4,7 +4,7 @@
 
 ## useDataProductCreateDrawer.tsx
 - 이 파일을 씀 (2): ui:components/DataProduct/ DataProductListPage.tsx; ui:components/governance/marketplace/AddNewMenu/ AddNewMenu.tsx
-- 이 파일이 씀 (8): ui:components/Domain/ DomainPage.interface.ts; ui:components/Domain/AddDomainForm/ AddDomainForm.component.tsx, AddDomainForm.interface.ts; ui:components/common/atoms/drawer/ useFormDrawer.tsx; ui:enums/ entity.enum.ts; ui:rest/ dataProductAPI.ts; ui:utils/ CoverImageUploadUtils.tsx, FormDrawerUtils.ts
+- 이 파일이 씀 (10): ui:components/Domain/ DomainPage.interface.ts; ui:components/Domain/AddDomainForm/ AddDomainForm.component.tsx, AddDomainForm.interface.ts; ui:components/Glossary/AddGlossary/ AddGlossary.utils.ts; ui:components/common/atoms/drawer/ useFormDrawer.tsx; ui:enums/ entity.enum.ts; ui:hooks/ useDomainStore.ts; ui:rest/ dataProductAPI.ts; ui:utils/ CoverImageUploadUtils.tsx, FormDrawerUtils.ts
 - 쓰는 스키마 (1): schema:api/domains/ createDataProduct.json
 
 ## useDataProductListingData.tsx

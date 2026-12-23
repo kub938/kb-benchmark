@@ -8,7 +8,7 @@ Connections 목록 페이지. 카테고리별 카드와 목록 보기, 건강 �
 
 ## ConnectionsListView.tsx
 - 이 파일을 씀 (1): ui:components/integration/ConnectionsPage/ ConnectionsPage.tsx
-- 이 파일이 씀 (27): ui-core:/ index.ts; ui-core:components/application/owner/ owner.tsx; ui-core:components/application/pagination/ pagination.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/toggle/ toggle.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui-core:components/foundations/ typography.tsx; ui:components/Settings/Applications/ApplicationsProvider/ ApplicationsProvider.tsx; ui:components/Tag/TagsContainerV2/ TagsContainerV2.tsx; ui:components/common/EmptyPlaceholder/ NoDataPlaceholder.tsx; ui:components/integration/ConnectionsPage/ ConnectionsFilterButton.tsx, ConnectionsPage.constants.ts, ConnectionsPageSkeleton.tsx, ConnectionsSecondaryNav.tsx, ServiceConnectionCard.tsx, useAddServiceAction.ts, useConnectionsData.ts, useConnectionsViewMode.ts; ui:constants/ ServiceEmptyState.constant.ts; ui:hoc/ LimitWrapper.tsx; ui:utils/ ConnectionsRouterClassBase.ts, EntityNameUtils.ts, ExtensionPointTypes.ts, InteractiveTargetUtils.ts, ServiceIconUtils.ts, ServicePureUtils.ts, ServiceUtilClassBase.ts
+- 이 파일이 씀 (29): ui-core:/ index.ts; ui-core:components/application/owner/ owner.tsx; ui-core:components/application/pagination/ pagination.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/toggle/ toggle.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui-core:components/foundations/ typography.tsx; ui-core:components/foundations/featured-icon/ featured-icon.tsx; ui:components/Settings/Applications/ApplicationsProvider/ ApplicationsProvider.tsx; ui:components/Tag/TagsContainerV2/ TagsContainerV2.tsx; ui:components/common/EmptyPlaceholder/ NoDataPlaceholder.tsx; ui:components/integration/ConnectionsPage/ ConnectionsFilterButton.tsx, ConnectionsPage.constants.ts, ConnectionsPageSkeleton.tsx, ConnectionsSecondaryNav.tsx, ServiceConnectionCard.tsx, useAddServiceAction.ts, useConnectionsData.ts, useConnectionsViewMode.ts; ui:constants/ ServiceEmptyState.constant.ts, constants.ts; ui:hoc/ LimitWrapper.tsx; ui:utils/ ConnectionsRouterClassBase.ts, EntityNameUtils.ts, ExtensionPointTypes.ts, InteractiveTargetUtils.ts, ServiceIconUtils.ts, ServicePureUtils.ts, ServiceUtilClassBase.ts
 - 쓰는 스키마 (2): schema:api/services/ servicesOverview.json; schema:type/ tagLabel.json
 
 ## ConnectionsPage.constants.ts
@@ -25,7 +25,7 @@ Connections 목록 페이지. 카테고리별 카드와 목록 보기, 건강 �
 
 ## ConnectionsSecondaryNav.tsx
 - 이 파일을 씀 (1): ui:components/integration/ConnectionsPage/ ConnectionsListView.tsx
-- 이 파일이 씀 (17): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/skeleton/ skeleton.tsx; ui-core:icons/ BarChartSquare02.tsx, Brackets.tsx, Cube01.tsx, Database01.tsx, Dataflow03.tsx, HardDrive.tsx, LayersThree01.tsx, MessageSquare01.tsx, Search.tsx, Server01.tsx, Shield01.tsx; ui:components/integration/ConnectionsPage/ ConnectionsPage.constants.ts, useConnectionsData.ts; ui:enums/ service.enum.ts; ui:utils/ ServicePureUtils.ts
+- 이 파일이 씀 (18): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/skeleton/ skeleton.tsx; ui-core:icons/ ApiService.tsx, DashboardService.tsx, DatabaseService.tsx, DriveService.tsx, MessagingService.tsx, MetadataService.tsx, MlModelService.tsx, Pipeline.tsx, Search.tsx, SearchService.tsx, SecurityService.tsx, StorageService.tsx; ui:components/integration/ConnectionsPage/ ConnectionsPage.constants.ts, useConnectionsData.ts; ui:enums/ service.enum.ts; ui:utils/ ServicePureUtils.ts
 
 ## ServiceConnectionCard.tsx
 - 이 파일을 씀 (1): ui:components/integration/ConnectionsPage/ ConnectionsListView.tsx
@@ -39,7 +39,7 @@ Connections 목록 페이지. 카테고리별 카드와 목록 보기, 건강 �
 
 ## useConnectionsData.ts
 - 이 파일을 씀 (4): ui:components/integration/ConnectionsPage/ ConnectionsListView.tsx, ConnectionsPage.tsx, ConnectionsSecondaryNav.tsx, useAddServiceAction.ts
-- 이 파일이 씀 (4): ui:components/integration/ConnectionsPage/ ConnectionsPage.constants.ts, useServicesOverview.ts; ui:components/platform/ai-shell/context/ useRouteActivation.ts; ui:hooks/paging/ usePaging.ts
+- 이 파일이 씀 (5): ui:components/integration/ConnectionsPage/ ConnectionsPage.constants.ts, useServicesOverview.ts; ui:components/platform/ai-shell/context/ useRouteActivation.ts; ui:constants/ constants.ts; ui:hooks/paging/ usePaging.ts
 - 쓰는 스키마 (2): schema:api/services/ servicesOverview.json; schema:type/ include.json
 
 ## useConnectionsViewMode.ts

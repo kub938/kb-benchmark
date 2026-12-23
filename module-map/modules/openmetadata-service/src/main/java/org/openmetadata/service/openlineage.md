@@ -3,7 +3,7 @@
 OpenLineage 이벤트 수집. OpenLineageMapper 가 이벤트를 계보 간선으로 바꾸고 OpenLineageEntityResolver 가 데이터셋을 테이블·토픽에 연결하며 EntityCreator 가 없는 테이블을 만든다.
 
 ## OpenLineageColumnMapper.java
-- 이 파일을 씀 (1): service:openlineage/ OpenLineageEntityCreator.java
+- 이 파일을 씀 (2): service:openlineage/ OpenLineageEntityCreator.java, OpenLineageMapper.java
 - 이 파일이 씀 (1): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java
 - 쓰는 스키마 (2): schema:api/lineage/openlineage/ openLineageFacets.json; schema:entity/data/ table.json
 
@@ -28,7 +28,7 @@ OpenLineage 이벤트 수집. OpenLineageMapper 가 이벤트를 계보 간선�
 
 ## OpenLineageMapper.java
 - 이 파일을 씀 (1): service:resources/lineage/ OpenLineageResource.java
-- 이 파일이 씀 (4): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:openlineage/ OpenLineageEntityResolver.java, OpenLineageEventPlan.java, OpenLineageResolution.java
+- 이 파일이 씀 (5): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:openlineage/ OpenLineageColumnMapper.java, OpenLineageEntityResolver.java, OpenLineageEventPlan.java, OpenLineageResolution.java
 - 쓰는 스키마 (8): schema:api/lineage/ addLineage.json; schema:api/lineage/openlineage/ openLineageDataset.json, openLineageFacets.json, openLineageResponse.json, openLineageRunEvent.json; schema:configuration/ openLineageSettings.json; schema:type/ entityLineage.json, entityReference.json
 
 ## OpenLineageNamespaceMapping.java

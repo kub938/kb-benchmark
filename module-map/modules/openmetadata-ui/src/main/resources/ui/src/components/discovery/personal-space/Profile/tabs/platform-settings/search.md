@@ -59,7 +59,7 @@
 
 ## SearchPreviewPanel.tsx
 - 이 파일을 씀 (1): ui:components/discovery/personal-space/Profile/tabs/platform-settings/search/ EntitySearchSettings.tsx
-- 이 파일이 씀 (14): ui-core:components/application/pagination/ pagination.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/input/ input.tsx; ui-core:components/base/toggle/ toggle.tsx; ui-core:icons/ Search.tsx; ui:components/ExploreV1/ExploreSearchCard/ ExploreSearchCard.tsx; ui:components/SearchedData/ SearchedData.interface.ts; ui:components/common/EmptyPlaceholder/ NoDataPlaceholder.tsx; ui:components/discovery/personal-space/Profile/tabs/platform-settings/ SettingsFormLayout.tsx; ui:components/discovery/personal-space/Profile/tabs/platform-settings/search/ SearchSection.tsx; ui:constants/ SearchSettings.constant.ts, constants.ts; ui:rest/ searchAPI.ts; ui:utils/ ToastUtils.ts
+- 이 파일이 씀 (15): ui-core:/ index.ts; ui-core:components/application/pagination/ pagination.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/input/ input.tsx; ui-core:components/base/toggle/ toggle.tsx; ui-core:icons/ Search.tsx; ui:components/ExploreV1/ExploreSearchCard/ ExploreSearchCard.tsx; ui:components/SearchedData/ SearchedData.interface.ts; ui:components/common/EmptyPlaceholder/ NoDataPlaceholder.tsx; ui:components/discovery/personal-space/Profile/tabs/platform-settings/ SettingsFormLayout.tsx; ui:components/discovery/personal-space/Profile/tabs/platform-settings/search/ SearchSection.tsx; ui:constants/ SearchSettings.constant.ts; ui:hooks/paging/ usePageSizeState.ts; ui:rest/ searchAPI.ts; ui:utils/ ToastUtils.ts
 - 쓰는 스키마 (1): schema:configuration/ searchSettings.json
 
 ## SearchSection.tsx

@@ -58,7 +58,7 @@
 - 이 파일을 씀 (1): service:events/consumer/ ConsumerKind.java
 
 ## ServerStopping.java
-- 이 파일을 씀 (3): service:events/consumer/ AbstractEventConsumer.java, TickStopSignal.java; service:events/consumer/schedule/ EventSubscriptionScheduler.java
+- 이 파일을 씀 (6): service:/ OpenMetadataApplication.java; service:attachments/ AssetServiceFactory.java; service:events/consumer/ AbstractEventConsumer.java, TickStopSignal.java; service:events/consumer/schedule/ EventSubscriptionScheduler.java; service:jobs/ Interruptions.java
 
 ## TickMemory.java
 - 이 파일을 씀 (3): service:alerting/channel/email/ EmailPublisher.java; service:alerting/delivery/ ChannelDispatch.java; service:events/consumer/ AbstractEventConsumer.java

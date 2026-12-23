@@ -1,10 +1,10 @@
 # openmetadata-ui/src/main/resources/ui/src/components/MyData/HomeLandingPage
 
-홈 랜딩 페이지(HomeLandingPage). 공지 카드와 중요 공지 배너, 공지 레일, 페르소나별 헤더 색, 닫은 공지를 기억하는 useDismissedAnnouncements, 토픽 보기 모드를 다룬다.
+홈 랜딩 페이지 화면 모음. HomeLandingPage, 공지 배너·카드·레일(AnnouncementsRail), 닫은 공지 저장(useDismissedAnnouncements), 토픽 보기(useTopicsView), 헤더 색상을 다룬다.
 
 ## AllAnnouncementsDialog.tsx
 - 이 파일을 씀 (1): ui:components/MyData/HomeLandingPage/ AnnouncementsRail.tsx
-- 이 파일이 씀 (9): ui-core:components/application/modals/ modal.tsx; ui-core:components/base/badges/ badges.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Announcement02.tsx; ui:components/MyData/HomeLandingPage/ AnnouncementCard.tsx, announcementLifecycle.ts; ui:components/common/Loader/ Loader.tsx; ui:rest/ announcementsAPI.ts
+- 이 파일이 씀 (11): ui-core:components/application/modals/ modal.tsx; ui-core:components/base/badges/ badges.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Announcement02.tsx; ui:components/MyData/HomeLandingPage/ AnnouncementCard.tsx, announcementLifecycle.ts; ui:components/common/Loader/ Loader.tsx; ui:rest/ announcementsAPI.ts; ui:rest/queries/ criticalAnnouncementsQuery.ts; ui:utils/ AnnouncementsUtils.ts
 
 ## AnnouncementCard.tsx
 - 이 파일을 씀 (2): ui:components/MyData/HomeLandingPage/ AllAnnouncementsDialog.tsx, AnnouncementsRail.tsx
@@ -12,19 +12,15 @@
 
 ## AnnouncementsRail.tsx
 - 이 파일을 씀 (1): ui:components/MyData/HomeLandingPage/ HomeLandingPage.tsx
-- 이 파일이 씀 (10): ui-core:components/base/buttons/ button.tsx; ui:components/MyData/HomeLandingPage/ AllAnnouncementsDialog.tsx, AnnouncementCard.tsx, RailSectionHeader.tsx, useDismissedAnnouncements.ts; ui:components/platform/ai-shell/context/ useRouteActivation.ts; ui:hooks/ useApplicationStore.ts, useRailPager.ts; ui:rest/ announcementsAPI.ts; ui:utils/ queryCacheUtils.ts
+- 이 파일이 씀 (12): ui-core:components/base/buttons/ button.tsx; ui:components/MyData/HomeLandingPage/ AllAnnouncementsDialog.tsx, AnnouncementCard.tsx, RailSectionHeader.tsx, useDismissedAnnouncements.ts; ui:components/platform/ai-shell/context/ useRouteActivation.ts; ui:hooks/ useApplicationStore.ts, useRailPager.ts; ui:rest/ announcementsAPI.ts; ui:rest/queries/ criticalAnnouncementsQuery.ts; ui:utils/ AnnouncementsUtils.ts, queryCacheUtils.ts
 
 ## CriticalAnnouncementBanner.tsx
 - 이 파일을 씀 (1): ui:components/MyData/HomeLandingPage/ CriticalAnnouncements.tsx
 - 이 파일이 씀 (9): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/foundations/ typography.tsx; ui-core:components/foundations/featured-icon/ featured-icon.tsx; ui-core:icons/ XClose.tsx; ui:rest/ announcementsAPI.ts; ui:utils/ AnnouncementsUtils.ts, EntityNameUtils.ts, RichTextStringUtils.ts
 
-## CriticalAnnouncements.constants.ts
-- 이 파일을 씀 (1): ui:components/MyData/HomeLandingPage/ CriticalAnnouncements.tsx
-
 ## CriticalAnnouncements.tsx
 - 이 파일을 씀 (1): ui:components/MyData/HomeLandingPage/ HomeLandingPage.tsx
-- 이 파일이 씀 (9): ui:components/MyData/HomeLandingPage/ CriticalAnnouncementBanner.tsx, CriticalAnnouncements.constants.ts, RailPager.tsx, useDismissedAnnouncements.ts; ui:components/platform/ai-shell/context/ useRouteActivation.ts; ui:hooks/ useApplicationStore.ts, useRailPager.ts; ui:rest/ announcementsAPI.ts; ui:utils/ queryCacheUtils.ts
-- 쓰는 스키마 (1): schema:entity/feed/ announcement.json
+- 이 파일이 씀 (11): ui-core:components/application/pagination/ pagination-dot.tsx; ui-core:components/base/box/ box.tsx; ui:components/MyData/HomeLandingPage/ CriticalAnnouncementBanner.tsx, RailPager.tsx, useDismissedAnnouncements.ts; ui:components/platform/ai-shell/context/ useRouteActivation.ts; ui:hooks/ useApplicationStore.ts, useRailPager.ts; ui:rest/ announcementsAPI.ts; ui:rest/queries/ criticalAnnouncementsQuery.ts; ui:utils/ queryCacheUtils.ts
 
 ## HomeLandingPage.tsx
 - 이 파일을 씀 (1): ui:pages/MyDataPage/ MyDataPage.component.tsx

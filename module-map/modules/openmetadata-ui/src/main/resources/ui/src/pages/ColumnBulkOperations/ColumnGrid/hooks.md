@@ -8,5 +8,5 @@
 
 ## useColumnGridListingData.tsx
 - 이 파일을 씀 (1): ui:pages/ColumnBulkOperations/ColumnGrid/ ColumnGrid.component.tsx
-- 이 파일이 씀 (10): ui:components/Explore/ ExplorePage.interface.ts; ui:components/common/atoms/data/ useSelectionState.tsx; ui:components/common/atoms/pagination/ usePaginationState.tsx; ui:components/common/atoms/shared/ types.ts; ui:constants/ constants.ts; ui:enums/ AdvancedSearch.enum.ts; ui:pages/ColumnBulkOperations/ColumnGrid/ ColumnGrid.interface.ts; ui:pages/ColumnBulkOperations/ColumnGrid/constants/ ColumnGrid.constants.ts; ui:rest/ columnAPI.ts; ui:utils/ ToastUtils.ts
+- 이 파일이 씀 (10): ui:components/Explore/ ExplorePage.interface.ts; ui:components/common/atoms/data/ useSelectionState.tsx; ui:components/common/atoms/pagination/ usePaginationState.tsx; ui:components/common/atoms/shared/ types.ts; ui:enums/ AdvancedSearch.enum.ts; ui:hooks/paging/ usePageSizeState.ts; ui:pages/ColumnBulkOperations/ColumnGrid/ ColumnGrid.interface.ts; ui:pages/ColumnBulkOperations/ColumnGrid/constants/ ColumnGrid.constants.ts; ui:rest/ columnAPI.ts; ui:utils/ ToastUtils.ts
 - 쓰는 스키마 (2): schema:api/data/ columnGridResponse.json; schema:type/ tagLabel.json

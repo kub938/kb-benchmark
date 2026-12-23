@@ -4,7 +4,7 @@
 
 ## Certification.component.tsx
 - 이 파일을 씀 (4): ui:components/DataAssets/DataAssetsHeader/ DataAssetsHeader.component.tsx; ui:components/WorkflowDefinitions/WorkflowBuilder/forms/ SetActionForm.tsx; ui:components/common/CertificationWidget/ CertificationWidget.tsx; ui:utils/CSV/ CSVUtilsClassBase.tsx
-- 이 파일이 씀 (11): ui-core:/ index.ts; ui-core:icon/ index.ts; ui:components/Certification/ Certification.interface.ts; ui:constants/ constants.ts; ui:enums/ search.enum.ts; ui:hooks/common/ useDebouncedValue.ts; ui:rest/ searchAPI.ts; ui:utils/ EntityNameUtils.ts, SearchPureUtils.ts, StringUtils.ts, ToastUtils.ts
+- 이 파일이 씀 (12): ui-core:/ index.ts; ui-core:icon/ index.ts; ui-core:icons/ Certification.tsx; ui:components/Certification/ Certification.interface.ts; ui:constants/ constants.ts; ui:enums/ search.enum.ts; ui:hooks/common/ useDebouncedValue.ts; ui:rest/ searchAPI.ts; ui:utils/ EntityNameUtils.ts, SearchPureUtils.ts, StringUtils.ts, ToastUtils.ts
 - 쓰는 스키마 (1): schema:entity/classification/ tag.json
 
 ## Certification.interface.ts

@@ -1,10 +1,14 @@
 # openmetadata-ui/src/main/resources/ui/src/pages/GlossaryTermRelationSettings
 
-용어집 용어 관계 유형 설정 페이지. GlossaryTermRelationSettings 가 RelationshipTypeTable 과 RelationshipTypeForm 으로 관계 유형과 카디널리티를 관리한다.
+용어집 용어 관계 유형 설정 페이지. GlossaryTermRelationSettings 와 RelationshipTypeTable·Form 이 관계 유형을 보여 주고 편집하며, 카디널리티 프리셋 변환과 검증 함수를 둔다.
 
 ## GlossaryTermRelationSettings.tsx
 - 이 파일을 씀 (1): ui:components/AppRouter/ SettingsRouter.tsx
-- 이 파일이 씀 (21): ui-core:components/application/modals/ modal.tsx; ui-core:components/application/pagination/ pagination.tsx; ui-core:components/application/slideout-menus/ slideout-menu.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/divider/ divider.tsx; ui-core:components/foundations/ typography.tsx; ui:components/PageLayoutV1/ PageLayoutV1.tsx; ui:components/common/TitleBreadcrumb/ TitleBreadcrumb.component.tsx, TitleBreadcrumb.interface.ts; ui:constants/ GlobalSettings.constants.ts, constants.ts; ui:hooks/ authHooks.ts; ui:pages/GlossaryTermRelationSettings/ RelationshipTypeForm.tsx, RelationshipTypeForm.utils.ts, RelationshipTypeForm.validation.ts, RelationshipTypeTable.tsx; ui:rest/ glossaryAPI.ts, ontologyAPI.ts; ui:utils/ GlobalSettingsUtils.tsx, ToastUtils.ts
+- 이 파일이 씀 (25): ui-core:components/application/modals/ modal.tsx; ui-core:components/application/pagination/ pagination.tsx; ui-core:components/application/slideout-menus/ slideout-menu.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/divider/ divider.tsx; ui-core:components/foundations/ typography.tsx; ui:components/PageLayoutV1/ PageLayoutV1.tsx; ui:components/common/EmptyPlaceholder/ NoSearchResultsPlaceholder.tsx; ui:components/common/SearchBarComponent/ SearchBar.component.tsx; ui:components/common/TitleBreadcrumb/ TitleBreadcrumb.component.tsx, TitleBreadcrumb.interface.ts; ui:constants/ GlobalSettings.constants.ts, constants.ts; ui:hooks/ authHooks.ts; ui:hooks/paging/ usePageSizeState.ts; ui:pages/GlossaryTermRelationSettings/ RelationshipType.utils.ts, RelationshipTypeForm.tsx, RelationshipTypeForm.utils.ts, RelationshipTypeForm.validation.ts, RelationshipTypeTable.tsx; ui:rest/ glossaryAPI.ts, ontologyAPI.ts; ui:utils/ GlobalSettingsUtils.tsx, ToastUtils.ts
+- 쓰는 스키마 (1): schema:entity/data/ relationshipType.json
+
+## RelationshipType.utils.ts
+- 이 파일을 씀 (2): ui:components/discovery/personal-space/Profile/tabs/governance/ GovernanceGlossaryList.tsx; ui:pages/GlossaryTermRelationSettings/ GlossaryTermRelationSettings.tsx
 - 쓰는 스키마 (1): schema:entity/data/ relationshipType.json
 
 ## RelationshipTypeForm.tsx

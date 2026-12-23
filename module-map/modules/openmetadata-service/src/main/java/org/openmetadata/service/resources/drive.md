@@ -4,13 +4,13 @@ Context Center 파일과 폴더 REST API. ContextFileResource와 FolderResource�
 
 ## ContextFileMapper.java
 - 이 파일을 씀 (1): service:resources/drive/ ContextFileResource.java
-- 이 파일이 씀 (3): service:jdbi3/ FolderRepository.java; service:mapper/ EntityMapper.java; service:util/ EntityUtil.java
+- 이 파일이 씀 (4): service:exception/ BadRequestException.java; service:jdbi3/ FolderRepository.java; service:mapper/ EntityMapper.java; service:util/ EntityUtil.java
 - 쓰는 스키마 (3): schema:api/data/ createContextFile.json; schema:entity/data/ contextFile.json; schema:type/ votes.json
 
 ## ContextFileResource.java
-- 이 파일을 씀 (2): service:jdbi3/ ContextFileRepository.java, FolderRepository.java
-- 이 파일이 씀 (28): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java, OpenMetadataApplicationConfig.java; service:attachments/ AssetService.java, AssetServiceFactory.java, AzureAssetService.java, S3AssetService.java; service:context/center/ ContextFileProcessingService.java; service:exception/ BadRequestException.java, EntityNotFoundException.java; service:jdbi3/ ContextFileRepository.java, EntityTimeSeriesDAO.java, ListFilter.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/drive/ ContextFileMapper.java, ContextFileUploadSupport.java, ContextFileVisibility.java; service:security/ AuthorizationException.java, Authorizer.java, ImpersonationContext.java; service:security/policyevaluator/ OperationContext.java, ResourceContextInterface.java; service:util/ EntityUtil.java, RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java, ResultList.java
-- 쓰는 스키마 (11): schema:api/data/ createContextFile.json, moveContextFileRequest.json, restoreEntity.json; schema:attachments/ asset.json; schema:entity/data/ contextFile.json, contextFileContent.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:type/ basic.json, bulkOperationResult.json, entityReference.json, include.json
+- 이 파일을 씀 (3): service:jdbi3/ ContextFileRepository.java, FolderRepository.java; service:resources/drive/ FolderResource.java
+- 이 파일이 씀 (32): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java, OpenMetadataApplicationConfig.java; service:attachments/ AssetService.java, AssetServiceFactory.java, AzureAssetService.java, S3AssetService.java; service:context/center/ ContextFileProcessingService.java, MemoryExtractionState.java; service:exception/ BadRequestException.java, EntityNotFoundException.java; service:jdbi3/ ContextFileRepository.java, EntityTimeSeriesDAO.java, ListFilter.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/context/ ContextMemoryResource.java, MemoryExtractionAccess.java; service:resources/drive/ ContextFileMapper.java, ContextFileUploadSupport.java, ContextFileVisibility.java; service:security/ AuthorizationException.java, Authorizer.java, ImpersonationContext.java; service:security/policyevaluator/ OperationContext.java, ResourceContextInterface.java; service:util/ EntityUtil.java, ListCursors.java, RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java, ResultList.java
+- 쓰는 스키마 (12): schema:api/data/ createContextFile.json, moveContextFileRequest.json, restoreEntity.json; schema:attachments/ asset.json; schema:entity/data/ contextFile.json, contextFileContent.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:type/ basic.json, bulkOperationResult.json, entityReference.json, include.json, paging.json
 - API (1): ui:rest/ assetAPI.ts
 
 ## ContextFileUploadSupport.java
@@ -19,8 +19,8 @@ Context Center 파일과 폴더 REST API. ContextFileResource와 FolderResource�
 - 쓰는 스키마 (3): schema:attachments/ asset.json; schema:entity/data/ contextFile.json, contextFileContent.json
 
 ## ContextFileVisibility.java
-- 이 파일을 씀 (5): service:context/center/ FileContextProcessingEngine.java; service:jdbi3/ ContextMemoryRepository.java; service:resources/context/ ContextMemoryAnchorAccess.java; service:resources/drive/ ContextFileResource.java, FolderResource.java
-- 이 파일이 씀 (6): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:resources/context/ ContextMemoryVisibility.java; service:security/ DefaultAuthorizer.java; service:security/policyevaluator/ SubjectContext.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
+- 이 파일을 씀 (7): service:context/center/ FileContextProcessingEngine.java, MemorySourceDisclosure.java, SourceReaders.java; service:jdbi3/ ContextFileRepository.java; service:resources/context/ ContextMemoryAnchorAccess.java; service:resources/drive/ ContextFileResource.java, FolderResource.java
+- 이 파일이 씀 (7): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:resources/context/ ContextMemoryVisibility.java; service:security/ DefaultAuthorizer.java; service:security/policyevaluator/ SubjectContext.java; service:util/ JsonPatchUtils.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
 - 쓰는 스키마 (2): schema:entity/context/ contextMemory.json; schema:entity/data/ contextFile.json
 
 ## FolderMapper.java
@@ -30,6 +30,6 @@ Context Center 파일과 폴더 REST API. ContextFileResource와 FolderResource�
 
 ## FolderResource.java
 - 이 파일을 씀 (1): service:jdbi3/ FolderRepository.java
-- 이 파일이 씀 (10): service:/ Entity.java; service:jdbi3/ FolderRepository.java, ListFilter.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/drive/ ContextFileVisibility.java, FolderMapper.java; service:security/ Authorizer.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
+- 이 파일이 씀 (14): service:/ Entity.java; service:jdbi3/ ContextFileRepository.java, FolderRepository.java, ListFilter.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/drive/ ContextFileResource.java, ContextFileVisibility.java, FolderMapper.java; service:security/ Authorizer.java, ViewOperations.java; service:util/ EntityUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
 - 쓰는 스키마 (6): schema:api/data/ createFolder.json, restoreEntity.json; schema:entity/data/ contextFile.json, folder.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:type/ include.json
 - API (1): ui:rest/ assetAPI.ts

@@ -5,9 +5,9 @@ ML models.
 경로 앞의 service:, ui:, ui-core:, schema: 는 줄인 표시다. 고를 때 이대로 적으면 된다.
 
 ## service:jdbi3
-jdbi3 저장소 계층. EntityRepository 와 테이블·대시보드·용어집·태그·KPI 등 엔티티별 Repository, CollectionDAO, ListFilter 가 DB 저장과 조회, 필드 채우기를 맡는다.
-- 이 영역의 파일 2개 (폴더 전체 201개): MlModelRepository.java, MlModelServiceRepository.java
-- 이어진 모듈: schema:type, schema:entity/services, service:, service:exception
+엔티티 저장소 계층. EntityRepository 와 엔티티별 Repository, CollectionDAO 와 DAO 인터페이스가 DB 조회와 저장을 맡고, 태그 적용과 컬럼, 활동 스트림, 리니지, 컨텍스트 메모리를 처리한다.
+- 이 영역의 파일 2개 (폴더 전체 211개): MlModelRepository.java, MlModelServiceRepository.java
+- 이어진 모듈: schema:type, service:util, schema:entity/services, service:
 
 ## service:resources/mlmodels
 ML 모델 REST API. MlModelResource 가 MlModel 의 목록·조회·일괄 생성과 갱신·오래된 항목 삭제·팔로워 추가를 처리하고 MlModelMapper 가 변환한다.

@@ -17,13 +17,13 @@ OMJob 오퍼레이터 설정 OperatorConfig. 네임스페이스, 로그 수준, 
 ## openmetadata-k8s-operator/src/main/java/org/openmetadata/operator/controller
 OMJob 과 CronOMJob 커스텀 리소스를 조정하는 OMJobReconciler, CronOMJobReconciler. 단계별(Pending, Running, 종료 핸들러, 종료) 처리와 예약 OMJob 생성을 맡는다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(OMJobReconciler.java); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(CronOMJobReconciler.java, OMJobReconciler.java); 이름은 그대로
 - 이어진 모듈: openmetadata-k8s-operator/src/main/java/org/openmetadata/operator/model, openmetadata-k8s-operator/src/main/java/org/openmetadata/operator, openmetadata-k8s-operator/src/main/java/org/openmetadata/operator/config, openmetadata-k8s-operator/src/main/java/org/openmetadata/operator/service
 
 ## openmetadata-k8s-operator/src/main/java/org/openmetadata/operator/model
 OMJob, CronOMJob 커스텀 리소스의 모델. OMJobSpec 과 OMJobStatus, OMJobPhase 단계 전이, CronOMJobSpec 의 스케줄과 이력 제한을 정의한다.
 - 파일 9개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(CronOMJobStatus.java); 없어진 이름: getLastSuccessfulTime, setLastSuccessfulTime
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(CronOMJobResourceList.java, CronOMJobStatus.java, OMJobResourceList.java, OMJobStatus.java); 없어진 이름: getLastSuccessfulTime, setLastSuccessfulTime, getLastTransitionTime, setLastTransitionTime, getObservedGeneration, setObservedGeneration, isCompleted, getDurationSeconds
 - 이어진 모듈: openmetadata-k8s-operator/src/main/java/org/openmetadata/operator/controller, openmetadata-k8s-operator/src/main/java/org/openmetadata/operator/service, openmetadata-k8s-operator/src/main/java/org/openmetadata/operator/util
 
 ## openmetadata-k8s-operator/src/main/java/org/openmetadata/operator/service
@@ -41,5 +41,5 @@ OMJob, CronOMJob 커스텀 리소스의 모델. OMJobSpec 과 OMJobStatus, OMJob
 ## service:clients/pipeline/k8s
 Kubernetes 에서 수집 파이프라인을 Job, CronJob, OMJob 으로 배포하고 실행하는 K8sPipelineClient. 설정 파싱, 로그 조회, 리소스 모델도 있다.
 - 파일 7개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(K8sPipelineClient.java, OMJob.java); 없어진 이름: OMJobStatus, createDefault
-- 이어진 모듈: service:jdbi3, openmetadata-spec/src/main/java/org/openmetadata/sdk/exception, schema:entity/services/ingestionPipelines, schema:security/ssl
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(K8sPipelineClient.java, K8sPipelineClientConfig.java, OMJob.java); 새 이름: addressesPipelinesByName, buildAutomationLabels, podAnnotations, deleteOMJobsForPipeline, customObjectNames, deleteOMJobIfExists; 없어진 이름: OMJobStatus, createDefault
+- 이어진 모듈: service:jdbi3, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, openmetadata-spec/src/main/java/org/openmetadata/sdk/exception, schema:entity/services/ingestionPipelines

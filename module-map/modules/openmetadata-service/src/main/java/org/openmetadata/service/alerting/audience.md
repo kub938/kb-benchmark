@@ -73,7 +73,7 @@
 ## OwnerRecipientResolver.java
 - 이 파일을 씀 (1): service:alerting/audience/ RecipientResolver.java
 - 이 파일이 씀 (11): service:/ Entity.java; service:alerting/audience/ AddressDirectory.java, Lookup.java, Principals.java, RecipientResolutionStrategy.java, Recipients.java, TeamRecipientResolver.java, UserRecipientResolver.java; service:alerting/matching/ AlertsRuleEvaluator.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java, SubscriptionAction.java
-- 쓰는 스키마 (5): schema:entity/feed/ conversation.json; schema:events/ eventSubscription.json; schema:type/ changeEvent.json, entityReference.json, include.json
+- 쓰는 스키마 (5): schema:entity/tasks/ task.json; schema:events/ eventSubscription.json; schema:type/ changeEvent.json, entityReference.json, include.json
 
 ## Principals.java
 - 이 파일을 씀 (3): service:alerting/audience/ AssigneeRecipientResolver.java, FollowerRecipientResolver.java, OwnerRecipientResolver.java
@@ -81,7 +81,7 @@
 - 쓰는 스키마 (1): schema:type/ entityReference.json
 
 ## Recipient.java
-- 이 파일을 씀 (18): service:alerting/audience/ AddressDirectory.java, EmailRecipient.java, MentionRecipientResolver.java, Recipients.java, WebhookRecipient.java; service:alerting/channel/ Destination.java; service:alerting/channel/email/ EmailPublisher.java, Mailboxes.java; service:alerting/channel/feed/ ActivityStreamPublisher.java; service:alerting/channel/gchat/ GChatPublisher.java; service:alerting/channel/slack/ SlackEventPublisher.java; service:alerting/channel/teams/ MSTeamsPublisher.java; service:alerting/channel/webhook/ GenericPublisher.java, WebhookAddresses.java; service:alerting/delivery/ Target.java, TargetResolver.java, UnservedDestination.java; service:governance/workflows/ WorkflowEventConsumer.java
+- 이 파일을 씀 (19): service:alerting/audience/ AddressDirectory.java, EmailRecipient.java, MentionRecipientResolver.java, Recipients.java, UserRecipientResolver.java, WebhookRecipient.java; service:alerting/channel/ Destination.java; service:alerting/channel/email/ EmailPublisher.java, Mailboxes.java; service:alerting/channel/feed/ ActivityStreamPublisher.java; service:alerting/channel/gchat/ GChatPublisher.java; service:alerting/channel/slack/ SlackEventPublisher.java; service:alerting/channel/teams/ MSTeamsPublisher.java; service:alerting/channel/webhook/ GenericPublisher.java, WebhookAddresses.java; service:alerting/delivery/ Target.java, TargetResolver.java, UnservedDestination.java; service:governance/workflows/ WorkflowEventConsumer.java
 - 이 파일이 씀 (2): service:alerting/audience/ EmailRecipient.java, WebhookRecipient.java
 
 ## RecipientResolutionStrategy.java
@@ -115,7 +115,7 @@
 
 ## UserRecipientResolver.java
 - 이 파일을 씀 (5): service:alerting/audience/ AssigneeRecipientResolver.java, FollowerRecipientResolver.java, OwnerRecipientResolver.java, Principals.java, RecipientResolver.java
-- 이 파일이 씀 (7): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:alerting/audience/ AddressDirectory.java, Lookup.java, RecipientResolutionStrategy.java, Recipients.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ SubscriptionAction.java
+- 이 파일이 씀 (8): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:alerting/audience/ AddressDirectory.java, Lookup.java, Recipient.java, RecipientResolutionStrategy.java, Recipients.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ SubscriptionAction.java
 - 쓰는 스키마 (4): schema:entity/teams/ user.json; schema:events/ eventSubscription.json; schema:type/ changeEvent.json, include.json
 
 ## WebhookRecipient.java
