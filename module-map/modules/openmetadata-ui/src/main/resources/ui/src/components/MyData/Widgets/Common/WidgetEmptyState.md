@@ -4,4 +4,4 @@
 
 ## WidgetEmptyState.tsx
 - 이 파일을 씀 (3): ui:components/KnowledgeCenter/KnowledgeCenterWidget/ KnowledgeCenterWidget.tsx; ui:components/MyData/RightSidebar/ FollowingWidget.tsx; ui:components/MyData/Widgets/CuratedAssetsWidget/ CuratedAssetsWidget.tsx
-- 이 파일이 씀 (5): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/foundations/ typography.tsx; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolder.tsx; ui:enums/ common.enum.ts
+- 이 파일이 씀 (4): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:icons/ Database01.tsx; ui:components/common/EmptyPlaceholder/ NoDataPlaceholder.tsx

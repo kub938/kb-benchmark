@@ -1,15 +1,10 @@
 # openmetadata-ui/src/main/resources/ui/src/pages/TableDetailsPageV1/TableConstraints
 
-테이블 제약 조건 표시. TableConstraints 가 제약 목록을, ForeignKeyConstraint 가 외래 키 관계를, ConstraintIcon 이 제약 종류별 아이콘을 그린다.
-
-## ConstraintIcon.tsx
-- 이 파일을 씀 (1): ui:utils/ TableUtils.tsx
-- 이 파일이 씀 (1): ui-core:components/base/tooltip/ tooltip.tsx
-- 쓰는 스키마 (1): schema:entity/data/ table.json
+테이블 상세의 제약 조건 표시. TableConstraints 가 기본키와 외래키 제약을 나열하고 ForeignKeyConstraint 가 외래키 참조를 보여 준다.
 
 ## ForeignKeyConstraint.tsx
 - 이 파일을 씀 (1): ui:pages/TableDetailsPageV1/TableConstraints/ TableConstraints.tsx
-- 이 파일이 씀 (1): ui-core:components/base/tooltip/ tooltip.tsx
+- 이 파일이 씀 (3): ui-core:components/base/tooltip/ tooltip.tsx; ui-core:icons/ ConstraintForeignKey.tsx, SectionLineDashed.tsx
 - 쓰는 스키마 (1): schema:entity/data/ table.json
 
 ## TableConstraints.tsx

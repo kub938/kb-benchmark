@@ -76,6 +76,6 @@ Micrometer 기반 메트릭과 모니터링. MicrometerBundle, JdbiMetricsPlugin
 - 이 파일을 씀 (4): service:logstorage/ LogStorageFactory.java, S3LogStorage.java; service:monitoring/ MicrometerBundle.java; service:resources/services/ingestionpipelines/ IngestionPipelineResource.java
 
 ## UserMetricsServlet.java
-- 이 파일을 씀 (2): service:/ OpenMetadataApplication.java; service:monitoring/ MicrometerBundle.java
+- 이 파일을 씀 (1): service:monitoring/ MicrometerBundle.java
 - 이 파일이 씀 (9): service:/ Entity.java; service:jdbi3/ CollectionDAO.java, ListFilter.java, UserRepository.java, AccessControlDAOs.java, EntityRepository.java; service:util/ EntityUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java, ResultList.java
 - 쓰는 스키마 (1): schema:entity/teams/ user.json

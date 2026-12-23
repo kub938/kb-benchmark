@@ -1,6 +1,6 @@
 # openmetadata-ui/src/main/resources/ui/src/components/MyData/HomeLandingPage
 
-홈 랜딩 페이지(HomeLandingPage). 헤더 색, 공지 레일과 긴급 공지 배너, 닫은 공지 기록 useDismissedAnnouncements, 주제 보기 모드, 스켈레톤을 둔다.
+홈 랜딩 페이지(HomeLandingPage). 공지 카드와 중요 공지 배너, 공지 레일, 페르소나별 헤더 색, 닫은 공지를 기억하는 useDismissedAnnouncements, 토픽 보기 모드를 다룬다.
 
 ## AllAnnouncementsDialog.tsx
 - 이 파일을 씀 (1): ui:components/MyData/HomeLandingPage/ AnnouncementsRail.tsx
@@ -28,12 +28,12 @@
 
 ## HomeLandingPage.tsx
 - 이 파일을 씀 (1): ui:pages/MyDataPage/ MyDataPage.component.tsx
-- 이 파일이 씀 (20): ui-core:components/application/page-layout/ page-layout.tsx; ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/MyData/HomeLandingPage/ AnnouncementsRail.tsx, CriticalAnnouncements.tsx, HomeLandingPageHeader.tsx, HomeLandingPageSkeleton.tsx, TopicsSectionHeader.tsx, landingPageHeaderColor.ts, useTopicsView.ts; ui:components/MyData/LandingPageWidgetRenderer/ LandingPageWidgetRenderer.tsx; ui:components/MyData/Widgets/Common/TopicWidget/ TopicCollapseContext.tsx; ui:components/common/DeferredWidget/ DeferredWidget.component.tsx; ui:hooks/ useApplicationStore.ts, useGridLayoutDirection.ts; ui:interface/ customization.interface.ts; ui:rest/queries/ docStoreQuery.ts; ui:utils/ CustomizeMyDataPageClassBase.ts, CustomizeMyDataPageWidgetUtils.tsx, RouterUtils.ts; ui:utils/CustomizePage/ PersonaPage.utils.ts
-- 쓰는 스키마 (2): schema:system/ui/ page.json; schema:type/ personaPreferences.json
+- 이 파일이 씀 (20): ui-core:components/application/page-layout/ page-layout.tsx; ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/MyData/HomeLandingPage/ AnnouncementsRail.tsx, CriticalAnnouncements.tsx, HomeLandingPageHeader.tsx, HomeLandingPageSkeleton.tsx, TopicsSectionHeader.tsx, useTopicsView.ts; ui:components/MyData/LandingPageWidgetRenderer/ LandingPageWidgetRenderer.tsx; ui:components/MyData/Widgets/Common/TopicWidget/ TopicCollapseContext.tsx; ui:components/common/DeferredWidget/ DeferredWidget.component.tsx; ui:hooks/ useAppMode.ts, useApplicationStore.ts, useGridLayoutDirection.ts; ui:interface/ customization.interface.ts; ui:rest/queries/ docStoreQuery.ts; ui:utils/ CustomizeMyDataPageClassBase.ts, CustomizeMyDataPageWidgetUtils.tsx, RouterUtils.ts; ui:utils/CustomizePage/ PersonaPage.utils.ts
+- 쓰는 스키마 (1): schema:system/ui/ page.json
 
 ## HomeLandingPageHeader.tsx
 - 이 파일을 씀 (1): ui:components/MyData/HomeLandingPage/ HomeLandingPage.tsx
-- 이 파일이 씀 (5): ui-core:components/application/page-header/ page-header.tsx; ui:components/MyData/HomeLandingPage/ landingPageHeaderColor.ts; ui:components/common/ProfilePicture/ ProfilePicture.tsx; ui:hooks/ useApplicationStore.ts; ui:utils/ EntityNameUtils.ts
+- 이 파일이 씀 (4): ui-core:components/foundations/ typography.tsx; ui:components/common/ProfilePicture/ ProfilePicture.tsx; ui:hooks/ useApplicationStore.ts; ui:utils/ EntityNameUtils.ts
 
 ## HomeLandingPageSkeleton.tsx
 - 이 파일을 씀 (1): ui:components/MyData/HomeLandingPage/ HomeLandingPage.tsx
@@ -51,9 +51,12 @@
 - 이 파일을 씀 (1): ui:components/MyData/HomeLandingPage/ AnnouncementsRail.tsx
 - 이 파일이 씀 (3): ui-core:components/base/badges/ badges.tsx; ui-core:components/foundations/ typography.tsx; ui:components/MyData/HomeLandingPage/ RailPager.tsx
 
+## TopicsSectionHeader.constants.ts
+- 이 파일을 씀 (1): ui:components/MyData/HomeLandingPage/ TopicsSectionHeader.tsx
+
 ## TopicsSectionHeader.tsx
 - 이 파일을 씀 (2): ui:components/MyData/HomeLandingPage/ HomeLandingPage.tsx, useTopicsView.ts
-- 이 파일이 씀 (7): ui-core:components/base/button-group/ button-group.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ ChevronSelectorVertical.tsx, Columns01.tsx, Rows03.tsx, Settings01.tsx
+- 이 파일이 씀 (8): ui-core:components/base/button-group/ button-group.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ ChevronSelectorVertical02.tsx, LayoutColumns.tsx, LayoutRows.tsx, Settings01.tsx; ui:components/MyData/HomeLandingPage/ TopicsSectionHeader.constants.ts
 
 ## announcementLifecycle.ts
 - 이 파일을 씀 (2): ui:components/MyData/HomeLandingPage/ AllAnnouncementsDialog.tsx, AnnouncementCard.tsx
@@ -61,7 +64,7 @@
 - 쓰는 스키마 (1): schema:entity/feed/ announcement.json
 
 ## landingPageHeaderColor.ts
-- 이 파일을 씀 (3): ui:components/MyData/HeaderTheme/ HeaderTheme.tsx; ui:components/MyData/HomeLandingPage/ HomeLandingPage.tsx, HomeLandingPageHeader.tsx
+- 이 파일을 씀 (1): ui:components/MyData/HeaderTheme/ HeaderTheme.tsx
 - 쓰는 스키마 (1): schema:type/ personaPreferences.json
 
 ## useDismissedAnnouncements.ts

@@ -8,4 +8,4 @@
 
 ## PreferencesPanel.tsx
 - 이 파일을 씀 (1): ui:components/discovery/personal-space/Profile/ profileNavConfig.tsx
-- 이 파일이 씀 (10): ui-core:/ index.ts; ui-core:components/base/button-group/ button-group.tsx; ui-core:components/base/toggle/ toggle.tsx; ui:components/discovery/personal-space/Profile/components/ SettingsSection.tsx; ui:components/discovery/personal-space/Profile/tabs/preferences/ PreferencesPanel.constants.ts; ui:components/platform/ai-shell/Sidebar/ sidebarPreference.utils.ts; ui:context/UntitledUIThemeProvider/ theme-provider.interface.ts, theme-provider.tsx; ui:utils/ ToastUtils.ts; ui:utils/i18next/ LocalUtilClassBase.ts
+- 이 파일이 씀 (10): ui-core:/ index.ts; ui-core:components/application/tabs/ tabs.tsx; ui-core:components/base/toggle/ toggle.tsx; ui:components/discovery/personal-space/Profile/components/ SettingsSection.tsx; ui:components/discovery/personal-space/Profile/tabs/preferences/ PreferencesPanel.constants.ts; ui:components/platform/ai-shell/Sidebar/ sidebarPreference.utils.ts; ui:context/UntitledUIThemeProvider/ theme-provider.interface.ts, theme-provider.tsx; ui:utils/ ToastUtils.ts; ui:utils/i18next/ LocalUtilClassBase.ts

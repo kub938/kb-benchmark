@@ -4,5 +4,5 @@
 
 ## ContractLatestResultBadge.tsx
 - 이 파일을 씀 (2): ui:components/DataAssets/DataAssetsHeader/ DataAssetsHeader.component.tsx; ui:components/DataProducts/DataProductsDetailsPage/ DataProductsDetailsPage.component.tsx
-- 이 파일이 씀 (3): ui-core:components/base/badges/ badges.tsx; ui:constants/ DataContract.constants.ts; ui:utils/DataContract/ DataContractUtils.ts
+- 이 파일이 씀 (3): ui-core:components/base/buttons/ button.tsx; ui:constants/ DataContract.constants.ts; ui:utils/DataContract/ DataContractUtils.ts
 - 쓰는 스키마 (1): schema:type/ contractExecutionStatus.json

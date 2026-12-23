@@ -19,7 +19,7 @@
 용어집 화면의 최상위 GlossaryV1 컴포넌트와 용어집 상태를 보관하는 useGlossaryStore. 용어집과 용어 목록을 관리한다.
 - 파일 3개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(GlossaryV1.component.tsx, GlossaryV1.interfaces.ts, useGlossary.store.ts); 이름은 그대로
-- 이어진 모듈: ui:utils, schema:entity/data, ui:enums, ui:components/Glossary/GlossaryDetails
+- 이어진 모듈: ui:utils, schema:entity/data, ui:components/Glossary/GlossaryDetails, ui:components/Glossary/GlossaryTermTab
 
 ## ui:components/Glossary/AddGlossary
 용어집 추가 화면(AddGlossary). 폼 기본값과 소유자, 검토자 변환, transformGlossaryFormData 로 생성 요청을 만들고 소유자 규칙 위반을 확인한다.
@@ -29,6 +29,7 @@
 ## ui:components/Glossary/AddGlossaryTermForm
 용어집 용어 추가 폼(AddGlossaryTermForm). 폼 값을 getGlossaryTermFormValues 로 채우고 관련 용어와 확장 속성을 buildGlossaryTermSavePayload 로 저장 payload 에 담는다.
 - 파일 3개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AddGlossaryTermForm.component.tsx); 이름은 그대로
 - 이어진 모듈: ui-core:components/application/form-field, ui:components/Glossary/GlossaryTermDrawer, schema:entity/data, ui:components/Glossary/hooks
 
 ## ui:components/Glossary/GlossaryDetails
@@ -67,13 +68,14 @@
 - 이어진 모듈: ui:utils, schema:entity/data, ui:enums, ui-core:components/base/buttons
 
 ## ui:components/Glossary/GlossaryTerms/tabs
-용어집 용어 상세의 탭들. 자산(AssetsTabs) 추가·삭제 일괄 작업, 실현 자산, 참조, 동의어, 관련 용어(RelatedTerms, TermsRowEditor) 편집을 맡는다.
-- 파일 9개
-- 이어진 모듈: ui:utils, ui:rest, schema:entity/data, ui:constants
+용어집 용어 상세의 탭들. AssetsTabs 자산 탭과 일괄 작업 결과 처리, GlossaryTermReferences, GlossaryTermSynonyms, RelatedTerms 관련 용어 편집을 다룬다.
+- 파일 8개
+- 이어진 모듈: ui:utils, schema:entity/data, ui:constants, ui:rest
 
 ## ui:components/Glossary/GlossaryTerms/tabs/WorkFlowTab
 용어집 용어의 워크플로 탭. WorkflowHistory 가 용어 단계를 바꾸는 최근 워크플로 실행(getLatestWorkflowRun)을 보여 준다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(WorkflowHistory.component.tsx); 이름은 그대로
 - 이어진 모듈: schema:governance/workflows, ui:rest, ui:utils, ui:utils/GlossaryTerm
 
 ## ui:components/Glossary/GlossaryUpdateConfirmationModal
@@ -96,6 +98,7 @@
 ## ui:components/Glossary/hooks
 용어집 폼이 쓰는 훅 모음. 사용자·팀·도메인 선택 옵션, 용어집 생성 서랍 useGlossaryCreateDrawer, 필드 설정, 접수 폼과 커스텀 속성 로딩을 둔다.
 - 파일 4개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(useEntityReferenceOptions.tsx); 새 이름: SearchEntityReferencePicker
 - 이어진 모듈: ui:components/Glossary/AddGlossary, ui:utils, ui:rest, ui:components/Glossary/AddGlossaryTermForm
 
 ## ui:components/Tag/TagChipTooltip
@@ -130,7 +133,13 @@
 ## ui:components/governance/glossary
 용어집(Glossary) 설정을 보여 주는 GlossarySettings 컴포넌트.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(GlossarySettings.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, schema:settings, ui-core:components/base/box, ui-core:components/base/buttons
+
+## ui:components/governance/glossary/GlossaryReview
+용어집 검토의 제안 카드. ProposalCard 와 ProposalStatusBadge, 사람·AI 제안 출처를 표시하는 ProposalSourceMark.
+- 파일 3개
+- 이어진 모듈: ui:utils/GlossaryReview, ui:utils, ui-core:components/base/box, ui-core:icons
 
 ## ui:pages/ClassificationVersionPage
 분류(Classification)의 버전 변경 이력을 비교해 보여주는 ClassificationVersionPage.
@@ -148,12 +157,12 @@
 용어집 메인 페이지. GlossaryPage.component.tsx 가 용어집과 용어의 목록, 상세 화면을 구성한다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(GlossaryPage.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui-core:icons, ui:constants, ui:enums
+- 이어진 모듈: ui:utils, ui-core:icons, ui:constants, ui:components/common/EmptyPlaceholder
 
 ## ui:pages/GlossaryTermRelationSettings
 용어집 용어 관계 유형 설정 페이지. GlossaryTermRelationSettings 가 RelationshipTypeTable 과 RelationshipTypeForm 으로 관계 유형과 카디널리티를 관리한다.
 - 파일 5개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(RelationshipTypeForm.tsx, RelationshipTypeTable.tsx); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(GlossaryTermRelationSettings.tsx, RelationshipTypeForm.tsx, RelationshipTypeTable.tsx); 이름은 그대로
 - 이어진 모듈: ui-core:icons, schema:entity/data, ui:components/discovery/personal-space/Profile/tabs/governance, schema:api/data
 
 ## ui:pages/TagPage

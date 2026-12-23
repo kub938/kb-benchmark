@@ -4,11 +4,12 @@
 
 ## CustomPropertiesListTable.interface.ts
 - 이 파일을 씀 (1): ui:components/Settings/CustomProperty/ CustomPropertiesListTable.tsx
+- 이 파일이 씀 (1): ui-core:components/application/table/ table.tsx
 - 쓰는 스키마 (1): schema:type/ customProperty.json
 
 ## CustomPropertiesListTable.tsx
-- 이 파일을 씀 (2): ui:components/Settings/CustomProperty/ CustomPropertyTable.tsx; ui:components/discovery/personal-space/Profile/panels/CustomPropertiesPanel/ CustomPropertiesDetailPage.tsx
-- 이 파일이 씀 (16): ui-core:/ index.ts; ui-core:components/application/empty-placeholder/ empty-placeholder.tsx; ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/dropdown/ dropdown.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Edit05.tsx, Trash01.tsx; ui:components/Settings/CustomProperty/ CustomPropertiesListTable.interface.ts, CustomPropertyTable.utils.ts; ui:components/common/Table/ Table.interface.ts, TableV2.tsx; ui:enums/ common.enum.ts; ui:utils/ BlockEditorPureUtils.ts, EntityNameUtils.ts, EntitySortUtils.ts
+- 이 파일을 씀 (2): ui:components/Settings/CustomProperty/ CustomPropertyTable.tsx; ui:components/discovery/personal-space/Profile/tabs/custom-properties/ CustomPropertiesDetailPage.tsx
+- 이 파일이 씀 (17): ui-core:/ index.ts; ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/dropdown/ dropdown.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Edit05.tsx, Trash01.tsx; ui:components/Settings/CustomProperty/ CustomPropertiesListTable.interface.ts, CustomPropertyTable.utils.ts; ui:components/common/EmptyPlaceholder/ NoFilteredResultsPlaceholder.tsx, NoSearchResultsPlaceholder.tsx; ui:components/common/Table/ Table.interface.ts, TableV2.tsx; ui:enums/ common.enum.ts; ui:utils/ BlockEditorPureUtils.ts, EntityNameUtils.ts, EntitySortUtils.ts
 - 쓰는 스키마 (1): schema:type/ customProperty.json
 
 ## CustomPropertyTable.interface.ts
@@ -18,7 +19,7 @@
 
 ## CustomPropertyTable.tsx
 - 이 파일을 씀 (1): ui:pages/CustomPropertiesPageV1/ CustomPropertiesPageV1.tsx
-- 이 파일이 씀 (8): ui:components/Modals/ConfirmationModal/ ConfirmationModal.tsx; ui:components/Settings/CustomProperty/ CustomPropertiesListTable.tsx, CustomPropertyTable.interface.ts; ui:components/Settings/CustomProperty/EditCustomPropertyModal/ EditCustomPropertyModal.tsx; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolder.tsx; ui:constants/ docs.constants.ts; ui:enums/ common.enum.ts; ui:rest/ metadataTypeAPI.ts
+- 이 파일이 씀 (8): ui:components/Modals/ConfirmationModal/ ConfirmationModal.tsx; ui:components/Settings/CustomProperty/ CustomPropertiesListTable.tsx, CustomPropertyTable.interface.ts; ui:components/Settings/CustomProperty/EditCustomPropertyModal/ EditCustomPropertyModal.tsx; ui:components/common/EmptyPlaceholder/ CreatePlaceholder.tsx; ui:constants/ docs.constants.ts; ui:enums/ common.enum.ts; ui:rest/ metadataTypeAPI.ts
 - 쓰는 스키마 (1): schema:type/ customProperty.json
 
 ## CustomPropertyTable.utils.ts

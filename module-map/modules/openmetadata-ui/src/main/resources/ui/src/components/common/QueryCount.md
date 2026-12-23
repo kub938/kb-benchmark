@@ -4,4 +4,4 @@
 
 ## QueryCount.component.tsx
 - 이 파일을 씀 (1): ui:utils/ DataAssetSummaryPanelUtils.tsx
-- 이 파일이 씀 (8): ui-core:components/base/skeleton/ skeleton.tsx; ui-core:components/foundations/ typography.tsx; ui:constants/ char.constants.ts, constants.ts; ui:enums/ search.enum.ts; ui:hooks/useCustomLocation/ useCustomLocation.ts; ui:rest/ searchAPI.ts; ui:utils/Query/ QueryUtils.ts
+- 이 파일이 씀 (6): ui-core:components/base/skeleton/ skeleton.tsx; ui-core:components/foundations/ typography.tsx; ui:constants/ char.constants.ts; ui:enums/ search.enum.ts; ui:rest/ searchAPI.ts; ui:utils/Query/ QueryUtils.ts

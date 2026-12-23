@@ -9,7 +9,7 @@
 
 ## SignUpPage.tsx
 - 이 파일을 씀 (2): ui:components/AppRouter/ AppRouter.tsx, AuthenticatedRoutes.tsx
-- 이 파일이 씀 (19): ui-core:components/application/form-field/ form-field.tsx, form-field.types.ts, form-item-label.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/form/ hook-form.tsx; ui-core:components/foundations/ typography.tsx; ui:components/Auth/AuthProviders/ AuthProvider.interface.ts; ui:components/Settings/Team/TeamsSelectable/ TeamsSelectable.tsx; ui:components/common/DocumentTitle/ DocumentTitle.tsx; ui:constants/ constants.ts, router.constants.ts; ui:hooks/ useApplicationStore.ts; ui:rest/ userAPI.ts; ui:utils/ AuthProvider.util.ts, ToastUtils.ts, UserDataUtils.ts; ui:utils/BrandData/ BrandClassBase.ts; ui:utils/i18next/ LocalUtil.tsx
+- 이 파일이 씀 (18): ui-core:components/application/form-field/ form-field.tsx, form-field.types.ts, form-item-label.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/form/ hook-form.tsx; ui-core:components/foundations/ typography.tsx; ui:components/Settings/Team/TeamsSelectable/ TeamsSelectable.tsx; ui:components/common/DocumentTitle/ DocumentTitle.tsx; ui:constants/ constants.ts, router.constants.ts; ui:hooks/ useApplicationStore.ts; ui:rest/ userAPI.ts; ui:utils/ AuthProvider.util.ts, ToastUtils.ts, UserDataUtils.ts; ui:utils/BrandData/ BrandClassBase.ts; ui:utils/i18next/ LocalUtil.tsx
 - 쓰는 스키마 (2): schema:configuration/ authenticationConfiguration.json; schema:entity/ type.json
 
 ## account-activation-confirmation.component.tsx

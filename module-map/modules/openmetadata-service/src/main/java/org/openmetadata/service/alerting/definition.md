@@ -27,8 +27,8 @@
 
 ## EventsSubscriptionRegistry.java
 - 이 파일을 씀 (4): service:alerting/definition/ AlertConditions.java, SeveralSources.java, SourceCapabilities.java; service:resources/events/subscription/ EventSubscriptionResource.java
-- 이 파일이 씀 (2): service:alerting/definition/ AlertCatalog.java; service:exception/ CatalogExceptionMessage.java
-- 쓰는 스키마 (4): schema:events/ alertCatalogSource.json, eventSubscription.json, filterResourceDescriptor.json; schema:events/api/ createEventSubscription.json
+- 이 파일이 씀 (4): service:/ Entity.java; service:alerting/definition/ AlertCatalog.java; service:exception/ CatalogExceptionMessage.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 쓰는 스키마 (5): schema:events/ alertCatalogSource.json, eventFilterRule.json, eventSubscription.json, filterResourceDescriptor.json; schema:events/api/ createEventSubscription.json
 
 ## ResourceEventTypes.java
 - 이 파일을 씀 (3): service:alerting/definition/ AlertCatalog.java, SourceCapabilities.java, UnreachableSource.java

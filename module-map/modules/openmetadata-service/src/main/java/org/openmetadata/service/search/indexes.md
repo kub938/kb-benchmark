@@ -204,7 +204,7 @@
 
 ## McpServerIndex.java
 - 이 파일을 씀 (1): service:search/ SearchIndexFactory.java
-- 이 파일이 씀 (4): service:/ Entity.java; service:search/indexes/ AIGovernanceIndexProjection.java, LineageIndex.java, TaggableIndex.java
+- 이 파일이 씀 (6): service:/ Entity.java; service:search/indexes/ AIGovernanceIndexProjection.java, LineageIndex.java, TaggableIndex.java; service:secrets/masker/ McpServerMasker.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (1): schema:entity/ai/ mcpServer.json
 
 ## McpServiceIndex.java

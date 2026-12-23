@@ -34,7 +34,7 @@
 
 ## RunHistoryDrawer.component.tsx
 - 이 파일을 씀 (1): ui:components/ServiceAgents/components/ MetadataAgentsView.component.tsx
-- 이 파일이 씀 (16): ui-core:components/application/empty-placeholder/ empty-placeholder.tsx; ui-core:components/application/slideout-menus/ slideout-menu.tsx; ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ AlignLeft.tsx, LinkExternal02.tsx; ui:components/ServiceAgents/ AgentsPage.interface.ts; ui:components/ServiceAgents/components/ RunGlyph.component.tsx, RunStepRow.component.tsx; ui:components/ServiceAgents/hooks/ useAgentActionAvailability.ts, useAgentRuns.ts; ui:components/ServiceAgents/utils/ agents.utils.ts; ui:utils/date-time/ DateTimeUtils.ts
+- 이 파일이 씀 (16): ui-core:components/application/slideout-menus/ slideout-menu.tsx; ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ AlignLeft.tsx, LinkExternal02.tsx; ui:components/ServiceAgents/ AgentsPage.interface.ts; ui:components/ServiceAgents/components/ RunGlyph.component.tsx, RunStepRow.component.tsx; ui:components/ServiceAgents/hooks/ useAgentActionAvailability.ts, useAgentRuns.ts; ui:components/ServiceAgents/utils/ agents.utils.ts; ui:components/common/EmptyPlaceholder/ NoDataPlaceholder.tsx; ui:utils/date-time/ DateTimeUtils.ts
 
 ## RunStepRow.component.tsx
 - 이 파일을 씀 (1): ui:components/ServiceAgents/components/ RunHistoryDrawer.component.tsx

@@ -7,4 +7,5 @@
 ## ui:components/Visualisations/Chart
 데이터 프로파일러와 데이터 인사이트에서 쓰는 차트 컴포넌트. CustomAreaChart, CustomBarChart, CustomPieChart, DataDistributionHistogram, CardinalityDistributionChart 를 담는다.
 - 파일 6개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 5개 바뀜(CardinalityDistributionChart.component.tsx, CustomAreaChart.component.tsx, CustomBarChart.tsx, CustomPieChart.component.tsx, DataDistributionHistogram.component.tsx); 이름은 그대로
 - 이어진 모듈: ui-core:charts, ui:utils, ui:utils/date-time, schema:entity/data

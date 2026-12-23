@@ -4,7 +4,7 @@
 
 ## CustomRangeWidget.tsx
 - 이 파일을 씀 (1): ui:components/Database/Profiler/ProfilerSettings/ ProfilerSettings.tsx
-- 이 파일이 씀 (3): ui-core:components/base/grid/ grid.tsx; ui-core:components/base/input/ number-input.tsx; ui-core:components/base/slider/ slider.tsx
+- 이 파일이 씀 (3): ui-core:components/base/box/ box.tsx; ui-core:components/base/input/ number-input.tsx; ui-core:components/base/slider/ slider.tsx
 
 ## ProfilerObjectFieldTemplate.tsx
 - 이 파일을 씀 (1): ui:components/Database/Profiler/ProfilerSettings/ ProfilerSettings.tsx

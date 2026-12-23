@@ -23,5 +23,5 @@
 
 ## RelationshipTypeTable.tsx
 - 이 파일을 씀 (2): ui:components/discovery/personal-space/Profile/tabs/governance/ GovernanceGlossaryList.tsx; ui:pages/GlossaryTermRelationSettings/ GlossaryTermRelationSettings.tsx
-- 이 파일이 씀 (10): ui-core:/ index.ts; ui-core:components/base/badges/ badges.tsx; ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Check.tsx, Edit01.tsx, Lock01.tsx, Trash01.tsx, XClose.tsx; ui:pages/GlossaryTermRelationSettings/ RelationshipTypeForm.utils.ts
+- 이 파일이 씀 (11): ui-core:/ index.ts; ui-core:components/application/table/ table.tsx; ui-core:components/base/badges/ badges.tsx; ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Check.tsx, Edit01.tsx, Lock01.tsx, Trash01.tsx, XClose.tsx; ui:pages/GlossaryTermRelationSettings/ RelationshipTypeForm.utils.ts
 - 쓰는 스키마 (1): schema:entity/data/ relationshipType.json

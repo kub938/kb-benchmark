@@ -8,7 +8,7 @@ FormBuilderV1 의 JSON 스키마 폼 필드 컴포넌트. CoreArrayField, CoreBo
 
 ## CoreBooleanField.tsx
 - 이 파일을 씀 (1): ui:components/common/FormBuilderV1/ FormBuilderV1.tsx
-- 이 파일이 씀 (2): ui-core:components/base/toggle/ toggle.tsx; ui:components/common/FormBuilderV1/ formBuilderV1LabelUtils.ts
+- 이 파일이 씀 (3): ui-core:components/base/toggle/ toggle.tsx; ui:components/common/FormBuilderV1/ formBuilderV1LabelUtils.ts; ui:components/common/FormBuilderV1/widgets/ coreWidgetUtils.ts
 
 ## CoreEnumMultiSelectField.tsx
 - 이 파일을 씀 (1): ui:components/common/FormBuilderV1/ FormBuilderV1.tsx

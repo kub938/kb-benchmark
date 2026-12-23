@@ -3,7 +3,7 @@
 학습 리소스 페이지용 훅. useLearningResources 가 목록을 가져오고, useLearningResourceFilters 가 필터를, useLearningResourceActions 가 작업을 처리한다.
 
 ## useLearningResourceActions.ts
-- 이 파일을 씀 (2): ui:components/discovery/personal-space/Profile/tabs/platform-settings/ LearningResourcesSettings.tsx; ui:pages/LearningResourcesPage/ LearningResourcesPage.tsx
+- 이 파일을 씀 (1): ui:pages/LearningResourcesPage/ LearningResourcesPage.tsx
 - 이 파일이 씀 (3): ui:rest/ learningResourceAPI.ts; ui:utils/ ToastUtils.ts; ui:utils/platform/ learning.utils.ts
 
 ## useLearningResourceFilters.tsx

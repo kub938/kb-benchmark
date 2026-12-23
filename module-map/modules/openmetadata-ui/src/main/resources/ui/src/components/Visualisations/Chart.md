@@ -4,7 +4,7 @@
 
 ## CardinalityDistributionChart.component.tsx
 - 이 파일을 씀 (1): ui:components/Database/Profiler/TableProfiler/ SingleColumnProfile.tsx
-- 이 파일이 씀 (8): ui-core:charts/ bar-chart.tsx, tooltip-render.tsx, types.ts, use-chart-palette.ts; ui-core:components/base/badges/ badges.tsx; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolder.tsx; ui:utils/ ChartUtils.tsx; ui:utils/date-time/ DateTimeUtils.ts
+- 이 파일이 씀 (8): ui-core:charts/ bar-chart.tsx, tooltip-render.tsx, types.ts, use-chart-palette.ts; ui-core:components/base/badges/ badges.tsx; ui:components/common/EmptyPlaceholder/ NoDataPlaceholder.tsx; ui:utils/ ChartUtils.tsx; ui:utils/date-time/ DateTimeUtils.ts
 - 쓰는 스키마 (1): schema:entity/data/ table.json
 
 ## Chart.interface.ts
@@ -18,13 +18,13 @@
 
 ## CustomBarChart.tsx
 - 이 파일을 씀 (1): ui:components/Database/Profiler/TableProfiler/TableProfilerChart/ TableProfilerChart.tsx
-- 이 파일이 씀 (10): ui-core:charts/ bar-chart.tsx, tooltip-render.tsx, types.ts; ui-core:components/base/box/ box.tsx; ui:components/Visualisations/Chart/ Chart.interface.ts; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolder.tsx; ui:constants/ profiler.constant.ts; ui:utils/ ChartUtils.tsx; ui:utils/DataQuality/ CustomDQTooltip.component.tsx; ui:utils/date-time/ DateTimeUtils.ts
+- 이 파일이 씀 (10): ui-core:charts/ bar-chart.tsx, tooltip-render.tsx, types.ts; ui-core:components/base/box/ box.tsx; ui:components/Visualisations/Chart/ Chart.interface.ts; ui:components/common/EmptyPlaceholder/ NoDataPlaceholder.tsx; ui:constants/ profiler.constant.ts; ui:utils/ ChartUtils.tsx; ui:utils/DataQuality/ CustomDQTooltip.component.tsx; ui:utils/date-time/ DateTimeUtils.ts
 
 ## CustomPieChart.component.tsx
 - 이 파일을 씀 (3): ui:components/DataQuality/ChartWidgets/DataAssetsCoveragePieChartWidget/ DataAssetsCoveragePieChartWidget.component.tsx; ui:components/DataQuality/ChartWidgets/EntityHealthStatusPieChartWidget/ EntityHealthStatusPieChartWidget.component.tsx; ui:components/DataQuality/ChartWidgets/TestCaseStatusPieChartWidget/ TestCaseStatusPieChartWidget.component.tsx
-- 이 파일이 씀 (9): ui-core:charts/ palette.ts, pie-chart.tsx, types.ts, use-chart-palette.ts; ui-core:components/base/box/ box.tsx; ui-core:components/foundations/ typography.tsx; ui:components/Visualisations/Chart/ Chart.interface.ts; ui:constants/ Chart.constants.ts; ui:utils/ NumberUtils.ts
+- 이 파일이 씀 (8): ui-core:charts/ palette.ts, pie-chart.tsx, types.ts, use-chart-palette.ts; ui-core:components/foundations/ typography.tsx; ui:components/Visualisations/Chart/ Chart.interface.ts; ui:constants/ Chart.constants.ts; ui:utils/ NumberUtils.ts
 
 ## DataDistributionHistogram.component.tsx
 - 이 파일을 씀 (1): ui:components/Database/Profiler/TableProfiler/ SingleColumnProfile.tsx
-- 이 파일이 씀 (10): ui-core:charts/ bar-chart.tsx, tooltip-render.tsx, types.ts; ui-core:components/base/badges/ badges.tsx; ui:components/Visualisations/Chart/ Chart.interface.ts; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolder.tsx; ui:constants/ profiler.constant.ts; ui:utils/ ChartUtils.tsx; ui:utils/DataQuality/ CustomDQTooltip.component.tsx; ui:utils/date-time/ DateTimeUtils.ts
+- 이 파일이 씀 (10): ui-core:charts/ bar-chart.tsx, tooltip-render.tsx, types.ts; ui-core:components/base/badges/ badges.tsx; ui:components/Visualisations/Chart/ Chart.interface.ts; ui:components/common/EmptyPlaceholder/ NoDataPlaceholder.tsx; ui:constants/ profiler.constant.ts; ui:utils/ ChartUtils.tsx; ui:utils/DataQuality/ CustomDQTooltip.component.tsx; ui:utils/date-time/ DateTimeUtils.ts
 - 쓰는 스키마 (1): schema:entity/data/ table.json

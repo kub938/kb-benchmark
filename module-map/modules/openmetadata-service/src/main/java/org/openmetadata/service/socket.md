@@ -1,19 +1,25 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/socket
 
-WebSocket 알림 전달. WebSocketManager, Jetty12WebSocketHandler, 다중 서버 중계(DbWebSocketRelay, RedisWebSocketRelay), SocketAddressFilter 인증과 OpenMetadataAssetServlet 정적 화면 제공을 맡는다.
+WebSocket 푸시 알림. WebSocketManager 가 사용자 소켓에 메시지를 보내고 SocketAddressFilter 가 핸드셰이크 인증을, Redis·DB 릴레이가 서버 간 전달을 맡는다.
 
 ## DbWebSocketRelay.java
 - 이 파일이 씀 (3): service:socket/ WebSocketManager.java, WebSocketRelay.java, WsRelayDAO.java
 - 이 파일을 씀 (1): service:/ OpenMetadataApplication.java
 
 ## FeedServlet.java
-- 이 파일을 씀 (1): service:/ OpenMetadataApplication.java
 - 이 파일이 씀 (1): service:socket/ WebSocketManager.java
+
+## HandshakeIdentity.java
+- 이 파일을 씀 (3): service:/ OpenMetadataApplication.java; service:socket/ Jetty12WebSocketHandler.java, SocketAddressFilter.java
+
+## HandshakeRejectedException.java
+- 이 파일을 씀 (2): service:/ OpenMetadataApplication.java; service:socket/ SocketAddressFilter.java
 
 ## HeaderRequestWrapper.java
 - 이 파일을 씀 (1): service:socket/ SocketAddressFilter.java
 
 ## Jetty12WebSocketHandler.java
+- 이 파일이 씀 (1): service:socket/ HandshakeIdentity.java
 - 이 파일을 씀 (1): service:/ OpenMetadataApplication.java
 
 ## NoopWebSocketRelay.java
@@ -30,7 +36,7 @@ WebSocket 알림 전달. WebSocketManager, Jetty12WebSocketHandler, 다중 서�
 
 ## SocketAddressFilter.java
 - 이 파일을 씀 (2): openmetadata-mcp/src/main/java/org/openmetadata/mcp/server/transport/ OAuthHttpStatelessServerTransportProvider.java; service:/ OpenMetadataApplication.java
-- 이 파일이 씀 (11): service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:security/ AuthenticationException.java, JwtFilter.java, SecurityUtil.java; service:security/jwt/ JWTTokenGenerator.java; service:security/session/ SessionCookieUtil.java, SessionService.java, SessionStatus.java, UserSession.java; service:socket/ HeaderRequestWrapper.java
+- 이 파일이 씀 (14): service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:security/ AuthenticationException.java, JwtFilter.java, SecurityUtil.java; service:security/credentials/ CredentialUnavailableException.java; service:security/jwt/ JWTTokenGenerator.java; service:security/session/ SessionCookieUtil.java, SessionService.java, SessionStatus.java, UserSession.java; service:socket/ HandshakeIdentity.java, HandshakeRejectedException.java, HeaderRequestWrapper.java
 - 쓰는 스키마 (4): schema:configuration/ authenticationConfiguration.json, authorizerConfiguration.json; schema:type/ entityReference.json, include.json
 
 ## WebSocketManager.java

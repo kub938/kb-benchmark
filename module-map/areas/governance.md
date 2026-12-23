@@ -12,17 +12,16 @@ Governance workflows, approvals, intake forms, rules.
 ## service:governance/approval
 변경 요청 승인 거버넌스. ApprovalGate 가 승인 대상 편집을 가로채고 ChangeRequestService 가 변경 요청을 관리하며 ApprovalDecisionService, ChangeApplyService 가 결정 기록과 반영을 맡는다.
 - 파일 22개
-- 이어진 모듈: schema:governance/changeRequest, service:jdbi3, schema:type, service:
+- 이어진 모듈: schema:governance/changeRequest, service:jdbi3, schema:type, service:governance/workflows
 
 ## service:governance/workflows
-거버넌스 워크플로 실행 엔진. WorkflowHandler 가 Flowable 엔진을 초기화하고 WorkflowInstanceListener, WorkflowFailureListener 가 인스턴스 상태를 기록하며 WorkflowInstanceTerminator 가 종료한다.
-- 파일 26개
+거버넌스 워크플로 엔진(Flowable). WorkflowHandler 가 프로세스를 배포·실행하고 WorkflowInstanceListener, WorkflowFailureListener, 온톨로지 승인 워크플로가 상태를 기록한다.
+- 파일 29개
 - 이어진 모듈: service:jdbi3, service:governance/workflows/elements/nodes/automatedTask/impl, service:governance/workflows/elements/nodes/userTask/impl, service:governance/workflows/elements/nodes/automatedTask
 
 ## service:governance/workflows/elements
 워크플로 요소의 공통 구조. NodeFactory 와 NodeFactoryRegistry 가 노드를, TriggerFactory 가 트리거를 만들고 Edge 가 노드를 잇는다.
 - 파일 6개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(Edge.java, NodeFactory.java, TriggerFactory.java); 새 이름: excludedEntityTypes, runsOncePerBatch, isBatchSink
 - 이어진 모듈: service:governance/workflows/elements/nodes/automatedTask, schema:governance/workflows/elements/nodes/automatedTask, service:governance/workflows, service:governance/workflows/elements/triggers
 
 ## service:governance/workflows/elements/nodes/automatedTask
@@ -43,7 +42,6 @@ Governance workflows, approvals, intake forms, rules.
 ## service:governance/workflows/elements/nodes/automatedTask/runApp
 워크플로에서 앱을 실행하는 노드. RunAppImpl 이 앱 실행 여부를 확인하고 실행한 뒤 완료를 기다리며 RunAppTask 와 RunAppDelegate 가 이를 잇는다.
 - 파일 3개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(RunAppImpl.java); 이름은 그대로
 - 이어진 모듈: service:governance/workflows/flowable/builders, service:governance/workflows, service:jdbi3, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
 
 ## service:governance/workflows/elements/nodes/automatedTask/sink
@@ -54,7 +52,6 @@ Governance workflows, approvals, intake forms, rules.
 ## service:governance/workflows/elements/nodes/automatedTask/sink/providers
 WebhookSinkProvider 가 엔티티 데이터를 HTTP 웹훅으로 보낸다. 재시도, 인증, 쿼리 파라미터 처리를 한다.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(WebhookSinkProvider.java); 이름은 그대로
 - 이어진 모듈: service:governance/workflows/elements/nodes/automatedTask/sink, service:util/http, openmetadata-spec/src/main/java/org/openmetadata/schema, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
 
 ## service:governance/workflows/elements/nodes/endEvent
@@ -73,10 +70,9 @@ WebhookSinkProvider 가 엔티티 데이터를 HTTP 웹훅으로 보낸다. 재�
 - 이어진 모듈: service:governance/workflows/elements, service:governance/workflows/flowable/builders, schema:governance/workflows, schema:governance/workflows/elements/nodes/startEvent
 
 ## service:governance/workflows/elements/nodes/userTask
-사용자 승인 워크플로 노드. UserApprovalTask 가 담당자 설정과 만료 타이머를 붙이고 CreateTask 리스너가 Task 엔티티를 만든다. 인식기 피드백 승인 태스크도 있다.
-- 파일 3개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(CreateTask.java, UserApprovalTask.java); 새 이름: resolvePriorWorkflowDefinitionId, partialDecisions, stepTaskVariable, reenteredStepTask, approvalPayload, withLifecycleMove, readLifecycleMove, linkChangeRequest, reviewsChangeRequest, pendingChange, triggeringUser, lastEditor 외 5개
-- 이어진 모듈: service:governance/workflows/flowable/builders, service:governance/workflows/elements/nodes/userTask/impl, schema:type, service:governance/workflows
+워크플로의 사용자 승인 노드. UserApprovalTask 와 CreateTask 가 승인 Task 엔티티와 담당자를 만들고, AutomationProposals 가 자동 제안 용어의 승인 요청을 구성한다.
+- 파일 4개
+- 이어진 모듈: service:governance/workflows/flowable/builders, schema:type, service:governance/workflows/elements/nodes/userTask/impl, service:governance/workflows
 
 ## service:governance/workflows/elements/nodes/userTask/helper
 승인 태스크 노드가 쓰는 WorkflowVariableResolver. Flowable DelegateTask 의 변수와 표현식을 문자열, 불리언, 숫자, 엔티티 참조 등 타입별로 꺼낸다.
@@ -101,7 +97,6 @@ WebhookSinkProvider 가 엔티티 데이터를 HTTP 웹훅으로 보낸다. 재�
 ## service:governance/workflows/flowable
 Flowable 워크플로 공통 기반. BaseDelegate 가 예외 처리를 감싸고 MainWorkflow 가 워크플로 그래프의 입력과 도달 가능성을 검증하며 TriggerWorkflow 가 있다.
 - 파일 3개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(MainWorkflow.java); 이름은 그대로
 - 이어진 모듈: service:governance/workflows, service:governance/workflows/elements, schema:governance/workflows, service:governance/approval
 
 ## service:governance/workflows/flowable/builders
@@ -117,17 +112,16 @@ Flowable 실행 잠금을 푸는 SQL 매퍼. UnlockExecutionSql 과 UnlockJobSql
 ## service:governance/workflows/metadata
 메타데이터 완성도 태스크. MetadataCollectionService 가 자산과 수명주기 단계마다 하나의 Metadata Completion 태스크를 두고 비어 있는 필수 필드를 나열하며 단계가 바뀌면 정리한다.
 - 파일 1개
-- 이어진 모듈: schema:type, service:util, service:exception, service:governance/workflows/elements/nodes/automatedTask/impl
+- 이어진 모듈: schema:type, service:governance/workflows/elements/nodes/automatedTask/impl, service:util, service:exception
 
 ## service:governance/workflows/util
 워크플로 보조 유틸. ChangePreviewUtils 가 태스크 payload 의 proposedChanges 변경 미리보기를 만들고 병합하며 FieldChangeValueExtractor 가 필드 값과 FQN 을 뽑는다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ChangePreviewUtils.java); 새 이름: withChangeRequestLink
 - 이어진 모듈: service:governance/approval, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, schema:type, common/src/main/java/org/openmetadata/common/utils
 
 ## service:jdbi3
-JDBI3 저장소와 DAO 계층. EntityRepository 를 기반으로 TableRepository, GlossaryRepository, ClassificationRepository 같은 엔티티별 저장소와 CollectionDAO, ListFilter 가 DB 조회·저장을 맡는다.
-- 이 영역의 파일 6개 (폴더 전체 187개): GovernanceDAOs.java, WorkflowDefinitionRepository.java, WorkflowDocStoreDAOs.java, WorkflowInstanceRepository.java, WorkflowInstanceStateRepository.java, WorkflowRepository.java
+jdbi3 저장소 계층. EntityRepository 와 테이블·대시보드·용어집·태그·KPI 등 엔티티별 Repository, CollectionDAO, ListFilter 가 DB 저장과 조회, 필드 채우기를 맡는다.
+- 이 영역의 파일 6개 (폴더 전체 201개): GovernanceDAOs.java, WorkflowDefinitionRepository.java, WorkflowDocStoreDAOs.java, WorkflowInstanceRepository.java, WorkflowInstanceStateRepository.java, WorkflowRepository.java
 - 이어진 모듈: service:governance/workflows, service:governance/approval, schema:governance/workflows, service:jdbi3/locator
 
 ## service:resources/governance
@@ -138,10 +132,9 @@ JDBI3 저장소와 DAO 계층. EntityRepository 를 기반으로 TableRepository
 ## service:rules
 엔티티 규칙(RuleEngine)을 JsonLogic 으로 평가하는 모듈. LogicOps 가 사용자 정의 연산을 더하고 RuleEngine 이 생성·수정 시 시맨틱 규칙을 검사해 RuleValidationException 을 던진다.
 - 파일 4개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(LogicOps.java, RuleEngine.java); 새 이름: isPropertySet, isRuleEnabled
 - 이어진 모듈: schema:type, service:jdbi3, common/src/main/java/org/openmetadata/common/utils, service:
 
 ## service:util
-서버 공용 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, AsyncService, ChildFieldResolver, 정리 작업(EntityRelationshipCleanup), CSV·삭제·이동 메시지, URL 검증과 설명 새니타이저를 둔다.
-- 이 영역의 파일 2개 (폴더 전체 92개): IntakeFormUtil.java, IntakeFormValidator.java
+서버 공용 유틸. EntityUtil, FullyQualifiedName, EntityETag, AsyncService, DescriptionSanitizer, ChildFieldResolver, FlowableCleanup, OutboundUrlPolicy, ODCSConverter 등이 있다.
+- 이 영역의 파일 2개 (폴더 전체 93개): IntakeFormUtil.java, IntakeFormValidator.java
 - 이어진 모듈: service:jdbi3, common/src/main/java/org/openmetadata/common/utils, schema:governance, service:

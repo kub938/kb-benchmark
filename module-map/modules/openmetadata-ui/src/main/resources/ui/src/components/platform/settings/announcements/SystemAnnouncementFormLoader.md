@@ -4,4 +4,4 @@
 
 ## SystemAnnouncementFormLoader.tsx
 - 이 파일을 씀 (2): ui:components/platform/settings/announcements/AnnouncementsNotificationSection/ AnnouncementsNotificationSection.tsx; ui:pages/platform/settings/SystemAnnouncementFormPage/ SystemAnnouncementFormPage.tsx
-- 이 파일이 씀 (7): ui-core:components/application/empty-placeholder/ empty-placeholder.tsx; ui-core:components/base/box/ box.tsx; ui:components/common/Loader/ Loader.tsx; ui:components/platform/settings/announcements/SystemAnnouncementForm/ SystemAnnouncementForm.tsx, SystemAnnouncementForm.types.ts; ui:hooks/platform/ useSystemAnnouncements.ts; ui:rest/ announcementsAPI.ts
+- 이 파일이 씀 (7): ui-core:components/base/box/ box.tsx; ui:components/common/EmptyPlaceholder/ NoDataPlaceholder.tsx; ui:components/common/Loader/ Loader.tsx; ui:components/platform/settings/announcements/SystemAnnouncementForm/ SystemAnnouncementForm.tsx, SystemAnnouncementForm.types.ts; ui:hooks/platform/ useSystemAnnouncements.ts; ui:rest/ announcementsAPI.ts

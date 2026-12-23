@@ -8,8 +8,8 @@
 - 쓰는 스키마 (6): schema:entity/tasks/ task.json; schema:governance/changeRequest/ approvalDecision.json, changeRequest.json, changeRevision.json, mutationOp.json; schema:type/ include.json
 
 ## ApprovalGate.java
-- 이 파일을 씀 (10): openmetadata-service/src/main/java/org/openmetadata/csv/ EntityCsv.java; service:governance/approval/ GovernanceApprovalRegistry.java; service:jdbi3/ AssetEditService.java, DomainRepository.java, EntityPatchBatch.java, EntityRepository.java; service:resources/ EntityResource.java; service:resources/domains/ DataProductResource.java, DomainResource.java; service:resources/glossary/ GlossaryTermResource.java
-- 이 파일이 씀 (21): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:governance/ EntityStatusAdapter.java, EntityLifecycle.java; service:governance/approval/ ApprovedApplication.java, ChangeApplyService.java, ChangeRequestMetrics.java, ChangeRequestService.java, ChangeSelection.java, GovernanceApprovalRegistry.java, MutationPlanner.java, StagedChange.java; service:governance/workflows/ WorkflowEventConsumer.java; service:governance/workflows/elements/triggers/ WorkflowTriggerFilters.java; service:jdbi3/ EntityRepository.java; service:resources/tags/ TagLabelUtil.java; service:util/ EntityUtil.java, FullyQualifiedName.java, RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일을 씀 (11): openmetadata-service/src/main/java/org/openmetadata/csv/ EntityCsv.java; service:governance/approval/ GovernanceApprovalRegistry.java; service:jdbi3/ AssetEditService.java, DataProductRepository.java, DomainRepository.java, EntityPatchBatch.java, EntityRepository.java; service:resources/ EntityResource.java; service:resources/domains/ DataProductResource.java, DomainResource.java; service:resources/glossary/ GlossaryTermResource.java
+- 이 파일이 씀 (23): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:governance/ EntityStatusAdapter.java, EntityLifecycle.java; service:governance/approval/ ApprovedApplication.java, ChangeApplyService.java, ChangeRequestMetrics.java, ChangeRequestService.java, ChangeSelection.java, GovernanceApprovalRegistry.java, MutationPlanner.java, StagedChange.java; service:governance/workflows/ WorkflowEventConsumer.java; service:governance/workflows/elements/triggers/ WorkflowTriggerFilters.java; service:jdbi3/ EntityRepository.java; service:resources/tags/ TagLabelUtil.java; service:security/ ChangeActor.java; service:util/ EntityUtil.java, FullyQualifiedName.java, RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java, OntologyDefinition.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (5): schema:governance/changeRequest/ changeRequest.json; schema:type/ bulkOperationResult.json, entityReference.json, include.json, tagLabel.json
 
 ## ApprovedApplication.java
@@ -17,7 +17,7 @@
 
 ## ChangeApplyService.java
 - 이 파일을 씀 (5): service:governance/approval/ ApprovalDecisionService.java, ApprovalGate.java, ChangeRequestRecoveryScheduler.java, ChangeRequestService.java; service:governance/workflows/elements/nodes/userTask/impl/ ResolveHeldChangeImpl.java
-- 이 파일이 씀 (15): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:cache/ EntityCacheBypass.java; service:exception/ EntityNotFoundException.java; service:governance/approval/ ApprovalDecisionService.java, ApprovedApplication.java, ChangeRequestLifecycle.java, ChangeRequestService.java, ChangeSelection.java, MutationPlanner.java; service:jdbi3/ EntityRepository.java; service:util/ FreshReadScope.java, RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (14): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:cache/ EntityCacheBypass.java; service:exception/ EntityNotFoundException.java; service:governance/approval/ ApprovalDecisionService.java, ApprovedApplication.java, ChangeRequestLifecycle.java, ChangeRequestService.java, ChangeSelection.java, MutationPlanner.java; service:jdbi3/ EntityRepository.java; service:util/ FreshReadScope.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (6): schema:governance/changeRequest/ changeApplication.json, changeLifecycleEvent.json, changeRequest.json, changeRevision.json, mutationOp.json; schema:type/ include.json
 
 ## ChangeNames.java
@@ -49,7 +49,6 @@
 - 쓰는 스키마 (1): schema:governance/changeRequest/ changeLifecycleEvent.json
 
 ## ChangeRequestRecoveryScheduler.java
-- 이 파일을 씀 (1): service:/ OpenMetadataApplication.java
 - 이 파일이 씀 (4): service:governance/approval/ ChangeApplyService.java, ChangeRequestDelivery.java, ChangeRequestMetrics.java, ChangeRequestService.java
 - 쓰는 스키마 (1): schema:governance/changeRequest/ changeRequest.json
 
@@ -62,7 +61,7 @@
 - 이 파일이 씀 (2): service:governance/workflows/ Workflow.java, WorkflowVariableHandler.java
 
 ## ChangeRequestService.java
-- 이 파일을 씀 (15): openmetadata-service/src/main/java/org/openmetadata/csv/ EntityCsv.java; service:governance/approval/ ApprovalDecisionService.java, ApprovalGate.java, ChangeApplyService.java, ChangeRequestDelivery.java, ChangeRequestLifecycle.java, ChangeRequestRecoveryScheduler.java, ChangeRequestTasks.java, ChangeRequestVisibility.java; service:governance/workflows/elements/nodes/automatedTask/impl/ CheckChangeDescriptionTaskImpl.java; service:governance/workflows/elements/nodes/userTask/ CreateTask.java; service:jdbi3/ EntityRepository.java, WorkflowDefinitionRepository.java; service:resources/governance/ ChangeRequestResource.java, WorkflowDefinitionResource.java
+- 이 파일을 씀 (16): openmetadata-service/src/main/java/org/openmetadata/csv/ EntityCsv.java; service:governance/approval/ ApprovalDecisionService.java, ApprovalGate.java, ChangeApplyService.java, ChangeRequestDelivery.java, ChangeRequestLifecycle.java, ChangeRequestRecoveryScheduler.java, ChangeRequestTasks.java, ChangeRequestVisibility.java; service:governance/workflows/elements/nodes/automatedTask/impl/ CheckChangeDescriptionTaskImpl.java; service:governance/workflows/elements/nodes/userTask/ CreateTask.java; service:jdbi3/ DataProductRepository.java, EntityRepository.java, WorkflowDefinitionRepository.java; service:resources/governance/ ChangeRequestResource.java, WorkflowDefinitionResource.java
 - 이 파일이 씀 (20): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:governance/approval/ ChangeApplyService.java, ChangeRequestDelivery.java, ChangeRequestKeys.java, ChangeRequestLifecycle.java, ChangeRequestMetrics.java, ChangeRequestTasks.java, ChangeSelection.java, GovernanceApprovalRegistry.java, MutationOps.java, MutationPlanner.java, StagedChange.java; service:jdbi3/ CollectionDAO.java, EntityRepository.java, GovernanceDAOs.java, TaskRepository.java; service:util/ AsyncService.java, PostCommitActionQueue.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (12): schema:api/governance/ overrideChangeRequest.json, withdrawChangeRequest.json; schema:entity/tasks/ task.json; schema:governance/changeRequest/ approvalDecision.json, changeLifecycleEvent.json, changeRequest.json, changeRequestPreview.json, changeRevision.json, mutationOp.json; schema:governance/workflows/ workflowInstance.json; schema:type/ entityHistory.json, include.json
 
@@ -102,5 +101,5 @@
 - 쓰는 스키마 (3): schema:governance/changeRequest/ approvalDecision.json, changeRequest.json, mutationOp.json
 
 ## StagedChange.java
-- 이 파일을 씀 (4): openmetadata-service/src/main/java/org/openmetadata/csv/ EntityCsv.java; service:governance/approval/ ApprovalGate.java, ChangeRequestService.java; service:jdbi3/ EntityRepository.java
+- 이 파일을 씀 (5): openmetadata-service/src/main/java/org/openmetadata/csv/ EntityCsv.java; service:governance/approval/ ApprovalGate.java, ChangeRequestService.java; service:jdbi3/ DataProductRepository.java, EntityRepository.java
 - 쓰는 스키마 (1): schema:governance/changeRequest/ mutationOp.json

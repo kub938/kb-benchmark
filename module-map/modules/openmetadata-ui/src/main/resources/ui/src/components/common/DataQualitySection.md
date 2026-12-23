@@ -15,7 +15,7 @@
 
 ## DataQualitySection.tsx
 - 이 파일을 씀 (4): ui:components/DataAssetSummaryPanelV1/ DataAssetSummaryPanelV1.tsx; ui:components/Database/ColumnDetailPanel/ ColumnDetailPanel.component.tsx; ui:components/Explore/EntitySummaryPanel/DataQualityTab/ DataQualityTab.tsx; ui:components/common/DataQualitySection/ index.ts
-- 이 파일이 씀 (8): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/divider/ divider.tsx; ui:components/common/DataQualitySection/ DataQualityLegendItem.tsx, DataQualityProgressSegment.tsx, DataQualitySection.interface.ts, DataQualityStatCard.tsx; ui:components/common/SectionWithEdit/ SectionWithEdit.tsx
+- 이 파일이 씀 (10): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/divider/ divider.tsx; ui-core:components/foundations/ typography.tsx; ui:components/common/DataQualitySection/ DataQualityLegendItem.tsx, DataQualityProgressSegment.tsx, DataQualitySection.interface.ts, DataQualityStatCard.tsx; ui:components/common/SectionWithEdit/ SectionWithEdit.tsx; ui:constants/ EntitySummaryPanelUtils.constant.ts
 
 ## DataQualityStatCard.tsx
 - 이 파일을 씀 (1): ui:components/common/DataQualitySection/ DataQualitySection.tsx

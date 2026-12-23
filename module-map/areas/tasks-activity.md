@@ -7,12 +7,13 @@
 ## ui:components/ActivityFeed/ActivityFeedCard/FeedCardBody
 활동 피드 카드 본문(FeedCardBody). FeedCardBodyNew 컴포넌트와 FeedCardBodyV1Props 타입을 담는다.
 - 파일 2개
-- 이어진 모듈: schema:entity/activity, schema:entity/feed, ui-core:components/base/buttons, ui-core:components/base/card
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(FeedCardBodyNew.tsx, FeedCardBodyV1.interface.ts); 이름은 그대로
+- 이어진 모듈: schema:entity/activity, ui:utils, schema:entity/feed, ui-core:components/base/box
 
 ## ui:components/ActivityFeed/ActivityFeedCardNew
-활동 피드 카드 UI. ActivityFeedcardNew 컴포넌트와 카드 클래스 이름·키보드 처리 유틸, 댓글을 보여 주는 CommentCard를 제공한다.
-- 파일 3개
-- 이어진 모듈: ui:utils, ui:components/ActivityFeed/ActivityFeedPanel, ui:components/common/PopOverCard, ui-core:components/base/tooltip
+활동 피드 카드(ActivityFeedCardNew). 피드 카드와 CommentCard 의 레이아웃·헤더·푸터 클래스, getFeedCardClassName, canManageConversation 같은 표시 규칙을 담는다.
+- 파일 5개
+- 이어진 모듈: ui:utils, ui:components/ActivityFeed/ActivityFeedPanel, ui:components/common/PopOverCard, schema:entity
 
 ## ui:components/ActivityFeed/ActivityFeedCardV2/FeedCardBody/DescriptionFeed
 활동 피드 카드에서 설명(description) 변경을 보여 주는 ActivityDescriptionFeed 컴포넌트.
@@ -33,10 +34,14 @@
 - 이어진 모듈: schema:entity/activity, schema:type, ui-core:components/base/box, ui:components/ActivityFeed/ActivityFeedCard/FeedCardBody
 
 ## ui:components/ActivityFeed/ActivityFeedCardV2/FeedCardFooter
-활동 피드 V2 카드의 푸터. FeedCardFooterNew 와 ActivityEventFooter 가 카드 하단 정보를 그린다.
-- 파일 3개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(ActivityEventFooter.tsx, FeedCardFooter.interface.ts, FeedCardFooterNew.tsx); 이름은 그대로
-- 이어진 모듈: schema:type, ui-core:components/base/box, ui-core:components/base/buttons, ui:components/ActivityFeed/ActivityFeedCardNew
+활동 피드 카드 V2 의 푸터. FeedCardFooterNew 와 ActivityEventFooter 가 답글 수 표시와 답글 버튼 노출(isReplyButtonShown)을 정한다.
+- 파일 5개
+- 이어진 모듈: ui:components/ActivityFeed/ActivityFeedCardV2/FeedCardReplyButton, schema:type, ui-core:components/base/box, ui-core:components/base/buttons
+
+## ui:components/ActivityFeed/ActivityFeedCardV2/FeedCardReplyButton
+활동 피드 카드의 답글 버튼. FeedCardReplyButton 컴포넌트가 피드 카드에서 답글 입력을 여는 버튼을 그린다.
+- 파일 1개
+- 이어진 모듈: ui:components/ActivityFeed/ActivityFeedCardV2/FeedCardFooter, ui-core:icons, ui-core:components/base/buttons
 
 ## ui:components/ActivityFeed/ActivityFeedDrawer
 활동 피드를 옆 서랍으로 띄우는 ActivityFeedDrawer 컴포넌트.
@@ -48,37 +53,35 @@
 활동 피드 입력기. ActivityFeedEditor, ActivityFeedEditorNew 와 단축키 안내 KeyHelp, 전송 버튼 SendButton 이 있다.
 - 파일 4개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(ActivityFeedEditorNew.tsx, SendButton.tsx); 이름은 그대로
-- 이어진 모듈: ui:components/discovery/personal-space/InboxPage/components, ui:components/ActivityFeed/ActivityFeedCardNew, ui:components/ActivityFeed/FeedEditor, ui:components/AppRouter
+- 이어진 모듈: ui:components/ActivityFeed/ActivityFeedCardNew, ui:components/ActivityFeed/FeedEditor, ui:components/AppRouter, ui:components/common/RichTextEditor
 
 ## ui:components/ActivityFeed/ActivityFeedList
 활동 피드 목록. ActivityFeedListV1New 와 태스크 목록 TaskListV1 컴포넌트, 구분선용 FeedListSeparatorProp 타입이 있다.
 - 파일 3개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(ActivityFeedListV1New.component.tsx, TaskListV1.component.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:components/foundations, ui:components/ActivityFeed/ActivityFeedTab, ui:components/common/ErrorWithPlaceholder, ui:components/common/Loader
+- 이어진 모듈: ui:components/ActivityFeed/ActivityFeedTab, ui:components/common/EmptyPlaceholder, ui:components/common/Loader, schema:entity/activity
 
 ## ui:components/ActivityFeed/ActivityFeedPanel
-활동 피드 패널. 본문 FeedPanelBodyV1, ActivityPanelBody 와 헤더 FeedPanelHeader, ActivityPanelHeader, TaskPanelHeader 를 담는다.
-- 파일 8개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 7개 바뀜(ActivityFeedPanel.interface.ts, ActivityPanelBody.tsx, FeedPanelBodyV1.interface.ts, FeedPanelBodyV1.tsx, FeedPanelBodyV1New.tsx, FeedPanelHeader.tsx 외 1개); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:components/ActivityFeed/ActivityFeedCardNew, ui:components/ActivityFeed/ActivityFeedDrawer, schema:entity/activity
+활동 피드 패널. ActivityFeedPanel, FeedPanelBodyV1(New), FeedPanelHeader, TaskPanelHeader 가 스레드와 Task 상세 패널의 머리와 본문을 그린다.
+- 파일 7개
+- 이어진 모듈: ui:components/ActivityFeed/ActivityFeedCardNew, ui:components/ActivityFeed/ActivityFeedDrawer, schema:entity/activity, schema:entity/feed
 
 ## ui:components/ActivityFeed/ActivityFeedProvider
 활동 피드 상태와 API 호출을 담은 ActivityFeedProvider 컨텍스트. useActivityFeedProvider로 대화·내 작업 목록 필터와 답글 처리를 제공한다.
 - 파일 3개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ActivityFeedProvider.tsx); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(ActivityFeedProvider.tsx, ActivityFeedProviderContext.interface.ts); 이름은 그대로
 - 이어진 모듈: ui:enums, ui:rest, schema:type, schema:entity/feed
 
 ## ui:components/ActivityFeed/ActivityFeedTab
-엔티티 상세의 활동 피드 탭. ActivityFeedTab 컴포넌트와 ActivityFeedTabs, ActivityFeedLayoutType 타입을 담는다.
-- 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(ActivityFeedTab.component.tsx, ActivityFeedTab.interface.ts); 새 이름: ActivityFeedTabLeftPanelProps, TaskFilterOption, TaskFilterBarProps, ActivityFeedTabListProps, ActivityFeedTabRightPanelProps
+엔티티·프로필의 활동 피드 탭. ActivityFeedTab 이 좌측 목록, 우측 패널, Task 필터와 Task 개수(내 것, 다른 사용자, 엔티티 페이지)를 보여 준다.
+- 파일 3개
 - 이어진 모듈: ui:utils, ui:hooks, ui:constants, ui:enums
 
 ## ui:components/ActivityFeed/ActivityThreadPanel
 활동 피드 스레드 패널. ActivityThreadPanel과 ActivityThreadPanelBody가 엔티티의 대화와 작업 스레드를 목록으로 보여 준다.
 - 파일 3개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(ActivityThreadPanel.tsx, ActivityThreadPanelBody.tsx); 이름은 그대로
-- 이어진 모듈: ui:enums, ui:components/ActivityFeed/ActivityFeedPanel, ui:constants, ui:hooks
+- 이어진 모듈: ui:hooks, ui-core:components/foundations, ui-core:icons, ui:components/ActivityFeed/ActivityFeedPanel
 
 ## ui:components/ActivityFeed/FeedEditor
 멘션을 지원하는 피드 편집기 FeedEditor. MentionSuggestionsItem 으로 멘션 후보를 다룬다.
@@ -96,23 +99,30 @@
 피드 반응(이모지) 기능. Reactions 가 목록을 그리고 Reaction, Emoji 가 개별 반응을 보여준다.
 - 파일 3개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(Emoji.tsx, Reaction.tsx, Reactions.tsx); 이름은 그대로
-- 이어진 모듈: ui:hooks, schema:type, ui-core:components/base/buttons, ui:enums
+- 이어진 모듈: ui-core:components/base/buttons, ui:hooks, schema:type, ui:enums
 
 ## ui:components/ActivityFeed/Shared
 활동 피드에서 공유하는 ActivityFeedActions 컴포넌트. 사용자가 피드 항목을 수정하거나 삭제할 수 있는지에 따라 동작을 보여 준다.
 - 파일 1개
-- 이어진 모듈: ui:components/ActivityFeed/ActivityFeedCardNew, schema:entity/feed, ui-core:components/base/box, ui-core:components/base/buttons
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ActivityFeedActions.tsx); 이름은 그대로
+- 이어진 모듈: ui-core:icons, ui:components/ActivityFeed/ActivityFeedCardNew, schema:entity/feed, ui-core:components/base/dropdown
+
+## ui:components/ActivityFeed/Shared/FeedFieldPath
+피드가 가리키는 필드 경로 표시. FeedFieldPath 와 getFeedFieldPath 가 entity link 에서 하위 필드(컬럼 등)와 필드 이름을 뽑아 보여 준다.
+- 파일 2개
+- 이어진 모듈: ui-core:icons, ui:utils, ui-core:components/base/box, ui-core:components/foundations
 
 ## ui:components/ActivityFeed/TaskFeedCard
 Task 데이터로 만든 피드 카드 TaskFeedCardFromTask. 작업 요청을 활동 피드에 표시한다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(TaskFeedCardFromTask.component.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui-core:icons, ui:components/common/PopOverCard, ui:hooks
+- 이어진 모듈: ui:utils, ui-core:icons, ui-core:components/base/buttons, ui:components/common/PopOverCard
 
 ## ui:components/Announcement
 공지(Announcement) UI. AnnouncementThreads, AnnouncementThreadBody, AnnouncementFeedCard 카드와 공지 삭제 확인 대화상자 AnnouncementDeleteDialog를 제공한다.
 - 파일 6개
-- 이어진 모듈: ui-core:components/foundations, ui:utils, ui-core:components/base/box, ui:components/Modals/AnnouncementModal
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AnnouncementThreadBody.component.tsx); 이름은 그대로
+- 이어진 모듈: ui:utils, ui-core:components/base/box, ui-core:components/foundations, ui-core:icons
 
 ## ui:components/BlockEditor
 블록 에디터(리치 텍스트 편집기)의 본체. BlockEditor 가 확장과 메뉴를 조립하고 EditorSlots 가 버블 메뉴 등 슬롯을 그린다. 확장 설정은 ExtensionOptions 로 한다.
@@ -140,7 +150,7 @@ Task 데이터로 만든 피드 카드 TaskFeedCardFromTask. 작업 요청을 �
 ## ui:components/BlockEditor/Extensions
 블록 에디터의 기본 확장 모음. AdmonitionNode, SectionNode, Focus, LinkExtension, TrailingNode, diff-view, text-highlight-view 와 팝업 위치를 정하는 getDialogContainer 가 있다.
 - 파일 8개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(getDialogContainer.ts, text-highlight-view.ts); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(focus.ts, getDialogContainer.ts, text-highlight-view.ts); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:constants, ui:components/BlockEditor, ui:components/BlockEditor/Extensions/hashtag
 
 ## ui:components/BlockEditor/Extensions/BlockAndDragDrop
@@ -164,6 +174,7 @@ Task 데이터로 만든 피드 카드 TaskFeedCardFromTask. 작업 요청을 �
 ## ui:components/BlockEditor/Extensions/File
 블록 에디터의 파일 첨부 노드 확장. FileNode 가 노드 속성(FileNodeAttrs)을 정의하고 FileNodeView 가 화면을 그린다.
 - 파일 3개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(FileNodeView.tsx); 이름은 그대로
 - 이어진 모듈: ui:components/BlockEditor/Extensions/File/AttachmentComponents, ui:components/BlockEditor, ui:components/BlockEditor/Extensions/image, ui-core:components/application/popover
 
 ## ui:components/BlockEditor/Extensions/File/AttachmentComponents
@@ -181,7 +192,7 @@ Task 데이터로 만든 피드 카드 TaskFeedCardFromTask. 작업 요청을 �
 ## ui:components/BlockEditor/Extensions/hashtag
 블록 에디터의 해시태그 확장. Hashtag 노드, hashtagSuggestion, HashList 로 # 입력 시 태그·용어 제안 목록을 띄운다.
 - 파일 3개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(HashList.tsx, Hashtag.ts); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(HashList.tsx, Hashtag.ts, hashtagSuggestion.ts); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:components/BlockEditor, ui:enums, ui-core:components/base/box
 
 ## ui:components/BlockEditor/Extensions/image
@@ -202,13 +213,13 @@ Task 데이터로 만든 피드 카드 TaskFeedCardFromTask. 작업 요청을 �
 ## ui:components/BlockEditor/Extensions/mention
 블록 에디터의 멘션 확장. Mention 노드, mentionSuggestion, MentionList 로 @ 입력 시 사용자·팀 제안 목록을 띄운다.
 - 파일 3개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(Mention.ts, MentionList.tsx); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(Mention.ts, MentionList.tsx, mentionSuggestions.ts); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:components/BlockEditor, ui:constants, ui-core:components/base/box
 
 ## ui:components/BlockEditor/Extensions/slash-command
 블록 에디터의 슬래시 명령 확장. SlashCommandList와 getSuggestionItems 로 / 입력 시 삽입 가능한 블록 메뉴를 보여 준다.
 - 파일 4개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(SlashCommandList.tsx); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(SlashCommandList.tsx, renderItems.ts); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:components/BlockEditor, ui-core:components/base/box, ui-core:components/foundations
 
 ## ui:components/BlockEditor/LinkModal
@@ -244,6 +255,7 @@ Task 데이터로 만든 피드 카드 TaskFeedCardFromTask. 작업 요청을 �
 ## ui:components/common/AnnouncementsWidget
 공지(Announcement) 배너와 위젯 본문 화면. AnnouncementBanner 는 닫기·펼치기 버튼이 있는 배너이고 AnnouncementsWidgetV3Body 가 위젯 목록을 그린다.
 - 파일 4개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AnnouncementBanner.component.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui-core:components/base/buttons, ui-core:icons, ui:rest
 
 ## ui:components/platform/settings/announcements/AnnouncementBannerPreview
@@ -254,22 +266,26 @@ Task 데이터로 만든 피드 카드 TaskFeedCardFromTask. 작업 요청을 �
 ## ui:components/platform/settings/announcements/AnnouncementsNotificationSection
 설정 모달 Notification 탭 안의 공지 섹션 AnnouncementsNotificationSection. parseAnnouncementSectionPath 가 해시 하위 경로를 보여 줄 페이지로 바꾼다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AnnouncementsNotificationSection.tsx); 이름은 그대로
 - 이어진 모듈: ui:constants/platform, ui-core:components/base/box, ui-core:components/base/buttons, ui-core:icons
 
 ## ui:components/platform/settings/announcements/SystemAnnouncementForm
 엔티티 링크 없이 조직 전체에 보이는 시스템 공지를 추가, 편집, 복제하는 SystemAnnouncementForm. getSystemAnnouncementDefaultValues 가 시작 값을 만든다.
 - 파일 3개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(SystemAnnouncementForm.tsx, SystemAnnouncementForm.types.ts); 이름은 그대로
 - 이어진 모듈: ui:components/Modals/AnnouncementModal, schema:entity/feed, ui-core:components/base/input, ui:components/platform/settings/announcements/SystemAnnouncementFormLoader
 
 ## ui:components/platform/settings/announcements/SystemAnnouncementFormLoader
 편집하거나 복제할 시스템 공지를 불러와 SystemAnnouncementForm 에 넘기는 SystemAnnouncementFormLoader.
 - 파일 1개
-- 이어진 모듈: ui:components/platform/settings/announcements/SystemAnnouncementForm, ui-core:components/application/empty-placeholder, ui-core:components/base/box, ui:components/common/Loader
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(SystemAnnouncementFormLoader.tsx); 이름은 그대로
+- 이어진 모듈: ui:components/platform/settings/announcements/SystemAnnouncementForm, ui-core:components/base/box, ui:components/common/EmptyPlaceholder, ui:components/common/Loader
 
 ## ui:components/platform/settings/announcements/SystemAnnouncementsTable
 시스템 공지 목록 표 SystemAnnouncementsTable. 서버 검색과 필터, 커서 페이징을 쓰고 행마다 편집, 복제, 삭제를 제공한다.
 - 파일 1개
-- 이어진 모듈: ui-core:icons, schema:entity/feed, ui-core:, ui-core:components/application/empty-placeholder
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(SystemAnnouncementsTable.tsx); 이름은 그대로
+- 이어진 모듈: ui-core:icons, ui:components/common/EmptyPlaceholder, ui:utils, schema:entity/feed
 
 ## ui:pages/TaskFormSettingsPage
 작업(Task) 양식 설정 화면 TaskFormSettingsPage. 작업 유형별 폼 스키마를 불러와 편집하고 저장한다.
@@ -281,12 +297,12 @@ Task 데이터로 만든 피드 카드 TaskFeedCardFromTask. 작업 요청을 �
 작업 양식 설정 화면의 TaskFormBuilderSection. 작업 폼의 필드 구성을 편집하는 빌더 영역이다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(TaskFormBuilderSection.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:icons, ui-core:, ui-core:components/application/empty-placeholder, ui-core:components/base/box
+- 이어진 모듈: ui-core:icons, ui-core:, ui-core:components/base/box, ui-core:components/base/buttons
 
 ## ui:pages/TasksPage
 작업 페이지에서 쓰는 타입 정의. EntityData, Option, TaskAction, TaskActionMode, TaskTabs 를 선언한다.
 - 파일 1개
-- 이어진 모듈: schema:entity/data, ui:utils, ui:components/IncidentManager, ui:components/DataQuality/TestCaseStatusModal
+- 이어진 모듈: schema:entity/data, ui:utils, ui:components/IncidentManager, ui:pages/TasksPage/shared
 
 ## ui:pages/TasksPage/EntityTasks
 엔티티 상세 화면에서 설명이나 태그 작업 요청 버튼을 보여 주는 EntityTasks.component. 열린 작업 수와 요청 동작을 연결한다.
@@ -298,31 +314,30 @@ Task 데이터로 만든 피드 카드 TaskFeedCardFromTask. 작업 요청을 �
 엔티티 설명 변경을 요청하는 작업을 만드는 RequestDescriptionPage. 담당자와 제안 설명을 입력받아 작업을 생성한다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(RequestDescriptionPage.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui-core:components/application/form-field, ui:pages/TasksPage/shared, ui:rest
+- 이어진 모듈: ui:utils, ui:pages/TasksPage/shared, ui-core:components/application/form-field, ui:rest
 
 ## ui:pages/TasksPage/RequestTagPage
 엔티티 태그 추가를 요청하는 작업을 만드는 RequestTagPage. 담당자와 제안 태그를 입력받아 작업을 생성한다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(RequestTagPage.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui-core:components/application/form-field, ui:pages/TasksPage/shared, ui:rest
+- 이어진 모듈: ui:utils, ui:pages/TasksPage/shared, ui-core:components/application/form-field, ui:rest
 
 ## ui:pages/TasksPage/UpdateDescriptionPage
 설명 변경 요청 작업을 처리하는 UpdateDescriptionPage. 현재 설명과 제안 설명을 비교하고 수정해 작업을 반영한다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(UpdateDescriptionPage.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui-core:components/application/form-field, ui:constants, ui:pages/TasksPage/shared
+- 이어진 모듈: ui:utils, ui:pages/TasksPage/shared, ui-core:components/application/form-field, ui:constants
 
 ## ui:pages/TasksPage/UpdateTagPage
 태그 변경 요청 작업을 처리하는 UpdateTagPage. 현재 태그와 제안 태그를 비교하고 수정해 작업을 반영한다.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(UpdateTagPage.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, schema:entity/data, ui-core:components/application/form-field, ui:constants
+- 이어진 모듈: ui:utils, ui:pages/TasksPage/shared, schema:entity/data, ui-core:components/application/form-field
 
 ## ui:pages/TasksPage/shared
-태스크 페이지 공용 컴포넌트. 담당자 선택(Assignees), 설명·태그 요청 탭, DiffViewNew 와 TagsDiffView 차이 보기, 승인 태스크, TaskPayloadSchemaFields 를 둔다.
-- 파일 10개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 10개 바뀜(Assignees.tsx, DescriptionTabs.tsx, DescriptionTaskFromTask.tsx, DiffViewNew.tsx, FeedbackApprovalTask.tsx, TagSuggestion.tsx 외 4개); 이름은 그대로
-- 이어진 모듈: ui:utils, ui-core:icons, schema:type, ui-core:components/foundations
+작업(Task) 페이지 공용 컴포넌트. 담당자(Assignees), 설명과 태그 제안 탭, 변경 비교(DiffViewNew, TagsDiffView), 승인 피드백, 폼 레이아웃과 페이로드 스키마 필드를 담는다.
+- 파일 11개
+- 이어진 모듈: ui:utils, ui-core:components/foundations, ui-core:icons, schema:type
 
 ## ui:pages/TasksPage/shared/DiffView
 텍스트 변경 전후를 비교해 보여 주는 DiffView. 작업 화면에서 설명 차이를 추가와 삭제로 표시한다.

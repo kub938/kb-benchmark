@@ -7,4 +7,4 @@ API 문서를 보여 주는 SwaggerPage 와 RapiDoc 을 감싼 RapiDocReact 컴�
 
 ## SwaggerPage.tsx
 - 이 파일을 씀 (1): ui:components/AppRouter/ AuthenticatedAppRouter.tsx
-- 이 파일이 씀 (6): ui:components/common/DocumentTitle/ DocumentTitle.tsx; ui:components/common/Loader/ Loader.tsx; ui:constants/ constants.ts; ui:hooks/ useApplicationStore.ts; ui:pages/SwaggerPage/ RapiDocReact.tsx; ui:utils/ SwTokenStorageUtils.ts
+- 이 파일이 씀 (5): ui:components/common/DocumentTitle/ DocumentTitle.tsx; ui:components/common/Loader/ Loader.tsx; ui:hooks/ useApplicationStore.ts; ui:pages/SwaggerPage/ RapiDocReact.tsx; ui:utils/ SwTokenStorageUtils.ts

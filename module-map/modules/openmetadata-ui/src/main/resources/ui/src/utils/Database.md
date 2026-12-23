@@ -13,7 +13,7 @@
 
 ## DatabaseDropdownOptions.tsx
 - 이 파일을 씀 (1): ui:utils/ EntityUtilClassBase.ts
-- 이 파일이 씀 (9): ui:components/Entity/EntityExportModalProvider/ EntityExportModalProvider.component.tsx; ui:components/common/ManageButtonContentItem/ ManageButtonContentItem.component.tsx; ui:constants/ Export.constants.ts; ui:context/PermissionProvider/ PermissionProvider.interface.ts; ui:enums/ entity.enum.ts; ui:hoc/ LimitWrapper.tsx; ui:rest/ databaseAPI.ts; ui:utils/ EntityPureUtils.ts; ui:utils/i18next/ LocalUtil.tsx
+- 이 파일이 씀 (9): ui:components/Entity/EntityExportModalProvider/ EntityExportModalProvider.interface.ts; ui:components/common/ManageButtonContentItem/ ManageButtonContentItem.component.tsx; ui:constants/ Export.constants.ts; ui:context/PermissionProvider/ PermissionProvider.interface.ts; ui:enums/ entity.enum.ts; ui:hoc/ LimitWrapper.tsx; ui:rest/ databaseAPI.ts; ui:utils/ EntityPureUtils.ts; ui:utils/i18next/ LocalUtil.tsx
 
 ## DatabaseTabsUtils.tsx
 - 이 파일을 씀 (1): ui:utils/Database/ DatabaseClassBase.ts

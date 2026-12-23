@@ -8,7 +8,7 @@
 컨텍스트 센터의 보관(Archive) 항목 목록 화면 ArchiveView 컴포넌트. ArchiveItem 과 ArchiveItemType 으로 항목을 나타낸다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ArchiveView.component.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:components/foundations, ui:pages/ContextCenterPage/ContextCenterArchivePage, ui-core:, ui-core:components/application/empty-placeholder
+- 이어진 모듈: ui-core:components/foundations, ui:pages/ContextCenterPage/ContextCenterArchivePage, ui-core:, ui-core:components/base/box
 
 ## ui:components/ContextCenter/ArticleDetailHeader
 컨텍스트 센터 문서(Article) 상세 화면 상단 헤더 ArticleDetailHeader 컴포넌트.
@@ -37,7 +37,7 @@
 컨텍스트 센터 페이지 공통 레이아웃 ContextCenterLayout과 레이아웃 훅 useContextCenterPageLayout.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ContextCenterLayout.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:components/platform/ai-shell, ui:hooks, ui:pages/ContextCenterPage/ContextCenterAIContextPage
+- 이어진 모듈: ui:hooks, ui:utils, ui:components/platform/ai-shell, ui:pages/ContextCenterPage/ContextCenterAIContextPage
 
 ## ui:components/ContextCenter/ContextKnowledgePillarCard
 컨텍스트 센터 대시보드의 지식 축(Pillar) 카드 ContextKnowledgePillarCard. 최근 항목과 PillarTone 을 보여 주며 로딩용 Skeleton 도 있다.
@@ -49,7 +49,7 @@
 컨텍스트 센터 대시보드의 단순 축(Pillar) 카드 ContextSimplePillarCard. 비었을 때 보이는 행동 버튼(EmptyAction)을 지원한다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ContextSimplePillarCard.component.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:components/application/empty-placeholder, ui-core:components/base/box, ui-core:components/base/card, ui-core:components/base/skeleton
+- 이어진 모듈: ui-core:components/base/box, ui-core:components/base/card, ui-core:components/base/skeleton, ui-core:components/foundations
 
 ## ui:components/ContextCenter/CreateFolderModal
 컨텍스트 센터에서 새 폴더 이름을 입력받는 CreateFolderModal 모달 컴포넌트.
@@ -182,7 +182,7 @@ Context Center 에 문서를 올리는 UploadDocumentModal. QueuedFile 대기열
 지식 센터 페이지 목록 화면 KnowledgePageListComponent 컴포넌트.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(KnowledgePageListComponent.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui-core:icons, ui:constants, ui-core:components/base/skeleton
+- 이어진 모듈: ui:utils, ui-core:icons, ui:components/common/EmptyPlaceholder, ui:constants
 
 ## ui:components/KnowledgeCenter/KnowledgePageListRightPanel
 지식 센터 목록 화면의 오른쪽 패널 KnowledgePageListRightPanel 컴포넌트와 Props 타입.
@@ -245,30 +245,31 @@ Context Center 에서 충돌한 두 메모리를 나란히 비교하는 MemoryCo
 ## ui:components/discovery/context-center/MemoryConflictReviews
 Context Center 의 메모리 충돌 검토 목록 MemoryConflictReviews. 열린 충돌 태스크를 보여 주고 두 메모리를 비교해 하나를 유지하도록 결정을 기록한다.
 - 파일 4개
-- 이어진 모듈: ui:components/discovery/context-center/MemoryConflictCompare, schema:entity/tasks, ui-core:icons, ui:components/discovery/personal-space/InboxPage/components
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(MemoryConflictReviews.tsx); 이름은 그대로
+- 이어진 모듈: ui:components/discovery/context-center/MemoryConflictCompare, schema:entity/tasks, ui-core:icons, ui:components/common/EmptyPlaceholder
 
-## ui:components/discovery/context-center/MemoryDerivedOntology
-메모리에서 파생된 온톨로지 용어를 보여 주는 MemoryDerivedOntology. getDerivedTerms, canProposeFromMemory 로 게시된 메모리의 용어 제안 가능 여부를 판단한다.
-- 파일 3개
-- 이어진 모듈: schema:api/data, schema:entity/context, ui:utils, ui:components/ContextCenter/CreateMemoryModal
+## ui:components/discovery/context-center/MemoryDerivedTerm
+컨텍스트 센터 메모리에서 파생된 용어를 보여 주는 MemoryDerivedTerm 과 getDerivedTerms.
+- 파일 2개
+- 이어진 모듈: schema:entity/context, ui:utils, ui-core:components/base/box, ui-core:components/foundations
 
 ## ui:pages/ContextCenterPage/ContextCenterAIContextPage
 컨텍스트 센터의 AI 컨텍스트 목록(ContextCenterAIContextPage)과 상세(ContextCenterAIContextDetailPage) 페이지.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(ContextCenterAIContextDetailPage.tsx, ContextCenterAIContextPage.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:hooks, schema:entity/teams, ui-core:components/application/empty-placeholder
+- 이어진 모듈: ui:utils, ui:hooks, schema:entity/teams, ui-core:components/application/page-layout
 
 ## ui:pages/ContextCenterPage/ContextCenterArchivePage
 컨텍스트 센터의 보관(Archive)된 항목을 보여주는 ContextCenterArchivePage.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ContextCenterArchivePage.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:components/ContextCenter/ArchiveView, ui:context/PermissionProvider, schema:type
+- 이어진 모듈: ui:utils, ui:components/ContextCenter/ArchiveView, ui:context/PermissionProvider, ui:hooks
 
 ## ui:pages/ContextCenterPage/ContextCenterArticlesPage
 컨텍스트 센터의 아티클 목록을 보여주는 ContextCenterArticlesPage.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ContextCenterArticlesPage.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui-core:icons, ui:enums, ui:hooks
+- 이어진 모듈: ui:utils, ui-core:icons, ui:hooks, ui:constants
 
 ## ui:pages/ContextCenterPage/ContextCenterDashboardPage
 컨텍스트 센터의 대시보드 첫 화면 ContextCenterDashboardPage.

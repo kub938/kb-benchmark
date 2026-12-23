@@ -1,6 +1,6 @@
 # openmetadata-ui/src/main/resources/ui/src/pages/TasksPage/shared
 
-태스크 페이지 공용 컴포넌트. 담당자 선택(Assignees), 설명·태그 요청 탭, DiffViewNew 와 TagsDiffView 차이 보기, 승인 태스크, TaskPayloadSchemaFields 를 둔다.
+작업(Task) 페이지 공용 컴포넌트. 담당자(Assignees), 설명과 태그 제안 탭, 변경 비교(DiffViewNew, TagsDiffView), 승인 피드백, 폼 레이아웃과 페이로드 스키마 필드를 담는다.
 
 ## Assignees.tsx
 - 이 파일을 씀 (6): ui:components/DataQuality/TestCaseStatusModal/ TestCaseStatusModal.component.tsx; ui:components/Entity/Task/TaskTab/ TaskTabNew.component.tsx; ui:pages/TasksPage/RequestDescriptionPage/ RequestDescriptionPage.tsx; ui:pages/TasksPage/RequestTagPage/ RequestTagPage.tsx; ui:pages/TasksPage/UpdateDescriptionPage/ UpdateDescriptionPage.tsx; ui:pages/TasksPage/UpdateTagPage/ UpdateTagPage.tsx
@@ -24,7 +24,7 @@
 - 쓰는 스키마 (1): schema:type/ recognizerFeedback.json
 
 ## TagSuggestion.tsx
-- 이 파일을 씀 (4): ui:pages/TasksPage/shared/ TagsTabs.tsx, TagsTaskFromTask.tsx, TaskPayloadSchemaFields.tsx; ui:utils/CSV/ CSVUtilsClassBase.tsx
+- 이 파일을 씀 (3): ui:pages/TasksPage/shared/ TagsTabs.tsx, TagsTaskFromTask.tsx, TaskPayloadSchemaFields.tsx
 - 이 파일이 씀 (3): ui:components/common/AsyncSelectList/ AsyncSelectList.interface.ts, AsyncSelectList.tsx; ui:utils/ TagClassBase.ts
 - 쓰는 스키마 (2): schema:entity/data/ container.json; schema:type/ tagLabel.json
 
@@ -43,7 +43,11 @@
 - 이 파일이 씀 (6): ui-core:components/foundations/ typography.tsx; ui:pages/TasksPage/shared/ TagSuggestion.tsx, TagsDiffView.tsx, TagsTabs.tsx; ui:rest/ tasksAPI.ts; ui:utils/ TaskPayloadUtils.ts
 - 쓰는 스키마 (1): schema:type/ tagLabel.json
 
+## TaskFormLayout.tsx
+- 이 파일을 씀 (4): ui:pages/TasksPage/RequestDescriptionPage/ RequestDescriptionPage.tsx; ui:pages/TasksPage/RequestTagPage/ RequestTagPage.tsx; ui:pages/TasksPage/UpdateDescriptionPage/ UpdateDescriptionPage.tsx; ui:pages/TasksPage/UpdateTagPage/ UpdateTagPage.tsx
+- 이 파일이 씀 (11): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/form/ hook-form.tsx; ui-core:components/foundations/ typography.tsx; ui:components/ExploreV1/ExploreSearchCard/ ExploreSearchCard.tsx; ui:components/SearchedData/ SearchedData.interface.ts; ui:components/common/TitleBreadcrumb/ TitleBreadcrumb.component.tsx; ui:enums/ entity.enum.ts; ui:pages/TasksPage/ TasksPage.interface.ts; ui:utils/ TaskEntityFetchUtils.ts
+
 ## TaskPayloadSchemaFields.tsx
 - 이 파일을 씀 (6): ui:components/Entity/Task/TaskTab/ TaskTabNew.component.tsx; ui:pages/TaskFormSettingsPage/components/ TaskFormBuilderSection.tsx; ui:pages/TasksPage/RequestDescriptionPage/ RequestDescriptionPage.tsx; ui:pages/TasksPage/RequestTagPage/ RequestTagPage.tsx; ui:pages/TasksPage/UpdateDescriptionPage/ UpdateDescriptionPage.tsx; ui:pages/TasksPage/UpdateTagPage/ UpdateTagPage.tsx
-- 이 파일이 씀 (14): ui-core:/ index.ts; ui-core:components/application/form-field/ form-item-label.tsx; ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/checkbox/ checkbox.tsx; ui-core:components/base/input/ input.tsx; ui-core:components/base/textarea/ textarea.tsx; ui-core:components/foundations/ typography.tsx; ui:pages/TasksPage/shared/ DescriptionTabs.tsx, TagSuggestion.tsx, TagsTabs.tsx; ui:rest/ taskFormSchemasAPI.ts, tasksAPI.ts
+- 이 파일이 씀 (15): ui-core:/ index.ts; ui-core:components/application/form-field/ form-item-label.tsx; ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/checkbox/ checkbox.tsx; ui-core:components/base/grid/ grid.tsx; ui-core:components/base/input/ input.tsx; ui-core:components/base/textarea/ textarea.tsx; ui-core:components/foundations/ typography.tsx; ui:pages/TasksPage/shared/ DescriptionTabs.tsx, TagSuggestion.tsx, TagsTabs.tsx; ui:rest/ taskFormSchemasAPI.ts, tasksAPI.ts
 - 쓰는 스키마 (1): schema:type/ tagLabel.json

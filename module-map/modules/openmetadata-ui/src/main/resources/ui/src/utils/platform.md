@@ -8,7 +8,7 @@
 - 쓰는 스키마 (1): schema:entity/learning/ learningResource.json
 
 ## settingsSource.utils.ts
-- 이 파일을 씀 (11): ui:components/Settings/Applications/McpApplicationConfiguration/ McpApplicationConfiguration.tsx; ui:components/SettingsSso/ useSecuritySettingsSource.ts, useSsoConfiguration.ts; ui:components/discovery/personal-space/Profile/tabs/platform-settings/ EmailSettingsForm.tsx, useDeploymentManagedFields.ts; ui:components/platform/settings/SettingsSourceBanner/ SettingsSourceBanner.tsx; ui:pages/Configuration/EditUrlConfiguration/ EditUrlConfigurationPage.tsx; ui:pages/Configuration/UrlConfiguration/ UrlConfigurationPage.tsx; ui:pages/EditEmailConfigPage/ EditEmailConfigPage.component.tsx; ui:pages/EmailConfigSettingsPage/ EmailConfigSettingsPage.component.tsx; ui:pages/Settings/DefaultAppModePage/ DefaultAppModePage.tsx
+- 이 파일을 씀 (11): ui:components/Settings/Applications/McpApplicationConfiguration/ useMcpConfiguration.ts; ui:components/SettingsSso/ useSecuritySettingsSource.ts, useSsoConfiguration.ts; ui:components/discovery/personal-space/Profile/tabs/platform-settings/ EmailSettingsForm.tsx, useDeploymentManagedFields.ts; ui:components/platform/settings/SettingsSourceBanner/ SettingsSourceBanner.tsx; ui:pages/Configuration/EditUrlConfiguration/ EditUrlConfigurationPage.tsx; ui:pages/Configuration/UrlConfiguration/ UrlConfigurationPage.tsx; ui:pages/EditEmailConfigPage/ EditEmailConfigPage.component.tsx; ui:pages/EmailConfigSettingsPage/ EmailConfigSettingsPage.component.tsx; ui:pages/Settings/DefaultAppModePage/ DefaultAppModePage.tsx
 - 쓰는 스키마 (1): schema:system/ settingsSourceResponse.json
 
 ## systemAnnouncements.utils.ts

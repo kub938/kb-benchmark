@@ -12,5 +12,6 @@
 - 쓰는 스키마 (3): schema:type/ entityHistory.json, include.json, recognizerFeedback.json
 
 ## TriggerEntityFilter.java
+- 설명: 이벤트 트리거의 JsonLogic 제외 필터. forEntityType 이 엔티티 유형 또는 default 규칙을 고르고 excludes 가 JsonUtils.getMap(entity) 에 RuleEngine.apply 를 적용해 TRUE 면 제외한다. FilterEntityImpl 과 EntityStatusWorkflows 가 호출한다.
 - 이 파일을 씀 (2): service:governance/workflows/ EntityStatusWorkflows.java; service:governance/workflows/elements/triggers/impl/ FilterEntityImpl.java
 - 이 파일이 씀 (3): service:rules/ RuleEngine.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java

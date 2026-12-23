@@ -4,5 +4,5 @@
 
 ## UserProfileIcon.component.tsx
 - 이 파일을 씀 (1): ui:components/NavBar/ NavBar.tsx
-- 이 파일이 씀 (15): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/dropdown/ dropdown.tsx; ui-core:components/base/radio-buttons/ radio-buttons.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui-core:components/foundations/ typography.tsx; ui:components/AppModeSwitcher/ InterfaceModeMenuItem.tsx; ui:components/Auth/AuthProviders/ AuthProvider.tsx; ui:components/common/ProfilePicture/ ProfilePicture.tsx; ui:constants/ constants.ts; ui:hooks/ useApplicationStore.ts; ui:utils/ EntityNameUtils.ts, NavbarUtilClassBase.ts, ProfilerUtils.ts, RouterUtils.ts, UsersPureUtils.ts
+- 이 파일이 씀 (17): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/dropdown/ dropdown.tsx; ui-core:components/base/radio-buttons/ radio-buttons.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ ActivityOwnerChanged.tsx, Role.tsx; ui:components/AppModeSwitcher/ InterfaceModeMenuItem.tsx; ui:components/Auth/AuthProviders/ AuthProvider.tsx; ui:components/common/ProfilePicture/ ProfilePicture.tsx; ui:constants/ constants.ts; ui:hooks/ useApplicationStore.ts; ui:utils/ EntityNameUtils.ts, NavbarUtilClassBase.ts, ProfilerUtils.ts, RouterUtils.ts, UsersPureUtils.ts
 - 쓰는 스키마 (1): schema:entity/ type.json

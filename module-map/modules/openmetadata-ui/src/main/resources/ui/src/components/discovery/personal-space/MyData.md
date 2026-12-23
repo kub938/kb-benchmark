@@ -4,5 +4,4 @@
 
 ## MyData.tsx
 - 이 파일을 씀 (2): ui:components/discovery/personal-space/ personalSpace.module.tsx; ui:components/discovery/personal-space/PersonalSpaceModal/ PersonalSpaceModal.tsx
-- 이 파일이 씀 (16): ui-core:components/application/empty-placeholder/ empty-placeholder.tsx; ui-core:components/base/box/ box.tsx; ui-core:icons/ AlertTriangle.tsx, CodeSquare02.tsx, Grid01.tsx, HeartRounded.tsx, Star04.tsx; ui:components/discovery/personal-space/MyData/components/ MyDataAssetsList.tsx, StatCard.tsx; ui:enums/ entity.enum.ts, search.enum.ts; ui:hooks/ useApplicationStore.ts; ui:rest/ incidentManagerAPI.ts, searchAPI.ts; ui:utils/ RouterUtils.ts, SearchPureUtils.ts
-- 쓰는 스키마 (2): schema:entity/teams/ user.json; schema:tests/ testCaseResolutionStatus.json
+- 이 파일이 씀 (6): ui-core:components/application/tabs/ tabs.tsx; ui-core:components/base/box/ box.tsx; ui:components/discovery/personal-space/UserAssets/ UserAssets.utils.ts, UserAssetsView.tsx; ui:hooks/ useApplicationStore.ts, usePersonalSpaceStore.ts

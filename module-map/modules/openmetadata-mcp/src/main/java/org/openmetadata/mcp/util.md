@@ -6,7 +6,7 @@ MCP 도구 공용 유틸. McpParams 인자 변환, McpResponseTrim 과 ResponseB
 - 이 파일을 씀 (9): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ CompanyContextTool.java, FindContextTool.java, GetEntityTool.java, GetLineageTool.java, McpToolParameters.java, RootCauseAnalysisTool.java, SearchMetadataTool.java, SemanticSearchTool.java, TestDefinitionsTool.java
 
 ## McpResponseTrim.java
-- 이 파일을 씀 (12): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ CompanyContextTool.java, DefaultToolContext.java, GetEntityTool.java, GetLineageTool.java, GetPersonaContextTool.java, LineageEdgePager.java, RootCauseAnalysisTool.java, SearchMetadataTool.java, SemanticSearchTool.java, TestDefinitionsTool.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/util/ ResponseBudget.java, VectorPagingContract.java
+- 이 파일을 씀 (14): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ CompanyContextTool.java, DefaultToolContext.java, FindContextTool.java, GetEntityTool.java, GetLineageTool.java, GetPersonaContextTool.java, LineageEdgePager.java, MetricVariants.java, RootCauseAnalysisTool.java, SearchMetadataTool.java, SemanticSearchTool.java, TestDefinitionsTool.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/util/ ResponseBudget.java, VectorPagingContract.java
 - 이 파일이 씀 (2): service:security/auth/ SecurityConfigurationManager.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (1): schema:configuration/ mcpConfiguration.json
 

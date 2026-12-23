@@ -4,7 +4,7 @@
 
 ## IncidentManagerPage.tsx
 - 이 파일을 씀 (1): ui:components/observability/ObservabilityModule/ observability.module.tsx
-- 이 파일이 씀 (14): ui-core:components/application/page-layout/ page-layout.tsx; ui:components/Learning/LearningIcon/ LearningIcon.component.tsx; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolder.tsx; ui:components/common/HeaderBreadcrumb/ HeaderBreadcrumb.component.tsx; ui:components/observability/ observabilityBreadcrumb.utils.ts; ui:components/observability/IncidentManager/ IncidentManagerPageWidgets.tsx; ui:components/observability/IncidentManager/IncidentGroups/ IncidentGroupsView.tsx; ui:components/observability/ObservabilityPageShell/ ObservabilityPageShell.tsx; ui:constants/ Learning.constants.ts, PageHeaders.constant.ts; ui:context/PermissionProvider/ PermissionProvider.tsx; ui:enums/ common.enum.ts; ui:utils/ PermissionDerivation.ts, PermissionsUtils.ts
+- 이 파일이 씀 (13): ui-core:components/application/page-layout/ page-layout.tsx; ui:components/Learning/LearningIcon/ LearningIcon.component.tsx; ui:components/common/EmptyPlaceholder/ PermissionPlaceholder.tsx; ui:components/common/HeaderBreadcrumb/ HeaderBreadcrumb.component.tsx; ui:components/observability/ observabilityBreadcrumb.utils.ts; ui:components/observability/IncidentManager/ IncidentManagerPageWidgets.tsx; ui:components/observability/IncidentManager/IncidentGroups/ IncidentGroupsView.tsx; ui:components/observability/ObservabilityPageShell/ ObservabilityPageShell.tsx; ui:constants/ Learning.constants.ts, PageHeaders.constant.ts; ui:context/PermissionProvider/ PermissionProvider.tsx; ui:utils/ PermissionDerivation.ts, PermissionsUtils.ts
 - 쓰는 스키마 (1): schema:entity/policies/ policy.json
 
 ## IncidentManagerPageWidgets.tsx

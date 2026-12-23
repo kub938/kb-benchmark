@@ -12,7 +12,7 @@ Permissions 탭의 섹션 컴포넌트. MembershipSection, DirectRolesSection, T
 
 ## MembershipSection.tsx
 - 이 파일을 씀 (1): ui:components/discovery/personal-space/Profile/tabs/ PermissionsTab.tsx
-- 이 파일이 씀 (5): ui-core:components/base/card/ card.tsx; ui:components/discovery/personal-space/Profile/components/ ChipBadgeList.tsx, FieldRow.tsx, RolesRow.tsx, TeamsRow.tsx
+- 이 파일이 씀 (6): ui-core:components/base/card/ card.tsx; ui:components/discovery/personal-space/Profile/components/ ChipBadgeList.tsx, FieldRow.tsx, RolesRow.tsx, TeamsRow.tsx; ui:hooks/discovery/personal-space/ useUserProfile.ts
 - 쓰는 스키마 (1): schema:entity/teams/ user.json
 
 ## PermissionRuleRow.tsx

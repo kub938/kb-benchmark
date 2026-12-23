@@ -36,5 +36,5 @@
 
 ## useDomainTableColumns.tsx
 - 이 파일을 씀 (2): ui:components/Domain/SubDomainsTable/ SubDomainsTable.component.tsx; ui:components/DomainListing/ DomainListPage.tsx
-- 이 파일이 씀 (3): ui:components/common/EntityListingTable/ EntityListingTable.interface.ts; ui:components/common/atoms/domain/ui/ domainFieldRenderers.tsx; ui:utils/Domain/ DomainClassBase.ts
+- 이 파일이 씀 (4): ui:components/common/EntityListingTable/ EntityListingTable.interface.ts; ui:components/common/atoms/domain/ui/ domainFieldRenderers.tsx; ui:utils/ EntityStatusUtils.ts; ui:utils/Domain/ DomainClassBase.ts
 - 쓰는 스키마 (1): schema:entity/domains/ domain.json

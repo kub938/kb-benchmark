@@ -4,7 +4,7 @@ MCP 프롬프트 정의. DefaultPromptsContext 가 JSON 에서 프롬프트를 �
 
 ## DefaultPromptsContext.java
 - 이 파일을 씀 (1): openmetadata-mcp/src/main/java/org/openmetadata/mcp/ McpServer.java
-- 이 파일이 씀 (4): openmetadata-mcp/src/main/java/org/openmetadata/mcp/ McpUtils.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/prompts/ SearchPrompt.java; service:security/ JwtFilter.java; service:security/auth/ CatalogSecurityContext.java
+- 이 파일이 씀 (3): openmetadata-mcp/src/main/java/org/openmetadata/mcp/ McpUtils.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/prompts/ SearchPrompt.java; service:security/auth/ CatalogSecurityContext.java
 
 ## McpPrompt.java
 - 이 파일을 씀 (1): openmetadata-mcp/src/main/java/org/openmetadata/mcp/prompts/ SearchPrompt.java

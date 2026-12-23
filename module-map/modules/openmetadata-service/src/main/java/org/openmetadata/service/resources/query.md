@@ -9,8 +9,8 @@
 
 ## QueryCostResource.java
 - 이 파일을 씀 (1): service:jdbi3/ QueryCostRepository.java
-- 이 파일이 씀 (10): service:/ Entity.java; service:jdbi3/ ListFilter.java, QueryCostRepository.java; service:resources/ Collection.java, EntityTimeSeriesResource.java; service:resources/query/ QueryCostRecordMapper.java; service:security/ Authorizer.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java, ResourceContextInterface.java
-- 쓰는 스키마 (4): schema:api/data/ createQueryCostRecord.json; schema:entity/data/ queryCostRecord.json, queryCostSearchResult.json; schema:entity/policies/accessControl/ resourceDescriptor.json
+- 이 파일이 씀 (12): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:jdbi3/ ListFilter.java, QueryCostRepository.java; service:resources/ Collection.java, EntityTimeSeriesResource.java; service:resources/query/ QueryCostRecordMapper.java; service:security/ Authorizer.java, ViewPermissionFilter.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java, ResourceContextInterface.java
+- 쓰는 스키마 (5): schema:api/data/ createQueryCostRecord.json; schema:entity/data/ queryCostRecord.json, queryCostSearchResult.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:type/ entityReference.json
 
 ## QueryMapper.java
 - 이 파일을 씀 (1): service:resources/query/ QueryResource.java
@@ -19,6 +19,6 @@
 
 ## QueryResource.java
 - 이 파일을 씀 (1): service:jdbi3/ QueryRepository.java
-- 이 파일이 씀 (16): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:jdbi3/ ListFilter.java, QueryRepository.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/query/ QueryMapper.java; service:security/ AuthRequest.java, Authorizer.java; service:security/mask/ PIIMasker.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java, ResourceContextInterface.java; service:util/ EntityUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
-- 쓰는 스키마 (9): schema:api/ voteRequest.json; schema:api/data/ createQuery.json, restoreEntity.json; schema:entity/data/ query.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:type/ bulkOperationResult.json, changeEvent.json, entityHistory.json, entityReference.json
+- 이 파일이 씀 (18): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:jdbi3/ ListFilter.java, QueryRepository.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/query/ QueryMapper.java; service:security/ AuthRequest.java, Authorizer.java; service:security/mask/ PIIMasker.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java, ResourceContextInterface.java; service:util/ EntityUtil.java, JsonPatchUtils.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java, ResultList.java
+- 쓰는 스키마 (11): schema:api/ voteRequest.json; schema:api/data/ createQuery.json, restoreEntity.json; schema:entity/data/ query.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:type/ bulkOperationResult.json, changeEvent.json, changeSummaryMap.json, entityHistory.json, entityReference.json, include.json
 - API (1): ui:rest/ queryAPI.ts

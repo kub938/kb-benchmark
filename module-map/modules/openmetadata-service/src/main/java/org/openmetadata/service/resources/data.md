@@ -15,5 +15,5 @@
 
 ## ODCSTestCaseWriteGuard.java
 - 이 파일을 씀 (1): service:resources/data/ DataContractResource.java
-- 이 파일이 씀 (13): service:/ Entity.java; service:datacontract/odcs/ ODCSTestCaseMaterializer.java; service:exception/ EntityNotFoundException.java; service:limits/ Limits.java; service:resources/feeds/ MessageParser.java; service:security/ AuthRequest.java, AuthorizationException.java, AuthorizationLogic.java, Authorizer.java; service:security/policyevaluator/ CreateResourceContext.java, OperationContext.java, ResourceContextInterface.java, TestCaseResourceContext.java
+- 이 파일이 씀 (12): service:/ Entity.java; service:datacontract/odcs/ ODCSTestCaseMaterializer.java; service:exception/ EntityNotFoundException.java; service:limits/ Limits.java; service:resources/dqtests/ TestCaseWriteAuthRequests.java; service:resources/feeds/ MessageParser.java; service:security/ AuthRequest.java, AuthorizationException.java, AuthorizationLogic.java, Authorizer.java; service:security/policyevaluator/ CreateResourceContext.java, OperationContext.java
 - 쓰는 스키마 (4): schema:entity/policies/accessControl/ resourceDescriptor.json; schema:tests/ testCase.json; schema:type/ entityReference.json, include.json

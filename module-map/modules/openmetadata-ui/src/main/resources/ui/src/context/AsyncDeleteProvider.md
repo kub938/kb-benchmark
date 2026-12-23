@@ -7,5 +7,5 @@
 - 이 파일이 씀 (2): ui:components/common/DeleteWidget/ DeleteWidget.interface.ts; ui:interface/entity/ asyncDelete.interface.ts
 
 ## AsyncDeleteProvider.tsx
-- 이 파일을 씀 (5): ui:components/AppRouter/ AuthenticatedApp.tsx; ui:components/NavBar/ NavBar.tsx; ui:components/common/DeleteWidget/ DeleteEntityModal.tsx; ui:components/common/EntityPageInfos/ManageButton/ ManageButton.tsx; ui:pages/Glossary/GlossaryPage/ GlossaryPage.component.tsx
+- 이 파일을 씀 (6): ui:components/AppRouter/ AuthenticatedApp.tsx; ui:components/NavBar/ NavBar.tsx; ui:components/common/DeleteWidget/ DeleteEntityModal.tsx; ui:components/common/EntityPageInfos/ManageButton/ ManageButton.tsx; ui:pages/Glossary/GlossaryPage/ GlossaryPage.component.tsx; ui:pages/MetricsPage/MetricListPage/ MetricListPage.tsx
 - 이 파일이 씀 (6): ui:components/common/DeleteWidget/ DeleteWidget.interface.ts; ui:context/AsyncDeleteProvider/ AsyncDeleteProvider.interface.ts; ui:interface/entity/ asyncDelete.interface.ts; ui:rest/ miscAPI.ts; ui:utils/ ToastUtils.ts; ui:utils/DeleteWidget/ DeleteWidgetClassBase.ts

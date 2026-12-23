@@ -26,5 +26,5 @@
 
 ## useAssetHealth.ts
 - 이 파일을 씀 (1): ui:components/DataAssets/AssetHealthWidget/ AssetHealthWidget.component.tsx
-- 이 파일이 씀 (8): ui:components/DataAssets/AssetHealthWidget/ AssetHealthWidget.interface.ts, AssetHealthWidget.utils.ts; ui:context/TourProvider/ TourProvider.tsx; ui:enums/ entity.enum.ts; ui:rest/ contractAPI.ts, incidentManagerAPI.ts, ingestionPipelineAPI.ts, testAPI.ts
+- 이 파일이 씀 (7): ui:components/DataAssets/AssetHealthWidget/ AssetHealthWidget.interface.ts, AssetHealthWidget.utils.ts; ui:enums/ entity.enum.ts; ui:rest/ contractAPI.ts, incidentManagerAPI.ts, ingestionPipelineAPI.ts, testAPI.ts
 - 쓰는 스키마 (2): schema:entity/data/ table.json; schema:entity/services/ingestionPipelines/ ingestionPipeline.json
