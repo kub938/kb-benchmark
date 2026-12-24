@@ -1,0 +1,144 @@
+name: Review Test
+
+# 비슷한 파일 30개를 확인하는 단계만 따로 시험한다. Actions 탭에서 직접 실행한다.
+# maprel 테스트가 저장한 분석과 30개 목록을 그대로 쓰므로, 확인하는 방법만 바꿔 비교할 수 있다.
+# 결과는 실행 기록(review-cN)으로만 남기고 문서, 이슈, 채점표는 건드리지 않는다.
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: "분석을 가져올 maprel 테스트의 실행 번호"
+        required: true
+      cases:
+        description: "케이스 (JSON 목록)"
+        default: '["c1","c2","c3","c4","c5","c6","c7","c8","c9"]'
+        required: true
+      round:
+        description: "가져올 회차"
+        default: "1"
+        required: true
+
+concurrency:
+  group: test
+  cancel-in-progress: false
+
+jobs:
+  review:
+    name: ${{ matrix.case }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        case: ${{ fromJSON(inputs.cases) }}
+    permissions:
+      contents: read
+      issues: read
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TOOL: ${{ github.workspace }}/../issue-tool
+    steps:
+      - name: 분석할 코드 받기
+        uses: actions/checkout@v6
+        with:
+          ref: case/${{ matrix.case }}
+          persist-credentials: false
+
+      - name: 스크립트 받기
+        uses: actions/checkout@v6
+        with:
+          path: .tool
+          persist-credentials: false
+          sparse-checkout: .github/kb
+
+      - name: 저장된 분석 받기
+        uses: actions/download-artifact@v8
+        with:
+          name: result-maprel-${{ matrix.case }}-r${{ inputs.round }}
+          run-id: ${{ inputs.source_run }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/saved
+
+      - name: 추가하기 전 상태로 되돌리기
+        run: |
+          S="$RUNNER_TEMP/saved"
+          mkdir -p "$TOOL"
+          mv .tool/.github/kb "$TOOL/"
+          rm -rf .tool
+          # 분석할 때와 같은 코드인지 확인한다
+          if [ "$(git rev-parse HEAD)" != "$(jq -r .code_sha "$S/meta.json")" ]; then echo "::error::분석한 코드와 다름"; exit 1; fi
+          # 받은 코드에 든 훅, MCP, 지시문이 이 저장소의 권한으로 실행되지 않게 지운다
+          find . -path ./.git -prune -o \( -name .claude -o -name .mcp.json -o -name CLAUDE.md -o -name CLAUDE.local.md -o -name AGENTS.md \) -prune -exec rm -rf {} +
+          mkdir -p .issue
+          cp "$S/analysis.md" "$S/manifest.json" "$S/manifest-before.json" "$S/related.md" .issue/
+          gh issue view "$(jq -r .issue "$S/meta.json")" --json number,title,body,labels,url | jq '.labels |= map(select(.name | startswith("test:") | not))' > .issue/issue.json
+          python3 "$TOOL/kb/related.py" restore . .issue
+          cp "$TOOL/kb/REVIEW_PROMPT.md" .issue/
+
+      - name: Claude 30개 확인
+        id: review
+        uses: anthropics/claude-code-action@d5bb3f4e60fb9de377ffdd760488cd5aaa44232a
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: |
+            .issue/REVIEW_PROMPT.md 를 읽고 그대로 따라 파일을 하나씩 확인하고 .issue/review.json 을 쓰세요.
+          claude_args: |
+            --model claude-sonnet-5-5
+            --permission-mode default
+            --allowedTools "Read,Write,Edit,Glob,Grep"
+            --disallowedTools "WebFetch,WebSearch,Bash,Monitor"
+
+      - name: 모두 확인했는지 검사
+        id: check
+        env:
+          TRANSCRIPT: ${{ steps.review.outputs.execution_file }}
+        run: |
+          cp "$TRANSCRIPT" "$RUNNER_TEMP/review-1.json"
+          cp .issue/review.json "$RUNNER_TEMP/review-first.json" || true
+          MISSING="$(python3 "$TOOL/kb/related.py" check . .issue "$RUNNER_TEMP/review-1.json")"
+          echo "missing=$MISSING" >> "$GITHUB_OUTPUT"
+          echo "빠진 파일 $MISSING개"
+          cat .issue/review-missing.md
+
+      - name: Claude 빠진 파일 확인
+        id: again
+        if: steps.check.outputs.missing != '0'
+        uses: anthropics/claude-code-action@d5bb3f4e60fb9de377ffdd760488cd5aaa44232a
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: |
+            .issue/REVIEW_PROMPT.md 를 읽으세요. 앞에서 이 일을 했지만 빠진 파일이 있습니다. .issue/review-missing.md 의 파일만 같은 방법으로 열어 확인하고, 이미 있는 판단은 그대로 둔 채 .issue/review.json 에 더하세요.
+          claude_args: |
+            --model claude-sonnet-5-5
+            --permission-mode default
+            --allowedTools "Read,Write,Edit,Glob,Grep"
+            --disallowedTools "WebFetch,WebSearch,Bash,Monitor"
+
+      - name: 고른 파일을 예측에 더하기
+        env:
+          AGAIN: ${{ steps.again.outputs.execution_file }}
+        run: |
+          T=("$RUNNER_TEMP/review-1.json")
+          if [ -n "$AGAIN" ]; then cp "$AGAIN" "$RUNNER_TEMP/review-2.json"; T+=("$RUNNER_TEMP/review-2.json"); fi
+          echo "끝까지 빠진 파일 $(python3 "$TOOL/kb/related.py" check . .issue "${T[@]}")개"
+          if ! jq -e '.files | type == "array"' .issue/review.json > /dev/null; then echo "::error::Claude가 .issue/review.json 을 만들지 못함"; exit 1; fi
+          python3 "$TOOL/kb/related.py" apply . .issue "${T[@]}"
+
+      - name: 실행 기록 모으기
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/record"
+          cp .issue/*.json .issue/*.md "$RUNNER_TEMP"/review-*.json "$RUNNER_TEMP/record/" || true
+
+      - name: 실행 기록 올리기
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: review-${{ matrix.case }}
+          path: ${{ runner.temp }}/record
