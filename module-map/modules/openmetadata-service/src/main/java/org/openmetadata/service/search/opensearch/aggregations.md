@@ -52,11 +52,11 @@ OpenSearch 집계 변환기 모음. OpenAggregationsBuilder 가 terms, avg, max,
 
 ## OpenTermsAggregations.java
 - 이 파일을 씀 (1): service:search/opensearch/aggregations/ OpenAggregationsBuilder.java
-- 이 파일이 씀 (4): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:search/ SearchAggregationNode.java, SearchSourceBuilderFactory.java; service:search/opensearch/aggregations/ OpenAggregations.java
+- 이 파일이 씀 (5): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:search/ SearchAggregation.java, SearchAggregationNode.java, SearchSourceBuilderFactory.java; service:search/opensearch/aggregations/ OpenAggregations.java
 
 ## OpenTopHitsAggregations.java
 - 이 파일을 씀 (1): service:search/opensearch/aggregations/ OpenAggregationsBuilder.java
-- 이 파일이 씀 (3): service:search/ SearchAggregationNode.java, SearchSourceBuilderFactory.java; service:search/opensearch/aggregations/ OpenAggregations.java
+- 이 파일이 씀 (5): service:search/ SearchAggregationNode.java, SearchSourceBuilderFactory.java; service:search/opensearch/ OpenSearchRequestBuilder.java; service:search/opensearch/aggregations/ OpenAggregations.java; service:search/security/ FieldVisibility.java
 
 ## OpenValueCountAggregations.java
 - 이 파일을 씀 (1): service:search/opensearch/aggregations/ OpenAggregationsBuilder.java

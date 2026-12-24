@@ -21,7 +21,7 @@ JSON 스키마에서 생성되는 Java 클래스에 Deprecated, ExposedField, Ma
 - 이 파일이 씀 (1): common/src/main/java/org/openmetadata/annotations/ MaskedField.java
 
 ## MaskedField.java
-- 이 파일을 씀 (2): common/src/main/java/org/openmetadata/annotations/ IgnoreMaskedFieldAnnotationIntrospector.java, MaskedAnnotator.java
+- 이 파일을 씀 (3): common/src/main/java/org/openmetadata/annotations/ IgnoreMaskedFieldAnnotationIntrospector.java, MaskedAnnotator.java; service:secrets/masker/ MaskedFields.java
 
 ## OnlyExposedFieldAnnotationIntrospector.java
 - 이 파일을 씀 (1): openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
@@ -35,4 +35,4 @@ JSON 스키마에서 생성되는 Java 클래스에 Deprecated, ExposedField, Ma
 - 이 파일이 씀 (1): common/src/main/java/org/openmetadata/annotations/ PasswordField.java
 
 ## PasswordField.java
-- 이 파일을 씀 (3): common/src/main/java/org/openmetadata/annotations/ PasswordAnnotator.java; service:secrets/ SecretsManager.java; service:secrets/masker/ PasswordEntityMasker.java
+- 이 파일을 씀 (8): common/src/main/java/org/openmetadata/annotations/ PasswordAnnotator.java; service:config/source/ SettingsSecrets.java; service:secrets/ PasswordFieldWalker.java, SecretsManager.java; service:secrets/converter/ UnmatchedOptions.java; service:secrets/masker/ ConnectionSecretsGuard.java, PasswordEntityMasker.java, WorkflowDefinitionMasker.java

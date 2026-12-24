@@ -4,17 +4,17 @@
 
 ## AddIngestionButton.component.tsx
 - 이 파일을 씀 (2): ui:components/ServiceAgents/components/ MetadataAgentsView.component.tsx; ui:components/Settings/Services/Ingestion/MetadataAgentsWidget/ MetadataAgentsWidget.tsx
-- 이 파일이 씀 (7): ui-core:components/base/buttons/ button.tsx; ui:components/ServiceAgents/hooks/ useAgentActionAvailability.ts; ui:components/Settings/Services/Ingestion/ AddIngestionButton.interface.ts; ui:hoc/ LimitWrapper.tsx; ui:utils/ IngestionConfigUtils.ts, IngestionUtils.tsx, RouterUtils.ts
+- 이 파일이 씀 (10): ui-core:components/base/buttons/ button.tsx; ui-core:components/base/dropdown/ dropdown.tsx; ui-core:icons/ ChevronDown.tsx, Plus.tsx; ui:components/ServiceAgents/hooks/ useAgentActionAvailability.ts; ui:components/Settings/Services/Ingestion/ AddIngestionButton.interface.ts; ui:hoc/ LimitWrapper.tsx; ui:utils/ IngestionConfigUtils.ts, IngestionUtils.tsx, RouterUtils.ts
 - 쓰는 스키마 (1): schema:entity/services/ingestionPipelines/ ingestionPipeline.json
 
 ## AddIngestionButton.interface.ts
 - 이 파일을 씀 (1): ui:components/Settings/Services/Ingestion/ AddIngestionButton.component.tsx
-- 이 파일이 씀 (2): ui:enums/ service.enum.ts; ui:interface/ service.interface.ts
+- 이 파일이 씀 (3): ui:components/common/EntityPageInfos/ManageButton/ ManageMenu.tsx; ui:enums/ service.enum.ts; ui:interface/ service.interface.ts
 - 쓰는 스키마 (2): schema:api/services/ingestionPipelines/ createIngestionPipeline.json; schema:entity/services/ingestionPipelines/ ingestionPipeline.json
 
 ## Ingestion.component.tsx
 - 이 파일을 씀 (1): ui:pages/ServiceDetailsPage/ ServiceDetailsPage.tsx
-- 이 파일이 씀 (13): ui-core:components/application/tabs/ tabs.tsx; ui:components/ServiceAgents/components/ DeploymentSummaryCard.component.tsx, MetadataAgentsView.component.tsx; ui:components/Settings/Services/Ingestion/ ingestion.interface.ts; ui:components/common/AirflowMessageBanner/ AirflowMessageBanner.tsx; ui:constants/ constants.ts; ui:context/PermissionProvider/ PermissionProvider.tsx; ui:enums/ service.enum.ts; ui:hooks/ useFqn.ts; ui:utils/ RouterUtils.ts, ServiceInsightsWidgets.tsx, ServiceUtilClassBase.ts, useRequiredParams.ts
+- 이 파일이 씀 (15): ui-core:components/application/tabs/ tabs.tsx; ui-core:icons/ Code01.tsx, Suggestions.tsx; ui:components/ServiceAgents/components/ DeploymentSummaryCard.component.tsx, MetadataAgentsView.component.tsx; ui:components/Settings/Services/Ingestion/ ingestion.interface.ts; ui:components/common/AirflowMessageBanner/ AirflowMessageBanner.tsx; ui:constants/ constants.ts; ui:context/PermissionProvider/ PermissionProvider.tsx; ui:enums/ service.enum.ts; ui:hooks/ useFqn.ts; ui:utils/ RouterUtils.ts, ServiceInsightsWidgets.tsx, ServiceUtilClassBase.ts, useRequiredParams.ts
 
 ## ingestion.interface.ts
 - 이 파일을 씀 (4): ui:components/Settings/Services/Ingestion/ Ingestion.component.tsx; ui:components/Settings/Services/Ingestion/IngestionListTable/ IngestionListTable.tsx; ui:components/Settings/Services/Ingestion/IngestionListTable/PipelineActions/ PipelineActions.interface.ts, PipelineActionsDropdown.interface.ts

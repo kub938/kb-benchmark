@@ -8,4 +8,4 @@
 
 ## TotalDataAssetsWidget.tsx
 - 이 파일을 씀 (1): ui:utils/ ServiceInsightsWidgets.tsx
-- 이 파일이 씀 (6): ui-core:components/foundations/ typography.tsx; ui:components/ServiceInsights/TotalDataAssetsWidget/ TotalDataAssetsWidget.interface.ts; ui:enums/ ServiceInsights.enum.ts; ui:hooks/ useApplicationStore.ts; ui:utils/ ServiceInsightsWidgets.tsx, ServicePureUtils.ts
+- 이 파일이 씀 (9): ui-core:components/base/box/ box.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/skeleton/ skeleton-paragraph.tsx; ui-core:components/foundations/ typography.tsx; ui:components/ServiceInsights/TotalDataAssetsWidget/ TotalDataAssetsWidget.interface.ts; ui:enums/ ServiceInsights.enum.ts; ui:hooks/ useApplicationStore.ts; ui:utils/ ServiceInsightsWidgets.tsx, ServicePureUtils.ts

@@ -7,3 +7,4 @@ UI 에서 공용으로 쓰는 코어 컴포넌트 라이브러리 패키지 영�
 ## openmetadata-ui-core-components/src/main/resources/ui
 UI 코어 컴포넌트 패키지의 빌드·테스트 설정. vite.config.ts가 index.ts 진입점을 찾고 vitest.config.ts, vitest.setup.ts가 테스트를 설정한다.
 - 파일 3개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(vite.config.ts, vitest.setup.ts); 이름은 그대로

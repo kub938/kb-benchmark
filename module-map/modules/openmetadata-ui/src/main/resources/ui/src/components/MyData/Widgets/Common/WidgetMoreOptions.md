@@ -4,4 +4,4 @@
 
 ## WidgetMoreOptions.tsx
 - 이 파일을 씀 (1): ui:components/MyData/Widgets/Common/WidgetHeader/ WidgetHeader.tsx
-- 이 파일이 씀 (1): ui:utils/LandingPageWidget/ WidgetsUtils.ts
+- 이 파일이 씀 (3): ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/base/dropdown/ dropdown.tsx; ui-core:icons/ DotsVertical.tsx

@@ -4,3 +4,4 @@
 
 ## BubbleMenu.tsx
 - 이 파일을 씀 (1): ui:components/BlockEditor/ EditorSlots.tsx
+- 이 파일이 씀 (7): ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Code01.tsx, Italic01.tsx, Link03.tsx, TextEditorBold.tsx, TextEditorStrikethrough.tsx

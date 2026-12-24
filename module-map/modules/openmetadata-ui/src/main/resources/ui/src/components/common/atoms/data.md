@@ -4,12 +4,12 @@
 
 ## useDataFetching.tsx
 - 이 파일을 씀 (1): ui:components/common/atoms/compositions/ useListingData.tsx
-- 이 파일이 씀 (5): ui:enums/ search.enum.ts; ui:interface/ search.interface.ts; ui:rest/ searchAPI.ts; ui:utils/ DomainFilterUtils.ts, ToastUtils.ts
+- 이 파일이 씀 (6): ui:constants/ constants.ts; ui:enums/ search.enum.ts; ui:interface/ search.interface.ts; ui:rest/ searchAPI.ts; ui:utils/ DomainFilterUtils.ts, ToastUtils.ts
 
 ## useSelectionState.tsx
-- 이 파일을 씀 (2): ui:components/common/atoms/compositions/ useListingData.tsx; ui:pages/ColumnBulkOperations/ColumnGrid/hooks/ useColumnGridListingData.tsx
-- 이 파일이 씀 (1): ui:components/common/atoms/shared/types/ index.ts
+- 이 파일을 씀 (1): ui:components/common/atoms/compositions/ useListingData.tsx
+- 이 파일이 씀 (1): ui:components/common/atoms/shared/ types.ts
 
 ## useUrlState.tsx
 - 이 파일을 씀 (1): ui:components/common/atoms/compositions/ useListingData.tsx
-- 이 파일이 씀 (2): ui:components/Explore/ ExplorePage.interface.ts; ui:components/common/atoms/shared/types/ index.ts
+- 이 파일이 씀 (4): ui:components/Explore/ ExplorePage.interface.ts; ui:components/common/atoms/shared/ types.ts; ui:constants/ constants.ts; ui:utils/ ExplorePureUtils.ts

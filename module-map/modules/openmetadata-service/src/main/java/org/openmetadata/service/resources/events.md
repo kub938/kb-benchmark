@@ -3,7 +3,7 @@
 이벤트와 알림 템플릿 REST API. EventResource 가 변경 이벤트를 조회하고 NotificationTemplateResource 가 템플릿의 목록·생성·수정과 미리보기 권한을 처리한다.
 
 ## EventResource.java
-- 이 파일이 씀 (6): service:/ Entity.java; service:jdbi3/ ChangeEventRepository.java; service:resources/ Collection.java; service:security/ Authorizer.java; service:util/ RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
+- 이 파일이 씀 (7): service:/ Entity.java; service:glossary/ GlossaryTermPropertyVisibility.java; service:jdbi3/ ChangeEventRepository.java; service:resources/ Collection.java; service:security/ Authorizer.java; service:util/ RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
 - 쓰는 스키마 (1): schema:type/ changeEvent.json
 
 ## NotificationTemplateMapper.java
@@ -13,6 +13,6 @@
 
 ## NotificationTemplateResource.java
 - 이 파일을 씀 (1): service:jdbi3/ NotificationTemplateRepository.java
-- 이 파일이 씀 (16): service:/ Entity.java, OpenMetadataApplicationConfig.java; service:jdbi3/ ListFilter.java, NotificationTemplateRepository.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/events/ NotificationTemplateMapper.java; service:security/ AuthRequest.java, AuthorizationLogic.java, Authorizer.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java, ResourceContextInterface.java; service:util/ RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
+- 이 파일이 씀 (20): service:/ Entity.java, OpenMetadataApplicationConfig.java; service:alerting/ TemplatePreview.java; service:jdbi3/ EventSubscriptionRepository.java, ListFilter.java, NotificationTemplateRepository.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/events/ NotificationTemplateMapper.java; service:resources/events/subscription/ DestinationTestSecrets.java; service:security/ AuthRequest.java, AuthorizationLogic.java, Authorizer.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java, ResourceContextInterface.java; service:util/ JsonPatchUtils.java, RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
 - 쓰는 스키마 (14): schema:api/ handlebarsHelpers.json; schema:api/data/ restoreEntity.json; schema:api/events/ createNotificationTemplate.json, notificationTemplateRenderRequest.json, notificationTemplateRenderResponse.json, notificationTemplateSendRequest.json, notificationTemplateValidationRequest.json, notificationTemplateValidationResponse.json; schema:entity/events/ notificationTemplate.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:type/ basic.json, changeSummaryMap.json, entityHistory.json, include.json
 - API (1): ui:rest/ notificationtemplateAPI.ts

@@ -9,7 +9,7 @@
 
 ## PipelineActions.tsx
 - 이 파일을 씀 (2): ui:components/DataQuality/TestSuite/TestSuitePipelineTab/ TestSuitePipelineTab.component.tsx; ui:components/Settings/Services/Ingestion/IngestionListTable/ IngestionListTable.tsx
-- 이 파일이 씀 (5): ui:components/Settings/Services/Ingestion/IngestionListTable/PipelineActions/ PipelineActions.interface.ts, PipelineActionsDropdown.tsx; ui:enums/ entity.enum.ts; ui:hooks/ useLogsModal.tsx; ui:utils/ EntityDisplayPureUtils.tsx
+- 이 파일이 씀 (10): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui-core:icons/ Logs.tsx, Pause.tsx, Play.tsx; ui:components/Settings/Services/Ingestion/IngestionListTable/PipelineActions/ PipelineActions.interface.ts, PipelineActionsDropdown.tsx; ui:enums/ entity.enum.ts; ui:hooks/ useLogsModal.tsx
 - 쓰는 스키마 (2): schema:entity/policies/accessControl/ rule.json; schema:entity/services/ingestionPipelines/ ingestionPipeline.json
 
 ## PipelineActionsDropdown.interface.ts
@@ -19,5 +19,5 @@
 
 ## PipelineActionsDropdown.tsx
 - 이 파일을 씀 (1): ui:components/Settings/Services/Ingestion/IngestionListTable/PipelineActions/ PipelineActions.tsx
-- 이 파일이 씀 (6): ui:components/Modals/KillIngestionPipelineModal/ KillIngestionPipelineModal.tsx; ui:components/Settings/Services/Ingestion/IngestionListTable/PipelineActions/ PipelineActionsDropdown.interface.ts; ui:utils/ EntityDisplayPureUtils.tsx, EntityNameUtils.ts, RouterUtils.ts, TestSuiteUtils.ts
+- 이 파일이 씀 (15): ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/base/dropdown/ dropdown.tsx; ui-core:icons/ Deploy.tsx, DotsVertical.tsx, Edit01.tsx, RefreshCw01.tsx, RunProfiler.tsx, Trash01.tsx, XCircle.tsx; ui:components/Modals/KillIngestionPipelineModal/ KillIngestionPipelineModal.tsx; ui:components/Settings/Services/Ingestion/IngestionListTable/PipelineActions/ PipelineActionsDropdown.interface.ts; ui:utils/ EntityDisplayPureUtils.tsx, EntityNameUtils.ts, RouterUtils.ts, TestSuiteUtils.ts
 - 쓰는 스키마 (2): schema:entity/policies/accessControl/ resourceDescriptor.json; schema:entity/services/ingestionPipelines/ ingestionPipeline.json

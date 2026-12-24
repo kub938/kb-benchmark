@@ -4,7 +4,7 @@
 
 ## AgentCard.component.tsx
 - 이 파일을 씀 (1): ui:components/ServiceAgents/components/ AgentGroup.component.tsx
-- 이 파일이 씀 (14): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/skeleton/ skeleton.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui:components/ServiceAgents/ AgentsPage.interface.ts; ui:components/ServiceAgents/components/ AgentOverflowMenu.component.tsx; ui:components/ServiceAgents/components/shared/ Metric.component.tsx, ProgressBar.component.tsx, StatusPill.component.tsx; ui:components/ServiceAgents/hooks/ useAgentActionAvailability.ts; ui:components/ServiceAgents/utils/ agents.utils.ts; ui:hooks/ useScheduleDescriptionTexts.ts
+- 이 파일이 씀 (24): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/skeleton/ skeleton.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui-core:icons/ Alert.tsx, AlertCircle.tsx, AlignLeft.tsx, Calendar.tsx, Clock.tsx, Database.tsx, InfoCircle.tsx, PlayFilled.tsx, Terminal.tsx, UploadCloud01.tsx; ui:components/ServiceAgents/ AgentsPage.interface.ts; ui:components/ServiceAgents/components/ AgentOverflowMenu.component.tsx; ui:components/ServiceAgents/components/shared/ Metric.component.tsx, ProgressBar.component.tsx, StatusPill.component.tsx; ui:components/ServiceAgents/hooks/ useAgentActionAvailability.ts; ui:components/ServiceAgents/utils/ agents.utils.ts; ui:hooks/ useScheduleDescriptionTexts.ts
 
 ## AgentCardSkeleton.component.tsx
 - 이 파일을 씀 (1): ui:components/ServiceAgents/components/ AgentGroup.component.tsx
@@ -12,30 +12,30 @@
 
 ## AgentGroup.component.tsx
 - 이 파일을 씀 (1): ui:components/ServiceAgents/components/ MetadataAgentsView.component.tsx
-- 이 파일이 씀 (11): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/skeleton/ skeleton.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui:components/ServiceAgents/ AgentsPage.interface.ts; ui:components/ServiceAgents/components/ AgentCard.component.tsx, AgentCardSkeleton.component.tsx; ui:components/ServiceAgents/hooks/ useAgentActionAvailability.ts; ui:components/common/Loader/ Loader.tsx
+- 이 파일이 씀 (14): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx, button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/skeleton/ skeleton.tsx; ui-core:icons/ ChevronDown.tsx, Plus.tsx, RefreshCw01.tsx; ui:components/ServiceAgents/ AgentsPage.interface.ts; ui:components/ServiceAgents/components/ AgentCard.component.tsx, AgentCardSkeleton.component.tsx; ui:components/ServiceAgents/hooks/ useAgentActionAvailability.ts; ui:components/common/Loader/ Loader.tsx
 
 ## AgentOverflowMenu.component.tsx
 - 이 파일을 씀 (1): ui:components/ServiceAgents/components/ AgentCard.component.tsx
 - 이 파일이 씀 (4): ui-core:components/base/dropdown/ dropdown.tsx; ui:components/ServiceAgents/ AgentsPage.interface.ts; ui:components/ServiceAgents/utils/ agents.utils.ts; ui:components/common/Loader/ Loader.tsx
 
 ## DeploymentSummaryCard.component.tsx
-- 이 파일을 씀 (1): ui:components/Settings/Services/Ingestion/ Ingestion.component.tsx
-- 이 파일이 씀 (4): ui-core:components/base/box/ box.tsx; ui-core:components/base/progress-indicators/ progress-indicators.tsx; ui:components/ServiceAgents/ AgentsPage.interface.ts; ui:components/ServiceAgents/utils/ agents.utils.ts
+- 이 파일을 씀 (2): ui:components/Settings/Services/Ingestion/ Ingestion.component.tsx; ui:components/integration/ConnectionServiceDetailsPage/ ServiceAgentsTab.tsx
+- 이 파일이 씀 (6): ui-core:components/base/box/ box.tsx; ui-core:components/base/progress-indicators/ progress-indicators.tsx; ui-core:icons/ Check.tsx, StatusRunning.tsx; ui:components/ServiceAgents/ AgentsPage.interface.ts; ui:components/ServiceAgents/utils/ agents.utils.ts
 - 쓰는 스키마 (1): schema:entity/services/ingestionPipelines/ ingestionPipeline.json
 
 ## MetadataAgentsView.component.tsx
-- 이 파일을 씀 (1): ui:components/Settings/Services/Ingestion/ Ingestion.component.tsx
-- 이 파일이 씀 (21): ui:components/ServiceAgents/ AgentsPage.interface.ts; ui:components/ServiceAgents/components/ AgentGroup.component.tsx, RunHistoryDrawer.component.tsx; ui:components/ServiceAgents/hooks/ useAgentActions.ts, useAgentLogs.ts, useAgentPermissions.ts; ui:components/Settings/Services/Ingestion/ AddIngestionButton.component.tsx; ui:components/common/DeleteModal/ DeleteModal.tsx; ui:components/common/LogViewerModal/ LogViewerModal.component.tsx; ui:constants/ constants.ts; ui:context/AirflowStatusProvider/ AirflowStatusProvider.tsx; ui:enums/ service.enum.ts; ui:hooks/ useApplicationStore.ts; ui:interface/ service.interface.ts; ui:rest/ ingestionPipelineAPI.ts; ui:utils/ ConnectionsRouterClassBase.ts, EntityNameUtils.ts, IngestionUtils.tsx, ServiceUtilClassBase.ts, ToastUtils.ts; ui:utils/Export/ ExportUtils.ts
+- 이 파일을 씀 (2): ui:components/Settings/Services/Ingestion/ Ingestion.component.tsx; ui:components/integration/ConnectionServiceDetailsPage/ ServiceAgentsTab.tsx
+- 이 파일이 씀 (27): ui-core:icons/ Code01.tsx; ui:components/ServiceAgents/ AgentsPage.interface.ts; ui:components/ServiceAgents/components/ AgentGroup.component.tsx, RunHistoryDrawer.component.tsx; ui:components/ServiceAgents/hooks/ useAgentActions.ts, useAgentLogs.ts, useAgentPermissions.ts; ui:components/ServiceAgents/utils/ agents.utils.ts; ui:components/Settings/Services/Ingestion/ AddIngestionButton.component.tsx; ui:components/common/DeleteModal/ DeleteModal.tsx; ui:components/common/LogViewerModal/ LogViewerModal.component.tsx; ui:components/common/NextPrevious/ NextPrevious.interface.ts, NextPrevious.tsx; ui:constants/ constants.ts; ui:context/AirflowStatusProvider/ AirflowStatusProvider.tsx; ui:enums/ service.enum.ts; ui:hooks/ useApplicationStore.ts; ui:hooks/paging/ usePaging.ts; ui:interface/ service.interface.ts; ui:rest/ ingestionPipelineAPI.ts; ui:utils/ ConnectionsRouterClassBase.ts, EntityNameUtils.ts, IngestionConfigUtils.ts, IngestionUtils.tsx, ServiceUtilClassBase.ts, ToastUtils.ts; ui:utils/Export/ ExportUtils.ts
 - 쓰는 스키마 (1): schema:entity/services/ingestionPipelines/ ingestionPipeline.json
 
 ## RunGlyph.component.tsx
 - 이 파일을 씀 (2): ui:components/ServiceAgents/components/ RunHistoryDrawer.component.tsx, RunStepRow.component.tsx
-- 이 파일이 씀 (1): ui:components/ServiceAgents/ AgentsPage.interface.ts
+- 이 파일이 씀 (6): ui-core:icons/ CheckCircleFilled.tsx, CloseCircleFilled.tsx, ExclamationCircleFilled.tsx, StatusRunning.tsx, StatusSkipped.tsx; ui:components/ServiceAgents/ AgentsPage.interface.ts
 
 ## RunHistoryDrawer.component.tsx
 - 이 파일을 씀 (1): ui:components/ServiceAgents/components/ MetadataAgentsView.component.tsx
-- 이 파일이 씀 (14): ui-core:components/application/empty-placeholder/ empty-placeholder.tsx; ui-core:components/application/slideout-menus/ slideout-menu.tsx; ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/foundations/ typography.tsx; ui:components/ServiceAgents/ AgentsPage.interface.ts; ui:components/ServiceAgents/components/ RunGlyph.component.tsx, RunStepRow.component.tsx; ui:components/ServiceAgents/hooks/ useAgentActionAvailability.ts, useAgentRuns.ts; ui:components/ServiceAgents/utils/ agents.utils.ts; ui:utils/date-time/ DateTimeUtils.ts
+- 이 파일이 씀 (17): ui-core:components/application/modals/ modal.tsx; ui-core:components/application/slideout-menus/ slideout-menu.tsx; ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/card/ card.tsx; ui-core:icons/ AlignLeft.tsx, LinkExternal01.tsx, PlayFilled.tsx; ui:components/ServiceAgents/ AgentsPage.interface.ts; ui:components/ServiceAgents/components/ RunGlyph.component.tsx, RunStepRow.component.tsx; ui:components/ServiceAgents/hooks/ useAgentActionAvailability.ts, useAgentRuns.ts; ui:components/ServiceAgents/utils/ agents.utils.ts; ui:components/common/EmptyPlaceholder/ NoDataPlaceholder.tsx; ui:utils/date-time/ DateTimeUtils.ts
 
 ## RunStepRow.component.tsx
 - 이 파일을 씀 (1): ui:components/ServiceAgents/components/ RunHistoryDrawer.component.tsx
-- 이 파일이 씀 (6): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui:components/ServiceAgents/ AgentsPage.interface.ts; ui:components/ServiceAgents/components/ RunGlyph.component.tsx; ui:components/ServiceAgents/utils/ agents.utils.ts; ui:hooks/ useClipBoard.ts
+- 이 파일이 씀 (9): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:icons/ Alert.tsx, ChevronRight.tsx, Lightbulb03.tsx; ui:components/ServiceAgents/ AgentsPage.interface.ts; ui:components/ServiceAgents/components/ RunGlyph.component.tsx; ui:components/ServiceAgents/utils/ agents.utils.ts; ui:components/common/CopyButton/ CopyButton.tsx

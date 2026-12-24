@@ -4,4 +4,4 @@
 
 ## BookMarkWidget.tsx
 - 이 파일을 씀 (1): ui:components/KnowledgeCenter/KnowledgePageListRightPanel/ KnowledgePageListRightPanel.tsx
-- 이 파일이 씀 (10): ui-core:components/base/box/ box.tsx; ui:components/common/Loader/ Loader.tsx; ui:components/common/WidgetCard/ WidgetCard.tsx; ui:enums/ entity.enum.ts; ui:hooks/ useApplicationStore.ts; ui:interface/ knowledge-center.interface.ts; ui:rest/ userAPI.ts; ui:utils/ KnowledgePageUtils.tsx, ToastUtils.ts; ui:utils/i18next/ LocalUtil.tsx
+- 이 파일이 씀 (11): ui-core:components/base/box/ box.tsx; ui-core:icons/ Star01.tsx; ui:components/common/Loader/ Loader.tsx; ui:components/common/WidgetCard/ WidgetCard.tsx; ui:enums/ entity.enum.ts; ui:hooks/ useApplicationStore.ts; ui:interface/ knowledge-center.interface.ts; ui:rest/ userAPI.ts; ui:utils/ KnowledgePageUtils.tsx, ToastUtils.ts; ui:utils/i18next/ LocalUtil.tsx

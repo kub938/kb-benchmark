@@ -4,3 +4,4 @@
 
 ## IngestionStepper.component.tsx
 - 이 파일을 씀 (2): ui:components/common/EntityImport/ EntityImport.component.tsx; ui:pages/AppInstall/ AppInstall.component.tsx
+- 이 파일이 씀 (1): ui-core:components/application/progress-steps/ progress-steps.tsx

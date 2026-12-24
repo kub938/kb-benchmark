@@ -1,5 +1,6 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/rdf/reasoning
 
-RDF 추론 엔진. InferenceEngine 이 ReasoningLevel 에 따라 추론 모델과 사용자 규칙을 만들고, 추론된 트리플을 구하고 모델을 검증한다.
+추론 결과가 현재 서빙 그래프, 온톨로지, 규칙과 일치하는지 판단하는 ReasoningFreshness 하나를 가진 작은 모듈이다.
 
-## InferenceEngine.java
+## ReasoningFreshness.java
+- 쓰는 스키마 (1): schema:api/rdf/ rdfReasoningSnapshot.json

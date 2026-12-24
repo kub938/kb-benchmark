@@ -8,4 +8,4 @@
 
 ## CalloutComponent.tsx
 - 이 파일을 씀 (1): ui:components/BlockEditor/Extensions/Callout/ Callout.ts
-- 이 파일이 씀 (1): ui:constants/ BlockEditor.constants.ts
+- 이 파일이 씀 (4): ui-core:components/application/popover/ popover.tsx; ui-core:components/base/buttons/ button-utility.tsx, button.tsx; ui:constants/ BlockEditor.constants.ts

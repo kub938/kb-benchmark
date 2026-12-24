@@ -1,18 +1,29 @@
 # openmetadata-ui/src/main/resources/ui/src/components/DataQuality/TestCases
 
-데이터 품질의 테스트 케이스 목록 탭. TestCases 컴포넌트와 useTestCaseList, useTestCaseFilters, useTestCaseActions 훅이 조회, 필터, 수정을 나눠 맡는다.
+데이터 품질 테스트 케이스 목록 화면(TestCases). 목록 조회 useTestCaseList, 필터 useTestCaseFilters, 행 수정 useTestCaseActions 훅과 ClassicTestCaseFilter 를 둔다.
+
+## ClassicTestCaseFilter.tsx
+- 이 파일을 씀 (1): ui:components/DataQuality/TestCases/ TestCases.component.tsx
+- 이 파일이 씀 (9): ui-core:/ index.ts; ui-core:components/application/form-field/ form-field.types.ts; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ XClose.tsx; ui:components/DataQuality/TestCases/ ClassicTestCaseFilter.utils.ts, FilterChip.interface.ts; ui:components/common/DatePickerMenu/ DatePickerMenu.component.tsx
+
+## ClassicTestCaseFilter.utils.ts
+- 이 파일을 씀 (1): ui:components/DataQuality/TestCases/ ClassicTestCaseFilter.tsx
+- 이 파일이 씀 (2): ui-core:components/application/form-field/ form-field.types.ts; ui:components/DataQuality/TestCases/ FilterChip.interface.ts
 
 ## FilterChip.interface.ts
-- 이 파일을 씀 (4): ui:components/DataQuality/TestCases/ useTestCaseFilters.ts, useTestCaseListPage.tsx; ui:components/IncidentManager/ useIncidentFilterOptions.ts, useIncidentFilters.ts
-- 쓰는 스키마 (1): schema:entity/ type.json
+- 이 파일을 씀 (6): ui:components/DataQuality/TestCases/ ClassicTestCaseFilter.tsx, ClassicTestCaseFilter.utils.ts, useTestCaseFilters.ts, useTestCaseListPage.tsx; ui:components/observability/common/FilterChip/ FilterBar.tsx, FilterChip.tsx
 
 ## TestCaseListTableHeader.component.tsx
-- 이 파일을 씀 (1): ui:components/DataQuality/TestCases/ TestCases.component.tsx
-- 이 파일이 씀 (4): ui-core:components/base/box/ box.tsx; ui-core:components/base/input/ input.tsx; ui-core:components/foundations/ typography.tsx; ui:components/common/ManageMenuButton/ ManageMenuButton.component.tsx
+- 이 파일을 씀 (2): ui:components/DataQuality/TestCases/ TestCases.component.tsx; ui:components/observability/DataQuality/TestCases/ TestCases.tsx
+- 이 파일이 씀 (6): ui-core:components/base/box/ box.tsx; ui-core:components/base/input/ input.tsx; ui-core:components/base/toggle/ toggle.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Search.tsx; ui:components/common/ManageMenuButton/ ManageMenuButton.component.tsx
 
 ## TestCases.component.tsx
 - 이 파일을 씀 (1): ui:pages/DataQuality/ DataQualityClassBase.ts
-- 이 파일이 씀 (14): ui-core:components/application/empty-placeholder/ empty-placeholder-shell.tsx; ui:components/DataQuality/ DataQuality.interface.ts; ui:components/DataQuality/SummaryPannel/ PieChartSummaryPanel.component.tsx; ui:components/DataQuality/TestCases/ TestCaseListTableHeader.component.tsx, useTestCaseListPage.tsx; ui:components/Database/Profiler/DataQualityTab/ DataQualityTab.tsx; ui:components/common/DatePickerMenu/ DatePickerMenu.component.tsx; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolder.tsx; ui:constants/ profiler.constant.ts; ui:enums/ common.enum.ts; ui:pages/DataQuality/ DataQualityPage.interface.ts, DataQualityProvider.tsx; ui:utils/ ObservabilityRouterClassBase.ts, formPureUtils.ts
+- 이 파일이 씀 (18): ui-core:components/application/empty-placeholder/ empty-placeholder-shell.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/dropdown/ dropdown.tsx; ui-core:components/base/grid/ grid.tsx; ui-core:icons/ ChevronRight.tsx, Plus.tsx; ui:components/DataQuality/SummaryPannel/ PieChartSummaryPanel.component.tsx; ui:components/DataQuality/TestCases/ ClassicTestCaseFilter.tsx, TestCaseListTableHeader.component.tsx, TestCases.utils.ts, useTestCaseListPage.tsx; ui:components/Database/Profiler/DataQualityTab/ DataQualityTab.tsx; ui:constants/ DataQuality.constants.ts, profiler.constant.ts; ui:pages/DataQuality/ DataQualityPage.interface.ts, DataQualityProvider.tsx; ui:utils/ ObservabilityRouterClassBase.ts
+
+## TestCases.utils.ts
+- 이 파일을 씀 (2): ui:components/DataQuality/TestCases/ TestCases.component.tsx; ui:components/observability/DataQuality/TestCases/ TestCases.tsx
+- 이 파일이 씀 (1): ui-core:components/application/empty-placeholder/ empty-placeholder-shell.tsx
 
 ## useTestCaseActions.ts
 - 이 파일을 씀 (1): ui:components/DataQuality/TestCases/ useTestCaseListPage.tsx
@@ -20,18 +31,18 @@
 
 ## useTestCaseFilterOptions.tsx
 - 이 파일을 씀 (2): ui:components/DataQuality/TestCases/ useTestCaseFilters.ts, useTestCaseListPage.tsx
-- 이 파일이 씀 (8): ui:constants/ char.constants.ts, constants.ts, profiler.constant.ts; ui:enums/ search.enum.ts; ui:rest/ searchAPI.ts, tagAPI.ts; ui:utils/ EntityNameUtils.ts, TagClassBase.ts
+- 이 파일이 씀 (13): ui-core:components/base/box/ box.tsx; ui-core:components/foundations/ typography.tsx; ui:constants/ char.constants.ts, constants.ts, profiler.constant.ts; ui:enums/ DataQuality.enum.ts, search.enum.ts; ui:rest/ dataQualityDimensionAPI.ts, searchAPI.ts, tagAPI.ts; ui:utils/ EntityNameUtils.ts, StringUtils.ts, TagClassBase.ts
 
 ## useTestCaseFilters.ts
-- 이 파일을 씀 (1): ui:components/DataQuality/TestCases/ useTestCaseListPage.tsx
-- 이 파일이 씀 (5): ui:components/DataQuality/ DataQuality.interface.ts; ui:components/DataQuality/TestCases/ FilterChip.interface.ts, useTestCaseFilterOptions.tsx; ui:constants/ profiler.constant.ts; ui:hooks/useCustomLocation/ useCustomLocation.ts
+- 이 파일을 씀 (2): ui:components/DataQuality/TestCases/ useTestCaseList.ts, useTestCaseListPage.tsx
+- 이 파일이 씀 (6): ui:components/DataQuality/ DataQuality.interface.ts; ui:components/DataQuality/TestCases/ FilterChip.interface.ts, useTestCaseFilterOptions.tsx; ui:constants/ constants.ts, profiler.constant.ts; ui:hooks/useCustomLocation/ useCustomLocation.ts
 
 ## useTestCaseList.ts
 - 이 파일을 씀 (1): ui:components/DataQuality/TestCases/ useTestCaseListPage.tsx
-- 이 파일이 씀 (13): ui:components/DataQuality/ DataQuality.interface.ts; ui:components/common/NextPrevious/ NextPrevious.interface.ts; ui:constants/ constants.ts, profiler.constant.ts; ui:context/PermissionProvider/ PermissionProvider.interface.ts; ui:enums/ entity.enum.ts; ui:hooks/paging/ usePaging.ts; ui:pages/DataQuality/ DataQualityPage.interface.ts; ui:rest/ testAPI.ts; ui:utils/ PermissionsUtils.ts, StringUtils.ts, ToastUtils.ts; ui:utils/DataQuality/ DataQualityPureUtils.ts
-- 쓰는 스키마 (2): schema:entity/policies/ policy.json; schema:tests/ testCase.json
+- 이 파일이 씀 (11): ui:components/DataQuality/ DataQuality.interface.ts; ui:components/DataQuality/TestCases/ useTestCaseFilters.ts; ui:components/common/NextPrevious/ NextPrevious.interface.ts; ui:constants/ constants.ts, profiler.constant.ts; ui:enums/ DataQuality.enum.ts, entity.enum.ts; ui:hooks/paging/ usePaging.ts; ui:rest/ testAPI.ts; ui:utils/ ToastUtils.ts; ui:utils/DataQuality/ DataQualityPureUtils.ts
+- 쓰는 스키마 (3): schema:entity/policies/accessControl/ resourcePermission.json; schema:tests/ testCase.json; schema:type/ include.json
 
 ## useTestCaseListPage.tsx
-- 이 파일을 씀 (1): ui:components/DataQuality/TestCases/ TestCases.component.tsx
-- 이 파일이 씀 (15): ui:components/DataQuality/TestCases/ FilterChip.interface.ts, useTestCaseActions.ts, useTestCaseFilterOptions.tsx, useTestCaseFilters.ts, useTestCaseList.ts; ui:components/Entity/EntityExportModalProvider/ EntityExportModalProvider.component.tsx; ui:constants/ char.constants.ts; ui:context/PermissionProvider/ PermissionProvider.interface.ts, PermissionProvider.tsx; ui:hooks/paging/ usePaging.ts; ui:pages/DataQuality/ DataQualityClassBase.ts, DataQualityPage.interface.ts, DataQualityProvider.tsx; ui:utils/ PermissionsUtils.ts, TestCaseUtils.tsx
+- 이 파일을 씀 (2): ui:components/DataQuality/TestCases/ TestCases.component.tsx; ui:components/observability/DataQuality/TestCases/ TestCases.tsx
+- 이 파일이 씀 (16): ui:components/DataQuality/TestCases/ FilterChip.interface.ts, useTestCaseActions.ts, useTestCaseFilterOptions.tsx, useTestCaseFilters.ts, useTestCaseList.ts; ui:components/Entity/EntityExportModalProvider/ EntityExportModalProvider.component.tsx; ui:constants/ char.constants.ts; ui:context/PermissionProvider/ PermissionProvider.tsx; ui:enums/ permissions.enum.ts; ui:hooks/paging/ usePaging.ts; ui:pages/DataQuality/ DataQualityClassBase.ts, DataQualityPage.interface.ts, DataQualityProvider.tsx; ui:utils/ PermissionsUtils.ts, TestCaseUtils.tsx; ui:utils/DataQuality/ DataQualityPureUtils.ts
 - 쓰는 스키마 (1): schema:entity/policies/ policy.json

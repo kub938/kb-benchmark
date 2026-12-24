@@ -4,5 +4,4 @@
 
 ## MarketplaceSearchBar.component.tsx
 - 이 파일을 씀 (2): ui:pages/CustomizableDataMarketplacePage/ CustomizableDataMarketplacePage.tsx; ui:pages/DataMarketplacePage/ DataMarketplacePage.component.tsx
-- 이 파일이 씀 (13): ui-core:components/base/input/ input.tsx; ui-core:components/base/select/ popover.tsx; ui-core:components/foundations/ typography.tsx; ui:constants/ constants.ts; ui:enums/ search.enum.ts; ui:hooks/ useMarketplaceRecentSearches.ts, useMarketplaceStore.ts, useSearchStore.ts; ui:rest/ searchAPI.ts; ui:utils/ DataProductUtils.tsx, DomainUtils.tsx, RouterUtils.ts, StringUtils.ts
-- 쓰는 스키마 (2): schema:entity/domains/ dataProduct.json, domain.json
+- 이 파일이 씀 (10): ui-core:components/base/input/ input.tsx; ui-core:components/base/select/ popover.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui-core:icons/ Search.tsx, Suggestions02.tsx, SuggestionsActive.tsx; ui:components/DataMarketplace/MarketplaceSearchResults/ MarketplaceSearchResults.component.tsx, useMarketplaceEntitySearch.ts; ui:hooks/ useMarketplaceRecentSearches.ts, useNlqSearchToggle.ts

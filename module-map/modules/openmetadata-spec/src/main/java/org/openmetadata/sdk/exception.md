@@ -22,7 +22,7 @@ SDK 예외 클래스 모음. WebServiceException을 바탕으로 검색, CSV 내
 - 이 파일이 씀 (1): openmetadata-spec/src/main/java/org/openmetadata/sdk/exception/ WebServiceException.java
 
 ## IngestionRunnerUnavailableException.java
-- 이 파일을 씀 (1): service:jdbi3/ IngestionPipelineRepository.java
+- 이 파일을 씀 (3): service:clients/pipeline/airflow/ AirflowRESTClient.java; service:clients/pipeline/k8s/ K8sPipelineClient.java; service:jdbi3/ IngestionPipelineRepository.java
 - 이 파일이 씀 (1): openmetadata-spec/src/main/java/org/openmetadata/sdk/exception/ PipelineServiceClientException.java
 
 ## PipelineServiceClientException.java
@@ -37,11 +37,11 @@ SDK 예외 클래스 모음. WebServiceException을 바탕으로 검색, CSV 내
 - 이 파일을 씀 (1): service:util/ SchemaFieldExtractor.java
 
 ## SearchException.java
-- 이 파일을 씀 (8): service:search/elasticsearch/ ElasticSearchAggregationManager.java, ElasticSearchEntityManager.java, ElasticSearchSearchManager.java, EsUtils.java; service:search/opensearch/ OpenSearchAggregationManager.java, OpenSearchEntityManager.java, OpenSearchSearchManager.java, OsUtils.java
+- 이 파일을 씀 (15): service:dataInsight/ DataInsightReportAccess.java; service:search/ QueryFilterShape.java, ReadPolicyFactory.java, SearchEngineErrors.java, SearchGateway.java, SearchPolicyRenderer.java, SearchShardFailures.java; service:search/elasticsearch/ ElasticSearchEntityManager.java, ElasticSearchSearchManager.java, EsUtils.java; service:search/lineage/ MissingLineageEntityException.java; service:search/opensearch/ OpenSearchEntityManager.java, OpenSearchSearchManager.java, OsUtils.java; service:util/ LineageUtil.java
 - 이 파일이 씀 (1): openmetadata-spec/src/main/java/org/openmetadata/sdk/exception/ WebServiceException.java
 
 ## SearchIndexNotFoundException.java
-- 이 파일을 씀 (4): service:search/elasticsearch/ ElasticSearchEntityManager.java, ElasticSearchSearchManager.java; service:search/opensearch/ OpenSearchEntityManager.java, OpenSearchSearchManager.java
+- 이 파일을 씀 (1): service:search/ SearchEngineErrors.java
 - 이 파일이 씀 (1): openmetadata-spec/src/main/java/org/openmetadata/sdk/exception/ WebServiceException.java
 
 ## SuggestionException.java
@@ -53,4 +53,4 @@ SDK 예외 클래스 모음. WebServiceException을 바탕으로 검색, CSV 내
 - 이 파일이 씀 (1): openmetadata-spec/src/main/java/org/openmetadata/sdk/exception/ WebServiceException.java
 
 ## WebServiceException.java
-- 이 파일을 씀 (33): service:apps/ AppException.java; service:exception/ AppException.java, BadRequestException.java, BulkLimitException.java, CatalogGenericExceptionMapper.java, CustomExceptionMessage.java, DataContractValidationException.java, EntityLockedException.java, EntityMaskException.java, EntityNotFoundException.java, IncidentManagerException.java, IngestionPipelineDeploymentException.java, InvalidServiceConnectionException.java, LimitsException.java, ReflectionException.java, SecretsManagerException.java, SystemSettingsException.java, TaskStateConflictException.java, UnhandledServerException.java; service:migration/ MigrationValidationClientException.java; service:security/ SecurityUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/exception/ JsonParsingException.java; openmetadata-spec/src/main/java/org/openmetadata/sdk/exception/ AssetServiceException.java, AttachmentException.java, CSVExportException.java, EntitySpecViolationException.java, EntityUpdateException.java, PipelineServiceClientException.java, PipelineServiceVersionException.java, SearchException.java, SearchIndexNotFoundException.java, SuggestionException.java, UserCreationException.java
+- 이 파일을 씀 (42): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ DefaultToolContext.java; service:apps/ AppException.java; service:apps/scheduler/ AppAlreadyRunningException.java; service:clients/pipeline/ MeteredPipelineServiceClient.java; service:exception/ AppException.java, BadRequestException.java, BulkLimitException.java, CatalogGenericExceptionMapper.java, CustomExceptionMessage.java, DataContractValidationException.java, EntityLockedException.java, EntityMaskException.java, EntityNotFoundException.java, IncidentManagerException.java, IngestionPipelineDeploymentException.java, InvalidServiceConnectionException.java, LimitsException.java, ReflectionException.java, SecretsManagerException.java, SettingsManagedByEnvironmentException.java, SystemSettingsException.java, TaskStateConflictException.java, UnhandledServerException.java, WorkflowInstanceConflictException.java; service:migration/ MigrationValidationClientException.java; service:ontology/ OntologyBindingChanges.java, OntologyChangeApplicationService.java; service:secrets/ SecretPathMigrationRun.java, SecretsManager.java; service:security/ SecurityUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/exception/ JsonParsingException.java; openmetadata-spec/src/main/java/org/openmetadata/sdk/exception/ AssetServiceException.java, AttachmentException.java, CSVExportException.java, EntitySpecViolationException.java, EntityUpdateException.java, PipelineServiceClientException.java, PipelineServiceVersionException.java, SearchException.java, SearchIndexNotFoundException.java, SuggestionException.java, UserCreationException.java

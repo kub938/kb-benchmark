@@ -14,4 +14,4 @@
 
 ## LabelBuilder.java
 - 이 파일을 씀 (1): openmetadata-k8s-operator/src/main/java/org/openmetadata/operator/service/ PodManager.java
-- 이 파일이 씀 (2): openmetadata-k8s-operator/src/main/java/org/openmetadata/operator/model/ OMJobResource.java; openmetadata-k8s-operator/src/main/java/org/openmetadata/operator/util/ HashUtils.java
+- 이 파일이 씀 (4): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; openmetadata-k8s-operator/src/main/java/org/openmetadata/operator/model/ OMJobResource.java, OMJobSpec.java; openmetadata-k8s-operator/src/main/java/org/openmetadata/operator/util/ HashUtils.java

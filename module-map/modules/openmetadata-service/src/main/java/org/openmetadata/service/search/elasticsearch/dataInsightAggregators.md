@@ -29,12 +29,12 @@ Elasticsearch 용 데이터 인사이트 차트 집계기. 일일 활성 사용�
 
 ## ElasticSearchDynamicChartAggregatorInterface.java
 - 이 파일을 씀 (4): service:search/elasticsearch/ ElasticSearchDataInsightAggregatorManager.java; service:search/elasticsearch/dataInsightAggregators/ ElasticSearchDynamicChartAggregatorFactory.java, ElasticSearchLineChartAggregator.java, ElasticSearchSummaryCardAggregator.java
-- 이 파일이 씀 (2): service:jdbi3/ DataInsightSystemChartRepository.java; service:util/ DataInsightFormulaEvaluator.java
+- 이 파일이 씀 (3): service:jdbi3/ DataInsightSystemChartRepository.java; service:search/ DataInsightMetricFilter.java; service:util/ DataInsightFormulaEvaluator.java
 - 쓰는 스키마 (5): schema:dataInsight/custom/ chartFunctions.json, dataInsightCustomChart.json, dataInsightCustomChartResult.json, dataInsightCustomChartResultList.json, formulaHolder.json
 
 ## ElasticSearchLineChartAggregator.java
 - 이 파일을 씀 (2): service:search/elasticsearch/ ElasticSearchDataInsightAggregatorManager.java; service:search/elasticsearch/dataInsightAggregators/ ElasticSearchDynamicChartAggregatorFactory.java
-- 이 파일이 씀 (4): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:jdbi3/ DataInsightSystemChartRepository.java; service:search/elasticsearch/dataInsightAggregators/ ElasticSearchDynamicChartAggregatorInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (5): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:jdbi3/ DataInsightSystemChartRepository.java; service:search/ DataInsightMetricFilter.java; service:search/elasticsearch/dataInsightAggregators/ ElasticSearchDynamicChartAggregatorInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (5): schema:dataInsight/custom/ dataInsightCustomChart.json, dataInsightCustomChartResult.json, dataInsightCustomChartResultList.json, formulaHolder.json, lineChart.json
 
 ## ElasticSearchMostActiveUsersAggregator.java

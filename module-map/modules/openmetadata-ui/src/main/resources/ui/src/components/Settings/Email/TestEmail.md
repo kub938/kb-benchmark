@@ -4,4 +4,4 @@
 
 ## TestEmail.component.tsx
 - 이 파일을 씀 (1): ui:pages/EmailConfigSettingsPage/ EmailConfigSettingsPage.component.tsx
-- 이 파일이 씀 (3): ui:constants/ constants.ts; ui:rest/ settingConfigAPI.ts; ui:utils/ ToastUtils.ts
+- 이 파일이 씀 (6): ui-core:components/application/modals/ simple-modal.tsx; ui-core:components/base/form/ hook-form.tsx; ui-core:components/base/input/ input.tsx; ui:constants/ regex.constants.ts; ui:rest/ settingConfigAPI.ts; ui:utils/ ToastUtils.ts

@@ -7,4 +7,4 @@
 
 ## SectionWithEdit.tsx
 - 이 파일을 씀 (3): ui:components/Entity/EntityInfoDrawer/ EdgeInfoDrawer.component.tsx; ui:components/common/DataQualitySection/ DataQualitySection.tsx; ui:components/common/OverviewSection/ OverviewSection.tsx
-- 이 파일이 씀 (4): ui:components/common/IconButtons/ EditIconButton.tsx; ui:components/common/SectionWithEdit/ SectionWithEdit.interface.ts; ui:constants/ constants.ts; ui:utils/i18next/ LocalUtil.tsx
+- 이 파일이 씀 (5): ui-core:components/base/buttons/ button-utility.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Edit01.tsx; ui:components/common/SectionWithEdit/ SectionWithEdit.interface.ts; ui:utils/i18next/ LocalUtil.tsx

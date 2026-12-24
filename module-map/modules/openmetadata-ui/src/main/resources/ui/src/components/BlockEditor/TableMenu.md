@@ -4,3 +4,4 @@
 
 ## TableMenu.tsx
 - 이 파일을 씀 (1): ui:components/BlockEditor/ EditorSlots.tsx
+- 이 파일이 씀 (7): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx; ui-core:icons/ ColumnDelete.tsx, ColumnInsertRight.tsx, RowDelete.tsx, RowInsertBottom.tsx, Trash01.tsx

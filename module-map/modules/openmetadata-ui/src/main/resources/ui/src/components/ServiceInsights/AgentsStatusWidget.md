@@ -9,4 +9,4 @@
 
 ## AgentsStatusWidget.tsx
 - 이 파일을 씀 (1): ui:utils/ ServiceInsightsWidgets.tsx
-- 이 파일이 씀 (5): ui:components/ServiceInsights/AgentsStatusWidget/ AgentsStatusWidget.interface.ts; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolder.tsx; ui:enums/ common.enum.ts; ui:utils/ AgentsStatusWidgetPureUtils.ts, AgentsStatusWidgetUtils.tsx
+- 이 파일이 씀 (11): ui-core:components/application/accordion/ accordion.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/grid/ grid.tsx; ui-core:components/base/skeleton/ skeleton.tsx; ui-core:components/foundations/ typography.tsx; ui:components/ServiceInsights/AgentsStatusWidget/ AgentsStatusWidget.interface.ts; ui:components/common/EmptyPlaceholder/ NoDataPlaceholder.tsx; ui:utils/ AgentsStatusWidgetPureUtils.ts, AgentsStatusWidgetUtils.tsx; ui:utils/common/ layout.utils.ts

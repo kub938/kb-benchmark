@@ -4,7 +4,7 @@
 
 ## CodeBlockComponent.tsx
 - 이 파일을 씀 (1): ui:components/BlockEditor/Extensions/CodeBlock/ CodeBlockWithCopy.ts
-- 이 파일이 씀 (1): ui:hooks/ useClipBoard.ts
+- 이 파일이 씀 (1): ui:components/common/CopyButton/ CopyButton.tsx
 
 ## CodeBlockWithCopy.ts
 - 이 파일을 씀 (1): ui:utils/ BlockEditorExtensionsClassBase.ts

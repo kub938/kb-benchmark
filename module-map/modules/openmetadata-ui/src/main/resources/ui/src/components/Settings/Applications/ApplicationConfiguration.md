@@ -4,5 +4,5 @@
 
 ## ApplicationConfiguration.tsx
 - 이 파일을 씀 (1): ui:components/Settings/Applications/AppDetails/ ApplicationsClassBase.ts
-- 이 파일이 씀 (5): ui:components/Settings/Applications/AppDetails/ ApplicationsClassBase.ts; ui:components/common/FormBuilder/ FormBuilder.tsx; ui:components/common/ResizablePanels/ ResizablePanels.tsx; ui:components/common/ServiceDocPanel/ ServiceDocPanel.tsx; ui:enums/ service.enum.ts
+- 이 파일이 씀 (4): ui:components/Settings/Applications/AppDetails/ ApplicationsClassBase.ts; ui:components/common/FormBuilderV1/ FormBuilderV1.tsx; ui:components/common/ResizablePanels/ ResizablePanels.tsx; ui:components/common/ServiceDocPanel/ ServiceDocPanel.tsx
 - 쓰는 스키마 (2): schema:entity/applications/ app.json; schema:entity/applications/marketplace/ appMarketPlaceDefinition.json

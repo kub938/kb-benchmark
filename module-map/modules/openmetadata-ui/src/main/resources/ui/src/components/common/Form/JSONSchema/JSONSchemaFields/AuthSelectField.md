@@ -4,4 +4,4 @@
 
 ## AuthSelectField.tsx
 - 이 파일을 씀 (2): ui:components/Settings/Services/ServiceConfig/ ConnectionConfigForm.tsx, EmbeddedConnectionConfigForm.tsx
-- 이 파일이 씀 (2): ui-core:components/foundations/ typography.tsx; ui:utils/i18next/ LocalUtil.tsx
+- 이 파일이 씀 (5): ui-core:components/foundations/ typography.tsx; ui-core:icons/ InfoCircle.tsx, Key.tsx, LockUnlocked01.tsx; ui:utils/i18next/ LocalUtil.tsx

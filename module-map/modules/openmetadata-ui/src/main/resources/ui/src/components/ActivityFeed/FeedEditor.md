@@ -6,5 +6,5 @@
 - 이 파일을 씀 (2): ui:components/ActivityFeed/FeedEditor/ FeedEditor.tsx; ui:utils/ FeedUtils.tsx
 
 ## FeedEditor.tsx
-- 이 파일을 씀 (2): ui:components/ActivityFeed/ActivityFeedEditor/ ActivityFeedEditor.tsx, ActivityFeedEditorNew.tsx
-- 이 파일이 씀 (13): ui:components/ActivityFeed/FeedEditor/ FeedEditor.interface.ts; ui:components/common/RichTextEditor/ RichTextEditor.interface.ts; ui:constants/ Feeds.constants.ts, constants.ts; ui:enums/ entity.enum.ts; ui:hooks/ useApplicationStore.ts; ui:rest/ userAPI.ts; ui:utils/ EntityIconUtils.tsx, FeedUtils.tsx, FeedUtilsPure.ts, SearchClassBase.ts, sanitize.utils.ts; ui:utils/QuillLink/ QuillLink.ts
+- 이 파일을 씀 (1): ui:components/ActivityFeed/ActivityFeedEditor/ ActivityFeedEditorNew.tsx
+- 이 파일이 씀 (14): ui:components/ActivityFeed/FeedEditor/ FeedEditor.interface.ts; ui:components/common/RichTextEditor/ RichTextEditor.interface.ts; ui:constants/ Feeds.constants.ts, constants.ts; ui:enums/ entity.enum.ts; ui:hooks/ useApplicationStore.ts; ui:rest/ userAPI.ts; ui:utils/ EntityIconUtils.tsx, FeedUtils.tsx, FeedUtilsPure.ts, SearchClassBase.ts, sanitize.utils.ts; ui:utils/QuillLink/ QuillLink.ts; ui:utils/i18next/ i18nextUtil.ts

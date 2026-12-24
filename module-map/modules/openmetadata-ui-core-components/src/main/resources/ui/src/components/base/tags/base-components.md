@@ -8,4 +8,4 @@ Tag 안에 쓰는 하위 부품. 선택용 TagCheckbox 와 삭제용 TagCloseX �
 
 ## tag-close-x.tsx
 - 이 파일을 씀 (3): ui-core:components/ index.ts; ui-core:components/base/select/ multi-select.tsx; ui-core:components/base/tags/ tags.tsx
-- 이 파일이 씀 (1): ui-core:utils/ cx.ts
+- 이 파일이 씀 (2): ui-core:icons/ index.ts; ui-core:utils/ cx.ts

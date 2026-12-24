@@ -8,4 +8,4 @@
 
 ## SchemaModal.tsx
 - 이 파일을 씀 (2): ui:components/Database/SampleDataTable/ RowData.tsx; ui:utils/CSV/ CSVUtilsClassBase.tsx
-- 이 파일이 씀 (5): ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/Database/SchemaEditor/ SchemaEditor.tsx; ui:components/Modals/ CloseIcon.component.tsx; ui:components/Modals/SchemaModal/ SchemaModal.interface.ts; ui:components/common/KeyDownStopPropagationWrapper/ KeyDownStopPropagationWrapper.tsx
+- 이 파일이 씀 (6): ui-core:components/application/modals/ simple-modal.tsx; ui-core:components/base/buttons/ button.tsx; ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/Database/SchemaEditor/ SchemaEditor.tsx; ui:components/Modals/SchemaModal/ SchemaModal.interface.ts; ui:components/common/KeyDownStopPropagationWrapper/ KeyDownStopPropagationWrapper.tsx

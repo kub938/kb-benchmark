@@ -7,4 +7,4 @@
 
 ## StopScheduleRunModal.tsx
 - 이 파일을 씀 (1): ui:components/Settings/Applications/AppRunsHistory/ AppRunsHistory.component.tsx
-- 이 파일이 씀 (3): ui:components/Modals/StopScheduleRun/ StopScheduleRunModal.interface.ts; ui:rest/ applicationAPI.ts; ui:utils/ ToastUtils.ts
+- 이 파일이 씀 (7): ui-core:components/application/modals/ modal.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/foundations/ typography.tsx; ui:components/Modals/StopScheduleRun/ StopScheduleRunModal.interface.ts; ui:rest/ applicationAPI.ts; ui:utils/ ToastUtils.ts
