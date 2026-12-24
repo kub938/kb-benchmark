@@ -29,6 +29,15 @@
 5. HTML을 GitHub Pages에 올리고 이슈에 링크와 요약을 댓글로 단다
 6. 분석하며 새로 쓴 파일 설명을 `main` 의 `module-map/` 에 커밋한다. 로컬에서 `main` 에 올리기 전에 `git pull` 이 필요할 수 있다
 
+- 실행 기록 보기: Actions → Issue Explainer → 실행 하나 → 아래쪽 Artifacts 의 `issue-번호` 를 내려받는다 (90일 보관)
+
+  | 파일 | 내용 |
+  |---|---|
+  | `pick.json` | 관계도에서 고른 모듈 |
+  | `candidates.md` | 관계도로 만들어 Claude 에게 준 후보 파일 목록 |
+  | `pick-transcript.json`, `transcript.json` | 모듈 고르기와 분석에서 Claude 가 연 파일과 검색 |
+  | `analysis.md`, `manifest.json` | 분석 결과와 고칠 파일 예측 |
+  | `notes.json`, `merge.json` | 새로 쓴 설명과 관계도에 저장한 결과 |
 - 다시 만들기: Actions → Issue Explainer → Run workflow 에 이슈 번호 입력
 - HTML 오른쪽 아래에서 도움이 됐는지 고르고 의견을 남길 수 있다. 저장한 뒤에도 바꿀 수 있고 마지막 내용만 남는다
 - 열람, 투표, 의견, 예측 파일 목록은 Hello-Job 과 같은 구글 시트에 `KB-이슈번호` 로 쌓인다 (`view`, `vote`, `manifest` 탭. 의견은 `vote` 의 `reason` 열)
