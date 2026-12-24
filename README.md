@@ -12,7 +12,9 @@
 | `test/` | 테스트 이슈 본문, 정답, 채점 스크립트 |
 | `case/c1` ~ `case/c10` 브랜치 | 테스트에서 분석하는 코드. OpenMetadata에서 실제로 해결된 버그 이슈의 수정 직전 상태. 기존 KB 문서를 지웠고 원본 히스토리는 없음. c10 은 이슈에 원인 단서가 없어 테스트에서 뺌 |
 | `.github/kb/` | 정적 분석 KB 생성 스크립트와 사용법. 지금은 테스트의 `kb` 조건에서만 쓴다. 모듈 관계도(`module_map.py`, `MODULE_PROMPT.md`, `areas.json`)도 여기에 있다 |
-| `map-base`, `map-test-rN` 브랜치 | 모듈 관계도(`module-map/`). `map-base` 는 이슈를 보기 전의 처음 상태, `map-test-rN` 은 N회차에서 이슈마다 채운 상태 |
+| [`module-map/`](module-map/AREAS.md) | 모듈 관계도 데이터. 이슈를 보기 전의 처음 상태(`map-base` 와 같음). 보관용이고 워크플로는 아래 브랜치의 것을 쓴다 |
+| [`docs/module-map/`](docs/module-map) | 관계도 설명과 [움직이는 화면](https://kub938.github.io/kb-benchmark/module-map/) |
+| `map-base`, `map-test-rN` 브랜치 | 테스트가 읽고 쓰는 모듈 관계도. `map-base` 는 처음 상태, `map-test-rN` 은 N회차에서 이슈마다 채운 상태 |
 | `.claude/skills/issue-explainer/` | 이슈 분석 스킬 (Sonnet 5.5). 분석 결과와 고칠 파일 예측을 만든다 |
 | `.claude/skills/issue-doc-writer/` | 문서 작성 스킬과 HTML 템플릿 (Sonnet 5.6). 코드를 보지 않고 분석 결과만으로 HTML 과 댓글을 만든다 |
 | `.github/doc-feedback/` | 투표·의견 패널, 시트 전송, 설정 |
