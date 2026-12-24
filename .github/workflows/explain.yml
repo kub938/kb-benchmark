@@ -292,13 +292,8 @@ jobs:
           MAP_REF: ${{ inputs.map_ref }}
           BY: ${{ inputs.map_name || format('issue-{0}', inputs.issue_number) }}
         run: |
-          set -o pipefail
-          MAP="$RUNNER_TEMP/map-repo/module-map"
-          python3 "$TOOL/kb/module_map.py" merge . "$MAP" .issue "$RUNNER_TEMP/pick-transcript.json" "$RUNNER_TEMP/analysis-transcript.json" | tee "$RUNNER_TEMP/merge.json"
-          CALLS="$RUNNER_TEMP/calls.json" python3 "$TOOL/kb/module_map.py" refresh . "$MAP"
-          jq --arg by "$BY" '. + [$by]' <(cat "$MAP/applied.json" 2>/dev/null || echo '[]') > "$RUNNER_TEMP/applied.json"
-          cp "$RUNNER_TEMP/applied.json" "$MAP/applied.json"
-          bash "$TOOL/kb/push_map.sh" "$MAP" "$MAP_REF" "map: $BY 분석 내용 추가"
+          export CALLS="$RUNNER_TEMP/calls.json"
+          bash "$TOOL/kb/save_map.sh" "$MAP_REF" "$RUNNER_TEMP/merge.json" "$RUNNER_TEMP/pick-transcript.json" "$RUNNER_TEMP/analysis-transcript.json"
 
       # 테스트에서만: 채점에 쓸 파일을 남긴다. 중간에 실패해도 남겨서 실패로 기록한다
       - name: 채점용 파일 모으기
