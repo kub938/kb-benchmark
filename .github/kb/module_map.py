@@ -600,7 +600,7 @@ def cmd_expand(args):
         entry, _ = module_note(notes, code, m)
         rest = len(code.modules[m]) - len(files)
         lines += [f"## 고른 모듈: {m}", entry["text"] if entry else "", *(item(p) for p in files),
-                  *([f"- (다른 영역의 파일 {rest}개는 `modules/{m}.md` 에 있다)"] if rest else []), ""]
+                  *([f"- (다른 영역의 파일 {rest}개는 `.map/modules/{m}.md` 에 있다)"] if rest else []), ""]
     shown = ranked[:MAX_LINKED]
     lines += [f"# 이어진 파일 ({len(ranked)}개" + (f" 중 {MAX_LINKED}개" if len(ranked) > MAX_LINKED else "") + ")", ""]
     by_folder = defaultdict(list)
