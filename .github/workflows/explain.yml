@@ -59,7 +59,7 @@ on:
         type: string
         default: claude-sonnet-5-5
       artifact:
-        description: "채점용 파일을 올릴 이름. 비우면 올리지 않음"
+        description: "실행 기록(Claude 가 연 파일, 후보 목록, 분석 결과)을 올릴 이름. 비우면 올리지 않음"
         type: string
         default: ""
 
@@ -295,8 +295,8 @@ jobs:
           export CALLS="$RUNNER_TEMP/calls.json"
           bash "$TOOL/kb/save_map.sh" "$MAP_REF" "$RUNNER_TEMP/merge.json" "$RUNNER_TEMP/pick-transcript.json" "$RUNNER_TEMP/analysis-transcript.json"
 
-      # 테스트에서만: 채점에 쓸 파일을 남긴다. 중간에 실패해도 남겨서 실패로 기록한다
-      - name: 채점용 파일 모으기
+      # 관계도와 코드를 어떻게 읽었는지 확인하고, 테스트에서는 채점에 쓴다. 중간에 실패해도 남긴다
+      - name: 실행 기록 모으기
         if: always() && inputs.artifact != ''
         env:
           WRITE_LOG: ${{ steps.write.outputs.execution_file }}
@@ -313,7 +313,7 @@ jobs:
           if [ ! -s "$RUNNER_TEMP/kb.json" ]; then echo '{}' > "$RUNNER_TEMP/kb.json"; fi
           jq --arg name "$NAME" --arg issue "$ISSUE_NUMBER" --arg sha "$CODE_SHA" '{name: $name, issue: $issue, code_sha: $sha} + .' "$RUNNER_TEMP/kb.json" > "$R/meta.json"
 
-      - name: 채점용 파일 올리기
+      - name: 실행 기록 올리기
         if: always() && inputs.artifact != ''
         uses: actions/upload-artifact@v7
         with:
