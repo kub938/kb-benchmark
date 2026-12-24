@@ -591,7 +591,7 @@ def cmd_expand(args):
                 why[q][kind] += 1
     # 고른 모듈과 많이 이어질수록 앞, 여기저기 다 이어진 공용 파일일수록 뒤
     ranked = sorted(score, key=lambda q: (-score[q] / (2 + code.degree[q]) ** 0.5, q))
-    lines = ["# 후보 파일", "", "1depth 에서 고른 모듈의 파일과, 그 파일에 직접 이어진 파일이다. 더 깊이 가려면 `modules/<폴더>.md` 에서 그 파일을 찾는다.", ""]
+    lines = ["# 후보 파일", "", "1depth 에서 고른 모듈의 파일과, 그 파일에 직접 이어진 파일이다. 더 깊이 가려면 `.map/modules/<폴더>.md` 에서 그 파일을 찾는다.", ""]
 
     def item(p, extra=""):
         text = file_note(notes, code, p)
