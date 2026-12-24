@@ -12,7 +12,7 @@
 | `test/` | 테스트 이슈 본문, 정답, 채점 스크립트 |
 | `case/c1` ~ `case/c10` 브랜치 | 테스트에서 분석하는 코드. OpenMetadata에서 실제로 해결된 버그 이슈의 수정 직전 상태. 기존 KB 문서를 지웠고 원본 히스토리는 없음. c10 은 이슈에 원인 단서가 없어 테스트에서 뺌 |
 | `.github/kb/` | 정적 분석 KB 생성 스크립트와 사용법. 지금은 테스트의 `kb` 조건에서만 쓴다. 모듈 관계도(`module_map.py`, `MODULE_PROMPT.md`, `areas.json`)도 여기에 있다 |
-| [`module-map/`](module-map/AREAS.md) | 모듈 관계도 데이터. 이슈를 보기 전의 처음 상태(`map-base` 와 같음). 보관용이고 워크플로는 아래 브랜치의 것을 쓴다 |
+| [`module-map/`](module-map/AREAS.md) | 모듈 관계도 데이터. 실제 이슈를 분석할 때 읽고, 끝나면 새로 쓴 설명을 이어서 저장한다. `map-base` 와 같은 상태에서 시작했다 |
 | [`docs/module-map/`](docs/module-map) | 관계도 설명과 [움직이는 화면](https://kub938.github.io/kb-benchmark/module-map/) |
 | `map-base`, `map-test-rN` 브랜치 | 테스트가 읽고 쓰는 모듈 관계도. `map-base` 는 처음 상태, `map-test-rN` 은 N회차에서 이슈마다 채운 상태 |
 | `.claude/skills/issue-explainer/` | 이슈 분석 스킬 (Sonnet 5.5). 분석 결과와 고칠 파일 예측을 만든다 |
@@ -23,10 +23,11 @@
 이슈 등록 → 이슈와 해결에 필요한 모듈 관계 분석 → 설명 HTML 생성 순서로 진행한다. 저장소 구성원이 쓴 이슈만 자동 실행한다.
 
 1. [OpenMetadata](https://github.com/open-metadata/OpenMetadata) `main` 의 최신 코드를 받는다
-2. 이슈 내용과 스킬을 준비한다
-3. Claude Sonnet 5.5 가 코드를 분석하고, Claude Sonnet 5.6 이 분석 결과로 설명 HTML을 만든다
+2. 이슈 내용과 스킬을 준비하고, 모듈 관계도(`module-map/`)를 받은 코드에 맞게 갱신한다
+3. Claude Sonnet 5.5 가 관계도에서 원인 모듈을 고르고, 펼친 후보 파일을 보며 코드를 분석한다. 이어서 Claude Sonnet 5.6 이 분석 결과로 설명 HTML을 만든다
 4. HTML에 투표·의견 패널을 넣고 예측 파일 목록을 구글 시트로 보낸다
 5. HTML을 GitHub Pages에 올리고 이슈에 링크와 요약을 댓글로 단다
+6. 분석하며 새로 쓴 파일 설명을 `main` 의 `module-map/` 에 커밋한다. 로컬에서 `main` 에 올리기 전에 `git pull` 이 필요할 수 있다
 
 - 다시 만들기: Actions → Issue Explainer → Run workflow 에 이슈 번호 입력
 - HTML 오른쪽 아래에서 도움이 됐는지 고르고 의견을 남길 수 있다. 저장한 뒤에도 바꿀 수 있고 마지막 내용만 남는다
