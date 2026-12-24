@@ -5,7 +5,7 @@ name: Explain Issue
 #  1) 분석할 코드를 받는다
 #  2) 이슈 내용과 스킬을 준비한다. kb 를 켜면 받은 코드로 관계 KB(.kb/)도 만든다
 #     map_ref 를 주면 모듈 관계도를 현재 코드로 갱신하고, Claude가 원인 모듈을 고른 뒤 이어진 파일을 후보로 펼친다
-#  3) Claude가 이슈와 해결에 필요한 모듈 관계를 분석해 설명 HTML을 만든다
+#  3) Claude(Opus)가 이슈와 해결에 필요한 모듈 관계를 분석하고, Claude(Sonnet)가 그 결과만 보고 설명 HTML을 만든다
 #  4) HTML에 투표·의견 패널을 넣고 예측 파일 목록을 구글 시트로 보낸다
 #  5) 문서 브랜치에 올리고(GitHub Pages) 이슈에 링크와 요약을 댓글로 단다
 #  6) map_save 를 켜면 이번에 읽은 파일의 설명을 관계도에 저장한다. 다음 이슈가 이어서 쓴다
@@ -87,6 +87,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             .claude/skills/issue-explainer
+            .claude/skills/issue-doc-writer
             .github/doc-feedback
             .github/kb
 
@@ -98,12 +99,12 @@ jobs:
           USE_MAP: ${{ inputs.map_ref != '' }}
         run: |
           mkdir -p "$TOOL"
-          mv .tool/.claude/skills/issue-explainer .tool/.github/doc-feedback .tool/.github/kb "$TOOL/"
+          mv .tool/.claude/skills/issue-explainer .tool/.claude/skills/issue-doc-writer .tool/.github/doc-feedback .tool/.github/kb "$TOOL/"
           rm -rf .tool
           # 받은 코드에 든 훅, MCP, 지시문이 이 저장소의 권한으로 실행되지 않게 지운다
           find . -path ./.git -prune -o \( -name .claude -o -name .mcp.json -o -name CLAUDE.md -o -name CLAUDE.local.md -o -name AGENTS.md \) -prune -exec rm -rf {} +
           mkdir -p .claude/skills .issue docs/issues
-          cp -R "$TOOL/issue-explainer" .claude/skills/
+          cp -R "$TOOL/issue-explainer" "$TOOL/issue-doc-writer" .claude/skills/
           gh issue view "$ISSUE_NUMBER" --json number,title,body,labels,url > "$RUNNER_TEMP/issue.json"
           # 테스트용 라벨은 Claude에게 보이지 않게 뺀다
           jq '.labels |= map(select(.name | startswith("test:") | not))' "$RUNNER_TEMP/issue.json" > .issue/issue.json
@@ -184,7 +185,7 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ github.token }}
           prompt: |
-            .claude/skills/issue-explainer/SKILL.md 를 읽고 그대로 따라 이슈 #${{ env.ISSUE_NUMBER }} 의 설명 문서를 만드세요.
+            .claude/skills/issue-explainer/SKILL.md 를 읽고 그대로 따라 이슈 #${{ env.ISSUE_NUMBER }} 을 분석하세요.
           # 액션의 기본값인 auto 모드는 목록에 없는 도구도 승인할 수 있어 default 로 고정한다.
           # 셸과 웹은 도구 목록에서 아예 뺀다. 원본 저장소의 수정 내용을 찾아보지 못하고, 막힌 명령을 시도하다 실패하지도 않는다.
           claude_args: |
@@ -192,6 +193,32 @@ jobs:
             --permission-mode default
             --allowedTools "Read,Write,Edit,Glob,Grep"
             --disallowedTools "WebFetch,WebSearch,Bash,Monitor"
+
+      - name: 분석 결과 확인
+        if: ${{ !cancelled() && steps.claude.outputs.execution_file != '' }}
+        env:
+          TRANSCRIPT: ${{ steps.claude.outputs.execution_file }}
+        run: |
+          # 다음 Claude 단계가 같은 파일에 기록을 덮어쓰므로 옮겨 둔다
+          cp "$TRANSCRIPT" "$RUNNER_TEMP/analysis-transcript.json"
+          for f in analysis.md manifest.json; do
+            if [ ! -s ".issue/$f" ]; then echo "::error::Claude가 .issue/$f 를 만들지 못함"; exit 1; fi
+          done
+
+      # 분석 결과를 문서로 옮기기만 하므로 가벼운 모델을 쓴다. 코드를 다시 분석하지 않게 검색 도구를 뺀다
+      - name: Claude 문서 작성
+        id: write
+        uses: anthropics/claude-code-action@d5bb3f4e60fb9de377ffdd760488cd5aaa44232a
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: |
+            .claude/skills/issue-doc-writer/SKILL.md 를 읽고 그대로 따라 이슈 #${{ env.ISSUE_NUMBER }} 의 설명 문서를 만드세요.
+          claude_args: |
+            --model claude-sonnet-5-6
+            --permission-mode default
+            --allowedTools "Read,Write,Edit"
+            --disallowedTools "WebFetch,WebSearch,Bash,Monitor,Glob,Grep"
 
       - name: 투표 패널 삽입과 시트 전송
         id: doc
@@ -258,13 +285,12 @@ jobs:
         if: inputs.map_ref != '' && inputs.map_save
         env:
           GH_TOKEN: ${{ github.token }}
-          TRANSCRIPT: ${{ steps.claude.outputs.execution_file }}
           MAP_REF: ${{ inputs.map_ref }}
           BY: ${{ inputs.map_name || format('issue-{0}', inputs.issue_number) }}
         run: |
           set -o pipefail
           MAP="$RUNNER_TEMP/map-repo/module-map"
-          python3 "$TOOL/kb/module_map.py" merge . "$MAP" .issue "$RUNNER_TEMP/pick-transcript.json" "$TRANSCRIPT" | tee "$RUNNER_TEMP/merge.json"
+          python3 "$TOOL/kb/module_map.py" merge . "$MAP" .issue "$RUNNER_TEMP/pick-transcript.json" "$RUNNER_TEMP/analysis-transcript.json" | tee "$RUNNER_TEMP/merge.json"
           CALLS="$RUNNER_TEMP/calls.json" python3 "$TOOL/kb/module_map.py" refresh . "$MAP"
           jq --arg by "$BY" '. + [$by]' <(cat "$MAP/applied.json" 2>/dev/null || echo '[]') > "$RUNNER_TEMP/applied.json"
           cp "$RUNNER_TEMP/applied.json" "$MAP/applied.json"
@@ -274,16 +300,17 @@ jobs:
       - name: 채점용 파일 모으기
         if: always() && inputs.artifact != ''
         env:
-          TRANSCRIPT: ${{ steps.claude.outputs.execution_file }}
+          WRITE_LOG: ${{ steps.write.outputs.execution_file }}
           CODE_SHA: ${{ steps.prep.outputs.sha }}
           NAME: ${{ inputs.artifact }}
         run: |
           R="$RUNNER_TEMP/result"; mkdir -p "$R"
           cp .issue/manifest.json "$R/" 2>/dev/null || true
           cp "docs/issues/${ISSUE_NUMBER}"-*.html "$R/doc.html" 2>/dev/null || true
-          if [ -n "$TRANSCRIPT" ]; then cp "$TRANSCRIPT" "$R/transcript.json"; fi
+          cp "$RUNNER_TEMP/analysis-transcript.json" "$R/transcript.json" 2>/dev/null || true
+          if [ -n "$WRITE_LOG" ]; then cp "$WRITE_LOG" "$R/write-transcript.json"; fi
           for f in pick-transcript map expand candidates merge; do cp "$RUNNER_TEMP/$f.json" "$R/" 2>/dev/null || true; done
-          cp .issue/pick.json .issue/notes.json .issue/candidates.md "$R/" 2>/dev/null || true
+          cp .issue/analysis.md .issue/pick.json .issue/notes.json .issue/candidates.md "$R/" 2>/dev/null || true
           if [ ! -s "$RUNNER_TEMP/kb.json" ]; then echo '{}' > "$RUNNER_TEMP/kb.json"; fi
           jq --arg name "$NAME" --arg issue "$ISSUE_NUMBER" --arg sha "$CODE_SHA" '{name: $name, issue: $issue, code_sha: $sha} + .' "$RUNNER_TEMP/kb.json" > "$R/meta.json"
 

@@ -13,7 +13,8 @@
 | `case/c1` ~ `case/c10` 브랜치 | 테스트에서 분석하는 코드. OpenMetadata에서 실제로 해결된 버그 이슈의 수정 직전 상태. 기존 KB 문서를 지웠고 원본 히스토리는 없음. c10 은 이슈에 원인 단서가 없어 테스트에서 뺌 |
 | `.github/kb/` | 정적 분석 KB 생성 스크립트와 사용법. 지금은 테스트의 `kb` 조건에서만 쓴다. 모듈 관계도(`module_map.py`, `MODULE_PROMPT.md`, `areas.json`)도 여기에 있다 |
 | `map-base`, `map-test-rN` 브랜치 | 모듈 관계도(`module-map/`). `map-base` 는 이슈를 보기 전의 처음 상태, `map-test-rN` 은 N회차에서 이슈마다 채운 상태 |
-| `.claude/skills/issue-explainer/` | 이슈 설명 스킬과 HTML 템플릿 |
+| `.claude/skills/issue-explainer/` | 이슈 분석 스킬 (Opus). 분석 결과와 고칠 파일 예측을 만든다 |
+| `.claude/skills/issue-doc-writer/` | 문서 작성 스킬과 HTML 템플릿 (Sonnet). 코드를 보지 않고 분석 결과만으로 HTML 과 댓글을 만든다 |
 | `.github/doc-feedback/` | 투표·의견 패널, 시트 전송, 설정 |
 
 ## 이슈 설명 자동 생성 (Issue Explainer)
@@ -21,7 +22,7 @@
 
 1. [OpenMetadata](https://github.com/open-metadata/OpenMetadata) `main` 의 최신 코드를 받는다
 2. 이슈 내용과 스킬을 준비한다
-3. Claude가 코드를 분석해 설명 HTML을 만든다
+3. Claude Opus 가 코드를 분석하고, Claude Sonnet 이 분석 결과로 설명 HTML을 만든다
 4. HTML에 투표·의견 패널을 넣고 예측 파일 목록을 구글 시트로 보낸다
 5. HTML을 GitHub Pages에 올리고 이슈에 링크와 요약을 댓글로 단다
 
@@ -57,7 +58,7 @@
 | 핵심 적중률, 부수 적중률 (보조 지표) | 정답 파일을 수정 커밋에서 바뀐 코드 줄 수로 나눠 따로 계산. 10줄 이상이면 핵심, 미만이면 부수 |
 | 예측 적중률 | 예측한 파일 중 실제로 수정된 비율 |
 | 상위3 적중, 모듈 적중률 | 예측 앞 3개 중 맞은 수, 폴더 단위 적중률 |
-| 토큰, 비용, 시간, 도구 호출 수 | 실행 기록에서 계산. 토큰은 캐시를 포함한 합계 |
+| 토큰, 비용, 시간, 도구 호출 수 | 실행 기록에서 계산. 토큰은 캐시를 포함한 합계. 원인 모듈 고르기, 분석, 문서 작성 단계를 모두 더한 값이고, 문서 작성 단계만의 값은 `문서 …` 열에 따로 둔다 |
 | KB 사용 횟수, KB 생성 시간 | KB 문서를 읽거나 검색한 수와 만드는 데 걸린 시간 |
 | 원인 일치 | 문서의 원인과 실제 수정을 비교해 Claude가 판정 |
 
