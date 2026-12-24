@@ -5,6 +5,7 @@ name: Explain Issue
 #  1) 분석할 코드를 받는다
 #  2) 이슈 내용과 스킬을 준비한다. kb 를 켜면 받은 코드로 관계 KB(.kb/)도 만든다
 #     map_ref 를 주면 모듈 관계도를 현재 코드로 갱신하고, Claude가 원인 모듈을 고른 뒤 이어진 파일을 후보로 펼친다
+#     related 를 켜면 분석이 끝난 뒤 분석 내용과 비슷한 파일 30개를 주고 함께 고칠 파일을 더 찾는다
 #  3) Claude가 이슈와 해결에 필요한 모듈 관계를 분석하고, 다른 Claude가 그 결과만 보고 설명 HTML을 만든다
 #  4) HTML에 투표·의견 패널을 넣고 예측 파일 목록을 구글 시트로 보낸다
 #  5) 문서 브랜치에 올리고(GitHub Pages) 이슈에 링크와 요약을 댓글로 단다
@@ -54,6 +55,10 @@ on:
         description: "관계도에 남길 이번 단계의 이름"
         type: string
         default: ""
+      related:
+        description: "분석 뒤에 비슷한 파일 30개를 주고 함께 고칠 파일을 더 찾는다"
+        type: boolean
+        default: false
       model:
         description: "원인 모듈 고르기와 분석에 쓰는 모델. 문서 작성 모델은 아래 단계에 고정한다"
         type: string
@@ -209,6 +214,40 @@ jobs:
             if [ ! -s ".issue/$f" ]; then echo "::error::Claude가 .issue/$f 를 만들지 못함"; exit 1; fi
           done
 
+      # ---- 함께 고칠 파일 추가로 찾기 (related 를 켤 때만) ----
+      - name: 비슷한 파일 찾기
+        if: inputs.related
+        env:
+          HAS_CALLS: ${{ inputs.map_ref != '' }}
+        run: |
+          if [ "$HAS_CALLS" = true ]; then export CALLS="$RUNNER_TEMP/calls.json"; fi
+          python3 "$TOOL/kb/related.py" find . .issue
+          cp "$TOOL/kb/RELATED_PROMPT.md" .issue/
+
+      - name: Claude 함께 고칠 파일 확인
+        id: related
+        if: inputs.related
+        uses: anthropics/claude-code-action@d5bb3f4e60fb9de377ffdd760488cd5aaa44232a
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: |
+            .issue/RELATED_PROMPT.md 를 읽고 그대로 따라 이슈를 해결할 때 함께 고칠 파일을 찾아 .issue/additions.json 에 쓰세요.
+          claude_args: |
+            --model ${{ inputs.model }}
+            --permission-mode default
+            --allowedTools "Read,Write,Edit,Glob,Grep"
+            --disallowedTools "WebFetch,WebSearch,Bash,Monitor"
+
+      - name: 찾은 파일을 예측에 더하기
+        if: inputs.related
+        env:
+          TRANSCRIPT: ${{ steps.related.outputs.execution_file }}
+        run: |
+          cp "$TRANSCRIPT" "$RUNNER_TEMP/related-transcript.json"
+          if ! jq -e '.files | type == "array"' .issue/additions.json > /dev/null; then echo "::error::Claude가 .issue/additions.json 을 만들지 못함"; exit 1; fi
+          python3 "$TOOL/kb/related.py" merge . .issue
+
       # 분석 결과를 문서로 옮기기만 하므로 가벼운 모델을 쓴다. 코드를 다시 분석하지 않게 검색 도구를 뺀다
       - name: Claude 문서 작성
         id: write
@@ -308,8 +347,9 @@ jobs:
           cp "docs/issues/${ISSUE_NUMBER}"-*.html "$R/doc.html" 2>/dev/null || true
           cp "$RUNNER_TEMP/analysis-transcript.json" "$R/transcript.json" 2>/dev/null || true
           if [ -n "$WRITE_LOG" ]; then cp "$WRITE_LOG" "$R/write-transcript.json"; fi
-          for f in pick-transcript map expand candidates merge; do cp "$RUNNER_TEMP/$f.json" "$R/" 2>/dev/null || true; done
+          for f in pick-transcript map expand candidates merge related-transcript; do cp "$RUNNER_TEMP/$f.json" "$R/" 2>/dev/null || true; done
           cp .issue/analysis.md .issue/pick.json .issue/notes.json .issue/candidates.md "$R/" 2>/dev/null || true
+          cp .issue/related.md .issue/additions.json .issue/manifest-before.json "$R/" 2>/dev/null || true
           if [ ! -s "$RUNNER_TEMP/kb.json" ]; then echo '{}' > "$RUNNER_TEMP/kb.json"; fi
           jq --arg name "$NAME" --arg issue "$ISSUE_NUMBER" --arg sha "$CODE_SHA" '{name: $name, issue: $issue, code_sha: $sha} + .' "$RUNNER_TEMP/kb.json" > "$R/meta.json"
 
