@@ -13,8 +13,8 @@
 | `case/c1` ~ `case/c10` 브랜치 | 테스트에서 분석하는 코드. OpenMetadata에서 실제로 해결된 버그 이슈의 수정 직전 상태. 기존 KB 문서를 지웠고 원본 히스토리는 없음. c10 은 이슈에 원인 단서가 없어 테스트에서 뺌 |
 | `.github/kb/` | 정적 분석 KB 생성 스크립트와 사용법. 지금은 테스트의 `kb` 조건에서만 쓴다. 모듈 관계도(`module_map.py`, `MODULE_PROMPT.md`, `areas.json`)도 여기에 있다 |
 | `map-base`, `map-test-rN` 브랜치 | 모듈 관계도(`module-map/`). `map-base` 는 이슈를 보기 전의 처음 상태, `map-test-rN` 은 N회차에서 이슈마다 채운 상태 |
-| `.claude/skills/issue-explainer/` | 이슈 분석 스킬 (Opus). 분석 결과와 고칠 파일 예측을 만든다 |
-| `.claude/skills/issue-doc-writer/` | 문서 작성 스킬과 HTML 템플릿 (Sonnet). 코드를 보지 않고 분석 결과만으로 HTML 과 댓글을 만든다 |
+| `.claude/skills/issue-explainer/` | 이슈 분석 스킬 (Sonnet 5.5). 분석 결과와 고칠 파일 예측을 만든다 |
+| `.claude/skills/issue-doc-writer/` | 문서 작성 스킬과 HTML 템플릿 (Sonnet 5.6). 코드를 보지 않고 분석 결과만으로 HTML 과 댓글을 만든다 |
 | `.github/doc-feedback/` | 투표·의견 패널, 시트 전송, 설정 |
 
 ## 이슈 설명 자동 생성 (Issue Explainer)
@@ -22,7 +22,7 @@
 
 1. [OpenMetadata](https://github.com/open-metadata/OpenMetadata) `main` 의 최신 코드를 받는다
 2. 이슈 내용과 스킬을 준비한다
-3. Claude Opus 가 코드를 분석하고, Claude Sonnet 이 분석 결과로 설명 HTML을 만든다
+3. Claude Sonnet 5.5 가 코드를 분석하고, Claude Sonnet 5.6 이 분석 결과로 설명 HTML을 만든다
 4. HTML에 투표·의견 패널을 넣고 예측 파일 목록을 구글 시트로 보낸다
 5. HTML을 GitHub Pages에 올리고 이슈에 링크와 요약을 댓글로 단다
 
@@ -42,6 +42,8 @@
 |---|---|
 | `nokb` | KB 없음, 첫 측정. 셸 도구를 빼기 전이라 참고용 |
 | `nokb2` | KB 없음. `kb` 와 비교하는 기준점 |
+| `sonnet` | KB 없음. Sonnet 5.5 가 분석하고 Sonnet 5.6 이 문서를 쓰는 지금 구성. `nokb2` 와는 Claude Code 버전과 문서 작성 분리가 다르다 |
+| `opus` | `sonnet` 과 같고 분석만 Opus 5.6 이 한다. 모델의 효과는 `sonnet` 과 비교한다 |
 | `kb` | 분석 전에 `case/cN` 코드로 만든 정적 분석 KB(`.kb/`)를 준다 |
 | `map` | 모듈 관계도를 이슈마다 이어서 채우며 쓴다. 코드 날짜순으로 하나씩 돌린다 |
 | `mapfix` | 처음 만든 관계도를 쓰되 이슈에서 얻은 설명은 쌓지 않는다 |
