@@ -87,7 +87,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             .claude/skills/issue-explainer
-            .github/codebase-map
+            .github/doc-feedback
             .github/kb
 
       - name: 분석 준비
@@ -96,7 +96,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p "$TOOL"
-          mv .tool/.claude/skills/issue-explainer .tool/.github/codebase-map .tool/.github/kb "$TOOL/"
+          mv .tool/.claude/skills/issue-explainer .tool/.github/doc-feedback .tool/.github/kb "$TOOL/"
           rm -rf .tool
           # 받은 코드에 든 훅, MCP, 지시문이 이 저장소의 권한으로 실행되지 않게 지운다
           find . -path ./.git -prune -o \( -name .claude -o -name .mcp.json -o -name CLAUDE.md -o -name CLAUDE.local.md -o -name AGENTS.md \) -prune -exec rm -rf {} +
@@ -193,10 +193,10 @@ jobs:
           CODEBASE_MAP_TOKEN: ${{ secrets.CODEBASE_MAP_TOKEN }}
           ISSUE_KEY: ${{ inputs.issue_key }}
         run: |
-          KEY="${ISSUE_KEY:-$(jq -r .issue_key_prefix "$TOOL/codebase-map/config.json")${ISSUE_NUMBER}}"
+          KEY="${ISSUE_KEY:-$(jq -r .issue_key_prefix "$TOOL/doc-feedback/config.json")${ISSUE_NUMBER}}"
           DOC="$(find docs/issues -maxdepth 1 -name "${ISSUE_NUMBER}-*.html" | head -1)"
           if [ -z "$DOC" ]; then echo "::error::Claude가 docs/issues/${ISSUE_NUMBER}-*.html 을 만들지 못함"; exit 1; fi
-          python3 "$TOOL/codebase-map/inject_snippet.py" "$KEY" "$DOC" .issue/manifest.json "$DOC"
+          python3 "$TOOL/doc-feedback/inject_snippet.py" "$KEY" "$DOC" .issue/manifest.json "$DOC"
           echo "path=$DOC" >> "$GITHUB_OUTPUT"
 
       - name: 문서 게시와 이슈 댓글
@@ -207,7 +207,7 @@ jobs:
           CODE_REF: ${{ inputs.code_ref }}
           NOTE: ${{ inputs.note }}
         run: |
-          CONFIG="$TOOL/codebase-map/config.json"
+          CONFIG="$TOOL/doc-feedback/config.json"
           BR="$(jq -r .docs_branch "$CONFIG")"
           DEST="${DOC_PATH:-$DOC}"
           URL="$(jq -r .pages_base_url "$CONFIG")/${DEST#docs/}"
