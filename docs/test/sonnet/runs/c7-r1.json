@@ -1,0 +1,53 @@
+{
+ "케이스": "c7",
+ "회차": 1,
+ "성공": true,
+ "name": "result-sonnet-c7-r1",
+ "issue": "13",
+ "code_sha": "44b189c37e79a76063ed4239d0e82ce2b03fea4b",
+ "토큰": 725836,
+ "토큰 구성": {
+  "inputTokens": 1275,
+  "cacheCreationInputTokens": 52888,
+  "cacheReadInputTokens": 512526,
+  "outputTokens": 14735
+ },
+ "비용(달러)": 0.7635,
+ "시간(초)": 189.6,
+ "도구 호출 수": 41,
+ "도구별": {
+  "Read": 16,
+  "Grep": 15,
+  "Glob": 1,
+  "Write": 2
+ },
+ "KB 사용 횟수": 0,
+ "막힌 도구": [],
+ "모델": "claude-sonnet-5-5",
+ "버전": "2.1.357",
+ "정상 종료": true,
+ "문서 모델": "claude-sonnet-5-6",
+ "문서 토큰": 144412,
+ "문서 비용(달러)": 0.3534,
+ "문서 시간(초)": 96.4,
+ "문서 도구 호출 수": 7,
+ "문서 정상 종료": true,
+ "KB 생성(초)": "",
+ "정답 파일 수": 6,
+ "예측 파일 수": 8,
+ "적중 파일 수": 4,
+ "정답 적중률": 0.6667,
+ "예측 적중률": 0.5,
+ "상위3 적중": 3,
+ "모듈 적중률": 0.6,
+ "놓친 파일": [
+  "openmetadata-ui/src/main/resources/ui/src/interface/queryFilter.interface.ts",
+  "openmetadata-ui/src/main/resources/ui/src/rest/dataProductAPI.ts"
+ ],
+ "정답 외 예측": [
+  "openmetadata-ui/src/main/resources/ui/src/utils/DomainFilterUtils.test.ts",
+  "openmetadata-service/src/test/java/org/openmetadata/service/rules/RuleEngineTest.java",
+  "openmetadata-ui/src/main/resources/ui/src/components/DataProducts/DataProductsDetailsPage/DataProductsDetailsPage.component.tsx",
+  "openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/DataProductResourceIT.java"
+ ]
+}

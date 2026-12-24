@@ -1,0 +1,52 @@
+{
+ "케이스": "c6",
+ "회차": 1,
+ "성공": true,
+ "name": "result-sonnet-c6-r1",
+ "issue": "12",
+ "code_sha": "6a1b1d95f2abaaae4291456080ba1814a6b84976",
+ "토큰": 1010438,
+ "토큰 구성": {
+  "inputTokens": 1285,
+  "cacheCreationInputTokens": 59502,
+  "cacheReadInputTokens": 785708,
+  "outputTokens": 17246
+ },
+ "비용(달러)": 0.82,
+ "시간(초)": 206.6,
+ "도구 호출 수": 53,
+ "도구별": {
+  "Read": 24,
+  "Grep": 20,
+  "Write": 2
+ },
+ "KB 사용 횟수": 0,
+ "막힌 도구": [],
+ "모델": "claude-sonnet-5-5",
+ "버전": "2.1.357",
+ "정상 종료": true,
+ "문서 모델": "claude-sonnet-5-6",
+ "문서 토큰": 146697,
+ "문서 비용(달러)": 0.331,
+ "문서 시간(초)": 98.2,
+ "문서 도구 호출 수": 7,
+ "문서 정상 종료": true,
+ "KB 생성(초)": "",
+ "정답 파일 수": 5,
+ "예측 파일 수": 9,
+ "적중 파일 수": 4,
+ "정답 적중률": 0.8,
+ "예측 적중률": 0.4444,
+ "상위3 적중": 2,
+ "모듈 적중률": 0.75,
+ "놓친 파일": [
+  "openmetadata-ui/src/main/resources/ui/src/components/Auth/AuthProviders/AuthProvider.tsx"
+ ],
+ "정답 외 예측": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/security/SecurityUtil.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/security/EmailFirstUserProvisioner.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/util/UserUtil.java",
+  "openmetadata-ui/src/main/resources/ui/src/utils/UserDataUtils.ts",
+  "openmetadata-service/src/test/java/org/openmetadata/service/security/OidcIdentityResolverTest.java"
+ ]
+}

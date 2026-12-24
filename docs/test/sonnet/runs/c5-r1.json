@@ -1,0 +1,50 @@
+{
+ "케이스": "c5",
+ "회차": 1,
+ "성공": true,
+ "name": "result-sonnet-c5-r1",
+ "issue": "11",
+ "code_sha": "de461e98f7620b2652b9d1bc1e143903c86e4c61",
+ "토큰": 740418,
+ "토큰 구성": {
+  "inputTokens": 1273,
+  "cacheCreationInputTokens": 64718,
+  "cacheReadInputTokens": 515556,
+  "outputTokens": 15116
+ },
+ "비용(달러)": 0.8072,
+ "시간(초)": 184.9,
+ "도구 호출 수": 35,
+ "도구별": {
+  "Read": 15,
+  "Grep": 11,
+  "Write": 2
+ },
+ "KB 사용 횟수": 0,
+ "막힌 도구": [],
+ "모델": "claude-sonnet-5-5",
+ "버전": "2.1.357",
+ "정상 종료": true,
+ "문서 모델": "claude-sonnet-5-6",
+ "문서 토큰": 143755,
+ "문서 비용(달러)": 0.3457,
+ "문서 시간(초)": 90.6,
+ "문서 도구 호출 수": 7,
+ "문서 정상 종료": true,
+ "KB 생성(초)": "",
+ "정답 파일 수": 6,
+ "예측 파일 수": 6,
+ "적중 파일 수": 4,
+ "정답 적중률": 0.6667,
+ "예측 적중률": 0.6667,
+ "상위3 적중": 3,
+ "모듈 적중률": 0.8,
+ "놓친 파일": [
+  "openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedTab/ActivityFeedTab.interface.ts",
+  "openmetadata-ui/src/main/resources/ui/src/components/DataQuality/IncidentManager/TestCaseIncidentTab/TestCaseIncidentTab.component.tsx"
+ ],
+ "정답 외 예측": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/resources/tasks/TaskResource.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TaskRepository.java"
+ ]
+}

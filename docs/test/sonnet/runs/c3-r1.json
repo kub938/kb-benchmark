@@ -1,0 +1,63 @@
+{
+ "케이스": "c3",
+ "회차": 1,
+ "성공": true,
+ "name": "result-sonnet-c3-r1",
+ "issue": "9",
+ "code_sha": "63db462bbef376ad8e64f3bfa5567d395157bc0e",
+ "토큰": 1099047,
+ "토큰 구성": {
+  "inputTokens": 1287,
+  "cacheCreationInputTokens": 72504,
+  "cacheReadInputTokens": 869135,
+  "outputTokens": 16024
+ },
+ "비용(달러)": 0.8682,
+ "시간(초)": 190.9,
+ "도구 호출 수": 51,
+ "도구별": {
+  "Read": 18,
+  "Grep": 23,
+  "Glob": 1,
+  "Write": 2
+ },
+ "KB 사용 횟수": 0,
+ "막힌 도구": [],
+ "모델": "claude-sonnet-5-5",
+ "버전": "2.1.357",
+ "정상 종료": true,
+ "문서 모델": "claude-sonnet-5-6",
+ "문서 토큰": 140097,
+ "문서 비용(달러)": 0.3311,
+ "문서 시간(초)": 86.5,
+ "문서 도구 호출 수": 7,
+ "문서 정상 종료": true,
+ "KB 생성(초)": "",
+ "정답 파일 수": 20,
+ "예측 파일 수": 8,
+ "적중 파일 수": 6,
+ "정답 적중률": 0.3,
+ "예측 적중률": 0.75,
+ "상위3 적중": 2,
+ "모듈 적중률": 0.25,
+ "놓친 파일": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/resources/dqtests/TestCaseResource.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/resources/dqtests/TestCaseResultResource.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/EntityBuilderConstant.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/SearchSourceBuilderFactory.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/TestCaseIndex.java",
+  "openmetadata-spec/src/main/resources/elasticsearch/en/test_case_index_mapping.json",
+  "openmetadata-spec/src/main/resources/elasticsearch/en/test_suite_index_mapping.json",
+  "openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddDataQualityTest/components/AddTestSuitePipeline.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddTestCaseList/AddTestCaseList.component.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddTestCaseList/AddTestCaseList.interface.ts",
+  "openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddToBundleSuiteModal/AddToBundleSuiteModal.component.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/components/DataQuality/TestCases/useTestCaseList.ts",
+  "openmetadata-ui/src/main/resources/ui/src/components/DataQuality/TestSuite/TestSuiteList/useTestSuitesData.ts",
+  "openmetadata-ui/src/main/resources/ui/src/utils/StringUtils.ts"
+ ],
+ "정답 외 예측": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/SearchRankingHelper.java",
+  "openmetadata-service/src/test/java/org/openmetadata/service/search/SearchSourceBuilderFactoryTest.java"
+ ]
+}

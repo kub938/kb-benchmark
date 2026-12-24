@@ -1,0 +1,63 @@
+{
+ "케이스": "c1",
+ "회차": 1,
+ "성공": true,
+ "name": "result-sonnet-c1-r1",
+ "issue": "7",
+ "code_sha": "e94280f16e42acb7499d5ec7c62777f629a5e46c",
+ "토큰": 1726956,
+ "토큰 구성": {
+  "inputTokens": 1293,
+  "cacheCreationInputTokens": 94999,
+  "cacheReadInputTokens": 1466165,
+  "outputTokens": 18779
+ },
+ "비용(달러)": 1.0745,
+ "시간(초)": 217.8,
+ "도구 호출 수": 56,
+ "도구별": {
+  "Read": 23,
+  "Grep": 23,
+  "Write": 2,
+  "Glob": 1
+ },
+ "KB 사용 횟수": 0,
+ "막힌 도구": [],
+ "모델": "claude-sonnet-5-5",
+ "버전": "2.1.357",
+ "정상 종료": true,
+ "문서 모델": "claude-sonnet-5-6",
+ "문서 토큰": 145720,
+ "문서 비용(달러)": 0.3601,
+ "문서 시간(초)": 96.0,
+ "문서 도구 호출 수": 7,
+ "문서 정상 종료": true,
+ "KB 생성(초)": "",
+ "정답 파일 수": 13,
+ "예측 파일 수": 9,
+ "적중 파일 수": 3,
+ "정답 적중률": 0.2308,
+ "예측 적중률": 0.3333,
+ "상위3 적중": 2,
+ "모듈 적중률": 0.3333,
+ "놓친 파일": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/GovernanceDAOs.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/queries/ElasticQueryBuilder.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/queries/ElasticQueryBuilderFactory.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/queries/OpenSearchQueryBuilder.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/queries/OpenSearchQueryBuilderFactory.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/queries/QueryBuilderFactory.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/util/EntityUtil.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/util/PerRequestContextCleaner.java",
+  "openmetadata-ui/src/main/resources/ui/src/utils/DataQuality/DataQualityPureUtils.ts",
+  "openmetadata-ui/src/main/resources/ui/src/utils/DomainFilterUtils.ts"
+ ],
+ "정답 외 예측": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchAggregationManager.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchAggregationManager.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/resources/dqtests/TestSuiteResource.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/SearchListFilter.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchSearchManager.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/resources/dqtests/TestCaseResource.java"
+ ]
+}
