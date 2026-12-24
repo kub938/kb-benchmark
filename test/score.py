@@ -27,6 +27,7 @@ SPLIT = ["핵심 적중률", "부수 적중률"]
 COMPARED = ["정답 적중률", *SPLIT, "예측 적중률", "토큰", "비용(달러)", "시간(초)", "도구 호출 수"]
 MAP_USE = ["고른 모듈의 정답", "후보의 정답", "읽은 정답", "후보 수", "설명 붙은 후보", "새 파일 설명", "고친 파일 설명", "고친 모듈 설명", "그대로 둔 모듈 설명", "고르기 토큰", "고르기 비용(달러)", "고르기 시간(초)", "관계도 준비(초)"]
 WRITE_USE = ["문서 모델", "문서 토큰", "문서 비용(달러)", "문서 시간(초)"]
+RELATED_USE = ["추가 전 정답 적중률", "추가 전 핵심 적중률", "추가한 파일 수", "추가해서 맞힌 수", "추가 확인 토큰", "추가 확인 비용(달러)", "추가 확인 시간(초)"]
 KB_USE = ["KB 사용 횟수", "KB 생성(초)"]
 
 
@@ -115,17 +116,31 @@ def write_use(folder: Path) -> dict:
             "문서 도구 호출 수": w["도구 호출 수"], "문서 정상 종료": w["정상 종료"]}
 
 
+def related_use(folder: Path, truth: list, lines: dict, files: list) -> dict:
+    """비슷한 파일 30개를 주고 더 찾은 단계의 효과. 같은 분석에서 추가하기 전과 후를 비교한다."""
+    before = load(folder / "manifest-before.json")
+    if not before:
+        return {}
+    r, old = usage(load(folder / "related-transcript.json", [])), grade(truth, before["files"][:MAX_FILES])
+    added = [f for f in files if f not in before["files"]]
+    return {"추가 전 정답 적중률": old["정답 적중률"], "추가 전 핵심 적중률": core_grade(lines, old["놓친 파일"])["핵심 적중률"],
+            "추가한 파일 수": len(added), "추가해서 맞힌 수": sum(f in truth for f in added),
+            **{f"추가 확인 {k}": r[k] for k in ("토큰", "비용(달러)", "시간(초)", "도구 호출 수")}, "추가 확인 정상 종료": r["정상 종료"]}
+
+
 def score_run(folder: Path, case: str, rnd: int, truth: dict) -> dict:
     manifest = load(folder / "manifest.json")
     files = manifest.get("files") if isinstance(manifest, dict) else None
     messages = load(folder / "transcript.json", [])
     use, extra, write = usage(messages), map_use(folder, truth[case], messages), write_use(folder)
+    lines = load(Path(__file__).with_name("truth_lines.json"))[case]
+    related = related_use(folder, truth[case], lines, [str(f) for f in files or []])
     # Claude 를 여러 번 부르므로 모두 더한 값을 이 실행의 값으로 쓴다
     for total in ("토큰", "비용(달러)", "시간(초)", "도구 호출 수"):
-        use[total] = round(use[total] + write[f"문서 {total}"] + extra.get(f"고르기 {total}", 0), 4)
-    ok = isinstance(files, list) and use["정상 종료"] and write["문서 정상 종료"]
+        use[total] = round(use[total] + write[f"문서 {total}"] + extra.get(f"고르기 {total}", 0) + related.get(f"추가 확인 {total}", 0), 4)
+    ok = isinstance(files, list) and use["정상 종료"] and write["문서 정상 종료"] and related.get("추가 확인 정상 종료", True)
     meta = load(folder / "meta.json", {})
-    return {"케이스": case, "회차": rnd, "성공": ok, **meta, **use, **write, **extra, "KB 생성(초)": meta.get("kb_seconds", ""),
+    return {"케이스": case, "회차": rnd, "성공": ok, **meta, **use, **write, **extra, **related, "KB 생성(초)": meta.get("kb_seconds", ""),
             **grade(truth[case], [str(f) for f in files or []][:MAX_FILES])}
 
 
@@ -150,7 +165,8 @@ def tables(cond_dir: Path):
          "막힌 도구": " ".join(map(str, r["막힌 도구"])),
          "놓친 파일": " ".join(r["놓친 파일"]), "정답 외 예측": " ".join(r["정답 외 예측"]),
          **{k: r.get(k, "") for k in [*WRITE_USE, *KB_USE]},
-         **({k: r.get(k, "") for k in MAP_USE} if any("후보 수" in x for x in runs) else {})} for r, c in zip(runs, core)])
+         **({k: r.get(k, "") for k in MAP_USE} if any("후보 수" in x for x in runs) else {}),
+         **({k: r.get(k, "") for k in RELATED_USE} if any("추가한 파일 수" in x for x in runs) else {})} for r, c in zip(runs, core)])
     summary = []
     for case in sorted({r["케이스"] for r in runs}):
         done = [r for r in runs if r["케이스"] == case and r["성공"]]

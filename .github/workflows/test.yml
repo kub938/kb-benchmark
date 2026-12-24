@@ -18,9 +18,9 @@ on:
         default: "1,2,3"
         required: true
       condition:
-        description: "조건 (nokb2: KB 없음, sonnet: KB 없음 + 문서 작성 분리, opus: sonnet 과 같고 분석만 Opus 5.6, kb: 정적 분석 KB, map: 관계도를 이어서 쌓음, mapfix: 관계도를 쌓지 않음, map2: mapfix 와 같고 이어진 파일을 제한 없이 따라가는 새 지시문, opus2: 새 지시문 + Opus 5.6 + 관계도 없음, opusmap: opus2 에 관계도 추가, map3: map2 와 같고 수정 계획과 영향을 확인하는 지시문)"
+        description: "조건 (nokb2: KB 없음, sonnet: KB 없음 + 문서 작성 분리, opus: sonnet 과 같고 분석만 Opus 5.6, kb: 정적 분석 KB, map: 관계도를 이어서 쌓음, mapfix: 관계도를 쌓지 않음, map2: mapfix 와 같고 이어진 파일을 제한 없이 따라가는 새 지시문, opus2: 새 지시문 + Opus 5.6 + 관계도 없음, opusmap: opus2 에 관계도 추가, map3: map2 와 같고 수정 계획과 영향을 확인하는 지시문, maprel: mapfix 에 분석 뒤 비슷한 파일 30개 확인 추가)"
         type: choice
-        options: [nokb2, sonnet, opus, kb, map, mapfix, map2, opus2, opusmap, map3]
+        options: [nokb2, sonnet, opus, kb, map, mapfix, map2, opus2, opusmap, map3, maprel]
         default: nokb2
 
 concurrency:
@@ -66,7 +66,7 @@ jobs:
               n = found[0]['number']
               before = known[known.index(c) - 1] if cond == 'map' and c != known[0] else ''
               matrix += [{'case': c, 'round': r, 'issue': str(n), 'key': f'{cond.upper()}R{r}-{n}', 'after': before,
-                          'map': {'map': f'map-test-r{r}', 'mapfix': 'map-base', 'map2': 'map-base', 'opusmap': 'map-base', 'map3': 'map-base'}.get(cond, '')} for r in rounds]
+                          'map': {'map': f'map-test-r{r}', 'mapfix': 'map-base', 'map2': 'map-base', 'opusmap': 'map-base', 'map3': 'map-base', 'maprel': 'map-base'}.get(cond, '')} for r in rounds]
           matrix.sort(key=lambda m: m['round'])  # 회차 안에서는 코드 날짜순이 유지된다
           print(json.dumps(matrix, indent=1))
           with open(os.environ['GITHUB_OUTPUT'], 'a') as f: f.write(f"matrix={json.dumps({'include': matrix})}\n")
@@ -103,6 +103,7 @@ jobs:
       note: ${{ inputs.condition }} ${{ matrix.round }}회차
       kb: ${{ inputs.condition == 'kb' }}
       map_ref: ${{ matrix.map }}
+      related: ${{ inputs.condition == 'maprel' }}
       map_save: ${{ inputs.condition == 'map' }}
       map_after: ${{ matrix.after }}
       map_name: ${{ matrix.case }}
