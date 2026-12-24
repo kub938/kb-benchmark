@@ -1,0 +1,6 @@
+# openmetadata-ui/src/main/resources/ui/src/components/common/DocumentTitle
+
+페이지 제목을 문서 title 에 설정하는 DocumentTitle 컴포넌트.
+
+## DocumentTitle.tsx
+- 이 파일을 씀 (21): ui:components/Layout/CarouselLayout/ CarouselLayout.tsx; ui:components/PageLayoutV1/ PageLayoutV1.tsx; ui:components/common/ResizablePanels/ ResizableLeftPanels.tsx, ResizablePanels.tsx; ui:pages/AccessNotAllowedPage/ AccessNotAllowedPage.tsx; ui:pages/ContextCenterPage/ContextCenterArchivePage/ ContextCenterArchivePage.tsx; ui:pages/ContextCenterPage/ContextCenterArticlesPage/ ContextCenterArticlesPage.tsx; ui:pages/ContextCenterPage/ContextCenterDashboardPage/ ContextCenterDashboardPage.tsx; ui:pages/ContextCenterPage/ContextCenterDocumentsPage/ ContextCenterDocumentsPage.tsx; ui:pages/ContextCenterPage/ContextCenterMemoriesPage/ ContextCenterMemoriesPage.tsx; ui:pages/CustomizablePage/ CustomizablePage.tsx; ui:pages/DataMarketplacePage/ DataMarketplacePage.component.tsx; ui:pages/ForgotPassword/ ForgotPassword.component.tsx; ui:pages/LogoutPage/ LogoutPage.tsx; ui:pages/PageNotFound/ PageNotFound.tsx; ui:pages/ResetPassword/ ResetPassword.component.tsx; ui:pages/SamlCallback/ index.tsx; ui:pages/SignUp/ SignUpPage.tsx, account-activation-confirmation.component.tsx; ui:pages/SwaggerPage/ index.tsx; ui:pages/TourPage/ TourPage.component.tsx

@@ -1,0 +1,11 @@
+# openmetadata-ui/src/main/resources/ui/src/components/Explore/AdvanceSearchProvider
+
+탐색 화면의 고급 검색 쿼리 빌더 상태를 제공하는 AdvanceSearchProvider 컨텍스트와 useAdvanceSearch 훅.
+
+## AdvanceSearchProvider.component.tsx
+- 이 파일을 씀 (10): ui:components/AppRouter/ withAdvanceSearch.tsx; ui:components/Explore/ AdvanceSearchModal.component.tsx, ExploreQuickFilters.tsx; ui:components/ExploreV1/ ExploreV1.component.tsx; ui:components/MyData/CustomizableComponents/CustomizeMyData/ CustomizeMyData.tsx; ui:components/MyData/Widgets/CuratedAssetsWidget/ CuratedAssetsWidget.tsx; ui:components/MyData/Widgets/CuratedAssetsWidget/AdvancedAssetsFilterField/ AdvancedAssetsFilterField.component.tsx; ui:components/MyData/Widgets/CuratedAssetsWidget/SelectAssetTypeField/ SelectAssetTypeField.component.tsx; ui:components/common/Form/JSONSchema/JsonSchemaWidgets/QueryBuilderWidget/ QueryBuilderWidget.tsx; ui:pages/ExplorePage/ ExplorePageV1.component.tsx
+- 이 파일이 씀 (13): ui:components/Explore/ AdvanceSearchModal.component.tsx, ExplorePage.interface.ts; ui:components/Explore/AdvanceSearchProvider/ AdvanceSearchProvider.interface.ts; ui:components/common/Loader/ Loader.tsx; ui:enums/ search.enum.ts; ui:hooks/useCustomLocation/ useCustomLocation.ts; ui:pages/ExplorePage/ ExplorePage.interface.ts; ui:rest/ metadataTypeAPI.ts; ui:utils/ AdvancedSearchPureUtils.ts, AdvancedSearchUtils.tsx, ExplorePureUtils.ts, SearchClassBase.ts, useRequiredParams.ts
+
+## AdvanceSearchProvider.interface.ts
+- 이 파일을 씀 (14): ui:components/AppRouter/ withAdvanceSearch.tsx; ui:components/DataAssetRules/ DataAssetRules.component.tsx; ui:components/DataContract/ContractSemanticFormTab/ ContractSemanticFormTab.tsx; ui:components/Explore/AdvanceSearchProvider/ AdvanceSearchProvider.component.tsx; ui:components/Settings/Persona/PersonaAIContext/ContextRuleEditor/ RuleQueryBuilderField.component.tsx; ui:components/WorkflowDefinitions/WorkflowBuilder/forms/ CheckConditionForm.tsx, DataAssetFiltersSection.tsx, EventTriggerFilterSection.tsx, QueryBuilderSection.tsx; ui:components/common/Form/JSONSchema/JsonSchemaWidgets/QueryBuilderWidget/ QueryBuilderWidget.tsx; ui:components/common/QueryBuilderWidgetV1/ QueryBuilderWidgetV1.tsx; ui:utils/ AdvancedSearchClassBase.ts, AdvancedSearchUtils.tsx, PersonaAIContextUtils.ts
+- 이 파일이 씀 (1): ui:enums/ search.enum.ts

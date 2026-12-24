@@ -1,0 +1,19 @@
+# openmetadata-ui-core-components/src/main/resources/ui/src/components/application/pagination
+
+페이지 이동 UI. Pagination 기반 컴포넌트와 PaginationDot, PaginationLine, 카드·버튼 그룹 형태의 PaginationPageDefault 등 여러 변형을 제공한다.
+
+## pagination-base.tsx
+- 이 파일을 씀 (4): ui-core:components/ index.ts; ui-core:components/application/pagination/ pagination-dot.tsx, pagination-line.tsx, pagination.tsx
+- 이 파일이 씀 (1): ui-core:i18n/ useCoreTranslation.ts
+
+## pagination-dot.tsx
+- 이 파일을 씀 (1): ui-core:components/ index.ts
+- 이 파일이 씀 (2): ui-core:components/application/pagination/ pagination-base.tsx; ui-core:utils/ cx.ts
+
+## pagination-line.tsx
+- 이 파일을 씀 (1): ui-core:components/ index.ts
+- 이 파일이 씀 (2): ui-core:components/application/pagination/ pagination-base.tsx; ui-core:utils/ cx.ts
+
+## pagination.tsx
+- 이 파일을 씀 (9): ui-core:components/ index.ts; ui-core:stories/ Pagination.stories.tsx, Table.stories.tsx; ui:components/DataProduct/ DataProductListPage.tsx; ui:components/Domain/SubDomainsTable/ SubDomainsTable.component.tsx; ui:components/DomainListing/ DomainListPage.tsx; ui:components/ExploreV1/ ExploreV1.component.tsx; ui:pages/ContextCenterPage/ContextCenterMemoriesPage/ ContextCenterMemoriesPage.tsx; ui:pages/GlossaryTermRelationSettings/ GlossaryTermRelationSettings.tsx
+- 이 파일이 씀 (7): ui-core:components/application/pagination/ pagination-base.tsx; ui-core:components/base/button-group/ button-group.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/select/ select.tsx; ui-core:hooks/ use-breakpoint.ts; ui-core:i18n/ useCoreTranslation.ts; ui-core:utils/ cx.ts

@@ -1,0 +1,25 @@
+# openmetadata-service/src/main/java/org/openmetadata/service/resources/glossary
+
+용어집 REST API. GlossaryResource 와 GlossaryTermResource 가 용어집과 용어의 목록·조회·생성·수정·투표를 처리하고 용어 검색과 관계 유형 사용 수를 제공한다.
+
+## GlossaryMapper.java
+- 이 파일을 씀 (3): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ GlossaryTool.java; service:resources/glossary/ GlossaryResource.java, GlossaryTermResource.java
+- 이 파일이 씀 (1): service:mapper/ EntityMapper.java
+- 쓰는 스키마 (2): schema:api/data/ createGlossary.json; schema:entity/data/ glossary.json
+
+## GlossaryResource.java
+- 이 파일을 씀 (1): service:jdbi3/ GlossaryRepository.java
+- 이 파일이 씀 (15): service:/ Entity.java; service:jdbi3/ GlossaryRepository.java, ListFilter.java; service:limits/ Limits.java; service:rdf/ GlossaryRdfImporter.java, OntologyImportResult.java; service:resources/ Collection.java, EntityResource.java; service:resources/glossary/ GlossaryMapper.java; service:security/ Authorizer.java, DefaultAuthorizer.java; service:security/policyevaluator/ OperationContext.java; service:util/ CSVExportResponse.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java, ResultList.java
+- 쓰는 스키마 (9): schema:api/ voteRequest.json; schema:api/data/ createGlossary.json, restoreEntity.json; schema:entity/data/ glossary.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:type/ changeEvent.json, csvImportResult.json, entityHistory.json, include.json
+- API (3): ui:rest/ csvAPI.ts, glossaryAPI.ts, importExportAPI.ts
+
+## GlossaryTermMapper.java
+- 이 파일을 씀 (2): openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/ GlossaryTermTool.java; service:resources/glossary/ GlossaryTermResource.java
+- 이 파일이 씀 (3): service:/ Entity.java; service:mapper/ EntityMapper.java; service:util/ EntityUtil.java
+- 쓰는 스키마 (4): schema:api/data/ createGlossaryTerm.json; schema:entity/data/ glossaryTerm.json; schema:type/ entityReference.json, termRelation.json
+
+## GlossaryTermResource.java
+- 이 파일을 씀 (1): service:jdbi3/ GlossaryTermRepository.java
+- 이 파일이 씀 (27): service:/ Entity.java, OpenMetadataApplicationConfig.java; service:exception/ CatalogExceptionMessage.java, EntityNotFoundException.java; service:jdbi3/ EntityRepository.java, GlossaryRepository.java, GlossaryTermRepository.java, ListFilter.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/glossary/ GlossaryMapper.java, GlossaryTermMapper.java; service:security/ AuthRequest.java, AuthorizationException.java, AuthorizationLogic.java, Authorizer.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java, ResourceContextInterface.java; service:seeding/ SeedDataGate.java; service:util/ AsyncService.java, EntityUtil.java, MoveGlossaryTermResponse.java, RestUtil.java, WebsocketNotificationHandler.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
+- 쓰는 스키마 (17): schema:api/ addGlossaryToAssetsRequest.json, validateGlossaryTagsRequest.json, voteRequest.json; schema:api/data/ createGlossaryTerm.json, loadGlossary.json, restoreEntity.json; schema:api/tests/ moveGlossaryTermRequest.json; schema:entity/data/ glossary.json, glossaryTerm.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:type/ bulkOperationResult.json, changeEvent.json, csvImportResult.json, entityHistory.json, entityReference.json, include.json, termRelation.json
+- API (2): ui:rest/ glossaryAPI.ts, importExportAPI.ts

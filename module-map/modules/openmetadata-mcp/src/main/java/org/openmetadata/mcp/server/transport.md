@@ -1,0 +1,15 @@
+# openmetadata-mcp/src/main/java/org/openmetadata/mcp/server/transport
+
+MCP HTTP 전송 계층. HttpServletStatelessServerTransport 가 JSON-RPC 요청을 받고, OAuthHttpStatelessServerTransportProvider 가 OAuth 경로, CORS, 인증을 처리한다.
+
+## HttpServletStatelessServerTransport.java
+- 이 파일을 씀 (1): openmetadata-mcp/src/main/java/org/openmetadata/mcp/server/transport/ OAuthHttpStatelessServerTransportProvider.java
+- 이 파일이 씀 (1): openmetadata-mcp/src/main/java/org/openmetadata/mcp/server/transport/ JsonRpcErrorBody.java
+
+## JsonRpcErrorBody.java
+- 이 파일을 씀 (2): openmetadata-mcp/src/main/java/org/openmetadata/mcp/server/transport/ HttpServletStatelessServerTransport.java, OAuthHttpStatelessServerTransportProvider.java
+
+## OAuthHttpStatelessServerTransportProvider.java
+- 이 파일을 씀 (2): openmetadata-mcp/src/main/java/org/openmetadata/mcp/ McpServer.java, OAuthWellKnownFilter.java
+- 이 파일이 씀 (22): openmetadata-mcp/src/main/java/org/openmetadata/mcp/ AuthEnrichedMcpContextExtractor.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/auth/ AuthorizationCode.java, OAuthAuthorizationServerProvider.java, OAuthClientInformation.java, OAuthClientMetadata.java, OAuthMetadata.java, OAuthToken.java, ProtectedResourceMetadata.java, RefreshToken.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/auth/exception/ TokenException.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/server/auth/handlers/ AuthorizationHandler.java, RegistrationHandler.java, RevocationHandler.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/server/auth/middleware/ ClientAuthenticator.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/server/auth/repository/ OAuthClientRepository.java, OAuthTokenRepository.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/server/auth/util/ ClientCredentialsExtractor.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/server/transport/ HttpServletStatelessServerTransport.java, JsonRpcErrorBody.java; service:security/ JwtFilter.java; service:security/auth/ SecurityConfigurationManager.java; service:socket/ SocketAddressFilter.java
+- 쓰는 스키마 (1): schema:entity/services/connections/metadata/ openMetadataConnection.json

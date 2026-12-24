@@ -1,0 +1,8 @@
+# openmetadata-ui/src/main/resources/ui/src/pages/NotificationListPage
+
+알림 목록 페이지. NotificationListPage.tsx 가 사용자의 알림을 목록으로 보여준다.
+
+## NotificationListPage.tsx
+- 이 파일을 씀 (1): ui:components/AppRouter/ SettingsRouter.tsx
+- 이 파일이 씀 (27): ui:components/PageHeader/ PageHeader.component.tsx; ui:components/PageLayoutV1/ PageLayoutV1.tsx; ui:components/common/DeleteModal/ DeleteModal.tsx; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolder.tsx; ui:components/common/NextPrevious/ NextPrevious.interface.ts; ui:components/common/Table/ Table.tsx; ui:components/common/TitleBreadcrumb/ TitleBreadcrumb.component.tsx, TitleBreadcrumb.interface.ts; ui:constants/ GlobalSettings.constants.ts, Learning.constants.ts, PageHeaders.constant.ts, constants.ts, docs.constants.ts; ui:context/LimitsProvider/ useLimitsStore.ts; ui:context/PermissionProvider/ PermissionProvider.interface.ts, PermissionProvider.tsx; ui:enums/ common.enum.ts, entity.enum.ts; ui:hoc/ LimitWrapper.tsx; ui:hooks/paging/ usePaging.ts; ui:rest/ alertsAPI.ts; ui:utils/ EntityNameUtils.ts, GlobalSettingsUtils.tsx, RouterUtils.ts, TableColumn.util.tsx, ToastUtils.ts; ui:utils/DeleteWidget/ DeleteWidgetUtils.ts
+- 쓰는 스키마 (2): schema:events/ eventSubscription.json; schema:type/ paging.json

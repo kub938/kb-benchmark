@@ -1,0 +1,315 @@
+# 영역: services-ingestion-agents
+
+서비스 연결과 수집(ingestion) 에이전트의 실행 상태, 실행 단계, 로그를 보여 주는 UI 영역.
+
+경로 앞의 service:, ui:, ui-core:, schema: 는 줄인 표시다. 고를 때 이대로 적으면 된다.
+
+## ui:components/ServiceAgents
+서비스 에이전트 화면의 타입 정의 AgentsPage.interface. Agent, AgentRun, RunStep, LogLine, AgentStatus, RunStatus 등을 둔다.
+- 파일 1개
+- 이어진 모듈: ui:components/ServiceAgents/components, ui:components/ServiceAgents/hooks, ui:components/ServiceAgents/components/shared, ui:components/ServiceAgents/utils
+
+## ui:components/ServiceAgents/components
+서비스 에이전트 화면 컴포넌트. MetadataAgentsView, AgentCard, AgentGroup, RunHistoryDrawer, RunStepRow, DeploymentSummaryCard 등을 둔다.
+- 파일 9개
+- 이어진 모듈: ui:components/ServiceAgents, ui:components/ServiceAgents/hooks, ui-core:components/base/box, ui:components/ServiceAgents/utils
+
+## ui:components/ServiceAgents/components/shared
+에이전트 화면에서 공유하는 작은 컴포넌트 Metric, ProgressBar, StatusPill.
+- 파일 3개
+- 이어진 모듈: ui:components/ServiceAgents/components, ui:components/ServiceAgents, ui-core:components/base/badges, ui-core:components/base/box
+
+## ui:components/ServiceAgents/hooks
+서비스 에이전트 훅. useMetadataAgents(SSE 실시간 갱신), useAgentRuns, useAgentLogs, useAgentActions, useAgentPermissions, useServiceProgressStream 을 둔다.
+- 파일 7개
+- 이어진 모듈: ui:utils, ui:components/ServiceAgents/components, ui:components/ServiceAgents, schema:entity/services/ingestionPipelines
+
+## ui:components/ServiceAgents/utils
+서비스 에이전트 유틸. agents.utils 의 권한과 ETA 계산, agentsDataMapper 의 mapPipelineToAgent, mapPipelineStatusToRun, parseLogLines 변환을 둔다.
+- 파일 2개
+- 이어진 모듈: ui:components/ServiceAgents/components, ui:components/ServiceAgents/hooks, ui:components/ServiceAgents, ui:utils/date-time
+
+## ui:components/ServiceInsights
+서비스 인사이트 탭 ServiceInsightsTab. 에이전트 상태, 플랫폼 인사이트, 전체 자산 위젯을 모아 보여준다.
+- 파일 2개
+- 이어진 모듈: ui:utils, ui:rest, schema:governance/workflows, ui:constants
+
+## ui:components/ServiceInsights/AgentsStatusWidget
+서비스 인사이트의 AgentsStatusWidget. 서비스에 연결된 에이전트의 실행 상태 정보(AgentsInfo)를 보여준다.
+- 파일 2개
+- 이어진 모듈: ui:utils, ui:components/ServiceInsights, ui:enums, schema:governance/workflows
+
+## ui:components/ServiceInsights/PlatformInsightsWidget
+서비스 인사이트의 PlatformInsightsWidget. ChartData 로 플랫폼 인사이트 지표를 차트로 보여준다.
+- 파일 2개
+- 이어진 모듈: ui:utils, ui:enums, ui:components/ServiceInsights, ui:constants
+
+## ui:components/ServiceInsights/TotalDataAssetsWidget
+서비스 인사이트의 TotalDataAssetsWidget. 서비스 전체 자산 수를 보여준다.
+- 파일 2개
+- 이어진 모듈: ui:utils, ui-core:components/foundations, ui:components/ServiceInsights, ui:enums
+
+## ui:components/Settings/Applications/AppDetails
+애플리케이션 상세 화면. AppDetails 컴포넌트가 앱 정보, 스케줄, 실행 이력 탭을 구성하고 ApplicationsClassBase 가 앱별 설정을 제공한다.
+- 파일 3개
+- 이어진 모듈: ui:utils, schema:entity/applications, ui:components/AppRouter, ui:components/Settings/Applications/AppLogo
+
+## ui:components/Settings/Applications/AppInstallVerifyCard
+애플리케이션 설치 확인 카드. AppInstallVerifyCard 컴포넌트가 설치 전 앱 정보를 확인하는 단계를 보여 준다.
+- 파일 2개
+- 이어진 모듈: schema:entity/applications/marketplace, ui:components/Settings/Applications/AppLogo, ui:components/common/BrandImage, ui:components/common/PopOverCard
+
+## ui:components/Settings/Applications/AppLiveIndexing
+애플리케이션의 실시간 인덱싱(Live Indexing) 상태를 보여 주는 AppLiveIndexing 컴포넌트.
+- 파일 2개
+- 이어진 모듈: ui:components/common/StatusBadge, schema:entity/applications, schema:type, ui:components/Settings/Applications/AppDetails
+
+## ui:components/Settings/Applications/AppLogo
+애플리케이션 로고를 그리는 AppLogo 컴포넌트. 앱 카드와 상세 화면에서 쓰인다.
+- 파일 1개
+- 이어진 모듈: ui:components/Settings/Applications/AppDetails, ui:components/Settings/Applications/AppInstallVerifyCard, ui:components/Settings/Applications/ApplicationCard, ui:components/Settings/Applications/MarketPlaceAppDetails
+
+## ui:components/Settings/Applications/AppLogsViewer
+앱 실행 로그 뷰어. AppLogsViewer 가 작업 통계와 엔티티별 재색인 통계를 보여 주고 ReindexFailures 가 재색인 실패 목록을 표시한다.
+- 파일 4개
+- 이어진 모듈: ui:utils, schema:entity/applications, ui:utils/date-time, ui:components/Settings/Applications/AppRunsHistory
+
+## ui:components/Settings/Applications/AppRunsHistory
+애플리케이션 실행 이력 표. AppRunsHistory 컴포넌트가 AppRunRecordWithId 목록을 조회해 상태와 실행 시간을 보여 준다.
+- 파일 2개
+- 이어진 모듈: schema:entity/applications, ui:utils, ui:components/Settings/Applications/AppDetails, ui:components/Settings/Applications/AppSchedule
+
+## ui:components/Settings/Applications/AppSchedule
+애플리케이션 실행 스케줄 설정 화면. AppSchedule 컴포넌트가 AppScheduleProps 로 크론 주기를 선택하고 저장한다.
+- 파일 2개
+- 이어진 모듈: schema:entity/applications, ui:components/Settings/Applications/AppDetails, ui:components/Settings/Applications/AppRunsHistory, ui:components/Settings/Services/AddIngestion/Steps
+
+## ui:components/Settings/Applications/ApplicationCard
+애플리케이션 목록에서 앱 하나를 카드로 보여 주는 ApplicationCard 컴포넌트. ApplicationCardProps 로 앱 정보를 받는다.
+- 파일 2개
+- 이어진 모듈: ui:components/Settings/Applications/AppLogo, ui:components/common/RichTextEditor, ui:pages/Application, ui:pages/MarketPlacePage
+
+## ui:components/Settings/Applications/ApplicationConfiguration
+애플리케이션 설정 폼. ApplicationConfiguration 컴포넌트가 앱의 설정 스키마로 폼을 그리고 값을 저장한다.
+- 파일 1개
+- 이어진 모듈: ui:components/Settings/Applications/AppDetails, schema:entity/applications, schema:entity/applications/marketplace, ui:components/common/FormBuilder
+
+## ui:components/Settings/Applications/ApplicationsProvider
+설치된 애플리케이션 목록을 공유하는 컨텍스트. ApplicationsProvider 가 값을 제공하고 useApplicationsProvider 훅으로 읽는다.
+- 파일 2개
+- 이어진 모듈: ui:components/AppRouter, schema:entity, ui:components/Settings/Applications/AppDetails, ui:components/Settings/Applications/plugins
+
+## ui:components/Settings/Applications/MarketPlaceAppDetails
+마켓플레이스 앱 상세 화면. MarketPlaceAppDetails 컴포넌트가 앱 설명과 설치 버튼을 보여 주고 ApplicationTabs 로 탭을 구분한다.
+- 파일 2개
+- 이어진 모듈: ui:utils, ui:components/Settings/Applications/AppDetails, ui:rest, schema:entity/applications/marketplace
+
+## ui:components/Settings/Applications/McpApplicationConfiguration
+MCP 애플리케이션 설정 폼. McpApplicationConfiguration 컴포넌트가 Base URL 과 허용 origin 목록을 편집한다.
+- 파일 1개
+- 이어진 모듈: ui:components/Settings/Applications/AppDetails, ui:enums, ui:utils, schema:configuration
+
+## ui:components/Settings/Applications/plugins
+애플리케이션 플러그인 인터페이스. AppPlugin 과 PluginRouteProps 가 플러그인 경로와 사이드바 항목이 붙을 위치(RoutePosition)를 정의한다.
+- 파일 1개
+- 이어진 모듈: ui:components/AppRouter, ui:components/Settings/Applications/ApplicationsProvider, schema:entity/applications, schema:entity/applications/marketplace
+
+## ui:components/Settings/Services
+서비스 목록 화면. Services 컴포넌트가 데이터베이스, 메시징 등 서비스 유형별 서비스를 조회해 표나 카드로 보여 준다.
+- 파일 1개
+- 이어진 모듈: ui:utils, ui:constants, ui:components/common/RichTextEditor, ui:enums
+
+## ui:components/Settings/Services/AddIngestion
+인제스천 파이프라인 추가와 편집 화면. AddIngestion 컴포넌트가 단계별로 워크플로 설정을 받고 AddIngestionHandle 로 외부에서 제어된다.
+- 파일 2개
+- 이어진 모듈: ui:utils, ui:enums, schema:api/services/ingestionPipelines, schema:entity/services/ingestionPipelines
+
+## ui:components/Settings/Services/AddIngestion/IngestionNameCard
+인제스천 파이프라인 이름 입력 카드. IngestionNameCard 컴포넌트.
+- 파일 1개
+- 이어진 모듈: ui-core:components/base/input, ui:components/Settings/Services/AddIngestion
+
+## ui:components/Settings/Services/AddIngestion/IngestionObjectFieldTemplate
+인제스천 워크플로 폼의 객체 필드 레이아웃. IngestionObjectFieldTemplate 이 RJSF 객체 속성을 접이식 영역으로 그린다.
+- 파일 1개
+- 이어진 모듈: ui:constants, ui-core:components/base/buttons, ui-core:components/base/card, ui-core:components/base/divider
+
+## ui:components/Settings/Services/AddIngestion/Steps
+인제스천 스케줄 주기 선택 단계. ScheduleInterval, ScheduleIntervalV1, ScheduleIntervalStep 과 ScheduleSelectionCards 가 크론 주기를 고르게 한다.
+- 파일 5개
+- 이어진 모듈: ui:utils, ui:enums, ui:components/DataQuality/AddDataQualityTest/components, ui:constants
+
+## ui:components/Settings/Services/AddService/ServiceFlowStepper
+서비스 추가 단계 진행 표시. ServiceFlowStepper 컴포넌트가 서비스 생성 흐름의 현재 단계를 보여 준다.
+- 파일 1개
+- 이어진 모듈: ui:components/Settings/Services/AddIngestion, ui:pages/AddServicePage, ui:pages/EditConnectionFormPage, ui:pages/EmbeddedAddServicePage
+
+## ui:components/Settings/Services/AddService/ServiceNameCard
+서비스 이름 입력 카드. ServiceNameCard 컴포넌트가 서비스 추가 단계에서 이름을 받는다.
+- 파일 1개
+- 이어진 모듈: ui-core:components/base/buttons, ui-core:components/base/input, ui:components/common/RichTextEditor, ui:pages/AddServicePage
+
+## ui:components/Settings/Services/AddService/Steps
+서비스 추가의 서비스 유형 선택 단계. SelectServiceType 컴포넌트가 SelectServiceTypeProps 로 유형 목록에서 하나를 고르게 한다.
+- 파일 2개
+- 이어진 모듈: schema:entity/services, ui:constants, ui:enums, ui:utils
+
+## ui:components/Settings/Services/Ingestion
+서비스의 인제스천 탭. Ingestion 컴포넌트가 파이프라인 목록을 보여 주고 AddIngestionButton 이 파이프라인 유형별 추가 버튼을 제공한다.
+- 파일 4개
+- 이어진 모듈: ui:utils, schema:entity/services/ingestionPipelines, ui:components/ServiceAgents/components, ui:enums
+
+## ui:components/Settings/Services/Ingestion/IngestionListTable
+인제스천 파이프라인 표. IngestionListTable 컴포넌트가 ModifiedIngestionPipeline 목록의 상태, 스케줄, 동작 열을 그린다.
+- 파일 2개
+- 이어진 모듈: ui:utils, ui:enums, schema:entity/services/ingestionPipelines, ui:context/AirflowStatusProvider
+
+## ui:components/Settings/Services/Ingestion/IngestionListTable/IngestionStatusCount
+인제스천 파이프라인의 실행 상태별 개수를 보여 주는 IngestionStatusCount 컴포넌트.
+- 파일 2개
+- 이어진 모듈: schema:entity/services/ingestionPipelines, ui:components/DataQuality/TestSuite/TestSuitePipelineTab, ui:components/Settings/Services/Ingestion/IngestionListTable, ui:utils
+
+## ui:components/Settings/Services/Ingestion/IngestionListTable/PipelineActions
+인제스천 파이프라인 행의 동작 버튼. PipelineActions 와 PipelineActionsDropdown 이 실행, 편집, 삭제, 배포, 중지 동작을 제공한다.
+- 파일 4개
+- 이어진 모듈: ui:utils, schema:entity/services/ingestionPipelines, schema:entity/policies/accessControl, ui:components/Settings/Services/Ingestion
+
+## ui:components/Settings/Services/Ingestion/IngestionPipelineList
+인제스천 파이프라인 목록 화면. IngestionPipelineList 컴포넌트가 이름 정렬, 검색, 페이지네이션으로 파이프라인을 조회한다.
+- 파일 1개
+- 이어진 모듈: ui:enums, ui:utils, ui:constants, schema:entity/services/ingestionPipelines
+
+## ui:components/Settings/Services/Ingestion/IngestionRecentRun
+인제스천 파이프라인의 최근 실행 결과를 보여 주는 IngestionRecentRuns 컴포넌트. 실행 상태 배지와 상세 정보를 표시한다.
+- 파일 2개
+- 이어진 모듈: schema:entity/applications, schema:entity/services/ingestionPipelines, ui:components/DataQuality/TestSuite/TestSuitePipelineTab, ui:components/Modals/IngestionRunDetailsModal
+
+## ui:components/Settings/Services/Ingestion/IngestionStepper
+인제스천 추가 흐름의 단계 표시기. IngestionStepper 컴포넌트가 현재 단계를 보여 준다.
+- 파일 1개
+- 이어진 모듈: ui:components/common/EntityImport, ui:pages/AppInstall
+
+## ui:components/Settings/Services/Ingestion/IngestionWorkflowForm
+인제스천 워크플로 설정 폼. IngestionWorkflowForm 이 파이프라인 스키마로 폼을 그리고 ProfileSampleConfigField 가 프로파일 샘플링 설정을 입력받는다.
+- 파일 2개
+- 이어진 모듈: ui:components/common/FormBuilderV1/widgets, ui:components/common/FormBuilderV1/templates, ui:utils, ui:components/common/Form/JSONSchema/JSONSchemaTemplate
+
+## ui:components/Settings/Services/Ingestion/MetadataAgentsWidget
+서비스의 메타데이터 에이전트 목록 위젯. MetadataAgentsWidget 컴포넌트가 에이전트 파이프라인을 요약해 보여 준다.
+- 파일 2개
+- 이어진 모듈: ui:utils, schema:entity/services/ingestionPipelines, schema:type, ui:components/AppRouter
+
+## ui:components/Settings/Services/ServiceConfig
+서비스 연결 설정과 필터 설정 폼. ConnectionConfigForm 이 연결 정보를 받고 FiltersConfigForm 이 FilterCondition 으로 필터 패턴 정규식을 만든다.
+- 파일 12개
+- 이어진 모듈: ui:utils, ui:interface, ui:components/common/Form/JSONSchema/JSONSchemaTemplate, ui:enums
+
+## ui:components/Settings/Services/ServiceConnectionDetails
+서비스 연결 상세 화면. ServiceConnectionDetails 컴포넌트가 서비스의 연결 설정 값을 읽기 전용으로 보여 준다.
+- 파일 1개
+- 이어진 모듈: schema:entity/services, ui:utils, ui:enums, ui:interface
+
+## ui:components/common/AirflowMessageBanner
+Airflow 에서 온 메시지를 배너로 보여주는 AirflowMessageBanner 컴포넌트.
+- 파일 1개
+- 이어진 모듈: ui:components/Settings/Services/ServiceConfig, ui:components/Settings/Services/Ingestion, ui:components/Settings/Services/Ingestion/IngestionPipelineList, ui:components/common/ErrorWithPlaceholder
+
+## ui:components/common/FormBuilderV1
+새 디자인의 스키마 기반 폼 FormBuilderV1. FormBuilderV1Props 를 받고 getFormDisplayLabel 이 폼 라벨을 만든다.
+- 파일 3개
+- 이어진 모듈: ui:components/common/FormBuilderV1/fields, ui:components/common/FormBuilderV1/widgets, ui:components/common/FormBuilderV1/templates, ui:components/Settings/Services/ServiceConfig
+
+## ui:components/common/FormBuilderV1/fields
+FormBuilderV1 의 RJSF 필드 구현. CoreArrayField, CoreBooleanField, CoreOneOfField, LayoutGridField 를 둔다.
+- 파일 4개
+- 이어진 모듈: ui:components/common/FormBuilderV1, ui-core:components/base/input, ui-core:, ui-core:components/base/box
+
+## ui:components/common/FormBuilderV1/templates
+FormBuilderV1 의 RJSF 템플릿 구현. CoreArrayFieldTemplate, CoreObjectFieldTemplate, CoreFieldTemplate, CoreFieldErrorTemplate 등이다.
+- 파일 6개
+- 이어진 모듈: ui:components/common/FormBuilderV1, ui:components/Settings/Services/Ingestion/IngestionWorkflowForm, ui-core:components/base/buttons, ui-core:components/foundations
+
+## ui:components/common/FormBuilderV1/widgets
+FormBuilderV1 의 입력, 비밀번호, 체크박스, 라디오, 선택, 텍스트 영역 위젯. getWidgetHint 와 getWidgetLabel 이 힌트와 라벨을 만든다.
+- 파일 7개
+- 이어진 모듈: ui:components/common/FormBuilderV1, ui:components/Settings/Services/Ingestion/IngestionWorkflowForm, ui-core:components/base/input, ui-core:
+
+## ui:components/common/LogViewerModal
+인제스천 실행 로그를 모달로 보여 주는 LogViewerModal. useLogStream 이 로그를 스트리밍하고 useLogAutoFollow 가 스크롤 자동 따라가기를 처리하며 LogsViewerModalContainer 가 로그를 가져온다.
+- 파일 8개
+- 이어진 모듈: ui:utils, ui:hooks, ui-core:components/base/tooltip, schema:entity/services/ingestionPipelines
+
+## ui:components/common/ServiceDocPanel
+서비스 연결 폼의 현재 필드에 해당하는 문서를 보여 주는 ServiceDocPanel. 활성 필드의 문서 위치로 패널 스크롤을 옮긴다.
+- 파일 1개
+- 이어진 모듈: ui:utils, ui:constants, ui:utils/i18next, schema:entity/services/ingestionPipelines
+
+## ui:components/common/TestConnection
+서비스 연결 테스트를 실행하고 단계별 결과와 상태를 보여주는 TestConnection 컴포넌트. TestConnectionProps 와 TestStatus 를 정의한다.
+- 파일 2개
+- 이어진 모듈: ui:utils, schema:entity/automations, ui:components/Settings/Services/ServiceConfig, ui:constants
+
+## ui:components/common/TestConnection/ConnectionStepCard
+연결 테스트의 각 단계 이름과 성공·실패 상태를 카드로 보여주는 ConnectionStepCard 컴포넌트.
+- 파일 1개
+- 이어진 모듈: schema:entity/automations, schema:entity/services/connections, ui:components/Modals/IngestionRunDetailsModal, ui:hooks
+
+## ui:components/common/TestConnection/TestConnectionModal
+연결 테스트 진행 상황을 모달로 보여주는 TestConnectionModal 컴포넌트. ConnectionStepState 와 TranslateFn 타입을 쓴다.
+- 파일 2개
+- 이어진 모듈: ui:utils, schema:entity/automations, schema:entity/services/connections, ui-core:components/application/modals
+
+## ui:context/AirflowStatusProvider
+Airflow 연결 상태를 조회해 하위 화면에 전달하는 AirflowStatusProvider 와 useAirflowStatus 훅.
+- 파일 2개
+- 이어진 모듈: schema:entity/services/ingestionPipelines, ui:components/Settings/Services/Ingestion/IngestionListTable, ui:components/Settings/Services/ServiceConfig, ui:components/AppRouter
+
+## ui:pages/AddIngestionPage
+서비스에 수집(Ingestion) 파이프라인을 추가하는 AddIngestionPage 화면.
+- 파일 1개
+- 이어진 모듈: ui:utils, ui:enums, ui:components/Settings/Services/AddIngestion, ui:components/common/TitleBreadcrumb
+
+## ui:pages/AddServicePage
+새 데이터 서비스를 만드는 AddServicePage. 서비스 종류 선택, 이름 검증(useServiceNameValidation), 연결 설정 단계를 진행한다.
+- 파일 3개
+- 이어진 모듈: ui:utils, ui:components/Settings/Services/ServiceConfig, ui:rest, ui:constants
+
+## ui:pages/AppInstall
+마켓플레이스 애플리케이션을 설치하고 설정하는 AppInstall 화면.
+- 파일 1개
+- 이어진 모듈: ui:utils, ui:constants, ui:components/Settings/Services/AddIngestion/Steps, ui:rest
+
+## ui:pages/Application
+설치된 애플리케이션의 상세, 설정, 실행 이력을 보여주는 ApplicationPage.
+- 파일 1개
+- 이어진 모듈: ui:utils, ui:constants, schema:type, ui:components/common/NextPrevious
+
+## ui:pages/EditConnectionFormPage
+서비스 연결 설정 수정 페이지. EditConnectionFormPage.component.tsx 가 기존 서비스의 연결 정보를 폼으로 편집하고 저장한다.
+- 파일 1개
+- 이어진 모듈: ui:utils, ui:components/Settings/Services/ServiceConfig, ui:enums, ui:hooks
+
+## ui:pages/EditIngestionPage
+수집(Ingestion) 파이프라인 수정 페이지. EditIngestionPage.component.tsx 가 기존 수집 파이프라인 설정을 불러와 편집한다.
+- 파일 1개
+- 이어진 모듈: ui:utils, ui:enums, ui:components/Settings/Services/AddIngestion, ui:components/common/TitleBreadcrumb
+
+## ui:pages/EmbeddedAddServicePage
+임베디드 환경의 서비스 추가 페이지. EmbeddedAddServicePage.component.tsx 가 새 서비스를 등록하는 폼을 보여준다.
+- 파일 1개
+- 이어진 모듈: ui:utils, ui:components/Settings/Services/ServiceConfig, ui:constants, ui:hooks
+
+## ui:pages/MarketPlacePage
+마켓플레이스 페이지. MarketPlacePage.tsx 가 마켓플레이스 항목 목록 화면을 구성한다.
+- 파일 1개
+- 이어진 모듈: ui:utils, ui:constants, ui:components/common/NextPrevious, schema:entity/applications/marketplace
+
+## ui:pages/ServiceDetailsPage
+서비스(Service) 상세 화면 ServiceDetailsPage 와 메인 탭 ServiceMainTabContent. 서비스 아래 데이터베이스 같은 자산 목록, 수집 파이프라인, 태그 갱신을 다룬다.
+- 파일 3개
+- 이어진 모듈: ui:utils, ui:rest, schema:entity/data, schema:entity/services
+
+## ui:pages/ServicesPage
+서비스 종류별 서비스 목록을 보여 주는 ServicesPage. 서비스를 나열하고 새 서비스 추가와 삭제 동작을 연결한다.
+- 파일 1개
+- 이어진 모듈: ui:utils, ui:constants, ui:components/common/TitleBreadcrumb, ui:enums

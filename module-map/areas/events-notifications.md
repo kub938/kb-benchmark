@@ -1,0 +1,80 @@
+# 영역: events-notifications
+
+Change events, event subscriptions, alerts, notification templates and channels, email.
+
+경로 앞의 service:, ui:, ui-core:, schema: 는 줄인 표시다. 고를 때 이대로 적으면 된다.
+
+## service:events
+엔티티 변경 요청을 ChangeEvent 로 만들고 감사 로그를 남기는 이벤트 필터. EventFilter, ChangeEventHandler, AuditEventHandler, 감사 제외와 포함 필터가 있다.
+- 파일 8개
+- 이어진 모듈: service:, service:util, schema:type, common/src/main/java/org/openmetadata/common/utils
+
+## service:events/errors
+이벤트 발행 실패를 나타내는 EventPublisherException 과, 재시도할 수 있는 일시적 오류를 뜻하는 RetriableException.
+- 파일 2개
+- 이어진 모듈: service:apps/bundles/changeEvent, service:apps/bundles/changeEvent/email, service:apps/bundles/changeEvent/feed, service:apps/bundles/changeEvent/gchat
+
+## service:events/lifecycle
+엔티티 생성, 수정, 삭제 이벤트를 핸들러에 전달한다. EntityLifecycleEventDispatcher 가 분배하고 OrderedLaneExecutor 가 엔티티별 순서를 지키며 비동기로 실행한다.
+- 파일 5개
+- 이어진 모듈: service:jdbi3, schema:type, service:events/lifecycle/handlers, service:search/vector
+
+## service:events/lifecycle/handlers
+엔티티 생명주기 핸들러. SearchIndexHandler 가 검색 문서를 갱신하고 DomainSyncHandler 가 도메인을 동기화하며 IncidentTcrsSyncHandler 가 인시던트 상태를 옮긴다.
+- 파일 3개
+- 이어진 모듈: schema:type, service:jdbi3, service:, service:events/lifecycle
+
+## service:events/scheduled
+주기 실행 작업. EventSubscriptionScheduler 가 알림 구독 발행을 예약하고 DatabseAndSearchServiceStatusJob 이 DB 와 검색 서비스 상태를 점검한다.
+- 파일 4개
+- 이어진 모듈: service:, service:jdbi3, schema:events, schema:events/api
+
+## service:events/scheduled/template
+Data Insight 이메일 보고서 템플릿 모델. 전체 자산 수 변화를 담는 DataInsightTotalAssetTemplate 과 설명, 소유자 KPI 를 담는 DataInsightDescriptionAndOwnerTemplate.
+- 파일 2개
+- 이어진 모듈: service:apps/bundles/insights, service:util/email
+
+## service:events/subscription
+알림 구독 조건 평가. AlertUtil 이 조건식을 검증하고 이벤트 통과 여부를 판단하며 AlertsRuleEvaluator 가 소유자, FQN, 이벤트 유형 등의 규칙 함수를 제공한다.
+- 파일 3개
+- 이어진 모듈: schema:events, schema:type, service:notifications/recipients/downstream/impl, service:notifications/recipients/strategy/impl
+
+## service:jdbi3
+엔티티별 Repository 와 CollectionDAO 로 DB 에 저장하고 조회한다. EntityRepository 를 상속해 테이블, 용어집, 태그, 사용자, 테스트, 워크플로 등 모든 엔티티를 다룬다.
+- 이 영역의 파일 4개 (폴더 전체 142개): ChangeEventRepository.java, ChangeSummarizer.java, EventSubscriptionRepository.java, NotificationTemplateRepository.java
+- 이어진 모듈: schema:type, service:util, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, schema:api/events
+
+## service:resources/events
+이벤트와 알림 템플릿 REST API. EventResource 가 변경 이벤트를 조회하고 NotificationTemplateResource 가 템플릿의 목록·생성·수정과 미리보기 권한을 처리한다.
+- 파일 3개
+- 이어진 모듈: schema:api/events, schema:type, service:jdbi3, service:security
+
+## service:resources/events/subscription
+이벤트 구독(알림) REST API. EventSubscriptionResource 가 구독의 목록·생성·수정·버전 이력을 처리하고 EventSubscriptionMapper 가 소비자 클래스를 검증한다.
+- 파일 2개
+- 이어진 모듈: schema:events, schema:events/api, service:apps/bundles/changeEvent, service:jdbi3
+
+## service:util
+서버 공통 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, AsyncService, JsonPatchUtils, DescriptionSanitizer, 고아 데이터 정리, CSV 가져오기·내보내기 메시지 모델을 담는다.
+- 이 영역의 파일 1개 (폴더 전체 85개): WebsocketNotificationHandler.java
+- 이어진 모듈: service:jdbi3, schema:type, schema:entity/teams, service:
+
+## service:util/branding
+알림 메시지의 브랜딩 값을 제공하는 모듈. MessageBrandingResolver 가 ServiceLoader 로 MessageBrandingProvider 를 찾고 DefaultMessageBrandingProvider 가 제품 이름과 로고 URL 을 돌려준다.
+- 파일 3개
+- 이어진 모듈: service:apps/bundles/changeEvent/generic, service:formatter/decorators
+
+## service:util/email
+이메일 발송 유틸리티. EmailUtil이 계정 상태, 인증, 비밀번호 재설정, 작업 할당, 변경 이벤트 메일을 보내고 DefaultTemplateProvider가 템플릿을 제공한다.
+- 파일 4개
+- 이어진 모듈: service:jdbi3, schema:email, service:formatter/decorators, service:security/auth
+
+## service:util/resourcepath
+SPI 방식 리소스 경로 해석. ResourcePathResolver의 getResourcePath가 ResourcePathProvider 구현체 중 우선순위가 높은 것으로 리소스 경로를 정한다.
+- 파일 2개
+- 이어진 모듈: service:util/resourcepath/providers, service:jdbi3, service:notifications/channels/email, service:seeding
+
+## service:util/resourcepath/providers
+이메일 봉투와 알림 템플릿의 기본 리소스 경로 제공자. DefaultEmailEnvelopeResourcePathProvider, DefaultNotificationTemplateResourcePathProvider가 getResourcePath를 구현한다.
+- 파일 4개
+- 이어진 모듈: service:util/resourcepath, service:jdbi3, service:notifications/channels/email, service:seeding

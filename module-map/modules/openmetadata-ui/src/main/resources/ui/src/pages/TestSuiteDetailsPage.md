@@ -1,0 +1,23 @@
+# openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage
+
+테스트 스위트 상세 화면 TestSuiteDetailsPage.component 와 동기화 판별 유틸. isUnfilteredTestCaseRequest, isTestCaseListSynchronized 로 테스트 케이스 목록 갱신 상태를 판단한다.
+
+## TestSuiteDetailsPage.component.tsx
+- 이 파일을 씀 (1): ui:components/AppRouter/ AuthenticatedAppRouter.tsx
+- 이 파일이 씀 (27): ui-core:components/application/modals/ modal.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button.tsx; ui-core:components/base/tooltip/ tooltip.tsx; ui-core:components/foundations/ typography.tsx; ui:components/DataQuality/AddTestCaseList/ AddTestCaseList.component.tsx; ui:components/DataQuality/TestSuite/TestSuitePipelineTab/ TestSuitePipelineTab.component.tsx; ui:components/Database/Profiler/DataQualityTab/ DataQualityTab.tsx; ui:components/Learning/LearningIcon/ LearningIcon.component.tsx; ui:components/PageLayoutV1/ PageLayoutV1.tsx; ui:components/common/DomainLabel/ DomainLabel.component.tsx; ui:components/common/EntityDescription/ Description.tsx; ui:components/common/EntityPageInfos/ManageButton/ ManageButton.tsx; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolder.tsx; ui:components/common/HeaderBreadcrumb/ HeaderBreadcrumb.component.tsx; ui:components/common/Loader/ Loader.tsx; ui:components/common/OwnerLabel/ OwnerLabel.component.tsx; ui:components/common/TabsLabel/ TabsLabel.component.tsx; ui:constants/ Learning.constants.ts; ui:enums/ common.enum.ts, entity.enum.ts; ui:hooks/ useClipBoard.ts; ui:pages/DataQuality/ DataQualityPage.interface.ts; ui:pages/TestSuiteDetailsPage/hooks/ useTestSuiteDetailsPage.tsx; ui:utils/ DataAssetsHeader.utils.tsx, EntityNameUtils.ts, ObservabilityRouterClassBase.ts
+
+## TestSuiteDetailsPage.constants.ts
+- 이 파일을 씀 (2): ui:pages/TestSuiteDetailsPage/ TestSuiteDetailsPage.utils.ts; ui:pages/TestSuiteDetailsPage/hooks/ useTestSuiteDetailsPage.tsx
+- 이 파일이 씀 (1): ui:rest/ testAPI.ts
+
+## TestSuiteDetailsPage.interface.ts
+- 이 파일을 씀 (2): ui:pages/TestSuiteDetailsPage/ useTestSuiteDetailsPage.tsx; ui:pages/TestSuiteDetailsPage/hooks/ useTestSuiteDetailsPage.tsx
+- 이 파일이 씀 (7): ui:components/Modals/EntityNameModal/ EntityNameModal.interface.ts; ui:components/common/NextPrevious/ NextPrevious.interface.ts; ui:components/common/TitleBreadcrumb/ TitleBreadcrumb.interface.ts; ui:context/PermissionProvider/ PermissionProvider.interface.ts; ui:rest/ changeSummaryAPI.ts, testAPI.ts; ui:utils/ TestCaseUtils.tsx
+- 쓰는 스키마 (2): schema:tests/ testCase.json, testSuite.json
+
+## TestSuiteDetailsPage.utils.ts
+- 이 파일을 씀 (1): ui:pages/TestSuiteDetailsPage/hooks/ useTestSuiteDetailsPage.tsx
+- 이 파일이 씀 (2): ui:pages/TestSuiteDetailsPage/ TestSuiteDetailsPage.constants.ts; ui:rest/ testAPI.ts
+
+## useTestSuiteDetailsPage.tsx
+- 이 파일이 씀 (2): ui:pages/TestSuiteDetailsPage/ TestSuiteDetailsPage.interface.ts; ui:pages/TestSuiteDetailsPage/hooks/ useTestSuiteDetailsPage.tsx
