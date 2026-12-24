@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#8 테이블 entityLink에 컬럼을 점(.)으로 붙이면 원인을 알기 어려운 404가 반환됨</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }
+  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; }
+  .ln { color: var(--muted); user-select: none; display: inline-block; width: 3ch; text-align: right; margin-right: 12px; }
+  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }
+  .diagram { overflow-x: auto; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .diagram svg text { fill: var(--text); font: 13px -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }
+  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .diagram .edge-label { fill: var(--muted); font-size: 11px; }
+  .legend { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+  .legend .swatch { width: 14px; height: 14px; border-radius: 3px; background: var(--hot-soft); border: 1.5px solid var(--hot); }
+  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }
+  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  ol.flow li.hot { border-left-color: var(--hot); }
+  ol.flow li.hot::before { background: var(--hot); color: #fff; }
+  ul.files { padding-left: 18px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">
+    <span><a href="https://github.com/kub938/kb-benchmark/issues/8">이슈 #8</a></span>
+    <span>작성 기준 커밋 <code>cc2dd3f9</code></span>
+    <span>2026-12-24</span>
+  </div>
+  <h1>테이블 entityLink에 컬럼을 점(.)으로 붙이면 원인을 알기 어려운 404가 반환됨</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card">
+    <dl>
+      <dt>문제</dt><dd>컬럼을 <code>::columns::</code> 없이 테이블 FQN 뒤에 점으로 붙인 <code>entityLink</code>(<code>&lt;#E::table::DWH.SCHEMA.VIEW.FACT_Sales.Document_No&gt;</code>)를 주면, 테이블과 컬럼이 있는데도 <code>table instance for …Document_No not found</code> 404가 나온다. 기대 동작은 400 검증 오류와 올바른 형식 안내다. 컬럼 이름에 점이 있으면 설명·태그 요청 화면이 현재 값을 못 보여주는 문제도 함께 보고됐다.</dd>
+      <dt>문제 원인</dt><dd>
+        <ol>
+          <li><strong>서버</strong>: FQN 부분을 검증 없이 엔티티 이름으로 조회한다.
+            <ul>
+              <li><code>parse</code>는 <code>::</code>로만 나눠 컬럼까지 <code>entityFQN</code>으로 본다. <a href="https://github.com/kub938/kb-benchmark/blob/cc2dd3f9e8d69952fe1c4746ccef2e358fed6730/openmetadata-service/src/main/java/org/openmetadata/service/resources/feeds/MessageParser.java#L165-L202">MessageParser.java:165-202</a></li>
+              <li><code>validateEntityLink</code>가 이 FQN 전체로 테이블을 찾는다. <a href="https://github.com/kub938/kb-benchmark/blob/cc2dd3f9e8d69952fe1c4746ccef2e358fed6730/openmetadata-service/src/main/java/org/openmetadata/service/util/EntityUtil.java#L432-L436">EntityUtil.java:432-436</a></li>
+              <li>조회에 실패하면 "not found" 예외가 난다. <a href="https://github.com/kub938/kb-benchmark/blob/cc2dd3f9e8d69952fe1c4746ccef2e358fed6730/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java#L2703-L2708">EntityRepository.java:2703-2708</a></li>
+              <li>이 예외는 404로 매핑된다. <span class="badge guess">추정</span></li>
+            </ul>
+          </li>
+          <li><strong>화면</strong> (서버 원인과 독립): 작업 페이지가 컬럼 경로를 점으로 단순 분할한다.
+            <ul>
+              <li>따옴표와 이스케이프를 고려하지 않고 나눈다. <a href="https://github.com/kub938/kb-benchmark/blob/cc2dd3f9e8d69952fe1c4746ccef2e358fed6730/openmetadata-ui/src/main/resources/ui/src/pages/TasksPage/UpdateDescriptionPage/UpdateDescriptionPage.tsx#L112-L122">UpdateDescriptionPage.tsx:112-122</a></li>
+              <li>점이 든 컬럼 이름이 쪼개져 일치하는 컬럼을 못 찾는다. <a href="https://github.com/kub938/kb-benchmark/blob/cc2dd3f9e8d69952fe1c4746ccef2e358fed6730/openmetadata-ui/src/main/resources/ui/src/utils/TaskFieldUtils.ts#L118">TaskFieldUtils.ts:118</a></li>
+            </ul>
+          </li>
+        </ol>
+      </dd>
+      <dt>결과</dt><dd>사용자는 존재하는 테이블을 못 찾는다고 오해하고, 올바른 형식도 안내받지 못한다. API에 따라 404 또는 빈 목록으로 응답이 다르다. 점이 든 컬럼의 요청 화면에서는 현재 설명·태그가 비어 보이거나 엔티티 설명으로 잘못 보인다. <span class="badge guess">추정</span></dd>
+    </dl>
+  </div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 890 580" width="890" role="img" aria-label="모듈 관계도">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+
+      <g class="node"><rect x="10" y="20" width="180" height="50" rx="8"/><text x="100" y="50" text-anchor="middle">UI activityAPI</text></g>
+      <g class="node"><rect x="240" y="20" width="180" height="50" rx="8"/><text x="330" y="50" text-anchor="middle">ActivityResource</text></g>
+      <g class="node"><rect x="470" y="20" width="180" height="50" rx="8"/><text x="560" y="50" text-anchor="middle">ActivityStreamRepository</text></g>
+      <g class="node"><rect x="10" y="130" width="180" height="50" rx="8"/><text x="100" y="160" text-anchor="middle">ConversationResource</text></g>
+      <g class="node"><rect x="240" y="130" width="180" height="50" rx="8"/><text x="330" y="160" text-anchor="middle">ConversationRepository</text></g>
+      <g class="node"><rect x="470" y="130" width="180" height="50" rx="8"/><text x="560" y="160" text-anchor="middle">ConversationFilter</text></g>
+      <g class="node hot"><rect x="700" y="130" width="180" height="50" rx="8"/><text x="790" y="160" text-anchor="middle">MessageParser</text></g>
+      <g class="node hot"><rect x="470" y="240" width="180" height="50" rx="8"/><text x="560" y="270" text-anchor="middle">EntityUtil</text></g>
+      <g class="node hot"><rect x="700" y="240" width="180" height="50" rx="8"/><text x="790" y="270" text-anchor="middle">EntityRepository</text></g>
+
+      <path class="edge" d="M190,45 L240,45" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="215" y="38" text-anchor="middle">about</text>
+      <path class="edge" d="M420,45 L470,45" marker-end="url(#arrow)"/>
+      <path class="edge" d="M650,45 L790,45 L790,130" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="720" y="38" text-anchor="middle">parse</text>
+      <path class="edge" d="M190,155 L240,155" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="215" y="148" text-anchor="middle">list</text>
+      <path class="edge" d="M420,155 L470,155" marker-end="url(#arrow)"/>
+      <path class="edge" d="M420,60 L445,60 L445,250 L470,250" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="450" y="105">검증</text>
+      <path class="edge" d="M330,180 L330,275 L470,275" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="387" y="268" text-anchor="middle">validateEntityLink</text>
+      <path class="edge" d="M650,265 L700,265" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="675" y="258" text-anchor="middle">조회</text>
+
+      <g class="node hot"><rect x="180" y="360" width="240" height="50" rx="8"/><text x="300" y="390" text-anchor="middle">UpdateDescription / TagPage</text></g>
+      <g class="node hot"><rect x="520" y="360" width="200" height="50" rx="8"/><text x="620" y="390" text-anchor="middle">TaskFieldUtils.ts</text></g>
+      <g class="node"><rect x="520" y="430" width="200" height="50" rx="8"/><text x="620" y="460" text-anchor="middle">TaskFieldPathUtils.ts</text></g>
+      <g class="node"><rect x="180" y="510" width="240" height="50" rx="8"/><text x="300" y="540" text-anchor="middle">FeedFieldPath</text></g>
+      <g class="node"><rect x="520" y="510" width="200" height="50" rx="8"/><text x="620" y="540" text-anchor="middle">EntityLink.ts</text></g>
+
+      <path class="edge" d="M420,385 L520,385" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="470" y="378" text-anchor="middle">컬럼 탐색</text>
+      <path class="edge" d="M300,410 L300,455 L520,455" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="410" y="448" text-anchor="middle">about 경로 생성</text>
+      <path class="edge" d="M420,535 L520,535" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="470" y="528" text-anchor="middle">split</text>
+    </svg>
+    <div class="legend"><span class="swatch"></span>빨간색 칸 = 이슈 발생 지점</div>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <p>이 저장소에는 이슈의 <code>/api/v1/feed</code> 경로가 없다. <code>/v1/activity</code>, <code>/v1/conversations</code>, <code>/v1/announcements</code>가 해당한다고 본다. <span class="badge guess">추정</span></p>
+    <ol class="flow">
+      <li>클라이언트가 <code>GET /api/v1/tables/name/DWH.SCHEMA.VIEW.FACT_Sales</code>를 호출한다 → 200.</li>
+      <li><code>entityLink=&lt;#E::table::DWH.SCHEMA.VIEW.FACT_Sales.Document_No&gt;</code>로 API를 호출한다 (예: <code>/v1/conversations</code> 생성, <code>/v1/activity/about</code>).</li>
+      <li><code>parse</code>가 <code>entityType=table</code>, <code>entityFQN=…FACT_Sales.Document_No</code>, <code>LinkType.ENTITY</code>로 해석한다. 여기까지 오류는 없다.</li>
+      <li><code>validateEntityLink</code>가 <code>Entity.getEntityReferenceByName("table", "&lt;전체 FQN&gt;.Document_No", ALL)</code>을 호출한다.</li>
+      <li class="hot"><code>getReferenceByName</code>이 FQN을 찾지 못해 <code>EntityNotFoundException("table instance for DWH.SCHEMA.VIEW.FACT_Sales.Document_No not found")</code>를 던진다. <span class="badge hot">증상 발생</span></li>
+      <li>예외 매퍼가 404로 응답한다 <span class="badge guess">추정</span>. 단, <code>/activity/about</code>은 예외를 삼켜 빈 결과를 돌려준다.</li>
+      <li class="hot">화면에서 점이 든 컬럼(<code>"a.b"</code>)의 설명 요청을 열면 <code>split('.')</code>이 <code>['"a', 'b"']</code>처럼 쪼갠다. 컬럼을 못 찾아 <code>{}</code>가 되고 엔티티 설명이 표시된다. <span class="badge guess">추정</span> <span class="badge hot">증상 발생</span></li>
+    </ol>
+  </div>
+
+  <h2>모듈별 상세 동작</h2>
+
+  <div class="card hot">
+    <h3><code>MessageParser.java</code> <span class="badge role">파서 유틸리티</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>&lt;#E::type::fqn::field::arrayField::arrayValue&gt;</code> 문자열을 구조화한다 (내부 클래스 <code>EntityLink</code>).</dd>
+      <dt>입력</dt><dd>entityLink 문자열</dd>
+      <dt>동작</dt><dd><code>ENTITY_LINK_PATTERN</code>으로 <code>::</code> 단위 그룹을 뽑고, <code>fieldName</code>·<code>arrayFieldName</code> 유무로 <code>linkType</code>을 정한다. FQN 안의 점이나 컬럼 경로가 붙었는지는 검사하지 않는다.</dd>
+      <dt>출력</dt><dd><code>EntityLink</code> (<code>entityFQN</code>, <code>fullyQualifiedFieldValue</code> 등)</dd>
+      <dt>이슈 관계</dt><dd>형식이 틀린 링크를 거절하지 않아 뒤 단계의 404로 이어진다. 형식 검증을 둘 후보 위치다.</dd>
+    </dl>
+    <pre><code><span class="ln">165</span>    public static EntityLink parse(String link) {
+<span class="ln"></span>...
+<span class="ln">180</span>        if (entityLink == null) {
+<span class="ln">181</span>          String entityType = matcher.group(1);
+<span class="hl"><span class="ln">182</span>          String entityFQN = matcher.group(2);</span>
+<span class="ln"></span>...
+<span class="ln">191</span>          entityLink =
+<span class="ln">192</span>              new EntityLink(
+<span class="ln">193</span>                  entityType, entityFQN, matcher.group(4), matcher.group(6), matcher.group(8));</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/cc2dd3f9e8d69952fe1c4746ccef2e358fed6730/openmetadata-service/src/main/java/org/openmetadata/service/resources/feeds/MessageParser.java#L165-L202">MessageParser.java:165-202</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>EntityUtil.java</code> <span class="badge role">서버 공용 유틸리티</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>entityLink가 가리키는 엔티티가 있는지 확인한다.</dd>
+      <dt>입력</dt><dd><code>EntityLink</code></dd>
+      <dt>동작</dt><dd>엔티티 타입과 <code>getEntityFQN()</code>만으로 이름 조회한다. 필드 링크라도 컬럼 부분은 보지 않는다.</dd>
+      <dt>출력</dt><dd><code>EntityReference</code>, 없으면 <code>EntityNotFoundException</code></dd>
+      <dt>이슈 관계</dt><dd>404가 만들어지기 직전 지점. 컬럼 경로가 FQN에 붙은 경우를 구분해 400으로 바꿀 후보 위치다.</dd>
+    </dl>
+    <pre><code><span class="ln">432</span>  public static EntityReference validateEntityLink(EntityLink entityLink) {
+<span class="ln">433</span>    String entityType = entityLink.getEntityType();
+<span class="ln">434</span>    String fqn = entityLink.getEntityFQN();
+<span class="hl"><span class="ln">435</span>    return Entity.getEntityReferenceByName(entityType, fqn, ALL);</span>
+<span class="ln">436</span>  }</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/cc2dd3f9e8d69952fe1c4746ccef2e358fed6730/openmetadata-service/src/main/java/org/openmetadata/service/util/EntityUtil.java#L432-L436">EntityUtil.java:432-436</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>EntityRepository.java</code> <span class="badge role">저장소 기반 클래스</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>FQN으로 <code>EntityReference</code>를 조회한다.</dd>
+      <dt>입력</dt><dd><code>fqn</code>, <code>include</code></dd>
+      <dt>동작</dt><dd><code>dao.findReferencesByFqns</code>로 조회한다.</dd>
+      <dt>출력</dt><dd>결과가 없으면 <code>EntityNotFoundException</code>. 메시지 형식은 <code>"%s instance for %s not found"</code>.</dd>
+      <dt>이슈 관계</dt><dd>오해를 부르는 메시지가 만들어지는 곳. 모든 엔티티 타입이 공유해 영향 범위가 크므로, 여기보다 호출 전 검증이 안전하다.</dd>
+    </dl>
+    <pre><code><span class="ln">2703</span>  public final EntityReference getReferenceByName(String fqn, Include include) {
+<span class="ln">2704</span>    String entityFqn = quoteFqn ? quoteName(fqn) : fqn;
+<span class="ln">2705</span>    return dao.findReferencesByFqns(List.of(entityFqn), include).stream()
+<span class="ln">2706</span>        .findFirst()
+<span class="hl"><span class="ln">2707</span>        .orElseThrow(() -&gt; new EntityNotFoundException(entityNotFound(entityType, entityFqn)));</span></code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/cc2dd3f9e8d69952fe1c4746ccef2e358fed6730/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java#L2703-L2708">EntityRepository.java:2703-2708</a>
+  </div>
+
+  <div class="card">
+    <h3><code>ActivityResource.java</code> <span class="badge role">REST 리소스</span></h3>
+    <dl>
+      <dt>역할</dt><dd>활동 스트림 조회 (<code>/v1/activity</code>).</dd>
+      <dt>입력</dt><dd><code>/about</code>, 멘션 피드의 <code>entityLink</code> 쿼리 파라미터</dd>
+      <dt>동작</dt><dd><code>authorizeEntityLinkView</code>가 <code>EntityNotFoundException</code>을 삼키고 권한 검사를 건너뛴다.</dd>
+      <dt>출력</dt><dd>이후 <code>ActivityStreamRepository</code>가 같은 링크를 해시로 조회한다.</dd>
+      <dt>이슈 관계</dt><dd>잘못된 링크가 404가 아닌 빈 결과로 끝난다. 400으로 통일하면 영향받는 곳이다.</dd>
+    </dl>
+    <pre><code><span class="ln">166</span>  private void authorizeEntityLinkView(SecurityContext securityContext, String entityLink) {
+<span class="ln">167</span>    EntityReference target;
+<span class="ln">168</span>    try {
+<span class="ln">169</span>      target = EntityUtil.validateEntityLink(EntityLink.parse(entityLink));
+<span class="hl"><span class="ln">170</span>    } catch (EntityNotFoundException exception) {</span>
+<span class="hl"><span class="ln">171</span>      return;</span>
+<span class="ln">172</span>    }</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/cc2dd3f9e8d69952fe1c4746ccef2e358fed6730/openmetadata-service/src/main/java/org/openmetadata/service/resources/activity/ActivityResource.java#L166-L176">ActivityResource.java:166-176</a>
+  </div>
+
+  <div class="card">
+    <h3><code>ConversationRepository.java</code> <span class="badge role">저장소</span></h3>
+    <dl>
+      <dt>역할</dt><dd>대화 생성·조회. 대상 엔티티와 도메인을 정한다.</dd>
+      <dt>입력</dt><dd><code>about</code> 링크</dd>
+      <dt>동작</dt><dd><code>parse</code> 후 <code>validateEntityLink</code>를 호출한다. <code>insertRoot</code>(895-904행)도 <code>about</code>의 FQN을 해시한다.</dd>
+      <dt>출력</dt><dd>대상 정보, 없으면 404</dd>
+      <dt>이슈 관계</dt><dd>쓰기 경로에서 404가 그대로 노출되는 곳이다.</dd>
+    </dl>
+    <pre><code><span class="ln">1246</span>  private Target resolveTarget(String about, Include include) {
+<span class="ln">1247</span>    MessageParser.EntityLink link = MessageParser.EntityLink.parse(about);
+<span class="hl"><span class="ln">1248</span>    EntityReference reference = EntityUtil.validateEntityLink(link);</span></code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/cc2dd3f9e8d69952fe1c4746ccef2e358fed6730/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ConversationRepository.java#L1246-L1251">ConversationRepository.java:1246-1251</a>
+  </div>
+
+  <div class="card">
+    <h3><code>ConversationFilter.java</code> <span class="badge role">목록 필터</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>GET /v1/conversations</code>의 <code>entityLink</code> SQL 조건을 만든다.</dd>
+      <dt>입력</dt><dd><code>entityLink</code></dd>
+      <dt>동작</dt><dd>파싱 후 <code>aboutFqnHash</code> 조건을 만들 뿐 존재 확인은 하지 않는다.</dd>
+      <dt>출력</dt><dd>잘못된 링크는 빈 목록</dd>
+      <dt>이슈 관계</dt><dd>검증을 <code>parse</code> 단계에 두면 이 경로도 400이 된다.</dd>
+    </dl>
+    <a href="https://github.com/kub938/kb-benchmark/blob/cc2dd3f9e8d69952fe1c4746ccef2e358fed6730/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ConversationFilter.java#L78-L91">ConversationFilter.java:78-91</a>
+  </div>
+
+  <div class="card">
+    <h3><code>ActivityStreamRepository.java</code> <span class="badge role">저장소</span></h3>
+    <dl>
+      <dt>역할</dt><dd>활동 이벤트를 조회·기록한다.</dd>
+      <dt>입력</dt><dd>entityLink 문자열</dd>
+      <dt>동작</dt><dd><code>listByAbout</code>, <code>buildAboutFqnHash</code>(412-416행)가 링크를 파싱해 FQN 해시를 만든다.</dd>
+      <dt>출력</dt><dd>해시에 해당하는 활동 조회 결과</dd>
+      <dt>이슈 관계</dt><dd><code>parse</code>의 동작이 바뀌면 영향받는다.</dd>
+    </dl>
+    <a href="https://github.com/kub938/kb-benchmark/blob/cc2dd3f9e8d69952fe1c4746ccef2e358fed6730/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ActivityStreamRepository.java#L622-L649">ActivityStreamRepository.java:622-649</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>UpdateDescriptionPage.tsx</code> · <code>UpdateTagPage.tsx</code> <span class="badge role">페이지 컴포넌트</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>설명·태그 변경 요청 작업을 만들고 현재 값과 제안 값을 보여준다.</dd>
+      <dt>입력</dt><dd>라우트의 <code>entityType</code>, <code>fqn</code>, 쿼리의 <code>field</code>, <code>value</code>(컬럼 경로)</dd>
+      <dt>동작</dt><dd><code>value</code>를 <code>TASK_SANITIZE_VALUE_REGEX</code>로 정리한 뒤 점으로 분할해 <code>getColumnObjectByPath</code>로 컬럼을 찾는다.</dd>
+      <dt>출력</dt><dd>현재 값 표시, <code>createTask</code>의 <code>about</code>·<code>payload</code></dd>
+      <dt>이슈 관계</dt><dd>점이 든 컬럼명에서 컬럼을 못 찾는 화면 쪽 지점이다.</dd>
+    </dl>
+    <pre><code><span class="ln">112</span>  const columnObject = useMemo(() =&gt; {
+<span class="ln">113</span>    const fieldPathSegments = sanitizeValue
+<span class="hl"><span class="ln">114</span>      .split(FQN_SEPARATOR_CHAR)</span>
+<span class="ln">115</span>      .filter(Boolean);</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/cc2dd3f9e8d69952fe1c4746ccef2e358fed6730/openmetadata-ui/src/main/resources/ui/src/pages/TasksPage/UpdateDescriptionPage/UpdateDescriptionPage.tsx#L112-L122">UpdateDescriptionPage.tsx:112-122</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>TaskFieldUtils.ts</code> <span class="badge role">UI 유틸리티</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>getColumnObjectByPath</code>가 중첩 컬럼을 재귀 탐색한다. <code>getTaskEntityFQN</code>(342-352행)은 테이블 FQN을 4단계로 자른다.</dd>
+      <dt>입력</dt><dd>컬럼 경로 세그먼트 배열</dd>
+      <dt>동작</dt><dd><code>column.name === currentSegment</code>로 비교한다.</dd>
+      <dt>출력</dt><dd>일치한 컬럼. 못 찾으면 <code>{}</code></dd>
+      <dt>이슈 관계</dt><dd>점이 든 이름이 쪼개지면 일치하지 않는다. 호출하는 쪽에서 <code>Fqn.split</code>을 쓰는 방법도 있다.</dd>
+    </dl>
+    <a href="https://github.com/kub938/kb-benchmark/blob/cc2dd3f9e8d69952fe1c4746ccef2e358fed6730/openmetadata-ui/src/main/resources/ui/src/utils/TaskFieldUtils.ts#L118">TaskFieldUtils.ts:118</a>
+  </div>
+
+  <div class="card">
+    <h3><code>TaskFieldPathUtils.ts</code> <span class="badge role">UI 유틸리티</span></h3>
+    <dl>
+      <dt>역할</dt><dd>작업의 컬럼 경로를 만들고 읽는다.</dd>
+      <dt>입력</dt><dd>컬럼 이름 목록 또는 경로 문자열</dd>
+      <dt>동작</dt><dd><code>buildTaskFieldPath</code>는 <code>Fqn.build</code>, <code>parseTaskFieldPath</code>(84행~)는 <code>Fqn.split</code>을 쓴다.</dd>
+      <dt>출력</dt><dd>점이 든 이름을 따옴표로 감싼 경로, 또는 분해한 경로</dd>
+      <dt>이슈 관계</dt><dd>따옴표를 아는 기준 구현. 페이지의 단순 <code>split</code>과 대비된다.</dd>
+    </dl>
+    <a href="https://github.com/kub938/kb-benchmark/blob/cc2dd3f9e8d69952fe1c4746ccef2e358fed6730/openmetadata-ui/src/main/resources/ui/src/utils/TaskFieldPathUtils.ts#L66-L81">TaskFieldPathUtils.ts:66-81</a>
+  </div>
+
+  <div class="card">
+    <h3><code>EntityLink.ts</code> <span class="badge role">UI 유틸리티</span></h3>
+    <dl>
+      <dt>역할</dt><dd>antlr 기반으로 entityLink를 나누고 만든다.</dd>
+      <dt>입력</dt><dd>entityLink 또는 테이블·컬럼 정보</dd>
+      <dt>동작</dt><dd><code>getEntityColumnFqn</code>(82-93행)은 <code>${parts[1]}.${parts[3]}</code>로 붙이고, <code>getTableEntityLink</code>는 컬럼 이름을 그대로 <code>::columns::</code> 뒤에 붙인다.</dd>
+      <dt>출력</dt><dd>컬럼 FQN·이름, <code>::columns::</code> 형식 링크</dd>
+      <dt>이슈 관계</dt><dd>올바른 형식 생성의 기준. 점이 든 컬럼명의 따옴표 처리는 호출자에게 맡겨져 있다.</dd>
+    </dl>
+    <a href="https://github.com/kub938/kb-benchmark/blob/cc2dd3f9e8d69952fe1c4746ccef2e358fed6730/openmetadata-ui/src/main/resources/ui/src/utils/EntityLink.ts#L148-L154">EntityLink.ts:148-154</a>
+  </div>
+
+  <div class="card">
+    <h3><code>FeedFieldPath.utils.ts</code> <span class="badge role">UI 유틸리티</span></h3>
+    <dl>
+      <dt>역할</dt><dd>피드에 컬럼·필드 경로를 표시한다.</dd>
+      <dt>입력</dt><dd>entityLink</dd>
+      <dt>동작</dt><dd><code>getFeedFieldPath</code>가 컬럼 이름과 필드를 뽑고 따옴표로 감싼 중첩 컬럼(<code>"address.city"</code>)을 벗긴다.</dd>
+      <dt>출력</dt><dd><code>columnFqn</code></dd>
+      <dt>이슈 관계</dt><dd>이미 따옴표 컬럼을 처리한다. 점 표기 링크 자체는 컬럼으로 해석하지 않는다 (참조용).</dd>
+    </dl>
+    <a href="https://github.com/kub938/kb-benchmark/blob/cc2dd3f9e8d69952fe1c4746ccef2e358fed6730/openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/Shared/FeedFieldPath/FeedFieldPath.utils.ts">FeedFieldPath.utils.ts</a>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li>이슈의 <code>/api/v1/feed</code>가 <code>/v1/activity</code>, <code>/v1/conversations</code> 중 어느 것인지, 혹은 1.13.1의 구버전 <code>FeedResource</code>인지 확인이 필요하다.</li>
+    <li>404 매핑은 <code>CatalogGenericExceptionMapper</code> 전체를 읽어 확인하지 않았다 (<code>IllegalArgumentException</code>이 400인 것은 확인).</li>
+    <li>점 표기를 거절하려면 FQN 마지막 부분이 컬럼인지 판별하는 방법(테이블 조회 후 컬럼 일치 검사 또는 상위 FQN 재조회)을 설계해야 한다.</li>
+    <li><code>value</code>가 따옴표를 포함해 들어오는지, <code>TASK_SANITIZE_VALUE_REGEX</code>가 따옴표를 제거하는지 확인하지 않았다.</li>
+    <li><code>TaskRepository</code>의 mention 처리(1104-1106행)와 <code>TaskFieldTarget</code>/<code>EntityFieldPath</code>가 점이 든 컬럼명을 올바르게 다루는지 확인하지 않았다. <code>EntityFieldPath</code>는 따옴표를 인식하는 것으로 보인다. <span class="badge guess">추정</span></li>
+    <li><code>AnnouncementRepository</code>(447행), <code>AnnouncementResource</code>(375행), <code>RecognizerFeedbackRepository</code>(93행), <code>TestCaseRepository</code>(958·1288행)도 <code>validateEntityLink</code>를 사용한다.</li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul class="files">
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/cc2dd3f9e8d69952fe1c4746ccef2e358fed6730/openmetadata-service/src/main/java/org/openmetadata/service/resources/feeds/MessageParser.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/resources/feeds/MessageParser.java</code></a> — entityLink 파서와 <code>EntityLink</code> 모델</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/cc2dd3f9e8d69952fe1c4746ccef2e358fed6730/openmetadata-service/src/main/java/org/openmetadata/service/util/EntityUtil.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/util/EntityUtil.java</code></a> — <code>validateEntityLink</code></li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/cc2dd3f9e8d69952fe1c4746ccef2e358fed6730/openmetadata-service/src/main/java/org/openmetadata/service/Entity.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/Entity.java</code></a> — <code>getEntityReferenceByName</code>, <code>getEntity(EntityLink, ...)</code></li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/cc2dd3f9e8d69952fe1c4746ccef2e358fed6730/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java</code></a> — <code>getReferenceByName</code>과 NotFound 생성</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/cc2dd3f9e8d69952fe1c4746ccef2e358fed6730/openmetadata-service/src/main/java/org/openmetadata/service/exception/CatalogExceptionMessage.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/exception/CatalogExceptionMessage.java</code></a> — <code>entityNotFound</code>, <code>INVALID_ENTITY_LINK</code></li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/cc2dd3f9e8d69952fe1c4746ccef2e358fed6730/openmetadata-service/src/main/java/org/openmetadata/service/exception/CatalogGenericExceptionMapper.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/exception/CatalogGenericExceptionMapper.java</code></a> — 예외 → HTTP 상태 매핑</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/cc2dd3f9e8d69952fe1c4746ccef2e358fed6730/openmetadata-service/src/main/java/org/openmetadata/service/resources/activity/ActivityResource.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/resources/activity/ActivityResource.java</code></a> — <code>/v1/activity</code>와 <code>authorizeEntityLinkView</code></li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/cc2dd3f9e8d69952fe1c4746ccef2e358fed6730/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ActivityStreamRepository.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ActivityStreamRepository.java</code></a> — entityLink로 활동 조회</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/cc2dd3f9e8d69952fe1c4746ccef2e358fed6730/openmetadata-service/src/main/java/org/openmetadata/service/resources/feeds/ConversationResource.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/resources/feeds/ConversationResource.java</code></a> — <code>/v1/conversations</code></li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/cc2dd3f9e8d69952fe1c4746ccef2e358fed6730/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ConversationRepository.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ConversationRepository.java</code></a> — <code>resolveTarget</code></li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/cc2dd3f9e8d69952fe1c4746ccef2e358fed6730/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ConversationFilter.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ConversationFilter.java</code></a> — entityLink 조건</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/cc2dd3f9e8d69952fe1c4746ccef2e358fed6730/openmetadata-ui/src/main/resources/ui/src/pages/TasksPage/UpdateDescriptionPage/UpdateDescriptionPage.tsx"><code>openmetadata-ui/src/main/resources/ui/src/pages/TasksPage/UpdateDescriptionPage/UpdateDescriptionPage.tsx</code></a> — 설명 요청 화면</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/cc2dd3f9e8d69952fe1c4746ccef2e358fed6730/openmetadata-ui/src/main/resources/ui/src/pages/TasksPage/UpdateTagPage/UpdateTagPage.tsx"><code>openmetadata-ui/src/main/resources/ui/src/pages/TasksPage/UpdateTagPage/UpdateTagPage.tsx</code></a> — 태그 요청 화면</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/cc2dd3f9e8d69952fe1c4746ccef2e358fed6730/openmetadata-ui/src/main/resources/ui/src/utils/TaskFieldUtils.ts"><code>openmetadata-ui/src/main/resources/ui/src/utils/TaskFieldUtils.ts</code></a> — <code>getColumnObjectByPath</code>, <code>getTaskEntityFQN</code></li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/cc2dd3f9e8d69952fe1c4746ccef2e358fed6730/openmetadata-ui/src/main/resources/ui/src/utils/TaskFieldPathUtils.ts"><code>openmetadata-ui/src/main/resources/ui/src/utils/TaskFieldPathUtils.ts</code></a> — <code>buildTaskFieldPath</code>, <code>parseTaskFieldPath</code></li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/cc2dd3f9e8d69952fe1c4746ccef2e358fed6730/openmetadata-ui/src/main/resources/ui/src/utils/EntityLink.ts"><code>openmetadata-ui/src/main/resources/ui/src/utils/EntityLink.ts</code></a> — UI entityLink 분할과 생성</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/cc2dd3f9e8d69952fe1c4746ccef2e358fed6730/openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/Shared/FeedFieldPath/FeedFieldPath.utils.ts"><code>openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/Shared/FeedFieldPath/FeedFieldPath.utils.ts</code></a> — 피드의 컬럼 경로 표시</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/cc2dd3f9e8d69952fe1c4746ccef2e358fed6730/openmetadata-service/src/main/java/org/openmetadata/service/resources/tasks/TaskResource.java#L2469"><code>openmetadata-service/src/main/java/org/openmetadata/service/resources/tasks/TaskResource.java</code></a> — 함께 고칠 가능성: 작업 생성 시 about 링크를 파싱한다 (2469행)</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/cc2dd3f9e8d69952fe1c4746ccef2e358fed6730/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TaskRepository.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TaskRepository.java</code></a> — 함께 고칠 가능성: 작업의 about/mention 링크 파싱·검증</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/cc2dd3f9e8d69952fe1c4746ccef2e358fed6730/openmetadata-service/src/main/java/org/openmetadata/service/resources/feeds/AnnouncementResource.java#L375"><code>openmetadata-service/src/main/java/org/openmetadata/service/resources/feeds/AnnouncementResource.java</code></a> — 함께 고칠 가능성: entityLink 쿼리 검증 (375행)</li>
+  </ul>
+
+  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+<!-- codebase-map:start -->
+<!-- codebase-map: 측정용 블록 (inject_snippet.py가 자동 삽입, 직접 수정하지 말 것) -->
+<!-- 1) manifest: HTML이 "고칠 곳"이라고 판단한 파일 목록 (관련도 높은 순, 저장소 루트 기준 상대 경로) -->
+<script type="application/json" id="codebase-map-manifest">{"issue": "MAPRELR1-8", "generated_at": "2026-12-24T19:00:11+00:00", "files": ["openmetadata-service/src/main/java/org/openmetadata/service/util/EntityUtil.java", "openmetadata-service/src/main/java/org/openmetadata/service/resources/feeds/MessageParser.java", "openmetadata-service/src/main/java/org/openmetadata/service/resources/activity/ActivityResource.java", "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ConversationRepository.java", "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ConversationFilter.java", "openmetadata-ui/src/main/resources/ui/src/pages/TasksPage/UpdateDescriptionPage/UpdateDescriptionPage.tsx", "openmetadata-ui/src/main/resources/ui/src/pages/TasksPage/UpdateTagPage/UpdateTagPage.tsx", "openmetadata-ui/src/main/resources/ui/src/utils/TaskFieldUtils.ts", "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ActivityStreamRepository.java", "openmetadata-service/src/main/java/org/openmetadata/service/exception/CatalogExceptionMessage.java", "openmetadata-ui/src/main/resources/ui/src/utils/TaskFieldPathUtils.ts", "openmetadata-ui/src/main/resources/ui/src/utils/EntityLink.ts", "openmetadata-service/src/main/java/org/openmetadata/service/resources/tasks/TaskResource.java", "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TaskRepository.java", "openmetadata-service/src/main/java/org/openmetadata/service/resources/feeds/AnnouncementResource.java"]}</script>
+
+<!-- 2) 피드백 패널 -->
+<style>
+  #cbm-feedback { position: fixed; right: 16px; bottom: 16px; z-index: 2147483647;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #fff; color: #1f2328; border: 1px solid #d0d7de; border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12); padding: 12px 14px; width: 260px; }
+  #cbm-feedback p { margin: 0 0 8px; font-weight: 600; }
+  #cbm-feedback .cbm-row { display: flex; gap: 6px; }
+  #cbm-feedback button { flex: 1; padding: 6px 4px; border: 1px solid #d0d7de; border-radius: 6px;
+    background: #f6f8fa; color: inherit; font: inherit; cursor: pointer; }
+  #cbm-feedback button:hover:not(:disabled) { background: #eaeef2; }
+  #cbm-feedback button:disabled { cursor: default; opacity: .55; }
+  #cbm-feedback button.cbm-picked { border-color: #0969da; background: #ddf4ff; }
+  #cbm-feedback textarea { box-sizing: border-box; width: 100%; margin: 8px 0 6px; padding: 6px 8px;
+    border: 1px solid #d0d7de; border-radius: 6px; background: #fff; color: inherit; font: inherit; resize: vertical; }
+  #cbm-feedback .cbm-msg { margin-top: 8px; color: #59636e; min-height: 1em; }
+  #cbm-feedback .cbm-close { position: absolute; top: 4px; right: 8px; border: 0; background: none;
+    flex: none; padding: 2px; color: #59636e; }
+</style>
+<div id="cbm-feedback" role="region" aria-label="분석 피드백">
+  <button class="cbm-close" type="button" aria-label="닫기">×</button>
+  <p>이 분석이 이슈 파악에 도움이 됐나요?</p>
+  <div class="cbm-row">
+    <button type="button" data-vote="helpful">도움됨</button>
+    <button type="button" data-vote="not_helpful">도움 안 됨</button>
+    <button type="button" data-vote="wrong">분석 오류</button>
+  </div>
+  <textarea rows="3" maxlength="1000" aria-label="의견" placeholder="의견을 남겨 주세요 (선택)"></textarea>
+  <div class="cbm-row"><button type="button" class="cbm-save">저장</button></div>
+  <div class="cbm-msg" aria-live="polite"></div>
+</div>
+
+<!-- 3) 열람 기록 + 투표 전송 -->
+<script>
+(function () {
+  var SINK_URL = "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec";
+  var VIEWER_KEY = "codebase-map-viewer";
+  var LABELS = { helpful: "도움됨", not_helpful: "도움 안 됨", wrong: "분석 오류" };
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function getViewer(ask) {
+    var v = store(VIEWER_KEY);
+    if (!v && ask) {
+      v = (window.prompt("측정용으로 GitHub 아이디를 입력해 주세요 (처음 한 번만 물어봐요)") || "").trim();
+      if (v) store(VIEWER_KEY, v);
+    }
+    return v;
+  }
+
+  var manifest;
+  try { manifest = JSON.parse(document.getElementById("codebase-map-manifest").textContent); } catch (e) { return; }
+  var issue = manifest.issue;
+  var voteKey = "codebase-map-vote:" + issue;
+
+  // --- 열람 기록 (실패해도 HTML 사용에는 영향 없음)
+  try {
+    var viewPayload = JSON.stringify({ type: "view", issue: issue, viewer: getViewer(true) || "unknown",
+                                       page: String(location.href).slice(0, 200) });
+    if (navigator.sendBeacon) navigator.sendBeacon(SINK_URL, new Blob([viewPayload], { type: "text/plain" }));
+    else fetch(SINK_URL, { method: "POST", mode: "no-cors", body: viewPayload });
+  } catch (e) {}
+
+  // --- 투표 + 의견 (저장한 뒤에도 바꿔서 다시 저장할 수 있다)
+  var panel = document.getElementById("cbm-feedback");
+  var msg = panel.querySelector(".cbm-msg");
+  var buttons = panel.querySelectorAll("button[data-vote]");
+  var opinion = panel.querySelector("textarea");
+  var saveButton = panel.querySelector(".cbm-save");
+  var picked = null;
+  panel.querySelector(".cbm-close").onclick = function () { panel.style.display = "none"; };
+
+  function pick(vote) {
+    picked = vote;
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i].getAttribute("data-vote") === vote;
+      buttons[i].className = on ? "cbm-picked" : "";
+      buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) buttons[i].disabled = busy;
+    opinion.disabled = saveButton.disabled = busy;
+  }
+
+  function save() {
+    if (!picked) { msg.textContent = "세 가지 중 하나를 먼저 골라 주세요."; return; }
+    var viewer = getViewer(true);
+    if (!viewer) { msg.textContent = "GitHub 아이디가 있어야 저장할 수 있어요."; return; }
+    var data = { vote: picked, reason: opinion.value.trim() };
+    setBusy(true);
+    msg.textContent = "저장 중...";
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(SINK_URL, { method: "POST",
+                      body: JSON.stringify({ type: "vote", issue: issue, viewer: viewer, vote: data.vote,
+                                             reason: data.reason, update: true }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.ok) {
+          store(voteKey, JSON.stringify(data));
+          saveButton.textContent = "수정 저장";
+          msg.textContent = res.updated ? "수정했어요." : "저장했어요. 나중에 바꿀 수 있어요.";
+        } else if (res.error === "already_voted") {
+          msg.textContent = "수정 실패: 이미 '" + (LABELS[res.vote] || res.vote) + "'(으)로 저장돼 있어요.";
+        } else { msg.textContent = "저장 실패: " + res.error; }
+      })
+      .catch(function () { msg.textContent = "저장에 실패했어요. 잠시 후 다시 눌러 주세요."; })
+      .then(function () { setBusy(false); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { pick(this.getAttribute("data-vote")); };
+  }
+  saveButton.onclick = save;
+
+  try {
+    var previous = JSON.parse(store(voteKey));
+    if (previous && LABELS[previous.vote]) {
+      pick(previous.vote);
+      opinion.value = previous.reason || "";
+      saveButton.textContent = "수정 저장";
+      msg.textContent = "이전에 저장한 내용이에요. 바꿔서 다시 저장할 수 있어요.";
+    }
+  } catch (e) {}
+})();
+</script>
+<!-- codebase-map:end -->
+</body>
+</html>
