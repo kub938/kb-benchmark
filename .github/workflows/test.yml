@@ -18,9 +18,9 @@ on:
         default: "1,2,3"
         required: true
       condition:
-        description: "조건 (nokb2: KB 없음, opus: KB 없음 + Opus 5.6 분석, kb: 정적 분석 KB, map: 관계도를 이어서 쌓음, mapfix: 관계도를 쌓지 않음)"
+        description: "조건 (nokb2: KB 없음, sonnet: KB 없음 + 문서 작성 분리, opus: sonnet 과 같고 분석만 Opus 5.6, kb: 정적 분석 KB, map: 관계도를 이어서 쌓음, mapfix: 관계도를 쌓지 않음)"
         type: choice
-        options: [nokb2, opus, kb, map, mapfix]
+        options: [nokb2, sonnet, opus, kb, map, mapfix]
         default: nokb2
 
 concurrency:
