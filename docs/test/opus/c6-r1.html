@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#12 서버 방식 OIDC로 로그인하면 사용자의 표시 이름과 프로필 사진이 반영되지 않음</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }
+  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; overflow-wrap: normal; }
+  .ln { color: var(--muted); user-select: none; display: inline-block; width: 4ch; text-align: right; margin-right: 12px; }
+  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }
+  .diagram { overflow-x: auto; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .diagram svg text { fill: var(--text); font: 13px -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }
+  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .diagram svg text.edge-label { fill: var(--muted); font-size: 11px; }
+  .legend { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+  .legend .swatch { width: 14px; height: 14px; border-radius: 3px; background: var(--hot-soft); border: 1.5px solid var(--hot); }
+  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }
+  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  ol.flow li.hot { border-left-color: var(--hot); }
+  ol.flow li.hot::before { background: var(--hot); color: #fff; }
+  ul.files { padding-left: 18px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: minmax(0, 1fr); } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">
+    <span><a href="https://github.com/kub938/kb-benchmark/issues/12">이슈 #12</a></span>
+    <span>작성 기준 커밋 <code>6a1b1d95</code></span>
+    <span>2026-12-24</span>
+  </div>
+  <h1>서버 방식 OIDC로 로그인하면 사용자의 표시 이름과 프로필 사진이 반영되지 않음</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card">
+    <dl>
+      <dt>문제</dt><dd><code>clientType: confidential</code> OIDC에 <code>emailClaim</code>을 비워 두고 로그인하면, ID 토큰에 이름과 사진이 있어도 표시 이름과 사진이 채워지지 않아 <code>jdoe</code> 같은 로그인 이름과 머리글자 아바타가 나온다. 기대 동작은 제공자의 이름(없으면 이름 + 성)과 사진으로 채우되, 사용자가 직접 정한 이름과 기존 사진은 유지하는 것이다. 로그인 중 관리자 역할이나 팀이 배정되면 저장돼 있던 프로필도 사라진다.</dd>
+      <dt>문제 원인</dt>
+      <dd>
+        <ol>
+          <li><strong>표시 이름이 버려진다.</strong>
+            <ul>
+              <li><code>displayName</code>을 구하고도 기존 흐름의 <code>getOrCreateOidcUser</code>에 넘기지 않는다. <a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-service/src/main/java/org/openmetadata/service/security/AuthenticationCodeFlowHandler.java#L647-L650">AuthenticationCodeFlowHandler.java:647-650</a></li>
+              <li>서버는 리다이렉트의 <code>name</code>으로 로그인 이름을 보낸다. <a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-service/src/main/java/org/openmetadata/service/security/AuthenticationCodeFlowHandler.java#L1149-L1155">AuthenticationCodeFlowHandler.java:1149-1155</a></li>
+              <li>프론트엔드가 빈 <code>displayName</code>에 이 값을 PATCH해 로그인 이름이 <strong>저장된다</strong>. <a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-ui/src/main/resources/ui/src/utils/UserDataUtils.ts#L122-L137">UserDataUtils.ts:122-137</a></li>
+            </ul>
+          </li>
+          <li><strong>사진을 읽는 코드가 없다.</strong>
+            <ul>
+              <li>서버의 OIDC 로그인 경로는 <code>picture</code> 클레임을 읽어 <code>User.profile</code>에 넣지 않는다. <a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-service/src/main/java/org/openmetadata/service/security/OidcIdentityResolver.java#L24-L25">OidcIdentityResolver.java:24-25</a></li>
+              <li>프론트엔드도 confidential에서는 <code>picture</code>를 빈 문자열로 만든다. <a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-ui/src/main/resources/ui/src/pages/SamlCallback/SamlCallback.tsx#L58-L68">SamlCallback.tsx:58-68</a></li>
+            </ul>
+          </li>
+          <li><strong>일부 필드만 읽은 사용자를 통째로 저장한다.</strong>
+            <ul>
+              <li><code>"id,roles,teams"</code>만 읽어 <code>profile</code>이 <code>null</code>인 객체가 된다. <a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-service/src/main/java/org/openmetadata/service/security/AuthenticationCodeFlowHandler.java#L1194-L1195">AuthenticationCodeFlowHandler.java:1194-1195</a></li>
+              <li>관리자 승격이나 팀 배정 때 전체 필드 PUT으로 저장해 프로필이 지워진다. <a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/UserRepository.java#L1902-L1904">UserRepository.java:1902-1904</a></li>
+            </ul>
+          </li>
+        </ol>
+      </dd>
+      <dt>결과</dt><dd>사용자 메뉴에 로그인 이름과 머리글자 아바타가 나오고, 로그인 이름이 <code>displayName</code>으로 저장된다. 로그인 중 관리자 승격이나 팀 배정이 일어나면 기존 <code>profile</code>(사진, <code>subscription</code> 알림 설정)이 삭제된다. 함께 읽지 않은 <code>personas</code>, <code>defaultPersona</code>, 도메인, <code>authenticationMechanism</code>도 같은 방식으로 지워질 수 있다.</dd>
+    </dl>
+  </div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 880 670" role="img" aria-label="모듈 관계도">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+
+      <path class="edge" d="M240,125 L330,125" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="285" y="100" text-anchor="middle">/callback 코드,</text>
+      <text class="edge-label" x="285" y="115" text-anchor="middle">ID 토큰 클레임</text>
+      <path class="edge" d="M550,125 L640,125" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="595" y="117" text-anchor="middle">resolve</text>
+      <path class="edge" d="M750,100 L750,70" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="758" y="89">표시 이름 추출</text>
+      <path class="edge" d="M500,150 L660,210" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="600" y="175">getOrCreate</text>
+      <path class="edge" d="M440,150 L440,210" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="448" y="185">기존 흐름</text>
+      <path class="edge" d="M240,235 L330,235" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="262" y="227" text-anchor="middle">SAML</text>
+      <path class="edge" d="M440,260 L440,310" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="448" y="290">createOrUpdate</text>
+      <path class="edge" d="M750,260 L750,335 L550,335" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="650" y="327" text-anchor="middle">getAuthUpdateFields()</text>
+      <path class="edge" d="M330,140 L285,140 L285,378 L130,378 L130,410" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="207" y="370" text-anchor="middle">리다이렉트 name=로그인 이름</text>
+      <path class="edge" d="M240,435 L330,435" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="285" y="427" text-anchor="middle">로그인 처리</text>
+      <path class="edge" d="M550,435 L640,435" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="595" y="427" text-anchor="middle">프로필 변환</text>
+      <path class="edge" d="M440,460 L440,510" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="432" y="490" text-anchor="end">필요하면 PATCH</text>
+      <path class="edge" d="M500,460 L680,510" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="600" y="480">loggedInUser 조회</text>
+      <path class="edge" d="M240,625 L330,625" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="285" y="617" text-anchor="middle">currentUser</text>
+
+      <g class="node"><rect x="20" y="100" width="220" height="50" rx="8"/><text x="130" y="130" text-anchor="middle">IdP</text></g>
+      <g class="node hot"><rect x="330" y="100" width="220" height="50" rx="8"/><text x="440" y="130" text-anchor="middle">AuthenticationCodeFlowHandler</text></g>
+      <g class="node"><rect x="640" y="20" width="220" height="50" rx="8"/><text x="750" y="50" text-anchor="middle">SecurityUtil</text></g>
+      <g class="node"><rect x="640" y="100" width="220" height="50" rx="8"/><text x="750" y="130" text-anchor="middle">OidcIdentityResolver</text></g>
+      <g class="node"><rect x="20" y="210" width="220" height="50" rx="8"/><text x="130" y="240" text-anchor="middle">SamlAuthServletHandler</text></g>
+      <g class="node"><rect x="330" y="210" width="220" height="50" rx="8"/><text x="440" y="240" text-anchor="middle">UserUtil</text></g>
+      <g class="node"><rect x="640" y="210" width="220" height="50" rx="8"/><text x="750" y="240" text-anchor="middle">EmailFirstUserProvisioner</text></g>
+      <g class="node"><rect x="330" y="310" width="220" height="50" rx="8"/><text x="440" y="340" text-anchor="middle">UserRepository</text></g>
+      <g class="node"><rect x="20" y="410" width="220" height="50" rx="8"/><text x="130" y="440" text-anchor="middle">SamlCallback.tsx</text></g>
+      <g class="node"><rect x="330" y="410" width="220" height="50" rx="8"/><text x="440" y="440" text-anchor="middle">AuthProvider.tsx</text></g>
+      <g class="node"><rect x="640" y="410" width="220" height="50" rx="8"/><text x="750" y="440" text-anchor="middle">AuthProvider.util.ts</text></g>
+      <g class="node"><rect x="330" y="510" width="220" height="50" rx="8"/><text x="440" y="540" text-anchor="middle">UserDataUtils.ts</text></g>
+      <g class="node"><rect x="640" y="510" width="220" height="50" rx="8"/><text x="750" y="540" text-anchor="middle">UserResource</text></g>
+      <g class="node"><rect x="20" y="600" width="220" height="50" rx="8"/><text x="130" y="630" text-anchor="middle">UserProfileIcon</text></g>
+      <g class="node"><rect x="330" y="600" width="220" height="50" rx="8"/><text x="440" y="630" text-anchor="middle">useApplicationStore</text></g>
+    </svg>
+    <div class="legend"><span class="swatch"></span>빨간색 칸 = 이슈 발생 지점</div>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <ol class="flow">
+      <li>사용자가 confidential OIDC로 로그인하고 IdP가 인증 코드를 돌려준다.</li>
+      <li><code>handleCallback</code>이 코드를 토큰으로 바꾸고 ID 토큰의 클레임을 <code>claims</code>에 담는다. 이 안에 <code>name</code>과 <code>picture</code>가 있다.</li>
+      <li><code>emailClaim</code>이 비어 있으므로 <code>resolve</code>가 기존 흐름을 타고 <code>userName=jdoe</code>, <code>displayName=Jane Doe</code>, <code>emailFirstFlow=false</code>를 돌려준다.</li>
+      <li class="hot"><code>getOrCreateOidcUser(userName, email, claims)</code>가 호출된다. <code>displayName</code>은 전달되지 않고 <code>picture</code>는 읽히지 않는다. <span class="badge hot">증상 발생</span></li>
+      <li>새 사용자는 <code>displayName</code>과 <code>profile</code> 없이 생성된다. 기존 사용자는 이름과 사진이 그대로 비어 있다.</li>
+      <li class="hot">기존 사용자가 이번 로그인에서 관리자가 되거나 팀을 배정받으면, <code>profile</code>이 <code>null</code>인 객체가 PUT으로 저장되어 기존 프로필이 지워진다. <span class="badge hot">증상 발생</span></li>
+      <li>서버가 <code>name=jdoe</code>를 붙여 <code>/auth/callback</code>으로 리다이렉트한다.</li>
+      <li><code>SamlCallback</code>이 <code>name: 'jdoe'</code>, <code>picture: ''</code>로 <code>oidcUser</code>를 만들고 <code>handleSuccessfulLogin</code>을 부른다.</li>
+      <li class="hot"><code>GET /users/loggedInUser</code> 응답의 <code>displayName</code>이 비어 있으므로 <code>checkIfUpdateRequired</code>가 <code>displayName: 'jdoe'</code>를 PATCH한다. 사진은 없으므로 건너뛴다. <span class="badge hot">증상 발생</span></li>
+      <li><code>UserProfileIcon</code>이 <code>jdoe</code>와 머리글자 아바타를 그린다.</li>
+    </ol>
+    <p>public 클라이언트에서는 브라우저가 IdP 프로필을 직접 받는다. 8~9단계에 실제 <code>name</code>과 <code>picture</code>가 들어가므로 프론트엔드의 PATCH로 값이 채워진다.</p>
+  </div>
+
+  <h2>모듈별 상세 동작</h2>
+
+  <div class="card hot">
+    <h3><code>AuthenticationCodeFlowHandler.java</code> <span class="badge role">서버 인증 핸들러</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>confidential OIDC의 로그인, 콜백, 갱신을 처리한다. 콜백에서 사용자를 찾거나 만든다.</dd>
+      <dt>입력</dt><dd>IdP 콜백 요청, ID 토큰 클레임</dd>
+      <dt>동작</dt><dd>신원을 해석하고 이메일 우선 흐름 또는 기존 흐름으로 사용자를 얻는다. 역할을 동기화하고 로그인 시각과 세션을 저장한 뒤 리다이렉트한다.</dd>
+      <dt>출력</dt><dd>저장된 <code>User</code>, 토큰을 붙인 리다이렉트</dd>
+      <dt>이슈 관계</dt><dd><strong>고칠 곳.</strong> 표시 이름과 사진이 버려지고 프로필이 지워지는 지점이다. 기존 흐름은 기존 사용자의 표시 이름을 확인하지 않고, 새 사용자도 표시 이름 없이 만든다.</dd>
+    </dl>
+    <p><code>identity.displayName()</code>을 넘기지 않는다 (650행).</p>
+    <pre><code><span class="ln">646</span>      OidcIdentityResolver.ResolvedOidcIdentity identity = resolveOidcIdentity(claims);
+<span class="ln">647</span>      User user =
+<span class="ln">648</span>          identity.emailFirstFlow()
+<span class="ln">649</span>              ? getOrCreateEmailFirstOidcUser(identity.email(), identity.displayName(), claims)
+<span class="hl"><span class="ln">650</span>              : getOrCreateOidcUser(identity.userName(), identity.email(), claims);</span>
+<span class="ln">651</span>      syncRolesFromProvider(user, claims);</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-service/src/main/java/org/openmetadata/service/security/AuthenticationCodeFlowHandler.java#L646-L651">AuthenticationCodeFlowHandler.java:646-651</a>
+    <p>일부 필드만 읽고(1195행) 전체를 저장한다(1218행).</p>
+    <pre><code><span class="ln">1194</span>      User user =
+<span class="hl"><span class="ln">1195</span>          Entity.getEntityByName(Entity.USER, userName, "id,roles,teams", Include.NON_DELETED);</span></code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-service/src/main/java/org/openmetadata/service/security/AuthenticationCodeFlowHandler.java#L1194-L1195">AuthenticationCodeFlowHandler.java:1194-1195</a>
+    <pre><code><span class="ln">1213</span>      // Assign teams from claims if provided (this only adds, doesn't remove existing teams)
+<span class="ln">1214</span>      boolean teamsAssigned = UserUtil.assignTeamsFromClaim(user, teamsFromClaim);
+<span class="ln">1215</span>      needsUpdate = needsUpdate || teamsAssigned;
+<span class="ln">1216</span>
+<span class="ln">1217</span>      if (needsUpdate) {
+<span class="hl"><span class="ln">1218</span>        UserUtil.addOrUpdateUser(user);</span>
+<span class="ln">1219</span>      }
+<span class="ln">1220</span>
+<span class="ln">1221</span>      return user;</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-service/src/main/java/org/openmetadata/service/security/AuthenticationCodeFlowHandler.java#L1213-L1221">AuthenticationCodeFlowHandler.java:1213-1221</a>
+    <p>새 사용자에 표시 이름과 프로필이 없다(1245행).</p>
+    <pre><code><span class="ln">1243</span>      User newUser =
+<span class="ln">1244</span>          UserUtil.getUser(
+<span class="hl"><span class="ln">1245</span>                  userName, new CreateUser().withName(userName).withEmail(email).withIsBot(false))</span>
+<span class="ln">1246</span>              .withIsAdmin(isAdmin)
+<span class="ln">1247</span>              .withIsEmailVerified(true);</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-service/src/main/java/org/openmetadata/service/security/AuthenticationCodeFlowHandler.java#L1243-L1247">AuthenticationCodeFlowHandler.java:1243-1247</a>
+    <p>로그인 이름을 <code>name</code>으로 보낸다(1154행).</p>
+    <pre><code><span class="ln">1152</span>    String validatedRedirectUri = requireRedirectUriOrDefault(redirectUri);
+<span class="ln">1153</span>    SecurityUtil.sendRedirectWithToken(
+<span class="hl"><span class="ln">1154</span>        response, validatedRedirectUri, accessToken, user.getEmail(), user.getName());</span></code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-service/src/main/java/org/openmetadata/service/security/AuthenticationCodeFlowHandler.java#L1152-L1154">AuthenticationCodeFlowHandler.java:1152-1154</a>
+  </div>
+
+  <div class="card">
+    <h3><code>OidcIdentityResolver.java</code> <span class="badge role">신원 해석 클래스</span></h3>
+    <dl>
+      <dt>역할</dt><dd>클레임에서 사용자 이름, 이메일, 표시 이름을 정하고 어느 흐름을 쓸지 알려 준다.</dd>
+      <dt>입력</dt><dd>클레임 맵, 인증·권한 설정</dd>
+      <dt>동작</dt><dd><code>emailClaim</code>이 있고 <code>jwtPrincipalClaimsMapping</code>이 비어 있을 때만 이메일 우선 흐름이다(104-106행). 이슈의 재현 설정은 기존 흐름이다.</dd>
+      <dt>출력</dt><dd><code>ResolvedOidcIdentity(userName, email, displayName, emailFirstFlow)</code></dd>
+      <dt>이슈 관계</dt><dd><strong>전제가 되는 곳.</strong> 표시 이름은 이미 올바르게 구한다. 사진 필드는 없다.</dd>
+    </dl>
+    <pre><code><span class="ln">92</span>    String displayName = extractDisplayNameFromClaims(claims);
+<span class="ln">93</span>    return new ResolvedOidcIdentity(userName, email, displayName, false);</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-service/src/main/java/org/openmetadata/service/security/OidcIdentityResolver.java#L92-L93">OidcIdentityResolver.java:92-93</a>
+  </div>
+
+  <div class="card">
+    <h3><code>SecurityUtil.java</code> <span class="badge role">인증 유틸</span></h3>
+    <dl>
+      <dt>역할</dt><dd>클레임 추출과 토큰 리다이렉트 생성을 맡는다.</dd>
+      <dt>입력</dt><dd>클레임 맵</dd>
+      <dt>동작</dt><dd><code>extractDisplayNameFromClaims</code>(396-444행)는 <code>name</code> → <code>displayName</code> → <code>displayname</code> → <code>given_name</code> + <code>family_name</code> → 둘 중 있는 값 순서로 찾는다. 리다이렉트는 <code>id_token</code>, <code>email</code>, <code>name</code>만 담는다(717-727행).</dd>
+      <dt>출력</dt><dd>표시 이름 또는 <code>null</code></dd>
+      <dt>이슈 관계</dt><dd>이름 추출은 원하는 동작과 이미 맞는다. <code>picture</code>를 꺼내는 함수는 없다.</dd>
+    </dl>
+    <pre><code><span class="ln">401</span>    // Try direct name claims (name, displayName, displayname)
+<span class="ln">402</span>    String nameClaim = getClaimOrObject(claims.get("name"));
+<span class="ln">403</span>    if (!nullOrEmpty(nameClaim)) {
+<span class="ln">404</span>      return nameClaim.trim();
+<span class="ln">405</span>    }</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-service/src/main/java/org/openmetadata/service/security/SecurityUtil.java#L401-L405">SecurityUtil.java:401-405</a>
+  </div>
+
+  <div class="card">
+    <h3><code>UserUtil.java</code> <span class="badge role">사용자 유틸</span></h3>
+    <dl>
+      <dt>역할</dt><dd>사용자 객체 생성, 저장, 팀 배정, 역할 동기화를 맡는다.</dd>
+      <dt>입력</dt><dd><code>User</code>, <code>CreateUser</code>, 팀 이름, 역할</dd>
+      <dt>동작</dt><dd><code>addOrUpdateUser</code>(475-503행)는 받은 객체를 그대로 <code>createOrUpdate</code>에 넘긴다. <code>getUser</code>(800-822행)는 <code>CreateUser</code>의 <code>displayName</code>과 <code>profile</code>을 옮기므로 비어 있으면 그대로 비어 있다.</dd>
+      <dt>출력</dt><dd>저장된 <code>User</code></dd>
+      <dt>이슈 관계</dt><dd><strong>영향을 주고받는 곳.</strong> 호출자가 필드를 모두 읽었다는 전제에서만 안전하다. LDAP, SAML, 관리자 초기 생성도 함께 쓴다. <code>reSyncUserRolesFromToken</code>(752-798행)은 바뀐 필드만 PATCH하므로 프로필을 지우지 않는다.</dd>
+    </dl>
+    <pre><code><span class="ln">487</span>      // Perform the actual create/update
+<span class="ln">488</span>      PutResponse&lt;User&gt; addedUser = userRepository.createOrUpdate(null, user, ADMIN_USER_NAME);</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-service/src/main/java/org/openmetadata/service/util/UserUtil.java#L487-L488">UserUtil.java:487-488</a>
+  </div>
+
+  <div class="card">
+    <h3><code>UserRepository.java</code> <span class="badge role">저장소</span></h3>
+    <dl>
+      <dt>역할</dt><dd>사용자 조회, 필드 정리, 변경 비교와 저장을 맡는다.</dd>
+      <dt>입력</dt><dd>요청 필드 목록, 저장할 <code>User</code></dd>
+      <dt>동작</dt><dd>요청하지 않은 필드를 <code>null</code>로 비운다. PUT에서는 원본의 모든 갱신 필드를 읽어 새 객체와 비교하고, 없어진 값을 삭제로 처리한다.</dd>
+      <dt>출력</dt><dd>저장된 사용자</dd>
+      <dt>이슈 관계</dt><dd><strong>전제가 되는 곳.</strong> 프로필이 지워지는 메커니즘이다. 이를 막는 <code>getAuthUpdateFields()</code>가 이미 있지만 기존 OIDC 흐름은 쓰지 않는다.</dd>
+    </dl>
+    <pre><code><span class="ln">508</span>  public void clearFields(User user, Fields fields) {
+<span class="hl"><span class="ln">509</span>    user.setProfile(fields.contains("profile") ? user.getProfile() : null);</span></code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/UserRepository.java#L508-L509">UserRepository.java:508-509</a>
+    <pre><code><span class="ln">1902</span>      compareAndUpdate(
+<span class="ln">1903</span>          "profile",
+<span class="ln">1904</span>          () -&gt; recordChange("profile", original.getProfile(), updated.getProfile(), true));</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/UserRepository.java#L1902-L1904">UserRepository.java:1902-1904</a>
+    <pre><code><span class="ln">838</span>  public Fields getAuthUpdateFields() {
+<span class="ln">839</span>    Set&lt;String&gt; fields = new HashSet&lt;&gt;(putFields.getFieldList());
+<span class="ln">840</span>    fields.addAll(Set.of("lastLoginTime", "lastActivityTime"));
+<span class="ln">841</span>    return new Fields(fields);
+<span class="ln">842</span>  }</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/UserRepository.java#L838-L842">UserRepository.java:838-842</a>
+  </div>
+
+  <div class="card">
+    <h3><code>EmailFirstUserProvisioner.java</code> <span class="badge role">사용자 조회·생성 클래스</span></h3>
+    <dl>
+      <dt>역할</dt><dd>OIDC, SAML, LDAP의 이메일 우선 흐름에서 사용자를 찾거나 만든다.</dd>
+      <dt>입력</dt><dd>이메일, 표시 이름, IdP subject</dd>
+      <dt>동작</dt><dd>전체 갱신 필드로 사용자를 읽고 표시 이름을 동기화한 뒤 바뀐 경우에만 저장한다. 그래서 프로필 유실을 피한다.</dd>
+      <dt>출력</dt><dd><code>User</code></dd>
+      <dt>이슈 관계</dt><dd>재현 설정에서는 실행되지 않는다. 다만 사진을 받지 않는 점은 같다. 또 <code>syncDisplayName</code>은 저장된 이름과 제공자 이름이 다르면 덮어쓰므로, <code>emailClaim</code>을 설정한 환경에서는 "직접 정한 이름 유지"와 맞지 않는다.</dd>
+    </dl>
+    <pre><code><span class="ln">172</span>  private boolean syncDisplayName(User user, String displayName) {
+<span class="hl"><span class="ln">173</span>    if (displayName == null || displayName.isBlank() || displayName.equals(user.getDisplayName())) {</span>
+<span class="ln">174</span>      return false;
+<span class="ln">175</span>    }
+<span class="ln">176</span>    LOG.debug(
+<span class="ln">177</span>        "Updating displayName for user {} from '{}' to '{}'",
+<span class="ln">178</span>        user.getName(),
+<span class="ln">179</span>        user.getDisplayName(),
+<span class="ln">180</span>        displayName);
+<span class="hl"><span class="ln">181</span>    user.setDisplayName(displayName);</span>
+<span class="ln">182</span>    return true;
+<span class="ln">183</span>  }</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-service/src/main/java/org/openmetadata/service/security/EmailFirstUserProvisioner.java#L172-L183">EmailFirstUserProvisioner.java:172-183</a>
+  </div>
+
+  <div class="card">
+    <h3><code>SamlAuthServletHandler.java</code> <span class="badge role">서버 인증 핸들러</span></h3>
+    <dl>
+      <dt>역할</dt><dd>SAML 로그인을 처리한다.</dd>
+      <dt>입력</dt><dd>SAML assertion</dd>
+      <dt>동작</dt><dd><code>getOrCreateUser</code>(631-700행)는 표시 이름이 비어 있을 때만 채운다. 사용자는 <code>"id,roles,teams,isAdmin,email"</code>로 읽고 바뀌면 <code>addOrUpdateUser</code>로 저장한다.</dd>
+      <dt>출력</dt><dd><code>User</code>, 표시 이름을 담은 리다이렉트(367-372행)</dd>
+      <dt>이슈 관계</dt><dd>이슈 범위 밖이지만 <strong>같은 프로필 유실 구조</strong>를 가진다. "비어 있을 때만 이름을 채우는" 기존 동작의 참고 예이기도 하다.</dd>
+    </dl>
+    <pre><code><span class="ln">662</span>      // Update display name only if user doesn't already have one set
+<span class="ln">663</span>      if (!nullOrEmpty(displayName) &amp;&amp; nullOrEmpty(existingUser.getDisplayName())) {
+<span class="ln">664</span>        LOG.debug("Setting display name for user {} to '{}'", username, displayName);
+<span class="ln">665</span>        existingUser.setDisplayName(displayName);
+<span class="ln">666</span>        needsUpdate = true;
+<span class="ln">667</span>      }</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-service/src/main/java/org/openmetadata/service/security/auth/SamlAuthServletHandler.java#L662-L667">SamlAuthServletHandler.java:662-667</a>
+  </div>
+
+  <div class="card">
+    <h3><code>SamlCallback.tsx</code> <span class="badge role">페이지 컴포넌트</span></h3>
+    <dl>
+      <dt>역할</dt><dd>SAML과 confidential OIDC의 리다이렉트(<code>/auth/callback</code>)를 받아 로그인을 마친다.</dd>
+      <dt>입력</dt><dd>URL의 <code>id_token</code>, <code>name</code>, <code>email</code></dd>
+      <dt>동작</dt><dd>토큰을 저장하고 <code>oidcUser</code>를 만들어 <code>handleSuccessfulLogin</code>을 부른다. ID 토큰의 클레임은 읽지 않는다.</dd>
+      <dt>출력</dt><dd>로그인 처리 호출, 로딩 화면</dd>
+      <dt>이슈 관계</dt><dd>사진이 항상 비고 이름은 서버가 보낸 로그인 이름이 된다.</dd>
+    </dl>
+    <pre><code><span class="ln">58</span>      const oidcUser: OidcUser = {
+<span class="ln">59</span>        id_token: idToken,
+<span class="ln">60</span>        scope: '',
+<span class="ln">61</span>        profile: {
+<span class="ln">62</span>          email: email || '',
+<span class="hl"><span class="ln">63</span>          name: name || '',</span>
+<span class="hl"><span class="ln">64</span>          picture: '',</span>
+<span class="ln">65</span>          locale: '',
+<span class="ln">66</span>          sub: '',
+<span class="ln">67</span>        },
+<span class="ln">68</span>      };</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-ui/src/main/resources/ui/src/pages/SamlCallback/SamlCallback.tsx#L58-L68">SamlCallback.tsx:58-68</a>
+  </div>
+
+  <div class="card">
+    <h3><code>AuthProvider.util.ts</code> <span class="badge role">프론트엔드 인증 유틸</span></h3>
+    <dl>
+      <dt>역할</dt><dd>로그인 사용자 정보를 앱에서 쓰는 프로필로 바꾼다.</dd>
+      <dt>입력</dt><dd><code>OidcUser</code>, 클레임 설정, <code>clientType</code></dd>
+      <dt>동작</dt><dd>public이면 <code>getNameFromUserData</code>로 이름과 사진을 만들고, confidential이면 <code>name</code>과 <code>email</code>만 남긴다(498-514행).</dd>
+      <dt>출력</dt><dd><code>OidcUser</code></dd>
+      <dt>이슈 관계</dt><dd>주석은 표시 이름을 서버가 처리한다고 하지만, 기존 흐름의 서버는 처리하지 않는다. 두 쪽의 전제가 어긋난다.</dd>
+    </dl>
+    <pre><code><span class="ln">508</span>        : {
+<span class="ln">509</span>            // For confidential clients, backend handles displayName extraction
+<span class="ln">510</span>            // via AuthenticationCodeFlowHandler during OAuth2 code flow
+<span class="ln">511</span>            name: user.profile?.name ?? '',
+<span class="ln">512</span>            email: user.profile?.email ?? '',
+<span class="ln">513</span>          },</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-ui/src/main/resources/ui/src/utils/AuthProvider.util.ts#L508-L513">AuthProvider.util.ts:508-513</a>
+  </div>
+
+  <div class="card">
+    <h3><code>UserDataUtils.ts</code> <span class="badge role">프론트엔드 사용자 유틸</span></h3>
+    <dl>
+      <dt>역할</dt><dd>저장된 사용자와 로그인 정보를 비교해 빈 이름과 새 사진을 서버에 저장한다.</dd>
+      <dt>입력</dt><dd><code>loggedInUser</code> 응답, 변환된 <code>OidcUser</code></dd>
+      <dt>동작</dt><dd>이메일이 다르면 아무것도 바꾸지 않는다. <code>displayName</code>이 비어 있으면 받은 이름으로, 사진이 있으면 받은 사진으로 PATCH한다. public의 사진 크기별 URL은 <code>getImages</code>(38-48행)가 <code>s96-c</code>를 치환해 만든다.</dd>
+      <dt>출력</dt><dd>갱신된 <code>User</code></dd>
+      <dt>이슈 관계</dt><dd>로그인 이름을 <code>displayName</code>으로 저장하는 곳이다. 서버가 먼저 표시 이름을 채우면 이 PATCH는 일어나지 않는다.</dd>
+    </dl>
+    <pre><code><span class="ln">122</span>  const hasNewDisplayName =
+<span class="ln">123</span>    !existingUserDetails.displayName &amp;&amp; updatedUserData.displayName;</code></pre>
+    <pre><code><span class="ln">135</span>  if (hasNewDisplayName) {
+<span class="hl"><span class="ln">136</span>    finalData.displayName = updatedUserData.displayName;</span>
+<span class="ln">137</span>  }</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-ui/src/main/resources/ui/src/utils/UserDataUtils.ts#L122-L137">UserDataUtils.ts:122-137</a>
+  </div>
+
+  <div class="card">
+    <h3><code>UserProfileIcon.component.tsx</code> <span class="badge role">컴포넌트</span></h3>
+    <dl>
+      <dt>역할</dt><dd>상단 사용자 메뉴의 아바타와 이름을 그린다.</dd>
+      <dt>입력</dt><dd><code>useApplicationStore</code>의 <code>currentUser</code></dd>
+      <dt>동작</dt><dd><code>profile.images</code>에서 URL을 얻으면 이미지를, 없으면 <code>ProfilePicture</code>(머리글자)를 그린다. 이름은 <code>displayName</code>이 없으면 <code>name</code>을 쓴다(<code>EntityNameUtils.ts:27-32</code>).</dd>
+      <dt>출력</dt><dd>사용자 메뉴</dd>
+      <dt>이슈 관계</dt><dd>증상이 보이는 곳이다. 저장된 값을 그대로 표시할 뿐 원인은 아니다.</dd>
+    </dl>
+    <pre><code><span class="ln">128</span>  const profilePicture = getImageWithResolutionAndFallback(
+<span class="ln">129</span>    ImageQuality['6x'],
+<span class="ln">130</span>    currentUser?.profile?.images
+<span class="ln">131</span>  );</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-ui/src/main/resources/ui/src/components/Settings/Users/UserProfileIcon/UserProfileIcon.component.tsx#L128-L131">UserProfileIcon.component.tsx:128-131</a>
+  </div>
+
+  <div class="card">
+    <h3><code>profile.json</code> <span class="badge role">스키마</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>User.profile</code>의 형태를 정한다.</dd>
+      <dt>입력</dt><dd>없음</dd>
+      <dt>동작</dt><dd><code>images</code>는 <code>image</code>, <code>image24</code>~<code>image512</code>를 가지며 모두 URI 형식이다(29-64행). <code>profile</code>에는 <code>subscription</code>도 있다(66-73행).</dd>
+      <dt>출력</dt><dd>Java <code>Profile</code>, <code>ImageList</code> 타입</dd>
+      <dt>이슈 관계</dt><dd><strong>전제가 되는 곳.</strong> 사진을 저장할 자리는 이미 있다. 사진을 갱신할 때 <code>profile</code> 전체를 바꾸면 <code>subscription</code>이 사라진다.</dd>
+    </dl>
+    <pre><code><span class="ln">66</span>  "properties": {
+<span class="ln">67</span>    "images": {
+<span class="ln">68</span>      "$ref": "#/definitions/imageList"
+<span class="ln">69</span>    },
+<span class="ln">70</span>    "subscription": {
+<span class="ln">71</span>      "$ref": "#/definitions/messagingProvider"
+<span class="ln">72</span>    }
+<span class="ln">73</span>  },</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-spec/src/main/resources/json/schema/type/profile.json#L66-L73">profile.json:66-73</a>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li>이미 <code>displayName</code>에 로그인 이름이 저장된 사용자를 어떻게 다룰지는 이슈에 없다. "비어 있을 때만 채우기"로는 이들의 이름이 바뀌지 않는다.</li>
+    <li><code>emailClaim</code>을 설정한 흐름에서 직접 정한 표시 이름을 덮어쓰는 동작까지 이번 범위인지 확인이 필요하다.</li>
+    <li>콜백은 ID 토큰의 클레임만 읽으며, 서버 로그인 코드에서 UserInfo 엔드포인트 호출을 찾지 못했다. 제공자가 <code>name</code>이나 <code>picture</code>를 UserInfo로만 주면 값을 얻을 수 없다 <span class="badge guess">추정</span></li>
+    <li><code>GET /api/v1/users/loggedInUser</code>는 <code>fields</code>에 <code>profile</code>이 없으면 저장된 사진도 응답에서 빠진다. API로 확인할 때는 <code>?fields=profile</code>을 붙여야 한다.</li>
+    <li>실제 IdP로 재현하지 않았고 코드만 읽어 확인했다. 이슈의 "1.12.4 이상"이라는 버전 조건도 확인하지 못했다.</li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul class="files">
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-service/src/main/java/org/openmetadata/service/security/AuthenticationCodeFlowHandler.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/security/AuthenticationCodeFlowHandler.java</code></a> — confidential OIDC 콜백과 사용자 조회·생성</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-service/src/main/java/org/openmetadata/service/security/OidcIdentityResolver.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/security/OidcIdentityResolver.java</code></a> — 클레임에서 신원과 표시 이름 해석</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-service/src/main/java/org/openmetadata/service/security/SecurityUtil.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/security/SecurityUtil.java</code></a> — 클레임 추출과 리다이렉트 생성</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-service/src/main/java/org/openmetadata/service/security/EmailFirstUserProvisioner.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/security/EmailFirstUserProvisioner.java</code></a> — 이메일 우선 흐름의 사용자 조회·생성</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-service/src/main/java/org/openmetadata/service/util/UserUtil.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/util/UserUtil.java</code></a> — 사용자 생성·저장, 팀 배정</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/UserRepository.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/UserRepository.java</code></a> — 필드 비우기와 PUT 비교</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java#L4259-L4319"><code>openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java</code></a> — <code>createOrUpdate</code>의 전체 필드 비교 (4259-4319행)</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-service/src/main/java/org/openmetadata/service/security/auth/SamlAuthServletHandler.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/security/auth/SamlAuthServletHandler.java</code></a> — 같은 부분 조회 구조를 가진 SAML 흐름</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-service/src/main/java/org/openmetadata/service/resources/teams/UserResource.java#L548-L589"><code>openmetadata-service/src/main/java/org/openmetadata/service/resources/teams/UserResource.java</code></a> — <code>loggedInUser</code> API (548-589행)</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-ui/src/main/resources/ui/src/pages/SamlCallback/SamlCallback.tsx"><code>openmetadata-ui/src/main/resources/ui/src/pages/SamlCallback/SamlCallback.tsx</code></a> — <code>/auth/callback</code> 처리</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-ui/src/main/resources/ui/src/components/Auth/AuthProviders/AuthProvider.tsx#L807-L871"><code>openmetadata-ui/src/main/resources/ui/src/components/Auth/AuthProviders/AuthProvider.tsx</code></a> — 로그인 후 사용자 조회와 상태 저장 (807-871행)</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-ui/src/main/resources/ui/src/utils/AuthProvider.util.ts"><code>openmetadata-ui/src/main/resources/ui/src/utils/AuthProvider.util.ts</code></a> — <code>clientType</code>별 프로필 변환</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-ui/src/main/resources/ui/src/utils/UserDataUtils.ts"><code>openmetadata-ui/src/main/resources/ui/src/utils/UserDataUtils.ts</code></a> — 이름과 사진 PATCH</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-ui/src/main/resources/ui/src/components/Settings/Users/UserProfileIcon/UserProfileIcon.component.tsx"><code>openmetadata-ui/src/main/resources/ui/src/components/Settings/Users/UserProfileIcon/UserProfileIcon.component.tsx</code></a> — 사용자 메뉴 표시</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-spec/src/main/resources/json/schema/type/profile.json"><code>openmetadata-spec/src/main/resources/json/schema/type/profile.json</code></a> — 프로필 스키마</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/6a1b1d95f2abaaae4291456080ba1814a6b84976/openmetadata-service/src/test/java/org/openmetadata/service/security/AuthenticationCodeFlowHandlerTest.java#L730-L747"><code>openmetadata-service/src/test/java/org/openmetadata/service/security/AuthenticationCodeFlowHandlerTest.java</code></a> — <code>getOrCreateOidcUser</code>를 세 인자 시그니처의 리플렉션으로 호출하는 테스트 (730-747행)</li>
+  </ul>
+
+  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+<!-- codebase-map:start -->
+<!-- codebase-map: 측정용 블록 (inject_snippet.py가 자동 삽입, 직접 수정하지 말 것) -->
+<!-- 1) manifest: HTML이 "고칠 곳"이라고 판단한 파일 목록 (관련도 높은 순, 저장소 루트 기준 상대 경로) -->
+<script type="application/json" id="codebase-map-manifest">{"issue": "OPUSR1-12", "generated_at": "2026-12-24T10:04:05+00:00", "files": ["openmetadata-service/src/main/java/org/openmetadata/service/security/AuthenticationCodeFlowHandler.java", "openmetadata-service/src/main/java/org/openmetadata/service/security/SecurityUtil.java", "openmetadata-service/src/main/java/org/openmetadata/service/util/UserUtil.java", "openmetadata-service/src/main/java/org/openmetadata/service/security/EmailFirstUserProvisioner.java", "openmetadata-service/src/main/java/org/openmetadata/service/security/OidcIdentityResolver.java", "openmetadata-service/src/test/java/org/openmetadata/service/security/AuthenticationCodeFlowHandlerTest.java", "openmetadata-service/src/main/java/org/openmetadata/service/security/auth/SamlAuthServletHandler.java", "openmetadata-service/src/test/java/org/openmetadata/service/security/SecurityUtilTest.java", "openmetadata-service/src/test/java/org/openmetadata/service/security/EmailFirstUserProvisionerTest.java", "openmetadata-ui/src/main/resources/ui/src/pages/SamlCallback/SamlCallback.tsx", "openmetadata-ui/src/main/resources/ui/src/utils/AuthProvider.util.ts", "openmetadata-ui/src/main/resources/ui/src/utils/UserDataUtils.ts"]}</script>
+
+<!-- 2) 피드백 패널 -->
+<style>
+  #cbm-feedback { position: fixed; right: 16px; bottom: 16px; z-index: 2147483647;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #fff; color: #1f2328; border: 1px solid #d0d7de; border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12); padding: 12px 14px; width: 260px; }
+  #cbm-feedback p { margin: 0 0 8px; font-weight: 600; }
+  #cbm-feedback .cbm-row { display: flex; gap: 6px; }
+  #cbm-feedback button { flex: 1; padding: 6px 4px; border: 1px solid #d0d7de; border-radius: 6px;
+    background: #f6f8fa; color: inherit; font: inherit; cursor: pointer; }
+  #cbm-feedback button:hover:not(:disabled) { background: #eaeef2; }
+  #cbm-feedback button:disabled { cursor: default; opacity: .55; }
+  #cbm-feedback button.cbm-picked { border-color: #0969da; background: #ddf4ff; }
+  #cbm-feedback textarea { box-sizing: border-box; width: 100%; margin: 8px 0 6px; padding: 6px 8px;
+    border: 1px solid #d0d7de; border-radius: 6px; background: #fff; color: inherit; font: inherit; resize: vertical; }
+  #cbm-feedback .cbm-msg { margin-top: 8px; color: #59636e; min-height: 1em; }
+  #cbm-feedback .cbm-close { position: absolute; top: 4px; right: 8px; border: 0; background: none;
+    flex: none; padding: 2px; color: #59636e; }
+</style>
+<div id="cbm-feedback" role="region" aria-label="분석 피드백">
+  <button class="cbm-close" type="button" aria-label="닫기">×</button>
+  <p>이 분석이 이슈 파악에 도움이 됐나요?</p>
+  <div class="cbm-row">
+    <button type="button" data-vote="helpful">도움됨</button>
+    <button type="button" data-vote="not_helpful">도움 안 됨</button>
+    <button type="button" data-vote="wrong">분석 오류</button>
+  </div>
+  <textarea rows="3" maxlength="1000" aria-label="의견" placeholder="의견을 남겨 주세요 (선택)"></textarea>
+  <div class="cbm-row"><button type="button" class="cbm-save">저장</button></div>
+  <div class="cbm-msg" aria-live="polite"></div>
+</div>
+
+<!-- 3) 열람 기록 + 투표 전송 -->
+<script>
+(function () {
+  var SINK_URL = "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec";
+  var VIEWER_KEY = "codebase-map-viewer";
+  var LABELS = { helpful: "도움됨", not_helpful: "도움 안 됨", wrong: "분석 오류" };
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function getViewer(ask) {
+    var v = store(VIEWER_KEY);
+    if (!v && ask) {
+      v = (window.prompt("측정용으로 GitHub 아이디를 입력해 주세요 (처음 한 번만 물어봐요)") || "").trim();
+      if (v) store(VIEWER_KEY, v);
+    }
+    return v;
+  }
+
+  var manifest;
+  try { manifest = JSON.parse(document.getElementById("codebase-map-manifest").textContent); } catch (e) { return; }
+  var issue = manifest.issue;
+  var voteKey = "codebase-map-vote:" + issue;
+
+  // --- 열람 기록 (실패해도 HTML 사용에는 영향 없음)
+  try {
+    var viewPayload = JSON.stringify({ type: "view", issue: issue, viewer: getViewer(true) || "unknown",
+                                       page: String(location.href).slice(0, 200) });
+    if (navigator.sendBeacon) navigator.sendBeacon(SINK_URL, new Blob([viewPayload], { type: "text/plain" }));
+    else fetch(SINK_URL, { method: "POST", mode: "no-cors", body: viewPayload });
+  } catch (e) {}
+
+  // --- 투표 + 의견 (저장한 뒤에도 바꿔서 다시 저장할 수 있다)
+  var panel = document.getElementById("cbm-feedback");
+  var msg = panel.querySelector(".cbm-msg");
+  var buttons = panel.querySelectorAll("button[data-vote]");
+  var opinion = panel.querySelector("textarea");
+  var saveButton = panel.querySelector(".cbm-save");
+  var picked = null;
+  panel.querySelector(".cbm-close").onclick = function () { panel.style.display = "none"; };
+
+  function pick(vote) {
+    picked = vote;
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i].getAttribute("data-vote") === vote;
+      buttons[i].className = on ? "cbm-picked" : "";
+      buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) buttons[i].disabled = busy;
+    opinion.disabled = saveButton.disabled = busy;
+  }
+
+  function save() {
+    if (!picked) { msg.textContent = "세 가지 중 하나를 먼저 골라 주세요."; return; }
+    var viewer = getViewer(true);
+    if (!viewer) { msg.textContent = "GitHub 아이디가 있어야 저장할 수 있어요."; return; }
+    var data = { vote: picked, reason: opinion.value.trim() };
+    setBusy(true);
+    msg.textContent = "저장 중...";
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(SINK_URL, { method: "POST",
+                      body: JSON.stringify({ type: "vote", issue: issue, viewer: viewer, vote: data.vote,
+                                             reason: data.reason, update: true }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.ok) {
+          store(voteKey, JSON.stringify(data));
+          saveButton.textContent = "수정 저장";
+          msg.textContent = res.updated ? "수정했어요." : "저장했어요. 나중에 바꿀 수 있어요.";
+        } else if (res.error === "already_voted") {
+          msg.textContent = "수정 실패: 이미 '" + (LABELS[res.vote] || res.vote) + "'(으)로 저장돼 있어요.";
+        } else { msg.textContent = "저장 실패: " + res.error; }
+      })
+      .catch(function () { msg.textContent = "저장에 실패했어요. 잠시 후 다시 눌러 주세요."; })
+      .then(function () { setBusy(false); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { pick(this.getAttribute("data-vote")); };
+  }
+  saveButton.onclick = save;
+
+  try {
+    var previous = JSON.parse(store(voteKey));
+    if (previous && LABELS[previous.vote]) {
+      pick(previous.vote);
+      opinion.value = previous.reason || "";
+      saveButton.textContent = "수정 저장";
+      msg.textContent = "이전에 저장한 내용이에요. 바꿔서 다시 저장할 수 있어요.";
+    }
+  } catch (e) {}
+})();
+</script>
+<!-- codebase-map:end -->
+</body>
+</html>
