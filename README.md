@@ -14,7 +14,7 @@
 | `.github/kb/` | 정적 분석 KB 생성 스크립트와 사용법. 지금은 테스트의 `kb` 조건에서만 쓴다. 모듈 관계도(`module_map.py`, `MODULE_PROMPT.md`, `areas.json`)도 여기에 있다 |
 | `map-base`, `map-test-rN` 브랜치 | 모듈 관계도(`module-map/`). `map-base` 는 이슈를 보기 전의 처음 상태, `map-test-rN` 은 N회차에서 이슈마다 채운 상태 |
 | `.claude/skills/issue-explainer/` | 이슈 설명 스킬과 HTML 템플릿 |
-| `.github/codebase-map/` | 투표·의견 패널, 시트 전송, 설정 |
+| `.github/doc-feedback/` | 투표·의견 패널, 시트 전송, 설정 |
 
 ## 이슈 설명 자동 생성 (Issue Explainer)
 이슈 등록 → 이슈와 해결에 필요한 모듈 관계 분석 → 설명 HTML 생성 순서로 진행한다. 저장소 구성원이 쓴 이슈만 자동 실행한다.
@@ -31,7 +31,7 @@
 
 설치 (관리자 1회)
 1. Actions 시크릿 등록: `CLAUDE_CODE_OAUTH_TOKEN` (`claude setup-token` 으로 발급), `CODEBASE_MAP_SINK_URL`, `CODEBASE_MAP_TOKEN` (Hello-Job 과 같은 값)
-2. 구글 시트의 Apps Script 를 `.github/codebase-map/apps-script/Code.gs` 로 바꾸고 배포 관리 → 수정 → 새 버전으로 배포. 하지 않으면 투표 수정이 저장되지 않는다
+2. 구글 시트의 Apps Script 를 `.github/doc-feedback/apps-script/Code.gs` 로 바꾸고 배포 관리 → 수정 → 새 버전으로 배포. 하지 않으면 투표 수정이 저장되지 않는다
 3. `issue-docs` 브랜치를 만들고 Settings → Pages 를 `issue-docs` / `docs` 로 설정
 
 ## 테스트
