@@ -106,6 +106,7 @@ jobs:
       map_save: ${{ inputs.condition == 'map' }}
       map_after: ${{ matrix.after }}
       map_name: ${{ matrix.case }}
+      model: ${{ inputs.condition == 'opus' && 'claude-opus-5-6' || 'claude-sonnet-5-5' }}
       artifact: result-${{ inputs.condition }}-${{ matrix.case }}-r${{ matrix.round }}
     secrets: inherit
 
