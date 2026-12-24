@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#13 Data Product의 자산 추가 화면과 도메인 검증 규칙이 하위 도메인의 자산을 무시함</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }
+  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; overflow-wrap: normal; }
+  .ln { color: var(--muted); user-select: none; display: inline-block; width: 5ch; text-align: right; margin-right: 12px; }
+  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }
+  .diagram { overflow-x: auto; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .diagram svg text { fill: var(--text); font: 13px -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }
+  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .diagram svg text.edge-label { fill: var(--muted); font-size: 11px; }
+  .legend { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+  .legend .swatch { width: 14px; height: 14px; border-radius: 3px; background: var(--hot-soft); border: 1.5px solid var(--hot); }
+  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }
+  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  ol.flow li.hot { border-left-color: var(--hot); }
+  ol.flow li.hot::before { background: var(--hot); color: #fff; }
+  ul.files { padding-left: 18px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">
+    <span><a href="https://github.com/kub938/kb-benchmark/issues/13">이슈 #13</a></span>
+    <span>작성 기준 커밋 <code>44b189c3</code></span>
+    <span>2026-12-24</span>
+  </div>
+  <h1>Data Product의 자산 추가 화면과 도메인 검증 규칙이 하위 도메인의 자산을 무시함</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card">
+    <dl>
+      <dt>문제</dt><dd>"Data Product Domain Validation" 규칙을 켜면 Data Product에는 자기 도메인에 직접 배정된 자산만 연결할 수 있다. <code>DomainA</code>의 Data Product에서 Add Assets를 열면 <code>DomainA.SubB.SubC</code>의 테이블이 검색되지 않고, 다른 경로로 추가해도 백엔드가 거부한다. 도메인 Assets 탭은 하위 도메인 자산까지 보여 주므로 두 화면의 범위가 어긋난다.</dd>
+      <dt>문제 원인</dt><dd>서로 독립인 세 곳이 "도메인 일치"를 정확히 같은 도메인(ID/FQN 동일)으로만 판정한다.
+        <ul>
+          <li>선택 화면 검색 필터가 <code>domains.fullyQualifiedName</code>의 정확 일치만 건다. <a href="https://github.com/kub938/kb-benchmark/blob/44b189c37e79a76063ed4239d0e82ce2b03fea4b/openmetadata-ui/src/main/resources/ui/src/utils/DomainFilterUtils.ts#L37-L56">DomainFilterUtils.ts:37-56</a></li>
+          <li>백엔드 규칙이 자산과 Data Product의 도메인 ID가 겹치는지만 본다. <a href="https://github.com/kub938/kb-benchmark/blob/44b189c37e79a76063ed4239d0e82ce2b03fea4b/openmetadata-service/src/main/java/org/openmetadata/service/rules/LogicOps.java#L219-L238">LogicOps.java:219-238</a></li>
+          <li>충돌 정리 로직이 같은 규칙을 UUID 교집합으로 복제해 쓴다. <a href="https://github.com/kub938/kb-benchmark/blob/44b189c37e79a76063ed4239d0e82ce2b03fea4b/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/DataProductRepository.java#L1622-L1628">DataProductRepository.java:1622-1628</a></li>
+        </ul>
+      </dd>
+      <dt>결과</dt><dd>하위 도메인 자산을 상위 도메인의 Data Product에 연결할 수 없다. 검색 화면에서 자산이 보이지 않고 서버는 <code>RuleValidationException</code>으로 거부한다. 도메인 페이지가 세는 자산 범위와 Data Product에 붙일 수 있는 범위가 달라 사용자가 혼란스럽다.</dd>
+    </dl>
+  </div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 860 630" width="860" role="img" aria-label="모듈 관계도">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker></defs>
+
+      <g class="node"><rect x="20" y="20" width="220" height="46" rx="8"/><text x="130" y="40" text-anchor="middle">DataProductsContainer</text><text x="130" y="57" text-anchor="middle">/ DataProductsSection</text></g>
+      <g class="node"><rect x="320" y="20" width="220" height="46" rx="8"/><text x="430" y="48" text-anchor="middle">DataProductsDetailsPage</text></g>
+      <g class="node hot"><rect x="620" y="20" width="220" height="46" rx="8"/><text x="730" y="48" text-anchor="middle">DomainFilterUtils</text></g>
+      <g class="node"><rect x="320" y="110" width="220" height="46" rx="8"/><text x="430" y="138" text-anchor="middle">AssetSelectionDrawer</text></g>
+      <g class="node"><rect x="20" y="200" width="220" height="46" rx="8"/><text x="130" y="228" text-anchor="middle">dataProductAPI</text></g>
+      <g class="node"><rect x="320" y="200" width="220" height="46" rx="8"/><text x="430" y="228" text-anchor="middle">useAssetSelectionState</text></g>
+      <g class="node"><rect x="20" y="290" width="220" height="46" rx="8"/><text x="130" y="318" text-anchor="middle">elasticsearchQueryBuilder</text></g>
+      <g class="node"><rect x="320" y="290" width="220" height="46" rx="8"/><text x="430" y="318" text-anchor="middle">DataProductResource</text></g>
+      <g class="node"><rect x="20" y="380" width="220" height="46" rx="8"/><text x="130" y="408" text-anchor="middle">DomainRepository</text></g>
+      <g class="node hot"><rect x="320" y="380" width="220" height="46" rx="8"/><text x="430" y="408" text-anchor="middle">DataProductRepository</text></g>
+      <g class="node"><rect x="620" y="380" width="220" height="46" rx="8"/><text x="730" y="408" text-anchor="middle">EntityRepository</text></g>
+      <g class="node"><rect x="620" y="470" width="220" height="46" rx="8"/><text x="730" y="498" text-anchor="middle">RuleEngine</text></g>
+      <g class="node"><rect x="320" y="560" width="220" height="46" rx="8"/><text x="430" y="588" text-anchor="middle">relationshipDAO</text></g>
+      <g class="node hot"><rect x="620" y="560" width="220" height="46" rx="8"/><text x="730" y="588" text-anchor="middle">LogicOps</text></g>
+
+      <path class="edge" d="M540,43 L620,43" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="580" y="36" text-anchor="middle">필터 생성</text>
+      <path class="edge" d="M430,66 L430,110" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="440" y="92">queryFilter</text>
+      <path class="edge" d="M430,156 L430,200" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="440" y="182">선택·검색·저장</text>
+      <path class="edge" d="M320,223 L240,223" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="280" y="216" text-anchor="middle">자산 추가</text>
+      <path class="edge" d="M130,66 L130,200" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="140" y="137">Data Product 검색</text>
+      <path class="edge" d="M130,246 L130,290" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="120" y="272" text-anchor="end">도메인 필터</text>
+      <path class="edge" d="M210,246 L340,290" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="290" y="262">assets/add (추정)</text>
+      <path class="edge" d="M430,336 L430,380" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="440" y="362">bulkAddAssets</text>
+      <path class="edge" d="M240,403 L320,403" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="280" y="396" text-anchor="middle">충돌 정리</text>
+      <path class="edge" d="M540,403 L620,403" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="580" y="396" text-anchor="middle">PATCH 저장</text>
+      <path class="edge" d="M730,426 L730,470" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="740" y="452">규칙 평가</text>
+      <path class="edge" d="M620,493 L450,426" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="520" y="480" text-anchor="middle">isOperationEnabled</text>
+      <path class="edge" d="M730,516 L730,560" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="740" y="542">연산 호출</text>
+      <path class="edge" d="M620,583 L540,583" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="580" y="576" text-anchor="middle">도메인 조회</text>
+    </svg>
+    <div class="legend"><span class="swatch"></span>빨간색 칸 = 이슈 발생 지점</div>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <ol class="flow">
+      <li>관리자가 "Data Product Domain Validation"을 켠다. <code>RuleEnforcementUtils</code>가 <code>validateDataProductDomainMatch</code>를 보고 <code>requireDomainForDataProduct = true</code>로 만든다 (<a href="https://github.com/kub938/kb-benchmark/blob/44b189c37e79a76063ed4239d0e82ce2b03fea4b/openmetadata-ui/src/main/resources/ui/src/utils/RuleEnforcementUtils.ts#L103">RuleEnforcementUtils.ts:103</a>).</li>
+      <li><code>DomainA</code>에 Data Product를 만든다. <code>DomainA.SubB.SubC</code>의 테이블은 검색 인덱스에 <code>domains.fullyQualifiedName = "DomainA.SubB.SubC"</code>로 들어 있다.</li>
+      <li>사용자가 Data Product의 Assets → Add Assets를 연다. <code>DataProductsDetailsPage</code>가 <code>getQueryFilterToIncludeDomain(["DomainA"], dpFqn, true)</code>로 필터를 만든다.</li>
+      <li class="hot">필터가 <code>term domains.fullyQualifiedName = "DomainA"</code>로 만들어진다. 정확 일치라 <code>DomainA.SubB.SubC</code> 테이블이 결과에서 빠진다. <span class="badge hot">증상 발생</span></li>
+      <li>사용자가 해당 테이블을 검색해도 목록에 없다. 다른 경로로 <code>bulkAddAssets</code>를 호출하면 <code>attach</code>가 테이블의 <code>dataProducts</code>에 Data Product를 추가하고 저장한다.</li>
+      <li class="hot">저장할 때 <code>RuleEngine</code>이 <code>validateDataProductDomainMatch</code>를 평가한다. 테이블 도메인 <code>{SubC}</code>와 Data Product 도메인 <code>{DomainA}</code>가 겹치지 않아 <code>false</code>를 반환하고 <code>RuleValidationException</code>이 난다. <span class="badge hot">증상 발생</span></li>
+      <li>한편 <code>DomainA</code>의 Assets 탭은 <code>getQueryFilterForDomain</code>의 <code>prefix</code>로 SubC 자산까지 보여 준다. 두 화면의 범위가 어긋난다.</li>
+    </ol>
+  </div>
+
+  <h2>모듈별 상세 동작</h2>
+
+  <div class="card hot">
+    <h3><code>openmetadata-ui/src/main/resources/ui/src/utils/DomainFilterUtils.ts</code> <span class="badge role">유틸 함수</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>Add Assets 선택 화면과 도메인 화면이 쓰는 ES 쿼리 필터를 만든다.</dd>
+      <dt>입력</dt><dd><code>domainFqn: string | string[]</code>, <code>dataProductFqn</code>, <code>requireDomain</code></dd>
+      <dt>동작</dt><dd><code>requireDomain</code>이면 도메인 FQN이 1개일 때 <code>term</code>, 그 외에는 <code>terms</code>를 <code>must</code>에 넣는다. 이미 이 Data Product에 속한 자산과 DATA_PRODUCT·TEST_SUITE·QUERY·TEST_CASE·TABLE_COLUMN 타입은 제외한다.</dd>
+      <dt>출력</dt><dd><code>QueryFilterInterface</code></dd>
+      <dt>이슈 관계</dt><dd><code>getQueryFilterToIncludeDomain</code>이 정확 일치만 걸어 하위 도메인 자산이 빠진다. 같은 파일의 <code>getQueryFilterForDomain</code>은 <code>term</code>과 <code>prefix: "&lt;fqn&gt;."</code>를 함께 써서 하위까지 포함한다.</dd>
+    </dl>
+    <pre><code><span class="ln">37</span>    const domainFQNs = (Array.isArray(domainFqn) ? domainFqn : [domainFqn])
+<span class="ln">…</span>
+<span class="ln">41</span>    if (domainFQNs.length === 1) {
+<span class="hl"><span class="ln">42</span>      must.push({</span>
+<span class="hl"><span class="ln">43</span>        term: {</span>
+<span class="hl"><span class="ln">44</span>          'domains.fullyQualifiedName': domainFQNs[0],</span>
+<span class="hl"><span class="ln">45</span>        },</span>
+<span class="hl"><span class="ln">46</span>      });</span>
+<span class="ln">47</span>    } else {
+<span class="ln">…</span>
+<span class="hl"><span class="ln">51</span>      must.push({</span>
+<span class="hl"><span class="ln">52</span>        terms: {</span>
+<span class="hl"><span class="ln">53</span>          'domains.fullyQualifiedName': domainFQNs,</span>
+<span class="hl"><span class="ln">54</span>        },</span>
+<span class="hl"><span class="ln">55</span>      });</span></code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/44b189c37e79a76063ed4239d0e82ce2b03fea4b/openmetadata-ui/src/main/resources/ui/src/utils/DomainFilterUtils.ts#L37-L56">DomainFilterUtils.ts:37-56</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>openmetadata-service/src/main/java/org/openmetadata/service/rules/LogicOps.java</code> <span class="badge role">규칙 연산 (JsonLogic)</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>validateDataProductDomainMatch</code>로 자산의 Data Product 도메인이 자산 도메인과 맞는지 판정한다.</dd>
+      <dt>입력</dt><dd><code>args[0]</code> 자산의 <code>dataProducts</code>, <code>args[1]</code> 자산의 <code>domains</code></dd>
+      <dt>동작</dt><dd>Data Product가 있는데 자산 도메인이 없으면 <code>false</code>다. Data Product마다 <code>getDataProductDomains</code>(CONTAINS 관계)를 조회하고, 도메인이 없으면 건너뛴다. ID 집합이 <code>Collections.disjoint</code>면 <code>false</code>다.</dd>
+      <dt>출력</dt><dd><code>Boolean</code></dd>
+      <dt>이슈 관계</dt><dd>235행이 ID 정확 일치만 보고 계층(조상/자손)은 보지 않는다. <code>domains</code> 값의 <code>EntityReference</code>에 FQN이 채워져 있는지는 확인하지 못했다. <span class="badge guess">추정</span></dd>
+    </dl>
+    <pre><code><span class="ln">219</span>          Set&lt;UUID&gt; entityDomainIds =
+<span class="ln">220</span>              domains.stream().map(EntityReference::getId).collect(Collectors.toSet());
+<span class="ln">…</span>
+<span class="ln">231</span>              Set&lt;UUID&gt; dpDomainIds =
+<span class="ln">232</span>                  dpDomains.stream().map(EntityReference::getId).collect(Collectors.toSet());
+<span class="ln">…</span>
+<span class="hl"><span class="ln">235</span>              boolean hasMatchingDomain = !Collections.disjoint(entityDomainIds, dpDomainIds);</span>
+<span class="ln">…</span>
+<span class="ln">237</span>              if (!hasMatchingDomain) {
+<span class="ln">238</span>                return false; // Domain mismatch found</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/44b189c37e79a76063ed4239d0e82ce2b03fea4b/openmetadata-service/src/main/java/org/openmetadata/service/rules/LogicOps.java#L219-L238">LogicOps.java:219-238</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/DataProductRepository.java</code> <span class="badge role">저장소</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>Data Product 저장, 자산 일괄 추가·제거, 도메인 변경 시 충돌하는 Data Product 정리를 맡는다.</dd>
+      <dt>입력</dt><dd>자산 추가 요청, 도메인 변경에 따른 도메인 ID 집합</dd>
+      <dt>동작</dt><dd><code>bulkAddAssets</code> → <code>editAssets</code> → <code>attach</code>가 각 자산을 PATCH해 규칙 검사를 거친다. <code>reconcileConflicts</code>(1556행), <code>conflictingDataProducts</code>(1602행), <code>fetchEffectiveDomainIds</code>(1644행, UUID 집합 반환)가 <code>conflicts</code> 판정과 연결된다. 정리는 규칙이 켜져 있을 때만 한다.</dd>
+      <dt>출력</dt><dd>자산의 <code>dataProducts</code> 갱신, 충돌하는 Data Product 분리</dd>
+      <dt>이슈 관계</dt><dd><code>conflicts</code>가 규칙을 UUID 교집합으로 복제한다. UUID만으로는 계층을 알 수 없다. 규칙 평가만 계층을 보게 되면, 하위 도메인 자산에 붙은 Data Product가 도메인 변경 때 잘못 떼어진다.</dd>
+    </dl>
+    <pre><code><span class="ln">1622</span>  private boolean conflicts(Set&lt;UUID&gt; dataProductDomainIds, Set&lt;UUID&gt; effectiveDomainIds) {
+<span class="ln">1623</span>    if (effectiveDomainIds.isEmpty()) {
+<span class="ln">1624</span>      return true;
+<span class="ln">1625</span>    }
+<span class="ln">1626</span>    return !dataProductDomainIds.isEmpty()
+<span class="hl"><span class="ln">1627</span>        &amp;&amp; Collections.disjoint(dataProductDomainIds, effectiveDomainIds);</span>
+<span class="ln">1628</span>  }</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/44b189c37e79a76063ed4239d0e82ce2b03fea4b/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/DataProductRepository.java#L1622-L1628">DataProductRepository.java:1622-1628</a>
+  </div>
+
+  <div class="card">
+    <h3><code>openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/DomainRepository.java</code> <span class="badge role">저장소</span></h3>
+    <dl>
+      <dt>역할</dt><dd>도메인에 자산을 추가·제거할 때(<code>assignTo</code>/<code>removeFrom</code>)와 dry run에서 충돌하는 Data Product를 처리한다.</dd>
+      <dt>입력</dt><dd>도메인 자산 변경 요청</dd>
+      <dt>동작</dt><dd><code>dataProductsWithin</code>(<a href="https://github.com/kub938/kb-benchmark/blob/44b189c37e79a76063ed4239d0e82ce2b03fea4b/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/DomainRepository.java#L396-L408">396-408행</a>)이 도메인 ID 집합만 넘겨 <code>conflictingDataProducts</code>를 부른다. <code>getAffectedDataProductsForDryRun</code>(<a href="https://github.com/kub938/kb-benchmark/blob/44b189c37e79a76063ed4239d0e82ce2b03fea4b/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/DomainRepository.java#L539-L557">539-557행</a>)도 <code>Set&lt;UUID&gt;</code>만 만든다.</dd>
+      <dt>출력</dt><dd>충돌하는 Data Product 정리, dry run의 영향 목록</dd>
+      <dt>이슈 관계</dt><dd>ID만 넘기므로 <code>DataProductRepository</code>의 정확 일치 판정을 그대로 따른다. 관련 호출부는 353, 375, 556행이다.</dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h3><code>openmetadata-service/src/main/java/org/openmetadata/service/rules/RuleEngine.java</code> <span class="badge role">규칙 엔진</span></h3>
+    <dl>
+      <dt>역할</dt><dd>활성 규칙을 JsonLogic으로 평가하고 규칙의 활성 여부를 알려 준다.</dd>
+      <dt>입력</dt><dd>저장되는 자산, 연산 이름</dd>
+      <dt>동작</dt><dd><code>validateRule</code>이 <code>LogicOps</code> 연산을 실행한다. <code>isOperationEnabled</code>는 연산 이름으로 활성 여부를 확인한다.</dd>
+      <dt>출력</dt><dd>검증 결과(실패 시 <code>RuleValidationException</code>), 활성 여부</dd>
+      <dt>이슈 관계</dt><dd>판정 자체는 <code>LogicOps</code>에 있고 <code>RuleEngine</code>은 연산 결과를 쓴다.</dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h3><code>openmetadata-ui/src/main/resources/ui/src/components/DataProducts/DataProductsDetailsPage/DataProductsDetailsPage.component.tsx</code> <span class="badge role">컴포넌트</span></h3>
+    <dl>
+      <dt>역할</dt><dd>Data Product 상세 화면이며 Add Assets 드로어(<code>AssetSelectionDrawer</code>)를 연다.</dd>
+      <dt>입력</dt><dd>Data Product의 <code>domains</code> FQN</dd>
+      <dt>동작</dt><dd><code>getQueryFilterToIncludeDomain</code>으로 만든 필터를 <code>queryFilter</code>로 드로어에 넘긴다.</dd>
+      <dt>출력</dt><dd>자산 선택 드로어 렌더</dd>
+      <dt>이슈 관계</dt><dd>정확 일치 필터를 만드는 함수의 호출부다.</dd>
+    </dl>
+    <a href="https://github.com/kub938/kb-benchmark/blob/44b189c37e79a76063ed4239d0e82ce2b03fea4b/openmetadata-ui/src/main/resources/ui/src/components/DataProducts/DataProductsDetailsPage/DataProductsDetailsPage.component.tsx#L1146-L1161">DataProductsDetailsPage.component.tsx:1146-1161</a>
+  </div>
+
+  <div class="card">
+    <h3><code>openmetadata-ui/src/main/resources/ui/src/utils/elasticsearchQueryBuilder.ts</code> <span class="badge role">유틸 함수</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>buildDomainFilter</code>가 <code>domains.fullyQualifiedName</code>에 대한 <code>should/term</code> 필터를 만든다.</dd>
+      <dt>입력</dt><dd>도메인 FQN 목록</dd>
+      <dt>동작</dt><dd>FQN마다 <code>term</code> 조건을 만든다.</dd>
+      <dt>출력</dt><dd>Data Product 검색에 쓰는 도메인 필터</dd>
+      <dt>이슈 관계</dt><dd>반대 방향(자산 상세에서 Data Product 고르기)도 정확 일치만 쓴다. 하위 도메인 자산은 상위 도메인의 Data Product를 고를 수 있어야 한다. 다른 호출부가 있는지는 확인하지 못했다. <span class="badge guess">추정</span></dd>
+    </dl>
+    <pre><code><span class="ln">55</span>        should: domainFQNs.map((domainFQN) =&gt; ({
+<span class="hl"><span class="ln">56</span>          term: {</span>
+<span class="hl"><span class="ln">57</span>            [fieldName]: {</span>
+<span class="hl"><span class="ln">58</span>              value: domainFQN,</span></code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/44b189c37e79a76063ed4239d0e82ce2b03fea4b/openmetadata-ui/src/main/resources/ui/src/utils/elasticsearchQueryBuilder.ts#L55-L58">elasticsearchQueryBuilder.ts:55-58</a>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li><code>LogicOps</code>가 받는 자산 <code>domains</code>의 <code>EntityReference</code>에 <code>fullyQualifiedName</code>이 항상 채워져 있는지. 없으면 도메인 조회가 필요하다.</li>
+    <li>상속(inherited) 도메인으로 도메인을 갖는 자산에도 같은 계층 규칙을 쓸지. <code>fetchEffectiveDomainIds</code>는 상속 도메인을 포함한다.</li>
+    <li><code>buildDomainFilter</code>를 쓰는 다른 호출부가 있는지.</li>
+    <li>검색 인덱스에 자산의 상위 도메인 FQN이 따로 들어 있지 않다는 점은 <code>domains.fullyQualifiedName</code> 사용 코드로만 판단했다. <span class="badge guess">추정</span></li>
+    <li>자산 추가 API 경로 <code>/dataProducts/{name}/assets/add</code>의 문자열은 확인하지 못했다. <span class="badge guess">추정</span></li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul class="files">
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/44b189c37e79a76063ed4239d0e82ce2b03fea4b/openmetadata-ui/src/main/resources/ui/src/utils/DomainFilterUtils.ts"><code>openmetadata-ui/src/main/resources/ui/src/utils/DomainFilterUtils.ts</code></a> — 선택 화면 필터가 정확 일치만 쓴다. 도메인 Assets 탭 필터도 여기 있다.</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/44b189c37e79a76063ed4239d0e82ce2b03fea4b/openmetadata-service/src/main/java/org/openmetadata/service/rules/LogicOps.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/rules/LogicOps.java</code></a> — 서버 검증(<code>validateDataProductDomainMatch</code>)이 ID 교집합만 본다.</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/44b189c37e79a76063ed4239d0e82ce2b03fea4b/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/DataProductRepository.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/DataProductRepository.java</code></a> — <code>conflicts</code>가 규칙의 복제본이라 규칙과 기준이 같아야 한다.</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/44b189c37e79a76063ed4239d0e82ce2b03fea4b/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/DomainRepository.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/DomainRepository.java</code></a> — <code>conflictingDataProducts</code>에 UUID 집합만 넘기는 호출부가 3곳(353, 375, 556행) 있다.</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/44b189c37e79a76063ed4239d0e82ce2b03fea4b/openmetadata-ui/src/main/resources/ui/src/utils/elasticsearchQueryBuilder.ts"><code>openmetadata-ui/src/main/resources/ui/src/utils/elasticsearchQueryBuilder.ts</code></a> — 자산 쪽 Data Product 선택(<code>buildDomainFilter</code>)도 규칙과 범위가 맞아야 한다. 다른 사용처는 미확인. <span class="badge guess">추정</span></li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/44b189c37e79a76063ed4239d0e82ce2b03fea4b/openmetadata-service/src/test/java/org/openmetadata/service/rules/RuleEngineTest.java"><code>openmetadata-service/src/test/java/org/openmetadata/service/rules/RuleEngineTest.java</code></a> — 규칙 테스트이며 하위 도메인 허용 케이스와 관련된다.</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/44b189c37e79a76063ed4239d0e82ce2b03fea4b/openmetadata-ui/src/main/resources/ui/src/rest/dataProductAPI.ts"><code>openmetadata-ui/src/main/resources/ui/src/rest/dataProductAPI.ts</code></a> — <code>fetchDataProductsElasticSearch</code></li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/44b189c37e79a76063ed4239d0e82ce2b03fea4b/openmetadata-ui/src/main/resources/ui/src/utils/RuleEnforcementUtils.ts"><code>openmetadata-ui/src/main/resources/ui/src/utils/RuleEnforcementUtils.ts</code></a> — 규칙을 UI 힌트로 변환한다.</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/44b189c37e79a76063ed4239d0e82ce2b03fea4b/openmetadata-service/src/main/java/org/openmetadata/service/util/FullyQualifiedName.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/util/FullyQualifiedName.java</code></a> — FQN 계층 판정 <code>isParent</code></li>
+  </ul>
+
+  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+<!-- codebase-map:start -->
+<!-- codebase-map: 측정용 블록 (inject_snippet.py가 자동 삽입, 직접 수정하지 말 것) -->
+<!-- 1) manifest: HTML이 "고칠 곳"이라고 판단한 파일 목록 (관련도 높은 순, 저장소 루트 기준 상대 경로) -->
+<script type="application/json" id="codebase-map-manifest">{"issue": "MAP3R1-13", "generated_at": "2026-12-24T16:57:25+00:00", "files": ["openmetadata-ui/src/main/resources/ui/src/utils/DomainFilterUtils.ts", "openmetadata-service/src/main/java/org/openmetadata/service/rules/LogicOps.java", "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/DataProductRepository.java", "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/DomainRepository.java", "openmetadata-ui/src/main/resources/ui/src/utils/elasticsearchQueryBuilder.ts"]}</script>
+
+<!-- 2) 피드백 패널 -->
+<style>
+  #cbm-feedback { position: fixed; right: 16px; bottom: 16px; z-index: 2147483647;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #fff; color: #1f2328; border: 1px solid #d0d7de; border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12); padding: 12px 14px; width: 260px; }
+  #cbm-feedback p { margin: 0 0 8px; font-weight: 600; }
+  #cbm-feedback .cbm-row { display: flex; gap: 6px; }
+  #cbm-feedback button { flex: 1; padding: 6px 4px; border: 1px solid #d0d7de; border-radius: 6px;
+    background: #f6f8fa; color: inherit; font: inherit; cursor: pointer; }
+  #cbm-feedback button:hover:not(:disabled) { background: #eaeef2; }
+  #cbm-feedback button:disabled { cursor: default; opacity: .55; }
+  #cbm-feedback button.cbm-picked { border-color: #0969da; background: #ddf4ff; }
+  #cbm-feedback textarea { box-sizing: border-box; width: 100%; margin: 8px 0 6px; padding: 6px 8px;
+    border: 1px solid #d0d7de; border-radius: 6px; background: #fff; color: inherit; font: inherit; resize: vertical; }
+  #cbm-feedback .cbm-msg { margin-top: 8px; color: #59636e; min-height: 1em; }
+  #cbm-feedback .cbm-close { position: absolute; top: 4px; right: 8px; border: 0; background: none;
+    flex: none; padding: 2px; color: #59636e; }
+</style>
+<div id="cbm-feedback" role="region" aria-label="분석 피드백">
+  <button class="cbm-close" type="button" aria-label="닫기">×</button>
+  <p>이 분석이 이슈 파악에 도움이 됐나요?</p>
+  <div class="cbm-row">
+    <button type="button" data-vote="helpful">도움됨</button>
+    <button type="button" data-vote="not_helpful">도움 안 됨</button>
+    <button type="button" data-vote="wrong">분석 오류</button>
+  </div>
+  <textarea rows="3" maxlength="1000" aria-label="의견" placeholder="의견을 남겨 주세요 (선택)"></textarea>
+  <div class="cbm-row"><button type="button" class="cbm-save">저장</button></div>
+  <div class="cbm-msg" aria-live="polite"></div>
+</div>
+
+<!-- 3) 열람 기록 + 투표 전송 -->
+<script>
+(function () {
+  var SINK_URL = "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec";
+  var VIEWER_KEY = "codebase-map-viewer";
+  var LABELS = { helpful: "도움됨", not_helpful: "도움 안 됨", wrong: "분석 오류" };
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function getViewer(ask) {
+    var v = store(VIEWER_KEY);
+    if (!v && ask) {
+      v = (window.prompt("측정용으로 GitHub 아이디를 입력해 주세요 (처음 한 번만 물어봐요)") || "").trim();
+      if (v) store(VIEWER_KEY, v);
+    }
+    return v;
+  }
+
+  var manifest;
+  try { manifest = JSON.parse(document.getElementById("codebase-map-manifest").textContent); } catch (e) { return; }
+  var issue = manifest.issue;
+  var voteKey = "codebase-map-vote:" + issue;
+
+  // --- 열람 기록 (실패해도 HTML 사용에는 영향 없음)
+  try {
+    var viewPayload = JSON.stringify({ type: "view", issue: issue, viewer: getViewer(true) || "unknown",
+                                       page: String(location.href).slice(0, 200) });
+    if (navigator.sendBeacon) navigator.sendBeacon(SINK_URL, new Blob([viewPayload], { type: "text/plain" }));
+    else fetch(SINK_URL, { method: "POST", mode: "no-cors", body: viewPayload });
+  } catch (e) {}
+
+  // --- 투표 + 의견 (저장한 뒤에도 바꿔서 다시 저장할 수 있다)
+  var panel = document.getElementById("cbm-feedback");
+  var msg = panel.querySelector(".cbm-msg");
+  var buttons = panel.querySelectorAll("button[data-vote]");
+  var opinion = panel.querySelector("textarea");
+  var saveButton = panel.querySelector(".cbm-save");
+  var picked = null;
+  panel.querySelector(".cbm-close").onclick = function () { panel.style.display = "none"; };
+
+  function pick(vote) {
+    picked = vote;
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i].getAttribute("data-vote") === vote;
+      buttons[i].className = on ? "cbm-picked" : "";
+      buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) buttons[i].disabled = busy;
+    opinion.disabled = saveButton.disabled = busy;
+  }
+
+  function save() {
+    if (!picked) { msg.textContent = "세 가지 중 하나를 먼저 골라 주세요."; return; }
+    var viewer = getViewer(true);
+    if (!viewer) { msg.textContent = "GitHub 아이디가 있어야 저장할 수 있어요."; return; }
+    var data = { vote: picked, reason: opinion.value.trim() };
+    setBusy(true);
+    msg.textContent = "저장 중...";
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(SINK_URL, { method: "POST",
+                      body: JSON.stringify({ type: "vote", issue: issue, viewer: viewer, vote: data.vote,
+                                             reason: data.reason, update: true }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.ok) {
+          store(voteKey, JSON.stringify(data));
+          saveButton.textContent = "수정 저장";
+          msg.textContent = res.updated ? "수정했어요." : "저장했어요. 나중에 바꿀 수 있어요.";
+        } else if (res.error === "already_voted") {
+          msg.textContent = "수정 실패: 이미 '" + (LABELS[res.vote] || res.vote) + "'(으)로 저장돼 있어요.";
+        } else { msg.textContent = "저장 실패: " + res.error; }
+      })
+      .catch(function () { msg.textContent = "저장에 실패했어요. 잠시 후 다시 눌러 주세요."; })
+      .then(function () { setBusy(false); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { pick(this.getAttribute("data-vote")); };
+  }
+  saveButton.onclick = save;
+
+  try {
+    var previous = JSON.parse(store(voteKey));
+    if (previous && LABELS[previous.vote]) {
+      pick(previous.vote);
+      opinion.value = previous.reason || "";
+      saveButton.textContent = "수정 저장";
+      msg.textContent = "이전에 저장한 내용이에요. 바꿔서 다시 저장할 수 있어요.";
+    }
+  } catch (e) {}
+})();
+</script>
+<!-- codebase-map:end -->
+</body>
+</html>
