@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#10 거버넌스 워크플로의 Tier 조건이 어떤 엔티티와도 일치하지 않음</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }
+  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; overflow-wrap: normal; }
+  .ln { color: var(--muted); user-select: none; display: inline-block; width: 3ch; text-align: right; margin-right: 12px; }
+  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }
+  .diagram { overflow-x: auto; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .diagram svg text { fill: var(--text); font: 13px -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }
+  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .diagram .edge.dashed { stroke-dasharray: 5 4; }
+  .diagram svg text.edge-label { fill: var(--muted); font-size: 11px; }
+  .legend { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+  .legend .swatch { width: 14px; height: 14px; border-radius: 3px; background: var(--hot-soft); border: 1.5px solid var(--hot); }
+  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }
+  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  ol.flow li.hot { border-left-color: var(--hot); }
+  ol.flow li.hot::before { background: var(--hot); color: #fff; }
+  ul.files { padding-left: 18px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">
+    <span><a href="https://github.com/kub938/kb-benchmark/issues/10">이슈 #10</a></span>
+    <span>작성 기준 커밋 <code>827bc0a0</code></span>
+    <span>2026-12-24</span>
+  </div>
+  <h1>거버넌스 워크플로의 Tier 조건이 어떤 엔티티와도 일치하지 않음</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card">
+    <dl>
+      <dt>문제</dt>
+      <dd>Check Condition, Event Trigger 필터, Data Asset Rules에 "Tier = Tier1" 조건을 저장하면 Tier1이 지정된 엔티티에서도 항상 거짓이 된다. 제외 필터로 쓰면 아무것도 제외되지 않으며, 오류나 경고도 나오지 않는다.</dd>
+      <dt>문제 원인</dt>
+      <dd>
+        <ol>
+          <li>UI가 엔티티에 없는 <code>tier</code> 그룹 필드를 정의한다. <a href="https://github.com/kub938/kb-benchmark/blob/827bc0a01c6072036a441a51d27a1370c52d9b24/openmetadata-ui/src/main/resources/ui/src/utils/JSONLogicSearchClassBase.ts#L361-L379">JSONLogicSearchClassBase.ts:361-379</a></li>
+          <li>그 결과 저장되는 조건은 <code>{"some":[{"var":"tier"}, ...]}</code> 꼴이 된다. <span class="badge guess">추정</span></li>
+          <li>백엔드는 검색 인덱스 문서가 아니라 저장된 엔티티 JSON으로 평가한다. <a href="https://github.com/kub938/kb-benchmark/blob/827bc0a01c6072036a441a51d27a1370c52d9b24/openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/elements/triggers/impl/TriggerEntityFilter.java#L46-L54">TriggerEntityFilter.java:46-54</a></li>
+          <li>엔티티의 Tier는 <code>tags</code> 안의 <code>Tier.Tier1</code>로만 있어 <code>{"var":"tier"}</code>는 <code>null</code>이 되고 <code>some</code>은 거짓이 된다. 검색 색인만 <code>tier</code>를 따로 분리한다. <a href="https://github.com/kub938/kb-benchmark/blob/827bc0a01c6072036a441a51d27a1370c52d9b24/openmetadata-service/src/main/java/org/openmetadata/service/search/ParseTags.java#L21-L31">ParseTags.java:21-31</a></li>
+          <li><code>RuleEngine.apply</code>는 모든 예외를 <code>false</code>로 바꿔, 평가에 실패해도 드러나지 않는다. <a href="https://github.com/kub938/kb-benchmark/blob/827bc0a01c6072036a441a51d27a1370c52d9b24/openmetadata-service/src/main/java/org/openmetadata/service/rules/RuleEngine.java#L42-L50">RuleEngine.java:42-50</a></li>
+        </ol>
+      </dd>
+      <dt>결과</dt>
+      <dd>Check Condition은 항상 거짓 분기로 가고, Event Trigger 필터는 제외하려던 엔티티를 제외하지 못해 워크플로가 불필요하게 시작된다. Data Asset Rules도 Tier로 대상을 가려내지 못하며, 사용자는 오류가 없어 설정이 동작하지 않는다는 것을 알 수 없다.</dd>
+    </dl>
+  </div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 870 660" width="870" role="img" aria-label="Tier 조건 관련 모듈 관계도">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+
+      <g class="node"><rect x="20" y="20" width="250" height="62" rx="8"/><text x="145" y="39" text-anchor="middle">CheckConditionForm</text><text x="145" y="55" text-anchor="middle">EventTriggerFilterSection</text><text x="145" y="71" text-anchor="middle">DataAssetFiltersSection</text></g>
+      <g class="node"><rect x="340" y="26" width="190" height="50" rx="8"/><text x="435" y="56" text-anchor="middle">QueryBuilderSection</text></g>
+      <g class="node"><rect x="610" y="26" width="230" height="50" rx="8"/><text x="725" y="56" text-anchor="middle">QueryBuilderWidget</text></g>
+      <path class="edge" d="M270,51 L340,51" marker-end="url(#arrow)"/>
+      <path class="edge" d="M530,51 L610,51" marker-end="url(#arrow)"/>
+
+      <g class="node"><rect x="20" y="126" width="250" height="50" rx="8"/><text x="145" y="156" text-anchor="middle">tagAPI.getTags(parent: 'Tier')</text></g>
+      <g class="node"><rect x="340" y="126" width="190" height="50" rx="8"/><text x="435" y="156" text-anchor="middle">JSONLogicSearch.constants</text></g>
+      <g class="node hot"><rect x="610" y="126" width="230" height="50" rx="8"/><text x="725" y="156" text-anchor="middle">JSONLogicSearchClassBase</text></g>
+      <path class="edge dashed" d="M725,76 L725,126" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="718" y="104" text-anchor="end">필드 설정 (추정)</text>
+      <path class="edge" d="M610,151 L530,151" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="570" y="144" text-anchor="middle">공통 키</text>
+      <path class="edge" d="M670,176 L670,198 L145,198 L145,176" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="400" y="192" text-anchor="middle">Tier 선택지 조회</text>
+
+      <g class="node"><rect x="20" y="230" width="220" height="50" rx="8"/><text x="130" y="260" text-anchor="middle">EntityStatusWorkflows</text></g>
+      <g class="node"><rect x="340" y="230" width="190" height="50" rx="8"/><text x="435" y="260" text-anchor="middle">워크플로 정의</text></g>
+      <path class="edge" d="M840,51 L858,51 L858,255 L530,255" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="694" y="248" text-anchor="middle">JSON Logic 저장</text>
+
+      <g class="node"><rect x="20" y="326" width="180" height="50" rx="8"/><text x="110" y="356" text-anchor="middle">FilterEntityImpl</text></g>
+      <g class="node hot"><rect x="260" y="326" width="190" height="50" rx="8"/><text x="355" y="356" text-anchor="middle">TriggerEntityFilter</text></g>
+      <g class="node hot"><rect x="500" y="326" width="230" height="50" rx="8"/><text x="615" y="356" text-anchor="middle">CheckEntityAttributesImpl</text></g>
+      <path class="edge" d="M200,351 L260,351" marker-end="url(#arrow)"/>
+      <path class="edge" d="M150,280 L290,326" marker-end="url(#arrow)"/>
+      <path class="edge" d="M410,280 L365,326" marker-end="url(#arrow)"/>
+      <path class="edge" d="M475,280 L570,326" marker-end="url(#arrow)"/>
+
+      <g class="node"><rect x="20" y="426" width="220" height="50" rx="8"/><text x="130" y="456" text-anchor="middle">WorkflowTriggerFilters</text></g>
+      <g class="node hot"><rect x="340" y="426" width="190" height="50" rx="8"/><text x="435" y="456" text-anchor="middle">RuleEngine</text></g>
+      <g class="node"><rect x="620" y="426" width="230" height="50" rx="8"/><text x="735" y="456" text-anchor="middle">MetadataCollectionService</text></g>
+      <path class="edge" d="M240,451 L340,451" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="290" y="444" text-anchor="middle">apply</text>
+      <path class="edge" d="M355,376 L405,426" marker-end="url(#arrow)"/>
+      <path class="edge" d="M575,376 L480,426" marker-end="url(#arrow)"/>
+      <path class="edge" d="M720,426 L655,376" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="696" y="398" text-anchor="start">attributesOf</text>
+
+      <g class="node"><rect x="20" y="516" width="220" height="50" rx="8"/><text x="130" y="546" text-anchor="middle">ApprovalGate</text></g>
+      <g class="node"><rect x="340" y="516" width="190" height="50" rx="8"/><text x="435" y="546" text-anchor="middle">LogicOps</text></g>
+      <path class="edge" d="M130,516 L130,476" marker-end="url(#arrow)"/>
+      <path class="edge" d="M435,476 L435,516" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="443" y="500" text-anchor="start">addCustomOps</text>
+
+      <g class="node"><rect x="340" y="596" width="190" height="50" rx="8"/><text x="435" y="626" text-anchor="middle">ParseTags</text></g>
+      <g class="node"><rect x="610" y="596" width="230" height="50" rx="8"/><text x="725" y="626" text-anchor="middle">검색 인덱스 문서</text></g>
+      <path class="edge" d="M530,621 L610,621" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="570" y="614" text-anchor="middle">tier 분리</text>
+      <text class="edge-label" x="20" y="625">워크플로 평가 경로 밖</text>
+    </svg>
+    <div class="legend"><span class="swatch"></span>빨간색 칸 = 이슈 발생 지점</div>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <ol class="flow">
+      <li>사용자가 워크플로 빌더의 Check Condition(또는 Event Trigger filter, Data Asset Rules)에서 필드 "Tier", 값 <code>Tier.Tier1</code> 조건을 추가한다.</li>
+      <li>편집기가 <code>tier</code> 그룹과 <code>tagFQN</code> 하위 필드로 JSON Logic을 만들어 워크플로 정의에 저장한다. <span class="badge guess">추정</span></li>
+      <li>Tier1이 지정된 테이블에서 이벤트가 오거나 워크플로가 실행된다.</li>
+      <li>백엔드가 <code>Entity.getEntity(link, "*", Include.ALL)</code>로 엔티티를 읽고 <code>JsonUtils.getMap(entity)</code>로 맵을 만든다. Tier는 <code>tags</code> 안에만 있고 <code>tier</code> 키는 없다.</li>
+      <li class="hot"><code>RuleEngine.apply(rule, map)</code>이 <code>{"var":"tier"}</code>를 평가해 <code>null</code>을 얻는다. <span class="badge hot">증상 발생</span></li>
+      <li class="hot"><code>some</code>이 거짓이 된다. Check Condition은 거짓 분기로 가고, 트리거 필터는 <code>excludes</code>가 거짓이라 엔티티를 제외하지 않는다. <span class="badge hot">증상 발생</span></li>
+      <li>예외가 없거나, 있어도 <code>RuleEngine.apply</code>가 <code>false</code>로 삼키므로 로그와 UI에 아무 표시가 없다.</li>
+    </ol>
+  </div>
+
+  <h2>모듈별 상세 동작</h2>
+
+  <div class="card hot">
+    <h3><code>openmetadata-ui/src/main/resources/ui/src/utils/JSONLogicSearchClassBase.ts</code> <span class="badge role">유틸 클래스</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>워크플로 조건과 데이터 계약 의미 규칙 편집기가 쓰는 필드와 연산자 정의</dd>
+      <dt>입력</dt><dd>엔티티 검색 인덱스, <code>EntityReferenceFields</code> 키</dd>
+      <dt>동작</dt><dd>필드마다 <code>type</code>, <code>operators</code>, <code>fieldSettings</code>를 만든다. Tier는 <code>!group</code>(<code>some</code>)에 <code>tagFQN</code> 하위 필드로 정의하고, 선택지는 <code>autoCompleteTier</code>가 <code>getTags({parent:'Tier'})</code>로 채운다.</dd>
+      <dt>출력</dt><dd>react-awesome-query-builder 필드 설정</dd>
+      <dt>이슈 관계</dt><dd>최상위 <code>tier</code>를 가정한 필드 정의가 JSON Logic의 <code>var</code> 경로를 정한다. <code>tier</code>라는 이름은 검색 인덱스 문서의 <code>tier.tagFQN</code>에서 왔다.</dd>
+    </dl>
+<pre><code><span class="hl"><span class="ln">361</span>[EntityReferenceFields.TIER]: {</span>
+<span class="hl"><span class="ln">362</span>  label: t('label.tier'),</span>
+<span class="hl"><span class="ln">363</span>  type: '!group',</span>
+<span class="hl"><span class="ln">364</span>  mode: 'some',</span>
+<span class="hl"><span class="ln">365</span>  defaultField: 'tagFQN',</span>
+<span class="ln">366</span>  subfields: {
+<span class="ln">367</span>    tagFQN: {
+<span class="ln">368</span>      label: t('label.tier'),
+<span class="ln">369</span>      type: 'multiselect',
+<span class="ln">370</span>      defaultOperator: 'array_contains',</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/827bc0a01c6072036a441a51d27a1370c52d9b24/openmetadata-ui/src/main/resources/ui/src/utils/JSONLogicSearchClassBase.ts#L361-L379">JSONLogicSearchClassBase.ts:361-379</a>
+  </div>
+
+  <div class="card">
+    <h3><code>openmetadata-ui/src/main/resources/ui/src/constants/JSONLogicSearch.constants.ts</code> <span class="badge role">상수</span></h3>
+    <dl>
+      <dt>역할</dt><dd>엔티티 종류별로 편집기에 노출할 필드 키 목록</dd>
+      <dt>입력</dt><dd>없음 (정적 상수)</dd>
+      <dt>동작</dt><dd><code>COMMON_ENTITY_FIELDS_KEYS</code>에 <code>EntityReferenceFields.TIER</code>를 포함한다.</dd>
+      <dt>출력</dt><dd>필드 키 목록</dd>
+      <dt>이슈 관계</dt><dd>모든 엔티티에서 Tier 조건이 노출된다. 필드를 바꾸거나 숨길 때 함께 본다.</dd>
+    </dl>
+    <a href="https://github.com/kub938/kb-benchmark/blob/827bc0a01c6072036a441a51d27a1370c52d9b24/openmetadata-ui/src/main/resources/ui/src/constants/JSONLogicSearch.constants.ts#L37">JSONLogicSearch.constants.ts:37</a>
+  </div>
+
+  <div class="card">
+    <h3><code>openmetadata-ui/src/main/resources/ui/src/components/WorkflowDefinitions/WorkflowBuilder/forms/QueryBuilderSection.tsx</code> <span class="badge role">컴포넌트</span></h3>
+    <dl>
+      <dt>역할</dt><dd>워크플로 폼에서 조건 편집기(<code>QueryBuilderWidget</code>)를 감싼다.</dd>
+      <dt>입력</dt><dd><code>value</code>(JSON Logic 문자열), <code>entityTypes</code>, <code>outputType</code>, <code>onChange</code></dd>
+      <dt>동작</dt><dd><code>outputType === SearchOutputType.JSONLogic</code>일 때만 schema에 <code>outputType</code>을 넘기고, 값은 내부 상태로 든다.</dd>
+      <dt>출력</dt><dd>편집기를 렌더하고 값을 <code>onChange</code>로 올린다.</dd>
+      <dt>이슈 관계</dt><dd>변환 규칙 없이 전달만 한다. <code>CheckConditionForm.tsx:112</code>, <code>DataAssetFiltersSection.tsx:100</code>, <code>EventTriggerFilterSection.tsx:97</code>에서 쓴다.</dd>
+    </dl>
+    <a href="https://github.com/kub938/kb-benchmark/blob/827bc0a01c6072036a441a51d27a1370c52d9b24/openmetadata-ui/src/main/resources/ui/src/components/WorkflowDefinitions/WorkflowBuilder/forms/QueryBuilderSection.tsx#L70-L76">QueryBuilderSection.tsx:70-76</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>openmetadata-service/src/main/java/org/openmetadata/service/rules/RuleEngine.java</code> <span class="badge role">서비스(싱글턴)</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>스레드별 <code>JsonLogic</code>으로 규칙을 평가한다.</dd>
+      <dt>입력</dt><dd>JSON Logic 문자열, 엔티티 맵</dd>
+      <dt>동작</dt><dd><code>unescapeFilter</code>로 이중 인코딩을 풀고 평가한다. <code>LogicOps.addCustomOps</code>로 등록한 사용자 정의 연산 중 <code>tier</code> 관련 연산은 없다.</dd>
+      <dt>출력</dt><dd>평가 결과. 예외가 나면 <code>false</code></dd>
+      <dt>이슈 관계</dt><dd>없는 변수와 파싱 오류가 모두 조용히 <code>false</code>가 된다.</dd>
+    </dl>
+<pre><code><span class="ln">42</span>public Object apply(String rule, Map&lt;String, Object&gt; context) {
+<span class="ln">43</span>  try {
+<span class="ln">44</span>    rule = unescapeFilter(rule);
+<span class="ln">45</span>    return jsonLogicThreadLocal.get().apply(rule, context);
+<span class="hl"><span class="ln">46</span>  } catch (Exception e) {</span>
+<span class="ln">47</span>    // Return false, falls back to triggering workflow
+<span class="hl"><span class="ln">48</span>    return false;</span>
+<span class="ln">49</span>  }
+<span class="ln">50</span>}</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/827bc0a01c6072036a441a51d27a1370c52d9b24/openmetadata-service/src/main/java/org/openmetadata/service/rules/RuleEngine.java#L42-L50">RuleEngine.java:42-50</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/elements/triggers/impl/TriggerEntityFilter.java</code> <span class="badge role">유틸</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>Event Trigger의 JSON Logic 제외 필터를 엔티티 종류별로 고르고 평가한다.</dd>
+      <dt>입력</dt><dd>필터 설정, 엔티티 종류, 엔티티</dd>
+      <dt>동작</dt><dd><code>forEntityType</code>이 종류별(없으면 <code>default</code>) 규칙을 고르고, <code>excludes</code>가 <code>JsonUtils.getMap(entity)</code>로 평가한다. <code>EntityStatusWorkflows</code>도 <code>excludes</code>를 쓴다.</dd>
+      <dt>출력</dt><dd>제외 여부 (평가 결과가 TRUE면 제외)</dd>
+      <dt>이슈 관계</dt><dd>평가 대상 맵에 <code>tier</code>가 없다.</dd>
+    </dl>
+<pre><code><span class="ln">46</span>public static boolean excludes(String filterLogic, EntityInterface&lt;?&gt; entity) {
+<span class="ln">47</span>  boolean matches = false;
+<span class="ln">48</span>  if (filterLogic != null &amp;&amp; !filterLogic.trim().isEmpty()) {
+<span class="ln">49</span>    matches =
+<span class="ln">50</span>        Boolean.TRUE.equals(
+<span class="hl"><span class="ln">51</span>            RuleEngine.getInstance().apply(filterLogic, JsonUtils.getMap(entity)));</span>
+<span class="ln">52</span>  }
+<span class="ln">53</span>  return matches;
+<span class="ln">54</span>}</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/827bc0a01c6072036a441a51d27a1370c52d9b24/openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/elements/triggers/impl/TriggerEntityFilter.java#L46-L54">TriggerEntityFilter.java:46-54</a>
+  </div>
+
+  <div class="card">
+    <h3><code>openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/elements/triggers/impl/FilterEntityImpl.java</code> <span class="badge role">Flowable JavaDelegate</span></h3>
+    <dl>
+      <dt>역할</dt><dd>이벤트 기반 트리거에서 워크플로를 시작할지 정한다.</dd>
+      <dt>입력</dt><dd>related entity 링크, <code>excludedFields</code>, <code>includeFields</code>, <code>filter</code></dd>
+      <dt>동작</dt><dd>엔티티를 읽고 필드 기반 필터를 확인한 뒤 <code>TriggerEntityFilter.excludes</code>로 JSON Logic 제외를 확인한다.</dd>
+      <dt>출력</dt><dd><code>PASSES_FILTER_VARIABLE</code> 설정</dd>
+      <dt>이슈 관계</dt><dd>증상이 보이는 곳: <code>fieldBasedFilter &amp;&amp; !TriggerEntityFilter.excludes(filterLogic, entity)</code></dd>
+    </dl>
+    <a href="https://github.com/kub938/kb-benchmark/blob/827bc0a01c6072036a441a51d27a1370c52d9b24/openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/elements/triggers/impl/FilterEntityImpl.java#L171">FilterEntityImpl.java:171</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/elements/nodes/automatedTask/impl/CheckEntityAttributesImpl.java</code> <span class="badge role">Flowable JavaDelegate</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>Check Condition 노드. 규칙으로 엔티티를 검사해 참/거짓 분기를 정한다.</dd>
+      <dt>입력</dt><dd><code>rules</code>(JSON Logic), 엔티티 링크, 배치 설정</dd>
+      <dt>동작</dt><dd><code>attributesOf</code>가 <code>JsonUtils.getMap(entity)</code>에 data product의 개수 필드만 더해 맵을 만들고 <code>RuleEngine.apply</code>로 평가한다.</dd>
+      <dt>출력</dt><dd>참/거짓 분기</dd>
+      <dt>이슈 관계</dt><dd>규칙이 쓰는 필드를 엔티티 맵에 맞출 수 있는 자리 후보. <code>attributesOf</code>는 <code>MetadataCollectionService.java:221-232</code>의 메타데이터 완성 조건 평가에도 쓴다.</dd>
+    </dl>
+<pre><code><span class="ln">88</span>public static Map&lt;String, Object&gt; attributesOf(String entityType, EntityInterface&lt;?&gt; entity) {
+<span class="hl"><span class="ln">89</span>  Map&lt;String, Object&gt; entityMap = JsonUtils.getMap(entity);</span>
+<span class="ln">90</span>  enrichTransientCounts(entityType, entity, entityMap);
+<span class="ln">91</span>  return entityMap;
+<span class="ln">92</span>}</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/827bc0a01c6072036a441a51d27a1370c52d9b24/openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/elements/nodes/automatedTask/impl/CheckEntityAttributesImpl.java#L88-L92">CheckEntityAttributesImpl.java:88-92</a>
+  </div>
+
+  <div class="card">
+    <h3><code>openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/elements/triggers/WorkflowTriggerFilters.java</code> <span class="badge role">유틸</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>FilterEntityImpl</code>과 <code>ApprovalGate</code>가 같은 판정을 하도록 트리거 필드와 제외 필터 규칙을 공유한다.</dd>
+      <dt>입력</dt><dd><code>filterLogic</code>, 엔티티 또는 엔티티 맵</dd>
+      <dt>동작</dt><dd><code>matchesExclusionFilter</code>가 <code>RuleEngine.apply</code>로 평가한다.</dd>
+      <dt>출력</dt><dd>제외 필터 일치 여부. <code>ApprovalGate</code>가 승인 보류 판단에 쓴다(<code>ApprovalGate.java:284</code>, <code>:403</code>).</dd>
+      <dt>이슈 관계</dt><dd>맵을 직접 받는 오버로드가 있어 <code>ApprovalGate</code>는 편집이 반영된 맵을 넘긴다. 평가 맵을 바꾸는 수정은 이 경로까지 일관돼야 한다.</dd>
+    </dl>
+    <a href="https://github.com/kub938/kb-benchmark/blob/827bc0a01c6072036a441a51d27a1370c52d9b24/openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/elements/triggers/WorkflowTriggerFilters.java#L80-L95">WorkflowTriggerFilters.java:80-95</a>
+  </div>
+
+  <div class="card">
+    <h3><code>openmetadata-service/src/main/java/org/openmetadata/service/search/ParseTags.java</code> <span class="badge role">유틸</span></h3>
+    <dl>
+      <dt>역할</dt><dd>색인할 때 <code>tags</code>에서 Tier 태그를 분리한다.</dd>
+      <dt>입력</dt><dd>엔티티의 <code>tags</code></dd>
+      <dt>동작</dt><dd><code>tagFQN</code>의 첫 구간이 <code>tier</code>(대소문자 무시)인 태그를 <code>tierTag</code>로 뺀다.</dd>
+      <dt>출력</dt><dd><code>tierTag</code>와 나머지 <code>tags</code></dd>
+      <dt>이슈 관계</dt><dd>검색 쪽에만 <code>tier</code>가 있는 이유. 엔티티 맵에서 Tier를 찾으려면 같은 규칙(<code>Tier.</code> 접두)을 따르면 된다.</dd>
+    </dl>
+    <a href="https://github.com/kub938/kb-benchmark/blob/827bc0a01c6072036a441a51d27a1370c52d9b24/openmetadata-service/src/main/java/org/openmetadata/service/search/ParseTags.java#L21-L31">ParseTags.java:21-31</a>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li>워크플로 화면에서 만드는 JSON Logic의 정확한 모양(<code>tier</code> 그룹의 <code>some</code> 직렬화)은 실행해 보지 못했다. 저장된 워크플로 정의를 보면 확정된다. <span class="badge guess">추정</span></li>
+    <li><code>QueryBuilderWidget</code>이 워크플로 화면에서 <code>JSONLogicSearchClassBase</code>의 필드를 받는지는 설정 구성을 끝까지 읽지 못했다. <span class="badge guess">추정</span></li>
+    <li><code>JsonUtils.getMap(entity)</code>가 <code>tags</code>에 Tier 태그를 항상 담는지(<code>Include.ALL</code>, <code>"*"</code> 조회 기준)는 확인하지 못했다.</li>
+    <li>데이터 계약 의미 규칙(<code>DataContract.constants.ts:47</code>)도 같은 <code>tier</code> 그룹을 쓰는 것으로 보이나, 같은 문제가 있는지는 확인하지 못했다. <span class="badge guess">추정</span></li>
+    <li>이미 저장된 조건을 UI에서 다시 열 때 필드를 어떻게 읽는지(<code>fromEngineJsonLogic</code> 등)는 Tier에 한해 확인하지 못했다.</li>
+    <li>이미 저장된 조건도 <code>var: tier</code>를 담고 있어 UI만 고치면 계속 실패한다. 어디서 보정할지(평가 직전, 마이그레이션 등)는 별도 결정이 필요하다.</li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul class="files">
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/827bc0a01c6072036a441a51d27a1370c52d9b24/openmetadata-ui/src/main/resources/ui/src/utils/JSONLogicSearchClassBase.ts"><code>openmetadata-ui/src/main/resources/ui/src/utils/JSONLogicSearchClassBase.ts</code></a> — Tier 필드 정의와 옵션 조회</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/827bc0a01c6072036a441a51d27a1370c52d9b24/openmetadata-ui/src/main/resources/ui/src/constants/JSONLogicSearch.constants.ts"><code>openmetadata-ui/src/main/resources/ui/src/constants/JSONLogicSearch.constants.ts</code></a> — 공통 필드 키 목록(TIER 포함)</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/827bc0a01c6072036a441a51d27a1370c52d9b24/openmetadata-ui/src/main/resources/ui/src/utils/queryBuilder/jsonLogicNegation.ts"><code>openmetadata-ui/src/main/resources/ui/src/utils/queryBuilder/jsonLogicNegation.ts</code></a> — 저장·로드 시 JSON Logic 재작성 패턴</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/827bc0a01c6072036a441a51d27a1370c52d9b24/openmetadata-ui/src/main/resources/ui/src/components/WorkflowDefinitions/WorkflowBuilder/forms/QueryBuilderSection.tsx"><code>openmetadata-ui/src/main/resources/ui/src/components/WorkflowDefinitions/WorkflowBuilder/forms/QueryBuilderSection.tsx</code></a> — 폼의 조건 편집기 래퍼</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/827bc0a01c6072036a441a51d27a1370c52d9b24/openmetadata-ui/src/main/resources/ui/src/components/common/Form/JSONSchema/JsonSchemaWidgets/QueryBuilderWidget/QueryBuilderWidget.tsx"><code>openmetadata-ui/src/main/resources/ui/src/components/common/Form/JSONSchema/JsonSchemaWidgets/QueryBuilderWidget/QueryBuilderWidget.tsx</code></a> — 편집기 위젯</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/827bc0a01c6072036a441a51d27a1370c52d9b24/openmetadata-service/src/main/java/org/openmetadata/service/rules/RuleEngine.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/rules/RuleEngine.java</code></a> — JSON Logic 평가와 예외 삼킴</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/827bc0a01c6072036a441a51d27a1370c52d9b24/openmetadata-service/src/main/java/org/openmetadata/service/rules/LogicOps.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/rules/LogicOps.java</code></a> — 사용자 정의 연산</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/827bc0a01c6072036a441a51d27a1370c52d9b24/openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/elements/triggers/impl/TriggerEntityFilter.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/elements/triggers/impl/TriggerEntityFilter.java</code></a> — 트리거 제외 필터 평가</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/827bc0a01c6072036a441a51d27a1370c52d9b24/openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/elements/triggers/impl/FilterEntityImpl.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/elements/triggers/impl/FilterEntityImpl.java</code></a> — 트리거 통과 판정</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/827bc0a01c6072036a441a51d27a1370c52d9b24/openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/elements/triggers/WorkflowTriggerFilters.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/elements/triggers/WorkflowTriggerFilters.java</code></a> — 트리거와 승인 게이트가 공유하는 필터</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/827bc0a01c6072036a441a51d27a1370c52d9b24/openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/elements/nodes/automatedTask/impl/CheckEntityAttributesImpl.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/elements/nodes/automatedTask/impl/CheckEntityAttributesImpl.java</code></a> — Check Condition 평가 맵 생성</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/827bc0a01c6072036a441a51d27a1370c52d9b24/openmetadata-service/src/main/java/org/openmetadata/service/search/ParseTags.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/search/ParseTags.java</code></a> — 색인 시 Tier 분리</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/827bc0a01c6072036a441a51d27a1370c52d9b24/openmetadata-service/src/main/java/org/openmetadata/service/migration/utils/v208/MigrationUtil.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/migration/utils/v208/MigrationUtil.java</code></a> — 함께 고칠 가능성이 있음. 저장된 워크플로·데이터 계약·엔티티 규칙의 JSON Logic을 다시 쓰는 마이그레이션이 있어, 저장된 <code>var: tier</code> 조건을 <code>tags</code> 기준으로 보정하는 단계를 같은 방식으로 추가할 수 있다.</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/827bc0a01c6072036a441a51d27a1370c52d9b24/openmetadata-ui/src/main/resources/ui/src/utils/DataContract/DataContractUtils.ts"><code>openmetadata-ui/src/main/resources/ui/src/utils/DataContract/DataContractUtils.ts</code></a> — 함께 고칠 가능성이 있음. 데이터 계약 쪽 Tier 필드(<code>getSematicRuleFields</code>)는 이미 <code>fieldName: 'tags'</code>를 쓰므로 같은 정의로 맞추거나 공통화할 수 있다.</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/827bc0a01c6072036a441a51d27a1370c52d9b24/openmetadata-ui/src/main/resources/ui/src/components/DataAssetRules/DataAssetRules.component.tsx"><code>openmetadata-ui/src/main/resources/ui/src/components/DataAssetRules/DataAssetRules.component.tsx</code></a> — 함께 고칠 가능성이 있음. <code>jsonLogicSearchClassBase.getMapFields()</code>의 Tier 필드를 그대로 골라 쓰므로, 정의가 바뀌면 이 선택 부분도 맞춰야 할 수 있다.</li>
+  </ul>
+
+  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+<!-- codebase-map:start -->
+<!-- codebase-map: 측정용 블록 (inject_snippet.py가 자동 삽입, 직접 수정하지 말 것) -->
+<!-- 1) manifest: HTML이 "고칠 곳"이라고 판단한 파일 목록 (관련도 높은 순, 저장소 루트 기준 상대 경로) -->
+<script type="application/json" id="codebase-map-manifest">{"issue": "MAPRELR1-10", "generated_at": "2026-12-24T18:52:18+00:00", "files": ["openmetadata-service/src/main/java/org/openmetadata/service/rules/RuleEngine.java", "openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/elements/nodes/automatedTask/impl/CheckEntityAttributesImpl.java", "openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/elements/triggers/impl/TriggerEntityFilter.java", "openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/elements/triggers/WorkflowTriggerFilters.java", "openmetadata-ui/src/main/resources/ui/src/utils/JSONLogicSearchClassBase.ts", "openmetadata-ui/src/main/resources/ui/src/constants/JSONLogicSearch.constants.ts", "openmetadata-service/src/main/java/org/openmetadata/service/rules/LogicOps.java", "openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/elements/triggers/impl/FilterEntityImpl.java", "openmetadata-ui/src/main/resources/ui/src/utils/queryBuilder/jsonLogicNegation.ts", "openmetadata-service/src/main/java/org/openmetadata/service/governance/approval/ApprovalGate.java", "openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/EntityStatusWorkflows.java", "openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/metadata/MetadataCollectionService.java", "openmetadata-service/src/main/java/org/openmetadata/service/migration/utils/v208/MigrationUtil.java", "openmetadata-ui/src/main/resources/ui/src/utils/DataContract/DataContractUtils.ts", "openmetadata-ui/src/main/resources/ui/src/components/DataAssetRules/DataAssetRules.component.tsx"]}</script>
+
+<!-- 2) 피드백 패널 -->
+<style>
+  #cbm-feedback { position: fixed; right: 16px; bottom: 16px; z-index: 2147483647;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #fff; color: #1f2328; border: 1px solid #d0d7de; border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12); padding: 12px 14px; width: 260px; }
+  #cbm-feedback p { margin: 0 0 8px; font-weight: 600; }
+  #cbm-feedback .cbm-row { display: flex; gap: 6px; }
+  #cbm-feedback button { flex: 1; padding: 6px 4px; border: 1px solid #d0d7de; border-radius: 6px;
+    background: #f6f8fa; color: inherit; font: inherit; cursor: pointer; }
+  #cbm-feedback button:hover:not(:disabled) { background: #eaeef2; }
+  #cbm-feedback button:disabled { cursor: default; opacity: .55; }
+  #cbm-feedback button.cbm-picked { border-color: #0969da; background: #ddf4ff; }
+  #cbm-feedback textarea { box-sizing: border-box; width: 100%; margin: 8px 0 6px; padding: 6px 8px;
+    border: 1px solid #d0d7de; border-radius: 6px; background: #fff; color: inherit; font: inherit; resize: vertical; }
+  #cbm-feedback .cbm-msg { margin-top: 8px; color: #59636e; min-height: 1em; }
+  #cbm-feedback .cbm-close { position: absolute; top: 4px; right: 8px; border: 0; background: none;
+    flex: none; padding: 2px; color: #59636e; }
+</style>
+<div id="cbm-feedback" role="region" aria-label="분석 피드백">
+  <button class="cbm-close" type="button" aria-label="닫기">×</button>
+  <p>이 분석이 이슈 파악에 도움이 됐나요?</p>
+  <div class="cbm-row">
+    <button type="button" data-vote="helpful">도움됨</button>
+    <button type="button" data-vote="not_helpful">도움 안 됨</button>
+    <button type="button" data-vote="wrong">분석 오류</button>
+  </div>
+  <textarea rows="3" maxlength="1000" aria-label="의견" placeholder="의견을 남겨 주세요 (선택)"></textarea>
+  <div class="cbm-row"><button type="button" class="cbm-save">저장</button></div>
+  <div class="cbm-msg" aria-live="polite"></div>
+</div>
+
+<!-- 3) 열람 기록 + 투표 전송 -->
+<script>
+(function () {
+  var SINK_URL = "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec";
+  var VIEWER_KEY = "codebase-map-viewer";
+  var LABELS = { helpful: "도움됨", not_helpful: "도움 안 됨", wrong: "분석 오류" };
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function getViewer(ask) {
+    var v = store(VIEWER_KEY);
+    if (!v && ask) {
+      v = (window.prompt("측정용으로 GitHub 아이디를 입력해 주세요 (처음 한 번만 물어봐요)") || "").trim();
+      if (v) store(VIEWER_KEY, v);
+    }
+    return v;
+  }
+
+  var manifest;
+  try { manifest = JSON.parse(document.getElementById("codebase-map-manifest").textContent); } catch (e) { return; }
+  var issue = manifest.issue;
+  var voteKey = "codebase-map-vote:" + issue;
+
+  // --- 열람 기록 (실패해도 HTML 사용에는 영향 없음)
+  try {
+    var viewPayload = JSON.stringify({ type: "view", issue: issue, viewer: getViewer(true) || "unknown",
+                                       page: String(location.href).slice(0, 200) });
+    if (navigator.sendBeacon) navigator.sendBeacon(SINK_URL, new Blob([viewPayload], { type: "text/plain" }));
+    else fetch(SINK_URL, { method: "POST", mode: "no-cors", body: viewPayload });
+  } catch (e) {}
+
+  // --- 투표 + 의견 (저장한 뒤에도 바꿔서 다시 저장할 수 있다)
+  var panel = document.getElementById("cbm-feedback");
+  var msg = panel.querySelector(".cbm-msg");
+  var buttons = panel.querySelectorAll("button[data-vote]");
+  var opinion = panel.querySelector("textarea");
+  var saveButton = panel.querySelector(".cbm-save");
+  var picked = null;
+  panel.querySelector(".cbm-close").onclick = function () { panel.style.display = "none"; };
+
+  function pick(vote) {
+    picked = vote;
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i].getAttribute("data-vote") === vote;
+      buttons[i].className = on ? "cbm-picked" : "";
+      buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) buttons[i].disabled = busy;
+    opinion.disabled = saveButton.disabled = busy;
+  }
+
+  function save() {
+    if (!picked) { msg.textContent = "세 가지 중 하나를 먼저 골라 주세요."; return; }
+    var viewer = getViewer(true);
+    if (!viewer) { msg.textContent = "GitHub 아이디가 있어야 저장할 수 있어요."; return; }
+    var data = { vote: picked, reason: opinion.value.trim() };
+    setBusy(true);
+    msg.textContent = "저장 중...";
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(SINK_URL, { method: "POST",
+                      body: JSON.stringify({ type: "vote", issue: issue, viewer: viewer, vote: data.vote,
+                                             reason: data.reason, update: true }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.ok) {
+          store(voteKey, JSON.stringify(data));
+          saveButton.textContent = "수정 저장";
+          msg.textContent = res.updated ? "수정했어요." : "저장했어요. 나중에 바꿀 수 있어요.";
+        } else if (res.error === "already_voted") {
+          msg.textContent = "수정 실패: 이미 '" + (LABELS[res.vote] || res.vote) + "'(으)로 저장돼 있어요.";
+        } else { msg.textContent = "저장 실패: " + res.error; }
+      })
+      .catch(function () { msg.textContent = "저장에 실패했어요. 잠시 후 다시 눌러 주세요."; })
+      .then(function () { setBusy(false); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { pick(this.getAttribute("data-vote")); };
+  }
+  saveButton.onclick = save;
+
+  try {
+    var previous = JSON.parse(store(voteKey));
+    if (previous && LABELS[previous.vote]) {
+      pick(previous.vote);
+      opinion.value = previous.reason || "";
+      saveButton.textContent = "수정 저장";
+      msg.textContent = "이전에 저장한 내용이에요. 바꿔서 다시 저장할 수 있어요.";
+    }
+  } catch (e) {}
+})();
+</script>
+<!-- codebase-map:end -->
+</body>
+</html>
