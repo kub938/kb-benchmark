@@ -1,0 +1,54 @@
+{
+ "케이스": "c4",
+ "회차": 1,
+ "성공": true,
+ "name": "result-opus2-c4-r1",
+ "issue": "10",
+ "code_sha": "827bc0a01c6072036a441a51d27a1370c52d9b24",
+ "토큰": 1492467,
+ "토큰 구성": {
+  "inputTokens": 1271,
+  "cacheCreationInputTokens": 186390,
+  "cacheReadInputTokens": 1105523,
+  "outputTokens": 29004
+ },
+ "비용(달러)": 2.771,
+ "시간(초)": 329.7,
+ "도구 호출 수": 90,
+ "도구별": {
+  "Read": 43,
+  "Glob": 6,
+  "Grep": 32,
+  "Write": 2
+ },
+ "KB 사용 횟수": 0,
+ "막힌 도구": [],
+ "모델": "claude-opus-5-6",
+ "버전": "2.1.357",
+ "정상 종료": true,
+ "문서 모델": "claude-sonnet-5-6",
+ "문서 토큰": 170279,
+ "문서 비용(달러)": 0.479,
+ "문서 시간(초)": 130.4,
+ "문서 도구 호출 수": 7,
+ "문서 정상 종료": true,
+ "KB 생성(초)": "",
+ "정답 파일 수": 3,
+ "예측 파일 수": 6,
+ "적중 파일 수": 1,
+ "정답 적중률": 0.3333,
+ "예측 적중률": 0.1667,
+ "상위3 적중": 1,
+ "모듈 적중률": 0.5,
+ "놓친 파일": [
+  "openmetadata-ui/src/main/resources/ui/src/utils/queryBuilder/formatters.ts",
+  "openmetadata-ui/src/main/resources/ui/src/utils/queryBuilder/tree.ts"
+ ],
+ "정답 외 예측": [
+  "openmetadata-ui/src/main/resources/ui/src/utils/JSONLogicSearchClassBase.ts",
+  "openmetadata-service/src/test/java/org/openmetadata/service/rules/RuleEngineTest.java",
+  "openmetadata-service/src/test/java/org/openmetadata/service/governance/workflows/elements/nodes/automatedTask/impl/CheckEntityAttributesImplTest.java",
+  "openmetadata-service/src/test/java/org/openmetadata/service/governance/workflows/elements/triggers/impl/TriggerEntityFilterTest.java",
+  "openmetadata-ui/src/main/resources/ui/src/utils/JSONLogicSearchClassBase.test.ts"
+ ]
+}
