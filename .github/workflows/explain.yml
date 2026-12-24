@@ -94,6 +94,8 @@ jobs:
         id: prep
         env:
           GH_TOKEN: ${{ github.token }}
+          USE_KB: ${{ inputs.kb }}
+          USE_MAP: ${{ inputs.map_ref != '' }}
         run: |
           mkdir -p "$TOOL"
           mv .tool/.claude/skills/issue-explainer .tool/.github/doc-feedback .tool/.github/kb "$TOOL/"
@@ -105,7 +107,17 @@ jobs:
           gh issue view "$ISSUE_NUMBER" --json number,title,body,labels,url > "$RUNNER_TEMP/issue.json"
           # 테스트용 라벨은 Claude에게 보이지 않게 뺀다
           jq '.labels |= map(select(.name | startswith("test:") | not))' "$RUNNER_TEMP/issue.json" > .issue/issue.json
-          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          SHA="$(git rev-parse HEAD)"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          # 실행마다 달라지는 값만 파일로 넘긴다. 분석 방법은 모두 스킬에 있다
+          jq -n --arg repo "$CODE_REPO" --arg sha "$SHA" --argjson kb "$USE_KB" --argjson map "$USE_MAP" '{
+            code_repo: $repo,
+            code_link_base: "https://github.com/\($repo)/blob/\($sha)",
+            guides: [
+              (if $kb then ".kb/GUIDE.md" else empty end),
+              (if $map then ".map/MODULE_PROMPT.md 의 공통 규칙과 3번" else empty end)
+            ]
+          }' > .issue/run.json
 
       # 이슈나 git 기록은 보지 않고 받은 코드만으로 만든다
       - name: KB 만들기
@@ -173,12 +185,6 @@ jobs:
           github_token: ${{ github.token }}
           prompt: |
             .claude/skills/issue-explainer/SKILL.md 를 읽고 그대로 따라 이슈 #${{ env.ISSUE_NUMBER }} 의 설명 문서를 만드세요.
-
-            - 이슈: .issue/issue.json
-            - 분석할 코드: 현재 폴더 (${{ env.CODE_REPO }})
-            - 코드 링크 기준: https://github.com/${{ env.CODE_REPO }}/blob/${{ steps.prep.outputs.sha }}
-            ${{ inputs.kb && '- 코드 관계 KB: 분석을 시작하기 전에 .kb/GUIDE.md 를 읽고 그대로 활용하세요' || '' }}
-            ${{ inputs.map_ref != '' && '- 모듈 관계도: 분석을 시작하기 전에 .map/MODULE_PROMPT.md 의 공통 규칙과 3번을 읽고 그대로 따르세요' || '' }}
           # 액션의 기본값인 auto 모드는 목록에 없는 도구도 승인할 수 있어 default 로 고정한다.
           # 셸과 웹은 도구 목록에서 아예 뺀다. 원본 저장소의 수정 내용을 찾아보지 못하고, 막힌 명령을 시도하다 실패하지도 않는다.
           claude_args: |
