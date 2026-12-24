@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#5 기간이 지난 KPI에 아직 시간이 남았다고 표시되고 남은 날짜가 음수로 나옴</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; overflow-wrap: anywhere; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }
+  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; }
+  .ln { color: var(--muted); user-select: none; display: inline-block; width: 3ch; text-align: right; margin-right: 12px; }
+  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }
+  .diagram { overflow-x: auto; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .diagram svg text { fill: var(--text); font: 13px -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }
+  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .diagram svg text.edge-label { fill: var(--muted); font-size: 11px; }
+  .legend { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+  .legend .swatch { width: 14px; height: 14px; border-radius: 3px; background: var(--hot-soft); border: 1.5px solid var(--hot); }
+  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }
+  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  ol.flow li.hot { border-left-color: var(--hot); }
+  ol.flow li.hot::before { background: var(--hot); color: #fff; }
+  ul.files { padding-left: 18px; overflow-wrap: anywhere; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">
+    <span><a href="https://github.com/kub938/kb-benchmark/issues/5">이슈 #5</a></span>
+    <span>작성 기준 커밋 <code>2a705090</code></span>
+    <span>2026-12-24</span>
+  </div>
+  <h1>기간이 지난 KPI에 아직 시간이 남았다고 표시되고 남은 날짜가 음수로 나옴</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card">
+    <dl>
+      <dt>문제</dt><dd>종료일이 지났고 목표를 달성하지 못한 KPI의 정보 아이콘 툴팁이 "아직 시간이 남았다"(<code>-3 days left</code>)고 안내하고, Owner KPI인데도 "Description KPI"라고 표시한다. 기대 동작은 기간 종료·목표 미달 안내와 정확한 KPI 이름·종류 표시다.</dd>
+      <dt>문제 원인</dt><dd><strong>분석한 커밋에서는 이 증상이 이미 해결된 상태로 확인된다.</strong> 이슈는 수정 이전 동작을 설명한 것으로 보인다 <span class="badge guess">추정</span>. 증상은 서로 독립인 두 원인으로 나뉘며 현재 코드는 둘 다 처리한다.
+        <ul>
+          <li>기한 초과·미달을 구분하지 않으면 <code>label.day-left</code>로 떨어져 음수 일수가 나온다. 현재는 overdue 분기가 있다. <a href="https://github.com/open-metadata/OpenMetadata/blob/2a7050903395516c787a5ff73b258ea8ff24780e/openmetadata-ui/src/main/resources/ui/src/utils/DataInsightUtils.tsx#L106-L110">utils/DataInsightUtils.tsx:106-110</a></li>
+          <li>KPI 이름이 종류와 무관하게 고정되면 Owner KPI도 Description으로 보인다. 현재는 <code>chartType</code>별 라벨을 고른다. <a href="https://github.com/open-metadata/OpenMetadata/blob/2a7050903395516c787a5ff73b258ea8ff24780e/openmetadata-ui/src/main/resources/ui/src/components/DataInsight/KPIChart.tsx#L154-L156">KPIChart.tsx:154-156</a></li>
+        </ul>
+      </dd>
+      <dt>결과</dt><dd>이슈 시점의 사용자는 이미 끝나 실패한 KPI를 "아직 진행 중"으로 오해하고, 음수 일수와 잘못된 KPI 종류 때문에 화면을 신뢰하기 어렵다. 현재 코드에서는 "The {{kpi}} ended on {{date}} without meeting its target."이 올바른 KPI 이름과 함께 표시된다.</dd>
+    </dl>
+  </div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 840 440" width="840" role="img" aria-label="모듈 관계도">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker></defs>
+
+      <g class="node"><rect x="20" y="20" width="200" height="46" rx="8"/><text x="120" y="48" text-anchor="middle">DataInsightPage (KPI 탭)</text></g>
+      <g class="node"><rect x="320" y="20" width="200" height="46" rx="8"/><text x="420" y="48" text-anchor="middle">KPIList.tsx</text></g>
+      <path class="edge" d="M220,43 L320,43" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="270" y="36" text-anchor="middle">목록 표</text>
+
+      <g class="node"><rect x="20" y="140" width="200" height="46" rx="8"/><text x="120" y="168" text-anchor="middle">KPIChart.tsx</text></g>
+      <path class="edge" d="M120,66 L120,140" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="128" y="107">렌더</text>
+
+      <g class="node"><rect x="320" y="140" width="200" height="46" rx="8"/><text x="420" y="168" text-anchor="middle">KPILatestResultsV1.tsx</text></g>
+      <path class="edge" d="M220,163 L320,163" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="270" y="156" text-anchor="middle">UIKpiResult</text>
+
+      <g class="node"><rect x="620" y="140" width="200" height="46" rx="8"/><text x="720" y="168" text-anchor="middle">DateTimeUtils.ts</text></g>
+      <path class="edge" d="M520,163 L620,163" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="570" y="156" text-anchor="middle">남은 일수</text>
+
+      <g class="node"><rect x="20" y="260" width="200" height="46" rx="8"/><text x="120" y="288" text-anchor="middle">KpiAPI.getLatestKpiResult</text></g>
+      <path class="edge" d="M80,186 L80,260" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="88" y="228">최신 결과 조회</text>
+
+      <g class="node"><rect x="20" y="360" width="200" height="46" rx="8"/><text x="120" y="388" text-anchor="middle">KPIUtils.ts</text></g>
+      <path class="edge" d="M20,163 L8,163 L8,383 L20,383" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="14" y="345">getKPIChartType</text>
+
+      <g class="node hot"><rect x="320" y="260" width="200" height="46" rx="8"/><text x="420" y="288" text-anchor="middle">DataInsightUtils.tsx</text></g>
+      <path class="edge" d="M420,186 L420,260" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="428" y="228">툴팁 문구 요청</text>
+
+      <g class="node"><rect x="620" y="260" width="200" height="46" rx="8"/><text x="720" y="288" text-anchor="middle">en-us.json</text></g>
+      <path class="edge" d="M520,283 L620,283" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="570" y="276" text-anchor="middle">문구 키</text>
+    </svg>
+    <p style="font-size:12px;color:var(--muted);margin:8px 0 0">공유 타입 <code>UIKpiResult</code>(<code>interface/data-insight.interface.ts:47-55</code>)는 KPIChart, KPILatestResultsV1, DataInsightUtils가 함께 쓴다.</p>
+    <div class="legend"><span class="swatch"></span>빨간색 칸 = 이슈 발생 지점</div>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <ol class="flow">
+      <li>사용자가 <code>/data-insight/kpi</code>를 연다. DataInsightPage가 KPI 탭에 <code>KPIChart</code>를 렌더한다.</li>
+      <li><code>KPIChart.fetchKpiLatestResults</code>가 <code>kpiList</code>의 각 KPI에 대해 <code>getLatestKpiResult</code>를 호출한다 (<code>KPIChart.tsx:125-171</code>).</li>
+      <li>응답마다 KPI 정의(<code>targetValue</code>, <code>metricType</code>, <code>endDate</code>, <code>displayName</code>)와 <code>getKPIChartType(...)</code> 결과를 합쳐 <code>UIKpiResult</code>를 만들고 <code>kpiLatestResults</code> 상태에 저장한다.</li>
+      <li><code>KPILatestResultsV1</code>이 <code>getDaysRemaining(endDate)</code>로 <code>daysLeft</code>를 계산한다 (<code>:81</code>). 종료일이 3일 전이면 <code>-3</code>.</li>
+      <li>목표 미달이면 카드에 <code>daysLeft &lt;= 0 ? 0 : daysLeft</code>를 표시한다 → <code>0 days left</code> (<code>:112</code>).</li>
+      <li><code>daysLeft &lt; 0 || isTargetMet</code>이면 정보 아이콘과 툴팁을 렌더한다 (<code>:130-147</code>). 종료일 당일(<code>daysLeft === 0</code>)이고 미달이면 아이콘이 없다.</li>
+      <li class="hot">아이콘에 마우스를 올리면 <code>getKpiResultFeedback(daysLeft, isTargetMet, resultData)</code>가 문구를 만든다. <span class="badge hot">증상 발생</span><br>
+        증상은 이 함수가 <code>day &lt; 0 &amp;&amp; !isTargetMet</code>를 구분하지 않거나 KPI 라벨을 고정하던 시점의 동작이다. 현재 코드는 <code>kpi-target-overdue</code> 문구를 <code>chartType</code>별 라벨로 보여 준다.</li>
+    </ol>
+  </div>
+
+  <h2>모듈별 상세 동작</h2>
+
+  <div class="card hot">
+    <h3><code>utils/DataInsightUtils.tsx</code> <span class="badge role">유틸 함수</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>KPI 결과 툴팁 문구를 상태별로 고른다.</dd>
+      <dt>입력</dt><dd><code>day</code>(남은 일수), <code>isTargetMet</code>, <code>{ chartType, endDate }</code></dd>
+      <dt>동작</dt><dd>달성+기간 남음 → 조기 달성 문구, 미달+기간 초과 → overdue 문구(KPI 라벨, 종료일 포함), 달성 → 달성 문구, 그 외 → <code>label.day-left</code>. <code>day === 0</code>이고 미달이면 <code>else</code>로 가지만 호출부가 이때 툴팁을 렌더하지 않는다.</dd>
+      <dt>출력</dt><dd>번역된 문자열</dd>
+      <dt>이슈 관계</dt><dd>이슈 문구가 만들어지던 곳. 현재는 분기가 있다.</dd>
+    </dl>
+    <pre><code><span class="ln">94</span>const KPI_CHART_LABEL = {
+<span class="ln">95</span>  [KPIChartType.Description]: 'label.description-kpi',
+<span class="ln">96</span>  [KPIChartType.Owner]: 'label.owner-kpi',
+<span class="ln">97</span>};
+<span class="ln">…</span>
+<span class="ln">104</span>  if (day &gt; 0 &amp;&amp; isTargetMet) {
+<span class="ln">…</span>
+<span class="hl"><span class="ln">106</span>  } else if (day &lt; 0 &amp;&amp; !isTargetMet) {</span>
+<span class="ln">107</span>    return t('message.kpi-target-overdue', {
+<span class="ln">108</span>      kpi: t(chartType ? KPI_CHART_LABEL[chartType] : 'label.kpi'),
+<span class="ln">109</span>      date: formatDate(endDate),</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/2a7050903395516c787a5ff73b258ea8ff24780e/openmetadata-ui/src/main/resources/ui/src/utils/DataInsightUtils.tsx#L94-L109">utils/DataInsightUtils.tsx:94-109</a>
+  </div>
+
+  <div class="card">
+    <h3><code>components/DataInsight/KPILatestResultsV1.tsx</code> <span class="badge role">컴포넌트</span></h3>
+    <dl>
+      <dt>역할</dt><dd>KPI별 남은 일수 카드, 진행 바, 정보 아이콘 툴팁을 그린다.</dd>
+      <dt>입력</dt><dd><code>kpiLatestResultsRecord: Record&lt;string, UIKpiResult&gt;</code></dd>
+      <dt>동작</dt><dd>동작 흐름 4~7단계</dd>
+      <dt>출력</dt><dd>카드 목록. <code>data-testid</code>는 <code>kpi-days-remaining</code>, <code>kpi-success</code>, <code>kpi-result-info</code></dd>
+      <dt>이슈 관계</dt><dd>증상이 보이는 곳. 카드는 <code>0</code>으로 클램프되고 툴팁에는 원래 값(<code>daysLeft</code>)을 넘기므로 둘이 달라질 수 있다.</dd>
+    </dl>
+    <pre><code><span class="ln">81</span>const daysLeft = getDaysRemaining(resultData.endDate);
+<span class="ln">…</span>
+<span class="ln">112</span>{daysLeft &lt;= 0 ? 0 : daysLeft}
+<span class="ln">…</span>
+<span class="ln">130</span>{daysLeft &lt; 0 || isTargetMet ? (
+<span class="ln">…</span>
+<span class="hl"><span class="ln">135</span>  title={getKpiResultFeedback(daysLeft, Boolean(isTargetMet), resultData)}</span></code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/2a7050903395516c787a5ff73b258ea8ff24780e/openmetadata-ui/src/main/resources/ui/src/components/DataInsight/KPILatestResultsV1.tsx#L81-L135">components/DataInsight/KPILatestResultsV1.tsx:81-135</a>
+  </div>
+
+  <div class="card">
+    <h3><code>components/DataInsight/KPIChart.tsx</code> <span class="badge role">컴포넌트 (데이터 로더)</span></h3>
+    <dl>
+      <dt>역할</dt><dd>KPI 결과를 불러 <code>UIKpiResult</code>로 조립한다.</dd>
+      <dt>입력</dt><dd><code>kpiList</code>, <code>chartFilter</code></dd>
+      <dt>동작</dt><dd><code>getLatestKpiResult</code> 호출 후 <code>chartType</code> 등 부가 필드를 합친다.</dd>
+      <dt>출력</dt><dd><code>KPILatestResultsV1</code>에 넘길 상태</dd>
+      <dt>이슈 관계</dt><dd>"KPI 종류가 틀림" 문제의 전제 데이터를 만드는 곳. <code>getKPIChartType</code>이 <code>undefined</code>를 주면 <code>label.kpi</code>로 대체된다.</dd>
+    </dl>
+    <pre><code><span class="ln">153</span>displayName: kpi.displayName?.trim() || kpi.name,
+<span class="hl"><span class="ln">154</span>chartType: getKPIChartType(</span>
+<span class="ln">155</span>  kpi.dataInsightChart?.fullyQualifiedName
+<span class="ln">156</span>),</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/2a7050903395516c787a5ff73b258ea8ff24780e/openmetadata-ui/src/main/resources/ui/src/components/DataInsight/KPIChart.tsx#L153-L156">components/DataInsight/KPIChart.tsx:153-156</a>
+  </div>
+
+  <div class="card">
+    <h3><code>utils/date-time/DateTimeUtils.ts</code> <span class="badge role">유틸 함수</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>getDaysRemaining</code>이 종료 시각까지의 달력 일수를 구한다 (뷰어 시간대 기준).</dd>
+      <dt>입력</dt><dd>종료 시각 (ms)</dd>
+      <dt>동작</dt><dd>종료일의 <code>endOf('day')</code>와 지금의 차이를 일 단위로 내림한다. 종료일 당일은 0, 종료일이 이전 날이면 음수.</dd>
+      <dt>출력</dt><dd>정수</dd>
+      <dt>이슈 관계</dt><dd>음수 값의 출처. 음수 자체는 의도된 값이며 문구 선택에 쓰인다.</dd>
+    </dl>
+    <pre><code><span class="ln">374</span>export const getDaysRemaining = (timestamp: number) =&gt;
+<span class="ln">375</span>  Math.floor(
+<span class="ln">376</span>    DateTime.fromMillis(timestamp).endOf('day').diff(DateTime.now(), 'days')
+<span class="ln">377</span>      .days
+<span class="ln">…</span></code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/2a7050903395516c787a5ff73b258ea8ff24780e/openmetadata-ui/src/main/resources/ui/src/utils/date-time/DateTimeUtils.ts#L374-L378">utils/date-time/DateTimeUtils.ts:374-378</a>
+  </div>
+
+  <div class="card">
+    <h3><code>utils/KPI/KPIUtils.ts</code> <span class="badge role">유틸</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>KPIChartType</code> enum과 <code>getKPIChartType</code>을 둔다.</dd>
+      <dt>입력</dt><dd>데이터 인사이트 차트 FQN</dd>
+      <dt>동작</dt><dd>FQN을 Description/Owner로 변환한다.</dd>
+      <dt>출력</dt><dd><code>KPIChartType</code>. 알 수 없는 차트면 <code>undefined</code></dd>
+      <dt>이슈 관계</dt><dd><code>undefined</code>이면 문구는 일반 <code>label.kpi</code>로 나온다.</dd>
+    </dl>
+    <pre><code><span class="ln">83</span>export const getKPIChartType = (kpiFQN?: string) =&gt; {
+<span class="ln">…</span>
+<span class="ln">85</span>  case DataInsightChart.PercentageOfDataAssetWithDescriptionKpi:
+<span class="ln">86</span>  case DataInsightChart.NumberOfDataAssetWithDescriptionKpi:
+<span class="ln">87</span>    return KPIChartType.Description;</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/2a7050903395516c787a5ff73b258ea8ff24780e/openmetadata-ui/src/main/resources/ui/src/utils/KPI/KPIUtils.ts#L83-L87">utils/KPI/KPIUtils.ts:83-87</a>
+  </div>
+
+  <div class="card">
+    <h3><code>locale/languages/en-us.json</code> <span class="badge role">번역 리소스</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>message.kpi-target-overdue</code> 등 화면 문구를 제공한다.</dd>
+      <dt>입력</dt><dd>문구 키</dd>
+      <dt>동작</dt><dd>모든 언어 파일에 같은 키가 5937-5939행에 있다.</dd>
+      <dt>출력</dt><dd>번역 문구</dd>
+      <dt>이슈 관계</dt><dd>이슈에 인용된 "still time" 문구는 <code>en-us.json</code>에 존재하지 않는다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/2a7050903395516c787a5ff73b258ea8ff24780e/openmetadata-ui/src/main/resources/ui/src/locale/languages/en-us.json#L5939-L5939">locale/languages/en-us.json:5939</a>
+  </div>
+
+  <div class="card">
+    <h3><code>components/DataInsight/KPILatestResultsV1.test.tsx</code> <span class="badge role">테스트</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>KPILatestResultsV1</code>의 기존 테스트</dd>
+      <dt>입력</dt><dd><code>getKpiResultFeedback</code>은 mock을 쓴다.</dd>
+      <dt>동작</dt><dd>종료 전날/당일의 아이콘 유무만 검증한다.</dd>
+      <dt>출력</dt><dd>테스트 결과</dd>
+      <dt>이슈 관계</dt><dd>문구 내용은 검증하지 않는다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/2a7050903395516c787a5ff73b258ea8ff24780e/openmetadata-ui/src/main/resources/ui/src/components/DataInsight/KPILatestResultsV1.test.tsx#L91-L126">components/DataInsight/KPILatestResultsV1.test.tsx:91-126</a>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li>이슈가 보고된 빌드(2.0.0-SNAPSHOT)와 분석한 커밋의 차이를 확인하지 못했다. 이미 수정이 반영된 것으로 보이지만 <span class="badge guess">추정</span>, 재현 환경이 최신 코드인지 확인이 필요하다.</li>
+    <li><code>getKpiResultFeedback</code> 자체의 단위 테스트는 찾지 못했다. 문구와 KPI 라벨 분기는 테스트로 보호되지 않는다.</li>
+    <li>이슈가 다른 위치(예: 홈 위젯 <code>MyData/Widgets/Common/TopicWidget/KpiProgressRow.tsx</code>)를 가리킨 것인지는 해당 파일을 읽지 않아 확인하지 못했다.</li>
+    <li><code>day === 0</code>이고 미달일 때 툴팁이 없는 것이 의도인지는 코드만으로 판단하지 못했다.</li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul class="files">
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/2a7050903395516c787a5ff73b258ea8ff24780e/openmetadata-ui/src/main/resources/ui/src/utils/DataInsightUtils.tsx"><code>utils/DataInsightUtils.tsx</code></a> — <code>getKpiResultFeedback</code>, <code>KPI_CHART_LABEL</code></li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/2a7050903395516c787a5ff73b258ea8ff24780e/openmetadata-ui/src/main/resources/ui/src/components/DataInsight/KPILatestResultsV1.tsx"><code>components/DataInsight/KPILatestResultsV1.tsx</code></a> — KPI 카드와 툴팁</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/2a7050903395516c787a5ff73b258ea8ff24780e/openmetadata-ui/src/main/resources/ui/src/components/DataInsight/KPIChart.tsx"><code>components/DataInsight/KPIChart.tsx</code></a> — <code>UIKpiResult</code> 조립</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/2a7050903395516c787a5ff73b258ea8ff24780e/openmetadata-ui/src/main/resources/ui/src/utils/date-time/DateTimeUtils.ts"><code>utils/date-time/DateTimeUtils.ts</code></a> — <code>getDaysRemaining</code></li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/2a7050903395516c787a5ff73b258ea8ff24780e/openmetadata-ui/src/main/resources/ui/src/utils/KPI/KPIUtils.ts"><code>utils/KPI/KPIUtils.ts</code></a> — <code>getKPIChartType</code>, <code>KPIChartType</code></li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/2a7050903395516c787a5ff73b258ea8ff24780e/openmetadata-ui/src/main/resources/ui/src/interface/data-insight.interface.ts#L47-L55"><code>interface/data-insight.interface.ts</code></a> — <code>UIKpiResult</code></li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/2a7050903395516c787a5ff73b258ea8ff24780e/openmetadata-ui/src/main/resources/ui/src/locale/languages/en-us.json"><code>locale/languages/en-us.json</code></a> — 문구 키</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/2a7050903395516c787a5ff73b258ea8ff24780e/openmetadata-ui/src/main/resources/ui/src/components/DataInsight/KPILatestResultsV1.test.tsx"><code>components/DataInsight/KPILatestResultsV1.test.tsx</code></a> — 기존 테스트</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/2a7050903395516c787a5ff73b258ea8ff24780e/openmetadata-ui/src/main/resources/ui/src/pages/DataInsightPage/KPIList.tsx#L120-L124"><code>pages/DataInsightPage/KPIList.tsx</code></a> — KPI 목록 표 (<code>endDate</code> 열만 표시)</li>
+  </ul>
+
+  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+<!-- codebase-map:start -->
+<!-- codebase-map: 측정용 블록 (inject_snippet.py가 자동 삽입, 직접 수정하지 말 것) -->
+<!-- 1) manifest: HTML이 "고칠 곳"이라고 판단한 파일 목록 (관련도 높은 순, 저장소 루트 기준 상대 경로) -->
+<script type="application/json" id="codebase-map-manifest">{"issue": "KB-5", "generated_at": "2026-12-24T11:51:34+00:00", "files": ["openmetadata-ui/src/main/resources/ui/src/utils/DataInsightUtils.tsx", "openmetadata-ui/src/main/resources/ui/src/components/DataInsight/KPILatestResultsV1.tsx", "openmetadata-ui/src/main/resources/ui/src/components/DataInsight/KPIChart.tsx", "openmetadata-ui/src/main/resources/ui/src/utils/date-time/DateTimeUtils.ts", "openmetadata-ui/src/main/resources/ui/src/utils/KPI/KPIUtils.ts", "openmetadata-ui/src/main/resources/ui/src/locale/languages/en-us.json", "openmetadata-ui/src/main/resources/ui/src/interface/data-insight.interface.ts", "openmetadata-ui/src/main/resources/ui/src/components/DataInsight/KPILatestResultsV1.test.tsx"]}</script>
+
+<!-- 2) 피드백 패널 -->
+<style>
+  #cbm-feedback { position: fixed; right: 16px; bottom: 16px; z-index: 2147483647;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #fff; color: #1f2328; border: 1px solid #d0d7de; border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12); padding: 12px 14px; width: 260px; }
+  #cbm-feedback p { margin: 0 0 8px; font-weight: 600; }
+  #cbm-feedback .cbm-row { display: flex; gap: 6px; }
+  #cbm-feedback button { flex: 1; padding: 6px 4px; border: 1px solid #d0d7de; border-radius: 6px;
+    background: #f6f8fa; color: inherit; font: inherit; cursor: pointer; }
+  #cbm-feedback button:hover:not(:disabled) { background: #eaeef2; }
+  #cbm-feedback button:disabled { cursor: default; opacity: .55; }
+  #cbm-feedback button.cbm-picked { border-color: #0969da; background: #ddf4ff; }
+  #cbm-feedback textarea { box-sizing: border-box; width: 100%; margin: 8px 0 6px; padding: 6px 8px;
+    border: 1px solid #d0d7de; border-radius: 6px; background: #fff; color: inherit; font: inherit; resize: vertical; }
+  #cbm-feedback .cbm-msg { margin-top: 8px; color: #59636e; min-height: 1em; }
+  #cbm-feedback .cbm-close { position: absolute; top: 4px; right: 8px; border: 0; background: none;
+    flex: none; padding: 2px; color: #59636e; }
+</style>
+<div id="cbm-feedback" role="region" aria-label="분석 피드백">
+  <button class="cbm-close" type="button" aria-label="닫기">×</button>
+  <p>이 분석이 이슈 파악에 도움이 됐나요?</p>
+  <div class="cbm-row">
+    <button type="button" data-vote="helpful">도움됨</button>
+    <button type="button" data-vote="not_helpful">도움 안 됨</button>
+    <button type="button" data-vote="wrong">분석 오류</button>
+  </div>
+  <textarea rows="3" maxlength="1000" aria-label="의견" placeholder="의견을 남겨 주세요 (선택)"></textarea>
+  <div class="cbm-row"><button type="button" class="cbm-save">저장</button></div>
+  <div class="cbm-msg" aria-live="polite"></div>
+</div>
+
+<!-- 3) 열람 기록 + 투표 전송 -->
+<script>
+(function () {
+  var SINK_URL = "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec";
+  var VIEWER_KEY = "codebase-map-viewer";
+  var LABELS = { helpful: "도움됨", not_helpful: "도움 안 됨", wrong: "분석 오류" };
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function getViewer(ask) {
+    var v = store(VIEWER_KEY);
+    if (!v && ask) {
+      v = (window.prompt("측정용으로 GitHub 아이디를 입력해 주세요 (처음 한 번만 물어봐요)") || "").trim();
+      if (v) store(VIEWER_KEY, v);
+    }
+    return v;
+  }
+
+  var manifest;
+  try { manifest = JSON.parse(document.getElementById("codebase-map-manifest").textContent); } catch (e) { return; }
+  var issue = manifest.issue;
+  var voteKey = "codebase-map-vote:" + issue;
+
+  // --- 열람 기록 (실패해도 HTML 사용에는 영향 없음)
+  try {
+    var viewPayload = JSON.stringify({ type: "view", issue: issue, viewer: getViewer(true) || "unknown",
+                                       page: String(location.href).slice(0, 200) });
+    if (navigator.sendBeacon) navigator.sendBeacon(SINK_URL, new Blob([viewPayload], { type: "text/plain" }));
+    else fetch(SINK_URL, { method: "POST", mode: "no-cors", body: viewPayload });
+  } catch (e) {}
+
+  // --- 투표 + 의견 (저장한 뒤에도 바꿔서 다시 저장할 수 있다)
+  var panel = document.getElementById("cbm-feedback");
+  var msg = panel.querySelector(".cbm-msg");
+  var buttons = panel.querySelectorAll("button[data-vote]");
+  var opinion = panel.querySelector("textarea");
+  var saveButton = panel.querySelector(".cbm-save");
+  var picked = null;
+  panel.querySelector(".cbm-close").onclick = function () { panel.style.display = "none"; };
+
+  function pick(vote) {
+    picked = vote;
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i].getAttribute("data-vote") === vote;
+      buttons[i].className = on ? "cbm-picked" : "";
+      buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) buttons[i].disabled = busy;
+    opinion.disabled = saveButton.disabled = busy;
+  }
+
+  function save() {
+    if (!picked) { msg.textContent = "세 가지 중 하나를 먼저 골라 주세요."; return; }
+    var viewer = getViewer(true);
+    if (!viewer) { msg.textContent = "GitHub 아이디가 있어야 저장할 수 있어요."; return; }
+    var data = { vote: picked, reason: opinion.value.trim() };
+    setBusy(true);
+    msg.textContent = "저장 중...";
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(SINK_URL, { method: "POST",
+                      body: JSON.stringify({ type: "vote", issue: issue, viewer: viewer, vote: data.vote,
+                                             reason: data.reason, update: true }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.ok) {
+          store(voteKey, JSON.stringify(data));
+          saveButton.textContent = "수정 저장";
+          msg.textContent = res.updated ? "수정했어요." : "저장했어요. 나중에 바꿀 수 있어요.";
+        } else if (res.error === "already_voted") {
+          msg.textContent = "수정 실패: 이미 '" + (LABELS[res.vote] || res.vote) + "'(으)로 저장돼 있어요.";
+        } else { msg.textContent = "저장 실패: " + res.error; }
+      })
+      .catch(function () { msg.textContent = "저장에 실패했어요. 잠시 후 다시 눌러 주세요."; })
+      .then(function () { setBusy(false); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { pick(this.getAttribute("data-vote")); };
+  }
+  saveButton.onclick = save;
+
+  try {
+    var previous = JSON.parse(store(voteKey));
+    if (previous && LABELS[previous.vote]) {
+      pick(previous.vote);
+      opinion.value = previous.reason || "";
+      saveButton.textContent = "수정 저장";
+      msg.textContent = "이전에 저장한 내용이에요. 바꿔서 다시 저장할 수 있어요.";
+    }
+  } catch (e) {}
+})();
+</script>
+<!-- codebase-map:end -->
+</body>
+</html>
