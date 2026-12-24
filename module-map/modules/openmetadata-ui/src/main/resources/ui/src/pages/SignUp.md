@@ -1,0 +1,17 @@
+# openmetadata-ui/src/main/resources/ui/src/pages/SignUp
+
+회원가입 화면 모음. BasicSignup.component 는 기본 인증 가입 폼, SignUpPage 는 가입 페이지, account-activation-confirmation 은 계정 활성화 확인 화면이다.
+
+## BasicSignup.component.tsx
+- 이 파일을 씀 (1): ui:components/AppRouter/ UnAuthenticatedAppRouter.tsx
+- 이 파일이 씀 (6): ui:components/Auth/AuthProviders/ BasicAuthProvider.tsx; ui:components/Layout/CarouselLayout/ CarouselLayout.tsx; ui:components/common/BrandImage/ BrandImage.tsx; ui:constants/ constants.ts, regex.constants.ts; ui:hooks/ useApplicationStore.ts
+- 쓰는 스키마 (1): schema:settings/ settings.json
+
+## SignUpPage.tsx
+- 이 파일을 씀 (2): ui:components/AppRouter/ AppRouter.tsx, AuthenticatedRoutes.tsx
+- 이 파일이 씀 (12): ui:components/Auth/AuthProviders/ AuthProvider.interface.ts; ui:components/Settings/Team/TeamsSelectable/ TeamsSelectable.tsx; ui:components/common/DocumentTitle/ DocumentTitle.tsx; ui:constants/ constants.ts, router.constants.ts; ui:hooks/ useApplicationStore.ts; ui:rest/ userAPI.ts; ui:utils/ AuthProvider.util.ts, ToastUtils.ts, UserDataUtils.ts; ui:utils/BrandData/ BrandClassBase.ts; ui:utils/i18next/ LocalUtil.tsx
+- 쓰는 스키마 (2): schema:configuration/ authenticationConfiguration.json; schema:entity/ type.json
+
+## account-activation-confirmation.component.tsx
+- 이 파일을 씀 (1): ui:components/AppRouter/ UnAuthenticatedAppRouter.tsx
+- 이 파일이 씀 (5): ui:components/common/DocumentTitle/ DocumentTitle.tsx; ui:constants/ constants.ts; ui:hooks/useCustomLocation/ useCustomLocation.ts; ui:rest/ auth-API.ts; ui:utils/ ToastUtils.ts

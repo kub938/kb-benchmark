@@ -1,0 +1,6 @@
+# openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/BubbleMenu
+
+블록 에디터에서 텍스트를 선택하면 뜨는 서식 버블 메뉴. BubbleMenu 와 BubbleMenuItem 으로 이루어진다.
+
+## BubbleMenu.tsx
+- 이 파일을 씀 (1): ui:components/BlockEditor/ EditorSlots.tsx

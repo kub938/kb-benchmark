@@ -1,0 +1,7 @@
+# openmetadata-ui/src/main/resources/ui/src/components/MyData/FeedWidget
+
+홈 화면의 피드 위젯 MyFeedWidget 컴포넌트.
+
+## FeedWidget.component.tsx
+- 이 파일을 씀 (1): ui:utils/ CustomizeMyDataPageWidgetUtils.tsx
+- 이 파일이 씀 (15): ui:components/ActivityFeed/ActivityFeedList/ ActivityFeedListV1New.component.tsx; ui:components/ActivityFeed/ActivityFeedProvider/ ActivityFeedProvider.tsx; ui:components/AppRouter/ withActivityFeed.tsx; ui:components/MyData/Widgets/Common/WidgetEmptyState/ WidgetEmptyState.tsx; ui:components/MyData/Widgets/Common/WidgetFooter/ WidgetFooter.tsx; ui:components/MyData/Widgets/Common/WidgetHeader/ WidgetHeader.tsx; ui:components/MyData/Widgets/Common/WidgetWrapper/ WidgetWrapper.tsx; ui:constants/ Widgets.constant.ts, constants.ts; ui:enums/ common.enum.ts, entity.enum.ts, mydata.enum.ts; ui:hooks/ useApplicationStore.ts; ui:pages/CustomizablePage/ CustomizablePage.interface.ts; ui:utils/ RouterUtils.ts

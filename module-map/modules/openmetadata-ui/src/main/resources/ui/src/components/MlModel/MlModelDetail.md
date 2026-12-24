@@ -1,0 +1,23 @@
+# openmetadata-ui/src/main/resources/ui/src/components/MlModel/MlModelDetail
+
+ML 모델 상세 화면. MlModelDetail 이 MlModelFeaturesList 로 피처 목록을, SourceList 로 피처 소스를 보여 준다.
+
+## MlModelDetail.component.tsx
+- 이 파일을 씀 (1): ui:pages/MlModelPage/ MlModelPage.component.tsx
+- 이 파일이 씀 (30): ui:components/AppRouter/ withActivityFeed.tsx; ui:components/Customization/GenericProvider/ GenericProvider.tsx; ui:components/DataAssets/DataAssetsHeader/ DataAssetsHeader.component.tsx; ui:components/MlModel/MlModelDetail/ MlModelDetail.interface.ts; ui:components/Modals/EntityNameModal/ EntityNameModal.interface.ts; ui:components/PageLayoutV1/ PageLayoutV1.tsx; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolder.tsx; ui:components/common/IconButtons/ EditIconButton.tsx; ui:components/common/Loader/ Loader.tsx; ui:constants/ entity.constants.ts; ui:context/PermissionProvider/ PermissionProvider.interface.ts, PermissionProvider.tsx; ui:enums/ common.enum.ts, entity.enum.ts; ui:hoc/ LimitWrapper.tsx; ui:hooks/ useApplicationStore.ts, useCustomPages.ts, useFqn.ts; ui:interface/ feed.interface.ts; ui:rest/ mlModelAPI.ts; ui:utils/ EntityNameUtils.ts, FeedUtilsPure.ts, PermissionsUtils.ts, RouterUtils.ts, TablePureUtils.ts, TagsPureUtils.ts, ToastUtils.ts, useRequiredParams.ts; ui:utils/CustomizePage/ CustomizePageEntityTabUtils.ts; ui:utils/MlModel/ MlModelClassBase.ts
+- 쓰는 스키마 (5): schema:api/data/ createMlModel.json; schema:entity/classification/ tag.json; schema:entity/data/ mlmodel.json; schema:entity/policies/ policy.json; schema:system/ui/ page.json
+
+## MlModelDetail.interface.ts
+- 이 파일을 씀 (1): ui:components/MlModel/MlModelDetail/ MlModelDetail.component.tsx
+- 이 파일이 씀 (2): ui:components/DataAssets/DataAssetsHeader/ DataAssetsHeader.interface.ts; ui:components/Database/TableQueries/ TableQueries.interface.ts
+- 쓰는 스키마 (1): schema:entity/data/ mlmodel.json
+
+## MlModelFeaturesList.tsx
+- 이 파일을 씀 (2): ui:utils/ MlModelDetailsUtils.tsx; ui:utils/GenericWidget/ GenericWidgetUtils.tsx
+- 이 파일이 씀 (13): ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/Customization/GenericProvider/ GenericContext.ts; ui:components/Database/TableDescription/ TableDescription.component.tsx; ui:components/Database/TableTags/ TableTags.component.tsx; ui:components/MlModel/MlModelDetail/ SourceList.component.tsx; ui:components/Modals/ModalWithMarkdownEditor/ ModalWithMarkdownEditor.tsx; ui:components/common/EntityDescription/EntityAttachmentProvider/ EntityAttachmentProvider.tsx; ui:components/common/ErrorWithPlaceholder/ ErrorPlaceHolder.tsx; ui:enums/ entity.enum.ts; ui:hooks/ useFqn.ts, useFqnDeepLink.ts; ui:utils/ EntityNameUtils.ts, TagsPureUtils.ts
+- 쓰는 스키마 (2): schema:entity/data/ mlmodel.json; schema:type/ schema.json
+
+## SourceList.component.tsx
+- 이 파일을 씀 (2): ui:components/MlModel/MlModelDetail/ MlModelFeaturesList.tsx; ui:components/MlModel/MlModelVersion/ MlModelVersion.component.tsx
+- 이 파일이 씀 (3): ui:enums/ entity.enum.ts; ui:utils/ EntityUtilClassBase.ts, KeyboardUtil.ts
+- 쓰는 스키마 (1): schema:entity/data/ mlmodel.json
