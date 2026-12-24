@@ -144,7 +144,8 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ github.token }}
-          prompt: .map/MODULE_PROMPT.md 를 읽고 공통 규칙과 2번을 따라 이슈 #${{ env.ISSUE_NUMBER }} 의 원인 모듈을 골라 .issue/pick.json 에 쓰세요. 분석과 문서 작성은 하지 않습니다.
+          prompt: |
+            .map/MODULE_PROMPT.md 를 읽고 공통 규칙과 2번을 따라 이슈 #${{ env.ISSUE_NUMBER }} 의 원인 모듈을 골라 .issue/pick.json 에 쓰세요. 분석과 문서 작성은 하지 않습니다.
           claude_args: |
             --model claude-sonnet-5-5
             --permission-mode default
