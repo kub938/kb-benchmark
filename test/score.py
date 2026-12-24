@@ -2,7 +2,7 @@
 """테스트 실행을 채점해 문서 브랜치의 docs/test 에 기록한다. test.yml 이 모든 분석이 끝난 뒤 부른다.
 
 사용법: python3 test/score.py <실행 결과 폴더> <docs/test 폴더>
-  실행 결과 폴더: 실행마다 한 폴더에 meta.json, manifest.json, transcript.json
+  실행 결과 폴더: 실행마다 한 폴더에 meta.json, manifest.json, transcript.json(분석), write-transcript.json(문서 작성)
                   meta.json 의 name 은 result-<조건>-<케이스>-r<회차>
   만드는 파일 (<docs/test>/<조건>/ 아래)
     runs/<케이스>-r<회차>.json  실행 1회의 측정값
@@ -26,6 +26,7 @@ AVERAGED = ["정답 적중률", "예측 적중률", "상위3 적중", "모듈 �
 SPLIT = ["핵심 적중률", "부수 적중률"]
 COMPARED = ["정답 적중률", *SPLIT, "예측 적중률", "토큰", "비용(달러)", "시간(초)", "도구 호출 수"]
 MAP_USE = ["고른 모듈의 정답", "후보의 정답", "읽은 정답", "후보 수", "설명 붙은 후보", "새 파일 설명", "고친 파일 설명", "고친 모듈 설명", "그대로 둔 모듈 설명", "고르기 토큰", "고르기 비용(달러)", "고르기 시간(초)", "관계도 준비(초)"]
+WRITE_USE = ["문서 모델", "문서 토큰", "문서 비용(달러)", "문서 시간(초)"]
 KB_USE = ["KB 사용 횟수", "KB 생성(초)"]
 
 
@@ -107,18 +108,24 @@ def map_use(folder: Path, truth: list, messages: list) -> dict:
     }
 
 
+def write_use(folder: Path) -> dict:
+    """분석 결과로 HTML 문서를 만든 단계의 사용량. 분석과 다른 모델을 쓰므로 따로도 남긴다."""
+    w = usage(load(folder / "write-transcript.json", []))
+    return {"문서 모델": w["모델"], "문서 토큰": w["토큰"], "문서 비용(달러)": w["비용(달러)"], "문서 시간(초)": w["시간(초)"],
+            "문서 도구 호출 수": w["도구 호출 수"], "문서 정상 종료": w["정상 종료"]}
+
+
 def score_run(folder: Path, case: str, rnd: int, truth: dict) -> dict:
     manifest = load(folder / "manifest.json")
     files = manifest.get("files") if isinstance(manifest, dict) else None
     messages = load(folder / "transcript.json", [])
-    use, extra = usage(messages), map_use(folder, truth[case], messages)
-    if extra:
-        # Claude 를 두 번 부르므로 더한 값을 이 실행의 값으로 쓴다
-        for total, part in (("토큰", "고르기 토큰"), ("비용(달러)", "고르기 비용(달러)"), ("시간(초)", "고르기 시간(초)"), ("도구 호출 수", "고르기 도구 호출 수")):
-            use[total] = round(use[total] + extra[part], 4)
-    ok = isinstance(files, list) and use["정상 종료"]
+    use, extra, write = usage(messages), map_use(folder, truth[case], messages), write_use(folder)
+    # Claude 를 여러 번 부르므로 모두 더한 값을 이 실행의 값으로 쓴다
+    for total in ("토큰", "비용(달러)", "시간(초)", "도구 호출 수"):
+        use[total] = round(use[total] + write[f"문서 {total}"] + extra.get(f"고르기 {total}", 0), 4)
+    ok = isinstance(files, list) and use["정상 종료"] and write["문서 정상 종료"]
     meta = load(folder / "meta.json", {})
-    return {"케이스": case, "회차": rnd, "성공": ok, **meta, **use, **extra, "KB 생성(초)": meta.get("kb_seconds", ""),
+    return {"케이스": case, "회차": rnd, "성공": ok, **meta, **use, **write, **extra, "KB 생성(초)": meta.get("kb_seconds", ""),
             **grade(truth[case], [str(f) for f in files or []][:MAX_FILES])}
 
 
@@ -142,7 +149,7 @@ def tables(cond_dir: Path):
          **{k: r[k] for k in ["정답 파일 수", "예측 파일 수", "적중 파일 수", *AVERAGED, "모델", "버전"]}, **c,
          "막힌 도구": " ".join(map(str, r["막힌 도구"])),
          "놓친 파일": " ".join(r["놓친 파일"]), "정답 외 예측": " ".join(r["정답 외 예측"]),
-         **{k: r.get(k, "") for k in KB_USE},
+         **{k: r.get(k, "") for k in [*WRITE_USE, *KB_USE]},
          **({k: r.get(k, "") for k in MAP_USE} if any("후보 수" in x for x in runs) else {})} for r, c in zip(runs, core)])
     summary = []
     for case in sorted({r["케이스"] for r in runs}):
