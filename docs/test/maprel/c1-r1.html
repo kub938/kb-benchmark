@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#7 도메인이 제한된 사용자의 검색 결과와 Data Quality 요약 통계가 도메인 범위와 맞지 않음</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }
+  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; min-width: 0; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; overflow-wrap: normal; }
+  .ln { color: var(--muted); user-select: none; display: inline-block; width: 4ch; text-align: right; margin-right: 12px; }
+  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }
+  .diagram { overflow-x: auto; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .diagram svg text { fill: var(--text); font: 13px -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }
+  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .diagram svg text.edge-label { fill: var(--muted); font-size: 11px; }
+  .legend { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+  .legend .swatch { width: 14px; height: 14px; border-radius: 3px; background: var(--hot-soft); border: 1.5px solid var(--hot); }
+  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }
+  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  ol.flow li.hot { border-left-color: var(--hot); }
+  ol.flow li.hot::before { background: var(--hot); color: #fff; }
+  ul.files { padding-left: 18px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">
+    <span><a href="https://github.com/kub938/kb-benchmark/issues/7">이슈 #7</a></span>
+    <span>작성 기준 커밋 <code>e94280f</code></span>
+    <span>2026-12-24</span>
+  </div>
+  <h1>도메인이 제한된 사용자의 검색 결과와 Data Quality 요약 통계가 도메인 범위와 맞지 않음</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card">
+    <dl>
+      <dt>문제</dt><dd><code>hasDomain()</code> 조건으로 조회가 도메인에 제한된 사용자가 Data Quality를 열면, 테스트 케이스 목록과 요약 통계(전체 개수, 성공/실패 합계)가 서로 다른 도메인 범위로 계산된다. 통계는 사용자가 볼 수 있는 도메인만 집계해야 하고, 상위 도메인 사용자는 하위 도메인 자산을 목록·검색·통계에서 똑같이 볼 수 있어야 한다.</dd>
+      <dt>문제 원인</dt>
+      <dd><ul>
+        <li>검색용 RBAC 쿼리는 도메인을 정확 일치로만 비교해, 계층을 따라 올라가는 REST 판정과 결과가 다르다. <a href="https://github.com/kub938/kb-benchmark/blob/e94280f16e42acb7499d5ec7c62777f629a5e46c/openmetadata-service/src/main/java/org/openmetadata/service/search/security/RBACConditionEvaluator.java#L553-L559">RBACConditionEvaluator.java:553-559</a></li>
+        <li>통계의 <code>domain</code> 필터는 하위 도메인을 포함하지 않는다. <a href="https://github.com/kub938/kb-benchmark/blob/e94280f16e42acb7499d5ec7c62777f629a5e46c/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestSuiteRepository.java#L493-L499">TestSuiteRepository.java:493-499</a></li>
+        <li>실행 요약 집계는 <code>SubjectContext</code> 없이 호출되어 RBAC가 걸리지 않는다. <a href="https://github.com/kub938/kb-benchmark/blob/e94280f16e42acb7499d5ec7c62777f629a5e46c/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestSuiteRepository.java#L606-L627">TestSuiteRepository.java:606-627</a></li>
+      </ul></dd>
+      <dt>결과</dt><dd>목록과 요약 통계의 개수, 성공/실패 합계가 맞지 않고, 상위 도메인 사용자에게는 하위 도메인 자산이 곳에 따라 보이거나 빠진다. <code>/executionSummary</code>를 쓰는 화면(자산 건강 위젯, 리니지 노드 등)은 사용자가 볼 수 없는 도메인의 테스트 결과까지 합산한다.</dd>
+    </dl>
+  </div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 840 490" role="img" aria-label="모듈 관계도">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+
+      <g class="node"><rect x="300" y="20" width="220" height="50" rx="8"/><text x="410" y="50" text-anchor="middle">withDomainFilter.tsx (UI)</text></g>
+      <g class="node"><rect x="20" y="120" width="190" height="50" rx="8"/><text x="115" y="150" text-anchor="middle">TestCaseResource</text></g>
+      <g class="node"><rect x="420" y="120" width="220" height="50" rx="8"/><text x="530" y="150" text-anchor="middle">TestSuiteResource</text></g>
+      <g class="node"><rect x="20" y="220" width="190" height="50" rx="8"/><text x="115" y="250" text-anchor="middle">EntityResource</text></g>
+      <g class="node hot"><rect x="420" y="220" width="220" height="50" rx="8"/><text x="530" y="250" text-anchor="middle">TestSuiteRepository</text></g>
+      <g class="node"><rect x="20" y="320" width="190" height="50" rx="8"/><text x="115" y="350" text-anchor="middle">SearchListFilter</text></g>
+      <g class="node"><rect x="420" y="320" width="260" height="50" rx="8"/><text x="550" y="350" text-anchor="middle">Elastic/OpenSearch 집계 관리자</text></g>
+      <g class="node"><rect x="20" y="420" width="190" height="50" rx="8"/><text x="115" y="450" text-anchor="middle">SubjectContext</text></g>
+      <g class="node hot"><rect x="300" y="420" width="220" height="50" rx="8"/><text x="410" y="450" text-anchor="middle">RBACConditionEvaluator</text></g>
+      <g class="node"><rect x="640" y="420" width="180" height="50" rx="8"/><text x="730" y="450" text-anchor="middle">TestCaseIndex</text></g>
+
+      <path class="edge" d="M300,45 L115,120" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="190" y="72" text-anchor="middle">목록 검색</text>
+      <path class="edge" d="M440,70 L520,120" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="530" y="92">통계 (report/batch)</text>
+      <path class="edge" d="M115,170 L115,220" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="123" y="199">검색 목록</text>
+      <path class="edge" d="M115,270 L115,320" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="123" y="299">도메인+하위 조건</text>
+      <path class="edge" d="M530,170 L530,220" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="538" y="199">리포트 · 실행 요약</text>
+      <path class="edge" d="M530,270 L530,320" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="538" y="299">집계</text>
+      <path class="edge" d="M500,370 L430,420" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="474" y="402">applyRbacQuery</text>
+      <path class="edge" d="M210,255 L360,420" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="284" y="325">검색 RBAC</text>
+      <path class="edge" d="M20,245 L8,245 L8,445 L20,445" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="16" y="400">행 단위 REST 판정</text>
+      <path class="edge" d="M640,445 L520,445" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="580" y="437" text-anchor="middle">문서의 domains</text>
+    </svg>
+    <div class="legend"><span class="swatch"></span>빨간색 칸 = 이슈 발생 지점</div>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <ol class="flow">
+      <li>관리자가 <code>hasDomain()</code> 조건이 있는 정책의 역할을 만들고, 하위 도메인 <code>A.B</code>를 가진 도메인 <code>A</code>를 사용자에게 배정한다. 테스트 케이스 일부는 <code>A</code>에, 일부는 <code>A.B</code>에 속한다.</li>
+      <li>사용자가 Data Quality를 연다. 화면이 목록 검색(<code>/dataQuality/testCases/search/list</code>)과 통계(<code>/dataQualityReport/batch</code>)를 요청한다. 활성 도메인이 있으면 <code>withDomainFilter</code>가 목록에는 term+prefix 필터를, 통계 항목에는 <code>domain</code> 값을 넣는다.</li>
+      <li>목록: <code>SearchListFilter</code>가 <code>A</code>와 <code>A.*</code>를 모두 걸고, 검색 RBAC 쿼리를 적용한 뒤 <code>retainReadableRows</code>가 행마다 REST 판정을 한다.</li>
+      <li class="hot">목록의 검색 RBAC 쿼리는 <code>domains.id == A의 id</code> 조건이다. <code>A.B</code> 문서의 <code>domains</code>에는 <code>A.B</code>의 id가 있어 조건에 맞지 않고, 검색 단계에서 빠진다. <span class="badge guess">추정</span> <span class="badge hot">증상 발생</span></li>
+      <li class="hot">통계: <code>addDomainFilter</code>가 <code>domains.fullyQualifiedName == domain</code>만 붙인다. 하위 도메인 문서가 여기서도 빠져 목록(하위 포함)과 통계(정확 일치)의 범위가 달라진다. 활성 도메인 필터가 없으면 이 도메인 필터는 걸리지 않는다. <span class="badge hot">증상 발생</span></li>
+      <li class="hot"><code>/executionSummary</code>를 쓰는 위젯은 <code>getTestSummary(null)</code>이 전체 테스트 케이스를 합산한 값을 받아, 사용자 도메인 범위 밖의 합계가 보인다. <span class="badge hot">증상 발생</span></li>
+    </ol>
+  </div>
+
+  <h2>모듈별 상세 동작</h2>
+
+  <div class="card hot">
+    <h3><code>RBACConditionEvaluator.java</code> <span class="badge role">서비스 · 검색 접근 제어</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>정책 규칙의 SpEL 조건을 검색 엔진 쿼리로 바꿔 검색과 집계 결과가 사용자의 권한을 따르게 한다.</dd>
+      <dt>입력</dt><dd><code>SubjectContext</code>(사용자, 정책), <code>QueryBuilderFactory</code></dd>
+      <dt>동작</dt><dd><code>evaluateConditions</code>가 allow/deny 규칙을 쿼리로 모으고, <code>handleMethodReference</code>가 <code>hasDomain</code>, <code>matchAnyDomain</code> 등의 함수를 쿼리 절로 바꾼다.</dd>
+      <dt>출력</dt><dd><code>OMQueryBuilder</code></dd>
+      <dt>이슈 관계</dt><dd><strong>고칠 곳.</strong> <code>hasDomain</code>은 사용자 도메인 id의 정확 일치만 만들어 REST 판정과 어긋난다. <code>matchAnyDomain</code>도 FQN 정확 일치다.</dd>
+    </dl>
+    <pre><code><span class="ln">546</span>public void hasDomain(ConditionCollector collector) {
+<span class="ln">⋮</span>
+<span class="ln">553</span>    List&lt;OMQueryBuilder&gt; domainQueries = new ArrayList&lt;&gt;();
+<span class="ln">554</span>    List&lt;String&gt; userDomainIds = new ArrayList&lt;&gt;();
+<span class="ln">555</span>    for (EntityReference domain : user.getDomains()) {
+<span class="ln">556</span>      String domainId = domain.getId().toString();
+<span class="hl"><span class="ln">557</span>      domainQueries.add(queryBuilderFactory.termQuery("domains.id", domainId));   // 문제: 하위 도메인 미포함</span>
+<span class="ln">558</span>      userDomainIds.add(domainId);
+<span class="ln">559</span>    }
+<span class="ln">⋮</span>
+<span class="ln">563</span>    domainQueries.add(queryBuilderFactory.termsQuery("id.keyword", userDomainIds));</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/e94280f16e42acb7499d5ec7c62777f629a5e46c/openmetadata-service/src/main/java/org/openmetadata/service/search/security/RBACConditionEvaluator.java#L546-L563">RBACConditionEvaluator.java:546-563</a>
+    <pre><code><span class="ln">452</span>for (String domainFqn : domainFqns) {
+<span class="hl"><span class="ln">453</span>  domainQueries.add(queryBuilderFactory.termQuery("domains.fullyQualifiedName", domainFqn));  // 문제: prefix 없음</span>
+<span class="ln">454</span>}</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/e94280f16e42acb7499d5ec7c62777f629a5e46c/openmetadata-service/src/main/java/org/openmetadata/service/search/security/RBACConditionEvaluator.java#L452-L454">RBACConditionEvaluator.java:452-454</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>TestSuiteRepository.java</code> <span class="badge role">저장소</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>테스트 스위트를 다루고, Data Quality 리포트(집계)와 실행 요약을 만든다.</dd>
+      <dt>입력</dt><dd><code>q</code>, <code>aggregationQuery</code>, <code>index</code>, <code>domain</code>, <code>SubjectContext</code></dd>
+      <dt>동작</dt><dd><code>getDataQualityReport</code>가 <code>addDomainFilter</code>로 도메인 필터를 붙인 뒤 <code>SubjectContext</code>가 있는 집계를 호출한다. <code>getTestSummary(UUID)</code>는 <code>SubjectContext</code> 없이 집계한다.</dd>
+      <dt>출력</dt><dd><code>DataQualityReport</code>, <code>TestSummary</code></dd>
+      <dt>이슈 관계</dt><dd><strong>고칠 곳.</strong> 도메인 필터가 하위 도메인을 포함하지 않고, <code>getTestSummary</code>가 RBAC와 도메인 범위를 적용하지 않는다.</dd>
+    </dl>
+    <pre><code><span class="ln">493</span>String domainField =
+<span class="ln">494</span>    Entity.TEST_CASE_RESOLUTION_STATUS.equals(index)
+<span class="ln">495</span>        ? "testCase.domains.fullyQualifiedName"
+<span class="ln">496</span>        : "domains.fullyQualifiedName";
+<span class="ln">⋮</span>
+<span class="ln">498</span>String domainFilterStr =
+<span class="hl"><span class="ln">499</span>    String.format("{\"term\": {\"%s\": \"%s\"}}", domainField, escapeDoubleQuotes(domain)); // 문제</span></code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/e94280f16e42acb7499d5ec7c62777f629a5e46c/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestSuiteRepository.java#L493-L499">TestSuiteRepository.java:493-499</a>
+    <pre><code><span class="ln">614</span>    JsonObject testCaseResultSummary =
+<span class="hl"><span class="ln">615</span>        searchRepository.aggregate(null, TEST_CASE, searchAggregation, new SearchListFilter()); // 문제: SubjectContext 없음</span></code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/e94280f16e42acb7499d5ec7c62777f629a5e46c/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestSuiteRepository.java#L614-L615">TestSuiteRepository.java:614-615</a>
+  </div>
+
+  <div class="card">
+    <h3><code>TestSuiteResource.java</code> <span class="badge role">REST 리소스</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>/v1/dataQuality/testSuites</code>의 목록, 조회, 리포트(<code>/dataQualityReport</code>, <code>/dataQualityReport/batch</code>), 실행 요약(<code>/executionSummary</code>, deprecated)을 제공한다.</dd>
+      <dt>입력</dt><dd>쿼리 파라미터 <code>q</code>, <code>aggregationQuery</code>, <code>index</code>, <code>domain</code>, <code>testSuiteId</code></dd>
+      <dt>동작</dt><dd>리포트는 <code>getSubjectContext</code>로 만든 <code>SubjectContext</code>를 저장소에 넘긴다. <code>getTestsExecutionSummary</code>는 권한만 확인한 뒤 <code>SubjectContext</code> 없이 <code>repository.getTestSummary(testSuiteId)</code>를 부른다.</dd>
+      <dt>출력</dt><dd><code>DataQualityReport</code>, <code>TestSummary</code></dd>
+      <dt>이슈 관계</dt><dd>실행 요약 경로에서 <code>SubjectContext</code>를 만들어 넘기려면 함께 고친다.</dd>
+    </dl>
+    <pre><code><span class="ln">509</span>return repository.getTestSummary(testSuiteId);   // 문제: SubjectContext 를 넘기지 않음
+<span class="ln">⋮</span>
+<span class="ln">562</span>SubjectContext subjectContext = getSubjectContext(securityContext);
+<span class="ln">563</span>return repository.getDataQualityReport(query, aggregationQuery, index, domain, subjectContext);</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/e94280f16e42acb7499d5ec7c62777f629a5e46c/openmetadata-service/src/main/java/org/openmetadata/service/resources/dqtests/TestSuiteResource.java#L493-L510">TestSuiteResource.java:493-510</a> ·
+    <a href="https://github.com/kub938/kb-benchmark/blob/e94280f16e42acb7499d5ec7c62777f629a5e46c/openmetadata-service/src/main/java/org/openmetadata/service/resources/dqtests/TestSuiteResource.java#L562-L563">TestSuiteResource.java:562-563</a>
+  </div>
+
+  <div class="card">
+    <h3><code>SearchListFilter.java</code> <span class="badge role">검색 필터 빌더</span></h3>
+    <dl>
+      <dt>역할</dt><dd>목록 API의 쿼리 파라미터를 검색 조건 JSON으로 만든다.</dd>
+      <dt>입력</dt><dd>목록 API의 쿼리 파라미터(<code>domains</code> 등)</dd>
+      <dt>동작</dt><dd><code>domains</code> 파라미터가 있으면 <code>domainSubtreeCondition</code>으로 도메인 자신과 <code>prefix "&lt;fqn&gt;."</code>을 함께 건다.</dd>
+      <dt>출력</dt><dd>검색 조건 JSON</dd>
+      <dt>이슈 관계</dt><dd>기준 동작. 통계의 <code>addDomainFilter</code>가 같은 규칙을 따라야 목록과 범위가 맞는다. 공용 조건을 재사용하려면 수정 대상이 될 수 있다.</dd>
+    </dl>
+    <pre><code><span class="ln">179</span>private String domainSubtreeCondition(String domainFqn, boolean keepUnassigned) {
+<span class="ln">⋮</span>
+<span class="ln">186</span>  return String.format(
+<span class="ln">187</span>      "{\"bool\":{\"should\":[{\"term\":{\"%s\":\"%s\"}},{\"prefix\":{\"%s\":\"%s.\"}}%s],\"minimum_should_match\":1}}",
+<span class="ln">188</span>      FIELD_DOMAINS_FQN, fqn, FIELD_DOMAINS_FQN, fqn, unassigned);</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/e94280f16e42acb7499d5ec7c62777f629a5e46c/openmetadata-service/src/main/java/org/openmetadata/service/search/SearchListFilter.java#L160-L189">SearchListFilter.java:160-189</a>
+  </div>
+
+  <div class="card">
+    <h3><code>SubjectContext.java</code> <span class="badge role">권한 판정 컨텍스트</span></h3>
+    <dl>
+      <dt>역할</dt><dd>사용자 주체의 도메인, 팀, 역할 정보로 정책 판정을 돕는다.</dd>
+      <dt>입력</dt><dd>사용자 도메인, 자원 도메인</dd>
+      <dt>동작</dt><dd><code>hasDomains</code> → <code>checkDomainHierarchyAccess</code> → <code>isDomainParentOrEqual</code>이 사용자 도메인이 자원 도메인의 부모이거나 같은지 FQN으로 비교한다.</dd>
+      <dt>출력</dt><dd>접근 허용 여부</dd>
+      <dt>이슈 관계</dt><dd>REST 판정의 기준 동작(상위 도메인 사용자는 하위 도메인 자산 허용). 검색 쿼리가 이 규칙과 같아야 한다.</dd>
+    </dl>
+    <pre><code><span class="ln">197</span>for (EntityReference userDomain : userDomains) {
+<span class="ln">198</span>  String userDomainFQN = userDomain.getFullyQualifiedName();
+<span class="ln">199</span>  for (EntityReference resourceDomain : resourceDomains) {
+<span class="ln">200</span>    if (isDomainParentOrEqual(userDomainFQN, resourceDomain.getFullyQualifiedName())) {</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/e94280f16e42acb7499d5ec7c62777f629a5e46c/openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/SubjectContext.java#L182-L222">SubjectContext.java:182-222</a>
+  </div>
+
+  <div class="card">
+    <h3><code>ElasticSearchAggregationManager.java</code> / <code>OpenSearchAggregationManager.java</code> <span class="badge role">서비스 · 집계</span></h3>
+    <dl>
+      <dt>역할</dt><dd>집계 요청을 검색 엔진에 보낸다. 두 파일은 동일한 구조다.</dd>
+      <dt>입력</dt><dd>쿼리, 인덱스, 집계 정의, (오버로드에 따라) <code>SubjectContext</code></dd>
+      <dt>동작</dt><dd><code>SubjectContext</code>가 있는 <code>genericAggregation</code>/<code>aggregate</code>는 <code>applyRbacQuery</code>로 RBAC 쿼리를 AND 한다. 없는 오버로드(<code>genericAggregation(q, index, agg)</code>)는 RBAC를 걸지 않는다.</dd>
+      <dt>출력</dt><dd>집계 결과</dd>
+      <dt>이슈 관계</dt><dd>RBAC 쿼리를 만드는 것은 <code>RBACConditionEvaluator</code>라 여기는 보통 고치지 않는다.</dd>
+    </dl>
+    <pre><code><span class="ln">464</span>parsedQuery = applyRbacQuery(parsedQuery, subjectContext);
+<span class="ln">⋮</span>
+<span class="ln">466</span>searchRequestBuilder.query(restrictToOrgWideMemories(parsedQuery));</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/e94280f16e42acb7499d5ec7c62777f629a5e46c/openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchAggregationManager.java#L432-L466">ElasticSearchAggregationManager.java:432-466</a>
+  </div>
+
+  <div class="card">
+    <h3><code>TestCaseIndex.java</code> <span class="badge role">검색 문서 빌더</span></h3>
+    <dl>
+      <dt>역할</dt><dd>테스트 케이스를 검색 문서로 만든다.</dd>
+      <dt>입력</dt><dd>테스트 케이스, 연결된 테이블</dd>
+      <dt>동작</dt><dd>테스트 케이스에 자체 도메인이 없으면 연결된 테이블의 도메인을 넣는다. 하위 도메인 정보를 따로 펼쳐 넣지는 않는다.</dd>
+      <dt>출력</dt><dd><code>domains</code>를 담은 검색 문서</dd>
+      <dt>이슈 관계</dt><dd>하위 도메인 판정의 전제가 되는 데이터. 도메인 id/FQN이 직접 도메인만 담는지 확인이 필요하다. <span class="badge guess">추정: 직접 도메인만</span></dd>
+    </dl>
+    <pre><code><span class="ln">134</span>if (nullOrEmpty(testCase.getDomains())
+<span class="ln">⋮</span>
+<span class="ln">136</span>    &amp;&amp; !nullOrEmpty(linkedTable.getDomains())) {
+<span class="ln">137</span>  doc.put("domains", getEntitiesWithDisplayName(linkedTable.getDomains()));</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/e94280f16e42acb7499d5ec7c62777f629a5e46c/openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/TestCaseIndex.java#L129-L137">TestCaseIndex.java:129-137</a>
+  </div>
+
+  <div class="card">
+    <h3><code>withDomainFilter.tsx</code> <span class="badge role">UI 요청 인터셉터</span></h3>
+    <dl>
+      <dt>역할</dt><dd>활성 도메인을 검색 쿼리와 Data Quality 리포트 배치 요청에 넣는다.</dd>
+      <dt>입력</dt><dd>활성 도메인, 나가는 요청</dd>
+      <dt>동작</dt><dd>검색 쿼리에는 <code>domainClause</code>로 term+prefix를, 리포트 배치 항목에는 <code>domain</code> 값만 넣는다(<code>withDomainOnReportBatch</code>).</dd>
+      <dt>출력</dt><dd>도메인 조건이 붙은 요청</dd>
+      <dt>이슈 관계</dt><dd>서버가 <code>domain</code>을 하위 포함으로 해석하게 고치면 이쪽은 그대로 둘 수 있다.</dd>
+    </dl>
+    <pre><code><span class="ln">160</span>const domainClause = (field, activeDomain, keepUnassigned) =&gt; ({ bool: { should: [
+<span class="ln">⋮</span>
+<span class="ln">168</span>  { term: { [field]: activeDomain } },
+<span class="ln">169</span>  { prefix: { [field]: `${activeDomain}.` } },</code></pre>
+    <a href="https://github.com/kub938/kb-benchmark/blob/e94280f16e42acb7499d5ec7c62777f629a5e46c/openmetadata-ui/src/main/resources/ui/src/hoc/withDomainFilter.tsx#L140-L175">withDomainFilter.tsx:140-175</a>
+  </div>
+
+  <div class="card">
+    <h3><code>EntityResource.java</code> <span class="badge role">REST 공통 기반</span></h3>
+    <dl>
+      <dt>역할</dt><dd>검색 기반 목록 조회의 공통 처리(<code>listInternalFromSearch</code>)를 담당한다.</dd>
+      <dt>입력</dt><dd>목록 요청(테스트 케이스는 <code>TestCaseResource.executeTestCaseSearch</code>에서 호출)</dd>
+      <dt>동작</dt><dd>권한 확인, 탐색 도메인 필터, 검색 목록, 행 단위 권한 걸러내기(<code>retainReadableRows</code>)를 순서대로 한다.</dd>
+      <dt>출력</dt><dd>권한으로 걸러진 목록</dd>
+      <dt>이슈 관계</dt><dd>목록 경로의 전제. 직접 고칠 가능성은 낮다. 검색 쿼리가 하위 도메인 문서를 먼저 걸러 내면 REST 판정은 그 문서를 볼 기회가 없다. <span class="badge guess">추정</span></dd>
+    </dl>
+    <a href="https://github.com/kub938/kb-benchmark/blob/e94280f16e42acb7499d5ec7c62777f629a5e46c/openmetadata-service/src/main/java/org/openmetadata/service/resources/EntityResource.java#L885-L898">EntityResource.java:885-898</a>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li><code>retainReadableRows</code>가 행마다 <code>hasDomain()</code>을 REST 방식으로 평가하는지, 검색 RBAC와 어떻게 겹치는지는 읽지 않았다.</li>
+    <li>UI의 어느 화면이 <code>/executionSummary</code>와 <code>/dataQualityReport/batch</code>를 각각 쓰는지의 정확한 대응은 확인하지 않았다. <code>executionSummary</code>는 자산 건강 위젯, 스키마 테이블, 리니지 노드, 데이터 계약 카드가 쓰는 것까지만 확인했다.</li>
+    <li>검색 인덱스의 <code>domains.id</code>가 직접 배정된 도메인만 담는지, 상위 도메인까지 펼쳐 담는지는 인덱스 매핑과 <code>getEntitiesWithDisplayName</code>을 확인하지 않았다. <span class="badge guess">추정: 직접 도메인만</span></li>
+    <li>서비스 어드민(admin)이거나 접근 제어가 비활성(<code>enableAccessControl=false</code>)이면 RBAC가 적용되지 않는다(<code>SearchUtils.shouldApplyRbacConditions</code>).</li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul class="files">
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/e94280f16e42acb7499d5ec7c62777f629a5e46c/openmetadata-service/src/main/java/org/openmetadata/service/search/security/RBACConditionEvaluator.java"><code>search/security/RBACConditionEvaluator.java</code></a> — 정책 조건을 검색 쿼리로 변환(<code>hasDomain</code>, <code>matchAnyDomain</code>)</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/e94280f16e42acb7499d5ec7c62777f629a5e46c/openmetadata-service/src/main/java/org/openmetadata/service/search/security/ConditionCollector.java"><code>search/security/ConditionCollector.java</code></a> — 조건 절을 모아 최종 쿼리를 만드는 보조 클래스</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/e94280f16e42acb7499d5ec7c62777f629a5e46c/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestSuiteRepository.java"><code>jdbi3/TestSuiteRepository.java</code></a> — 리포트 집계, <code>addDomainFilter</code>, <code>getTestSummary</code></li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/e94280f16e42acb7499d5ec7c62777f629a5e46c/openmetadata-service/src/main/java/org/openmetadata/service/resources/dqtests/TestSuiteResource.java"><code>resources/dqtests/TestSuiteResource.java</code></a> — <code>/dataQualityReport</code>, <code>/dataQualityReport/batch</code>, <code>/executionSummary</code></li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/e94280f16e42acb7499d5ec7c62777f629a5e46c/openmetadata-service/src/main/java/org/openmetadata/service/resources/dqtests/TestCaseResource.java"><code>resources/dqtests/TestCaseResource.java</code></a> — 테스트 케이스 검색 목록(<code>executeTestCaseSearch</code>, <code>buildSearchListFilter</code>)</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/e94280f16e42acb7499d5ec7c62777f629a5e46c/openmetadata-service/src/main/java/org/openmetadata/service/resources/EntityResource.java"><code>resources/EntityResource.java</code></a> — <code>listInternalFromSearch</code></li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/e94280f16e42acb7499d5ec7c62777f629a5e46c/openmetadata-service/src/main/java/org/openmetadata/service/search/SearchListFilter.java"><code>search/SearchListFilter.java</code></a> — 목록 도메인 필터(<code>domainSubtreeCondition</code>)</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/e94280f16e42acb7499d5ec7c62777f629a5e46c/openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/SubjectContext.java"><code>security/policyevaluator/SubjectContext.java</code></a> — 도메인 계층 판정(<code>hasDomains</code>)</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/e94280f16e42acb7499d5ec7c62777f629a5e46c/openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/RuleEvaluator.java#L274-L301"><code>security/policyevaluator/RuleEvaluator.java</code></a> — REST의 <code>hasDomain()</code> 평가. 함께 고칠 가능성: <code>matchAnyDomain</code>이 정확 일치로만 문서화·구현되어 있어(274-301행) 검색 쪽과 하위 도메인 규칙을 맞출 수 있다</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/e94280f16e42acb7499d5ec7c62777f629a5e46c/openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchAggregationManager.java"><code>search/elasticsearch/ElasticSearchAggregationManager.java</code></a> — Elasticsearch 집계와 RBAC 적용</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/e94280f16e42acb7499d5ec7c62777f629a5e46c/openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchAggregationManager.java"><code>search/opensearch/OpenSearchAggregationManager.java</code></a> — OpenSearch 집계와 RBAC 적용</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/e94280f16e42acb7499d5ec7c62777f629a5e46c/openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticRbacQueries.java"><code>search/elasticsearch/ElasticRbacQueries.java</code></a> — RBAC 쿼리를 기존 쿼리에 AND. 함께 고칠 가능성: 도메인 조건 결합 방식을 바꾸는 경우</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/e94280f16e42acb7499d5ec7c62777f629a5e46c/openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchRbacQueries.java"><code>search/opensearch/OpenSearchRbacQueries.java</code></a> — 함께 고칠 가능성: <code>ElasticRbacQueries</code>의 OpenSearch 쪽 짝</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/e94280f16e42acb7499d5ec7c62777f629a5e46c/openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/TestCaseIndex.java"><code>search/indexes/TestCaseIndex.java</code></a> — 테스트 케이스 검색 문서의 <code>domains</code></li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/e94280f16e42acb7499d5ec7c62777f629a5e46c/openmetadata-ui/src/main/resources/ui/src/hoc/withDomainFilter.tsx"><code>ui/src/hoc/withDomainFilter.tsx</code></a> — UI의 활성 도메인 필터 주입</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/e94280f16e42acb7499d5ec7c62777f629a5e46c/openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchSearchManager.java#L1370-L1391"><code>search/opensearch/OpenSearchSearchManager.java</code></a> — 함께 고칠 가능성: RBAC 쿼리 캐시 키가 사용자 도메인 id로 만들어져(1370-1391행), <code>hasDomain()</code>이 하위 도메인까지 펼치게 바뀌면 키 계산도 고쳐야 한다</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/e94280f16e42acb7499d5ec7c62777f629a5e46c/openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchSearchManager.java"><code>search/elasticsearch/ElasticSearchSearchManager.java</code></a> — 함께 고칠 가능성: 위 파일의 짝으로, 검색 RBAC 적용과 캐시 키 처리가 같은 방식이다</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/e94280f16e42acb7499d5ec7c62777f629a5e46c/openmetadata-service/src/main/java/org/openmetadata/service/resources/search/SearchResource.java"><code>resources/search/SearchResource.java</code></a> — 함께 고칠 가능성: 검색 요청에 사용자 도메인과 도메인 필터(<code>withDomains</code>/<code>withApplyDomainFilter</code>)를 넣는 부분</li>
+    <li><a href="https://github.com/kub938/kb-benchmark/blob/e94280f16e42acb7499d5ec7c62777f629a5e46c/openmetadata-service/src/main/java/org/openmetadata/service/search/SearchRepository.java"><code>search/SearchRepository.java</code></a> — 함께 고칠 가능성: <code>SubjectContext</code> 없는 <code>aggregate</code> 오버로드가 있어 <code>getTestSummary</code> 수정 시 손볼 수 있다</li>
+  </ul>
+
+  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+<!-- codebase-map:start -->
+<!-- codebase-map: 측정용 블록 (inject_snippet.py가 자동 삽입, 직접 수정하지 말 것) -->
+<!-- 1) manifest: HTML이 "고칠 곳"이라고 판단한 파일 목록 (관련도 높은 순, 저장소 루트 기준 상대 경로) -->
+<script type="application/json" id="codebase-map-manifest">{"issue": "MAPRELR1-7", "generated_at": "2026-12-24T18:59:03+00:00", "files": ["openmetadata-service/src/main/java/org/openmetadata/service/search/security/RBACConditionEvaluator.java", "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestSuiteRepository.java", "openmetadata-service/src/main/java/org/openmetadata/service/resources/dqtests/TestSuiteResource.java", "openmetadata-service/src/main/java/org/openmetadata/service/search/SearchListFilter.java", "openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchAggregationManager.java", "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchAggregationManager.java", "openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/SubjectContext.java", "openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/TestCaseIndex.java", "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchSearchManager.java", "openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchSearchManager.java", "openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/RuleEvaluator.java", "openmetadata-service/src/main/java/org/openmetadata/service/resources/search/SearchResource.java", "openmetadata-service/src/main/java/org/openmetadata/service/search/SearchRepository.java", "openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticRbacQueries.java", "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchRbacQueries.java"]}</script>
+
+<!-- 2) 피드백 패널 -->
+<style>
+  #cbm-feedback { position: fixed; right: 16px; bottom: 16px; z-index: 2147483647;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #fff; color: #1f2328; border: 1px solid #d0d7de; border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12); padding: 12px 14px; width: 260px; }
+  #cbm-feedback p { margin: 0 0 8px; font-weight: 600; }
+  #cbm-feedback .cbm-row { display: flex; gap: 6px; }
+  #cbm-feedback button { flex: 1; padding: 6px 4px; border: 1px solid #d0d7de; border-radius: 6px;
+    background: #f6f8fa; color: inherit; font: inherit; cursor: pointer; }
+  #cbm-feedback button:hover:not(:disabled) { background: #eaeef2; }
+  #cbm-feedback button:disabled { cursor: default; opacity: .55; }
+  #cbm-feedback button.cbm-picked { border-color: #0969da; background: #ddf4ff; }
+  #cbm-feedback textarea { box-sizing: border-box; width: 100%; margin: 8px 0 6px; padding: 6px 8px;
+    border: 1px solid #d0d7de; border-radius: 6px; background: #fff; color: inherit; font: inherit; resize: vertical; }
+  #cbm-feedback .cbm-msg { margin-top: 8px; color: #59636e; min-height: 1em; }
+  #cbm-feedback .cbm-close { position: absolute; top: 4px; right: 8px; border: 0; background: none;
+    flex: none; padding: 2px; color: #59636e; }
+</style>
+<div id="cbm-feedback" role="region" aria-label="분석 피드백">
+  <button class="cbm-close" type="button" aria-label="닫기">×</button>
+  <p>이 분석이 이슈 파악에 도움이 됐나요?</p>
+  <div class="cbm-row">
+    <button type="button" data-vote="helpful">도움됨</button>
+    <button type="button" data-vote="not_helpful">도움 안 됨</button>
+    <button type="button" data-vote="wrong">분석 오류</button>
+  </div>
+  <textarea rows="3" maxlength="1000" aria-label="의견" placeholder="의견을 남겨 주세요 (선택)"></textarea>
+  <div class="cbm-row"><button type="button" class="cbm-save">저장</button></div>
+  <div class="cbm-msg" aria-live="polite"></div>
+</div>
+
+<!-- 3) 열람 기록 + 투표 전송 -->
+<script>
+(function () {
+  var SINK_URL = "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec";
+  var VIEWER_KEY = "codebase-map-viewer";
+  var LABELS = { helpful: "도움됨", not_helpful: "도움 안 됨", wrong: "분석 오류" };
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function getViewer(ask) {
+    var v = store(VIEWER_KEY);
+    if (!v && ask) {
+      v = (window.prompt("측정용으로 GitHub 아이디를 입력해 주세요 (처음 한 번만 물어봐요)") || "").trim();
+      if (v) store(VIEWER_KEY, v);
+    }
+    return v;
+  }
+
+  var manifest;
+  try { manifest = JSON.parse(document.getElementById("codebase-map-manifest").textContent); } catch (e) { return; }
+  var issue = manifest.issue;
+  var voteKey = "codebase-map-vote:" + issue;
+
+  // --- 열람 기록 (실패해도 HTML 사용에는 영향 없음)
+  try {
+    var viewPayload = JSON.stringify({ type: "view", issue: issue, viewer: getViewer(true) || "unknown",
+                                       page: String(location.href).slice(0, 200) });
+    if (navigator.sendBeacon) navigator.sendBeacon(SINK_URL, new Blob([viewPayload], { type: "text/plain" }));
+    else fetch(SINK_URL, { method: "POST", mode: "no-cors", body: viewPayload });
+  } catch (e) {}
+
+  // --- 투표 + 의견 (저장한 뒤에도 바꿔서 다시 저장할 수 있다)
+  var panel = document.getElementById("cbm-feedback");
+  var msg = panel.querySelector(".cbm-msg");
+  var buttons = panel.querySelectorAll("button[data-vote]");
+  var opinion = panel.querySelector("textarea");
+  var saveButton = panel.querySelector(".cbm-save");
+  var picked = null;
+  panel.querySelector(".cbm-close").onclick = function () { panel.style.display = "none"; };
+
+  function pick(vote) {
+    picked = vote;
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i].getAttribute("data-vote") === vote;
+      buttons[i].className = on ? "cbm-picked" : "";
+      buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) buttons[i].disabled = busy;
+    opinion.disabled = saveButton.disabled = busy;
+  }
+
+  function save() {
+    if (!picked) { msg.textContent = "세 가지 중 하나를 먼저 골라 주세요."; return; }
+    var viewer = getViewer(true);
+    if (!viewer) { msg.textContent = "GitHub 아이디가 있어야 저장할 수 있어요."; return; }
+    var data = { vote: picked, reason: opinion.value.trim() };
+    setBusy(true);
+    msg.textContent = "저장 중...";
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(SINK_URL, { method: "POST",
+                      body: JSON.stringify({ type: "vote", issue: issue, viewer: viewer, vote: data.vote,
+                                             reason: data.reason, update: true }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.ok) {
+          store(voteKey, JSON.stringify(data));
+          saveButton.textContent = "수정 저장";
+          msg.textContent = res.updated ? "수정했어요." : "저장했어요. 나중에 바꿀 수 있어요.";
+        } else if (res.error === "already_voted") {
+          msg.textContent = "수정 실패: 이미 '" + (LABELS[res.vote] || res.vote) + "'(으)로 저장돼 있어요.";
+        } else { msg.textContent = "저장 실패: " + res.error; }
+      })
+      .catch(function () { msg.textContent = "저장에 실패했어요. 잠시 후 다시 눌러 주세요."; })
+      .then(function () { setBusy(false); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { pick(this.getAttribute("data-vote")); };
+  }
+  saveButton.onclick = save;
+
+  try {
+    var previous = JSON.parse(store(voteKey));
+    if (previous && LABELS[previous.vote]) {
+      pick(previous.vote);
+      opinion.value = previous.reason || "";
+      saveButton.textContent = "수정 저장";
+      msg.textContent = "이전에 저장한 내용이에요. 바꿔서 다시 저장할 수 있어요.";
+    }
+  } catch (e) {}
+})();
+</script>
+<!-- codebase-map:end -->
+</body>
+</html>
