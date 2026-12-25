@@ -1,0 +1,79 @@
+{
+  "cause": "편집을 취소해도 선택 상태 두 곳이 남는다. (1) `QueryCard`의 `selectedTables`(openmetadata-ui/src/main/resources/ui/src/components/Database/TableQueries/QueryCard.tsx:83)는 취소 버튼(같은 파일:199)이 `setIsEditMode(false)`만 불러 지워지지 않고, 다음 저장 때 `updateSqlQuery`(같은 파일:114-117)가 그대로 보낸다. (2) `QueryUsedByOtherTable`의 `selectedOptions`(openmetadata-ui/src/main/resources/ui/src/components/Database/TableQueries/QueryUsedByOtherTable/QueryUsedByOtherTable.component.tsx:135-139)는 `initialOptions`가 바뀔 때만 초기화되고 컴포넌트가 계속 마운트되어 있어, 다시 편집하면 취소한 선택이 보인다. 저장에 성공한 뒤에도 `selectedTables`는 지워지지 않는다.",
+  "summary": "\"Query used in\" 편집을 취소하거나 저장을 마치면 임시로 고른 테이블 목록을 버리고, 다시 편집할 때는 저장된 목록에서 시작하도록 고칩니다.",
+  "solution": "편집 모드를 벗어날 때 임시 선택을 두 곳 모두에서 비운다. 카드는 취소할 때와 저장 요청이 끝난 뒤에 `selectedTables`를 지우고, 선택 컴포넌트는 편집 모드가 바뀔 때 `selectedOptions`를 저장값으로 되돌린다. 상세 쿼리 화면은 지금 저장 응답에서 SQL만 반영하므로, 임시 선택을 지워도 저장한 목록이 보이도록 `queryUsedIn`도 함께 반영한다.",
+  "steps": [
+    "`QueryCard`의 취소 버튼에서 편집 모드를 끄면서 `selectedTables`를 `undefined`로 되돌린다.",
+    "`QueryCard`의 `updateSqlQuery`에서 `onQueryUpdate`가 끝난 뒤 `selectedTables`를 `undefined`로 되돌린다.",
+    "`QueryUsedByOtherTable`에서 `selectedOptions`를 초기화하는 `useEffect`의 의존성에 `isEditMode`를 추가한다.",
+    "`QueryPage`의 `handleQueryUpdate`가 저장 응답의 `queryUsedIn`도 `query` 상태에 반영하게 한다."
+  ],
+  "files": [
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/Database/TableQueries/QueryCard.tsx",
+      "change": "취소할 때와 저장 요청이 끝난 뒤에 `selectedTables`를 `undefined`로 되돌린다.",
+      "reason": "남아 있는 `selectedTables`가 다음 저장 요청에 실려 테이블 연결을 바꾼다.",
+      "new": false
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/Database/TableQueries/QueryUsedByOtherTable/QueryUsedByOtherTable.component.tsx",
+      "change": "`isEditMode`가 바뀔 때도 `selectedOptions`를 `initialOptions`로 맞춘다.",
+      "reason": "카드 쪽만 고치면 다시 편집할 때 화면에는 취소한 선택이 보이고 저장 내용과 달라진다.",
+      "new": false
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/pages/QueryPage/QueryPage.component.tsx",
+      "change": "`handleQueryUpdate`에서 저장 응답의 `queryUsedIn`을 `query` 상태에 함께 반영한다.",
+      "reason": "지금은 `key`로 받은 `query` 필드만 갱신해 `queryUsedIn`이 저장 전 값으로 남는다. 임시 선택을 지우면 저장 직후 다시 편집할 때 이전 목록에서 시작하고, 그 목록을 바꿔 저장하면 오래된 기준으로 patch가 만들어진다.",
+      "new": false
+    }
+  ],
+  "impact": [
+    "`QueryCard`는 테이블 Queries 탭(`TableQueries`)과 상세 쿼리 화면(`QueryPage`)이 함께 쓴다. 두 화면 모두에서 취소와 저장 동작을 확인한다.",
+    "상세 쿼리 화면에서는 저장한 뒤 읽기 모드의 테이블 링크도 새 목록으로 바로 갱신된다.",
+    "`TableQueries`의 저장 처리는 응답 전체를 병합하고, 서버의 PATCH 대상 필드에 `queryUsedIn`이 있으므로 바꾸지 않는다.",
+    "저장 요청이 실패해도 두 화면의 처리 함수가 오류를 삼켜 편집 모드가 닫힌다. 이 경우 고른 테이블 목록은 버려지고 다시 골라야 한다.",
+    "이번 수정 범위 밖의 기존 동작: 편집 중에 투표 등으로 `query`가 새로 들어오면 선택 컴포넌트는 저장값으로 돌아가지만 `selectedTables`는 남을 수 있다.",
+    "공용 `DataAssetAsyncSelectList`는 바꾸지 않는다."
+  ],
+  "criteria": [
+    {
+      "id": "AC-1",
+      "text": "테이블 두 개가 연결된 쿼리를 편집해 \"Query used in\"에서 하나를 빼고 취소한 뒤 다시 편집하면, 선택 목록에는 저장된 테이블 두 개가 보여야 한다."
+    },
+    {
+      "id": "AC-2",
+      "text": "\"Query used in\"에서 테이블을 빼고 취소한 뒤 다시 편집해 SQL만 고쳐 저장하면, 저장 요청의 `queryUsedIn`은 원래 저장된 두 테이블 그대로여야 한다. 아무것도 고치지 않고 저장하면 저장 요청이 없어야 한다."
+    },
+    {
+      "id": "AC-3",
+      "text": "\"Query used in\"을 바꾸고 취소하지 않고 저장하면, 저장 요청의 `queryUsedIn`은 바꾼 선택이어야 한다."
+    },
+    {
+      "id": "AC-4",
+      "text": "상세 쿼리 화면에서 \"Query used in\"을 바꿔 저장해 성공하면, 읽기 모드와 다시 연 편집 모드 모두 저장 응답의 테이블 목록을 보여야 한다."
+    },
+    {
+      "id": "AC-5",
+      "text": "\"Query used in\"을 바꿔 저장한 뒤 다시 편집해 SQL만 고쳐 저장하면, 두 번째 저장에서 테이블 연결은 첫 번째에 저장한 목록 그대로여야 한다."
+    }
+  ],
+  "alternatives": [
+    {
+      "option": "임시 선택 상태를 `QueryCard` 한 곳으로 옮기고 `QueryUsedByOtherTable`은 값을 prop으로만 받게 한다.",
+      "reason": "원인인 상태 중복까지 없애지만 props 타입, 컴포넌트 구조, 기존 테스트를 함께 바꿔야 해 범위가 커진다."
+    },
+    {
+      "option": "취소할 때 `key`를 바꿔 `QueryUsedByOtherTable`을 다시 마운트한다.",
+      "reason": "`selectedTables`는 따로 지워야 하고, 초기화용 상태가 하나 더 생긴다."
+    },
+    {
+      "option": "편집 메뉴를 눌러 편집을 시작할 때만 초기화한다.",
+      "reason": "저장과 취소 뒤에도 임시 선택이 남아 있게 되고, 진입점이 늘면 초기화를 빠뜨릴 수 있다."
+    }
+  ],
+  "policy_questions": [
+    "취소해도 고친 SQL 역시 남아 다음 저장 때 함께 저장됩니다(`sqlQuery` 상태가 취소 때 되돌아가지 않음). 이슈는 \"Query used in\"만 다루므로 이번에는 고치지 않는다고 가정했습니다. 함께 고칠까요? 함께 고친다면 SQL 편집기에 보이는 글도 되돌아가는지 별도 확인이 필요합니다.",
+    "저장이 실패하면 고른 테이블 목록을 버리고 저장된 목록으로 돌아간다고 가정했습니다. 실패 시 편집 모드를 유지해 선택을 남기기를 원하면 저장 처리 함수의 오류 전달 방식까지 바꿔야 합니다."
+  ]
+}
