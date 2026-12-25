@@ -1,0 +1,69 @@
+{
+  "cause": "서버가 이벤트의 필드 이름을 저장된 컬럼에서 대소문자를 구분해서만 찾는다(openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageMapper.java:74-79). 못 찾으면 이벤트 철자 그대로 `<datasetFqn>.<field>`를 만들고, 이 값은 openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/LineageRepository.java:997-1017의 대소문자 구분 검증에서 debug 로그만 남기고 버려진다. 그래서 요청은 성공하고 테이블 lineage만 남는다.",
+  "summary": "OpenLineage 이벤트의 컬럼 이름이 저장된 컬럼과 대소문자만 다르면, 후보가 하나뿐일 때 그 컬럼에 연결하도록 서버의 컬럼 찾기를 고칩니다.",
+  "solution": "`OpenLineageMapper`의 컬럼 찾기에서 정확히 일치하는 컬럼이 없을 때만 대소문자를 무시해 다시 찾습니다. 후보가 정확히 하나면 그 저장 컬럼의 FQN을 쓰고, 둘 이상이면 지금처럼 연결하지 않습니다. 입력 컬럼과 출력 컬럼이 같은 함수를 쓰므로 한 곳을 고치면 양쪽에 적용되며, lineage 저장 시의 검증은 바꾸지 않습니다.",
+  "steps": [
+    "`DatasetColumns.columnFqn`은 지금처럼 보낸 그대로의 이름, 그다음 `toStoredName`으로 바꾼 이름을 정확 일치로 먼저 찾는다.",
+    "둘 다 없으면 저장된 필드 경로 중 보낸 이름과 `equalsIgnoreCase`로 같은 것을 모으고, 하나도 없을 때만 `toStoredName`으로 바꾼 이름으로 같은 검색을 한다.",
+    "후보가 정확히 하나면 그 컬럼의 저장 FQN을 쓰고, 없거나 둘 이상이면 기존처럼 `<datasetFqn>.<field>`를 반환한다.",
+    "`DatasetColumns`의 주석과 ADR의 Decision, Revisions, Amendment에 새 매칭 순서와 모호한 경우의 처리를 적는다."
+  ],
+  "files": [
+    {
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageMapper.java",
+      "change": "`DatasetColumns.columnFqn`에 정확 일치 다음 단계로, 후보가 하나일 때만 채택하는 대소문자 무시 검색을 추가하고 주석을 맞춘다.",
+      "reason": "원인이 있는 곳이며 입력 컬럼과 출력 컬럼이 모두 이 함수를 거친다.",
+      "new": false
+    },
+    {
+      "path": "docs/decisions/2026-11-01-openlineage-fields-resolve-against-stored-columns.md",
+      "change": "서버 매칭 규칙에 대소문자 무시 단계와 후보가 둘 이상일 때 연결하지 않는다는 규칙을 v3 개정으로 추가한다.",
+      "reason": "이 ADR이 서버의 매칭 순서를 정의하고 있어 고치지 않으면 코드와 어긋난다.",
+      "new": false
+    }
+  ],
+  "impact": [
+    "이전에 버려지던 컬럼 lineage가 새로 저장된다. 이미 테이블 lineage만 저장된 건은 자동으로 채워지지 않으며, 이벤트를 다시 받아야 한다.",
+    "테이블이 아닌 데이터셋(컨테이너 등)은 저장 컬럼을 읽지 않으므로 동작이 그대로다.",
+    "구조체 자식은 점으로 이은 전체 경로(`s.x`)를 대소문자 무시로 비교한다. 이름이 `S.x`인 컬럼과 구조체 `s`의 자식 `x`가 함께 있고 `s.X`가 오면 모호하므로 연결하지 않는다.",
+    "한 이벤트가 `id`와 `ID`를 서로 다른 필드로 보내는데 저장 컬럼이 하나뿐이면, 둘 다 그 컬럼에 연결되어 항목이나 fromColumns가 중복될 수 있다.",
+    "Python 커넥터의 `_match_column_fqn`은 이미 대소문자를 무시하지만 정확 일치를 우선하지 않고 첫 후보를 고른다. 이번에는 바꾸지 않으므로 후보가 둘 이상인 경우에는 서버와 결과가 다를 수 있다.",
+    "`LineageRepository`의 검증은 바꾸지 않으므로 다른 lineage REST 호출의 동작은 그대로다."
+  ],
+  "criteria": [
+    {
+      "id": "AC-1",
+      "text": "저장된 입력 테이블과 출력 테이블의 컬럼이 `useruuid`인 상황에서, 입력 필드와 출력 필드를 `UserUUID`로 적은 columnLineage 이벤트를 처리하면, 만들어진 lineage의 fromColumns와 toColumn은 저장된 컬럼의 FQN(`<테이블 FQN>.useruuid`)이어야 한다."
+    },
+    {
+      "id": "AC-2",
+      "text": "`id`와 `Id` 컬럼이 함께 저장된 상황에서 필드 `Id`를 보내면 `Id` 컬럼에, `id`를 보내면 `id` 컬럼에 연결되어야 한다."
+    },
+    {
+      "id": "AC-3",
+      "text": "`id`와 `Id` 컬럼만 저장된 상황에서 필드 `ID`를 보내면, 입력이든 출력이든 두 컬럼 중 어느 FQN도 lineage에 들어가지 않고 `<테이블 FQN>.ID`가 그대로 남아야 한다(저장 단계에서 버려지는 값)."
+    },
+    {
+      "id": "AC-4",
+      "text": "구조체 `address`의 자식 `zipcode`, 그리고 `a__reserved__arrow__b` 컬럼이 저장된 상황에서 `Address.ZipCode`와 `A>B`를 보내면, 각각 해당 저장 컬럼의 FQN에 연결되어야 한다."
+    }
+  ],
+  "alternatives": [
+    {
+      "option": "`LineageRepository.validateLineageDetails`에서 컬럼 이름을 대소문자 무시로 비교한다.",
+      "reason": "모든 lineage 저장 경로에 영향을 주고, 통과시키려면 FQN까지 저장된 철자로 다시 써야 해 범위가 넓다."
+    },
+    {
+      "option": "필드 경로 맵을 `TreeMap(String.CASE_INSENSITIVE_ORDER)`로 바꾼다.",
+      "reason": "`id`와 `Id`가 한 키로 합쳐져 정확 일치 우선과 모호한 경우 제외를 지킬 수 없다."
+    },
+    {
+      "option": "필드 이름을 소문자로 바꿔서 찾는다.",
+      "reason": "대문자가 섞인 이름으로 저장된 컬럼에 소문자 필드가 오는 반대 방향을 해결하지 못한다."
+    }
+  ],
+  "policy_questions": [
+    "대소문자를 구분하는 소스에서는 `ID`와 `id`가 다른 컬럼일 수 있습니다. 카탈로그에 그중 하나만 있으면 다른 철자의 필드도 그 컬럼에 연결됩니다. 이슈의 기대 결과에 따라 모든 테이블 서비스에 적용하는 것으로 가정했습니다.",
+    "Python 커넥터도 서버와 같은 규칙(정확 일치 우선, 모호하면 연결 안 함)으로 맞출지 정해야 합니다. 이슈는 REST API 경로를 다루므로 이번 범위에서는 제외하는 것으로 가정했습니다."
+  ]
+}
