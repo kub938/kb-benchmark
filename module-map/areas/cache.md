@@ -19,7 +19,6 @@ Redis 기반 캐시 계층. CachedEntityDao, CachedReadBundle, CachedSearchLayer
 ## service:fernet/rotation
 Fernet 키 교체 도구. FernetKeyRotation 이 SQL 테이블과 Redis 의 저장된 토큰을 기본 키로 다시 암호화하고, FernetSweep 과 FernetTokens 가 토큰을 찾아 분류한다.
 - 이 영역의 파일 1개 (폴더 전체 20개): RedisTokenStore.java
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(RedisTokenStore.java, VersionsStore.java); 새 이름: compareAndSetStored, stored, decoded, bindableId
 - 이어진 모듈: service:cache, service:fernet
 
 ## service:search/lineage
