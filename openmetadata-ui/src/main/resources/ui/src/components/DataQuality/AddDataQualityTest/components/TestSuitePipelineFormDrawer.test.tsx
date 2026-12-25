@@ -48,7 +48,7 @@ jest.mock('../../../../utils/ToastUtils', () => ({
 jest.mock(
   '../../../../context/AirflowStatusProvider/AirflowStatusProvider',
   () => ({
-    useAirflowStatus: () => ({ isAirflowAvailable: true }),
+    useAirflowStatus: jest.fn(() => ({ isAirflowAvailable: true })),
   })
 );
 
@@ -296,6 +296,68 @@ describe('TestSuitePipelineFormDrawer', () => {
     );
 
     await waitFor(() => expect(onClose).toHaveBeenCalled());
+  });
+
+  describe('when the pipeline service client is disabled', () => {
+    const { useAirflowStatus } = jest.requireMock(
+      '../../../../context/AirflowStatusProvider/AirflowStatusProvider'
+    );
+
+    beforeEach(() => {
+      (useAirflowStatus as jest.Mock).mockReturnValue({
+        isAirflowAvailable: true,
+        platform: 'disabled',
+      });
+      (deployIngestionPipelineById as jest.Mock).mockResolvedValue({});
+    });
+
+    afterEach(() => {
+      (useAirflowStatus as jest.Mock).mockReturnValue({
+        isAirflowAvailable: true,
+      });
+    });
+
+    it('saves a new suite pipeline without deploying it', async () => {
+      (addIngestionPipeline as jest.Mock).mockResolvedValue({ id: 'pipe-id' });
+      const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+      const { onClose } = renderDrawer();
+
+      await user.click(
+        await screen.findByRole('switch', { name: /select-all-entity/ })
+      );
+      await user.click(screen.getByTestId('deploy-button'));
+
+      await waitFor(() => expect(onClose).toHaveBeenCalled());
+
+      expect(addIngestionPipeline).toHaveBeenCalled();
+      expect(deployIngestionPipelineById).not.toHaveBeenCalled();
+    });
+
+    it('saves an edited suite pipeline without deploying it', async () => {
+      (updateIngestionPipeline as jest.Mock).mockResolvedValue({
+        id: 'pipe-id',
+      });
+      const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+      const onClose = jest.fn();
+      render(
+        <TestSuitePipelineFormDrawer
+          open
+          ingestionPipeline={EDITED_PIPELINE}
+          onClose={onClose}
+          onSuccess={jest.fn()}
+        />
+      );
+
+      const name = await screen.findByTestId('pipeline-name');
+      await user.clear(name);
+      await user.type(name, 'Hourly');
+      await user.click(screen.getByTestId('deploy-button'));
+
+      await waitFor(() => expect(onClose).toHaveBeenCalled());
+
+      expect(updateIngestionPipeline).toHaveBeenCalled();
+      expect(deployIngestionPipelineById).not.toHaveBeenCalled();
+    });
   });
 
   it('opens on the first field doc and hides the hint panel with Show Hint', async () => {

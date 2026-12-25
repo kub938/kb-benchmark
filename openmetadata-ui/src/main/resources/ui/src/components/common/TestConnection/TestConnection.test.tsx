@@ -722,6 +722,45 @@ describe('Test Connection Component', () => {
     ).toBeGreaterThan(0);
   });
 
+  it('Should disable the test connection button when the platform is disabled', async () => {
+    (useAirflowStatus as jest.Mock).mockImplementation(() => ({
+      isAirflowAvailable: true,
+      platform: 'disabled',
+    }));
+
+    await act(async () => {
+      render(<TestConnection {...mockProps} />);
+    });
+
+    expect(screen.getByTestId('test-connection-btn')).toBeDisabled();
+  });
+
+  it('Should disable the compact test connection button when the platform is disabled', async () => {
+    (useAirflowStatus as jest.Mock).mockImplementation(() => ({
+      isAirflowAvailable: true,
+      platform: 'disabled',
+    }));
+
+    await act(async () => {
+      render(<TestConnection {...mockProps} showDetails={false} />);
+    });
+
+    expect(screen.getByTestId('test-connection-button')).toBeDisabled();
+  });
+
+  it('Should keep the test connection button enabled for an active platform', async () => {
+    (useAirflowStatus as jest.Mock).mockImplementation(() => ({
+      isAirflowAvailable: true,
+      platform: 'Airflow',
+    }));
+
+    await act(async () => {
+      render(<TestConnection {...mockProps} />);
+    });
+
+    expect(screen.getByTestId('test-connection-btn')).toBeEnabled();
+  });
+
   it('Should render the configure airflow message if airflow is not available', async () => {
     (useAirflowStatus as jest.Mock).mockImplementationOnce(() => ({
       isAirflowAvailable: false,
