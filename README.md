@@ -12,11 +12,9 @@
         ┌──────────────────────┬────────────────────────┤
   이슈 분석 다시      테스트 코드 다시 작성      해결 방안 구현 및 테스트
                                                         │
-                              구현 ⇄ 테스트 (최대 3회) ─→ PR ─→ 코드 리뷰
+                              구현 ⇄ 테스트 (최대 3회) ─→ PR ─→ CI 테스트, 코드 리뷰
                                                         │
-                                       사용자 검토 ② PR 에서 /fix 또는 머지
-                                                        │
-                                         머지 후 테스트(자동)
+                                       사용자 검토 ② PR 에서 /fix 또는 머지(CI 통과 필요)
 ```
 
 | 단계 | 사용자가 하는 일 | 워크플로 | 스킬(프롬프트) |
@@ -27,9 +25,9 @@
 | 사용자 검토 ① | 해결 방안 문서의 버튼 3개 중 하나 | `user-review.yml` | |
 | 구현, 반복, PR 생성 | | `implement.yml` | `issue-implementer` |
 | 테스트 실행 | | `implementation-test.yml` | |
+| PR 테스트(CI) | | `pull-request-test.yml` | |
 | 코드 리뷰 | | `code-review.yml` | `issue-code-reviewer` |
 | 사용자 검토 ② | PR 에 `/fix 요청 내용` 댓글 또는 머지 | `pr-change-request.yml` | `issue-change-request-fixer` |
-| 머지 후 테스트 | 없음 (30분마다 머지된 PR 을 찾는다) | `post-merge-test.yml` | |
 | 매주 프롬프트 개선 | 개선안 PR 확인 후 머지 | `weekly-prompt-improvement.yml` | `feedback-prompt-improver` |
 | 모듈 관계도 설명 만들기 | 필요할 때 직접 실행 | `module-map-build.yml` | `.github/kb/MODULE_PROMPT.md` |
 
@@ -39,7 +37,7 @@
 
 - 이슈 설명 문서와 해결 방안 문서는 따로 만들지만 한 번에 이어서 만듭니다. 둘 다 나오면 이슈에 링크와 짧은 요약을 댓글 하나로 답니다. 테스트가 준비되면 그 댓글의 상태가 바뀌고, 해결 방안 문서에 테스트 코드와 버튼이 생깁니다.
 - 해결 방법을 바꾸고 싶으면 해결 방안 문서의 **이슈 분석 다시**에 적습니다. 분석과 해결 방안이 모두 그 요청을 읽습니다.
-- 머지 후 테스트를 바로 돌리거나 다시 돌리려면 머지한 PR 에 `/test-after-merge` 댓글을 답니다. 테스트한 PR 에는 `post-merge-tested` 라벨이 붙습니다.
+- PR 은 최신 커밋이 `issue-tests` 체크를 통과해야 머지할 수 있습니다. PR 에 직접 커밋을 더했으면 `/test` 댓글로 다시 돌립니다. 자동으로 돌지 않습니다.
 - Claude 작업마다 든 비용과 시간은 Actions 실행의 Summary 에 있습니다.
 - 저장소 구성원이 쓴 이슈와 댓글로만 실행합니다. 처음부터 다시 만들려면 Actions → **Issue Opened** → Run workflow 에 이슈 번호를 넣습니다.
 - **승인한 테스트는 구현하는 동안 바뀌지 않습니다.** 승인할 때의 해시와 다르면 멈춥니다. 테스트를 바꾸려면 문서에서 다시 작성을 요청합니다.
@@ -63,17 +61,18 @@
 매주 월요일 09:00(한국 시간)에 최근 8주의 "도움 안 됨", "분석 오류" 의견을 모읍니다. **서로 다른 이슈 2건 이상**에서 되풀이된 문제만 규칙으로 바꿔 PR 을 만들고, 머지하면 `.github/prompt-improvements/` 에 저장돼 다음 이슈부터 적용됩니다. 되풀이된 것이 없으면 PR 을 만들지 않습니다.
 
 - 기간, 최소 이슈 수, 규칙 수는 `.github/doc-feedback/config.json` 의 `feedback_*` 값으로 바꿉니다.
-- 공개 저장소는 60일 동안 활동이 없으면 GitHub 가 예약 실행을 끕니다. Actions → **Weekly Prompt Improvement**, **Post Merge Test** → Enable workflow 로 다시 켭니다.
+- 공개 저장소는 60일 동안 활동이 없으면 GitHub 가 예약 실행을 끕니다. Actions → **Weekly Prompt Improvement** → Enable workflow 로 다시 켭니다.
 
 ## 설치 (관리자 1회)
 
 1. **Actions 시크릿**: `CLAUDE_CODE_OAUTH_TOKEN`(`claude setup-token` 으로 발급), `CODEBASE_MAP_SINK_URL`, `CODEBASE_MAP_TOKEN`(Hello-Job 과 같은 값)
 2. **Pages**: `issue-docs` 브랜치를 만들고 Settings → Pages 를 `issue-docs` / `docs` 로 설정
 3. **PR 만들기 허용**: Settings → Actions → General → **Allow GitHub Actions to create and approve pull requests** 켜기
-4. **버튼용 GitHub 토큰**: Settings → Developer settings → Fine-grained tokens 에서 `kb-benchmark` 저장소 하나만 고르고 **Contents: Read and write** 권한으로 발급. 만료되면 버튼이 동작하지 않으므로 만료일을 적어 둔다
-5. **Apps Script** (Hello-Job 과 같은 구글 시트)
+4. **머지 규칙**: `gh api -X POST repos/kub938/kb-benchmark/rulesets --input .github/rulesets/issue-pull-request.json` 을 한 번 실행. 이슈 PR 은 `issue-tests` 를 통과해야 머지된다. 확인은 Settings → Rules → Rulesets
+5. **버튼용 GitHub 토큰**: Settings → Developer settings → Fine-grained tokens 에서 `kb-benchmark` 저장소 하나만 고르고 **Contents: Read and write** 권한으로 발급. 만료되면 버튼이 동작하지 않으므로 만료일을 적어 둔다
+6. **Apps Script** (Hello-Job 과 같은 구글 시트)
    1. `.github/doc-feedback/apps-script/Code.gs` 내용으로 바꾼다
-   2. 프로젝트 설정 → 스크립트 속성에 `GITHUB_DISPATCH_TOKEN`(4번 토큰)과 `APPROVAL_PASSWORD`(12자 이상)를 더한다
+   2. 프로젝트 설정 → 스크립트 속성에 `GITHUB_DISPATCH_TOKEN`(5번 토큰)과 `APPROVAL_PASSWORD`(12자 이상)를 더한다
    3. 편집기에서 `authorizeExternalRequest` 를 한 번 실행해 외부 요청 권한을 허용한다
    4. 배포 관리 → 수정 → **새 버전**으로 배포한다. 주소는 그대로다
 

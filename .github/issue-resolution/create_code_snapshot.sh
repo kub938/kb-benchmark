@@ -20,4 +20,6 @@ rm -rf .github
 find . -path ./.git -prune -o \( -name .claude -o -name .mcp.json -o -name CLAUDE.md -o -name CLAUDE.local.md -o -name AGENTS.md \) -prune -exec rm -rf {} +
 git add -A
 git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "$TITLE"
-git push -q --force "$URL" "HEAD:refs/heads/$BASE"
+# 테스트를 통과하지 않은 커밋은 이 브랜치에 올릴 수 없고 새로 만드는 것만 된다. 그래서 지우고 다시 만든다
+if [ -n "$(git ls-remote --heads "$URL" "refs/heads/$BASE")" ]; then git push -q "$URL" --delete "refs/heads/$BASE"; fi
+git push -q "$URL" "HEAD:refs/heads/$BASE"

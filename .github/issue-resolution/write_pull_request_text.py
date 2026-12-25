@@ -4,7 +4,7 @@
   body    <상태 폴더> <change-summary.json> <result.json> <reverted.json> <제목 파일> <본문 파일>
   change  <상태 폴더> <change-summary.json> <result.json> <reverted.json> <댓글 파일>    /fix 를 반영한 뒤
   review  <solution-plan.json> <code-review.json> <댓글 파일>                            형식이 틀리면 종료 코드 1
-  merged  <result.json> <댓글 파일>                                                      머지 후 테스트
+  failed-test  <제목> <result.json> <댓글 파일>                                          PR 테스트가 실패했을 때
 """
 import json
 import re
@@ -73,7 +73,8 @@ def body(folder, summary, result, reverted, title, out):
     write(out, f"이슈 #{state['issue']} · [이슈 설명]({state['doc_url']}) · [해결 방안]({state.get('solution_url') or state['doc_url']})", "## 해결 내용", safe(summary.get("summary") or plan["solution"]),
           *changes(summary, load(reverted, [])), "## 통과 기준\n\n| 기준 | 내용 | 테스트 |\n|---|---|---|\n" + "\n".join(rows), "## 테스트 결과\n\n" + tests(result),
           "## 다음에 할 일\n\n- 고칠 것이 있으면 이 PR에 `/fix 요청 내용` 댓글을 남겨 주세요. 고친 뒤 테스트와 코드 리뷰를 다시 합니다.\n"
-          "- 괜찮으면 직접 머지해 주세요. 머지하면 30분 안팎으로 합쳐진 코드에서 테스트를 다시 돌리고 이슈에 결과를 남깁니다. 바로 돌리려면 `/test-after-merge` 댓글을 남겨 주세요.\n"
+          "- `issue-tests` 체크를 통과해야 머지할 수 있습니다. 직접 커밋을 더했으면 `/test` 댓글로 다시 돌려 주세요.\n"
+          "- 괜찮으면 직접 머지해 주세요.\n"
           f"- 이 PR은 분석한 시점의 코드([`{state['code_sha'][:9]}`](https://github.com/{state['code_repo']}/tree/{state['code_sha']}))를 기준으로 하며, 머지해도 {state['code_repo']} 저장소에는 반영되지 않습니다.")
 
 
@@ -104,13 +105,12 @@ def review(plan, path, out):
           "_고치려면 `/fix 리뷰의 1번을 고쳐 주세요`처럼 댓글을 남겨 주세요. 머지할지는 직접 정합니다._")
 
 
-def merged(result, out):
+def failed_test(title, result, out):
     result = load(result, {})
-    ok = result.get("outcome") == "passed"
     fails = [f"{c['path']} › {c['name']}" for c in [*[t for t in result.get("tests", []) if t["status"] != "passed"], *result.get("related", {}).get("new_failures", [])]]
-    write(out, "## " + ("✅ 머지 후 테스트를 통과했습니다" if ok else f"❌ 머지 후 테스트를 통과하지 못했습니다 ({result.get('outcome', '결과 없음')})"),
+    write(out, f"## ❌ {title}", "통과할 때까지 머지할 수 없습니다. 고치려면 `/fix 요청 내용`, 다시 돌리려면 `/test` 댓글을 남겨 주세요.",
           tests(result) if result.get("tests") else safe(" ".join(result.get("rejected_reasons", []))), "\n".join(f"- `{f}`" for f in fails[:20]))
 
 
 if __name__ == "__main__":
-    {"body": body, "change": change, "review": review, "merged": merged}[sys.argv[1]](*sys.argv[2:])
+    {"body": body, "change": change, "review": review, "failed-test": failed_test}[sys.argv[1]](*sys.argv[2:])
