@@ -1,14 +1,19 @@
 {
   "issue": 50,
   "revision": 1,
-  "status": "waiting_review",
+  "status": "approved",
   "code_repo": "open-metadata/OpenMetadata",
   "code_sha": "4694e12c2a2f26727ebb51803ed5d3711961cb8b",
   "doc": "docs/issues/50-cancelled-query-used-in-saved.html",
   "doc_url": "https://kub938.github.io/kb-benchmark/issues/50-cancelled-query-used-in-saved.html",
   "solution_doc": "docs/solutions/50-cancelled-query-used-in-saved.html",
   "solution_url": "https://kub938.github.io/kb-benchmark/solutions/50-cancelled-query-used-in-saved.html",
-  "approved": null,
+  "approved": {
+    "at": "2026-12-25T18:04:06Z",
+    "revision": 1,
+    "request": "",
+    "test_hashes_sha256": "087bafc2380c6f4b2281bd5733d3998abe70ed7cc907c75059ebe813e6f70c7d"
+  },
   "comment_id": 8072726001,
   "blocked": ""
 }
