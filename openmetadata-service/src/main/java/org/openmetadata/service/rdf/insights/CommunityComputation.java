@@ -223,11 +223,7 @@ public final class CommunityComputation {
       update.append(" .\n");
     }
     update.append("} }");
-    try {
-      repository.executeSparqlUpdate(update.toString());
-    } catch (Exception e) {
-      LOG.error("Failed to persist communities for {} / {}", classLocalName, graphType, e);
-    }
+    repository.executeSparqlUpdate(update.toString());
   }
 
   private static String textValue(JsonNode row, String varName) {
