@@ -1,10 +1,13 @@
 name: Post Merge Test
 
-# 머지한 PR 에 "/test-after-merge" 댓글을 달면 합쳐진 코드에서 테스트를 다시 돌리고 이슈에 결과를 남긴다.
+# 이슈를 고친 PR 이 머지되면 합쳐진 코드에서 테스트를 다시 돌리고 이슈에 결과를 남긴다.
+# 30분마다 아직 테스트하지 않은 머지된 PR 을 하나씩 찾는다. 기다리지 않거나 다시 돌리려면 PR 에 "/test-after-merge" 댓글을 단다.
 # 머지 이벤트를 쓰지 않는 이유: PR 의 기준 브랜치(issue/<번호>/before-fix)에는 워크플로 파일이 없어 pull_request 로는 실행되지 않고,
-# pull_request_target 은 공개 저장소에서 기본으로 막혀 있다. 댓글 이벤트는 기본 브랜치에서 실행된다.
+# pull_request_target 은 공개 저장소에서 기본으로 막혀 있다. 예약 실행과 댓글 이벤트는 기본 브랜치에서 실행된다.
 
 on:
+  schedule:
+    - cron: "7,37 * * * *"
   issue_comment:
     types: [created]
 
@@ -12,8 +15,9 @@ jobs:
   check:
     name: PR 확인
     if: >-
-      github.event.issue.pull_request && startsWith(github.event.comment.body, '/test-after-merge') &&
-      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association)
+      github.event_name == 'schedule' ||
+      (github.event.issue.pull_request && startsWith(github.event.comment.body, '/test-after-merge') &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -21,6 +25,7 @@ jobs:
       issues: write
       pull-requests: write
     outputs:
+      pr: ${{ steps.check.outputs.pr }}
       issue: ${{ steps.check.outputs.issue }}
       merged: ${{ steps.check.outputs.merged }}
       base: ${{ steps.check.outputs.base }}
@@ -31,7 +36,13 @@ jobs:
           GH_REPO: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.issue.number }}
           COMMENT_ID: ${{ github.event.comment.id }}
+          LABEL: post-merge-tested
         run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            PR_NUMBER="$(gh pr list --state merged --limit 200 --json number,baseRefName,labels \
+              --jq '[.[] | select((.baseRefName | test("^issue/[0-9]+/before-fix$")) and (any(.labels[]; .name == env.LABEL) | not)) | .number] | min // empty')"
+            if [ -z "$PR_NUMBER" ]; then echo "테스트할 머지된 PR이 없음"; exit 0; fi
+          fi
           refuse() { gh pr comment "$PR_NUMBER" --body "↩️ 테스트를 실행하지 않았습니다. $1"; exit 0; }
           gh api "repos/$GH_REPO/pulls/$PR_NUMBER" > "$RUNNER_TEMP/pr.json"
           get() { jq -r "$1" "$RUNNER_TEMP/pr.json"; }
@@ -39,8 +50,11 @@ jobs:
           if ! [[ "$BASE_REF" =~ ^issue/([0-9]+)/before-fix$ ]]; then refuse "이슈 해결 워크플로가 만든 PR이 아닙니다."; fi
           ISSUE="${BASH_REMATCH[1]}"
           if [ "$(get .merged)" != true ]; then refuse "아직 머지되지 않은 PR입니다."; fi
-          gh api --silent -X POST "repos/$GH_REPO/issues/comments/$COMMENT_ID/reactions" -f content=eyes
-          { echo "issue=$ISSUE"; echo "merged=$(get .merge_commit_sha)"; echo "base=$(get .base.sha)"; } >> "$GITHUB_OUTPUT"
+          if [ -n "$COMMENT_ID" ]; then gh api --silent -X POST "repos/$GH_REPO/issues/comments/$COMMENT_ID/reactions" -f content=eyes; fi
+          # 먼저 표시해 다음 예약 실행이 같은 PR 을 또 고르지 않게 한다
+          gh label create "$LABEL" --description "머지 후 테스트를 실행한 PR" --color 0e8a16 --force
+          gh pr edit "$PR_NUMBER" --add-label "$LABEL"
+          { echo "pr=$PR_NUMBER"; echo "issue=$ISSUE"; echo "merged=$(get .merge_commit_sha)"; echo "base=$(get .base.sha)"; } >> "$GITHUB_OUTPUT"
 
   test:
     name: 테스트
@@ -79,7 +93,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           ISSUE: ${{ needs.check.outputs.issue }}
+          PR_NUMBER: ${{ needs.check.outputs.pr }}
         run: |
           python3 .github/issue-resolution/write_pull_request_text.py merged "$RUNNER_TEMP/result/result.json" "$RUNNER_TEMP/comment.md"
-          printf '\nPR #%s · [실행 기록](%s/%s/actions/runs/%s)\n' "${{ github.event.issue.number }}" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >> "$RUNNER_TEMP/comment.md"
+          printf '\nPR #%s · [실행 기록](%s/%s/actions/runs/%s)\n' "$PR_NUMBER" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >> "$RUNNER_TEMP/comment.md"
           gh issue comment "$ISSUE" --body-file "$RUNNER_TEMP/comment.md"

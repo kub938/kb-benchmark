@@ -1,6 +1,6 @@
 ---
 name: issue-doc-writer
-description: 끝난 이슈 분석 결과(.issue/analysis.md)로 이슈 설명 HTML 문서와 이슈 댓글 초안을 만든다. 코드는 분석하지 않는다. 이슈 설명 워크플로(.github/workflows/issue-analysis.yml)의 문서 작성 단계가 issue-explainer 스킬 다음에 사용한다.
+description: 끝난 이슈 분석 결과(.issue/analysis.md)로 이슈 설명 HTML 문서와 이슈 댓글에 쓸 짧은 요약을 만든다. 코드는 분석하지 않는다. 이슈 설명 워크플로(.github/workflows/issue-analysis.yml)의 문서 작성 단계가 issue-explainer 스킬 다음에 사용한다.
 ---
 
 # Issue Doc Writer
@@ -56,32 +56,14 @@ description: 끝난 이슈 분석 결과(.issue/analysis.md)로 이슈 설명 HT
 1. **설명 문서** `docs/issues/<이슈번호>-<slug>.html`
    - slug는 이슈 제목을 영문 소문자와 하이픈으로 요약, 40자 이내. 예: `docs/issues/12-search-list-not-updating.html`
 
-2. **이슈 댓글 초안** `.issue/comment.md`
-   - 댓글만 읽어도 핵심이 보이도록 아래 형식으로 요약한다.
-   - `__DOC_LINK__` 는 그대로 둔다. 워크플로가 문서 주소로 바꾼다.
+2. **댓글용 요약** `.issue/summary.json`
+   - 이슈 댓글에는 문서 링크와 이 요약만 들어간다. 자세한 내용은 문서에 있으므로 짧게 쓴다.
+   - 파일 경로, 줄 번호, 링크를 쓰지 않는다. 연관 모듈과 동작 흐름도 쓰지 않는다. 확인 못 한 원인에는 `(추정)` 을 붙인다.
 
-```markdown
-## 📄 이슈 설명 문서
-
-**[이슈 설명 문서 열기](__DOC_LINK__)**
-> 브라우저에서 바로 열려요. 다 보셨으면 오른쪽 아래에서 도움이 됐는지와 의견을 남겨 주세요.
-
-### 이슈 요약
-- **문제**: <한 문장>
-- **문제 원인**: <원인이 하나면 한두 문장. 여러 단계면 아래처럼 번호 목록, 독립 원인 여러 개면 `-` 목록>
-  1. <첫 단계> ([`경로:라인`](링크))
-  2. <다음 단계> ([`경로:라인`](링크))
-- **결과**: <한 문장>
-
-### 연관 모듈
-| 모듈 | 역할 | 이슈 관계 |
-|---|---|---|
-| `src/App.tsx` | ... | ... |
-
-<details><summary>동작 흐름</summary>
-
-1. ...
-2. ... ⚠️ 증상 발생
-
-</details>
+```json
+{
+  "problem": "문제. 한 문장",
+  "causes": ["원인만 한 문장씩. 하나면 하나만, 여러 단계면 순서대로 최대 3개"],
+  "result": "그래서 생기는 영향. 한 문장"
+}
 ```

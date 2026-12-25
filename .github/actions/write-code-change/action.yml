@@ -99,8 +99,7 @@ runs:
         git -c core.quotePath=false diff --cached --binary --no-renames HEAD > "$C/change.patch"
         git diff --cached --stat HEAD | tail -30
         echo "blocked=$BLOCKED" >> "$GITHUB_OUTPUT"
-        jq -r '[.[] | select(.type == "result")] | last | "| '"$KIND"' | $\(.total_cost_usd // 0 | . * 100 | round / 100) | \((.duration_ms // 0) / 1000 | round)초 |"' "$TRANSCRIPT" \
-          | (printf '| Claude 작업 | 비용 | 시간 |\n|---|---|---|\n'; cat) >> "$GITHUB_STEP_SUMMARY"
+        bash "$TOOL/issue-resolution/record_cost.sh" "${{ inputs.skill }}" "$TRANSCRIPT"
 
     - name: 변경 내용 올리기
       if: ${{ !cancelled() && steps.collect.outcome == 'success' }}

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""이슈 설명 문서에 해결 방안, 통과 기준, 테스트 코드, 수정 전 실행 결과와 검토 버튼을 넣는다.
+"""해결 방안 문서를 만든다. 이슈 설명 문서와는 따로 올린다.
 
-사용법: render_user_review_page.py <상태 폴더> <결과 HTML>
-  상태 폴더의 state.json, doc.html, solution-plan.json, test-list.json, tests.patch, before-fix-result.json 을 읽는다.
+해결 방안이 나오면 바로 만들고, 테스트가 준비되면 테스트 코드, 수정 전 실행 결과, 검토 버튼을 더해 다시 만든다.
+사용법: render_solution_page.py <상태 폴더> <결과 HTML>
+  상태 폴더의 state.json, issue.json, solution-plan.json, test-list.json, tests.patch, before-fix-result.json 을 읽는다.
   Claude 를 거치지 않고 실제 파일을 그대로 보여 주므로, 사용자가 본 테스트와 승인되는 테스트가 같다.
 """
 import json
@@ -12,15 +13,6 @@ from html import escape
 from pathlib import Path
 
 CONFIG = Path(__file__).resolve().parent.parent / "doc-feedback"
-STYLE = """<style>
-  .review-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  .review-table th, .review-table td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
-  .review-table th { color: var(--muted); font-size: 13px; white-space: nowrap; }
-  .scroll { overflow-x: auto; }
-  details.code { margin: 12px 0; } details.code summary { cursor: pointer; font-weight: 600; overflow-wrap: anywhere; }
-  .diff-add { background: rgba(46,160,67,.16); display: inline-block; min-width: 100%; }
-  .diff-del { background: rgba(209,36,47,.14); display: inline-block; min-width: 100%; }
-</style>"""
 
 
 def load(folder: Path, name: str, default=None):
@@ -39,6 +31,10 @@ def table(heads, rows) -> str:
 
 def code(text) -> str:
     return f"<code>{escape(text)}</code>"
+
+
+def nowrap(text) -> str:
+    return f'<span class="nowrap">{escape(text)}</span>'
 
 
 def plan_section(plan) -> str:
@@ -64,7 +60,7 @@ def test_section(listing, result, patch) -> str:
         for name in t["names"]:
             now = words.get(state.get((t["path"], name)), "-")
             expected = "실패해야 함 (이슈 재현)" if t["before_fix"] == "fail" else "통과해야 함 (원래 동작)"
-            rows.append((escape(", ".join(t["criteria"])), f"{escape(t['description'])}<br>{code(name)}", expected, f"<strong>{now}</strong>"))
+            rows.append((" ".join(map(nowrap, t["criteria"])), f"{escape(t['description'])}<br>{code(name)}", expected, f"<strong>{now}</strong>"))
     out = "<h2>테스트 코드</h2>"
     if rows:
         out += f'<div class="card"><h3>테스트가 확인하는 것</h3>{table(("기준", "확인하는 동작", "수정 전 예상", "수정 전 결과"), rows)}</div>'
@@ -81,25 +77,31 @@ def test_section(listing, result, patch) -> str:
     return out
 
 
-def main(folder, target):
-    folder = Path(folder)
-    state, plan = load(folder, "state.json"), load(folder, "solution-plan.json")
-    config = json.loads((CONFIG / "config.json").read_text(encoding="utf-8"))
+def review_section(folder, state, config) -> str:
+    if state["status"] == "solution_ready":
+        return "<h2>테스트 코드</h2><div class=\"card\">테스트를 쓰고 수정 전 코드에서 실패하는지 확인하고 있습니다. 끝나면 이 자리에 테스트 코드와 검토 버튼이 생깁니다. 이 화면은 저절로 바뀌지 않으므로 새로고침해 주세요.</div>"
     patch = (folder / "tests.patch").read_text(encoding="utf-8", errors="replace") if (folder / "tests.patch").is_file() else ""
-    criteria = table(("기준", "내용"), [(escape(c["id"]), escape(c["text"])) for c in plan["criteria"]])
-    panel = (CONFIG / "user-review-panel.html").read_text(encoding="utf-8")
     settings = {"sink_url": config["sink_url"], "issue": f"{config['issue_key_prefix']}{state['issue']}", "revision": state["revision"],
                 "blocked": state.get("blocked") or "", "actions_url": config["actions_url"]}
+    panel = (CONFIG / "user-review-panel.html").read_text(encoding="utf-8")
     panel = panel.replace("__REVIEW_CONFIG__", json.dumps(settings, ensure_ascii=False).replace("<", "\\u003c"))
-    body = "\n".join([STYLE, plan_section(plan), f'<h2>통과 기준</h2><div class="card">{criteria}</div>',
-                      test_section(load(folder, "test-list.json"), load(folder, "before-fix-result.json"), patch), "<h2>사용자 검토</h2>", panel])
-    html = (folder / "doc.html").read_text(encoding="utf-8")
-    at = html.rfind("<footer")
-    if at == -1:
-        at = html.rfind("</main>")
-    if at == -1:
-        sys.exit("::error::설명 문서에서 검토 내용을 넣을 자리를 찾지 못함")
-    Path(target).write_text(html[:at] + body + "\n" + html[at:], encoding="utf-8")
+    return "\n".join([test_section(load(folder, "test-list.json"), load(folder, "before-fix-result.json"), patch), "<h2>사용자 검토</h2>", panel])
+
+
+def main(folder, target):
+    folder = Path(folder)
+    state, plan, issue = load(folder, "state.json"), load(folder, "solution-plan.json"), load(folder, "issue.json")
+    config = json.loads((CONFIG / "config.json").read_text(encoding="utf-8"))
+    criteria = table(("기준", "내용"), [(nowrap(c["id"]), escape(c["text"])) for c in plan["criteria"]])
+    sha, repo = state["code_sha"], state["code_repo"]
+    meta = "".join(f"<span>{part}</span>" for part in (
+        f'<a href="{escape(issue["url"])}">이슈 #{state["issue"]}</a>', f'<a href="{escape(state["doc_url"])}">이슈 설명 문서</a>',
+        f'분석한 코드 <a href="https://github.com/{escape(repo)}/tree/{sha}"><code>{sha[:9]}</code></a>'))
+    values = {"TITLE": escape(f"해결 방안: {issue['title']}"), "META": meta,
+              "BODY": "\n".join([plan_section(plan), f'<h2>통과 기준</h2><div class="card">{criteria}</div>', review_section(folder, state, config)])}
+    # 한 번에 바꿔, 내용에 든 __BODY__ 같은 글자가 다시 바뀌지 않게 한다
+    page = (CONFIG / "solution-page.html").read_text(encoding="utf-8")
+    Path(target).write_text(re.sub(r"__(TITLE|META|BODY)__", lambda m: values[m[1]], page), encoding="utf-8")
 
 
 if __name__ == "__main__":

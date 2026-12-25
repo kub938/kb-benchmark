@@ -14,4 +14,3 @@ cp -R ".tool/.claude/skills/$SKILL" .claude/skills/
 printf '/.tool/\n/.issue/\n/.claude/\n' >> .git/info/exclude
 bash "$TOOL/issue-resolution/issue_state.sh" load "$ISSUE" .issue
 if [ ! -s .issue/analysis.md ]; then echo "::error::이슈 #$ISSUE 의 분석 결과가 없음. 분석부터 실행해야 함"; exit 1; fi
-rm -f .issue/doc.html
