@@ -1,0 +1,71 @@
+{
+  "cause": "팀 필터가 차트 종류와 관계없이 `data.team` 에 걸린다 (openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchDataInsightAggregatorManager.java:390, openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchDataInsightAggregatorManager.java:383). `MostViewedEntities` 가 읽는 조회 리포트 문서에는 `team` 이 없고 소유자 이름을 담는 `data.owner` 만 있어 (openmetadata-spec/src/main/resources/elasticsearch/web_analytic_entity_view_report_data_index.json:24) 결과가 모두 걸러진다. 소유자 필드를 써야 하는 차트 목록 `USES_OWNER_FIELD_FOR_TEAM_FILTER` 는 정의만 되어 있고 쓰이지 않는다 (openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/DataInsightChartRepository.java:59).",
+  "summary": "\"Most Viewed Data Assets\" 차트의 팀 필터를 조회 기록에 없는 팀 항목 대신 소유자 이름에 적용하도록 Elasticsearch 와 OpenSearch 를 함께 고칩니다.",
+  "solution": "팀 필터를 만들 때 차트가 `USES_OWNER_FIELD_FOR_TEAM_FILTER` 에 있으면 `data.owner` 를, 아니면 지금처럼 `data.team` 을 쓴다. Elasticsearch 와 OpenSearch 매니저에 같은 분기를 넣는다. 조회 문서에는 소유자 이름이 이미 저장되어 있고 화면도 팀 이름을 보내므로, 스키마, 인덱스 매핑, 화면, 재색인은 바꾸지 않는다.",
+  "steps": [
+    "`ElasticSearchDataInsightAggregatorManager.buildSearchRequest` 에서 차트가 `USES_OWNER_FIELD_FOR_TEAM_FILTER` 에 있는지에 따라 팀 필터 필드를 `DATA_OWNER` 또는 `DATA_TEAM` 으로 고른다.",
+    "`OpenSearchDataInsightAggregatorManager.buildSearchRequestNew` 에 같은 분기를 넣는다.",
+    "`MostViewedEntities` 는 소유자 필드로, `MostActiveUsers` 는 팀 필드로 필터하는지 두 검색 엔진의 단위 테스트로 확인한다."
+  ],
+  "files": [
+    {
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchDataInsightAggregatorManager.java",
+      "change": "팀 필터의 대상 필드를 차트에 따라 `data.owner` 또는 `data.team` 으로 고른다.",
+      "reason": "`MostViewedEntities` 문서에는 `data.team` 이 없어 현재 필터는 아무 문서에도 맞지 않는다.",
+      "new": false
+    },
+    {
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchDataInsightAggregatorManager.java",
+      "change": "Elasticsearch 쪽과 같은 필드 선택 분기를 넣는다.",
+      "reason": "같은 필터 코드가 따로 구현되어 있어 OpenSearch 에서도 같은 증상이 난다.",
+      "new": false
+    }
+  ],
+  "impact": [
+    "`USES_OWNER_FIELD_FOR_TEAM_FILTER` 에는 `PageViewsByEntities` 도 있지만 이 차트는 `SUPPORTS_TEAM_FILTER` 에 없으므로 지금처럼 팀 필터가 무시된다. 상수와 지원 목록은 바꾸지 않는다.",
+    "`MostActiveUsers`, `DailyActiveUsers` 등 팀 필터를 지원하는 다른 차트는 계속 `data.team` 을 쓴다.",
+    "Data Insights 화면은 팀의 `name` 을 `team` 값으로 보내고 조회 문서의 `owner` 에도 소유자의 `name` 이 저장되므로 화면 변경은 필요 없다.",
+    "소유자는 Data Insights 앱이 조회 기록을 집계한 시점의 값이다. 그 뒤에 소유 팀이 바뀐 자산은 이미 쌓인 기록에서는 이전 팀으로 걸린다.",
+    "조회 문서에는 첫 번째 소유자만 저장된다. 기본 소유 규칙(`Multiple Users or Single Team Ownership`)에서는 팀 소유자가 하나뿐이지만, 이 규칙을 끄고 여러 팀을 소유자로 둔 자산은 첫 번째 팀으로만 걸린다."
+  ],
+  "criteria": [
+    {
+      "id": "AC-1",
+      "text": "Elasticsearch 를 쓸 때 `MostViewedEntities` 차트를 `team=sales` 로 조회하면, 검색 엔진에 보내는 요청은 조회 기록의 소유자 이름(`data.owner`)이 `sales` 인 문서를 걸러야 하고 `data.team` 조건은 없어야 한다."
+    },
+    {
+      "id": "AC-2",
+      "text": "OpenSearch 를 쓸 때 `MostViewedEntities` 차트를 `team=sales` 로 조회하면, 검색 엔진에 보내는 요청은 `data.owner` 가 `sales` 인 문서를 걸러야 하고 `data.team` 조건은 없어야 한다."
+    },
+    {
+      "id": "AC-3",
+      "text": "두 검색 엔진 모두에서 `MostViewedEntities` 차트를 `team=sales,marketing` 으로 조회하면, 소유자가 `sales` 또는 `marketing` 중 하나인 문서가 모두 대상이 되어야 한다."
+    },
+    {
+      "id": "AC-4",
+      "text": "두 검색 엔진 모두에서 `MostActiveUsers` 차트를 `team=sales` 로 조회하면, 지금처럼 `data.team` 이 `sales` 인 문서를 걸러야 하고 `data.owner` 조건은 없어야 한다."
+    },
+    {
+      "id": "AC-5",
+      "text": "두 검색 엔진 모두에서 `MostViewedEntities` 차트를 팀 없이 조회하면, 검색 요청에 `data.owner` 나 `data.team` 필터 조건이 없어야 한다."
+    }
+  ],
+  "alternatives": [
+    {
+      "option": "조회 리포트 문서에 `team` 필드를 추가하고 집계할 때 채운다.",
+      "reason": "스키마, 매핑, 프로세서를 모두 바꿔야 하고, 이미 쌓인 기록은 다시 집계하기 전까지 계속 비어 있다."
+    },
+    {
+      "option": "팀 이름을 팀 ID 로 바꿔 `data.ownerId` 로 필터한다.",
+      "reason": "`ownerId` 는 `text` 로 매핑되어 있어 정확히 일치시키기 어렵고, 조회할 때마다 팀을 찾아야 한다."
+    },
+    {
+      "option": "`MostViewedEntities` 를 `SUPPORTS_TEAM_FILTER` 에서 뺀다.",
+      "reason": "빈 차트는 사라지지만 팀을 골라도 전체 결과가 나와 기대 동작을 만족하지 않는다."
+    }
+  ],
+  "policy_questions": [
+    "자산에 직접 지정한 소유자가 아니라 상위(데이터베이스, 스키마 등)에서 물려받은 소유 팀도 결과에 넣을까요? 조회 기록 집계 코드는 상속 여부를 구분하지 않으므로, 상속 소유자가 저장되었다면 함께 나옵니다. 집계 코드는 바꾸지 않고 저장된 소유자를 그대로 쓴다고 가정했습니다.",
+    "조회 기록에는 소유자가 팀인지 사용자인지 저장되지 않습니다. 팀과 이름이 같은 사용자가 소유한 자산도 결과에 섞일 수 있는데, 드문 경우로 보고 허용한다고 가정했습니다."
+  ]
+}
