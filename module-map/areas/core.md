@@ -47,7 +47,7 @@ JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Tabl
 DB 종류(MySQL, PostgreSQL)에 맞는 SQL 을 고르는 JDBI 어노테이션. ConnectionAwareAnnotationSqlLocator 와 ConnectionType 이 연결 종류별 쿼리를 찾는다.
 - 파일 8개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 6개 바뀜(ConnectionAwareSqlBatch.java, ConnectionAwareSqlBatchContainer.java, ConnectionAwareSqlQuery.java, ConnectionAwareSqlQueryContainer.java, ConnectionAwareSqlUpdate.java, ConnectionAwareSqlUpdateContainer.java); 이름은 그대로
-- 이어진 모듈: service:jdbi3, service:migration/utils/v210, service:migration/utils/v212, service:migration/utils/v220
+- 이어진 모듈: service:jdbi3, service:migration/utils/v210, service:migration/utils/v220, service:migration/utils/v212
 
 ## service:lock
 엔티티 삭제 시 하위 엔티티가 고아로 남지 않도록 계층 잠금을 관리하는 HierarchicalLockManager. acquireDeletionLock 으로 잠그고 checkModificationAllowed 로 수정 가능 여부를 확인한다.

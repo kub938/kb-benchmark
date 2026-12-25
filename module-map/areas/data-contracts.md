@@ -29,7 +29,7 @@ JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Tabl
 ## service:resources/data
 데이터 계약 REST API. DataContractResource 가 계약 CRUD, 버전, YAML 생성을 제공하고 ODCSTestCaseWriteGuard 가 가져오기 시 테스트 케이스 쓰기 권한을 검사한다.
 - 파일 3개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(DataContractMapper.java, DataContractResource.java, ODCSTestCaseWriteGuard.java); 새 이름: authorizeContractTargetView, isResolvableReference, ODCSImportDocument, withSkippedQualityRules, canViewGovernedAsset, loadExportEntity; 없어진 이름: tableContext, updateRequests
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(DataContractMapper.java, DataContractResource.java, ODCSTestCaseWriteGuard.java); 새 이름: authorizeContractTargetView, isResolvableReference, ODCSImportDocument, assertValidName, withSkippedQualityRules, canViewGovernedAsset, loadExportEntity; 없어진 이름: tableContext, updateRequests
 - 이어진 모듈: service:datacontract/odcs, service:jdbi3, schema:type, service:security
 
 ## service:util

@@ -36,7 +36,7 @@ OpenLineage 이벤트 수집. OpenLineageMapper 가 이벤트를 계보 간선�
 
 ## service:search/lineage
 검색 기반 리니지 그래프 생성. Small, Medium, Large, Streaming 전략과 LineageGraphCache, LineageDomainFilter, SearchLineagePermissionFilter 로 크기와 권한에 맞게 만든다.
-- 파일 25개
+- 파일 29개
 - ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: schema:api/lineage, service:search, service:search/elasticsearch, service:search/opensearch
 

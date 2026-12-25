@@ -138,7 +138,6 @@ RDF 지식 그래프 재색인 앱. RdfIndexApp 이 엔터티를 읽어 RdfReind
 ## service:apps/bundles/rdf/sink
 RDF 재색인용 단일 쓰기 싱크. RdfBulkSink 가 번역된 배치를 큐에 모아 하나의 쓰기 스레드로 RDF 저장소에 반영한다.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(RdfBulkSink.java); 이름은 그대로
 - 이어진 모듈: service:apps/bundles/rdf, service:rdf, service:rdf/storage, openmetadata-spec/src/main/java/org/openmetadata/schema
 
 ## service:apps/bundles/searchIndex
