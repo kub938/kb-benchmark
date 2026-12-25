@@ -417,8 +417,12 @@ public class PermissionDebugService {
 
     int stepNumber = startStepNumber;
 
-    // Get all policies for the user
-    Iterator<SubjectContext.PolicyContext> policyIterator = subjectContext.getPolicies(null);
+    // Get the user's policies plus, for a specific asset, the deny rules of the teams that own it,
+    // so the debugger evaluates the same policies as the real access check
+    List<EntityReference> resourceOwners =
+        resourceContext.isTypeLevel() ? null : resourceContext.getOwners();
+    Iterator<SubjectContext.PolicyContext> policyIterator =
+        subjectContext.getPolicies(resourceOwners);
 
     boolean hasDenyMatch = false;
     boolean hasAllowMatch = false;
