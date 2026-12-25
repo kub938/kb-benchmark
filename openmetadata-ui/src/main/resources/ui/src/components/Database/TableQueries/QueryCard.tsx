@@ -118,6 +118,12 @@ const QueryCard: FC<QueryCardProp> = ({
     }
 
     setSqlQuery((pre) => ({ ...pre, isLoading: false }));
+    setSelectedTables(undefined);
+    setIsEditMode(false);
+  };
+
+  const handleCancelEdit = () => {
+    setSelectedTables(undefined);
     setIsEditMode(false);
   };
 
@@ -196,7 +202,7 @@ const QueryCard: FC<QueryCardProp> = ({
           data-testid="cancel-query-btn"
           key="cancel"
           size="xs"
-          onClick={() => setIsEditMode(false)}>
+          onClick={handleCancelEdit}>
           {t('label.cancel')}
         </Button>
 
