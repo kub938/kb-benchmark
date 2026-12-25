@@ -149,7 +149,9 @@ const QueryPage = () => {
 
     try {
       const res = await patchQueries(query.id || '', jsonPatch);
-      setQuery((pre) => (pre ? { ...pre, [key]: res[key] } : res));
+      setQuery((pre) =>
+        pre ? { ...pre, [key]: res[key], queryUsedIn: res.queryUsedIn } : res
+      );
     } catch (error) {
       showErrorToast(error as AxiosError);
     }

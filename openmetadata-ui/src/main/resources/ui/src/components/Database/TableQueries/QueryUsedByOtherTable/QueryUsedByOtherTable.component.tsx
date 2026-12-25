@@ -136,7 +136,7 @@ const QueryUsedByOtherTable = ({
 
   useEffect(() => {
     setSelectedOptions(initialOptions);
-  }, [initialOptions]);
+  }, [initialOptions, isEditMode]);
 
   const selectList = (
     <Box
