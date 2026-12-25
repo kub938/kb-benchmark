@@ -1,0 +1,265 @@
+name: Implement
+
+# 승인된 해결 방안을 구현하고, 테스트를 통과하면 PR 을 만든다. user-review.yml 과 pr-change-request.yml 이 부른다.
+#   구현 1 → 테스트 1 → (실패하면 로그를 주고) 구현 2 → 테스트 2 → 구현 3 → 테스트 3 → PR
+# 통과하면 남은 시도는 건너뛴다. 세 번 모두 실패하면 push 하지 않고 이유를 알린다.
+# 코드를 쓰는 곳(여기)과 테스트를 돌리는 곳(implementation-test.yml)을 나눠, Claude 가 쓴 코드가 시크릿이 있는 곳에서 실행되지 않게 한다.
+
+on:
+  workflow_call:
+    inputs:
+      issue_number:
+        type: string
+        required: true
+      request:
+        description: "사용자의 추가 요청이나 /fix 요청"
+        type: string
+        default: ""
+      skill:
+        description: "issue-implementer 또는 issue-change-request-fixer"
+        type: string
+        default: issue-implementer
+      pr_number:
+        description: "고칠 PR. 비우면 PR 을 만든다"
+        type: string
+        default: ""
+    outputs:
+      pr_number:
+        value: ${{ jobs.create-pull-request.outputs.number }}
+
+env:
+  ISSUE_NUMBER: ${{ inputs.issue_number }}
+
+jobs:
+  write-1:
+    name: 구현 (1차)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    outputs:
+      blocked: ${{ steps.write.outputs.blocked }}
+    steps: &write-steps
+      - uses: actions/checkout@v6
+        with:
+          ref: issue/${{ inputs.issue_number }}/fix
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          path: .tool
+          persist-credentials: false
+          sparse-checkout: |
+            .claude/skills
+            .github
+      - id: write
+        uses: ./.tool/.github/actions/write-code-change
+        with:
+          issue_number: ${{ inputs.issue_number }}
+          skill: ${{ inputs.skill }}
+          kind: implementation
+          request: ${{ inputs.request }}
+          previous_change: ${{ github.job == 'write-2' && 'change-1' || github.job == 'write-3' && 'change-2' || '' }}
+          previous_result: ${{ github.job == 'write-2' && 'test-result-1' || github.job == 'write-3' && 'test-result-2' || '' }}
+          output: ${{ github.job == 'write-3' && 'change-3' || github.job == 'write-2' && 'change-2' || 'change-1' }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+
+  test-1:
+    name: 테스트 (1차)
+    needs: write-1
+    if: needs.write-1.outputs.blocked != 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/implementation-test.yml
+    with:
+      issue_number: ${{ inputs.issue_number }}
+      mode: after-fix
+      ref: issue/${{ inputs.issue_number }}/fix
+      base: issue/${{ inputs.issue_number }}/before-fix
+      change: change-1
+      output: test-result-1
+
+  write-2:
+    name: 구현 (2차)
+    needs: test-1
+    if: needs.test-1.outputs.outcome == 'failed' || needs.test-1.outputs.outcome == 'compile_error'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    outputs:
+      blocked: ${{ steps.write.outputs.blocked }}
+    steps: *write-steps
+
+  test-2:
+    name: 테스트 (2차)
+    needs: write-2
+    if: needs.write-2.outputs.blocked != 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/implementation-test.yml
+    with:
+      issue_number: ${{ inputs.issue_number }}
+      mode: after-fix
+      ref: issue/${{ inputs.issue_number }}/fix
+      base: issue/${{ inputs.issue_number }}/before-fix
+      change: change-2
+      output: test-result-2
+
+  write-3:
+    name: 구현 (3차)
+    needs: test-2
+    if: needs.test-2.outputs.outcome == 'failed' || needs.test-2.outputs.outcome == 'compile_error'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    outputs:
+      blocked: ${{ steps.write.outputs.blocked }}
+    steps: *write-steps
+
+  test-3:
+    name: 테스트 (3차)
+    needs: write-3
+    if: needs.write-3.outputs.blocked != 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/implementation-test.yml
+    with:
+      issue_number: ${{ inputs.issue_number }}
+      mode: after-fix
+      ref: issue/${{ inputs.issue_number }}/fix
+      base: issue/${{ inputs.issue_number }}/before-fix
+      change: change-3
+      output: test-result-3
+
+  create-pull-request:
+    name: PR 만들기
+    needs: [test-1, test-2, test-3]
+    if: >-
+      !cancelled() && (needs.test-1.outputs.outcome == 'passed' || needs.test-2.outputs.outcome == 'passed' || needs.test-3.outputs.outcome == 'passed')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    outputs:
+      number: ${{ steps.pr.outputs.number }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      ATTEMPT: ${{ needs.test-3.outputs.outcome == 'passed' && '3' || needs.test-2.outputs.outcome == 'passed' && '2' || '1' }}
+      PR_NUMBER: ${{ inputs.pr_number }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: issue/${{ inputs.issue_number }}/fix
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          path: .tool
+          persist-credentials: false
+          sparse-checkout: .github
+      - uses: actions/download-artifact@v8
+        with:
+          name: change-${{ env.ATTEMPT }}
+          path: ${{ runner.temp }}/change
+      - uses: actions/download-artifact@v8
+        with:
+          name: test-result-${{ env.ATTEMPT }}
+          path: ${{ runner.temp }}/result
+      - name: 통과한 코드 올리기
+        id: pr
+        run: |
+          mkdir -p "$RUNNER_TEMP/tool" "$RUNNER_TEMP/new"
+          mv .tool/.github/issue-resolution .tool/.github/doc-feedback "$RUNNER_TEMP/tool/"
+          rm -rf .tool
+          S="$RUNNER_TEMP/tool/issue-resolution"; C="$RUNNER_TEMP/change"; R="$RUNNER_TEMP/result/result.json"; STATE="$RUNNER_TEMP/state"
+          bash "$S/issue_state.sh" load "$ISSUE_NUMBER" "$STATE"
+          if [ -s "$C/change.patch" ]; then git apply --index "$C/change.patch"; fi
+          python3 "$S/verify_tests_unchanged.py" check . "$STATE/test-hashes.json"
+          python3 "$S/write_pull_request_text.py" body "$STATE" "$C/change-summary.json" "$R" "$C/reverted.json" "$RUNNER_TEMP/title.txt" "$RUNNER_TEMP/body.md"
+          if git diff --cached --quiet; then
+            if [ -n "$PR_NUMBER" ]; then
+              gh pr comment "$PR_NUMBER" --body "요청을 확인했지만 바꿀 코드가 없었습니다. $(jq -r '.summary // ""' "$C/change-summary.json" 2>/dev/null | tr -d '@')"
+              exit 0
+            fi
+          else
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -F "$RUNNER_TEMP/title.txt"
+            gh auth setup-git
+            # 테스트하는 동안 브랜치가 바뀌었으면 push 가 거절된다. 테스트하지 않은 조합을 올리지 않는다
+            git push -q "https://github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/issue/${ISSUE_NUMBER}/fix"
+          fi
+          NUMBER="${PR_NUMBER:-$(gh pr list --head "issue/${ISSUE_NUMBER}/fix" --state open --json number --jq '.[0].number // empty')}"
+          if [ -n "$PR_NUMBER" ]; then
+            python3 "$S/write_pull_request_text.py" change "$STATE" "$C/change-summary.json" "$R" "$C/reverted.json" "$RUNNER_TEMP/comment.md"
+            gh pr comment "$NUMBER" --body-file "$RUNNER_TEMP/comment.md"
+          elif [ -n "$NUMBER" ]; then
+            gh pr edit "$NUMBER" --title "$(cat "$RUNNER_TEMP/title.txt")" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --base "issue/${ISSUE_NUMBER}/before-fix" --head "issue/${ISSUE_NUMBER}/fix" --title "$(cat "$RUNNER_TEMP/title.txt")" --body-file "$RUNNER_TEMP/body.md"
+            NUMBER="$(gh pr list --head "issue/${ISSUE_NUMBER}/fix" --state open --json number --jq '.[0].number')"
+          fi
+          jq --argjson pr "$NUMBER" '.status = "pr_opened" | .pr_number = $pr' "$STATE/state.json" > "$RUNNER_TEMP/new/state.json"
+          cp "$C/change-summary.json" "$RUNNER_TEMP/new/" 2>/dev/null || true
+          bash "$S/issue_state.sh" save "$ISSUE_NUMBER" "$RUNNER_TEMP/new" "state: 이슈 #${ISSUE_NUMBER} PR #${NUMBER}"
+          if [ -z "$PR_NUMBER" ]; then
+            gh issue comment "$ISSUE_NUMBER" --body "✅ 구현한 코드가 테스트를 통과했습니다 (${ATTEMPT}번째 시도). PR #${NUMBER} 을 확인해 주세요. 코드 리뷰도 곧 PR에 달립니다."
+          fi
+          echo "number=$NUMBER" >> "$GITHUB_OUTPUT"
+
+  report-failure:
+    name: 실패 알림
+    needs: [write-1, test-1, write-2, test-2, write-3, test-3, create-pull-request]
+    if: ${{ !cancelled() && needs.create-pull-request.result != 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          pattern: "{change,test-result}-*"
+          path: ${{ runner.temp }}/attempts
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TARGET: ${{ inputs.pr_number || inputs.issue_number }}
+          CREATE: ${{ needs.create-pull-request.result }}
+          BLOCKED: ${{ needs.write-1.outputs.blocked == 'true' || needs.write-2.outputs.blocked == 'true' || needs.write-3.outputs.blocked == 'true' }}
+          BROKEN: ${{ contains(needs.*.result, 'failure') }}
+          OUTCOME: ${{ needs.test-3.outputs.outcome || needs.test-2.outputs.outcome || needs.test-1.outputs.outcome }}
+        run: |
+          A="$RUNNER_TEMP/attempts"; RUN="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          mkdir -p "$A"
+          last() { find "$A" -name "$1" | sort | tail -1; }
+          {
+            if [ "$CREATE" = failure ]; then
+              printf '## ⚠️ 테스트는 통과했지만 PR에 올리지 못했습니다\n\n저장소 Settings → Actions → General에서 **Allow GitHub Actions to create and approve pull requests**가 켜져 있는지 확인한 뒤 실행 기록에서 **Re-run failed jobs**를 눌러 주세요.\n'
+            elif [ "$BLOCKED" = true ]; then
+              printf '## ⚠️ 구현을 멈췄습니다\n\n승인된 테스트대로는 올바르게 고칠 수 없다고 판단했습니다. 내용을 확인하고, 맞으면 문서에서 **테스트 코드 다시 작성**을 요청해 주세요.\n\n'
+              head -c 20000 "$(last test-problem-report.md)" | sed 's/@/@​/g'
+            elif [ "$BROKEN" = true ]; then
+              printf '## ⚠️ 구현하다가 멈췄습니다\n\n실행 중 오류가 났습니다. 실행 기록을 확인한 뒤 **Re-run failed jobs**로 이어서 실행할 수 있습니다.\n'
+            else
+              case "$OUTCOME" in
+                environment_error) printf '## ⚠️ 테스트를 실행하지 못했습니다\n\n코드가 아니라 빌드 환경의 문제라서 다시 시도하지 않았습니다.\n' ;;
+                tests_changed) printf '## ⚠️ 구현을 멈췄습니다\n\n테스트가 승인된 것과 다릅니다. 문서를 새로고침해 다시 승인해 주세요.\n' ;;
+                *) printf '## ❌ 세 번 시도했지만 테스트를 통과하지 못했습니다\n\n코드는 올리지 않았습니다. 마지막 결과를 보고 문서에서 요청 내용을 적어 다시 구현하거나, 분석이나 테스트를 다시 만들어 주세요.\n' ;;
+              esac
+              LOG="$(last failure-log.md)"
+              if [ -n "$LOG" ]; then
+                printf '\n<details><summary>마지막 테스트 결과</summary>\n\n'
+                head -c 20000 "$LOG" > "$RUNNER_TEMP/log.md"
+                cat "$RUNNER_TEMP/log.md"
+                # 중간에서 잘려 코드 블록이 열린 채면 닫는다
+                if [ $(( $(grep -c '^```' "$RUNNER_TEMP/log.md") % 2 )) = 1 ]; then printf '\n```\n'; fi
+                printf '\n</details>\n'
+              fi
+            fi
+            printf '\n[실행 기록](%s)\n' "$RUN"
+          } > "$RUNNER_TEMP/comment.md"
+          gh issue comment "$TARGET" --body-file "$RUNNER_TEMP/comment.md"

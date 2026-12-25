@@ -1,0 +1,111 @@
+name: Write Code Change
+description: >-
+  Claude 가 스킬 하나를 따라 코드를 고치고, 변경 내용을 아티팩트(change.patch)로 남긴다.
+  테스트 작성, 구현, PR 수정 요청이 함께 쓴다. 고칠 코드를 작업 폴더에, 이 저장소를 .tool 에 받은 뒤 부른다.
+  테스트를 실행하거나 push 하지 않는다.
+
+inputs:
+  issue_number: { description: 이슈 번호, required: true }
+  skill: { description: 따를 스킬 이름, required: true }
+  kind: { description: "바꿀 수 있는 파일. tests 또는 implementation", required: true }
+  request: { description: 사용자의 요청, default: "" }
+  previous_change: { description: 이어서 고칠 앞선 시도의 아티팩트, default: "" }
+  previous_result: { description: 앞선 시도의 테스트 결과 아티팩트, default: "" }
+  output: { description: 변경 내용을 올릴 아티팩트 이름, required: true }
+  model: { description: Claude 모델, default: claude-sonnet-5-6 }
+  claude_code_oauth_token: { description: Claude 토큰, required: true }
+  github_token: { description: GitHub 토큰, required: true }
+
+outputs:
+  blocked:
+    description: "true 면 Claude 가 테스트 문제나 지원하지 않는 이슈라고 알려 멈춰야 한다"
+    value: ${{ steps.collect.outputs.blocked }}
+
+runs:
+  using: composite
+  steps:
+    - name: 앞선 시도의 변경 내용 받기
+      if: inputs.previous_change != ''
+      uses: actions/download-artifact@v8
+      with:
+        name: ${{ inputs.previous_change }}
+        path: ${{ runner.temp }}/previous-change
+
+    - name: 앞선 시도의 테스트 결과 받기
+      if: inputs.previous_result != ''
+      uses: actions/download-artifact@v8
+      with:
+        name: ${{ inputs.previous_result }}
+        path: ${{ runner.temp }}/previous-result
+
+    - name: 작업 준비
+      shell: bash
+      env:
+        TOOL: ${{ runner.temp }}/issue-tool
+        ISSUE_NUMBER: ${{ inputs.issue_number }}
+        SKILL: ${{ inputs.skill }}
+        REQUEST: ${{ inputs.request }}
+      run: |
+        bash .tool/.github/issue-resolution/prepare_claude_workspace.sh "$ISSUE_NUMBER" "$SKILL"
+        rm -f .issue/request.md .issue/failure-log.md .issue/test-problem-report.md .issue/change-summary.json
+        if [ -n "$REQUEST" ]; then printf '%s\n' "$REQUEST" > .issue/request.md; fi
+        P="$RUNNER_TEMP/previous-change"
+        if [ -d "$P" ]; then
+          if [ -s "$P/change.patch" ]; then git apply --index "$P/change.patch"; fi
+          for f in test-list.json change-summary.json; do if [ -s "$P/$f" ]; then cp "$P/$f" .issue/; fi; done
+        fi
+        if [ -s "$RUNNER_TEMP/previous-result/failure-log.md" ]; then cp "$RUNNER_TEMP/previous-result/failure-log.md" .issue/; fi
+
+    - name: Claude 실행
+      id: claude
+      uses: anthropics/claude-code-action@d5bb3f4e60fb9de377ffdd760488cd5aaa44232a
+      with:
+        claude_code_oauth_token: ${{ inputs.claude_code_oauth_token }}
+        github_token: ${{ inputs.github_token }}
+        prompt: |
+          .claude/skills/${{ inputs.skill }}/SKILL.md 를 읽고 그대로 따라 이슈 #${{ inputs.issue_number }} 의 작업을 하세요.
+        claude_args: |
+          --model ${{ inputs.model }}
+          --permission-mode default
+          --allowedTools "Read,Write,Edit,Glob,Grep"
+          --disallowedTools "WebFetch,WebSearch,Bash,Monitor"
+
+    - name: 변경 내용 모으기
+      id: collect
+      if: ${{ !cancelled() && steps.claude.outputs.execution_file != '' }}
+      shell: bash
+      env:
+        TOOL: ${{ runner.temp }}/issue-tool
+        KIND: ${{ inputs.kind }}
+        TRANSCRIPT: ${{ steps.claude.outputs.execution_file }}
+      run: |
+        C="$RUNNER_TEMP/change"; mkdir -p "$C"
+        cp "$TRANSCRIPT" "$C/transcript.json"
+        git add -A
+        python3 "$TOOL/issue-resolution/verify_tests_unchanged.py" restore . "$KIND" "$C/reverted.json"
+        BLOCKED=false
+        if [ "$KIND" = tests ]; then
+          if CHECK="$(python3 "$TOOL/issue-resolution/validate_test_list.py" . .issue/test-list.json .issue/solution-plan.json 2> "$RUNNER_TEMP/invalid.txt")"; then
+            BLOCKED="${CHECK#unsupported=}"
+          else
+            # 형식이 틀리면 실행하지 않고 거절해 한 번 더 쓰게 한다
+            cp "$RUNNER_TEMP/invalid.txt" "$C/invalid.txt"; cat "$C/invalid.txt"
+          fi
+          cp .issue/test-list.json "$C/" 2>/dev/null || true
+        else
+          if [ -s .issue/test-problem-report.md ]; then BLOCKED=true; cp .issue/test-problem-report.md "$C/"; fi
+          cp .issue/change-summary.json "$C/" 2>/dev/null || true
+        fi
+        git -c core.quotePath=false diff --cached --binary --no-renames HEAD > "$C/change.patch"
+        git diff --cached --stat HEAD | tail -30
+        echo "blocked=$BLOCKED" >> "$GITHUB_OUTPUT"
+        jq -r '[.[] | select(.type == "result")] | last | "| '"$KIND"' | $\(.total_cost_usd // 0 | . * 100 | round / 100) | \((.duration_ms // 0) / 1000 | round)초 |"' "$TRANSCRIPT" \
+          | (printf '| Claude 작업 | 비용 | 시간 |\n|---|---|---|\n'; cat) >> "$GITHUB_STEP_SUMMARY"
+
+    - name: 변경 내용 올리기
+      if: ${{ !cancelled() && steps.collect.outcome == 'success' }}
+      uses: actions/upload-artifact@v7
+      with:
+        name: ${{ inputs.output }}
+        path: ${{ runner.temp }}/change
+        overwrite: true

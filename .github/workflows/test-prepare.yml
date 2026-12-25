@@ -1,0 +1,223 @@
+name: Test Prepare
+
+# 통과 기준마다 테스트 코드를 쓰고, 수정 전 코드에서 실패하는지 확인한 뒤 검토 화면을 올린다.
+# issue-opened.yml 과 user-review.yml 이 부른다.
+#  1) 분석한 코드를 issue/<번호>/before-fix 브랜치로 올린다
+#  2) Claude가 테스트를 쓰고, 다른 컴퓨터에서 실행한다. 이슈를 재현하지 못하면 이유를 주고 한 번 더 쓰게 한다
+#  3) 테스트를 issue/<번호>/fix 브랜치에 올리고, 설명 문서에 해결 방안, 테스트, 검토 버튼을 넣는다
+
+on:
+  workflow_call:
+    inputs:
+      issue_number:
+        type: string
+        required: true
+      request:
+        description: "사용자가 테스트를 다시 써 달라고 하며 남긴 요청"
+        type: string
+        default: ""
+
+env:
+  ISSUE_NUMBER: ${{ inputs.issue_number }}
+
+jobs:
+  snapshot:
+    name: 수정 전 코드 올리기
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: 스크립트 받기
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: .github
+      - name: 분석한 코드 확인
+        id: state
+        run: |
+          cp -R .github "$RUNNER_TEMP/tool"
+          bash .github/issue-resolution/issue_state.sh load "$ISSUE_NUMBER" "$RUNNER_TEMP/state"
+          jq -r '"repo=\(.code_repo)\nsha=\(.code_sha)"' "$RUNNER_TEMP/state/state.json" >> "$GITHUB_OUTPUT"
+      - name: 분석한 코드 받기
+        uses: actions/checkout@v6
+        with:
+          repository: ${{ steps.state.outputs.repo }}
+          ref: ${{ steps.state.outputs.sha }}
+          persist-credentials: false
+      - name: 브랜치 만들기
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: bash "$RUNNER_TEMP/tool/issue-resolution/create_code_snapshot.sh" "$ISSUE_NUMBER"
+
+  write-1:
+    name: 테스트 작성 (1차)
+    needs: snapshot
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+    outputs:
+      blocked: ${{ steps.write.outputs.blocked }}
+    steps: &write-steps
+      - uses: actions/checkout@v6
+        with:
+          ref: issue/${{ inputs.issue_number }}/before-fix
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          path: .tool
+          persist-credentials: false
+          sparse-checkout: |
+            .claude/skills
+            .github
+      - id: write
+        uses: ./.tool/.github/actions/write-code-change
+        with:
+          issue_number: ${{ inputs.issue_number }}
+          skill: issue-test-writer
+          kind: tests
+          request: ${{ inputs.request }}
+          previous_change: ${{ github.job == 'write-2' && 'tests-1' || '' }}
+          previous_result: ${{ github.job == 'write-2' && 'before-fix-result-1' || '' }}
+          output: ${{ github.job == 'write-2' && 'tests-2' || 'tests-1' }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+
+  check-1:
+    name: 수정 전 실패 확인 (1차)
+    needs: write-1
+    if: needs.write-1.outputs.blocked != 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/implementation-test.yml
+    with:
+      issue_number: ${{ inputs.issue_number }}
+      mode: before-fix
+      ref: issue/${{ inputs.issue_number }}/before-fix
+      change: tests-1
+      output: before-fix-result-1
+
+  write-2:
+    name: 테스트 작성 (2차)
+    needs: check-1
+    if: needs.check-1.outputs.outcome == 'rejected'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+    outputs:
+      blocked: ${{ steps.write.outputs.blocked }}
+    steps: *write-steps
+
+  check-2:
+    name: 수정 전 실패 확인 (2차)
+    needs: write-2
+    if: needs.write-2.outputs.blocked != 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/implementation-test.yml
+    with:
+      issue_number: ${{ inputs.issue_number }}
+      mode: before-fix
+      ref: issue/${{ inputs.issue_number }}/before-fix
+      change: tests-2
+      output: before-fix-result-2
+
+  publish:
+    name: 검토 화면 올리기
+    needs: [write-1, check-1, write-2, check-2]
+    # 테스트를 쓰지 못했어도 해결 방안과 이유를 보여 준다. 실행 자체가 실패하면 부른 쪽이 알린다
+    if: ${{ !cancelled() && !failure() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      ATTEMPT: ${{ needs.write-2.result == 'success' && '2' || '1' }}
+      BLOCKED: ${{ needs.write-2.outputs.blocked == 'true' || needs.write-1.outputs.blocked == 'true' }}
+      OUTCOME: ${{ needs.check-2.outputs.outcome || needs.check-1.outputs.outcome }}
+    steps:
+      - name: 수정 전 코드 받기
+        uses: actions/checkout@v6
+        with:
+          ref: issue/${{ inputs.issue_number }}/before-fix
+          persist-credentials: false
+      - name: 스크립트 받기
+        uses: actions/checkout@v6
+        with:
+          path: .tool
+          persist-credentials: false
+          sparse-checkout: .github
+      - name: 테스트 받기
+        uses: actions/download-artifact@v8
+        with:
+          name: tests-${{ env.ATTEMPT }}
+          path: ${{ runner.temp }}/tests
+      - name: 결과 받기
+        if: env.BLOCKED != 'true'
+        uses: actions/download-artifact@v8
+        with:
+          name: before-fix-result-${{ env.ATTEMPT }}
+          path: ${{ runner.temp }}/result
+      - name: 테스트 올리고 검토 화면 만들기
+        run: |
+          mkdir -p "$RUNNER_TEMP/tool"
+          mv .tool/.github/issue-resolution .tool/.github/doc-feedback "$RUNNER_TEMP/tool/"
+          rm -rf .tool
+          S="$RUNNER_TEMP/tool/issue-resolution"; T="$RUNNER_TEMP/tests"; STATE="$RUNNER_TEMP/state"
+          bash "$S/issue_state.sh" load "$ISSUE_NUMBER" "$STATE"
+          # 이전 회차의 테스트와 승인은 지운다
+          rm -f "${STATE:?}"/{test-list,test-hashes,before-fix-result,change-summary,code-review}.json "${STATE:?}/tests.patch"
+          cp "$T/test-list.json" "$STATE/" 2>/dev/null || true
+          REASON=""
+          if [ "$BLOCKED" = true ]; then
+            REASON="이 이슈는 자동 테스트로 확인할 수 없습니다: $(jq -r '.unsupported // "이유가 적혀 있지 않음"' "$T/test-list.json")"
+          else
+            cp "$RUNNER_TEMP/result/result.json" "$STATE/before-fix-result.json"
+            case "$OUTCOME" in
+              accepted) ;;
+              environment_error) REASON="빌드 환경 문제로 테스트를 실행하지 못했습니다. 실행 기록을 확인한 뒤 테스트 코드 다시 작성을 눌러 주세요." ;;
+              *) REASON="두 번 시도했지만 수정 전 코드에서 이슈를 재현하는 테스트를 만들지 못했습니다: $(jq -r '(.rejected_reasons // []) | .[:5] | join(" / ")' "$RUNNER_TEMP/result/result.json")" ;;
+            esac
+          fi
+          # 형식이 틀린 목록은 화면에 그릴 수 없다
+          if [ -s "$T/invalid.txt" ]; then rm -f "${STATE:?}/test-list.json"; fi
+          if [ -s "$T/change.patch" ]; then
+            cp "$T/change.patch" "$STATE/tests.patch"
+            git apply --index "$T/change.patch"
+          fi
+          if [ -z "$REASON" ]; then
+            python3 "$S/verify_tests_unchanged.py" record . "$STATE/test-list.json" "$STATE/test-hashes.json"
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "test: 이슈 #${ISSUE_NUMBER} 를 재현하는 테스트"
+            gh auth setup-git
+            git push -q --force "https://github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/issue/${ISSUE_NUMBER}/fix"
+          fi
+          jq --arg reason "$REASON" '.revision += 1 | .status = (if $reason == "" then "waiting_review" else "tests_not_ready" end) | .blocked = $reason | .approved = null' "$STATE/state.json" > "$RUNNER_TEMP/state.json"
+          mv "$RUNNER_TEMP/state.json" "$STATE/state.json"
+          python3 "$S/render_user_review_page.py" "$STATE" "$RUNNER_TEMP/review.html"
+          DOC="$(jq -r .doc "$STATE/state.json")"
+          REPLACE=1 bash "$S/issue_state.sh" save "$ISSUE_NUMBER" "$STATE" "docs: 이슈 #${ISSUE_NUMBER} 검토 화면 ($(jq -r .revision "$STATE/state.json")회차)" "$RUNNER_TEMP/review.html" "$DOC"
+
+          {
+            URL="$(jq -r .doc_url "$STATE/state.json")"
+            if [ -z "$REASON" ]; then
+              printf '## 🔎 검토해 주세요\n\n**[해결 방안과 테스트 코드 보기](%s)**\n\n' "$URL"
+              echo "테스트가 수정 전 코드에서 실패하는 것을 확인했습니다. 문서 아래쪽에서 다시 만들기를 요청하거나 구현을 시작할 수 있습니다."
+            else
+              printf '## ⚠️ 테스트 코드를 준비하지 못했습니다\n\n%s\n\n**[해결 방안 보기](%s)** · 문서 아래쪽에서 다시 만들기를 요청할 수 있습니다.\n' "$REASON" "$URL"
+            fi
+            printf '\n### 통과 기준\n'
+            jq -r '.criteria[] | "- **\(.id)** \(.text)"' "$STATE/solution-plan.json"
+            if [ "$(jq '.policy_questions | length' "$STATE/solution-plan.json")" != 0 ]; then
+              printf '\n### 승인하기 전에 정해 주세요\n'
+              jq -r '.policy_questions[] | "- \(.)"' "$STATE/solution-plan.json"
+            fi
+            printf '\n[실행 기록](%s/%s/actions/runs/%s) · _Pages 반영까지 1~2분 걸릴 수 있어요_\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
+          } > "$RUNNER_TEMP/comment.md"
+          gh issue comment "$ISSUE_NUMBER" --body-file "$RUNNER_TEMP/comment.md"

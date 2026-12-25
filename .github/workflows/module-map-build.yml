@@ -1,0 +1,170 @@
+name: Module Map Build
+
+# 모듈 관계도에서 설명이 빠진 모듈의 설명을 만든다. 이슈와 무관하게 코드만 보고 쓴다. Actions 탭에서 직접 실행한다.
+#  1) OpenMetadata main 에서 모듈(폴더)을 찾고, 관계도에 설명이 없는 모듈만 묶음으로 나눈다 (파일 구성이 다르면 다른 것으로 본다)
+#  2) 묶음마다 Claude가 설명을 쓴다
+#  3) 검사를 통과한 설명을 이 저장소 main 의 module-map/ 에 저장한다. 다시 실행하면 빠진 것만 쓴다
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: module-map-build
+  cancel-in-progress: false
+
+env:
+  CODE_REPO: open-metadata/OpenMetadata
+  MAP_REF: main
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      batches: ${{ steps.plan.outputs.batches }}
+      sha: ${{ steps.plan.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
+        with:
+          repository: ${{ env.CODE_REPO }}
+          ref: main
+          path: code
+          persist-credentials: false
+      - name: 설명할 모듈 나누기
+        id: plan
+        run: |
+          set -o pipefail
+          SHA="$(git -C code rev-parse HEAD)"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          export MAP=module-map
+          python3 .github/kb/module_map.py plan "$SHA=code" tasks | tee plan.json
+          echo "batches=$(jq -c .batches plan.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: map-tasks
+          path: tasks
+          if-no-files-found: ignore
+          overwrite: true
+
+  describe:
+    needs: plan
+    if: needs.plan.outputs.batches != '[]'
+    name: 묶음 ${{ matrix.batch }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.batches) }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          repository: ${{ env.CODE_REPO }}
+          ref: ${{ matrix.code }}
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          path: .tool
+          persist-credentials: false
+          sparse-checkout: .github/kb
+      - uses: actions/download-artifact@v8
+        with:
+          name: map-tasks
+          path: ${{ runner.temp }}/tasks
+      - name: 준비
+        run: |
+          find . -path ./.git -prune -o -path ./.tool -prune -o \( -name .claude -o -name .mcp.json -o -name CLAUDE.md -o -name CLAUDE.local.md -o -name AGENTS.md \) -prune -exec rm -rf {} +
+          mkdir -p .task
+          cp "$RUNNER_TEMP/tasks/${{ matrix.batch }}/modules.md" .tool/.github/kb/MODULE_PROMPT.md .task/
+          rm -rf .tool
+      - name: Claude 설명
+        id: claude
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: .task/MODULE_PROMPT.md 를 읽고 공통 규칙과 1번을 따라 .task/modules.md 의 모든 모듈 설명을 쓰세요.
+          claude_args: |
+            --model claude-sonnet-5-5
+            --permission-mode default
+            --allowedTools "Read,Write,Edit,Glob,Grep"
+            --disallowedTools "WebFetch,WebSearch,Bash,Monitor"
+      - name: 결과 모으기
+        env:
+          TRANSCRIPT: ${{ steps.claude.outputs.execution_file }}
+        run: |
+          D="$RUNNER_TEMP/out/${{ matrix.batch }}"; mkdir -p "$D"
+          cp "$RUNNER_TEMP/tasks/${{ matrix.batch }}/tasks.json" .task/descriptions.json "$D/"
+          jq '[.[] | select(.type == "result")] | last | {total_cost_usd, duration_ms, modelUsage}' "$TRANSCRIPT" > "$D/usage.json"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: map-desc-${{ matrix.batch }}
+          path: ${{ runner.temp }}/out
+          overwrite: true
+
+  save:
+    needs: [plan, describe]
+    # 일부 묶음이 실패해도 끝난 것은 저장한다. 다시 실행하면 빠진 것만 쓴다
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: map-desc-*
+          path: ${{ runner.temp }}/desc
+          merge-multiple: true
+      - name: 설명 검사하고 합치기
+        run: |
+          mkdir -p "$RUNNER_TEMP/desc" .task
+          python3 .github/kb/module_map.py collect "$RUNNER_TEMP/desc" module-map | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 .github/kb/module_map.py areas module-map .task | tee areas.json
+          cp .github/kb/MODULE_PROMPT.md .task/
+          echo "AREAS=$(jq .areas areas.json)" >> "$GITHUB_ENV"
+      - name: Claude 영역 설명
+        id: claude
+        if: env.AREAS != '0'
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: .task/MODULE_PROMPT.md 를 읽고 공통 규칙과 1번의 영역 설명 부분만 따라 .task/areas.md 의 모든 영역 설명을 .task/areas.json 에 쓰세요. 모듈 설명은 쓰지 않습니다.
+          claude_args: |
+            --model claude-sonnet-5-5
+            --permission-mode default
+            --allowedTools "Read,Write,Edit"
+            --disallowedTools "WebFetch,WebSearch,Bash,Monitor"
+      - name: 관계도에 저장
+        env:
+          TRANSCRIPT: ${{ steps.claude.outputs.execution_file }}
+          GH_TOKEN: ${{ github.token }}
+          CODE_SHA: ${{ needs.plan.outputs.sha }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/desc/areas"
+          if [ -f .task/areas.json ]; then
+            cp .task/areas.json "$RUNNER_TEMP/desc/areas/"
+            jq '[.[] | select(.type == "result")] | last | {total_cost_usd, duration_ms, modelUsage}' "$TRANSCRIPT" > "$RUNNER_TEMP/desc/areas/usage.json"
+          fi
+          # 모듈 설명은 이미 넣었으므로 영역 설명만 다시 합친다
+          python3 .github/kb/module_map.py collect "$RUNNER_TEMP/desc/areas" module-map
+          git init -q "$RUNNER_TEMP/code"
+          git -C "$RUNNER_TEMP/code" fetch -q --depth 1 "https://github.com/${CODE_REPO}.git" "$CODE_SHA"
+          git -C "$RUNNER_TEMP/code" checkout -q FETCH_HEAD
+          python3 .github/kb/module_map.py refresh "$RUNNER_TEMP/code" module-map | tee -a "$GITHUB_STEP_SUMMARY"
+          find "$RUNNER_TEMP/desc" -name usage.json -exec cat {} + | jq -s '{"묶음": length, "비용(달러)": (map(.total_cost_usd) | add), "토큰": ([.[].modelUsage[]? | .inputTokens + .cacheCreationInputTokens + .cacheReadInputTokens + .outputTokens] | add)}' | tee usage.json | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 - <<'EOF'
+          import json, os
+          from pathlib import Path
+          p = Path('module-map/cost.json')
+          rows = json.loads(p.read_text()) if p.exists() else []
+          rows.append({'run': os.environ['GITHUB_RUN_ID'], **json.loads(Path('usage.json').read_text())})
+          p.write_text(json.dumps(rows, ensure_ascii=False, indent=1) + '\n')
+          EOF
+          bash .github/kb/push_map.sh module-map "$MAP_REF" "map: 모듈 설명 추가"
