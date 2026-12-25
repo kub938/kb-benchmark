@@ -24,7 +24,6 @@ from pathlib import Path
 SERVICE = "openmetadata-service"
 UI = "openmetadata-ui/src/main/resources/ui"
 CORE = "openmetadata-ui-core-components/"
-MAX_RELATED = 60  # 관련된 기존 테스트 파일 수. 넘으면 앞에서부터 돌리고 뺀 수를 결과에 적는다
 JAVA_TEST = re.compile(r"(^Test\w*|\w*(Test|Tests|TestCase))\.java$")
 JEST_TEST = re.compile(r"\.test\.[jt]sx?$")
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
@@ -53,7 +52,7 @@ def select(root, listing, base, mode, target):
     related = [p for p in related if p not in own]
     sources = [p[len(UI) + 1:] for p in changed if p.startswith(f"{UI}/src/") and re.search(r"\.[jt]sx?$", p) and (root / p).is_file()]
     data = {"mode": mode, "base": base, "tests": tests, "changed": changed, "java": java, "ui": ui,
-            "related_java": related[:MAX_RELATED], "omitted": max(0, len(related) - MAX_RELATED),
+            "related_java": related,
             "ui_sources": sources if mode == "after-fix" else []}
     Path(target).write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"java={str(bool(java or related)).lower()}")
@@ -153,12 +152,7 @@ class Runner:
             return []
         done = subprocess.run(["yarn", "jest", "--ci", "--listTests", "--findRelatedTests", *self.sel["ui_sources"]],
                               cwd=self.root / UI, capture_output=True, text=True)
-        found = sorted({line[line.index(f"/{UI}/") + 1:] for line in done.stdout.splitlines() if f"/{UI}/" in line and JEST_TEST.search(line)} - set(self.sel["ui"]))
-        room = max(0, MAX_RELATED - len(self.sel["related_java"]))
-        self.sel["omitted"] += max(0, len(found) - room)
-        # 바꾼 파일과 같은 폴더의 테스트를 먼저 돌린다
-        folders = {str(Path(UI, p).parent) for p in self.sel["ui_sources"]}
-        return sorted(found, key=lambda p: (str(Path(p).parent) not in folders, p))[:room]
+        return sorted({line[line.index(f"/{UI}/") + 1:] for line in done.stdout.splitlines() if f"/{UI}/" in line and JEST_TEST.search(line)} - set(self.sel["ui"]))
 
     def run_all(self) -> dict:
         s, own, related, ui_related = self.sel, [], [], []
@@ -182,7 +176,7 @@ class Runner:
         new = [c for c in broken if (c["path"], c["name"]) not in known]
         ok = all(t["status"] == "passed" for t in tests) and not new and not beside
         return {"outcome": "passed" if ok else "failed", "tests": tests, "other_failures_in_test_files": beside,
-                "related": {"files": sorted({c["path"] for c in related}), "count": len(related), "omitted_files": s["omitted"],
+                "related": {"files": sorted({c["path"] for c in related}), "count": len(related),
                             "new_failures": new, "known_failures": [c for c in broken if c not in new]}}
 
     @staticmethod
