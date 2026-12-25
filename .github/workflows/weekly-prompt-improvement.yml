@@ -1,0 +1,82 @@
+name: Weekly Prompt Improvement
+
+# 매주 이슈 설명 문서의 부정 의견을 모아, 여러 이슈에서 되풀이된 문제를 프롬프트 개선안 PR 로 만든다.
+# 머지하면 .github/prompt-improvements/ 에 저장되고 다음 이슈부터 분석과 문서 작성이 따른다. 자동으로 머지하지 않는다.
+# 의견 원문은 공개되지 않게 실행 기록이나 PR 에 남기지 않는다.
+
+on:
+  schedule:
+    - cron: "0 0 * * 1" # 월요일 09:00 (한국 시간)
+  workflow_dispatch:
+
+concurrency:
+  group: weekly-prompt-improvement
+  cancel-in-progress: false
+
+jobs:
+  improve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      FOLDER: .github/prompt-improvements
+      BRANCH: prompt-improvement/weekly
+      TOOL: ${{ github.workspace }}/../feedback-tool
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # 지금 개선안이 언제 적용됐는지 기록에서 찾는다
+          persist-credentials: false
+
+      - name: 부정 의견 모으기
+        id: collect
+        env:
+          CODEBASE_MAP_TOKEN: ${{ secrets.CODEBASE_MAP_TOKEN }}
+        run: |
+          cp -R .github/doc-feedback "$TOOL"
+          if [ "$(jq '.improvements | length' "$FOLDER/improvements.json")" != 0 ]; then
+            APPLIED_AT="$(git log -1 --format=%cI -- "$FOLDER/improvements.json")"; export APPLIED_AT
+          fi
+          python3 "$TOOL/collect_negative_feedback.py" collect .feedback >> "$GITHUB_OUTPUT"
+          cp -R .feedback "$RUNNER_TEMP/feedback"
+          jq -r '"최근 \(.weeks)주 투표 \(.all.votes)건, 부정 \(.all.negative)건"' .feedback/stats.json >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Claude 개선안 작성
+        if: steps.collect.outputs.ready == 'true'
+        uses: anthropics/claude-code-action@d5bb3f4e60fb9de377ffdd760488cd5aaa44232a
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: |
+            .claude/skills/feedback-prompt-improver/SKILL.md 를 읽고 그대로 따라 개선안을 쓰세요.
+          claude_args: |
+            --model claude-sonnet-5-6
+            --permission-mode default
+            --allowedTools "Read,Write,Glob,Grep"
+            --disallowedTools "WebFetch,WebSearch,Bash,Monitor,Edit"
+
+      - name: 검사하고 PR 만들기
+        if: steps.collect.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cp .feedback/proposal.json "$RUNNER_TEMP/proposal.json"
+          # Claude 가 다른 파일을 바꿨어도 PR 에 섞이지 않게 처음 상태로 되돌린다
+          git reset -q --hard && git clean -fdq
+          F="$RUNNER_TEMP/feedback"
+          RESULT="$(python3 "$TOOL/collect_negative_feedback.py" apply "$F/negative.json" "$F/stats.json" "$RUNNER_TEMP/proposal.json" "$FOLDER" "$RUNNER_TEMP/body.md")"
+          if [ "$RESULT" != changed=true ]; then echo "새로 더하거나 고칠 규칙이 없음" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          git add -A "$FOLDER"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "docs: 의견에서 되풀이된 문제를 프롬프트에 반영"
+          gh auth setup-git
+          git push -q --force "https://github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/$BRANCH"
+          TITLE="docs: 프롬프트 개선안 ($(date -u +%F))"
+          NUMBER="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$NUMBER" ]; then
+            gh pr edit "$NUMBER" --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --base "$GITHUB_REF_NAME" --head "$BRANCH" --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"
+          fi
