@@ -316,7 +316,7 @@ Data Quality 대시보드 탭 DataQualityDashboard. 필터 막대(DqFilterBar), 
 ## ui:components/observability/IncidentManager/IncidentGroups
 인시던트 관리의 그룹 보기. 차원별로 묶은 IncidentGroupsView, 그룹 상세·드로어, 필터, 추세 스파크라인, 상태 일괄 변경(useIncidentGroupBulkUpdate)과 실패 모달을 맡는다.
 - 파일 24개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 21개 바뀜(IncidentGroupBulk.utils.ts, IncidentGroupByDropdown.tsx, IncidentGroupDetail.tsx, IncidentGroupDrawer.tsx, IncidentGroupIncidents.utils.ts, IncidentGroupRelatedBadge.tsx 외 15개); 새 이름: getNextIncidentPage, getIncidentPageCount, getAdjacentIncidentPage, INCIDENT_GROUP_SORT_FIELD_PARAM, INCIDENT_GROUP_SORT_TYPE_PARAM, IncidentPage, isRising, countRisingIncidentGroups, parseIncidentGroupSort; 없어진 이름: INCIDENT_GROUPS_PAGE_SIZE, INCIDENT_GROUPS_PAGE_SIZE_OPTIONS, isRecurring, countRecurringIncidentGroups
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 22개 바뀜(IncidentGroupBulk.utils.ts, IncidentGroupBulkStatusModal.tsx, IncidentGroupByDropdown.tsx, IncidentGroupDetail.tsx, IncidentGroupDrawer.tsx, IncidentGroupIncidents.utils.ts 외 16개); 새 이름: getNextIncidentPage, getIncidentPageCount, getAdjacentIncidentPage, INCIDENT_GROUP_SORT_FIELD_PARAM, INCIDENT_GROUP_SORT_TYPE_PARAM, IncidentPage, isRising, countRisingIncidentGroups, parseIncidentGroupSort; 없어진 이름: INCIDENT_GROUPS_PAGE_SIZE, INCIDENT_GROUPS_PAGE_SIZE_OPTIONS, isRecurring, countRecurringIncidentGroups
 - 이어진 모듈: ui-core:icons, schema:tests, ui:utils, ui:constants
 
 ## ui:components/observability/ObservabilityLayout

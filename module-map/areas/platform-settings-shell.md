@@ -700,7 +700,7 @@ MCP 애플리케이션 설정 화면. McpApplicationConfiguration 이 useMcpConf
 사용자 생성 폼. CreateUser 컴포넌트가 이메일, 팀, 역할, 봇 여부 등 CreateUserFormData 를 받아 제출한다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(CreateUser.component.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:components/application/form-field, ui:rest, ui:utils, schema:api/teams
+- 이어진 모듈: ui:hooks, ui:utils, ui-core:components/application/form-field, schema:api/teams
 
 ## ui:components/Settings/Users/UserProfileIcon
 내비게이션 바의 사용자 프로필 아이콘 메뉴. UserProfileIcon 컴포넌트가 사용자 이름, 팀, 페르소나 전환, 로그아웃을 보여 준다.
@@ -736,7 +736,7 @@ MCP 애플리케이션 설정 화면. McpApplicationConfiguration 이 useMcpConf
 사용자 프로필 화면에서 사용자에게 직접 지정된 역할을 보여주고 편집하는 UserProfileRoles 컴포넌트.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(UserProfileRoles.component.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:icons, schema:entity/teams, ui:utils, ui-core:
+- 이어진 모듈: ui-core:icons, schema:entity/teams, ui:hooks, ui-core:
 
 ## ui:components/Settings/Users/UsersProfile/UserProfileTeams
 사용자 프로필 화면에서 사용자가 속한 팀 목록을 보여주고 편집하는 UserProfileTeams 컴포넌트.
@@ -830,8 +830,8 @@ Inbox 의 UI 조각들. ActivityFeedItem, ActivityToolbar, TaskDetailPanel, Task
 ## ui:components/discovery/personal-space/Profile/components
 개인 공간 프로필 설정 화면의 구성 요소. 액세스 토큰, 비밀번호 변경과 강도 표시, 페르소나, 팀, 역할, 도메인, 설명 행과 SettingsSection 을 제공한다.
 - 파일 19개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(AccessTokenRow.tsx, DefaultPersonaRow.tsx, PreferredNameRow.tsx, RolesRow.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, schema:entity/teams, ui-core:components/foundations, ui:components/discovery/personal-space/Profile
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 5개 바뀜(AccessTokenRow.tsx, DefaultPersonaRow.tsx, PersonaRow.tsx, PreferredNameRow.tsx, RolesRow.tsx); 이름은 그대로
+- 이어진 모듈: ui:utils, schema:entity/teams, ui:components/discovery/personal-space/Profile/tabs/platform-settings, ui-core:components/foundations
 
 ## ui:components/discovery/personal-space/Profile/customProperties
 사용자 프로필의 커스텀 속성 목록. CustomPropertiesList, CustomPropertyRow, UserCustomPropertiesList 가 사용자 접근 권한에 따라 속성을 보여 준다.
@@ -848,7 +848,7 @@ Inbox 의 UI 조각들. ActivityFeedItem, ActivityToolbar, TaskDetailPanel, Task
 ## ui:components/discovery/personal-space/Profile/tabs/access-control
 프로필의 접근 제어 탭. 역할·정책·규칙 목록과 폼, 감사 로그, 디버거, 사용자 권한, PolicyEnforcementSection 을 담당한다.
 - 파일 20개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 8개 바뀜(AccessControlAddPolicyForm.tsx, AccessControlAddRoleForm.tsx, AccessControlDebuggerPanel.tsx, AccessControlPoliciesPanel.tsx, AccessControlPolicyDetail.tsx, AccessControlRoleDetail.tsx 외 2개); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 9개 바뀜(AccessControlAddPolicyForm.tsx, AccessControlAddRoleForm.tsx, AccessControlAuditLogFilters.tsx, AccessControlDebuggerPanel.tsx, AccessControlPoliciesPanel.tsx, AccessControlPolicyDetail.tsx 외 3개); 이름은 그대로
 - 이어진 모듈: ui:utils, ui-core:icons, ui:rest, ui-core:components/base/box
 
 ## ui:components/discovery/personal-space/Profile/tabs/applications
@@ -861,7 +861,7 @@ Inbox 의 UI 조각들. ActivityFeedItem, ActivityToolbar, TaskDetailPanel, Task
 프로필 모달의 Bots 탭. 봇 목록, 추가 폼(BotAddForm), 상세, 토큰 발급과 만료 기간 선택(BotTokenSection)을 맡는다.
 - 파일 7개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 5개 바뀜(BotAddForm.tsx, BotDetailPanel.tsx, BotTokenSection.tsx, BotsListPanel.tsx, BotsPanel.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui-core:icons, ui:rest, ui-core:components/base/buttons
+- 이어진 모듈: ui:utils, ui-core:icons, ui-core:components/base/buttons, ui:hooks
 
 ## ui:components/discovery/personal-space/Profile/tabs/custom-properties
 프로필 설정의 커스텀 속성 관리 탭. 엔티티 유형 그룹 목록, 속성 추가·수정·상세 페이지, 해시 경로 해석(parseCustomPropertiesHash), 페이로드 변환을 담당한다.
@@ -878,7 +878,7 @@ Inbox 의 UI 조각들. ActivityFeedItem, ActivityToolbar, TaskDetailPanel, Task
 ## ui:components/discovery/personal-space/Profile/tabs/members
 프로필 설정의 멤버(Members) 탭. 사용자와 팀 목록·상세, 사용자 생성과 CSV 가져오기, 온라인 사용자, 팀 계층 드래그, 사용자 상세 접근 권한과 헤더 훅을 다룬다.
 - 파일 31개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 24개 바뀜(Members.constants.ts, Members.types.ts, Members.utils.ts, MembersAddTeamForm.tsx, MembersAssetsTab.tsx, MembersCreateUserForm.tsx 외 18개); 새 이름: TEAMS_TABLE_SCROLL, TEAMS_PAGE_SIZE_OPTIONS
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 24개 바뀜(Members.constants.ts, Members.types.ts, Members.utils.ts, MembersAddTeamForm.tsx, MembersAssetsTab.tsx, MembersCreateUserForm.tsx 외 18개); 새 이름: TEAMS_TABLE_SCROLL, TEAMS_PAGE_SIZE_OPTIONS, resolveSelectedItems; 없어진 이름: mergeRoleItems
 - 이어진 모듈: ui:utils, ui-core:icons, ui:constants, ui-core:components/base/buttons
 
 ## ui:components/discovery/personal-space/Profile/tabs/notification
@@ -907,8 +907,8 @@ Permissions 탭의 섹션 컴포넌트. MembershipSection, DirectRolesSection, T
 
 ## ui:components/discovery/personal-space/Profile/tabs/platform-settings
 플랫폼 설정 페이지. 이메일, 로그인, 테마, 로고, 시간 형식, 프로파일러, 데이터 품질 차원, 리니지, 테이블 스키마, 학습 리소스, 헬스 체크 설정의 조회 화면과 편집 폼을 담는다.
-- 파일 48개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 23개 바뀜(AppModeSettings.tsx, AppModeSettingsForm.tsx, BrandUrlSettings.tsx, BrandUrlSettingsForm.tsx, DataQualitySettings.tsx, DimensionSettingsForm.tsx 외 17개); 이름은 그대로
+- 파일 49개
+- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: ui-core:icons, ui-core:components/base/box, ui:utils, ui:rest
 
 ## ui:components/discovery/personal-space/Profile/tabs/platform-settings/search
@@ -1169,6 +1169,11 @@ OpenMetadata 상태 점검 페이지. OmHealthPage.tsx 가 서버 구성 요소�
 설정의 기본 시간 형식 페이지. DefaultTimeFormatPage 에서 조직 전체에 적용할 시간 표시 형식(12/24시간)을 고르고 저장한다.
 - 파일 1개
 - 이어진 모듈: ui:utils, schema:api/configuration, ui-core:components/base/box, ui-core:components/base/buttons
+
+## ui:pages/Settings/MetricSettingsPage
+(설명 없음)
+- 파일 1개
+- 이어진 모듈: ui:utils, ui-core:components/base/box, ui:components/AppRouter, ui:components/PageHeader
 
 ## ui:pages/SettingsNavigationPage
 설정 화면의 내비게이션 페이지 SettingsNavigationPage. 좌측 메뉴 같은 내비게이션 항목 표시 설정을 편집한다.

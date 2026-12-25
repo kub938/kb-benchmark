@@ -24,6 +24,7 @@
 ## ui:components/Glossary/AddGlossary
 용어집 추가 화면(AddGlossary). 폼 기본값과 소유자, 검토자 변환, transformGlossaryFormData 로 생성 요청을 만들고 소유자 규칙 위반을 확인한다.
 - 파일 3개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AddGlossary.component.tsx); 이름은 그대로
 - 이어진 모듈: ui:components/Glossary/hooks, ui-core:components/application/form-field, schema:entity, ui:components/DataContract/ContractDetailFormTab
 
 ## ui:components/Glossary/AddGlossaryTermForm
@@ -100,7 +101,7 @@
 ## ui:components/Glossary/hooks
 용어집 폼이 쓰는 훅 모음. 사용자·팀·도메인 선택 옵션, 용어집 생성 서랍 useGlossaryCreateDrawer, 필드 설정, 접수 폼과 커스텀 속성 로딩을 둔다.
 - 파일 4개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(useEntityReferenceOptions.tsx); 새 이름: SearchEntityReferencePicker
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(useEntityReferenceOptions.tsx, useGlossaryFormFields.ts); 새 이름: SearchEntityReferencePicker, PickerFieldProps, getPickerFieldProps, useUserOptions
 - 이어진 모듈: ui:components/Glossary/AddGlossary, ui:utils, ui:rest, ui:components/Glossary/AddGlossaryTermForm
 
 ## ui:components/Tag/TagChipTooltip
@@ -152,6 +153,7 @@
 ## ui:components/governance/glossary/GlossaryTermProperties
 용어집 용어의 커스텀 속성 UI. 속성 목록·행, 추가·수정·삭제 모달, 타입별 값 입력과 영향 확인 모달을 둔다.
 - 파일 21개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(GlossaryTermPropertyReferenceValue.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils/governance/glossary, schema:type, ui-core:components/foundations, ui-core:components/base/box
 
 ## ui:pages/ClassificationVersionPage
@@ -188,4 +190,4 @@
 분류(Classification)와 태그 관리 화면 TagsPage. 분류, 태그 생성 드로어와 TagsForm, tagFormFields 의 폼 필드, 태그 삭제 및 이름 변경을 다룬다.
 - 파일 6개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 5개 바뀜(ClassificationFormDrawer.tsx, TagFormDrawer.tsx, TagsForm.tsx, TagsPage.tsx, tagFormFields.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, schema:api/classification, schema:entity/classification, ui:constants
+- 이어진 모듈: ui:utils, schema:api/classification, schema:entity/classification, ui-core:components/application/form-field

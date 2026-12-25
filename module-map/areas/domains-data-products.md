@@ -83,7 +83,7 @@ ODPS(Open Data Product Specification) 가져오기 모달 ODPSImportModal. ODPS 
 도메인을 새로 만드는 폼. AddDomainForm 이 DOMAIN_FORM_DEFAULTS 와 transformDomainFormData 로 값을 만들고 확장 속성 입력 필드를 렌더링한다.
 - 파일 4개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(AddDomainForm.component.tsx, AddDomainForm.interface.ts, AddDomainFormExtensionFields.tsx, AddDomainFormExtensionFields.utils.ts); 이름은 그대로
-- 이어진 모듈: ui:utils, ui-core:components/application/form-field, ui:constants, ui:enums
+- 이어진 모듈: ui:utils, ui-core:components/application/form-field, ui:constants, schema:api/domains
 
 ## ui:components/Domain/DomainDetailPage
 도메인 상세 페이지의 진입 컴포넌트. DomainDetailPage 가 도메인 데이터를 불러와 DomainDetails 화면에 넘긴다.

@@ -48,13 +48,11 @@ TestConnectionDefinitionResource 가 연결 테스트 정의 REST API 를 제공
 ## service:resources/services/ingestionpipelines
 수집 파이프라인(IngestionPipeline) REST API. IngestionPipelineResource 가 생성, 조회, 배포, 실행을 맡고 IngestionPipelineSecrets, IngestionPipelineTriggers, ProgressSseManager 로 비밀값, 실행 권한, 진행률 SSE 를 처리한다.
 - 파일 8개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(IngestionPipelineResource.java); 새 이름: lookupCheckpoints, putCheckpoint
 - 이어진 모듈: service:security/policyevaluator, schema:entity/services/ingestionPipelines, service:security, service:
 
 ## service:resources/services/ingestionpipelines/run
 엔티티 단위 파이프라인 실행. EntityPipelineRunner 가 엔티티를 소유한 파이프라인을 찾아 테이블 필터나 테스트 케이스 이름으로 소스 설정을 좁혀 실행한다.
 - 파일 8개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 8개 바뀜(EntityPipelineRunner.java, MetadataScoper.java, RunnablePipelineResolver.java, SourceConfigScoper.java, TableFilterScoper.java, TablePipelineResolver.java 외 2개); 이름은 그대로
 - 이어진 모듈: openmetadata-spec/src/main/java/org/openmetadata/schema, schema:entity/services/ingestionPipelines, schema:type, service:
 
 ## service:resources/services/llm

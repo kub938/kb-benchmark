@@ -14,6 +14,9 @@
 - 이 파일을 씀 (1): ui:components/common/QueryBuilder/ QueryBuilder.tsx
 - 이 파일이 씀 (5): ui:components/Explore/AdvanceSearchProvider/ AdvanceSearchProvider.interface.ts; ui:interface/ queryFilter.interface.ts; ui:utils/queryBuilder/ jsonLogicColumnTags.ts, jsonLogicNegation.ts, jsonLogicTierVar.ts
 
+## hasParent.ts
+- 이 파일을 씀 (2): ui:utils/ JSONLogicSearchClassBase.ts; ui:utils/DataContract/ DataContractSemanticRuleUtils.ts
+
 ## jsonLogicColumnTags.ts
 - 이 파일을 씀 (2): ui:utils/queryBuilder/ formatters.ts, tree.ts
 - 이 파일이 씀 (2): ui:utils/queryBuilder/ jsonLogicNegation.ts, jsonLogicTierVar.ts

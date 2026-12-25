@@ -80,7 +80,7 @@
 사용자 생성 폼. CreateUser 컴포넌트가 이메일, 팀, 역할, 봇 여부 등 CreateUserFormData 를 받아 제출한다.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(CreateUser.component.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:components/application/form-field, ui:rest, ui:utils, schema:api/teams
+- 이어진 모듈: ui:hooks, ui:utils, ui-core:components/application/form-field, schema:api/teams
 
 ## ui:components/Settings/Users/UserProfileIcon
 내비게이션 바의 사용자 프로필 아이콘 메뉴. UserProfileIcon 컴포넌트가 사용자 이름, 팀, 페르소나 전환, 로그아웃을 보여 준다.
@@ -116,7 +116,7 @@
 사용자 프로필 화면에서 사용자에게 직접 지정된 역할을 보여주고 편집하는 UserProfileRoles 컴포넌트.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(UserProfileRoles.component.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:icons, schema:entity/teams, ui:utils, ui-core:
+- 이어진 모듈: ui-core:icons, schema:entity/teams, ui:hooks, ui-core:
 
 ## ui:components/Settings/Users/UsersProfile/UserProfileTeams
 사용자 프로필 화면에서 사용자가 속한 팀 목록을 보여주고 편집하는 UserProfileTeams 컴포넌트.

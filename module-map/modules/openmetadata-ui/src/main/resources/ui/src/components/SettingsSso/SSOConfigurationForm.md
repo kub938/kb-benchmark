@@ -18,4 +18,4 @@ SSO 인증 설정을 입력하는 SSOConfigurationForm 폼. 배열 필드 템플
 
 ## SsoRolesSelectField.tsx
 - 이 파일을 씀 (2): ui:components/SettingsSso/SSOConfigurationForm/ SSOConfigurationForm.tsx; ui:components/discovery/personal-space/Profile/tabs/sso/ SsoConfigureForm.tsx
-- 이 파일이 씀 (5): ui-core:/ index.ts; ui-core:components/base/grid/ grid.tsx; ui-core:components/foundations/ typography.tsx; ui:rest/ rolesAPIV1.ts; ui:utils/ ToastUtils.ts
+- 이 파일이 씀 (3): ui-core:components/base/grid/ grid.tsx; ui-core:components/foundations/ typography.tsx; ui:components/platform/settings/RoleNameSelect/ RoleNameSelect.tsx

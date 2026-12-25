@@ -30,7 +30,7 @@ OpenLineage 이벤트 수집. OpenLineageMapper 가 이벤트를 계보 간선�
 
 ## service:search
 검색 계층 공통 코드. SearchRepository, SearchGateway, ReadPolicyFactory 가 읽기 정책을 만들고, ColumnAggregator 와 QueryFilterParser, 인덱스 재생성과 매핑 버전 추적을 맡는다.
-- 이 영역의 파일 2개 (폴더 전체 88개): ColumnLineageReconciler.java, LineagePathPreserver.java
+- 이 영역의 파일 2개 (폴더 전체 89개): ColumnLineageReconciler.java, LineagePathPreserver.java
 - ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:search/elasticsearch, service:search/opensearch, schema:api/lineage, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
 

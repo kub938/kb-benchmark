@@ -128,7 +128,7 @@ KPI REST API. KpiResource 가 KPI 의 목록·조회·생성·수정·삭제와 
 
 ## service:search
 검색 계층 공통 코드. SearchRepository, SearchGateway, ReadPolicyFactory 가 읽기 정책을 만들고, ColumnAggregator 와 QueryFilterParser, 인덱스 재생성과 매핑 버전 추적을 맡는다.
-- 이 영역의 파일 2개 (폴더 전체 88개): DataInsightAggregatorClient.java, DataInsightMetricFilter.java
+- 이 영역의 파일 2개 (폴더 전체 89개): DataInsightAggregatorClient.java, DataInsightMetricFilter.java
 - ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:search/elasticsearch/dataInsightAggregators, service:search/opensearch/dataInsightAggregator, service:search/elasticsearch, service:search/opensearch
 

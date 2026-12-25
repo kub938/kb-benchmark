@@ -82,6 +82,7 @@
 ## ui:components/Alerts/FQNListSelect
 알림에서 FQN 목록을 고르는 FQNListSelect 컴포넌트와 와일드카드 FQN을 풀어 주는 resolveWildcardFqns 유틸을 둔다.
 - 파일 2개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(FQNListSelect.component.tsx); 이름은 그대로
 - 이어진 모듈: ui:enums, ui:utils, ui-core:, ui-core:components/base/box
 
 ## ui:components/Alerts/ObservabilityFormFiltersItem

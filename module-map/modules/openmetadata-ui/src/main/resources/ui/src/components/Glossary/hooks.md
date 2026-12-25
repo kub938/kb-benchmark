@@ -3,8 +3,8 @@
 용어집 폼이 쓰는 훅 모음. 사용자·팀·도메인 선택 옵션, 용어집 생성 서랍 useGlossaryCreateDrawer, 필드 설정, 접수 폼과 커스텀 속성 로딩을 둔다.
 
 ## useEntityReferenceOptions.tsx
-- 이 파일을 씀 (5): ui:components/DataContract/ContractDetailFormTab/ ContractDetailFormTab.tsx; ui:components/Glossary/AddGlossary/ AddGlossary.component.tsx; ui:components/Glossary/AddGlossaryTermForm/ AddGlossaryTermForm.component.tsx; ui:components/Glossary/hooks/ useGlossaryFormFields.ts; ui:components/observability/IncidentManager/IncidentGroups/ IncidentGroupBulkStatusModal.tsx
-- 이 파일이 씀 (14): ui-core:components/base/avatar/ avatar.tsx; ui-core:icons/ Teams.tsx; ui:components/Glossary/AddGlossary/ AddGlossary.interface.ts, AddGlossary.utils.ts; ui:constants/ constants.ts; ui:enums/ entity.enum.ts, search.enum.ts; ui:hooks/common/ useDebouncedValue.ts; ui:rest/ domainAPI.ts, searchAPI.ts; ui:utils/ APIUtils.ts, ColorUtils.ts, EntityReferenceUtils.ts, SearchPureUtils.ts
+- 이 파일을 씀 (9): ui:components/DataContract/ContractDetailFormTab/ ContractDetailFormTab.tsx; ui:components/Domain/AddDomainForm/ AddDomainForm.component.tsx; ui:components/Glossary/AddGlossary/ AddGlossary.component.tsx; ui:components/Glossary/AddGlossaryTermForm/ AddGlossaryTermForm.component.tsx; ui:components/Glossary/hooks/ useGlossaryFormFields.ts; ui:components/Metric/AddMetric/ AddMetricForm.tsx; ui:components/observability/IncidentManager/IncidentGroups/ IncidentGroupBulkStatusModal.tsx; ui:pages/TagsPage/ TagsForm.tsx, tagFormFields.tsx
+- 이 파일이 씀 (14): ui-core:components/base/avatar/ avatar.tsx; ui-core:icons/ Teams.tsx; ui:components/Glossary/AddGlossary/ AddGlossary.interface.ts, AddGlossary.utils.ts; ui:constants/ constants.ts; ui:enums/ entity.enum.ts, search.enum.ts; ui:hooks/ useSearchPicker.ts; ui:rest/ domainAPI.ts, searchAPI.ts; ui:utils/ APIUtils.ts, ColorUtils.ts, EntityReferenceUtils.ts, SearchPureUtils.ts
 - 쓰는 스키마 (1): schema:entity/domains/ domain.json
 
 ## useGlossaryCreateDrawer.tsx

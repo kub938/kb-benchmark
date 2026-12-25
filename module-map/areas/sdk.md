@@ -175,7 +175,8 @@ SDK의 Drive 계열 클라이언트. ContextFileService, FolderService(getConten
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/events
 SDK의 이벤트 클라이언트. ChangeEventService 는 변경 이벤트를 종류별로 조회하고, EventSubscriptionService 와 NotificationTemplateService 는 구독과 알림 템플릿을 만든다.
 - 파일 3개
-- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/network, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions, openmetadata-sdk/src/main/java/org/openmetadata/sdk/services
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ChangeEventService.java); 이름은 그대로
+- 이어진 모듈: openmetadata-sdk/src/main/java/org/openmetadata/sdk/network, openmetadata-sdk/src/main/java/org/openmetadata/sdk/client, openmetadata-sdk/src/main/java/org/openmetadata/sdk/exceptions, openmetadata-sdk/src/main/java/org/openmetadata/sdk/models
 
 ## openmetadata-sdk/src/main/java/org/openmetadata/sdk/services/feed
 SDK 의 피드 서비스 클라이언트. AnnouncementService 로 공지를, TaskFormSchemaService 로 태스크 폼 스키마를 REST 로 다룬다.

@@ -30,5 +30,5 @@ JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Tabl
 ## service:resources/ontology
 온톨로지 REST 리소스. Ontology, Concept, Property, Axiom, Shape, ChangeSet, Release, Pack, Pattern, RelationshipType 의 조회와 변경을 제공하고 권한을 확인한다.
 - 파일 25개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(OntologyResource.java); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(OntologyResource.java, RelationshipTypeResource.java, RelationshipTypeSeedLoader.java); 새 이름: createOrIndex; 없어진 이름: createWhenMissing
 - 이어진 모듈: schema:api/data, service:ontology, service:jdbi3, schema:type

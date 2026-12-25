@@ -50,7 +50,7 @@
 - **openmetadata-service** (모듈 3개): 서버의 엔티티 Repository 와 REST 리소스, 알림 메시지 포매터, 수신자 결정, 템플릿 처리를 담은 영역.
 - **openmetadata-ui** (모듈 2개): UI 프로젝트의 Vite 빌드 설정과 Playwright 테스트 설정을 담은 영역.
 - **openmetadata-ui-core-components** (모듈 1개): UI 에서 공용으로 쓰는 코어 컴포넌트 라이브러리 패키지 영역.
-- **platform-settings-shell** (모듈 203개): 상단 앱 바와 검색 제안, 상세 페이지 커스터마이징, 설정 화면 같은 플랫폼 공통 UI 셸 영역.
+- **platform-settings-shell** (모듈 204개): 상단 앱 바와 검색 제안, 상세 페이지 커스터마이징, 설정 화면 같은 플랫폼 공통 UI 셸 영역.
 - **queries-usage-metrics** (모듈 4개): Queries, usage, metrics.
 - **rdf** (모듈 18개): The RDF store, SPARQL, linked data.
 - **sdk** (모듈 50개): The Java SDK the ITs call the server through. The ITs that name a changed SDK class, directly or through other SDK classes, cover it.
@@ -77,6 +77,7 @@
 - **ui-components-common** (모듈 167개): 표, 검색, 입력, 배지 등 여러 화면이 함께 쓰는 공통 UI 컴포넌트 모음 영역.
 - **ui-components-data-contract** (모듈 6개): 데이터 계약(Data Contract)을 만들고 보여 주는 UI 컴포넌트 영역.
 - **ui-components-governance** (모듈 1개): ui:components/governance/ai-registry
+- **ui-components-platform** (모듈 1개): ui:components/platform/settings/RoleNameSelect
 - **ui-constants** (모듈 4개): UI 전반에서 쓰는 상수 값과 설정 목록을 정의한 영역.
 - **ui-context** (모듈 6개): 권한, 규칙 적용, 전역 검색 등 앱 전역 상태를 공급하는 React 컨텍스트 제공자 영역.
 - **ui-contexts** (모듈 1개): 앱 전역에서 공유하는 React 컨텍스트 정의 영역.

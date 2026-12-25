@@ -27,7 +27,7 @@
 
 ## AccessControlAuditLogFilters.tsx
 - 이 파일을 씀 (1): ui:components/discovery/personal-space/Profile/tabs/access-control/ AccessControlAuditLogsPanel.tsx
-- 이 파일이 씀 (14): ui-core:/ index.ts; ui-core:components/application/date-picker/ date-range-picker.tsx; ui-core:components/application/filter-select/ filter-select.types.ts; ui-core:components/base/box/ box.tsx; ui:components/AuditLog/ AuditLogFilters.interface.ts; ui:components/discovery/personal-space/Profile/tabs/access-control/ AccessControl.constants.ts; ui:enums/ search.enum.ts; ui:rest/ searchAPI.ts; ui:types/ auditLogs.interface.ts; ui:utils/ APIUtils.ts, AuditLogUtils.ts, DatePickerMenuUtils.tsx, EntityNameUtils.ts, SearchPureUtils.ts
+- 이 파일이 씀 (15): ui-core:/ index.ts; ui-core:components/application/date-picker/ date-range-picker.tsx; ui-core:components/application/filter-select/ filter-select.types.ts; ui-core:components/base/box/ box.tsx; ui:components/AuditLog/ AuditLogFilters.interface.ts; ui:components/discovery/personal-space/Profile/tabs/access-control/ AccessControl.constants.ts; ui:enums/ search.enum.ts; ui:hooks/ useSearchPicker.ts; ui:rest/ searchAPI.ts; ui:types/ auditLogs.interface.ts; ui:utils/ APIUtils.ts, AuditLogUtils.ts, DatePickerMenuUtils.tsx, EntityNameUtils.ts, SearchPureUtils.ts
 - 쓰는 스키마 (1): schema:entity/teams/ user.json
 
 ## AccessControlAuditLogsPanel.tsx

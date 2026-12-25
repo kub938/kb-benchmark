@@ -12,6 +12,6 @@ Bundled ontology packs: their content, the importer that plans them and the job 
 
 ## service:rdf
 RDF 와 온톨로지 변환 및 SPARQL 계층. 용어집과 릴리스를 OWL, SKOS, SHACL 로 내보내거나 가져오고, RdfRepository 와 SparqlService 가 Fuseki 질의를 실행한다.
-- 이 영역의 파일 1개 (폴더 전체 87개): NativeOntologyRdfImporter.java
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 8개 바뀜(KnowledgeGraphAccess.java, RdfIndexingFields.java, RdfOwnedResources.java, RdfProjectionLoaders.java, RdfRepository.java, RdfSourceNormalizer.java 외 2개); 새 이름: PolicyFilterState, checkPolicyFilter, policyFilterValidation, enablementWarnings, policyFilterWarning, missingFilter, lifeCycleParts, refreshPolicyAstSupport, keepFirstValueFor, blankSignature, signatureValue, digest 외 7개
+- 이 영역의 파일 1개 (폴더 전체 88개): NativeOntologyRdfImporter.java
+- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:ontology, schema:type, schema:api/data, schema:entity/data

@@ -1743,7 +1743,7 @@ UI 코어 컴포넌트의 SVG 아이콘 모음. 활동, AI, 앱, 화살표, 차�
 - 이 파일을 씀 (3): ui-core:icons/ index.ts; ui:constants/ Assets.constants.ts, ServiceEmptyState.constant.ts
 
 ## Metric.tsx
-- 이 파일을 씀 (4): ui-core:icons/ index.ts; ui:components/governance/govern/ govern.module.tsx; ui:constants/ Assets.constants.ts, LeftSidebar.constants.ts
+- 이 파일을 씀 (6): ui-core:icons/ index.ts; ui:components/discovery/personal-space/Profile/tabs/platform-settings/ PlatformSettings.constants.ts; ui:components/governance/govern/ govern.module.tsx; ui:constants/ Assets.constants.ts, LeftSidebar.constants.ts; ui:utils/ GlobalSettingsClassBase.ts
 
 ## MetricFilled.tsx
 - 이 파일을 씀 (2): ui-core:icons/ index.ts; ui:components/governance/govern/ govern.module.tsx
@@ -2550,7 +2550,7 @@ UI 코어 컴포넌트의 SVG 아이콘 모음. 활동, AI, 앱, 화살표, 차�
 - 이 파일을 씀 (2): ui-core:icons/ index.ts; ui:components/ActivityFeed/ActivityFeedTab/ ActivityFeedTab.component.tsx
 
 ## Users01.tsx
-- 이 파일을 씀 (21): ui-core:icons/ index.ts; ui:components/Domain/AddDomainForm/ AddDomainForm.component.tsx, AddDomainFormExtensionFields.tsx; ui:components/Metric/AddMetric/ AddMetricForm.tsx; ui:components/MyData/Widgets/TeamActivityWidget/ TeamActivityWidget.tsx; ui:components/common/IconPicker/ IconPicker.constants.ts; ui:components/common/UserTeamSelectableList/ UserTeamSelectableList.component.tsx; ui:components/discovery/knowledge-graph/GraphElements/ CustomNode.tsx, MemberVisual.tsx; ui:components/discovery/personal-space/InboxPage/components/ ActivityToolbar.tsx, TaskDetailSummary.tsx, TaskTypeIcon.tsx; ui:components/discovery/personal-space/Profile/ profileNavConfig.tsx; ui:components/discovery/personal-space/Profile/tabs/members/ Members.utils.ts, MembersLanding.tsx, MembersTeamsTab.tsx; ui:pages/TagsPage/ TagsForm.tsx; ui:pages/TasksPage/shared/ Assignees.tsx; ui:utils/ GlobalSettingsClassBase.ts, IconUtils.tsx; ui:utils/governance/glossary/ GlossaryTermProperties.constants.ts
+- 이 파일을 씀 (19): ui-core:icons/ index.ts; ui:components/Domain/AddDomainForm/ AddDomainFormExtensionFields.tsx; ui:components/MyData/Widgets/TeamActivityWidget/ TeamActivityWidget.tsx; ui:components/common/IconPicker/ IconPicker.constants.ts; ui:components/common/UserTeamSelectableList/ UserTeamSelectableList.component.tsx; ui:components/discovery/knowledge-graph/GraphElements/ CustomNode.tsx, MemberVisual.tsx; ui:components/discovery/personal-space/InboxPage/components/ ActivityToolbar.tsx, TaskDetailSummary.tsx, TaskTypeIcon.tsx; ui:components/discovery/personal-space/Profile/ profileNavConfig.tsx; ui:components/discovery/personal-space/Profile/tabs/members/ Members.utils.ts, MembersLanding.tsx, MembersTeamsTab.tsx; ui:pages/TagsPage/ TagsForm.tsx; ui:pages/TasksPage/shared/ Assignees.tsx; ui:utils/ GlobalSettingsClassBase.ts, IconUtils.tsx; ui:utils/governance/glossary/ GlossaryTermProperties.constants.ts
 
 ## UsersRight.tsx
 - 이 파일을 씀 (2): ui-core:icons/ index.ts; ui:pages/TasksPage/shared/ FeedbackApprovalTask.tsx

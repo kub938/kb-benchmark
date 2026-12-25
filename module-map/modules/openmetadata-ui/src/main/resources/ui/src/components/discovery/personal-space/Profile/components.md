@@ -64,15 +64,15 @@
 
 ## RolesRow.tsx
 - 이 파일을 씀 (1): ui:components/discovery/personal-space/Profile/tabs/permissions/ MembershipSection.tsx
-- 이 파일이 씀 (10): ui-core:/ index.ts; ui:components/discovery/personal-space/Profile/components/ ChipBadgeList.tsx, InlineEditCard.tsx; ui:constants/ constants.ts; ui:hooks/ authHooks.ts; ui:hooks/discovery/personal-space/ useUserProfile.ts; ui:rest/ rolesAPIV1.ts; ui:utils/ EntityNameUtils.ts, ToastUtils.ts, UserRoleUtils.ts
-- 쓰는 스키마 (2): schema:entity/teams/ role.json, user.json
+- 이 파일이 씀 (9): ui-core:/ index.ts; ui:components/discovery/personal-space/Profile/components/ ChipBadgeList.tsx, InlineEditCard.tsx; ui:constants/ constants.ts; ui:hooks/ authHooks.ts, useRoleSearch.ts; ui:hooks/discovery/personal-space/ useUserProfile.ts; ui:utils/ EntityNameUtils.ts, UserRoleUtils.ts
+- 쓰는 스키마 (1): schema:entity/teams/ user.json
 
 ## RowSkeleton.tsx
 - 이 파일을 씀 (1): ui:components/discovery/personal-space/Profile/ ProfileDetailsPanel.tsx
 - 이 파일이 씀 (2): ui-core:components/base/box/ box.tsx; ui-core:components/base/skeleton/ skeleton.tsx
 
 ## SettingsSection.tsx
-- 이 파일을 씀 (14): ui:components/discovery/personal-space/Profile/ ProfileDetailsPanel.tsx; ui:components/discovery/personal-space/Profile/tabs/platform-settings/ AppModeSettings.tsx, BrandUrlSettings.tsx, EmailSettings.tsx, LineageSettings.tsx, LoginSettings.tsx, ProfilerSettings.tsx, TableSchemaSettings.tsx, ThemeSettings.tsx, TimeFormatSettings.tsx; ui:components/discovery/personal-space/Profile/tabs/platform-settings/search/ GlobalSearchSettings.tsx, NumberSettingRow.tsx; ui:components/discovery/personal-space/Profile/tabs/preferences/ PreferencesPanel.tsx; ui:components/governance/glossary/ GlossarySettings.tsx
+- 이 파일을 씀 (15): ui:components/discovery/personal-space/Profile/ ProfileDetailsPanel.tsx; ui:components/discovery/personal-space/Profile/tabs/platform-settings/ AppModeSettings.tsx, BrandUrlSettings.tsx, EmailSettings.tsx, LineageSettings.tsx, LoginSettings.tsx, MetricSettings.tsx, ProfilerSettings.tsx, TableSchemaSettings.tsx, ThemeSettings.tsx, TimeFormatSettings.tsx; ui:components/discovery/personal-space/Profile/tabs/platform-settings/search/ GlobalSearchSettings.tsx, NumberSettingRow.tsx; ui:components/discovery/personal-space/Profile/tabs/preferences/ PreferencesPanel.tsx; ui:components/governance/glossary/ GlossarySettings.tsx
 - 이 파일이 씀 (4): ui-core:components/base/box/ box.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/foundations/ typography.tsx; ui:components/discovery/personal-space/Profile/components/ FieldRow.tsx
 
 ## TeamsRow.tsx

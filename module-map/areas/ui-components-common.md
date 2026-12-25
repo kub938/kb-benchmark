@@ -141,6 +141,7 @@ AvatarCarousel 안에서 아바타 하나를 그리는 AvatarCarouselItem 컴포
 ## ui:components/common/CustomPropertyTable/CustomPropertyCard/renderers
 커스텀 속성 카드의 유형별 값 렌더러. 날짜, 엔티티 참조, enum, 하이퍼링크, 마크다운, SQL, 테이블, 텍스트, 시간 간격 속성을 표시하고 편집한다.
 - 파일 16개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(EntityReferencePropertyValue.tsx); 이름은 그대로
 - 이어진 모듈: ui:components/common/CustomPropertyTable/CustomPropertyCard, ui:utils, ui:hooks/common, ui-core:components/base/box
 
 ## ui:components/common/CustomPropertyTable/TableTypeProperty
@@ -373,6 +374,7 @@ AI 사이드바와 맞춤 화면에서 도메인 범위를 보여주고 바꾸�
 ## ui:components/common/FilterSelectDropdown
 기존 AntD SearchDropdown 을 대체하는 FilterSelectDropdown. 같은 props 로 FilterSelect 코어 컴포넌트를 그린다.
 - 파일 1개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(FilterSelectDropdown.tsx); 이름은 그대로
 - 이어진 모듈: ui-core:, ui:components/AuditLog, ui:components/DataQuality/AddTestCaseList, ui:components/DataQuality/DataQualityDashboard
 
 ## ui:components/common/FocusTrap
@@ -414,7 +416,7 @@ RJSF 폼에서 코드 편집기로 값을 입력하는 CodeWidget 위젯.
 LDAP 그룹과 역할 매핑을 입력하는 LdapRoleMappingWidget 위젯.
 - 파일 1개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(LdapRoleMappingWidget.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:components/base/buttons, ui-core:icons, schema:entity/teams, ui-core:
+- 이어진 모듈: ui-core:components/base/buttons, ui-core:icons, ui-core:components/base/box, ui-core:components/base/card
 
 ## ui:components/common/Form/JSONSchema/JsonSchemaWidgets/ManifestJsonWidget
 매니페스트 JSON 입력 위젯. ManifestJsonWidget 과 parseManifestJson, validateEntry 등이 항목 필수값, 타입, 파티션 컬럼을 검증한다.
@@ -648,7 +650,7 @@ SQL 쿼리 내용을 읽기 전용으로 보여 주는 QueryViewer 컴포넌트.
 사용자나 팀에 할당된 역할(Roles)을 카드로 보여 주는 RolesCard 컴포넌트.
 - 파일 2개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(RolesCard.component.tsx, RolesCard.interfaces.ts); 이름은 그대로
-- 이어진 모듈: ui-core:icons, schema:entity/teams, ui-core:, ui-core:components/base/box
+- 이어진 모듈: ui-core:icons, ui:hooks, schema:entity, schema:entity/teams
 
 ## ui:components/common/RolesElement
 역할(Role) 하나를 이름 라벨로 보여 주는 RolesElement 컴포넌트.
@@ -670,8 +672,8 @@ SQL 쿼리 내용을 읽기 전용으로 보여 주는 QueryViewer 컴포넌트.
 
 ## ui:components/common/SelectableList
 항목을 불러와 목록에서 고르는 SelectableList 컴포넌트. SelectableListProps 로 선택 값과 조회 동작을 받는다.
-- 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(SelectableList.component.tsx); 이름은 그대로
+- 파일 3개
+- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: schema:entity/data, ui-core:components/base/buttons, ui:utils, schema:type
 
 ## ui:components/common/SelectionCardGroup
@@ -940,7 +942,7 @@ AI 모드(atoms) 용 프로필 사진 컴포넌트 ProfilePicture.
 AI 모드 드로어 훅 모음. useDrawer, useFormDrawer, useCompositeDrawer 와 헤더·본문·푸터 훅, 폼 힌트 토글(ShowHintToggle)을 제공한다.
 - 파일 8개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 6개 바뀜(useCompositeDrawer.tsx, useDrawer.tsx, useDrawerBody.tsx, useDrawerFooter.tsx, useDrawerHeader.tsx, useFormDrawer.tsx); 이름은 그대로
-- 이어진 모듈: ui-core:components/application/slideout-menus, ui:components/WorkflowDefinitions/WorkflowBuilder, ui:components/common/atoms/drawer/formHint, ui:components/DataQuality/AddDataQualityTest/components
+- 이어진 모듈: ui-core:components/application/slideout-menus, ui:pages/TagsPage, ui:components/WorkflowDefinitions/WorkflowBuilder, ui:components/common/atoms/drawer/formHint
 
 ## ui:components/common/atoms/drawer/formHint
 드로어 폼 힌트 열. FormHintHeader, FormHintDoc 이 활성 필드의 마크다운 설명을 보여 주고 FormHintEmptyState 가 빈 상태를 보여 준다.

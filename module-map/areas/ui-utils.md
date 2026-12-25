@@ -219,9 +219,9 @@ KPI 화면 유틸. KPIChartType 과 지표 옵션(KPIMetricTypeOptions), filterC
 
 ## ui:utils/MetricEntityUtils
 메트릭 화면 유틸리티. 상세 탭 구성, 유형·세분성 배지 표시, 계층 트리 행(MetricHierarchyUtils), 연결 자산 쿼리 필터를 만든다.
-- 파일 5개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(MetricDetailsClassBase.ts, MetricDisplayUtils.ts, MetricHierarchyUtils.ts, MetricUtils.tsx); 새 이름: getMetricLanguageLabel, getUnloadedMetricAncestorIds, getTopmostSelectedMetrics
-- 이어진 모듈: schema:entity/data, ui:enums, schema:system/ui, ui:components/ActivityFeed/ActivityFeedTab
+- 파일 6개
+- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
+- 이어진 모듈: schema:entity/data, ui:enums, ui:components/Metric/AddMetric, ui:components/Metric/MetricDefinitionCard
 
 ## ui:utils/MlModel
 ML 모델 상세 페이지 설정. MlModelClassBase 가 MlModelDetailPageTabProps 를 받아 탭 구성을 정의하고 확장할 수 있게 한다.
@@ -343,8 +343,8 @@ SPARQL 유틸리티. SparqlInference.utils 가 RDF 상태의 추론 수준을 �
 
 ## ui:utils/queryBuilder
 쿼리 빌더 유틸. 설정 생성, ElasticSearch·JsonLogic 변환, 태그·티어 변수 재작성, 트리 정리와 로드, 탐색 화면 URL 파라미터, 조건 결과 건수 조회를 맡는다.
-- 파일 9개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(jsonLogicNegation.ts, types.ts); 이름은 그대로
+- 파일 10개
+- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: ui:utils, ui:components/common/QueryBuilder, ui:enums, ui:components/Explore/AdvanceSearchProvider
 
 ## ui:utils/queryBuilderWidgets

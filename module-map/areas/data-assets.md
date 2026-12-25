@@ -139,7 +139,7 @@ UI 대시보드 데이터 모델 화면. DataModelDetails 와 DataModelsTable �
 ## ui:components/DataAssets/DataAssetSelectList
 데이터 자산 선택 목록 UI. DataAssetSelectList, DataAssetPickerShell, 행·개수 바·푸터·로딩 조각과 비동기로 옵션을 불러오는 useAsyncDataAssetOptions 훅을 둔다.
 - 파일 8개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(DataAssetPickerRow.tsx, DataAssetPickerShell.tsx); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(DataAssetPickerRow.tsx, DataAssetPickerShell.tsx, useAsyncDataAssetOptions.ts); 이름은 그대로
 - 이어진 모듈: ui:components/DataAssets/DataAssetAsyncSelectList, ui:utils, ui-core:components/base/box, ui-core:components/foundations
 
 ## ui:components/DataAssets/DataAssetsHeader

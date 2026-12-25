@@ -22,11 +22,11 @@ AI 모드 드로어 훅 모음. useDrawer, useFormDrawer, useCompositeDrawer 와
 - 이 파일이 씀 (2): ui-core:components/application/slideout-menus/ slideout-menu.tsx; ui:components/common/Loader/ Loader.tsx
 
 ## useDrawerFooter.tsx
-- 이 파일을 씀 (7): ui:components/Lineage/AddLineagePopover/ AddLineagePopover.tsx; ui:components/WorkflowDefinitions/WorkflowBuilder/ NodeConfigSidebar.tsx; ui:components/common/atoms/drawer/ index.ts, useCompositeDrawer.tsx; ui:pages/GlossaryTermRelationSettings/ GlossaryTermRelationSettings.tsx; ui:pages/IntakeForms/ IntakeFormDesignerModal.tsx; ui:pages/WorkflowDefinitions/WorkflowsPage/ WorkflowsPage.tsx
+- 이 파일을 씀 (9): ui:components/Lineage/AddLineagePopover/ AddLineagePopover.tsx; ui:components/WorkflowDefinitions/WorkflowBuilder/ NodeConfigSidebar.tsx; ui:components/common/atoms/drawer/ index.ts, useCompositeDrawer.tsx; ui:pages/GlossaryTermRelationSettings/ GlossaryTermRelationSettings.tsx; ui:pages/IntakeForms/ IntakeFormDesignerModal.tsx; ui:pages/TagsPage/ ClassificationFormDrawer.tsx, TagFormDrawer.tsx; ui:pages/WorkflowDefinitions/WorkflowsPage/ WorkflowsPage.tsx
 - 이 파일이 씀 (2): ui-core:components/application/slideout-menus/ slideout-menu.tsx; ui-core:components/base/buttons/ button.tsx
 
 ## useDrawerHeader.tsx
-- 이 파일을 씀 (9): ui:components/Lineage/AddLineagePopover/ AddLineagePopover.tsx; ui:components/WorkflowDefinitions/WorkflowBuilder/ NodeConfigSidebar.tsx, NodeFormSidebar.tsx; ui:components/common/atoms/drawer/ index.ts, useCompositeDrawer.tsx; ui:components/observability/Alerts/ AlertEditModal.component.tsx; ui:pages/GlossaryTermRelationSettings/ GlossaryTermRelationSettings.tsx; ui:pages/IntakeForms/ IntakeFormDesignerModal.tsx; ui:pages/WorkflowDefinitions/WorkflowsPage/ WorkflowsPage.tsx
+- 이 파일을 씀 (12): ui:components/Database/Profiler/TableProfiler/ProfilerSettingsModal/ ProfilerSettingsModal.tsx; ui:components/Lineage/AddLineagePopover/ AddLineagePopover.tsx; ui:components/WorkflowDefinitions/WorkflowBuilder/ NodeConfigSidebar.tsx, NodeFormSidebar.tsx; ui:components/common/atoms/drawer/ index.ts, useCompositeDrawer.tsx; ui:components/observability/Alerts/ AlertEditModal.component.tsx; ui:pages/GlossaryTermRelationSettings/ GlossaryTermRelationSettings.tsx; ui:pages/IntakeForms/ IntakeFormDesignerModal.tsx; ui:pages/TagsPage/ ClassificationFormDrawer.tsx, TagFormDrawer.tsx; ui:pages/WorkflowDefinitions/WorkflowsPage/ WorkflowsPage.tsx
 - 이 파일이 씀 (2): ui-core:components/application/slideout-menus/ slideout-menu.tsx; ui-core:components/foundations/featured-icon/ featured-icon.tsx
 
 ## useFormDrawer.tsx

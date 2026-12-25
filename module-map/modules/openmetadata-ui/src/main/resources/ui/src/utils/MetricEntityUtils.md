@@ -8,7 +8,7 @@
 - 쓰는 스키마 (2): schema:entity/data/ metric.json; schema:system/ui/ uiCustomization.json
 
 ## MetricDisplayUtils.ts
-- 이 파일을 씀 (6): ui:components/Metric/AddMetric/ AddMetricForm.tsx; ui:components/Metric/MetricDefinitionCard/ MetricDefinitionCard.tsx; ui:components/Metric/MetricHierarchyCard/ MetricHierarchyCard.tsx; ui:components/Metric/MetricVersion/ MetricVersion.utils.ts; ui:pages/MetricsPage/MetricListPage/ MetricListPage.tsx; ui:utils/entity/hover-card/ dataAssetHoverCard.configs.ts
+- 이 파일을 씀 (7): ui:components/Metric/AddMetric/ AddMetricForm.tsx; ui:components/Metric/MetricDefinitionCard/ MetricDefinitionCard.tsx; ui:components/Metric/MetricHierarchyCard/ MetricHierarchyCard.tsx; ui:components/Metric/MetricVersion/ MetricVersion.utils.ts; ui:pages/MetricsPage/MetricListPage/ MetricListPage.tsx; ui:utils/MetricEntityUtils/ MetricSettingsUtils.ts; ui:utils/entity/hover-card/ dataAssetHoverCard.configs.ts
 - 쓰는 스키마 (2): schema:entity/data/ metric.json; schema:type/ tagLabel.json
 
 ## MetricHierarchyUtils.ts
@@ -19,6 +19,11 @@
 - 이 파일을 씀 (3): ui:components/Glossary/GlossaryTerms/tabs/ AssetsTabs.component.tsx; ui:components/Metric/MetricAssetsTab/ MetricAssetsTab.tsx; ui:components/Metric/MetricDetails/ MetricDetails.tsx
 - 이 파일이 씀 (2): ui:enums/ codemirror.enum.ts, entity.enum.ts
 - 쓰는 스키마 (1): schema:entity/data/ metric.json
+
+## MetricSettingsUtils.ts
+- 이 파일을 씀 (5): ui:components/Metric/AddMetric/ AddMetricForm.tsx, AddMetricForm.utils.ts, useMetricCreateDrawer.tsx; ui:components/Metric/MetricDefinitionCard/ MetricDefinitionCard.tsx; ui:components/discovery/personal-space/Profile/tabs/platform-settings/ MetricSettings.tsx
+- 이 파일이 씀 (1): ui:utils/MetricEntityUtils/ MetricDisplayUtils.ts
+- 쓰는 스키마 (2): schema:api/configuration/ appConfiguration.json; schema:entity/data/ metric.json
 
 ## MetricUtils.tsx
 - 이 파일을 씀 (1): ui:utils/MetricEntityUtils/ MetricDetailsClassBase.ts

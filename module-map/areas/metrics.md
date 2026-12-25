@@ -6,9 +6,9 @@
 
 ## ui:components/Metric/AddMetric
 메트릭 추가 폼과 생성 서랍(AddMetricForm, useMetricCreateDrawer). transformMetricFormData 가 폼 값을 CreateMetric payload 로 바꾸고 접수 폼을 불러온다.
-- 파일 5개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AddMetricForm.tsx, useMetricCreateDrawer.tsx); 이름은 그대로
-- 이어진 모듈: ui:utils, ui:rest, schema:entity, ui-core:components/application/form-field
+- 파일 6개
+- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
+- 이어진 모듈: ui:utils, ui:hooks, ui:rest, ui:utils/MetricEntityUtils
 
 ## ui:components/Metric/MetricAssetsTab
 메트릭 상세의 자산 탭. MetricAssetsTab 이 메트릭과 연결된 데이터 자산 목록을 보여준다.

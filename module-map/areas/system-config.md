@@ -53,7 +53,6 @@ JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Tabl
 ## service:monitoring
 Micrometer 기반 메트릭과 모니터링. MicrometerBundle, JdbiMetricsPlugin, Jetty 메트릭, RequestLatencyContext 요청 지연 측정, IngestionProgressTracker, 서비스 상태 점검 Job을 제공한다.
 - 파일 20개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 9개 바뀜(IngestionProgressTracker.java, JettyMetrics.java, JettyMetricsIntegration.java, MetricsRequestFilter.java, MicrometerBundle.java, OntologyMetrics.java 외 3개); 새 이름: ServiceProgressSnapshot, threadUtilizationRatio, bindJettyMetrics, registerLegacyGauges, registerRequestCounters, registerResponseCounters, registerTrafficCounters, registerIntCounter, registerResponseCounter, registerTimeGauge, registerProcessCpuSeconds, recordCompaction 외 5개; 없어진 이름: recordInferenceRun
 - 이어진 모듈: service:jdbi3, service:, service:rdf, service:resources/services/ingestionpipelines
 
 ## service:resources/limits

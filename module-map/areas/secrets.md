@@ -63,7 +63,6 @@ Fernet 키 교체 도구. FernetKeyRotation 이 SQL 테이블과 Redis 의 저�
 ## service:resources/services/ingestionpipelines
 수집 파이프라인(IngestionPipeline) REST API. IngestionPipelineResource 가 생성, 조회, 배포, 실행을 맡고 IngestionPipelineSecrets, IngestionPipelineTriggers, ProgressSseManager 로 비밀값, 실행 권한, 진행률 SSE 를 처리한다.
 - 이 영역의 파일 1개 (폴더 전체 8개): IngestionPipelineSecrets.java
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(IngestionPipelineResource.java); 새 이름: lookupCheckpoints, putCheckpoint
 - 이어진 모듈: service:, service:secrets, service:security, service:security/policyevaluator
 
 ## service:secrets

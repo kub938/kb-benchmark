@@ -7,7 +7,7 @@ UI 에서 쓰는 TypeScript 인터페이스 정의 영역.
 ## ui:interface
 공용 TypeScript 인터페이스. 리니지, 검색 소스, 지식 센터, 워크플로 빌더, 데이터 인사이트, 쿼리 필터, 스토어, 사이드바 타입을 정의한다.
 - 파일 27개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(app-module.interface.ts, data-insight.interface.ts, search.interface.ts); 이름은 그대로
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(app-module.interface.ts, data-insight.interface.ts, search.interface.ts, store.interface.ts); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:rest, schema:entity/data, schema:entity/services
 
 ## ui:interface/common

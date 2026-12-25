@@ -66,7 +66,7 @@ SSO 설정에서 인증 제공자(ProviderOption)를 고르는 ProviderSelector 
 SSO 인증 설정을 입력하는 SSOConfigurationForm 폼. 배열 필드 템플릿과 SsoRolesSelectField 역할 선택 필드를 함께 둔다.
 - 파일 4개
 - ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(SSOConfigurationForm.interface.ts, SSOConfigurationForm.tsx, SsoConfigurationFormArrayFieldTemplate.tsx, SsoRolesSelectField.tsx); 새 이름: SecurityManagedPaths
-- 이어진 모듈: ui:components/SettingsSso, ui:utils, ui-core:components/foundations, schema:settings
+- 이어진 모듈: ui:components/SettingsSso, ui-core:components/foundations, ui:utils, schema:settings
 
 ## ui:components/SettingsSso/SSODocPanel
 SSO 설정 폼 옆에 제공자별 안내 문서를 보여주는 SSODocPanel. FIELD_MAPPINGS 로 스키마 필드를 문서 data-id 에 잇고 PROVIDER_FILE_MAP 으로 문서 파일을 고른다.
@@ -105,7 +105,7 @@ SSO 설정 저장 전에 후보 구성으로 로그인을 시험하는 Test Logi
 
 ## ui:hooks
 앱 전반의 React 훅 모음. useAppMode, useApplicationStore, useCuratedAssets, useDomainOverview, useDataEstate, useFqn, useWorkflow* 등을 둔다.
-- 이 영역의 파일 3개 (폴더 전체 111개): authHooks.ts, useAuthenticatedFile.ts, useAuthenticatedImage.ts
+- 이 영역의 파일 3개 (폴더 전체 113개): authHooks.ts, useAuthenticatedFile.ts, useAuthenticatedImage.ts
 - ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: ui:components/discovery/personal-space/Profile/tabs/members, ui:components/discovery/personal-space/Profile/components, ui:components/discovery/personal-space/Profile/tabs/access-control, ui:components/discovery/personal-space/Profile/tabs/applications
 

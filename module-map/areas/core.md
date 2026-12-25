@@ -121,13 +121,11 @@ JSON 파싱 실패를 나타내는 예외 클래스 JsonParsingException을 제�
 ## openmetadata-spec/src/main/java/org/openmetadata/sdk
 파이프라인 서비스(Airflow 등) 호출 규약. PipelineServiceClientInterface가 파이프라인 실행·로그·중단을 정의하고 RunOptions가 1회 실행 옵션을 담는다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(PipelineServiceClientInterface.java); 새 이름: addressesPipelinesByName
 - 이어진 모듈: service:jdbi3, service:clients/pipeline, service:resources/apps, schema:entity/services/ingestionPipelines
 
 ## openmetadata-spec/src/main/java/org/openmetadata/sdk/exception
 SDK 예외 클래스 모음. WebServiceException을 바탕으로 검색, CSV 내보내기, 파이프라인 서비스, 사용자 생성, 엔티티 업데이트 등 영역별 오류를 정의한다.
 - 파일 14개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(SearchException.java, SearchIndexNotFoundException.java, WebServiceException.java); 새 이름: withStatus, withStatus
 - 이어진 모듈: service:exception, service:search, service:jdbi3, service:clients/pipeline
 
 ## openmetadata-spec/src/main/java/org/openmetadata/search

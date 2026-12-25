@@ -15,7 +15,7 @@
 - 이 파일이 씀 (4): ui-core:components/base/badges/ badges.tsx; ui-core:components/base/box/ box.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ CornerDownLeft.tsx
 
 ## DataAssetPickerLoading.tsx
-- 이 파일을 씀 (2): ui:components/DataAssets/DataAssetAsyncSelectList/ DataAssetAsyncSelectList.tsx; ui:components/DataAssets/DataAssetSelectList/ DataAssetPickerShell.tsx
+- 이 파일을 씀 (1): ui:components/DataAssets/DataAssetSelectList/ DataAssetPickerShell.tsx
 - 이 파일이 씀 (2): ui-core:components/base/box/ box.tsx; ui-core:components/foundations/ typography.tsx
 
 ## DataAssetPickerRow.tsx

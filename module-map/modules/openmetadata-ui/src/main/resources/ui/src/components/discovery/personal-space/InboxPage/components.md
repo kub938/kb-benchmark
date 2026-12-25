@@ -78,7 +78,7 @@ Inbox 의 UI 조각들. ActivityFeedItem, ActivityToolbar, TaskDetailPanel, Task
 
 ## TaskAssigneeSelect.tsx
 - 이 파일을 씀 (1): ui:components/discovery/personal-space/InboxPage/components/ TaskActionCommentModal.tsx
-- 이 파일이 씀 (9): ui-core:/ index.ts; ui-core:icons/ User01.tsx; ui:components/common/ProfilePicture/ ProfilePicture.tsx; ui:enums/ entity.enum.ts, search.enum.ts; ui:rest/ miscAPI.ts; ui:utils/ APIUtils.ts, EntityNameUtils.ts, EntityReferenceUtils.ts
+- 이 파일이 씀 (10): ui-core:/ index.ts; ui-core:icons/ User01.tsx; ui:components/common/ProfilePicture/ ProfilePicture.tsx; ui:enums/ entity.enum.ts, search.enum.ts; ui:hooks/ useSearchPicker.ts; ui:rest/ miscAPI.ts; ui:utils/ APIUtils.ts, EntityNameUtils.ts, EntityReferenceUtils.ts
 - 쓰는 스키마 (1): schema:entity/ type.json
 
 ## TaskCommentRow.tsx

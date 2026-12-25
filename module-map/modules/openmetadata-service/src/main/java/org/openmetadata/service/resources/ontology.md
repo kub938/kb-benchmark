@@ -120,11 +120,11 @@
 
 ## RelationshipTypeResource.java
 - 이 파일을 씀 (1): service:jdbi3/ RelationshipTypeRepository.java
-- 이 파일이 씀 (12): service:/ Entity.java, OpenMetadataApplicationConfig.java; service:jdbi3/ ListFilter.java, RelationshipTypeRepository.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/ontology/ RelationshipTypeMapper.java, RelationshipTypeSeedLoader.java; service:security/ Authorizer.java; service:util/ FullyQualifiedName.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
+- 이 파일이 씀 (13): service:/ Entity.java, OpenMetadataApplicationConfig.java; service:jdbi3/ ListFilter.java, RelationshipTypeRepository.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/ontology/ RelationshipTypeMapper.java, RelationshipTypeSeedLoader.java; service:security/ Authorizer.java; service:seeding/ SeedDataGate.java; service:util/ FullyQualifiedName.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
 - 쓰는 스키마 (5): schema:api/data/ createRelationshipType.json, restoreEntity.json; schema:entity/data/ relationshipType.json; schema:type/ entityHistory.json, include.json
 - API (1): ui:rest/ ontologyAPI.ts
 
 ## RelationshipTypeSeedLoader.java
 - 이 파일을 씀 (1): service:resources/ontology/ RelationshipTypeResource.java
-- 이 파일이 씀 (5): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:jdbi3/ RelationshipTypeRepository.java, EntityRepository.java; service:ontology/ RelationshipTypeIds.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (6): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:jdbi3/ RelationshipTypeRepository.java, EntityRepository.java; service:ontology/ RelationshipTypeIds.java; service:search/ SearchRepository.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (2): schema:entity/data/ relationshipType.json; schema:type/ include.json

@@ -230,13 +230,18 @@ RDF 와 온톨로지 변환 및 SPARQL 계층. 용어집과 릴리스를 OWL, SK
 - 쓰는 스키마 (2): schema:type/ entityLineage.json, entityReference.json
 
 ## RdfLiveWrite.java
-- 이 파일을 씀 (3): service:rdf/ RdfLiveWriter.java, RdfRestorePlanner.java, RdfUpdater.java
+- 이 파일을 씀 (4): service:rdf/ RdfLiveWriteLane.java, RdfLiveWriter.java, RdfRestorePlanner.java, RdfUpdater.java
 - 이 파일이 씀 (6): service:/ Entity.java; service:jdbi3/ PipelineRepository.java; service:rdf/ RdfRepository.java, RdfUpdater.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (2): schema:type/ entityReference.json, entityRelationship.json
 
+## RdfLiveWriteLane.java
+- 이 파일을 씀 (1): service:rdf/ RdfLiveWriteStore.java
+- 이 파일이 씀 (3): service:/ Entity.java; service:rdf/ RdfLiveWrite.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 쓰는 스키마 (1): schema:type/ entityRelationship.json
+
 ## RdfLiveWriteStore.java
 - 이 파일을 씀 (6): service:rdf/ OntologyActiveGraph.java, RdfDisabledMark.java, RdfLiveWriter.java, RdfProjectionHealth.java, RdfUpdater.java; service:rdf/maintenance/ RdfStorageMaintenanceService.java
-- 이 파일이 씀 (4): service:monitoring/ OntologyMetrics.java; service:rdf/rebuild/ RdfLiveWritePause.java; service:rdf/storage/ RdfStorageMaintenanceException.java, RdfStorageUnsupportedException.java
+- 이 파일이 씀 (5): service:monitoring/ OntologyMetrics.java; service:rdf/ RdfLiveWriteLane.java; service:rdf/rebuild/ RdfLiveWritePause.java; service:rdf/storage/ RdfStorageMaintenanceException.java, RdfStorageUnsupportedException.java
 
 ## RdfLiveWriter.java
 - 이 파일을 씀 (1): service:rdf/ RdfUpdater.java
@@ -252,7 +257,7 @@ RDF 와 온톨로지 변환 및 SPARQL 계층. 용어집과 릴리스를 OWL, SK
 
 ## RdfProjectionLoaders.java
 - 이 파일을 씀 (1): service:rdf/ RdfRepository.java
-- 이 파일이 씀 (11): service:/ Entity.java; service:cache/ EntityCacheBypass.java; service:jdbi3/ CoreRelationshipDAOs.java; service:rdf/ OntologyActiveGraph.java, RdfEntityLiveness.java, RdfIndexingFields.java, RdfQualityEvidence.java, RdfUpdater.java; service:util/ LikeEscape.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
+- 이 파일이 씀 (12): service:/ Entity.java; service:cache/ EntityCacheBypass.java; service:jdbi3/ CoreRelationshipDAOs.java; service:rdf/ OntologyActiveGraph.java, RdfEntityLiveness.java, RdfIndexingFields.java, RdfQualityEvidence.java, RdfUpdater.java; service:util/ FreshReadScope.java, LikeEscape.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (4): schema:type/ entityLineage.json, entityReference.json, entityRelationship.json, include.json
 
 ## RdfProjectionStateResolver.java

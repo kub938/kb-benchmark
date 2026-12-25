@@ -72,7 +72,7 @@
 
 ## ChangeRequestVisibility.java
 - 이 파일을 씀 (3): service:resources/domains/ DomainResource.java; service:resources/governance/ ChangeRequestResource.java; service:resources/tasks/ TaskResource.java
-- 이 파일이 씀 (12): service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:governance/approval/ ChangeRequestService.java; service:governance/workflows/ Workflow.java, WorkflowVariableHandler.java; service:jdbi3/ TaskRepository.java; service:security/ AuthorizationException.java, Authorizer.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java, SubjectContext.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java
+- 이 파일이 씀 (13): service:/ Entity.java; service:exception/ EntityNotFoundException.java, EntityRelationshipNotFoundException.java; service:governance/approval/ ChangeRequestService.java; service:governance/workflows/ Workflow.java, WorkflowVariableHandler.java; service:jdbi3/ TaskRepository.java; service:security/ AuthorizationException.java, Authorizer.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java, SubjectContext.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java
 - 쓰는 스키마 (6): schema:entity/policies/accessControl/ resourceDescriptor.json; schema:entity/tasks/ task.json; schema:governance/changeRequest/ changeRequest.json, changeRevision.json; schema:type/ entityReference.json, include.json
 
 ## ChangeSelection.java

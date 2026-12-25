@@ -120,7 +120,7 @@ JWT 발급과 서명. JWTTokenGenerator 가 사용자와 봇, 세션 토큰을 �
 ## service:security/policyevaluator
 정책 평가 엔진. PolicyEvaluator 와 CompiledRule 이 SpEL 규칙을 평가하고 RuleEvaluator 의 isOwner, matchAnyTag 같은 조건 함수, SubjectContext, SubjectCache, ResourceContext 류가 주체와 대상을 제공한다.
 - 파일 30개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 9개 바뀜(CompiledRule.java, CreateResourceContext.java, ExpressionValidator.java, OperationContext.java, PolicyEvaluator.java, ResourceContext.java 외 3개); 새 이름: appliesTo, matchesOperation, governedEntityDomains, hasConditionalAllow, isConditionalAllow, isTypeLevel, PolicyStamp, membershipGeneration, newPoliciesCache, cachedPolicyStamp, userPolicyShardGeneration, policyLoadRevision 외 15개
+- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 10개 바뀜(CompiledRule.java, CreateResourceContext.java, ExpressionValidator.java, OperationContext.java, PolicyEvaluator.java, ResourceContext.java 외 4개); 새 이름: appliesTo, matchesOperation, governedEntityDomains, hasConditionalAllow, isConditionalAllow, isTypeLevel, PolicyStamp, membershipGeneration, newPoliciesCache, cachedPolicyStamp, userPolicyShardGeneration, policyLoadRevision 외 15개
 - 이어진 모듈: service:jdbi3, schema:type, service:security, service:resources/ontology
 
 ## service:security/saml

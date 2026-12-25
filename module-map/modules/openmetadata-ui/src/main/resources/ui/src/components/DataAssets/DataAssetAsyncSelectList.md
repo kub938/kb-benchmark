@@ -9,4 +9,4 @@
 
 ## DataAssetAsyncSelectList.tsx
 - 이 파일을 씀 (4): ui:components/Database/TableQueries/QueryUsedByOtherTable/ QueryUsedByOtherTable.component.tsx; ui:components/Lineage/AddLineagePopover/ AddLineagePopover.tsx; ui:pages/PlatformLineage/ PlatformLineage.tsx; ui:utils/CSV/ CSVUtilsClassBase.tsx
-- 이 파일이 씀 (11): ui-core:/ index.ts; ui-core:components/base/select/ select.tsx; ui:components/DataAssets/DataAssetAsyncSelectList/ DataAssetAsyncSelectList.interface.ts; ui:components/DataAssets/DataAssetSelectList/ DataAssetPickerCountBar.tsx, DataAssetPickerFooter.tsx, DataAssetPickerLoading.tsx, DataAssetPickerRow.tsx, useAsyncDataAssetOptions.ts; ui:components/common/ProfilePicture/ ProfilePicture.tsx; ui:enums/ entity.enum.ts, search.enum.ts
+- 이 파일이 씀 (10): ui-core:/ index.ts; ui-core:components/base/select/ select.tsx; ui:components/DataAssets/DataAssetAsyncSelectList/ DataAssetAsyncSelectList.interface.ts; ui:components/DataAssets/DataAssetSelectList/ DataAssetPickerCountBar.tsx, DataAssetPickerFooter.tsx, DataAssetPickerRow.tsx, useAsyncDataAssetOptions.ts; ui:components/common/ProfilePicture/ ProfilePicture.tsx; ui:enums/ entity.enum.ts, search.enum.ts

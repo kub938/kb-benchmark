@@ -166,9 +166,9 @@ JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Tabl
 
 ## service:resources/events
 이벤트와 알림 템플릿 REST API. EventResource 가 변경 이벤트를 조회하고 NotificationTemplateResource 가 템플릿의 목록·생성·수정과 미리보기 권한을 처리한다.
-- 파일 3개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(EventResource.java, NotificationTemplateResource.java); 이름은 그대로
-- 이어진 모듈: schema:api/events, schema:type, service:jdbi3, service:security
+- 파일 4개
+- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
+- 이어진 모듈: schema:type, service:jdbi3, service:security, service:security/policyevaluator
 
 ## service:resources/events/subscription
 알림 구독(EventSubscription) REST 리소스. EventSubscriptionResource 가 알림 조회, 생성, 수정과 테스트 전송을 맡고 DestinationTestSecrets 가 테스트 목적지의 비밀값을 처리한다.
