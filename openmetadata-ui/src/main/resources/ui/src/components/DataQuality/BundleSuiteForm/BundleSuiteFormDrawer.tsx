@@ -15,6 +15,7 @@ import { AxiosError } from 'axios';
 import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
+import { DISABLED } from '../../../constants/constants';
 import { DEFAULT_SCHEDULE_CRON_DAILY } from '../../../constants/Schedular.constants';
 import { useAirflowStatus } from '../../../context/AirflowStatusProvider/AirflowStatusProvider';
 import { usePermissionProvider } from '../../../context/PermissionProvider/PermissionProvider';
@@ -57,7 +58,8 @@ const BundleSuiteFormDrawer: FC<BundleSuiteFormDrawerProps> = ({
 }: BundleSuiteFormDrawerProps) => {
   const { t } = useTranslation();
   const { currentUser } = useApplicationStore();
-  const { isAirflowAvailable } = useAirflowStatus();
+  const { isAirflowAvailable, platform } = useAirflowStatus();
+  const canDeployPipeline = isAirflowAvailable && platform !== DISABLED;
   const { permissions } = usePermissionProvider();
   const { ingestionPipeline } = permissions;
 
@@ -130,13 +132,15 @@ const BundleSuiteFormDrawer: FC<BundleSuiteFormDrawerProps> = ({
       try {
         const pipeline = buildBundlePipelinePayload(values, testSuite);
         const created = await addIngestionPipeline(pipeline);
-        if (isAirflowAvailable) {
+        if (canDeployPipeline) {
           await deployIngestionPipelineById(created.id ?? '');
         }
         showSuccessToast(
-          t('message.pipeline-deployed-successfully', {
-            pipelineName: getEntityName(created),
-          })
+          canDeployPipeline
+            ? t('message.pipeline-deployed-successfully', {
+                pipelineName: getEntityName(created),
+              })
+            : t('server.create-entity-success', { entity: t('label.pipeline') })
         );
       } catch (error) {
         showErrorToast(
@@ -145,7 +149,7 @@ const BundleSuiteFormDrawer: FC<BundleSuiteFormDrawerProps> = ({
         );
       }
     },
-    [isAirflowAvailable, t]
+    [canDeployPipeline, t]
   );
 
   const createSuite = useCallback(async (payload: CreateTestSuite) => {

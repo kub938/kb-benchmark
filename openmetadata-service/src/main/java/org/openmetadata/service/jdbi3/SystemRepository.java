@@ -80,6 +80,7 @@ import org.openmetadata.schema.configuration.SecurityConfiguration;
 import org.openmetadata.schema.configuration.WorkflowSettings;
 import org.openmetadata.schema.email.SmtpSettings;
 import org.openmetadata.schema.entity.app.App;
+import org.openmetadata.schema.entity.services.ingestionPipelines.PipelineServiceClientPlatform;
 import org.openmetadata.schema.entity.services.ingestionPipelines.PipelineServiceClientResponse;
 import org.openmetadata.schema.exception.JsonParsingException;
 import org.openmetadata.schema.security.client.OidcClientConfig;
@@ -2093,6 +2094,9 @@ public class SystemRepository implements DeploymentSettingPreparer {
     if (pipelineServiceClient != null) {
       try {
         PipelineServiceClientResponse pipelineResponse = pipelineServiceClient.getServiceStatus();
+        if (PipelineServiceClientPlatform.DISABLED.value().equals(pipelineResponse.getPlatform())) {
+          return getDisabledPipelineServiceClientValidation();
+        }
         if (pipelineResponse.getCode() == 200) {
           return new StepValidation()
               .withDescription(ValidationStepDescription.PIPELINE_SERVICE_CLIENT.key)
@@ -2115,6 +2119,10 @@ public class SystemRepository implements DeploymentSettingPreparer {
             .withMessage(e.getMessage());
       }
     }
+    return getDisabledPipelineServiceClientValidation();
+  }
+
+  private StepValidation getDisabledPipelineServiceClientValidation() {
     return new StepValidation()
         .withDescription(ValidationStepDescription.PIPELINE_SERVICE_CLIENT.key)
         .withPassed(Boolean.FALSE)

@@ -24,6 +24,7 @@ import {
 } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
+import { DISABLED } from '../../../../constants/constants';
 import { DEFAULT_SCHEDULE_CRON_DAILY } from '../../../../constants/Schedular.constants';
 import { useAirflowStatus } from '../../../../context/AirflowStatusProvider/AirflowStatusProvider';
 import { useLimitStore } from '../../../../context/LimitsProvider/useLimitsStore';
@@ -123,7 +124,8 @@ const TestCaseFormDrawer: FC<TestCaseFormDrawerProps> = ({
 }: TestCaseFormDrawerProps) => {
   const { t } = useTranslation();
   const { getResourceLimit } = useLimitStore();
-  const { isAirflowAvailable } = useAirflowStatus();
+  const { isAirflowAvailable, platform } = useAirflowStatus();
+  const canDeployPipeline = isAirflowAvailable && platform !== DISABLED;
   const { permissions } = usePermissionProvider();
   const { ingestionPipeline } = permissions;
   // Resource-level permission (usePermissionProvider().permissions.ingestionPipeline) —
@@ -226,11 +228,11 @@ const TestCaseFormDrawer: FC<TestCaseFormDrawerProps> = ({
       });
 
       const ingestion = await addIngestionPipeline(pipeline);
-      if (isAirflowAvailable && ingestionPipelineFlags.canEditAll) {
+      if (canDeployPipeline && ingestionPipelineFlags.canEditAll) {
         await deployIngestionPipelineById(ingestion.id ?? '');
       }
     },
-    [formContext, testSuite, table, isAirflowAvailable, ingestionPipelineFlags]
+    [formContext, testSuite, table, canDeployPipeline, ingestionPipelineFlags]
   );
 
   const handleEditSubmit = useCallback(

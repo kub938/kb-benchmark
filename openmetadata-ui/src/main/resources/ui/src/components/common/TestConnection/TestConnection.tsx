@@ -27,6 +27,7 @@ import cx from 'classnames';
 import { isEmpty, isEqual, toNumber } from 'lodash';
 import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { DISABLED } from '../../../constants/constants';
 import { AIRFLOW_DOCS } from '../../../constants/docs.constants';
 import {
   FETCHING_EXPIRY_TIME,
@@ -174,7 +175,10 @@ const TestConnection: FC<TestConnectionProps> = ({
   extraInfo,
 }) => {
   const { t } = useTranslation();
-  const { isAirflowAvailable } = useAirflowStatus();
+  const { isAirflowAvailable: isStatusAvailable, platform } =
+    useAirflowStatus();
+  // A disabled client reports a successful status but cannot run a workflow
+  const isAirflowAvailable = isStatusAvailable && platform !== DISABLED;
   const isAiMode = useIsAiMode();
   const { extensionRegistry } = useApplicationsProvider();
   const failureActions = isAiMode

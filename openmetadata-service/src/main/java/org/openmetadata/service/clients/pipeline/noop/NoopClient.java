@@ -21,6 +21,7 @@ import org.openmetadata.schema.entity.app.App;
 import org.openmetadata.schema.entity.app.AppMarketPlaceDefinition;
 import org.openmetadata.schema.entity.automations.Workflow;
 import org.openmetadata.schema.entity.services.ingestionPipelines.IngestionPipeline;
+import org.openmetadata.schema.entity.services.ingestionPipelines.PipelineServiceClientPlatform;
 import org.openmetadata.schema.entity.services.ingestionPipelines.PipelineServiceClientResponse;
 import org.openmetadata.schema.entity.services.ingestionPipelines.PipelineStatus;
 import org.openmetadata.sdk.exception.PipelineServiceClientException;
@@ -36,22 +37,27 @@ public class NoopClient extends PipelineServiceClient {
 
   @Override
   public PipelineServiceClientResponse getServiceStatusInternal() {
-    return null;
+    return new PipelineServiceClientResponse()
+        .withCode(200)
+        .withReason("Pipeline Client Disabled")
+        .withPlatform(PipelineServiceClientPlatform.DISABLED.value());
   }
 
   @Override
   public PipelineServiceClientResponse runAutomationsWorkflow(Workflow workflow) {
-    return null;
+    throw new PipelineServiceClientException(
+        String.format(EXCEPTION_MSG, "runAutomationsWorkflow"));
   }
 
   @Override
   public PipelineServiceClientResponse runApplicationFlow(App application) {
-    return null;
+    throw new PipelineServiceClientException(String.format(EXCEPTION_MSG, "runApplicationFlow"));
   }
 
   @Override
   public PipelineServiceClientResponse validateAppRegistration(AppMarketPlaceDefinition app) {
-    return null;
+    throw new PipelineServiceClientException(
+        String.format(EXCEPTION_MSG, "validateAppRegistration"));
   }
 
   @Override
