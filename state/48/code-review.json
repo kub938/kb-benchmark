@@ -1,0 +1,32 @@
+{
+  "verdict": "merge",
+  "summary": "머지해도 됩니다. 정확히 일치하는 컬럼이 없을 때만 대소문자를 무시해 찾고 후보가 하나일 때만 연결하므로, 이슈의 기대 결과 세 가지를 모두 만족합니다. 정확 일치 경로와 저장 단계 검증은 그대로이며, 코드를 따라가 확인한 범위에서 고쳐야 할 문제는 찾지 못했습니다.",
+  "criteria": [
+    {
+      "id": "AC-1",
+      "met": true,
+      "reason": "`extractColumnLineage`는 입력 필드와 출력 필드 모두 `DatasetColumns.columnFqn`으로 바꾼다. `UserUUID`는 정확 일치가 없어 `onlyFqnIgnoringCase`로 가고, 유일한 후보 `useruuid`의 저장 FQN을 돌려준다. 이 값은 `LineageRepository.validateLineageDetails`가 비교하는 저장 컬럼의 FQN과 같으므로 저장 단계에서도 버려지지 않는다."
+    },
+    {
+      "id": "AC-2",
+      "met": true,
+      "reason": "`columnFqn`은 `fqnsByFieldPath`에서 보낸 이름을 정확 일치로 먼저 찾고, 결과가 없을 때만 대소문자 무시 검색을 한다. 맵의 키는 대소문자를 구분하므로 `id`와 `Id`가 각각 자기 컬럼에 연결된다."
+    },
+    {
+      "id": "AC-3",
+      "met": true,
+      "reason": "`ID`는 `id`와 `Id` 두 개에 걸려 `matches.size() == 1`이 아니므로 null이 되고 `<테이블 FQN>.ID`가 남는다. 후보가 둘이면 `toStoredName` 검색으로 넘어가지 않는다. `validateLineageDetails`의 이름 비교는 대소문자를 구분하는 `Set.contains`라서 이 값은 저장 단계에서 버려진다."
+    },
+    {
+      "id": "AC-4",
+      "met": true,
+      "reason": "`fqnsByFieldPath`는 구조체 자식을 `address.zipcode` 경로로 담으므로 `Address.ZipCode`가 `equalsIgnoreCase`로 일치한다. `A>B`는 보낸 그대로는 후보가 없어 `toStoredName` 결과인 `A__reserved__arrow__B`로 다시 찾고 `a__reserved__arrow__b`에 일치한다."
+    }
+  ],
+  "findings": [],
+  "manual_checks": [
+    "새 테스트는 `OpenLineageMapper`만 확인하는 단위 테스트입니다. 컬럼이 소문자로 저장된 테이블에 대소문자가 섞인 이벤트를 `POST /api/v1/openlineage/lineage`로 보내고, `GET /api/v1/lineage/table/name/<FQN>`과 lineage 화면에 컬럼 연결이 나타나는지 한 번 확인하세요.",
+    "대소문자를 구분하는 소스에서 `ID`와 `id`가 서로 다른 컬럼인데 카탈로그에 하나만 수집돼 있으면, 다른 철자의 필드도 그 컬럼에 연결됩니다. 이슈의 기대 결과에 따른 동작이지만 모든 테이블 서비스에 적용해도 되는지 판단이 필요합니다.",
+    "Python 커넥터의 `_match_column_fqn`은 계획대로 바꾸지 않아 대소문자만 다른 컬럼이 여럿이면 첫 후보를 고릅니다. 이 경우 REST API 경로와 결과가 다를 수 있으므로 별도 이슈로 맞출지 정하세요."
+  ]
+}
