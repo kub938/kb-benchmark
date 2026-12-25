@@ -1,0 +1,8 @@
+{ "files": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageMapper.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageColumnMapper.java",
+  "openmetadata-service/src/test/java/org/openmetadata/service/openlineage/OpenLineageMapperTest.java",
+  "openmetadata-service/src/test/java/org/openmetadata/service/openlineage/OpenLineageColumnMapperTest.java",
+  "docs/decisions/2026-11-01-openlineage-fields-resolve-against-stored-columns.md",
+  "openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/OpenLineageLineageResolutionIT.java"
+] }

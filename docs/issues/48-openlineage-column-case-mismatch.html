@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#48 컬럼 이름의 대소문자가 다르면 OpenLineage 컬럼 lineage가 사라짐</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }
+  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; }
+  .ln { color: var(--muted); user-select: none; display: inline-block; width: 4ch; text-align: right; margin-right: 12px; }
+  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }
+  .diagram { overflow-x: auto; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .diagram svg text { fill: var(--text); font: 13px -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }
+  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .diagram svg text.edge-label { fill: var(--muted); font-size: 11px; }
+  .legend { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+  .legend .swatch { width: 14px; height: 14px; border-radius: 3px; background: var(--hot-soft); border: 1.5px solid var(--hot); }
+  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }
+  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  ol.flow li.hot { border-left-color: var(--hot); }
+  ol.flow li.hot::before { background: var(--hot); color: #fff; }
+  ul.files { padding-left: 18px; overflow-wrap: anywhere; }
+  h3 code { overflow-wrap: anywhere; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">
+    <span><a href="https://github.com/kub938/kb-benchmark/issues/48">이슈 #48</a></span>
+    <span>작성 기준 커밋 <code>4694e12c2</code></span>
+    <span>2026-12-25</span>
+  </div>
+  <h1>컬럼 이름의 대소문자가 다르면 OpenLineage 컬럼 lineage가 사라짐</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card">
+    <dl>
+      <dt>문제</dt><dd><code>POST /api/v1/openlineage/lineage</code>로 받은 이벤트의 컬럼 이름이 저장된 컬럼 이름과 대소문자만 달라도(<code>UserUUID</code> ↔ <code>useruuid</code>) 컬럼 lineage 항목이 버려지고, 요청은 성공하며 테이블 간 edge만 저장된다. 기대 동작은 대소문자만 다른 저장 컬럼에 연결하되 정확히 같은 이름을 우선하고, 정확히 같은 것 없이 후보가 둘 이상이면 연결하지 않는 것이다.</dd>
+      <dt>문제 원인</dt><dd>
+        <ol>
+          <li>서버가 필드 이름을 저장 컬럼에서 정확한 철자와 예약어 변환 철자로만 찾는다. <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageMapper.java#L73-L79">OpenLineageMapper.java:73-79</a></li>
+          <li>못 찾으면 <code>datasetFqn + "." + field</code>(이벤트 철자 그대로)로 대체한다. <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageMapper.java#L78-L78">OpenLineageMapper.java:78</a></li>
+          <li>저장 전 검증이 대소문자를 구분해 비교하고, 맞지 않는 항목을 debug 로그만 남기고 제거한다. <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/LineageRepository.java#L986-L1022">LineageRepository.java:986-1022</a></li>
+        </ol>
+      </dd>
+      <dt>결과</dt><dd>컬럼 lineage가 소리 없이 사라지고 테이블 수준 lineage만 남는다. 이슈의 사례에서는 27개 컬럼 중 원래 소문자였던 1개만 연결됐고, 성공 응답에 경고가 없어 사용자는 누락을 알 수 없다.</dd>
+    </dl>
+  </div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 720 420" role="img" aria-label="모듈 관계도">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+
+      <g class="node"><rect x="260" y="10" width="200" height="50" rx="8"/><text x="360" y="40" text-anchor="middle">OpenLineageResource</text></g>
+      <path class="edge" d="M360,60 L360,120" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="370" y="94">mapRunEvent (추정)</text>
+
+      <g class="node hot"><rect x="260" y="120" width="200" height="50" rx="8"/><text x="360" y="150" text-anchor="middle">OpenLineageMapper</text></g>
+
+      <path class="edge" d="M290,170 L110,250" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="190" y="200" text-anchor="end">resolveDataset · storedColumns</text>
+      <path class="edge" d="M360,170 L360,250" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="368" y="232">fqnsByFieldPath</text>
+      <path class="edge" d="M430,170 L610,250" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="530" y="200">AddLineage (columnsLineage)</text>
+
+      <g class="node"><rect x="10" y="250" width="210" height="50" rx="8"/><text x="115" y="280" text-anchor="middle">OpenLineageEntityResolver</text></g>
+      <g class="node hot"><rect x="255" y="250" width="210" height="50" rx="8"/><text x="360" y="280" text-anchor="middle">OpenLineageColumnMapper</text></g>
+      <g class="node"><rect x="500" y="250" width="210" height="50" rx="8"/><text x="605" y="280" text-anchor="middle">LineageRepository</text></g>
+
+      <path class="edge" d="M360,360 L360,300" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="368" y="334">toColumns</text>
+      <g class="node"><rect x="255" y="360" width="210" height="50" rx="8"/><text x="360" y="390" text-anchor="middle">OpenLineageEntityCreator</text></g>
+
+      <g class="node"><rect x="500" y="360" width="210" height="50" rx="8"/><text x="605" y="381" text-anchor="middle">OpenlineageSource (Python)</text><text class="edge-label" x="605" y="399" text-anchor="middle">참고: 이미 대소문자 무시</text></g>
+    </svg>
+    <div class="legend"><span class="swatch"></span>빨간색 칸 = 이슈 발생 지점</div>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <ol class="flow">
+      <li>Athena/Glue 커넥터가 Iceberg 테이블을 수집해 컬럼을 <code>useruuid</code>로 저장한다.</li>
+      <li>Spark가 <code>UserUUID</code> 컬럼이 든 입력·출력 데이터셋과 <code>columnLineage</code> facet이 있는 이벤트를 <code>POST /api/v1/openlineage/lineage</code>로 보낸다.</li>
+      <li><code>OpenLineageMapper.planEvent</code>가 입력·출력을 테이블에 연결한다. <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageMapper.java#L130-L153">OpenLineageMapper.java:130-153</a></li>
+      <li><code>buildEdges</code> → <code>extractColumnLineage</code>가 출력 데이터셋의 저장 컬럼을 읽어 <code>DatasetColumns</code>를 만들고(<code>readColumns</code>), facet의 각 필드를 처리한다. <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageMapper.java#L352-L410">OpenLineageMapper.java:352-410</a></li>
+      <li class="hot">입력·출력 필드마다 <code>columnFqn("UserUUID")</code>를 부른다. 맵 키는 <code>useruuid</code>라서 직접 조회와 <code>toStoredName</code> 조회가 모두 null이고, <code>datasetFqn.UserUUID</code>로 대체된다. <span class="badge hot">증상 발생</span></li>
+      <li><code>buildEdge</code>가 이 값으로 <code>columnsLineage</code>를 담은 <code>AddLineage</code>를 만든다.</li>
+      <li class="hot"><code>LineageRepository.validateLineageDetails</code>가 <code>toColumns.contains("UserUUID")</code>에서 실패해 항목을 버린다. fromColumns가 모두 실패해도 버리며 <code>LOG.debug</code>만 남는다. <span class="badge hot">증상 발생</span></li>
+      <li>테이블 edge만 저장되고 응답은 성공이다. lineage 화면이나 <code>GET /api/v1/lineage/table/name/&lt;FQN&gt;</code>에 컬럼 연결이 없다.</li>
+    </ol>
+  </div>
+
+  <h2>모듈별 상세 동작</h2>
+
+  <div class="card hot">
+    <h3><code>openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageMapper.java</code> <span class="badge role">서비스(변환기)</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>OpenLineage 실행 이벤트를 <code>AddLineage</code> edge 목록으로 바꾸고, 컬럼 lineage의 필드 이름을 저장 컬럼 FQN으로 해석한다.</dd>
+      <dt>입력</dt><dd><code>OpenLineageRunEvent</code>, <code>updatedBy</code></dd>
+      <dt>동작</dt><dd><code>extractColumnLineage</code>가 출력 컬럼은 <code>readColumns(outputRef)</code>로, 입력 컬럼은 <code>inputColumns</code> 캐시를 거쳐 읽고 <code>DatasetColumns.columnFqn</code>으로 FQN을 만든다. 입력과 출력 모두 같은 함수를 쓰므로 양쪽이 영향을 받는다.</dd>
+      <dt>출력</dt><dd><code>columnsLineage</code>가 담긴 <code>AddLineage</code></dd>
+      <dt>이슈 관계</dt><dd>고칠 곳. 조회가 정확 일치(와 예약어 변환)뿐이고 대소문자 무시 단계가 없다. <code>toColumn</code>이 안 맞거나 <code>fromColumns</code>가 모두 안 맞으면 항목이 사라진다(391-399줄).</dd>
+    </dl>
+    <pre><code><span class="ln">73</span>private record DatasetColumns(String datasetFqn, Map&lt;String, String&gt; fqnsByFieldPath) {
+<span class="ln">74</span>  String columnFqn(String field) {
+<span class="hl"><span class="ln">75</span>    String storedFqn =</span>
+<span class="hl"><span class="ln">76</span>        fqnsByFieldPath.getOrDefault(</span>
+<span class="hl"><span class="ln">77</span>            field, fqnsByFieldPath.get(OpenLineageColumnMapper.toStoredName(field)));</span>
+<span class="hl"><span class="ln">78</span>    return storedFqn != null ? storedFqn : datasetFqn + "." + field;</span>
+<span class="ln">79</span>  }
+<span class="ln">80</span>}</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageMapper.java#L73-L80">OpenLineageMapper.java:73-80</a>
+    <pre><code><span class="ln">391</span>DatasetColumns input =
+<span class="ln">392</span>    inputColumns.computeIfAbsent(inputOlName, name -&gt; readColumns(inputRef));
+<span class="ln"></span>...
+<span class="hl"><span class="ln">395</span>    .add(input.columnFqn(inputField.getField()));</span>
+<span class="ln"></span>...
+<span class="hl"><span class="ln">399</span>String toColumn = outputColumns.columnFqn(outputColumnName);</span></code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageMapper.java#L391-L399">OpenLineageMapper.java:391-399</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageColumnMapper.java</code> <span class="badge role">유틸(정적 변환기)</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>스키마 facet을 <code>Column</code>으로 바꾸고, 저장 컬럼의 점 경로 → FQN 맵을 만든다.</dd>
+      <dt>입력</dt><dd><code>List&lt;Column&gt;</code>(저장 컬럼), 필드 이름</dd>
+      <dt>동작</dt><dd><code>addFqnsByFieldPath</code>가 컬럼과 자식을 재귀하며 <code>parentPath + column.getName()</code>을 키로 FQN을 넣는다. 같은 철자의 키는 나중 것이 덮어쓴다. <code>toStoredName</code>(119-136줄)은 <code>::</code>, <code>&gt;</code>, <code>"</code>, 제어문자만 바꾸고 대소문자는 바꾸지 않는다.</dd>
+      <dt>출력</dt><dd><code>Map&lt;String,String&gt;</code></dd>
+      <dt>이슈 관계</dt><dd>고칠 곳 후보. 대소문자 무시 색인과 모호성 판단을 여기에 둘 수 있다. <code>toStoredName</code>은 컬럼을 새로 만들 때(<code>toColumn</code>)도 쓰므로, 생성 컬럼 이름이 원래 철자를 유지하려면 거기에 소문자 변환을 넣으면 안 된다. <span class="badge guess">추정</span></dd>
+    </dl>
+    <pre><code><span class="ln">143</span>static Map&lt;String, String&gt; fqnsByFieldPath(List&lt;Column&gt; columns) {
+<span class="hl"><span class="ln">144</span>  Map&lt;String, String&gt; fqnsByFieldPath = new HashMap&lt;&gt;();</span>
+<span class="ln">145</span>  addFqnsByFieldPath(columns, "", fqnsByFieldPath);
+<span class="ln">146</span>  return fqnsByFieldPath;
+<span class="ln">147</span>}
+<span class="ln"></span>...
+<span class="ln">151</span>  for (Column column : listOrEmpty(columns)) {
+<span class="ln">152</span>    String path = parentPath + column.getName();
+<span class="hl"><span class="ln">153</span>    fqnsByFieldPath.put(path, column.getFullyQualifiedName());</span>
+<span class="ln">154</span>    addFqnsByFieldPath(column.getChildren(), path + ".", fqnsByFieldPath);</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageColumnMapper.java#L143-L156">OpenLineageColumnMapper.java:143-156</a>
+  </div>
+
+  <div class="card">
+    <h3><code>openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageEntityResolver.java</code> <span class="badge role">서비스</span></h3>
+    <dl>
+      <dt>역할</dt><dd>데이터셋을 테이블·컨테이너에 연결하고, 매핑에 쓸 저장 컬럼을 읽는다.</dd>
+      <dt>입력</dt><dd>데이터셋 (<code>resolveDataset</code>, <code>storedColumns</code>)</dd>
+      <dt>동작</dt><dd><code>storedColumns</code>는 데이터셋이 TABLE일 때만 <code>Entity.getEntity(TABLE, id, columns, NON_DELETED)</code>로 컬럼을 읽는다.</dd>
+      <dt>출력</dt><dd>저장 컬럼 목록. TABLE이 아니면 빈 목록</dd>
+      <dt>이슈 관계</dt><dd>컬럼 목록을 제공하는 전제 모듈이며 수정 대상은 아니다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageEntityResolver.java#L129-L138">OpenLineageEntityResolver.java:129-138</a>
+  </div>
+
+  <div class="card">
+    <h3><code>openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/LineageRepository.java</code> <span class="badge role">저장소</span></h3>
+    <dl>
+      <dt>역할</dt><dd>lineage edge를 저장하기 전에 컬럼 lineage를 검증한다.</dd>
+      <dt>입력</dt><dd><code>from</code>, <code>to</code> 참조, <code>LineageDetails</code></dd>
+      <dt>동작</dt><dd><code>getChildrenNames</code>로 얻은 실제 컬럼 이름 집합을 <code>Set.contains</code>(대소문자 구분)로 비교한다.</dd>
+      <dt>출력</dt><dd>일치하지 않는 항목이나 fromColumn을 제거한다. debug 로그만 남고 응답에는 경고가 없다.</dd>
+      <dt>이슈 관계</dt><dd>증상이 최종 발생하는 곳이다. 다만 다른 REST 호출자도 쓰는 검증이라 여기서 대소문자를 무시하면 영향 범위가 넓어지므로, 고치지 않는 편이 안전하다. <span class="badge guess">추정</span></dd>
+    </dl>
+    <pre><code><span class="ln">997</span>if (!toColumns.contains(
+<span class="ln">998</span>    columnLineage.getToColumn().replace(to.getFullyQualifiedName() + ".", ""))) {
+<span class="ln">999</span>  LOG.debug("Invalid toColumn: {}", columnLineage.getToColumn());
+<span class="ln">1000</span>  continue;
+<span class="ln"></span>...
+<span class="hl"><span class="ln">1005</span>  if (!fromColumns.contains(fromColumn.replace(from.getFullyQualifiedName() + ".", ""))) {</span></code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/LineageRepository.java#L986-L1022">LineageRepository.java:986-1022</a>
+  </div>
+
+  <div class="card">
+    <h3><code>ingestion/src/metadata/ingestion/source/pipeline/openlineage/metadata.py</code> <span class="badge role">Python 커넥터</span></h3>
+    <dl>
+      <dt>역할</dt><dd>같은 이벤트를 커넥터 방식으로 처리한다.</dd>
+      <dt>입력</dt><dd>OpenLineage 이벤트</dd>
+      <dt>동작</dt><dd><code>_match_column_fqn</code>이 <code>lower()</code>로 대소문자를 무시해 비교한다.</dd>
+      <dt>출력</dt><dd>첫 번째로 일치한 컬럼 FQN</dd>
+      <dt>이슈 관계</dt><dd>서버 매칭 정책을 맞출 때의 참고용이다. 첫 일치를 반환하므로 모호성 처리는 서버 요구와 다르다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/ingestion/src/metadata/ingestion/source/pipeline/openlineage/metadata.py#L615-L628">metadata.py:615-628</a>
+  </div>
+
+  <div class="card">
+    <h3><code>docs/decisions/2026-11-01-openlineage-fields-resolve-against-stored-columns.md</code> <span class="badge role">ADR</span></h3>
+    <dl>
+      <dt>역할</dt><dd>서버 매칭 규칙(정확 일치 → 예약어 → <code>&lt;datasetFqn&gt;.&lt;field&gt;</code>)을 정의한다.</dd>
+      <dt>입력</dt><dd>해당 없음 (결정 문서)</dd>
+      <dt>동작</dt><dd>"Guard" 목록의 테스트가 동작을 고정한다. 서버가 대소문자를 구분하는지는 적혀 있지 않다.</dd>
+      <dt>출력</dt><dd>해당 없음</dd>
+      <dt>이슈 관계</dt><dd>규칙을 바꾸면 Decision 절을 함께 고쳐야 한다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/docs/decisions/2026-11-01-openlineage-fields-resolve-against-stored-columns.md">ADR 문서</a>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li><code>OpenLineageResource</code>가 <code>OpenLineageMapper.mapRunEvent</code>를 부르는 코드와 <code>AddLineage</code>를 <code>LineageRepository</code>로 넘기는 경로는 직접 읽지 않았다. <span class="badge guess">추정</span></li>
+    <li><code>OpenLineageMapperTest</code>, <code>OpenLineageLineageResolutionIT</code>의 기존 케이스가 대소문자 동작을 고정하는지는 확인하지 못했다.</li>
+    <li>점이 든 이름과 구조체 자식이 같은 경로를 공유하는 기존 제약(ADR Consequences)이 대소문자 무시 매칭과 겹칠 때의 우선순위.</li>
+    <li>Athena/Glue 외 저장소에서 대소문자가 섞인 컬럼이 저장되는 경우의 영향.</li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul class="files">
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageMapper.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageMapper.java</code></a> — 컬럼 FQN 조회와 대체 (<code>DatasetColumns.columnFqn</code>)</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageColumnMapper.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageColumnMapper.java</code></a> — 저장 컬럼 → 필드 경로 맵 (<code>fqnsByFieldPath</code>), <code>toStoredName</code></li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageEntityResolver.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageEntityResolver.java</code></a> — <code>storedColumns</code></li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/LineageRepository.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/LineageRepository.java</code></a> — <code>validateLineageDetails</code>가 컬럼 lineage를 걸러냄</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/ingestion/src/metadata/ingestion/source/pipeline/openlineage/metadata.py"><code>ingestion/src/metadata/ingestion/source/pipeline/openlineage/metadata.py</code></a> — 대소문자 무시 매칭의 기존 구현</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/docs/decisions/2026-11-01-openlineage-fields-resolve-against-stored-columns.md"><code>docs/decisions/2026-11-01-openlineage-fields-resolve-against-stored-columns.md</code></a> — 매칭 규칙을 기록한 ADR</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/test/java/org/openmetadata/service/openlineage/OpenLineageMapperTest.java"><code>openmetadata-service/src/test/java/org/openmetadata/service/openlineage/OpenLineageMapperTest.java</code></a> — 매퍼 단위 테스트</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/test/java/org/openmetadata/service/openlineage/OpenLineageColumnMapperTest.java"><code>openmetadata-service/src/test/java/org/openmetadata/service/openlineage/OpenLineageColumnMapperTest.java</code></a> — 컬럼 매퍼 단위 테스트</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/OpenLineageLineageResolutionIT.java"><code>openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/OpenLineageLineageResolutionIT.java</code></a> — 컬럼 lineage 통합 테스트</li>
+  </ul>
+
+  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+<!-- codebase-map:start -->
+<!-- codebase-map: 측정용 블록 (inject_snippet.py가 자동 삽입, 직접 수정하지 말 것) -->
+<!-- 1) manifest: HTML이 "고칠 곳"이라고 판단한 파일 목록 (관련도 높은 순, 저장소 루트 기준 상대 경로) -->
+<script type="application/json" id="codebase-map-manifest">{"issue": "KB-48", "generated_at": "2026-12-25T17:48:40+00:00", "files": ["openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageMapper.java", "openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageColumnMapper.java", "openmetadata-service/src/test/java/org/openmetadata/service/openlineage/OpenLineageMapperTest.java", "openmetadata-service/src/test/java/org/openmetadata/service/openlineage/OpenLineageColumnMapperTest.java", "docs/decisions/2026-11-01-openlineage-fields-resolve-against-stored-columns.md", "openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/OpenLineageLineageResolutionIT.java"]}</script>
+
+<!-- 2) 피드백 패널 -->
+<style>
+  #cbm-feedback { position: fixed; right: 16px; bottom: 16px; z-index: 2147483647;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #fff; color: #1f2328; border: 1px solid #d0d7de; border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12); padding: 12px 14px; width: 260px; }
+  #cbm-feedback p { margin: 0 0 8px; font-weight: 600; }
+  #cbm-feedback .cbm-row { display: flex; gap: 6px; }
+  #cbm-feedback button { flex: 1; padding: 6px 4px; border: 1px solid #d0d7de; border-radius: 6px;
+    background: #f6f8fa; color: inherit; font: inherit; cursor: pointer; }
+  #cbm-feedback button:hover:not(:disabled) { background: #eaeef2; }
+  #cbm-feedback button:disabled { cursor: default; opacity: .55; }
+  #cbm-feedback button.cbm-picked { border-color: #0969da; background: #ddf4ff; }
+  #cbm-feedback textarea { box-sizing: border-box; width: 100%; margin: 8px 0 6px; padding: 6px 8px;
+    border: 1px solid #d0d7de; border-radius: 6px; background: #fff; color: inherit; font: inherit; resize: vertical; }
+  #cbm-feedback .cbm-msg { margin-top: 8px; color: #59636e; min-height: 1em; }
+  #cbm-feedback .cbm-close { position: absolute; top: 4px; right: 8px; border: 0; background: none;
+    flex: none; padding: 2px; color: #59636e; }
+</style>
+<div id="cbm-feedback" role="region" aria-label="분석 피드백">
+  <button class="cbm-close" type="button" aria-label="닫기">×</button>
+  <p>이 분석이 이슈 파악에 도움이 됐나요?</p>
+  <div class="cbm-row">
+    <button type="button" data-vote="helpful">도움됨</button>
+    <button type="button" data-vote="not_helpful">도움 안 됨</button>
+    <button type="button" data-vote="wrong">분석 오류</button>
+  </div>
+  <textarea rows="3" maxlength="1000" aria-label="의견" placeholder="의견을 남겨 주세요 (선택)"></textarea>
+  <div class="cbm-row"><button type="button" class="cbm-save">저장</button></div>
+  <div class="cbm-msg" aria-live="polite"></div>
+</div>
+
+<!-- 3) 열람 기록 + 투표 전송 -->
+<script>
+(function () {
+  var SINK_URL = "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec";
+  var VIEWER_KEY = "codebase-map-viewer";
+  var LABELS = { helpful: "도움됨", not_helpful: "도움 안 됨", wrong: "분석 오류" };
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function getViewer(ask) {
+    var v = store(VIEWER_KEY);
+    if (!v && ask) {
+      v = (window.prompt("측정용으로 GitHub 아이디를 입력해 주세요 (처음 한 번만 물어봐요)") || "").trim();
+      if (v) store(VIEWER_KEY, v);
+    }
+    return v;
+  }
+
+  var manifest;
+  try { manifest = JSON.parse(document.getElementById("codebase-map-manifest").textContent); } catch (e) { return; }
+  var issue = manifest.issue;
+  var voteKey = "codebase-map-vote:" + issue;
+
+  // --- 열람 기록 (실패해도 HTML 사용에는 영향 없음)
+  try {
+    var viewPayload = JSON.stringify({ type: "view", issue: issue, viewer: getViewer(true) || "unknown",
+                                       page: String(location.href).slice(0, 200) });
+    if (navigator.sendBeacon) navigator.sendBeacon(SINK_URL, new Blob([viewPayload], { type: "text/plain" }));
+    else fetch(SINK_URL, { method: "POST", mode: "no-cors", body: viewPayload });
+  } catch (e) {}
+
+  // --- 투표 + 의견 (저장한 뒤에도 바꿔서 다시 저장할 수 있다)
+  var panel = document.getElementById("cbm-feedback");
+  var msg = panel.querySelector(".cbm-msg");
+  var buttons = panel.querySelectorAll("button[data-vote]");
+  var opinion = panel.querySelector("textarea");
+  var saveButton = panel.querySelector(".cbm-save");
+  var picked = null;
+  panel.querySelector(".cbm-close").onclick = function () { panel.style.display = "none"; };
+
+  function pick(vote) {
+    picked = vote;
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i].getAttribute("data-vote") === vote;
+      buttons[i].className = on ? "cbm-picked" : "";
+      buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) buttons[i].disabled = busy;
+    opinion.disabled = saveButton.disabled = busy;
+  }
+
+  function save() {
+    if (!picked) { msg.textContent = "세 가지 중 하나를 먼저 골라 주세요."; return; }
+    var viewer = getViewer(true);
+    if (!viewer) { msg.textContent = "GitHub 아이디가 있어야 저장할 수 있어요."; return; }
+    var data = { vote: picked, reason: opinion.value.trim() };
+    setBusy(true);
+    msg.textContent = "저장 중...";
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(SINK_URL, { method: "POST",
+                      body: JSON.stringify({ type: "vote", issue: issue, viewer: viewer, vote: data.vote,
+                                             reason: data.reason, update: true }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.ok) {
+          store(voteKey, JSON.stringify(data));
+          saveButton.textContent = "수정 저장";
+          msg.textContent = res.updated ? "수정했어요." : "저장했어요. 나중에 바꿀 수 있어요.";
+        } else if (res.error === "already_voted") {
+          msg.textContent = "수정 실패: 이미 '" + (LABELS[res.vote] || res.vote) + "'(으)로 저장돼 있어요.";
+        } else { msg.textContent = "저장 실패: " + res.error; }
+      })
+      .catch(function () { msg.textContent = "저장에 실패했어요. 잠시 후 다시 눌러 주세요."; })
+      .then(function () { setBusy(false); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { pick(this.getAttribute("data-vote")); };
+  }
+  saveButton.onclick = save;
+
+  try {
+    var previous = JSON.parse(store(voteKey));
+    if (previous && LABELS[previous.vote]) {
+      pick(previous.vote);
+      opinion.value = previous.reason || "";
+      saveButton.textContent = "수정 저장";
+      msg.textContent = "이전에 저장한 내용이에요. 바꿔서 다시 저장할 수 있어요.";
+    }
+  } catch (e) {}
+})();
+</script>
+<!-- codebase-map:end -->
+</body>
+</html>
