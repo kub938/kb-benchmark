@@ -1,0 +1,11 @@
+{
+  "title": "권한 디버거가 자산 소유 팀의 거부 규칙을 평가하도록 수정",
+  "summary": "권한 디버거가 정책을 모을 때 실제 접근 검사처럼 대상 자산의 소유자(부모 소유자 포함)를 넘기도록 고쳤습니다. 이제 사용자가 속하지 않은 소유 팀의 거부 규칙이 판단 결과와 평가 단계에 나타나며, 그 팀의 허용 규칙은 적용되지 않습니다. 자산을 지정하지 않은 확인은 지금처럼 사용자 본인의 정책만 평가합니다.",
+  "changes": [
+    {
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/PermissionDebugService.java",
+      "change": "`evaluatePoliciesWithTracking` 에서 특정 자산이 있으면 `resourceContext.getOwners()` 를 `getPolicies` 에 넘기도록 바꾸고 주석을 고쳤습니다."
+    }
+  ],
+  "plan_differences": []
+}
