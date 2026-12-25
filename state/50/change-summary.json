@@ -1,0 +1,19 @@
+{
+  "title": "\"Query used in\" 편집을 취소해도 선택한 테이블 목록이 남는 문제 수정",
+  "summary": "편집을 취소하거나 저장을 마치면 임시로 고른 테이블 목록을 버리고, 편집 모드가 바뀔 때 선택 목록을 저장된 값으로 되돌립니다. 상세 쿼리 화면은 저장 응답의 `queryUsedIn`도 반영해, 저장 직후 읽기 모드와 편집 모드에 새 목록이 보이게 했습니다.",
+  "changes": [
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/Database/TableQueries/QueryCard.tsx",
+      "change": "취소할 때와 저장 요청이 끝난 뒤에 `selectedTables`를 `undefined`로 되돌립니다."
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/Database/TableQueries/QueryUsedByOtherTable/QueryUsedByOtherTable.component.tsx",
+      "change": "편집 모드가 바뀔 때도 `selectedOptions`를 저장된 목록으로 초기화합니다."
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/pages/QueryPage/QueryPage.component.tsx",
+      "change": "저장 응답의 `queryUsedIn`을 `query` 상태에 함께 반영합니다."
+    }
+  ],
+  "plan_differences": []
+}

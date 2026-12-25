@@ -1,7 +1,7 @@
 {
   "issue": 50,
   "revision": 1,
-  "status": "approved",
+  "status": "pr_opened",
   "code_repo": "open-metadata/OpenMetadata",
   "code_sha": "4694e12c2a2f26727ebb51803ed5d3711961cb8b",
   "doc": "docs/issues/50-cancelled-query-used-in-saved.html",
@@ -15,5 +15,6 @@
     "test_hashes_sha256": "087bafc2380c6f4b2281bd5733d3998abe70ed7cc907c75059ebe813e6f70c7d"
   },
   "comment_id": 8072726001,
-  "blocked": ""
+  "blocked": "",
+  "pr_number": 51
 }
