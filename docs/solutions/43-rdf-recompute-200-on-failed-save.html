@@ -61,7 +61,364 @@
 <div class="card"><h3>영향을 받는 곳</h3><ul><li>두 POST API 는 저장에 실패하면 200 대신 500 또는 503 을 돌려준다. 200 만 가정하고 주기적으로 호출하는 외부 스크립트가 있으면 실패로 처리된다. 저장소 안의 코드에서는 `RdfResource` → `RdfInsightsService` 경로 말고 다른 호출자를 찾지 못했다.</li><li>쓰기 회로 차단기가 열려 있을 때의 `RdfStorageCircuitOpenException` 은 전용 매퍼를 찾지 못했으므로 500 으로 응답될 것으로 보인다.</li><li>쓰기가 시간 초과된 경우에는 Fuseki 에 실제로 반영되었는지 알 수 없는 상태에서 500 이 될 수 있다. 두 저장은 이전 값을 지우고 다시 넣는 방식이라 재호출하는 것을 전제로 한다.</li><li>`docs/generated/api-reference.md` 는 두 API 의 요약만 싣고 있어 고칠 필요가 없다.</li></ul></div>
 <details class="code"><summary>고르지 않은 방법</summary><ul><li>`Result` 에 `persisted` 같은 저장 성공 필드를 추가한다 → 응답이 여전히 200 이라 이슈의 기대 결과를 만족하지 못한다.</li><li>`RdfStorageMaintenanceException` 만 다시 던지고 나머지 실패는 계속 잡는다 → 쓰기 거절이나 시간 초과가 여전히 200 으로 응답된다.</li><li>`RdfResource` 에서 예외를 잡아 상태 코드를 직접 만든다 → 계산 클래스가 예외를 삼키는 한 효과가 없고, 전역 예외 매퍼가 이미 필요한 변환을 한다.</li></ul></details>
 <h2>통과 기준</h2><div class="card"><div class="scroll"><table class="review-table"><tr><th>기준</th><th>내용</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>점수를 매길 그래프가 있는 상태에서 RDF 저장소의 쓰기가 `RuntimeException` 으로 실패하면, 중심성 재계산은 결과를 반환하지 않고 그 예외를 호출자에게 전달해야 한다.</td></tr><tr><td><span class="nowrap">AC-2</span></td><td>커뮤니티를 만들 그래프가 있는 상태에서 RDF 저장소의 쓰기가 `RuntimeException` 으로 실패하면, 커뮤니티 재계산은 `lineage` 와 `tagCoOccurrence` 모두 결과를 반환하지 않고 그 예외를 호출자에게 전달해야 한다.</td></tr><tr><td><span class="nowrap">AC-3</span></td><td>저장소 점검이나 디스크 부족으로 쓰기가 `RdfStorageMaintenanceException`(하위 타입 포함)을 던지면, 두 재계산 모두 그 예외를 감싸지 않고 원래 타입 그대로 전달해야 한다. 그 예외는 503 과 `Retry-After` 헤더로 응답되어야 한다.</td></tr><tr><td><span class="nowrap">AC-4</span></td><td>RDF 저장소의 쓰기가 성공하면, 두 재계산은 지금처럼 계산 결과(점수를 매긴 개수, 커뮤니티 개수와 구성원 수)를 반환해야 한다.</td></tr><tr><td><span class="nowrap">AC-5</span></td><td>대상 그래프가 비어 있으면, 두 재계산은 지금처럼 쓰기를 시도하지 않고 0 건 결과를 반환해야 한다.</td></tr></table></div></div>
-<h2>테스트 코드</h2><div class="card">테스트를 쓰고 수정 전 코드에서 실패하는지 확인하고 있습니다. 끝나면 이 자리에 테스트 코드와 검토 버튼이 생깁니다. 이 화면은 저절로 바뀌지 않으므로 새로고침해 주세요.</div>
+<h2>테스트 코드</h2><div class="card"><h3>테스트가 확인하는 것</h3><div class="scroll"><table class="review-table"><tr><th>기준</th><th>확인하는 동작</th><th>수정 전 예상</th><th>수정 전 결과</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>중심성 점수를 저장하지 못하면 결과를 돌려주지 않고 저장 오류를 호출자에게 전달합니다.<br><code>persistFailureIsPropagated</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-2</span></td><td>lineage 와 tagCoOccurrence 커뮤니티를 저장하지 못하면 결과를 돌려주지 않고 저장 오류를 호출자에게 전달합니다.<br><code>lineagePersistFailureIsPropagated</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-2</span></td><td>lineage 와 tagCoOccurrence 커뮤니티를 저장하지 못하면 결과를 돌려주지 않고 저장 오류를 호출자에게 전달합니다.<br><code>tagPersistFailureIsPropagated</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-3</span></td><td>점검이나 디스크 부족으로 중심성 저장이 거절되면 원래 예외가 그대로 전달되고, 점검 거절은 503 과 Retry-After 로 바뀝니다.<br><code>maintenanceRefusalMapsTo503</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-3</span></td><td>점검이나 디스크 부족으로 중심성 저장이 거절되면 원래 예외가 그대로 전달되고, 점검 거절은 503 과 Retry-After 로 바뀝니다.<br><code>lowDiskRefusalIsPropagated</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-3</span></td><td>점검이나 디스크 부족으로 커뮤니티 저장이 거절되면 원래 예외가 그대로 전달되고, 점검 거절은 503 과 Retry-After 로 바뀝니다.<br><code>maintenanceRefusalMapsTo503</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-3</span></td><td>점검이나 디스크 부족으로 커뮤니티 저장이 거절되면 원래 예외가 그대로 전달되고, 점검 거절은 503 과 Retry-After 로 바뀝니다.<br><code>lowDiskRefusalIsPropagated</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-4</span></td><td>저장에 성공하면 점수를 매긴 개수를 지금처럼 돌려줍니다.<br><code>successfulWriteReturnsCounts</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr><tr><td><span class="nowrap">AC-4</span></td><td>저장에 성공하면 커뮤니티 개수와 구성원 수를 지금처럼 돌려줍니다.<br><code>successfulWriteReturnsCounts</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr><tr><td><span class="nowrap">AC-5</span></td><td>그래프가 비어 있으면 중심성 재계산은 쓰기를 시도하지 않고 0 건을 돌려줍니다.<br><code>emptyGraphSkipsWrite</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr><tr><td><span class="nowrap">AC-5</span></td><td>그래프가 비어 있으면 커뮤니티 재계산은 쓰기를 시도하지 않고 0 건을 돌려줍니다.<br><code>emptyGraphSkipsWrite</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr></table></div></div><details class="code"><summary>openmetadata-service/src/test/java/org/openmetadata/service/rdf/insights/CentralityComputationTest.java</summary><pre><code>@@ -2,21 +2,30 @@ package org.openmetadata.service.rdf.insights;
+ 
+ import static org.junit.jupiter.api.Assertions.assertEquals;
+ import static org.junit.jupiter.api.Assertions.assertFalse;
+<span class="diff-add">+import static org.junit.jupiter.api.Assertions.assertSame;</span>
+<span class="diff-add">+import static org.junit.jupiter.api.Assertions.assertThrows;</span>
+ import static org.junit.jupiter.api.Assertions.assertTrue;
+ import static org.mockito.ArgumentMatchers.anyString;
+ import static org.mockito.ArgumentMatchers.contains;
+<span class="diff-add">+import static org.mockito.Mockito.doThrow;</span>
+ import static org.mockito.Mockito.mock;
+ import static org.mockito.Mockito.never;
+ import static org.mockito.Mockito.times;
+ import static org.mockito.Mockito.verify;
+ import static org.mockito.Mockito.when;
+ 
+<span class="diff-add">+import jakarta.ws.rs.core.HttpHeaders;</span>
+<span class="diff-add">+import jakarta.ws.rs.core.Response;</span>
+<span class="diff-add">+import java.time.Duration;</span>
+ import java.util.Map;
+ import org.junit.jupiter.api.DisplayName;
+ import org.junit.jupiter.api.Nested;
+ import org.junit.jupiter.api.Test;
+ import org.mockito.ArgumentCaptor;
+<span class="diff-add">+import org.openmetadata.service.exception.RdfStorageMaintenanceExceptionMapper;</span>
+ import org.openmetadata.service.rdf.RdfRepository;
+<span class="diff-add">+import org.openmetadata.service.rdf.storage.RdfStorageLowDiskException;</span>
+<span class="diff-add">+import org.openmetadata.service.rdf.storage.RdfStorageMaintenanceException;</span>
+ 
+ class CentralityComputationTest {
+ 
+@@ -213,6 +222,94 @@ class CentralityComputationTest {
+       verify(repo, never()).executeSparqlUpdate(anyString());
+     }
+ 
+<span class="diff-add">+    private static RdfRepository repositoryRejectingWrites(RuntimeException failure) {</span>
+<span class="diff-add">+      RdfRepository repo = mock(RdfRepository.class);</span>
+<span class="diff-add">+      when(repo.executeAssertedSparqlQuery(anyString(), anyString()))</span>
+<span class="diff-add">+          .thenReturn(</span>
+<span class="diff-add">+              &quot;{\&quot;results\&quot;:{\&quot;bindings\&quot;:[&quot;</span>
+<span class="diff-add">+                  + &quot;{\&quot;from\&quot;:{\&quot;value\&quot;:\&quot;urn:a\&quot;},\&quot;to\&quot;:{\&quot;value\&quot;:\&quot;urn:b\&quot;},\&quot;predicate\&quot;:{\&quot;value\&quot;:\&quot;prov:wasDerivedFrom\&quot;}}&quot;</span>
+<span class="diff-add">+                  + &quot;]}}&quot;);</span>
+<span class="diff-add">+      doThrow(failure).when(repo).executeSparqlUpdate(anyString());</span>
+<span class="diff-add">+      return repo;</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    @Test</span>
+<span class="diff-add">+    @DisplayName(&quot;Failed write is propagated to the caller&quot;)</span>
+<span class="diff-add">+    void persistFailureIsPropagated() {</span>
+<span class="diff-add">+      RuntimeException failure = new RuntimeException(&quot;Failed to execute SPARQL update&quot;);</span>
+<span class="diff-add">+      CentralityComputation comp = new CentralityComputation(repositoryRejectingWrites(failure));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      RuntimeException thrown =</span>
+<span class="diff-add">+          assertThrows(RuntimeException.class, () -&gt; comp.computeAndPersist(&quot;table&quot;));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      Throwable cause = thrown;</span>
+<span class="diff-add">+      while (cause != null &amp;&amp; cause != failure) {</span>
+<span class="diff-add">+        cause = cause.getCause();</span>
+<span class="diff-add">+      }</span>
+<span class="diff-add">+      assertSame(failure, cause);</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    @Test</span>
+<span class="diff-add">+    @DisplayName(&quot;Maintenance refusal is propagated unwrapped and maps to 503 with Retry-After&quot;)</span>
+<span class="diff-add">+    void maintenanceRefusalMapsTo503() {</span>
+<span class="diff-add">+      RdfStorageMaintenanceException refusal =</span>
+<span class="diff-add">+          new RdfStorageMaintenanceException(&quot;compaction&quot;, Duration.ofSeconds(5));</span>
+<span class="diff-add">+      CentralityComputation comp = new CentralityComputation(repositoryRejectingWrites(refusal));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      RdfStorageMaintenanceException thrown =</span>
+<span class="diff-add">+          assertThrows(</span>
+<span class="diff-add">+              RdfStorageMaintenanceException.class, () -&gt; comp.computeAndPersist(&quot;table&quot;));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      assertSame(refusal, thrown);</span>
+<span class="diff-add">+      Response response = new RdfStorageMaintenanceExceptionMapper().toResponse(thrown);</span>
+<span class="diff-add">+      assertEquals(503, response.getStatus());</span>
+<span class="diff-add">+      assertEquals(&quot;5&quot;, response.getHeaderString(HttpHeaders.RETRY_AFTER));</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    @Test</span>
+<span class="diff-add">+    @DisplayName(&quot;Low-disk refusal is propagated unwrapped&quot;)</span>
+<span class="diff-add">+    void lowDiskRefusalIsPropagated() {</span>
+<span class="diff-add">+      RdfStorageLowDiskException refusal = new RdfStorageLowDiskException(&quot;SPARQL update&quot;);</span>
+<span class="diff-add">+      CentralityComputation comp = new CentralityComputation(repositoryRejectingWrites(refusal));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      RdfStorageLowDiskException thrown =</span>
+<span class="diff-add">+          assertThrows(RdfStorageLowDiskException.class, () -&gt; comp.computeAndPersist(&quot;table&quot;));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      assertSame(refusal, thrown);</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    @Test</span>
+<span class="diff-add">+    @DisplayName(&quot;Successful write returns the number of scored nodes&quot;)</span>
+<span class="diff-add">+    void successfulWriteReturnsCounts() {</span>
+<span class="diff-add">+      RdfRepository repo = mock(RdfRepository.class);</span>
+<span class="diff-add">+      when(repo.executeAssertedSparqlQuery(anyString(), anyString()))</span>
+<span class="diff-add">+          .thenReturn(</span>
+<span class="diff-add">+              &quot;{\&quot;results\&quot;:{\&quot;bindings\&quot;:[&quot;</span>
+<span class="diff-add">+                  + &quot;{\&quot;from\&quot;:{\&quot;value\&quot;:\&quot;urn:a\&quot;},\&quot;to\&quot;:{\&quot;value\&quot;:\&quot;urn:b\&quot;},\&quot;predicate\&quot;:{\&quot;value\&quot;:\&quot;prov:wasDerivedFrom\&quot;}}&quot;</span>
+<span class="diff-add">+                  + &quot;]}}&quot;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      CentralityComputation.Result r = new CentralityComputation(repo).computeAndPersist(&quot;table&quot;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      assertEquals(2, r.nodesScored());</span>
+<span class="diff-add">+      verify(repo).executeSparqlUpdate(anyString());</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    @Test</span>
+<span class="diff-add">+    @DisplayName(&quot;Empty graph returns 0 nodes even when the store rejects writes&quot;)</span>
+<span class="diff-add">+    void emptyGraphSkipsWrite() {</span>
+<span class="diff-add">+      RdfRepository repo = mock(RdfRepository.class);</span>
+<span class="diff-add">+      when(repo.executeAssertedSparqlQuery(anyString(), anyString()))</span>
+<span class="diff-add">+          .thenReturn(&quot;{\&quot;results\&quot;:{\&quot;bindings\&quot;:[]}}&quot;);</span>
+<span class="diff-add">+      doThrow(new RuntimeException(&quot;write rejected&quot;))</span>
+<span class="diff-add">+          .when(repo)</span>
+<span class="diff-add">+          .executeSparqlUpdate(anyString());</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      CentralityComputation.Result r = new CentralityComputation(repo).computeAndPersist(&quot;table&quot;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      assertEquals(0, r.nodesScored());</span>
+<span class="diff-add">+      verify(repo, never()).executeSparqlUpdate(anyString());</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+</span>
+     @Test
+     @DisplayName(&quot;Persisted graph URI uses lowercase entityType&quot;)
+     void graphUriLowercase() {</code></pre></details><details class="code"><summary>openmetadata-service/src/test/java/org/openmetadata/service/rdf/insights/CommunityComputationTest.java</summary><pre><code>@@ -1,23 +1,31 @@
+ package org.openmetadata.service.rdf.insights;
+ 
+ import static org.junit.jupiter.api.Assertions.assertEquals;
+<span class="diff-add">+import static org.junit.jupiter.api.Assertions.assertSame;</span>
+ import static org.junit.jupiter.api.Assertions.assertThrows;
+ import static org.junit.jupiter.api.Assertions.assertTrue;
+ import static org.mockito.ArgumentMatchers.anyString;
+ import static org.mockito.ArgumentMatchers.contains;
+<span class="diff-add">+import static org.mockito.Mockito.doThrow;</span>
+ import static org.mockito.Mockito.mock;
+ import static org.mockito.Mockito.never;
+ import static org.mockito.Mockito.times;
+ import static org.mockito.Mockito.verify;
+ import static org.mockito.Mockito.when;
+ 
+<span class="diff-add">+import jakarta.ws.rs.core.HttpHeaders;</span>
+<span class="diff-add">+import jakarta.ws.rs.core.Response;</span>
+<span class="diff-add">+import java.time.Duration;</span>
+ import java.util.Map;
+ import org.apache.jena.query.QueryFactory;
+ import org.junit.jupiter.api.DisplayName;
+ import org.junit.jupiter.api.Nested;
+ import org.junit.jupiter.api.Test;
+ import org.mockito.ArgumentCaptor;
+<span class="diff-add">+import org.openmetadata.service.exception.RdfStorageMaintenanceExceptionMapper;</span>
+ import org.openmetadata.service.rdf.RdfRepository;
+<span class="diff-add">+import org.openmetadata.service.rdf.storage.RdfStorageLowDiskException;</span>
+<span class="diff-add">+import org.openmetadata.service.rdf.storage.RdfStorageMaintenanceException;</span>
+ 
+ class CommunityComputationTest {
+ 
+@@ -289,6 +297,105 @@ class CommunityComputationTest {
+                   &quot;&lt;https://open-metadata.org/ontology/insights/communities/tagCoOccurrence/table&gt;&quot;));
+     }
+ 
+<span class="diff-add">+    private static RdfRepository repositoryRejectingWrites(RuntimeException failure) {</span>
+<span class="diff-add">+      RdfRepository repo = mock(RdfRepository.class);</span>
+<span class="diff-add">+      when(repo.executeAssertedSparqlQuery(anyString(), anyString()))</span>
+<span class="diff-add">+          .thenReturn(&quot;{\&quot;results\&quot;:{\&quot;bindings\&quot;:[&quot; + edge(&quot;urn:a&quot;, &quot;urn:b&quot;) + &quot;]}}&quot;);</span>
+<span class="diff-add">+      doThrow(failure).when(repo).executeSparqlUpdate(anyString());</span>
+<span class="diff-add">+      return repo;</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    private static void assertWriteFailurePropagated(String graphType) {</span>
+<span class="diff-add">+      RuntimeException failure = new RuntimeException(&quot;Failed to execute SPARQL update&quot;);</span>
+<span class="diff-add">+      CommunityComputation comp = new CommunityComputation(repositoryRejectingWrites(failure));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      RuntimeException thrown =</span>
+<span class="diff-add">+          assertThrows(RuntimeException.class, () -&gt; comp.computeAndPersist(&quot;table&quot;, graphType));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      Throwable cause = thrown;</span>
+<span class="diff-add">+      while (cause != null &amp;&amp; cause != failure) {</span>
+<span class="diff-add">+        cause = cause.getCause();</span>
+<span class="diff-add">+      }</span>
+<span class="diff-add">+      assertSame(failure, cause);</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    @Test</span>
+<span class="diff-add">+    @DisplayName(&quot;Failed write of lineage communities is propagated to the caller&quot;)</span>
+<span class="diff-add">+    void lineagePersistFailureIsPropagated() {</span>
+<span class="diff-add">+      assertWriteFailurePropagated(&quot;lineage&quot;);</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    @Test</span>
+<span class="diff-add">+    @DisplayName(&quot;Failed write of tag co-occurrence communities is propagated to the caller&quot;)</span>
+<span class="diff-add">+    void tagPersistFailureIsPropagated() {</span>
+<span class="diff-add">+      assertWriteFailurePropagated(&quot;tagCoOccurrence&quot;);</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    @Test</span>
+<span class="diff-add">+    @DisplayName(&quot;Maintenance refusal is propagated unwrapped and maps to 503 with Retry-After&quot;)</span>
+<span class="diff-add">+    void maintenanceRefusalMapsTo503() {</span>
+<span class="diff-add">+      RdfStorageMaintenanceException refusal =</span>
+<span class="diff-add">+          new RdfStorageMaintenanceException(&quot;compaction&quot;, Duration.ofSeconds(5));</span>
+<span class="diff-add">+      CommunityComputation comp = new CommunityComputation(repositoryRejectingWrites(refusal));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      RdfStorageMaintenanceException thrown =</span>
+<span class="diff-add">+          assertThrows(</span>
+<span class="diff-add">+              RdfStorageMaintenanceException.class,</span>
+<span class="diff-add">+              () -&gt; comp.computeAndPersist(&quot;table&quot;, &quot;lineage&quot;));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      assertSame(refusal, thrown);</span>
+<span class="diff-add">+      Response response = new RdfStorageMaintenanceExceptionMapper().toResponse(thrown);</span>
+<span class="diff-add">+      assertEquals(503, response.getStatus());</span>
+<span class="diff-add">+      assertEquals(&quot;5&quot;, response.getHeaderString(HttpHeaders.RETRY_AFTER));</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    @Test</span>
+<span class="diff-add">+    @DisplayName(&quot;Low-disk refusal is propagated unwrapped&quot;)</span>
+<span class="diff-add">+    void lowDiskRefusalIsPropagated() {</span>
+<span class="diff-add">+      RdfStorageLowDiskException refusal = new RdfStorageLowDiskException(&quot;SPARQL update&quot;);</span>
+<span class="diff-add">+      CommunityComputation comp = new CommunityComputation(repositoryRejectingWrites(refusal));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      RdfStorageLowDiskException thrown =</span>
+<span class="diff-add">+          assertThrows(</span>
+<span class="diff-add">+              RdfStorageLowDiskException.class,</span>
+<span class="diff-add">+              () -&gt; comp.computeAndPersist(&quot;table&quot;, &quot;lineage&quot;));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      assertSame(refusal, thrown);</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    @Test</span>
+<span class="diff-add">+    @DisplayName(&quot;Successful write returns community and member counts&quot;)</span>
+<span class="diff-add">+    void successfulWriteReturnsCounts() {</span>
+<span class="diff-add">+      RdfRepository repo = mock(RdfRepository.class);</span>
+<span class="diff-add">+      when(repo.executeAssertedSparqlQuery(anyString(), anyString()))</span>
+<span class="diff-add">+          .thenReturn(&quot;{\&quot;results\&quot;:{\&quot;bindings\&quot;:[&quot; + edge(&quot;urn:a&quot;, &quot;urn:b&quot;) + &quot;]}}&quot;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      CommunityComputation.Result r =</span>
+<span class="diff-add">+          new CommunityComputation(repo).computeAndPersist(&quot;table&quot;, &quot;lineage&quot;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      assertEquals(1, r.communities());</span>
+<span class="diff-add">+      assertEquals(2, r.membersTotal());</span>
+<span class="diff-add">+      verify(repo).executeSparqlUpdate(anyString());</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    @Test</span>
+<span class="diff-add">+    @DisplayName(&quot;Empty graph returns 0 communities even when the store rejects writes&quot;)</span>
+<span class="diff-add">+    void emptyGraphSkipsWrite() {</span>
+<span class="diff-add">+      RdfRepository repo = mock(RdfRepository.class);</span>
+<span class="diff-add">+      when(repo.executeAssertedSparqlQuery(anyString(), anyString()))</span>
+<span class="diff-add">+          .thenReturn(&quot;{\&quot;results\&quot;:{\&quot;bindings\&quot;:[]}}&quot;);</span>
+<span class="diff-add">+      doThrow(new RuntimeException(&quot;write rejected&quot;))</span>
+<span class="diff-add">+          .when(repo)</span>
+<span class="diff-add">+          .executeSparqlUpdate(anyString());</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      CommunityComputation.Result r =</span>
+<span class="diff-add">+          new CommunityComputation(repo).computeAndPersist(&quot;table&quot;, &quot;lineage&quot;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      assertEquals(0, r.communities());</span>
+<span class="diff-add">+      assertEquals(0, r.membersTotal());</span>
+<span class="diff-add">+      verify(repo, never()).executeSparqlUpdate(anyString());</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+</span>
+     private static String edge(String from, String to) {
+       return &quot;{\&quot;from\&quot;:{\&quot;value\&quot;:\&quot;&quot; + from + &quot;\&quot;},\&quot;to\&quot;:{\&quot;value\&quot;:\&quot;&quot; + to + &quot;\&quot;}}&quot;;
+     }</code></pre></details>
+<h2>사용자 검토</h2>
+<!-- 사용자 검토 패널 (render_solution_page.py 가 자동 삽입, 직접 수정하지 말 것) -->
+<style>
+  #user-review label { display: block; font-weight: 600; margin: 14px 0 4px; }
+  #user-review textarea, #user-review input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg); color: var(--text); font: inherit; }
+  #user-review textarea { resize: vertical; }
+  #user-review .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  #user-review button { padding: 9px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text);
+    font: inherit; font-weight: 600; cursor: pointer; }
+  #user-review button.primary { background: #1f5fd6; border-color: #1f5fd6; color: #fff; }
+  #user-review button:disabled { opacity: .5; cursor: default; }
+  #user-review .hint { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+  #user-review .result { margin: 14px 0 0; min-height: 1.6em; }
+  #user-review .result.error { color: var(--hot); }
+</style>
+<div class="card" id="user-review">
+  <p style="margin:0">해결 방안과 테스트 코드를 확인하고 다음에 할 일을 고르세요. <strong>이 테스트가 통과하면 이슈가 정말 해결된 것인지</strong>를 중심으로 보면 됩니다.</p>
+  <label for="ur-request">요청 내용</label>
+  <textarea id="ur-request" rows="5" maxlength="4000" placeholder="예: 하위 도메인이 2단계 이상일 때도 확인하는 테스트를 추가해 주세요"></textarea>
+  <p class="hint">해결 방법을 바꾸거나 위의 정할 것에 답하려면 <strong>이슈 분석 다시</strong>에 적어 주세요. 다시 만들 때는 꼭 적어야 하고, 구현할 때는 추가로 부탁할 것이 있을 때만 적으면 됩니다.</p>
+  <label for="ur-password">승인 비밀번호</label>
+  <input id="ur-password" type="password" autocomplete="off" maxlength="200">
+  <div class="actions">
+    <button type="button" data-action="reanalyze">이슈 분석 다시</button>
+    <button type="button" data-action="rewrite-tests">테스트 코드 다시 작성</button>
+    <button type="button" data-action="implement" class="primary">해결 방안 구현 및 테스트</button>
+  </div>
+  <p class="hint" id="ur-blocked" hidden></p>
+  <p class="result" role="status" aria-live="polite"></p>
+</div>
+<script type="application/json" id="user-review-config">{"sink_url": "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec", "issue": "KB-43", "revision": 1, "blocked": "", "actions_url": "https://github.com/kub938/kb-benchmark/actions"}</script>
+<script>
+(function () {
+  var config = JSON.parse(document.getElementById("user-review-config").textContent);
+  var panel = document.getElementById("user-review");
+  var request = document.getElementById("ur-request"), password = document.getElementById("ur-password");
+  var result = panel.querySelector(".result"), buttons = panel.querySelectorAll("button[data-action]");
+  var ERRORS = {
+    wrong_password: "승인 비밀번호가 맞지 않습니다.",
+    locked: "비밀번호를 여러 번 틀려 잠시 막혔습니다. 10분 뒤에 다시 시도해 주세요.",
+    request_required: "요청 내용을 적어 주세요.",
+    not_configured: "Apps Script 설정(GITHUB_DISPATCH_TOKEN, APPROVAL_PASSWORD)이 없습니다.",
+    unknown_type: "Apps Script가 예전 버전입니다. Code.gs를 새 버전으로 배포해 주세요."
+  };
+  var DONE = {
+    reanalyze: "이슈 분석을 다시 시작했습니다. 해결 방안까지 나오면 이슈에 새 댓글을 달아 드려요.",
+    "rewrite-tests": "테스트 코드를 다시 쓰기 시작했습니다. 끝나면 이 문서가 바뀝니다.",
+    implement: "구현과 테스트를 시작했습니다. 끝나면 이슈에 댓글로 알려 드려요."
+  };
+
+  function show(text, isError) { result.textContent = text; result.className = isError ? "result error" : "result"; }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].disabled = busy || (buttons[i].getAttribute("data-action") === "implement" && !!config.blocked);
+    }
+    request.disabled = password.disabled = busy;
+  }
+
+  function send(action) {
+    var text = request.value.trim();
+    if (action !== "implement" && !text) { show(ERRORS.request_required, true); request.focus(); return; }
+    if (!password.value) { show("승인 비밀번호를 입력해 주세요.", true); password.focus(); return; }
+    if (action === "implement" && !window.confirm("테스트를 승인하고 구현을 시작할까요? 승인한 테스트는 구현하는 동안 바뀌지 않습니다.")) return;
+    setBusy(true);
+    show("요청을 보내는 중...");
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(config.sink_url, { method: "POST", body: JSON.stringify({
+      type: "user_review", issue: config.issue, revision: config.revision, action: action, request: text, password: password.value }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        password.value = "";
+        if (!res.ok) { setBusy(false); show(ERRORS[res.error] || "요청 실패: " + res.error, true); return; }
+        show(DONE[action] + " ");
+        var link = document.createElement("a");
+        link.href = config.actions_url; link.target = "_blank"; link.rel = "noopener"; link.textContent = "진행 상황 보기";
+        result.appendChild(link);
+      })
+      // 응답만 받지 못했을 수 있으므로 바로 다시 누르지 않게 알린다
+      .catch(function () { setBusy(false); show("응답을 받지 못했습니다. 이미 시작됐을 수 있으니 Actions를 확인한 뒤 다시 눌러 주세요.", true); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { send(this.getAttribute("data-action")); };
+  }
+  if (config.blocked) {
+    var blocked = document.getElementById("ur-blocked");
+    blocked.hidden = false;
+    blocked.textContent = "지금은 구현을 시작할 수 없습니다. " + config.blocked;
+  }
+  setBusy(false);
+})();
+</script>
+
   <footer>이 문서는 이슈를 분석한 시점의 코드를 기준으로 한다.</footer>
 </main>
 </body>
