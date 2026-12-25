@@ -9,6 +9,7 @@
   reference    수정 전 + 기준 수정. 독립 테스트가 통과해야 한다
   fix          워크플로의 수정. 통과하면 해결
   hunk-N       워크플로의 수정에서 N번째 바뀐 부분만 되돌림
+  variant-N    워크플로의 수정을 일부만 망가뜨림 (variants.json). 계획에 없던 추가 검사라 따로 집계한다
   file-N       워크플로의 수정에서 N번째 파일만 되돌림 (바뀐 부분이 둘 이상인 파일)
 """
 import json
@@ -23,7 +24,8 @@ sys.path.insert(0, str(HERE.parent / ".github/issue-resolution"))
 from run_issue_tests import SERVICE, UI, BuildError, Runner  # noqa: E402
 
 ISSUES = json.loads((HERE / "issues.json").read_text(encoding="utf-8"))
-TEST = re.compile(r"/src/test/|\.test\.[jt]sx?$|/__mocks__/|/mocks/")
+VARIANTS = json.loads((HERE / "variants.json").read_text(encoding="utf-8"))
+TEST = re.compile(r"\.md$|/src/test/|\.test\.[jt]sx?$|/__mocks__/|/mocks/")
 
 
 def git(root, *args, data=None) -> str:
@@ -51,7 +53,7 @@ def matrix(root, target):
     for upstream, issue in ISSUES.items():
         kind = "ui" if upstream == "41052" else "java"
         has_fix = subprocess.run(["git", "rev-parse", "-q", "--verify", f"origin/issue/{issue}/fix"], cwd=root, capture_output=True).returncode == 0
-        states = ["before", "reference"] + (["fix", *pieces(root, issue)] if has_fix else [])
+        states = ["before", "reference"] + (["fix", *pieces(root, issue), *(f"variant-{i}" for i, _ in enumerate(VARIANTS.get(str(issue), []), 1))] if has_fix else [])
         rows += [{"issue": issue, "state": s, "kind": kind} for s in states]
     with open(target, "a", encoding="utf-8") as f:
         f.write(f"matrix={json.dumps({'include': rows})}\n")
@@ -70,7 +72,11 @@ def run(root, issue, state, target):
             git(root, "apply", str(data / "reference-fix.patch"))
     else:
         git(root, "checkout", "-q", "--detach", fix)
-        if state != "fix":
+        if state.startswith("variant-"):
+            reverted = VARIANTS[str(issue)][int(state.split("-")[1]) - 1]
+            file = root / reverted["path"]
+            file.write_text(file.read_text(encoding="utf-8").replace(reverted["old"], reverted["new"]), encoding="utf-8")
+        elif state != "fix":
             reverted = pieces(root, issue)[state]
             git(root, "apply", "-R", "--recount", data=reverted["patch"])
     runner = Runner(root, {"changed": [reverted["path"]] if reverted else []}, target)
