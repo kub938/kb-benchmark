@@ -1,0 +1,34 @@
+[
+ {
+  "path": "openmetadata-service/src/test/java/org/openmetadata/service/search/elasticsearch/ElasticSearchDataInsightAggregatorManagerTest.java",
+  "name": "mostViewedEntitiesTeamFilterUsesOwnerField"
+ },
+ {
+  "path": "openmetadata-service/src/test/java/org/openmetadata/service/search/elasticsearch/ElasticSearchDataInsightAggregatorManagerTest.java",
+  "name": "mostActiveUsersTeamFilterUsesTeamField"
+ },
+ {
+  "path": "openmetadata-service/src/test/java/org/openmetadata/service/search/elasticsearch/ElasticSearchDataInsightAggregatorManagerTest.java",
+  "name": "mostViewedEntitiesWithoutTeamOmitsFilter"
+ },
+ {
+  "path": "openmetadata-service/src/test/java/org/openmetadata/service/search/elasticsearch/ElasticSearchDataInsightAggregatorManagerTest.java",
+  "name": "mostViewedEntitiesMultipleTeamsFilterOnOwner"
+ },
+ {
+  "path": "openmetadata-service/src/test/java/org/openmetadata/service/search/opensearch/OpenSearchDataInsightAggregatorManagerTest.java",
+  "name": "mostViewedEntitiesTeamFilterUsesOwnerField"
+ },
+ {
+  "path": "openmetadata-service/src/test/java/org/openmetadata/service/search/opensearch/OpenSearchDataInsightAggregatorManagerTest.java",
+  "name": "mostActiveUsersTeamFilterUsesTeamField"
+ },
+ {
+  "path": "openmetadata-service/src/test/java/org/openmetadata/service/search/opensearch/OpenSearchDataInsightAggregatorManagerTest.java",
+  "name": "mostViewedEntitiesWithoutTeamOmitsFilter"
+ },
+ {
+  "path": "openmetadata-service/src/test/java/org/openmetadata/service/search/opensearch/OpenSearchDataInsightAggregatorManagerTest.java",
+  "name": "mostViewedEntitiesMultipleTeamsFilterOnOwner"
+ }
+]

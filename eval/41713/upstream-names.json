@@ -1,0 +1,6 @@
+[
+ {
+  "path": "openmetadata-service/src/test/java/org/openmetadata/service/security/policyevaluator/PermissionDebugServiceTest.java",
+  "name": "debugPermissionEvaluationIncludesOwnerTeamDenyRules"
+ }
+]

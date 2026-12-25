@@ -1,0 +1,40 @@
+diff --git a/openmetadata-ui/src/main/resources/ui/src/components/Database/TableQueries/QueryCard.tsx b/openmetadata-ui/src/main/resources/ui/src/components/Database/TableQueries/QueryCard.tsx
+index 3871f42c7f79..f291dc2136db 100644
+--- a/openmetadata-ui/src/main/resources/ui/src/components/Database/TableQueries/QueryCard.tsx
++++ b/openmetadata-ui/src/main/resources/ui/src/components/Database/TableQueries/QueryCard.tsx
+@@ -196,7 +196,12 @@ const QueryCard: FC<QueryCardProp> = ({
+           data-testid="cancel-query-btn"
+           key="cancel"
+           size="xs"
+-          onClick={() => setIsEditMode(false)}>
++          onClick={() => {
++            // Discard the picker draft so cancelled "Query used in" picks
++            // cannot survive the cancel and be committed by a later Save.
++            setSelectedTables(undefined);
++            setIsEditMode(false);
++          }}>
+           {t('label.cancel')}
+         </Button>
+ 
+diff --git a/openmetadata-ui/src/main/resources/ui/src/components/Database/TableQueries/QueryUsedByOtherTable/QueryUsedByOtherTable.component.tsx b/openmetadata-ui/src/main/resources/ui/src/components/Database/TableQueries/QueryUsedByOtherTable/QueryUsedByOtherTable.component.tsx
+index 16647b9e1e01..bf6123f62f30 100644
+--- a/openmetadata-ui/src/main/resources/ui/src/components/Database/TableQueries/QueryUsedByOtherTable/QueryUsedByOtherTable.component.tsx
++++ b/openmetadata-ui/src/main/resources/ui/src/components/Database/TableQueries/QueryUsedByOtherTable/QueryUsedByOtherTable.component.tsx
+@@ -135,8 +135,15 @@ const QueryUsedByOtherTable = ({
+   const [selectedOptions, setSelectedOptions] = useState(initialOptions);
+ 
+   useEffect(() => {
+-    setSelectedOptions(initialOptions);
+-  }, [initialOptions]);
++    // Re-seed the picker from the saved tables every time edit mode is
++    // (re-)entered. Keying on `isEditMode` is required because Cancel does not
++    // change the `query` object, so `initialOptions` keeps its identity and the
++    // reset would otherwise never re-fire — leaving cancelled picks in the
++    // picker.
++    if (isEditMode) {
++      setSelectedOptions(initialOptions);
++    }
++  }, [initialOptions, isEditMode]);
+ 
+   const selectList = (
+     <Box

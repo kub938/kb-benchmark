@@ -1,0 +1,48 @@
+diff --git a/openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchDataInsightAggregatorManager.java b/openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchDataInsightAggregatorManager.java
+index fbbe2fd21716..ca4b49f60537 100644
+--- a/openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchDataInsightAggregatorManager.java
++++ b/openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchDataInsightAggregatorManager.java
+@@ -382,13 +382,13 @@ private SearchRequest buildSearchRequest(
+       List<FieldValue> teamValues =
+           teamArray.stream().map(FieldValue::of).collect(Collectors.toList());
+ 
++      String teamField =
++          DataInsightChartRepository.USES_OWNER_FIELD_FOR_TEAM_FILTER.contains(
++                  dataInsightChartName.value())
++              ? DataInsightChartRepository.DATA_OWNER
++              : DataInsightChartRepository.DATA_TEAM;
+       Query teamQuery =
+-          Query.of(
+-              q ->
+-                  q.terms(
+-                      t ->
+-                          t.field(DataInsightChartRepository.DATA_TEAM)
+-                              .terms(tv -> tv.value(teamValues))));
++          Query.of(q -> q.terms(t -> t.field(teamField).terms(tv -> tv.value(teamValues))));
+       boolQueryBuilder.must(teamQuery);
+     }
+ 
+diff --git a/openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchDataInsightAggregatorManager.java b/openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchDataInsightAggregatorManager.java
+index 1f8071396dda..d321340a7d55 100644
+--- a/openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchDataInsightAggregatorManager.java
++++ b/openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchDataInsightAggregatorManager.java
+@@ -375,13 +375,13 @@ private SearchRequest buildSearchRequestNew(
+       List<FieldValue> teamValues =
+           teamArray.stream().map(FieldValue::of).collect(Collectors.toList());
+ 
++      String teamField =
++          DataInsightChartRepository.USES_OWNER_FIELD_FOR_TEAM_FILTER.contains(
++                  dataInsightChartName.value())
++              ? DataInsightChartRepository.DATA_OWNER
++              : DataInsightChartRepository.DATA_TEAM;
+       Query teamQuery =
+-          Query.of(
+-              q ->
+-                  q.terms(
+-                      t ->
+-                          t.field(DataInsightChartRepository.DATA_TEAM)
+-                              .terms(tv -> tv.value(teamValues))));
++          Query.of(q -> q.terms(t -> t.field(teamField).terms(tv -> tv.value(teamValues))));
+       boolQueryBuilder.must(teamQuery);
+     }
+ 

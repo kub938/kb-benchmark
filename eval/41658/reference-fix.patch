@@ -1,0 +1,32 @@
+diff --git a/openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageMapper.java b/openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageMapper.java
+index 5f02202fa34a..8a996ec3579f 100644
+--- a/openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageMapper.java
++++ b/openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageMapper.java
+@@ -68,15 +68,25 @@ private record EdgeDetails(
+ 
+   /**
+    * The stored columns of one dataset, which say how a field is written in a column FQN. A field
+-   * with no stored column keeps its spelling, and the lineage write drops it.
++   * matches as sent, then with reserved keywords, then ignoring case. A field with no stored column
++   * keeps its spelling, and the lineage write drops it.
+    */
+   private record DatasetColumns(String datasetFqn, Map<String, String> fqnsByFieldPath) {
+     String columnFqn(String field) {
++      String storedName = OpenLineageColumnMapper.toStoredName(field);
+       String storedFqn =
+           fqnsByFieldPath.getOrDefault(
+-              field, fqnsByFieldPath.get(OpenLineageColumnMapper.toStoredName(field)));
++              field, fqnsByFieldPath.getOrDefault(storedName, fqnIgnoringCase(storedName)));
+       return storedFqn != null ? storedFqn : datasetFqn + "." + field;
+     }
++
++    private String fqnIgnoringCase(String fieldPath) {
++      return fqnsByFieldPath.entrySet().stream()
++          .filter(stored -> stored.getKey().equalsIgnoreCase(fieldPath))
++          .map(Map.Entry::getValue)
++          .collect(java.util.stream.Collectors.collectingAndThen(
++              java.util.stream.Collectors.toList(), m -> m.size() == 1 ? m.getFirst() : null));
++    }
+   }
+ 
+   private final OpenLineageEntityResolver entityResolver;

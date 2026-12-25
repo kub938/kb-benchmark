@@ -1,0 +1,22 @@
+[
+ {
+  "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/ContextFileRepositoryTest.java",
+  "name": "aPutThatOmitsShareConfigKeepsTheStoredSharing"
+ },
+ {
+  "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/ContextFileRepositoryTest.java",
+  "name": "aPatchThatClearsShareConfigStillClearsIt"
+ },
+ {
+  "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/ContextFileRepositoryTest.java",
+  "name": "aPutThatOmitsShareConfigRecordsNoSharingChange"
+ },
+ {
+  "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/ContextFileRepositoryTest.java",
+  "name": "aPatchThatChangesShareConfigRecordsTheChange"
+ },
+ {
+  "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/ContextFileRepositoryTest.java",
+  "name": "aPutThatOmitsShareConfigDoesNotTriggerMemorySharing"
+ }
+]

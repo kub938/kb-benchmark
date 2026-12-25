@@ -1,0 +1,59 @@
+diff --git a/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ContextFileRepository.java b/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ContextFileRepository.java
+index aa301cb176de..29967fa98e57 100644
+--- a/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ContextFileRepository.java
++++ b/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ContextFileRepository.java
+@@ -884,7 +884,7 @@ public void entitySpecificUpdate(boolean consolidatingChanges) {
+           "extractionStats", original.getExtractionStats(), updated.getExtractionStats(), true);
+       recordChange("extractedText", original.getExtractedText(), updated.getExtractedText());
+       recordChange("pageCount", original.getPageCount(), updated.getPageCount());
+-      recordChange("shareConfig", original.getShareConfig(), updated.getShareConfig(), true);
++      updateShareConfig();
+       followSharing();
+       updateFolder();
+       updateRelatedEntities();
+@@ -905,6 +905,20 @@ private void updateRelatedEntities() {
+           original.getId());
+     }
+ 
++    /**
++     * A PUT body (CreateContextFile) has no shareConfig, so a PUT that leaves it out keeps the
++     * stored sharing; sharing is edited only through PATCH, which the resource guards with an
++     * owner-only check. Without this, the null the mapper produces would be diffed against a stored
++     * Private/Shared config, recorded as fieldDeleted, and persisted — silently making the file
++     * org-wide.
++     */
++    private void updateShareConfig() {
++      if (operation == Operation.PUT && updated.getShareConfig() == null) {
++        updated.setShareConfig(original.getShareConfig());
++      }
++      recordChange("shareConfig", original.getShareConfig(), updated.getShareConfig(), true);
++    }
++
+     /**
+      * Once per attempt, inside this write: when the file turns restricted or org-wide, its memories
+      * follow (ADR:2026-09-29-context-file-memory-reuse). Other share edits leave them as they are.
+diff --git a/openmetadata-service/src/main/java/org/openmetadata/service/resources/drive/ContextFileResource.java b/openmetadata-service/src/main/java/org/openmetadata/service/resources/drive/ContextFileResource.java
+index 1a017d3f04fa..996b4c8fbf04 100644
+--- a/openmetadata-service/src/main/java/org/openmetadata/service/resources/drive/ContextFileResource.java
++++ b/openmetadata-service/src/main/java/org/openmetadata/service/resources/drive/ContextFileResource.java
+@@ -191,6 +191,20 @@ protected List<ReferenceListField<ContextFile>> viewFilteredReferenceFields() {
+             ContextFile::setRelatedEntities));
+   }
+ 
++  /**
++   * A PUT that names an existing file updates it, and the PUT path — unlike PATCH, move and
++   * relatedEntities — did not enforce read visibility on the stored file. A caller who could not
++   * read a Private/Shared document could still update it by policy alone. The stored entity is
++   * loaded with owners and shareConfig by the resource context, so the guard has what it needs.
++   */
++  @Override
++  protected void authorizeCreateOrUpdate(
++      SecurityContext securityContext, ContextFile entity, ContextFile stored) {
++    if (stored != null) {
++      ContextFileVisibility.enforceVisibility(stored, securityContext);
++    }
++  }
++
+   @Override
+   public ContextFile addHref(UriInfo uriInfo, ContextFile file) {
+     super.addHref(uriInfo, file);

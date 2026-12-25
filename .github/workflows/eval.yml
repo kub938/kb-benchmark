@@ -1,0 +1,69 @@
+name: Eval
+
+# 평가용 브랜치에서만 돈다. main 에 머지하지 않는다.
+on:
+  push:
+    branches: [eval/issue-resolution]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eval
+  cancel-in-progress: true
+
+jobs:
+  matrix:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: git fetch -q --depth 1 origin '+refs/heads/issue/*:refs/remotes/origin/issue/*'
+      - id: matrix
+        run: python3 eval/run_eval.py matrix . "$GITHUB_OUTPUT"
+
+  run:
+    name: ${{ matrix.issue }} ${{ matrix.state }}
+    needs: matrix
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.matrix.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: tool
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: issue/${{ matrix.issue }}/before-fix
+          path: code
+          persist-credentials: false
+      - run: |
+          git -C code fetch -q --depth 1 origin "+refs/heads/issue/${{ matrix.issue }}/*:refs/remotes/origin/issue/${{ matrix.issue }}/*"
+          git -C tool fetch -q --depth 1 origin issue-docs
+          mkdir -p out/state
+          git -C tool show "FETCH_HEAD:state/${{ matrix.issue }}/test-list.json" > out/state/test-list.json || echo '{"tests": []}' > out/state/test-list.json
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+          cache-dependency-path: code/pom.xml
+      - if: matrix.kind == 'ui'
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: code/openmetadata-ui/src/main/resources/ui/.nvmrc
+      - if: matrix.kind == 'ui'
+        run: cd code && sudo make install_antlr_cli
+      - run: python3 tool/eval/run_eval.py run code "${{ matrix.issue }}" "${{ matrix.state }}" out/result
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: eval-${{ matrix.issue }}-${{ matrix.state }}
+          path: out/result
+          if-no-files-found: ignore

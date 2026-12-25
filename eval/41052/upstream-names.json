@@ -1,0 +1,18 @@
+[
+ {
+  "path": "openmetadata-ui/src/main/resources/ui/src/components/Database/TableQueries/QueryCard.test.tsx",
+  "name": "Cancel exits edit mode"
+ },
+ {
+  "path": "openmetadata-ui/src/main/resources/ui/src/components/Database/TableQueries/QueryCard.test.tsx",
+  "name": "Saving after editing the \"Query used in\" picker commits the picked tables"
+ },
+ {
+  "path": "openmetadata-ui/src/main/resources/ui/src/components/Database/TableQueries/QueryCard.test.tsx",
+  "name": "Cancel discards picker edits so a later save does not commit them"
+ },
+ {
+  "path": "openmetadata-ui/src/main/resources/ui/src/components/Database/TableQueries/QueryUsedByOtherTable/QueryUsedByOtherTable.test.tsx",
+  "name": "Re-entering edit mode resets the picker to the saved tables after a cancel"
+ }
+]
