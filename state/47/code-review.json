@@ -1,0 +1,45 @@
+{
+  "verdict": "merge",
+  "summary": "머지해도 됩니다. 디버거가 실제 접근 검사(`PolicyEvaluator.hasPermission`)와 같은 `subjectContext.getPolicies(resourceContext.getOwners())` 를 쓰게 되어 이슈의 재현 상황에서 `DENIED` 와 소유 팀의 거부 규칙이 나오고, 이 변경으로 깨지는 곳은 찾지 못했습니다. 삭제된 자산에서는 여전히 실제와 다른 판단이 나올 수 있지만, 전부터 있던 문제이고 계획에서 범위 밖으로 둔 것입니다.",
+  "criteria": [
+    {
+      "id": "AC-1",
+      "met": true,
+      "reason": "`evaluatePoliciesWithTracking` 이 자산 소유자를 `getPolicies` 에 넘기고, `SubjectContext.getPolicies` 가 사용자가 속하지 않은 소유 팀의 정책을 거부 규칙만 남겨 더한다. 거부 규칙이 매칭되면 `hasDenyMatch` 때문에 허용 규칙이 있어도 false 가 되고, `summary.getDenyRules() > 0` 이므로 이유는 \"Denied by explicit DENY rule(s)\" 가 된다."
+    },
+    {
+      "id": "AC-2",
+      "met": true,
+      "reason": "`SubjectCache.loadTeamPolicies` 는 팀에 직접 연결된 정책을 `Entity.TEAM`, 팀 이름, role `null` 로 만들고 `denyRulesOnly` 가 이 값을 유지한다. `createEvaluationStep` 은 이를 `TEAM_POLICY` 와 팀 이름으로 바꾸고, effect 는 `deny`, 조건이 맞으면 matched 는 true 가 된다. 화면(`AccessControlDebuggerPanel.tsx`)도 이 단계를 그대로 표시한다."
+    },
+    {
+      "id": "AC-3",
+      "met": true,
+      "reason": "`denyRulesOnly` 가 소유 팀의 허용 규칙을 제거하므로 평가 단계가 생기지 않는다. 매칭된 허용 규칙이 없어 `DENIED` 와 \"No matching ALLOW rules found\" 가 된다."
+    },
+    {
+      "id": "AC-4",
+      "met": true,
+      "reason": "자산을 지정하지 않으면 `isTypeLevel()` 이 true 라 전처럼 `null` 을 넘긴다. 소유자가 없으면 `getOwners()` 가 null 을 돌려주고, `getPolicies` 는 null 이나 빈 목록이면 사용자 본인의 정책만 돌려준다."
+    },
+    {
+      "id": "AC-5",
+      "met": true,
+      "reason": "`ResourceContext.getOwners()` 가 `resolveParentEntities` 로 상위 용어집을 읽어 그 소유자를 더한다. 용어 자체에 소유자가 없어도 용어집 소유 팀의 거부 규칙이 평가된다."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "medium",
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/PermissionDebugService.java",
+      "line": 336,
+      "problem": "디버거는 자산을 `NON_DELETED` 로만 읽고, 읽지 못하면 경고 로그만 남긴 채 자산을 지정하지 않은 것으로 평가한다. 그래서 소프트 삭제된 자산에는 이번 수정이 적용되지 않는다. 이번 변경으로 생긴 문제는 아니며, 계획의 `policy_questions` 에서 범위 밖으로 둔 동작이다.",
+      "scenario": "`governance` 팀이 소유한 테이블을 소프트 삭제한 뒤 그 ID 로 `alice` 의 `ViewBasic` 을 평가하면 `repository.get(null, id, fields)` 가 실패한다. `resource` 가 null 이라 `isTypeLevel()` 이 true 가 되고 소유 팀의 거부 규칙이 빠져 `ALLOWED` 가 나온다. 실제 접근 검사는 `ResourceContext.resolveInclude()` 의 기본값 `Include.ALL` 로 삭제된 자산도 읽으므로 거부한다. 잘못된 ID 를 넣어도 알림 없이 자산 없는 평가 결과가 나온다.",
+      "suggestion": "별도 이슈로 처리해도 된다. 자산을 `Include.ALL` 로 읽고, 그래도 찾지 못하면 404 로 응답하거나 자산 없이 평가했다는 사실을 응답에 표시한다."
+    }
+  ],
+  "manual_checks": [
+    "새 테스트는 `SubjectCache` 와 저장소를 mock 하므로 실제 팀·정책을 읽는 경로는 실행하지 않는다. 실제 서버에서 이슈의 재현 단계를 따라 `alice` 의 테이블 접근이 거부되고 디버거도 `DENIED` 와 `TEAM_POLICY (governance)` 단계를 보여 주는지 확인한다.",
+    "관리자와 검토자(reviewer)는 디버거의 판단이 실제와 여전히 다를 수 있다. 실제 검사는 관리자를 정책 평가 없이 통과시키고, 검토자는 대체로 거부 규칙만 없으면 통과시키지만 디버거는 둘 다 반영하지 않는다. 계획대로 별도 이슈로 둘지 확인한다."
+  ]
+}
