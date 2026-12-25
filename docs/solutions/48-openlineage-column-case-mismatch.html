@@ -61,7 +61,191 @@
 <div class="card"><h3>영향을 받는 곳</h3><ul><li>이전에 버려지던 컬럼 lineage가 새로 저장된다. 이미 테이블 lineage만 저장된 건은 자동으로 채워지지 않으며, 이벤트를 다시 받아야 한다.</li><li>테이블이 아닌 데이터셋(컨테이너 등)은 저장 컬럼을 읽지 않으므로 동작이 그대로다.</li><li>구조체 자식은 점으로 이은 전체 경로(`s.x`)를 대소문자 무시로 비교한다. 이름이 `S.x`인 컬럼과 구조체 `s`의 자식 `x`가 함께 있고 `s.X`가 오면 모호하므로 연결하지 않는다.</li><li>한 이벤트가 `id`와 `ID`를 서로 다른 필드로 보내는데 저장 컬럼이 하나뿐이면, 둘 다 그 컬럼에 연결되어 항목이나 fromColumns가 중복될 수 있다.</li><li>Python 커넥터의 `_match_column_fqn`은 이미 대소문자를 무시하지만 정확 일치를 우선하지 않고 첫 후보를 고른다. 이번에는 바꾸지 않으므로 후보가 둘 이상인 경우에는 서버와 결과가 다를 수 있다.</li><li>`LineageRepository`의 검증은 바꾸지 않으므로 다른 lineage REST 호출의 동작은 그대로다.</li></ul></div>
 <details class="code"><summary>고르지 않은 방법</summary><ul><li>`LineageRepository.validateLineageDetails`에서 컬럼 이름을 대소문자 무시로 비교한다. → 모든 lineage 저장 경로에 영향을 주고, 통과시키려면 FQN까지 저장된 철자로 다시 써야 해 범위가 넓다.</li><li>필드 경로 맵을 `TreeMap(String.CASE_INSENSITIVE_ORDER)`로 바꾼다. → `id`와 `Id`가 한 키로 합쳐져 정확 일치 우선과 모호한 경우 제외를 지킬 수 없다.</li><li>필드 이름을 소문자로 바꿔서 찾는다. → 대문자가 섞인 이름으로 저장된 컬럼에 소문자 필드가 오는 반대 방향을 해결하지 못한다.</li></ul></details>
 <h2>통과 기준</h2><div class="card"><div class="scroll"><table class="review-table"><tr><th>기준</th><th>내용</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>저장된 입력 테이블과 출력 테이블의 컬럼이 `useruuid`인 상황에서, 입력 필드와 출력 필드를 `UserUUID`로 적은 columnLineage 이벤트를 처리하면, 만들어진 lineage의 fromColumns와 toColumn은 저장된 컬럼의 FQN(`&lt;테이블 FQN&gt;.useruuid`)이어야 한다.</td></tr><tr><td><span class="nowrap">AC-2</span></td><td>`id`와 `Id` 컬럼이 함께 저장된 상황에서 필드 `Id`를 보내면 `Id` 컬럼에, `id`를 보내면 `id` 컬럼에 연결되어야 한다.</td></tr><tr><td><span class="nowrap">AC-3</span></td><td>`id`와 `Id` 컬럼만 저장된 상황에서 필드 `ID`를 보내면, 입력이든 출력이든 두 컬럼 중 어느 FQN도 lineage에 들어가지 않고 `&lt;테이블 FQN&gt;.ID`가 그대로 남아야 한다(저장 단계에서 버려지는 값).</td></tr><tr><td><span class="nowrap">AC-4</span></td><td>구조체 `address`의 자식 `zipcode`, 그리고 `a__reserved__arrow__b` 컬럼이 저장된 상황에서 `Address.ZipCode`와 `A&gt;B`를 보내면, 각각 해당 저장 컬럼의 FQN에 연결되어야 한다.</td></tr></table></div></div>
-<h2>테스트 코드</h2><div class="card">테스트를 쓰고 수정 전 코드에서 실패하는지 확인하고 있습니다. 끝나면 이 자리에 테스트 코드와 검토 버튼이 생깁니다. 이 화면은 저절로 바뀌지 않으므로 새로고침해 주세요.</div>
+<h2>테스트 코드</h2><div class="card"><h3>테스트가 확인하는 것</h3><div class="scroll"><table class="review-table"><tr><th>기준</th><th>확인하는 동작</th><th>수정 전 예상</th><th>수정 전 결과</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>이벤트의 컬럼 이름이 저장된 컬럼과 대소문자만 다르면(양방향) 입력과 출력 모두 저장된 컬럼에 연결되는지 확인합니다.<br><code>mapRunEvent_fieldDifferingOnlyInCase_reachesTheStoredColumn</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-1</span></td><td>이벤트의 컬럼 이름이 저장된 컬럼과 대소문자만 다르면(양방향) 입력과 출력 모두 저장된 컬럼에 연결되는지 확인합니다.<br><code>mapRunEvent_lowerCaseField_reachesTheMixedCaseStoredColumn</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-4</span></td><td>구조체 자식 경로와 예약 문자가 든 컬럼 이름도 대소문자만 다를 때 저장된 컬럼에 연결되는지 확인합니다.<br><code>mapRunEvent_nestedPathDifferingOnlyInCase_reachesTheChild</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-4</span></td><td>구조체 자식 경로와 예약 문자가 든 컬럼 이름도 대소문자만 다를 때 저장된 컬럼에 연결되는지 확인합니다.<br><code>mapRunEvent_reservedCharacterFieldDifferingInCase_reachesTheStoredColumn</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-2</span></td><td>`id`와 `Id`가 함께 저장돼 있으면 대소문자까지 같은 컬럼에 연결되는지 확인합니다.<br><code>mapRunEvent_columnsDifferingOnlyInCase_preferTheExactSpelling</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr><tr><td><span class="nowrap">AC-3</span></td><td>`id`와 `Id`만 저장된 상황에서 `ID`를 보내면 어느 쪽에도 연결하지 않고 `&lt;테이블 FQN&gt;.ID`로 남는지 확인합니다.<br><code>mapRunEvent_fieldMatchingSeveralColumnsOnlyByCase_keepsItsSpelling</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr></table></div></div><details class="code"><summary>openmetadata-service/src/test/java/org/openmetadata/service/openlineage/OpenLineageMapperTest.java</summary><pre><code>@@ -898,6 +898,89 @@ class OpenLineageMapperTest {
+     assertEquals(List.of(INPUT_FQN + &quot;.a&gt;b&quot;), columnLineage.getFromColumns());
+   }
+ 
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void mapRunEvent_fieldDifferingOnlyInCase_reachesTheStoredColumn() {</span>
+<span class="diff-add">+    ColumnLineage columnLineage =</span>
+<span class="diff-add">+        columnLineageBetween(</span>
+<span class="diff-add">+            &quot;UserUUID&quot;,</span>
+<span class="diff-add">+            List.of(storedColumn(&quot;useruuid&quot;, INPUT_FQN + &quot;.useruuid&quot;)),</span>
+<span class="diff-add">+            &quot;UserUUID&quot;,</span>
+<span class="diff-add">+            List.of(storedColumn(&quot;useruuid&quot;, OUTPUT_FQN + &quot;.useruuid&quot;)));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertEquals(OUTPUT_FQN + &quot;.useruuid&quot;, columnLineage.getToColumn());</span>
+<span class="diff-add">+    assertEquals(List.of(INPUT_FQN + &quot;.useruuid&quot;), columnLineage.getFromColumns());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void mapRunEvent_lowerCaseField_reachesTheMixedCaseStoredColumn() {</span>
+<span class="diff-add">+    ColumnLineage columnLineage =</span>
+<span class="diff-add">+        columnLineageBetween(</span>
+<span class="diff-add">+            &quot;useruuid&quot;,</span>
+<span class="diff-add">+            List.of(storedColumn(&quot;UserUUID&quot;, INPUT_FQN + &quot;.UserUUID&quot;)),</span>
+<span class="diff-add">+            &quot;useruuid&quot;,</span>
+<span class="diff-add">+            List.of(storedColumn(&quot;UserUUID&quot;, OUTPUT_FQN + &quot;.UserUUID&quot;)));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertEquals(OUTPUT_FQN + &quot;.UserUUID&quot;, columnLineage.getToColumn());</span>
+<span class="diff-add">+    assertEquals(List.of(INPUT_FQN + &quot;.UserUUID&quot;), columnLineage.getFromColumns());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void mapRunEvent_columnsDifferingOnlyInCase_preferTheExactSpelling() {</span>
+<span class="diff-add">+    ColumnLineage columnLineage =</span>
+<span class="diff-add">+        columnLineageBetween(</span>
+<span class="diff-add">+            &quot;Id&quot;,</span>
+<span class="diff-add">+            List.of(</span>
+<span class="diff-add">+                storedColumn(&quot;id&quot;, INPUT_FQN + &quot;.id&quot;), storedColumn(&quot;Id&quot;, INPUT_FQN + &quot;.Id&quot;)),</span>
+<span class="diff-add">+            &quot;id&quot;,</span>
+<span class="diff-add">+            List.of(</span>
+<span class="diff-add">+                storedColumn(&quot;id&quot;, OUTPUT_FQN + &quot;.id&quot;), storedColumn(&quot;Id&quot;, OUTPUT_FQN + &quot;.Id&quot;)));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertEquals(OUTPUT_FQN + &quot;.id&quot;, columnLineage.getToColumn());</span>
+<span class="diff-add">+    assertEquals(List.of(INPUT_FQN + &quot;.Id&quot;), columnLineage.getFromColumns());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void mapRunEvent_fieldMatchingSeveralColumnsOnlyByCase_keepsItsSpelling() {</span>
+<span class="diff-add">+    ColumnLineage columnLineage =</span>
+<span class="diff-add">+        columnLineageBetween(</span>
+<span class="diff-add">+            &quot;ID&quot;,</span>
+<span class="diff-add">+            List.of(</span>
+<span class="diff-add">+                storedColumn(&quot;id&quot;, INPUT_FQN + &quot;.id&quot;), storedColumn(&quot;Id&quot;, INPUT_FQN + &quot;.Id&quot;)),</span>
+<span class="diff-add">+            &quot;ID&quot;,</span>
+<span class="diff-add">+            List.of(</span>
+<span class="diff-add">+                storedColumn(&quot;id&quot;, OUTPUT_FQN + &quot;.id&quot;), storedColumn(&quot;Id&quot;, OUTPUT_FQN + &quot;.Id&quot;)));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertEquals(OUTPUT_FQN + &quot;.ID&quot;, columnLineage.getToColumn());</span>
+<span class="diff-add">+    assertEquals(List.of(INPUT_FQN + &quot;.ID&quot;), columnLineage.getFromColumns());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void mapRunEvent_nestedPathDifferingOnlyInCase_reachesTheChild() {</span>
+<span class="diff-add">+    Column struct =</span>
+<span class="diff-add">+        storedColumn(&quot;address&quot;, INPUT_FQN + &quot;.address&quot;)</span>
+<span class="diff-add">+            .withChildren(List.of(storedColumn(&quot;zipcode&quot;, INPUT_FQN + &quot;.address.zipcode&quot;)));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    ColumnLineage columnLineage =</span>
+<span class="diff-add">+        columnLineageBetween(&quot;Address.ZipCode&quot;, List.of(struct), &quot;target&quot;, List.of());</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertEquals(List.of(INPUT_FQN + &quot;.address.zipcode&quot;), columnLineage.getFromColumns());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void mapRunEvent_reservedCharacterFieldDifferingInCase_reachesTheStoredColumn() {</span>
+<span class="diff-add">+    String stored = &quot;a__reserved__arrow__b&quot;;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    ColumnLineage columnLineage =</span>
+<span class="diff-add">+        columnLineageBetween(</span>
+<span class="diff-add">+            &quot;A&gt;B&quot;,</span>
+<span class="diff-add">+            List.of(storedColumn(stored, INPUT_FQN + &quot;.&quot; + stored)),</span>
+<span class="diff-add">+            &quot;A&gt;B&quot;,</span>
+<span class="diff-add">+            List.of(storedColumn(stored, OUTPUT_FQN + &quot;.&quot; + stored)));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertEquals(OUTPUT_FQN + &quot;.&quot; + stored, columnLineage.getToColumn());</span>
+<span class="diff-add">+    assertEquals(List.of(INPUT_FQN + &quot;.&quot; + stored), columnLineage.getFromColumns());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+   @Test
+   void mapRunEvent_fieldWithoutStoredColumn_keepsItsSpelling() {
+     ColumnLineage columnLineage =</code></pre></details>
+<h2>사용자 검토</h2>
+<!-- 사용자 검토 패널 (render_solution_page.py 가 자동 삽입, 직접 수정하지 말 것) -->
+<style>
+  #user-review label { display: block; font-weight: 600; margin: 14px 0 4px; }
+  #user-review textarea, #user-review input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg); color: var(--text); font: inherit; }
+  #user-review textarea { resize: vertical; }
+  #user-review .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  #user-review button { padding: 9px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text);
+    font: inherit; font-weight: 600; cursor: pointer; }
+  #user-review button.primary { background: #1f5fd6; border-color: #1f5fd6; color: #fff; }
+  #user-review button:disabled { opacity: .5; cursor: default; }
+  #user-review .hint { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+  #user-review .result { margin: 14px 0 0; min-height: 1.6em; }
+  #user-review .result.error { color: var(--hot); }
+</style>
+<div class="card" id="user-review">
+  <p style="margin:0">해결 방안과 테스트 코드를 확인하고 다음에 할 일을 고르세요. <strong>이 테스트가 통과하면 이슈가 정말 해결된 것인지</strong>를 중심으로 보면 됩니다.</p>
+  <label for="ur-request">요청 내용</label>
+  <textarea id="ur-request" rows="5" maxlength="4000" placeholder="예: 하위 도메인이 2단계 이상일 때도 확인하는 테스트를 추가해 주세요"></textarea>
+  <p class="hint">해결 방법을 바꾸거나 위의 정할 것에 답하려면 <strong>이슈 분석 다시</strong>에 적어 주세요. 다시 만들 때는 꼭 적어야 하고, 구현할 때는 추가로 부탁할 것이 있을 때만 적으면 됩니다.</p>
+  <label for="ur-password">승인 비밀번호</label>
+  <input id="ur-password" type="password" autocomplete="off" maxlength="200">
+  <div class="actions">
+    <button type="button" data-action="reanalyze">이슈 분석 다시</button>
+    <button type="button" data-action="rewrite-tests">테스트 코드 다시 작성</button>
+    <button type="button" data-action="implement" class="primary">해결 방안 구현 및 테스트</button>
+  </div>
+  <p class="hint" id="ur-blocked" hidden></p>
+  <p class="result" role="status" aria-live="polite"></p>
+</div>
+<script type="application/json" id="user-review-config">{"sink_url": "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec", "issue": "KB-48", "revision": 1, "blocked": "", "actions_url": "https://github.com/kub938/kb-benchmark/actions"}</script>
+<script>
+(function () {
+  var config = JSON.parse(document.getElementById("user-review-config").textContent);
+  var panel = document.getElementById("user-review");
+  var request = document.getElementById("ur-request"), password = document.getElementById("ur-password");
+  var result = panel.querySelector(".result"), buttons = panel.querySelectorAll("button[data-action]");
+  var ERRORS = {
+    wrong_password: "승인 비밀번호가 맞지 않습니다.",
+    locked: "비밀번호를 여러 번 틀려 잠시 막혔습니다. 10분 뒤에 다시 시도해 주세요.",
+    request_required: "요청 내용을 적어 주세요.",
+    not_configured: "Apps Script 설정(GITHUB_DISPATCH_TOKEN, APPROVAL_PASSWORD)이 없습니다.",
+    unknown_type: "Apps Script가 예전 버전입니다. Code.gs를 새 버전으로 배포해 주세요."
+  };
+  var DONE = {
+    reanalyze: "이슈 분석을 다시 시작했습니다. 해결 방안까지 나오면 이슈에 새 댓글을 달아 드려요.",
+    "rewrite-tests": "테스트 코드를 다시 쓰기 시작했습니다. 끝나면 이 문서가 바뀝니다.",
+    implement: "구현과 테스트를 시작했습니다. 끝나면 이슈에 댓글로 알려 드려요."
+  };
+
+  function show(text, isError) { result.textContent = text; result.className = isError ? "result error" : "result"; }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].disabled = busy || (buttons[i].getAttribute("data-action") === "implement" && !!config.blocked);
+    }
+    request.disabled = password.disabled = busy;
+  }
+
+  function send(action) {
+    var text = request.value.trim();
+    if (action !== "implement" && !text) { show(ERRORS.request_required, true); request.focus(); return; }
+    if (!password.value) { show("승인 비밀번호를 입력해 주세요.", true); password.focus(); return; }
+    if (action === "implement" && !window.confirm("테스트를 승인하고 구현을 시작할까요? 승인한 테스트는 구현하는 동안 바뀌지 않습니다.")) return;
+    setBusy(true);
+    show("요청을 보내는 중...");
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(config.sink_url, { method: "POST", body: JSON.stringify({
+      type: "user_review", issue: config.issue, revision: config.revision, action: action, request: text, password: password.value }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        password.value = "";
+        if (!res.ok) { setBusy(false); show(ERRORS[res.error] || "요청 실패: " + res.error, true); return; }
+        show(DONE[action] + " ");
+        var link = document.createElement("a");
+        link.href = config.actions_url; link.target = "_blank"; link.rel = "noopener"; link.textContent = "진행 상황 보기";
+        result.appendChild(link);
+      })
+      // 응답만 받지 못했을 수 있으므로 바로 다시 누르지 않게 알린다
+      .catch(function () { setBusy(false); show("응답을 받지 못했습니다. 이미 시작됐을 수 있으니 Actions를 확인한 뒤 다시 눌러 주세요.", true); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { send(this.getAttribute("data-action")); };
+  }
+  if (config.blocked) {
+    var blocked = document.getElementById("ur-blocked");
+    blocked.hidden = false;
+    blocked.textContent = "지금은 구현을 시작할 수 없습니다. " + config.blocked;
+  }
+  setBusy(false);
+})();
+</script>
+
   <footer>이 문서는 이슈를 분석한 시점의 코드를 기준으로 한다.</footer>
 </main>
 </body>

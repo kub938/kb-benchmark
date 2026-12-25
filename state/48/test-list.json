@@ -1,0 +1,43 @@
+{
+  "unsupported": "",
+  "tests": [
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/openlineage/OpenLineageMapperTest.java",
+      "names": [
+        "mapRunEvent_fieldDifferingOnlyInCase_reachesTheStoredColumn",
+        "mapRunEvent_lowerCaseField_reachesTheMixedCaseStoredColumn"
+      ],
+      "criteria": ["AC-1"],
+      "before_fix": "fail",
+      "description": "이벤트의 컬럼 이름이 저장된 컬럼과 대소문자만 다르면(양방향) 입력과 출력 모두 저장된 컬럼에 연결되는지 확인합니다.",
+      "expected_failure": "toColumn과 fromColumns가 저장된 컬럼의 FQN이 아니라 이벤트 철자 그대로의 FQN(예: service.db.schema.output_table.UserUUID)으로 나와 실패합니다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/openlineage/OpenLineageMapperTest.java",
+      "names": [
+        "mapRunEvent_nestedPathDifferingOnlyInCase_reachesTheChild",
+        "mapRunEvent_reservedCharacterFieldDifferingInCase_reachesTheStoredColumn"
+      ],
+      "criteria": ["AC-4"],
+      "before_fix": "fail",
+      "description": "구조체 자식 경로와 예약 문자가 든 컬럼 이름도 대소문자만 다를 때 저장된 컬럼에 연결되는지 확인합니다.",
+      "expected_failure": "저장된 FQN 대신 service.db.schema.input_table.Address.ZipCode, service.db.schema.output_table.A>B 같은 이벤트 철자의 FQN이 나와 실패합니다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/openlineage/OpenLineageMapperTest.java",
+      "names": ["mapRunEvent_columnsDifferingOnlyInCase_preferTheExactSpelling"],
+      "criteria": ["AC-2"],
+      "before_fix": "pass",
+      "description": "`id`와 `Id`가 함께 저장돼 있으면 대소문자까지 같은 컬럼에 연결되는지 확인합니다.",
+      "expected_failure": "지금도 통과합니다. 수정 후 정확 일치 우선이 깨지면 다른 철자의 컬럼 FQN이 나와 실패합니다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/openlineage/OpenLineageMapperTest.java",
+      "names": ["mapRunEvent_fieldMatchingSeveralColumnsOnlyByCase_keepsItsSpelling"],
+      "criteria": ["AC-3"],
+      "before_fix": "pass",
+      "description": "`id`와 `Id`만 저장된 상황에서 `ID`를 보내면 어느 쪽에도 연결하지 않고 `<테이블 FQN>.ID`로 남는지 확인합니다.",
+      "expected_failure": "지금도 통과합니다. 수정 후 모호한 후보 중 하나를 고르면 `.id`나 `.Id`가 나와 실패합니다."
+    }
+  ]
+}
