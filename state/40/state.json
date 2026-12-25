@@ -1,11 +1,16 @@
 {
   "issue": 40,
   "revision": 1,
-  "status": "waiting_review",
+  "status": "approved",
   "code_repo": "open-metadata/OpenMetadata",
   "code_sha": "9f1e9a844eebcc78f605c39ee0d2166fe346ab93",
   "doc": "docs/issues/40-noopclient-status-npe.html",
   "doc_url": "https://kub938.github.io/kb-benchmark/issues/40-noopclient-status-npe.html",
-  "approved": null,
+  "approved": {
+    "at": "2026-12-25T09:25:56Z",
+    "revision": 1,
+    "request": "",
+    "test_hashes_sha256": "fc23ca3f594d4247abdf9dfbf9987e4228105c59bed80240e165b71cb65c493a"
+  },
   "blocked": ""
 }
