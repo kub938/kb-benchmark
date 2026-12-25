@@ -1,8 +1,9 @@
 # openmetadata-ui/src/main/resources/ui/src/components/Database/TableQueries
 
-테이블에 연결된 쿼리 목록 화면. TableQueries 가 쿼리를 조회·필터링하고 QueryCard 가 각 쿼리와 투표 정보를 보여준다.
+테이블에 연결된 쿼리 목록 화면. TableQueries 가 쿼리를 조회·필터링하고 QueryCard 가 각 쿼리를 보여준다. 투표 관련 이름(QueryVote, QueryVoteType)은 더 이상 없다.
 
 ## QueryCard.tsx
+- 설명: 쿼리 하나를 카드로 보여 주고 SQL 과 "Query used in" 을 편집, 저장한다. isEditMode, sqlQuery, selectedTables 를 state 로 갖고, 취소 버튼은 setIsEditMode(false) 만 해서 selectedTables 가 남으며 updateSqlQuery 가 selectedTables ?? query.queryUsedIn 으로 저장한다. QueryUsedByOtherTable 에 onChange 를 내려주고 TableQueries 의 handleQueryUpdate 를 onQueryUpdate 로 부른다.
 - 이 파일을 씀 (2): ui:components/Database/TableQueries/ TableQueries.tsx; ui:pages/QueryPage/ QueryPage.component.tsx
 - 이 파일이 씀 (25): ui-core:components/base/box/ box.tsx; ui-core:components/base/buttons/ button-utility.tsx, button.tsx; ui-core:components/base/card/ card.tsx; ui-core:components/base/grid/ grid.tsx; ui-core:components/foundations/ typography.tsx; ui-core:icons/ Maximize01.tsx, Minimize01.tsx; ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/Database/SchemaEditor/ SchemaEditor.tsx; ui:components/Database/TableQueries/ TableQueries.interface.ts; ui:components/Database/TableQueries/QueryCardExtraOption/ QueryCardExtraOption.component.tsx; ui:components/Database/TableQueries/QueryUsedByOtherTable/ QueryUsedByOtherTable.component.tsx; ui:components/common/CopyButton/ CopyButton.tsx; ui:constants/ Query.constant.ts, constants.ts; ui:enums/ codemirror.enum.ts, entity.enum.ts; ui:hooks/ useFqn.ts; ui:hooks/useCustomLocation/ useCustomLocation.ts; ui:utils/ QueryClassBase.ts, RouterUtils.ts; ui:utils/Query/ QueryUtils.ts; ui:utils/common/ layout.utils.ts; ui:utils/date-time/ DateTimeUtils.ts
 - 쓰는 스키마 (1): schema:type/ entityReference.json

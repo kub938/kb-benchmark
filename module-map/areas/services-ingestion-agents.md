@@ -420,7 +420,6 @@ Airflow 연결 상태를 조회해 하위 화면에 전달하는 AirflowStatusPr
 ## ui:pages/ServiceDetailsPage
 서비스 상세 페이지. ServiceDetailsPage 가 탭과 서비스 정보를 구성하고, ServiceMainTabContent 가 서비스 하위 항목(데이터베이스 등) 목록 패널을 보여 준다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(ServiceDetailsPage.tsx, ServiceMainTabContent.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:rest, schema:entity/services, ui:constants
 
 ## ui:pages/ServicesPage

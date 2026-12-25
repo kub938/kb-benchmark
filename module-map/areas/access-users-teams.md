@@ -139,7 +139,6 @@
 ## ui:pages/BotDetailsPage
 봇(Bot) 상세 페이지. 봇 토큰, 설명, 연결된 사용자 정보를 보여주고 수정한다.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(BotDetailsPage.tsx); 이름은 그대로
 - 이어진 모듈: ui:components/common/EmptyPlaceholder, ui:enums, ui:hooks, ui:rest
 
 ## ui:pages/BotsPageV1

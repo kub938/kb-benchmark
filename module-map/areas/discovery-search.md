@@ -143,7 +143,6 @@ Explore 페이지의 정렬 드롭다운. ExploreSortDropdown 이 검색 결과�
 ## ui:components/SearchIndexVersion
 검색 인덱스 버전 비교 화면 SearchIndexVersion 컴포넌트. props 타입은 SearchIndexVersionProps.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(SearchIndexVersion.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, schema:type, schema:entity/data, ui:components/common/TabsLabel
 
 ## ui:components/SearchSettings/EntitySeachSettings

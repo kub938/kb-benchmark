@@ -416,13 +416,11 @@ Observability 공통 필터 칩 컴포넌트. FilterBar 와 FilterChip 이 변�
 ## ui:pages/TestSuiteDetailsPage
 테스트 스위트 상세 화면 TestSuiteDetailsPage.component 와 동기화 판별 유틸. isUnfilteredTestCaseRequest, isTestCaseListSynchronized 로 테스트 케이스 목록 갱신 상태를 판단한다.
 - 파일 5개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(TestSuiteDetailsPage.component.tsx, TestSuiteDetailsPage.interface.ts, TestSuiteDetailsPage.utils.ts); 새 이름: isTestCaseRemovalIndexed; 없어진 이름: shouldResetTestCaseLoading
 - 이어진 모듈: ui:pages/TestSuiteDetailsPage/hooks, ui:utils, ui:rest, schema:tests
 
 ## ui:pages/TestSuiteDetailsPage/hooks
 테스트 스위트 상세 화면의 훅 useTestSuiteDetailsPage. 번들 테스트 스위트의 데이터를 불러오고 핸들러를 제공한다.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(useTestSuiteDetailsPage.tsx); 이름은 그대로
 - 이어진 모듈: ui:pages/TestSuiteDetailsPage, ui:utils, ui:hooks, schema:tests
 
 ## ui:pages/TestSuiteIngestionRedirect

@@ -123,19 +123,16 @@
 ## ui:pages/AlertDetailsPage
 알림(Alert) 상세 페이지 AlertDetailsPage. 설정, 최근 이벤트 등 탭과 AlertDetailsPageProps 를 정의한다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AlertDetailsPage.interface.ts, AlertDetailsPage.tsx); 없어진 이름: AlertDetailsPermissions
 - 이어진 모듈: ui:components/common/EmptyPlaceholder, ui:components/AppRouter, ui:pages/AlertDetailsPage/components, ui:pages/AlertDetailsPage/hooks
 
 ## ui:pages/AlertDetailsPage/components
 알림 상세 화면의 본문을 그리는 AlertDetailsContent 컴포넌트.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AlertDetailsContent.tsx); 이름은 그대로
 - 이어진 모듈: ui-core:icons, ui:enums, ui:pages/AlertDetailsPage, schema:events
 
 ## ui:pages/AlertDetailsPage/hooks
 알림 상세 페이지의 상태와 동작을 묶은 useAlertDetailsPage 훅.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(useAlertDetailsPage.tsx); 이름은 그대로
 - 이어진 모듈: ui:enums, ui:pages/AlertDetailsPage, ui:components/Alerts/AlertDetails/AlertConfigDetails, ui:components/Alerts/AlertDetails/AlertDiagnosticInfo
 
 ## ui:pages/NotificationListPage
