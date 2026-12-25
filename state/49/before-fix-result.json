@@ -1,0 +1,87 @@
+{
+ "mode": "before-fix",
+ "outcome": "accepted",
+ "tests": [
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/ContextFileRepositoryTest.java",
+   "name": "aPutWithoutSharingKeepsAPrivateFilePrivate",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-1"
+   ],
+   "description": "비공개 파일에 공유 설정 없이 설명만 PUT 해도 비공개 설정이 남고 설명은 새 값이 됩니다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "expected: <org.openmetadata.schema.entity.context.MemoryShareConfig@5f504841[visibility=Private,sharedWith=[]]> but was: <null>\norg.opentest4j.AssertionFailedError: expected: <org.openmetadata.schema.entity.context.MemoryShareConfig@5f504841[visibility=Private,sharedWith=[]]> but was: <null>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)\n\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)\n\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)\n\tat org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)\n\tat org.openmetadata.service.jdbi3.ContextFileRepositoryTest.aPutWithoutSharingKeepsAPrivateFilePrivate(ContextFileRepositoryTest.java:209)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "aPutWithoutSharingKeepsAPrivateFilePrivate",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/ContextFileRepositoryTest.java",
+   "name": "aPutWithoutSharingKeepsWhoAFileIsSharedWith",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-2"
+   ],
+   "description": "일부 사용자에게 공유한 파일을 PUT 해도 공개 범위와 공유 대상 목록이 그대로 남습니다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "expected: <org.openmetadata.schema.entity.context.MemoryShareConfig@272aab13[visibility=Shared,sharedWith=[org.openmetadata.schema.entity.context.MemorySharedPrincipal@4432cdba[principal=org.openmetadata.schema.type.EntityReference@5acffbc9[id=3e02f133-f2e1-4b51-af54-789db464ecb0,type=user,name=<null>,fullyQualifiedName=<null>,description=<null>,displayName=<null>,deleted=<null>,inherited=<null>,href=<null>],role=Viewer]]]> but was: <null>\norg.opentest4j.AssertionFailedError: expected: <org.openmetadata.schema.entity.context.MemoryShareConfig@272aab13[visibility=Shared,sharedWith=[org.openmetadata.schema.entity.context.MemorySharedPrincipal@4432cdba[principal=org.openmetadata.schema.type.EntityReference@5acffbc9[id=3e02f133-f2e1-4b51-af54-789db464ecb0,type=user,name=<null>,fullyQualifiedName=<null>,description=<null>,displayName=<null>,deleted=<null>,inherited=<null>,href=<null>],role=Viewer]]]> but was: <null>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)\n\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)\n\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)\n\tat org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)\n\tat org.openmetadata.service.jdbi3.ContextFileRepositoryTest.aPutWithoutSharingKeepsWhoAFileIsSharedWith(ContextFileRepositoryTest.java:222)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "aPutWithoutSharingKeepsWhoAFileIsSharedWith",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/ContextFileRepositoryTest.java",
+   "name": "aPutWithoutSharingNeitherRecordsASharingChangeNorOpensMemories",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-3"
+   ],
+   "description": "비공개 파일을 PUT 해도 공유 설정 변경이 기록되지 않고, 파일이 조직 공개가 되거나 연결된 메모리가 열리지 않습니다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "expected: <[]> but was: <[shareConfig]>\norg.opentest4j.AssertionFailedError: expected: <[]> but was: <[shareConfig]>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)\n\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)\n\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)\n\tat org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)\n\tat org.openmetadata.service.jdbi3.ContextFileRepositoryTest.aPutWithoutSharingNeitherRecordsASharingChangeNorOpensMemories(ContextFileRepositoryTest.java:234)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "aPutWithoutSharingNeitherRecordsASharingChangeNorOpensMemories",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/ContextFileRepositoryTest.java",
+   "name": "aPatchCanStillRemoveSharing",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-4"
+   ],
+   "description": "PATCH 로는 지금처럼 비공개 파일의 공유 설정을 지울 수 있고 그 변경이 기록됩니다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "aPatchCanStillRemoveSharing",
+     "status": "passed"
+    }
+   ]
+  }
+ ],
+ "other_failures_in_test_files": [],
+ "related": {
+  "files": [],
+  "count": 0,
+  "omitted_files": 0,
+  "new_failures": [],
+  "known_failures": []
+ },
+ "rejected_reasons": []
+}

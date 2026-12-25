@@ -61,7 +61,257 @@
 <div class="card"><h3>영향을 받는 곳</h3><ul><li>PUT 후 공유 설정이 그대로이므로 `followSharing` 이 `MemorySourceSharing.followSourceOpening` 을 부르지 않는다. 연결된 메모리의 공개 범위와 검색 문서는 공유 설정 때문에 바뀌지 않는다.</li><li>PUT 응답에 보존된 `shareConfig` 가 담긴다. 공유 대상 목록이 있으면 함께 보인다.</li><li>파일 이동(`moveContextFile`)은 `Operation.PUT` 으로 같은 updater 를 쓰지만 저장된 파일을 복사해 쓰므로 동작이 같다. 원래 `shareConfig` 가 없던 파일은 계속 `null` 이다.</li><li>PATCH 는 조건에서 제외되므로 `/shareConfig` 를 바꾸거나 지우는 동작과 소유자 전용 가드는 그대로다.</li><li>이 수정은 앞으로의 PUT 만 막는다. 이미 공유 설정이 지워진 파일은 자동으로 복구되지 않는다.</li></ul></div>
 <details class="code"><summary>고르지 않은 방법</summary><ul><li>`CreateContextFile` 스키마에 `shareConfig` 를 추가한다 → API 계약과 생성 타입이 바뀌고, 항목을 빼고 보낸 PUT 은 여전히 제한이 풀린다. 이슈는 공유 설정을 PATCH 로만 바꾸기를 기대한다.</li><li>`ContextFileResource.createOrUpdate` 에서 저장된 파일을 읽어 매퍼 결과에 `shareConfig` 를 채운다 → 조회가 한 번 더 필요하고, 갱신기를 거치는 다른 PUT 경로는 보호하지 못한다.</li><li>`ContextFileVisibility.isOrgWide` 가 `null` 을 비공개로 해석하게 바꾼다 → 공유 설정이 없는 기존 파일이 모두 비공개가 되고, 저장된 값이 지워지는 원인은 남는다.</li></ul></details>
 <h2>통과 기준</h2><div class="card"><div class="scroll"><table class="review-table"><tr><th>기준</th><th>내용</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>비공개(Private) 파일에 설명만 바꾸고 공유 설정이 없는 PUT 갱신을 적용하면, 갱신 결과의 공유 설정은 저장돼 있던 비공개 설정과 같고 설명은 새 값이어야 한다.</td></tr><tr><td><span class="nowrap">AC-2</span></td><td>일부 사용자에게만 공유한(Shared) 파일에 공유 설정이 없는 PUT 갱신을 적용하면, 공개 범위와 공유 대상 목록이 그대로 남아 있어야 한다.</td></tr><tr><td><span class="nowrap">AC-3</span></td><td>비공개 파일에 공유 설정이 없는 PUT 갱신의 변경 내용을 계산하면, 변경 기록에 `shareConfig` 의 추가·수정·삭제가 없어야 하고 파일은 조직 공개로 판정되지 않아야 하며 연결된 메모리를 여는 처리가 실행되지 않아야 한다.</td></tr><tr><td><span class="nowrap">AC-4</span></td><td>비공개 파일에서 PATCH 로 공유 설정을 지우면, 갱신 결과의 공유 설정은 비어 있어야 한다.</td></tr></table></div></div>
-<h2>테스트 코드</h2><div class="card">테스트를 쓰고 수정 전 코드에서 실패하는지 확인하고 있습니다. 끝나면 이 자리에 테스트 코드와 검토 버튼이 생깁니다. 이 화면은 저절로 바뀌지 않으므로 새로고침해 주세요.</div>
+<h2>테스트 코드</h2><div class="card"><h3>테스트가 확인하는 것</h3><div class="scroll"><table class="review-table"><tr><th>기준</th><th>확인하는 동작</th><th>수정 전 예상</th><th>수정 전 결과</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>비공개 파일에 공유 설정 없이 설명만 PUT 해도 비공개 설정이 남고 설명은 새 값이 됩니다.<br><code>aPutWithoutSharingKeepsAPrivateFilePrivate</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-2</span></td><td>일부 사용자에게 공유한 파일을 PUT 해도 공개 범위와 공유 대상 목록이 그대로 남습니다.<br><code>aPutWithoutSharingKeepsWhoAFileIsSharedWith</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-3</span></td><td>비공개 파일을 PUT 해도 공유 설정 변경이 기록되지 않고, 파일이 조직 공개가 되거나 연결된 메모리가 열리지 않습니다.<br><code>aPutWithoutSharingNeitherRecordsASharingChangeNorOpensMemories</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-4</span></td><td>PATCH 로는 지금처럼 비공개 파일의 공유 설정을 지울 수 있고 그 변경이 기록됩니다.<br><code>aPatchCanStillRemoveSharing</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr></table></div></div><details class="code"><summary>openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/ContextFileRepositoryTest.java</summary><pre><code>@@ -14,7 +14,9 @@ import static org.mockito.Mockito.CALLS_REAL_METHODS;
+ import static org.mockito.Mockito.doAnswer;
+ import static org.mockito.Mockito.doReturn;
+ import static org.mockito.Mockito.mock;
+<span class="diff-add">+import static org.mockito.Mockito.mockConstruction;</span>
+ import static org.mockito.Mockito.mockStatic;
+<span class="diff-add">+import static org.mockito.Mockito.mockingDetails;</span>
+ import static org.mockito.Mockito.spy;
+ import static org.mockito.Mockito.times;
+ import static org.mockito.Mockito.verify;
+@@ -30,6 +32,7 @@ import java.util.concurrent.CompletableFuture;
+ import java.util.concurrent.FutureTask;
+ import java.util.concurrent.TimeUnit;
+ import java.util.concurrent.atomic.AtomicReference;
+<span class="diff-add">+import java.util.stream.Stream;</span>
+ import org.jdbi.v3.core.Jdbi;
+ import org.junit.jupiter.api.AfterEach;
+ import org.junit.jupiter.api.BeforeEach;
+@@ -40,6 +43,9 @@ import org.junit.jupiter.params.provider.EnumSource;
+ import org.junit.jupiter.params.provider.ValueSource;
+ import org.mockito.ArgumentCaptor;
+ import org.openmetadata.schema.attachments.Asset;
+<span class="diff-add">+import org.openmetadata.schema.entity.context.MemoryShareConfig;</span>
+<span class="diff-add">+import org.openmetadata.schema.entity.context.MemorySharedPrincipal;</span>
+<span class="diff-add">+import org.openmetadata.schema.entity.context.MemoryVisibility;</span>
+ import org.openmetadata.schema.entity.data.ContextFile;
+ import org.openmetadata.schema.entity.data.ContextFileContent;
+ import org.openmetadata.schema.entity.data.ExtractionStats;
+@@ -47,6 +53,7 @@ import org.openmetadata.schema.entity.data.Folder;
+ import org.openmetadata.schema.entity.data.ProcessingStatus;
+ import org.openmetadata.schema.type.ChangeDescription;
+ import org.openmetadata.schema.type.EntityReference;
+<span class="diff-add">+import org.openmetadata.schema.type.FieldChange;</span>
+ import org.openmetadata.schema.type.Include;
+ import org.openmetadata.schema.type.Relationship;
+ import org.openmetadata.schema.type.change.ChangeSource;
+@@ -56,11 +63,13 @@ import org.openmetadata.service.Entity;
+ import org.openmetadata.service.attachments.AssetService;
+ import org.openmetadata.service.attachments.AssetServiceFactory;
+ import org.openmetadata.service.cache.ListCountCache;
+<span class="diff-add">+import org.openmetadata.service.context.center.MemorySourceSharing;</span>
+ import org.openmetadata.service.events.lifecycle.OrderedLaneExecutor;
+ import org.openmetadata.service.exception.BadRequestException;
+ import org.openmetadata.service.exception.EntityNotFoundException;
+ import org.openmetadata.service.jdbi3.CoreRelationshipDAOs.EntityRelationshipRecord;
+ import org.openmetadata.service.jdbi3.EntityRepository.Operation;
+<span class="diff-add">+import org.openmetadata.service.resources.drive.ContextFileVisibility;</span>
+ import org.openmetadata.service.search.SearchConstants;
+ import org.openmetadata.service.search.vector.VectorDocBuilder;
+ import org.openmetadata.service.search.vector.client.EmbeddingClient;
+@@ -187,6 +196,105 @@ class ContextFileRepositoryTest {
+     assertNull(updated.getHeadContentId());
+   }
+ 
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void aPutWithoutSharingKeepsAPrivateFilePrivate() {</span>
+<span class="diff-add">+    ContextFile original =</span>
+<span class="diff-add">+        storedFile()</span>
+<span class="diff-add">+            .withDescription(&quot;Old description&quot;)</span>
+<span class="diff-add">+            .withShareConfig(new MemoryShareConfig().withVisibility(MemoryVisibility.PRIVATE));</span>
+<span class="diff-add">+    ContextFile updated = putBody(original).withDescription(&quot;Updated description&quot;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    applyUpdate(original, updated, Operation.PUT);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertEquals(</span>
+<span class="diff-add">+        new MemoryShareConfig().withVisibility(MemoryVisibility.PRIVATE), updated.getShareConfig());</span>
+<span class="diff-add">+    assertEquals(&quot;Updated description&quot;, updated.getDescription());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void aPutWithoutSharingKeepsWhoAFileIsSharedWith() {</span>
+<span class="diff-add">+    EntityReference reader = asset(Entity.USER);</span>
+<span class="diff-add">+    ContextFile original = storedFile().withShareConfig(sharedWith(reader));</span>
+<span class="diff-add">+    ContextFile updated = putBody(original);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    applyUpdate(original, updated, Operation.PUT);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertEquals(sharedWith(reader), updated.getShareConfig());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void aPutWithoutSharingNeitherRecordsASharingChangeNorOpensMemories() {</span>
+<span class="diff-add">+    ContextFile original =</span>
+<span class="diff-add">+        storedFile()</span>
+<span class="diff-add">+            .withShareConfig(new MemoryShareConfig().withVisibility(MemoryVisibility.PRIVATE));</span>
+<span class="diff-add">+    ContextFile updated = putBody(original);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    AppliedUpdate applied = applyUpdate(original, updated, Operation.PUT);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertEquals(</span>
+<span class="diff-add">+        List.of(),</span>
+<span class="diff-add">+        changedFields(applied.change()).stream().filter(&quot;shareConfig&quot;::equals).toList());</span>
+<span class="diff-add">+    assertFalse(ContextFileVisibility.isOrgWide(updated));</span>
+<span class="diff-add">+    assertFalse(applied.openedMemories());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void aPatchCanStillRemoveSharing() {</span>
+<span class="diff-add">+    ContextFile original =</span>
+<span class="diff-add">+        storedFile()</span>
+<span class="diff-add">+            .withShareConfig(new MemoryShareConfig().withVisibility(MemoryVisibility.PRIVATE));</span>
+<span class="diff-add">+    ContextFile updated =</span>
+<span class="diff-add">+        JsonUtils.deepCopy(original, ContextFile.class).withShareConfig((MemoryShareConfig) null);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    AppliedUpdate applied = applyUpdate(original, updated, Operation.PATCH);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertNull(updated.getShareConfig());</span>
+<span class="diff-add">+    assertTrue(changedFields(applied.change()).contains(&quot;shareConfig&quot;));</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private record AppliedUpdate(ChangeDescription change, boolean openedMemories) {}</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private AppliedUpdate applyUpdate(</span>
+<span class="diff-add">+      ContextFile original, ContextFile updated, Operation operation) {</span>
+<span class="diff-add">+    try (var entity = mockStatic(Entity.class, CALLS_REAL_METHODS);</span>
+<span class="diff-add">+        var sharing = mockConstruction(MemorySourceSharing.class)) {</span>
+<span class="diff-add">+      entity</span>
+<span class="diff-add">+          .when(() -&gt; Entity.getEntityRepository(Entity.CONTEXT_MEMORY))</span>
+<span class="diff-add">+          .thenReturn(mock(ContextMemoryRepository.class));</span>
+<span class="diff-add">+      var updater = repository.getUpdater(original, updated, operation, ChangeSource.MANUAL);</span>
+<span class="diff-add">+      updater.changeDescription = new ChangeDescription();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      updater.entitySpecificUpdate(false);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      boolean openedMemories =</span>
+<span class="diff-add">+          sharing.constructed().stream()</span>
+<span class="diff-add">+              .flatMap(follower -&gt; mockingDetails(follower).getInvocations().stream())</span>
+<span class="diff-add">+              .anyMatch(call -&gt; &quot;followSourceOpening&quot;.equals(call.getMethod().getName()));</span>
+<span class="diff-add">+      return new AppliedUpdate(updater.changeDescription, openedMemories);</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static List&lt;String&gt; changedFields(ChangeDescription change) {</span>
+<span class="diff-add">+    return Stream.of(</span>
+<span class="diff-add">+            change.getFieldsAdded(), change.getFieldsUpdated(), change.getFieldsDeleted())</span>
+<span class="diff-add">+        .flatMap(List::stream)</span>
+<span class="diff-add">+        .map(FieldChange::getName)</span>
+<span class="diff-add">+        .toList();</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static ContextFile putBody(ContextFile stored) {</span>
+<span class="diff-add">+    return new ContextFile()</span>
+<span class="diff-add">+        .withId(stored.getId())</span>
+<span class="diff-add">+        .withName(stored.getName())</span>
+<span class="diff-add">+        .withUpdatedBy(Entity.ADMIN_USER_NAME);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static MemoryShareConfig sharedWith(EntityReference principal) {</span>
+<span class="diff-add">+    return new MemoryShareConfig()</span>
+<span class="diff-add">+        .withVisibility(MemoryVisibility.SHARED)</span>
+<span class="diff-add">+        .withSharedWith(List.of(new MemorySharedPrincipal().withPrincipal(principal)));</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+   @Test
+   void aReadThatAsksForNeverExtractedComputesIt() {
+     Fields fields = repository.getFields(NEVER_EXTRACTED);</code></pre></details>
+<h2>사용자 검토</h2>
+<!-- 사용자 검토 패널 (render_solution_page.py 가 자동 삽입, 직접 수정하지 말 것) -->
+<style>
+  #user-review label { display: block; font-weight: 600; margin: 14px 0 4px; }
+  #user-review textarea, #user-review input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg); color: var(--text); font: inherit; }
+  #user-review textarea { resize: vertical; }
+  #user-review .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  #user-review button { padding: 9px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text);
+    font: inherit; font-weight: 600; cursor: pointer; }
+  #user-review button.primary { background: #1f5fd6; border-color: #1f5fd6; color: #fff; }
+  #user-review button:disabled { opacity: .5; cursor: default; }
+  #user-review .hint { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+  #user-review .result { margin: 14px 0 0; min-height: 1.6em; }
+  #user-review .result.error { color: var(--hot); }
+</style>
+<div class="card" id="user-review">
+  <p style="margin:0">해결 방안과 테스트 코드를 확인하고 다음에 할 일을 고르세요. <strong>이 테스트가 통과하면 이슈가 정말 해결된 것인지</strong>를 중심으로 보면 됩니다.</p>
+  <label for="ur-request">요청 내용</label>
+  <textarea id="ur-request" rows="5" maxlength="4000" placeholder="예: 하위 도메인이 2단계 이상일 때도 확인하는 테스트를 추가해 주세요"></textarea>
+  <p class="hint">해결 방법을 바꾸거나 위의 정할 것에 답하려면 <strong>이슈 분석 다시</strong>에 적어 주세요. 다시 만들 때는 꼭 적어야 하고, 구현할 때는 추가로 부탁할 것이 있을 때만 적으면 됩니다.</p>
+  <label for="ur-password">승인 비밀번호</label>
+  <input id="ur-password" type="password" autocomplete="off" maxlength="200">
+  <div class="actions">
+    <button type="button" data-action="reanalyze">이슈 분석 다시</button>
+    <button type="button" data-action="rewrite-tests">테스트 코드 다시 작성</button>
+    <button type="button" data-action="implement" class="primary">해결 방안 구현 및 테스트</button>
+  </div>
+  <p class="hint" id="ur-blocked" hidden></p>
+  <p class="result" role="status" aria-live="polite"></p>
+</div>
+<script type="application/json" id="user-review-config">{"sink_url": "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec", "issue": "KB-49", "revision": 1, "blocked": "", "actions_url": "https://github.com/kub938/kb-benchmark/actions"}</script>
+<script>
+(function () {
+  var config = JSON.parse(document.getElementById("user-review-config").textContent);
+  var panel = document.getElementById("user-review");
+  var request = document.getElementById("ur-request"), password = document.getElementById("ur-password");
+  var result = panel.querySelector(".result"), buttons = panel.querySelectorAll("button[data-action]");
+  var ERRORS = {
+    wrong_password: "승인 비밀번호가 맞지 않습니다.",
+    locked: "비밀번호를 여러 번 틀려 잠시 막혔습니다. 10분 뒤에 다시 시도해 주세요.",
+    request_required: "요청 내용을 적어 주세요.",
+    not_configured: "Apps Script 설정(GITHUB_DISPATCH_TOKEN, APPROVAL_PASSWORD)이 없습니다.",
+    unknown_type: "Apps Script가 예전 버전입니다. Code.gs를 새 버전으로 배포해 주세요."
+  };
+  var DONE = {
+    reanalyze: "이슈 분석을 다시 시작했습니다. 해결 방안까지 나오면 이슈에 새 댓글을 달아 드려요.",
+    "rewrite-tests": "테스트 코드를 다시 쓰기 시작했습니다. 끝나면 이 문서가 바뀝니다.",
+    implement: "구현과 테스트를 시작했습니다. 끝나면 이슈에 댓글로 알려 드려요."
+  };
+
+  function show(text, isError) { result.textContent = text; result.className = isError ? "result error" : "result"; }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].disabled = busy || (buttons[i].getAttribute("data-action") === "implement" && !!config.blocked);
+    }
+    request.disabled = password.disabled = busy;
+  }
+
+  function send(action) {
+    var text = request.value.trim();
+    if (action !== "implement" && !text) { show(ERRORS.request_required, true); request.focus(); return; }
+    if (!password.value) { show("승인 비밀번호를 입력해 주세요.", true); password.focus(); return; }
+    if (action === "implement" && !window.confirm("테스트를 승인하고 구현을 시작할까요? 승인한 테스트는 구현하는 동안 바뀌지 않습니다.")) return;
+    setBusy(true);
+    show("요청을 보내는 중...");
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(config.sink_url, { method: "POST", body: JSON.stringify({
+      type: "user_review", issue: config.issue, revision: config.revision, action: action, request: text, password: password.value }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        password.value = "";
+        if (!res.ok) { setBusy(false); show(ERRORS[res.error] || "요청 실패: " + res.error, true); return; }
+        show(DONE[action] + " ");
+        var link = document.createElement("a");
+        link.href = config.actions_url; link.target = "_blank"; link.rel = "noopener"; link.textContent = "진행 상황 보기";
+        result.appendChild(link);
+      })
+      // 응답만 받지 못했을 수 있으므로 바로 다시 누르지 않게 알린다
+      .catch(function () { setBusy(false); show("응답을 받지 못했습니다. 이미 시작됐을 수 있으니 Actions를 확인한 뒤 다시 눌러 주세요.", true); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { send(this.getAttribute("data-action")); };
+  }
+  if (config.blocked) {
+    var blocked = document.getElementById("ur-blocked");
+    blocked.hidden = false;
+    blocked.textContent = "지금은 구현을 시작할 수 없습니다. " + config.blocked;
+  }
+  setBusy(false);
+})();
+</script>
+
   <footer>이 문서는 이슈를 분석한 시점의 코드를 기준으로 한다.</footer>
 </main>
 </body>

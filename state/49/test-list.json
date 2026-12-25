@@ -1,0 +1,37 @@
+{
+  "unsupported": "",
+  "tests": [
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/ContextFileRepositoryTest.java",
+      "names": ["aPutWithoutSharingKeepsAPrivateFilePrivate"],
+      "criteria": ["AC-1"],
+      "before_fix": "fail",
+      "description": "비공개 파일에 공유 설정 없이 설명만 PUT 해도 비공개 설정이 남고 설명은 새 값이 됩니다.",
+      "expected_failure": "갱신 결과의 shareConfig 가 비공개 설정이 아니라 null 입니다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/ContextFileRepositoryTest.java",
+      "names": ["aPutWithoutSharingKeepsWhoAFileIsSharedWith"],
+      "criteria": ["AC-2"],
+      "before_fix": "fail",
+      "description": "일부 사용자에게 공유한 파일을 PUT 해도 공개 범위와 공유 대상 목록이 그대로 남습니다.",
+      "expected_failure": "갱신 결과의 shareConfig 가 Shared 설정과 대상 목록이 아니라 null 입니다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/ContextFileRepositoryTest.java",
+      "names": ["aPutWithoutSharingNeitherRecordsASharingChangeNorOpensMemories"],
+      "criteria": ["AC-3"],
+      "before_fix": "fail",
+      "description": "비공개 파일을 PUT 해도 공유 설정 변경이 기록되지 않고, 파일이 조직 공개가 되거나 연결된 메모리가 열리지 않습니다.",
+      "expected_failure": "변경 기록의 필드 목록에 shareConfig 삭제가 들어 있습니다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/ContextFileRepositoryTest.java",
+      "names": ["aPatchCanStillRemoveSharing"],
+      "criteria": ["AC-4"],
+      "before_fix": "pass",
+      "description": "PATCH 로는 지금처럼 비공개 파일의 공유 설정을 지울 수 있고 그 변경이 기록됩니다.",
+      "expected_failure": ""
+    }
+  ]
+}

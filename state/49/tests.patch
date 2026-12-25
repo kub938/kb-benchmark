@@ -1,0 +1,160 @@
+diff --git a/openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/ContextFileRepositoryTest.java b/openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/ContextFileRepositoryTest.java
+index 392a55bb..d5bcb3fe 100644
+--- a/openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/ContextFileRepositoryTest.java
++++ b/openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/ContextFileRepositoryTest.java
+@@ -14,7 +14,9 @@ import static org.mockito.Mockito.CALLS_REAL_METHODS;
+ import static org.mockito.Mockito.doAnswer;
+ import static org.mockito.Mockito.doReturn;
+ import static org.mockito.Mockito.mock;
++import static org.mockito.Mockito.mockConstruction;
+ import static org.mockito.Mockito.mockStatic;
++import static org.mockito.Mockito.mockingDetails;
+ import static org.mockito.Mockito.spy;
+ import static org.mockito.Mockito.times;
+ import static org.mockito.Mockito.verify;
+@@ -30,6 +32,7 @@ import java.util.concurrent.CompletableFuture;
+ import java.util.concurrent.FutureTask;
+ import java.util.concurrent.TimeUnit;
+ import java.util.concurrent.atomic.AtomicReference;
++import java.util.stream.Stream;
+ import org.jdbi.v3.core.Jdbi;
+ import org.junit.jupiter.api.AfterEach;
+ import org.junit.jupiter.api.BeforeEach;
+@@ -40,6 +43,9 @@ import org.junit.jupiter.params.provider.EnumSource;
+ import org.junit.jupiter.params.provider.ValueSource;
+ import org.mockito.ArgumentCaptor;
+ import org.openmetadata.schema.attachments.Asset;
++import org.openmetadata.schema.entity.context.MemoryShareConfig;
++import org.openmetadata.schema.entity.context.MemorySharedPrincipal;
++import org.openmetadata.schema.entity.context.MemoryVisibility;
+ import org.openmetadata.schema.entity.data.ContextFile;
+ import org.openmetadata.schema.entity.data.ContextFileContent;
+ import org.openmetadata.schema.entity.data.ExtractionStats;
+@@ -47,6 +53,7 @@ import org.openmetadata.schema.entity.data.Folder;
+ import org.openmetadata.schema.entity.data.ProcessingStatus;
+ import org.openmetadata.schema.type.ChangeDescription;
+ import org.openmetadata.schema.type.EntityReference;
++import org.openmetadata.schema.type.FieldChange;
+ import org.openmetadata.schema.type.Include;
+ import org.openmetadata.schema.type.Relationship;
+ import org.openmetadata.schema.type.change.ChangeSource;
+@@ -56,11 +63,13 @@ import org.openmetadata.service.Entity;
+ import org.openmetadata.service.attachments.AssetService;
+ import org.openmetadata.service.attachments.AssetServiceFactory;
+ import org.openmetadata.service.cache.ListCountCache;
++import org.openmetadata.service.context.center.MemorySourceSharing;
+ import org.openmetadata.service.events.lifecycle.OrderedLaneExecutor;
+ import org.openmetadata.service.exception.BadRequestException;
+ import org.openmetadata.service.exception.EntityNotFoundException;
+ import org.openmetadata.service.jdbi3.CoreRelationshipDAOs.EntityRelationshipRecord;
+ import org.openmetadata.service.jdbi3.EntityRepository.Operation;
++import org.openmetadata.service.resources.drive.ContextFileVisibility;
+ import org.openmetadata.service.search.SearchConstants;
+ import org.openmetadata.service.search.vector.VectorDocBuilder;
+ import org.openmetadata.service.search.vector.client.EmbeddingClient;
+@@ -187,6 +196,105 @@ class ContextFileRepositoryTest {
+     assertNull(updated.getHeadContentId());
+   }
+ 
++  @Test
++  void aPutWithoutSharingKeepsAPrivateFilePrivate() {
++    ContextFile original =
++        storedFile()
++            .withDescription("Old description")
++            .withShareConfig(new MemoryShareConfig().withVisibility(MemoryVisibility.PRIVATE));
++    ContextFile updated = putBody(original).withDescription("Updated description");
++
++    applyUpdate(original, updated, Operation.PUT);
++
++    assertEquals(
++        new MemoryShareConfig().withVisibility(MemoryVisibility.PRIVATE), updated.getShareConfig());
++    assertEquals("Updated description", updated.getDescription());
++  }
++
++  @Test
++  void aPutWithoutSharingKeepsWhoAFileIsSharedWith() {
++    EntityReference reader = asset(Entity.USER);
++    ContextFile original = storedFile().withShareConfig(sharedWith(reader));
++    ContextFile updated = putBody(original);
++
++    applyUpdate(original, updated, Operation.PUT);
++
++    assertEquals(sharedWith(reader), updated.getShareConfig());
++  }
++
++  @Test
++  void aPutWithoutSharingNeitherRecordsASharingChangeNorOpensMemories() {
++    ContextFile original =
++        storedFile()
++            .withShareConfig(new MemoryShareConfig().withVisibility(MemoryVisibility.PRIVATE));
++    ContextFile updated = putBody(original);
++
++    AppliedUpdate applied = applyUpdate(original, updated, Operation.PUT);
++
++    assertEquals(
++        List.of(),
++        changedFields(applied.change()).stream().filter("shareConfig"::equals).toList());
++    assertFalse(ContextFileVisibility.isOrgWide(updated));
++    assertFalse(applied.openedMemories());
++  }
++
++  @Test
++  void aPatchCanStillRemoveSharing() {
++    ContextFile original =
++        storedFile()
++            .withShareConfig(new MemoryShareConfig().withVisibility(MemoryVisibility.PRIVATE));
++    ContextFile updated =
++        JsonUtils.deepCopy(original, ContextFile.class).withShareConfig((MemoryShareConfig) null);
++
++    AppliedUpdate applied = applyUpdate(original, updated, Operation.PATCH);
++
++    assertNull(updated.getShareConfig());
++    assertTrue(changedFields(applied.change()).contains("shareConfig"));
++  }
++
++  private record AppliedUpdate(ChangeDescription change, boolean openedMemories) {}
++
++  private AppliedUpdate applyUpdate(
++      ContextFile original, ContextFile updated, Operation operation) {
++    try (var entity = mockStatic(Entity.class, CALLS_REAL_METHODS);
++        var sharing = mockConstruction(MemorySourceSharing.class)) {
++      entity
++          .when(() -> Entity.getEntityRepository(Entity.CONTEXT_MEMORY))
++          .thenReturn(mock(ContextMemoryRepository.class));
++      var updater = repository.getUpdater(original, updated, operation, ChangeSource.MANUAL);
++      updater.changeDescription = new ChangeDescription();
++
++      updater.entitySpecificUpdate(false);
++
++      boolean openedMemories =
++          sharing.constructed().stream()
++              .flatMap(follower -> mockingDetails(follower).getInvocations().stream())
++              .anyMatch(call -> "followSourceOpening".equals(call.getMethod().getName()));
++      return new AppliedUpdate(updater.changeDescription, openedMemories);
++    }
++  }
++
++  private static List<String> changedFields(ChangeDescription change) {
++    return Stream.of(
++            change.getFieldsAdded(), change.getFieldsUpdated(), change.getFieldsDeleted())
++        .flatMap(List::stream)
++        .map(FieldChange::getName)
++        .toList();
++  }
++
++  private static ContextFile putBody(ContextFile stored) {
++    return new ContextFile()
++        .withId(stored.getId())
++        .withName(stored.getName())
++        .withUpdatedBy(Entity.ADMIN_USER_NAME);
++  }
++
++  private static MemoryShareConfig sharedWith(EntityReference principal) {
++    return new MemoryShareConfig()
++        .withVisibility(MemoryVisibility.SHARED)
++        .withSharedWith(List.of(new MemorySharedPrincipal().withPrincipal(principal)));
++  }
++
+   @Test
+   void aReadThatAsksForNeverExtractedComputesIt() {
+     Fields fields = repository.getFields(NEVER_EXTRACTED);
