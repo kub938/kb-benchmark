@@ -1,0 +1,32 @@
+{
+  "verdict": "merge",
+  "summary": "머지해도 됩니다. 공유 설정이 없는 PUT 은 `ContextFileUpdater` 생성자에서 저장된 `shareConfig` 를 이어받으므로 저장, 변경 기록, 연결된 메모리 처리가 모두 보존된 값을 보고, PATCH 동작은 바뀌지 않습니다. 코드를 읽어 확인했으며 고쳐야 할 문제는 찾지 못했습니다.",
+  "criteria": [
+    {
+      "id": "AC-1",
+      "met": true,
+      "reason": "`ContextFileMapper.createToEntity` 는 `shareConfig` 를 채우지 않아 PUT 의 값은 `null` 이다. `applyPut` 이 `Operation.PUT` 으로 `getUpdater` 를 부르면 생성자(ContextFileRepository.java:860-862)가 저장된 비공개 설정을 `updated` 에 옮긴다. `description` 은 건드리지 않아 새 값이 저장된다."
+    },
+    {
+      "id": "AC-2",
+      "met": true,
+      "reason": "`original.getShareConfig()` 객체를 통째로 옮기므로 `visibility` 와 `sharedWith` 가 함께 남는다. `shareConfig` 는 파일 행의 JSON 에 저장되고 `clearFields` 나 `getFieldsStrippedFromStorageJson` 의 대상이 아니어서 PUT 이 읽은 `original` 에 들어 있다."
+    },
+    {
+      "id": "AC-3",
+      "met": true,
+      "reason": "값을 옮긴 뒤에 `entitySpecificUpdate` 가 실행되어 `recordChange(\"shareConfig\", ...)` 는 같은 값을 비교한다. `requested` 는 보존된 값을 가진 같은 객체이므로 `followSharing` 의 `orgWide` 와 `wasOrgWide` 가 모두 false 이고 `followSourceOpening` 을 부르지 않는다. 교착 재시도용 스냅샷도 생성자 이후에 만들어져 재시도에서도 같다."
+    },
+    {
+      "id": "AC-4",
+      "met": true,
+      "reason": "조건이 `operation == Operation.PUT` 으로 한정되어 PATCH 의 `null` 은 그대로 남고, 기존처럼 삭제로 기록되며 `followSharing` 이 실행된다. 변경 통합(`consolidateChanges`)은 PATCH 에서만 일어나므로 새 코드의 영향을 받지 않는다."
+    }
+  ],
+  "findings": [],
+  "manual_checks": [
+    "추가된 테스트는 `ContextFileUpdater` 를 직접 부르는 단위 테스트이다. 실제 서버에서 비공개 파일에 `PUT /api/v1/contextCenter/drive/files` 로 설명만 바꾼 뒤, 다른 일반 사용자가 파일과 그 파일에서 만들어진 메모리를 목록, 상세, 검색에서 계속 볼 수 없는지 확인한다.",
+    "PUT 메서드에는 PATCH 의 `visibleFile` 같은 공개 범위 확인이 없다. 이번 변경 전부터 그랬지만, 이제 PUT 응답에 보존된 `shareConfig` 와 공유 대상 목록이 담긴다. 편집 권한은 있으나 파일을 볼 수 없는 사용자의 PUT 을 허용할지는 계획의 정책 질문대로 사람이 정해야 한다.",
+    "이 버그로 이미 `shareConfig` 가 지워진 파일은 자동으로 복구되지 않는다. 변경 기록에서 해당 파일을 찾아 되돌릴지 정해야 한다."
+  ]
+}
