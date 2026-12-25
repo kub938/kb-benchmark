@@ -1,0 +1,48 @@
+{
+  "unsupported": "",
+  "tests": [
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/Database/TableQueries/QueryCardEditCancel.test.tsx",
+      "names": ["shows the saved tables when editing again after cancel"],
+      "criteria": ["AC-1"],
+      "before_fix": "fail",
+      "description": "\"Query used in\"에서 테이블을 빼고 취소한 뒤 다시 편집하면 저장된 두 테이블이 보여야 합니다.",
+      "expected_failure": "취소한 선택이 남아 ['orders']만 보입니다."
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/Database/TableQueries/QueryCardEditCancel.test.tsx",
+      "names": [
+        "keeps the saved tables when only the SQL is saved after cancel",
+        "sends no update when nothing is changed after cancel"
+      ],
+      "criteria": ["AC-2"],
+      "before_fix": "fail",
+      "description": "취소한 뒤 SQL만 고쳐 저장하면 테이블 연결이 그대로이고, 아무것도 고치지 않고 저장하면 저장 요청이 없어야 합니다.",
+      "expected_failure": "저장 요청의 queryUsedIn에 orders 하나만 실리고, 아무것도 고치지 않아도 저장 요청이 한 번 나갑니다."
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/Database/TableQueries/QueryCardEditCancel.test.tsx",
+      "names": ["saves the changed tables when the edit is not cancelled"],
+      "criteria": ["AC-3"],
+      "before_fix": "pass",
+      "description": "취소하지 않고 저장하면 바꾼 테이블 선택이 저장 요청에 실려야 합니다.",
+      "expected_failure": ""
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/pages/QueryPage/QueryPageQueryUsedIn.test.tsx",
+      "names": ["shows the saved table list in read and edit mode after saving"],
+      "criteria": ["AC-4"],
+      "before_fix": "fail",
+      "description": "상세 쿼리 화면에서 저장한 뒤 읽기 모드와 편집 모드 모두 새 테이블 목록을 보여야 합니다.",
+      "expected_failure": "저장 뒤에도 읽기 모드에 뺀 테이블 customers의 링크가 남아 있습니다."
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/pages/QueryPage/QueryPageQueryUsedIn.test.tsx",
+      "names": ["keeps the first saved table list when only the SQL is saved next"],
+      "criteria": ["AC-5"],
+      "before_fix": "pass",
+      "description": "테이블 목록을 저장한 다음 SQL만 고쳐 다시 저장해도 테이블 연결은 첫 번째 저장 결과 그대로여야 합니다.",
+      "expected_failure": ""
+    }
+  ]
+}

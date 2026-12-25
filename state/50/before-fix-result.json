@@ -1,0 +1,123 @@
+{
+ "mode": "before-fix",
+ "outcome": "accepted",
+ "tests": [
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/Database/TableQueries/QueryCardEditCancel.test.tsx",
+   "name": "shows the saved tables when editing again after cancel",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-1"
+   ],
+   "description": "\"Query used in\"에서 테이블을 빼고 취소한 뒤 다시 편집하면 저장된 두 테이블이 보여야 합니다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 0\n\n  Array [\n    \"orders\",\n-   \"customers\",\n  ]\n    at Object.toEqual (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/src/components/Database/TableQueries/QueryCardEditCancel.test.tsx:147:28)",
+   "cases": [
+    {
+     "name": "shows the saved tables when editing again after cancel",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/Database/TableQueries/QueryCardEditCancel.test.tsx",
+   "name": "keeps the saved tables when only the SQL is saved after cancel",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-2"
+   ],
+   "description": "취소한 뒤 SQL만 고쳐 저장하면 테이블 연결이 그대로이고, 아무것도 고치지 않고 저장하면 저장 요청이 없어야 합니다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 6\n+ Received  + 0\n\n@@ -3,12 +3,6 @@\n      \"fullyQualifiedName\": \"service.db.schema.orders\",\n      \"id\": \"orders-id\",\n      \"name\": \"orders\",\n      \"type\": \"table\",\n    },\n-   Object {\n-     \"fullyQualifiedName\": \"service.db.schema.customers\",\n-     \"id\": \"customers-id\",\n-     \"name\": \"customers\",\n-     \"type\": \"table\",\n-   },\n  ]\n    at Object.toEqual (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/src/components/Database/TableQueries/QueryCardEditCancel.test.tsx:162:56)",
+   "cases": [
+    {
+     "name": "keeps the saved tables when only the SQL is saved after cancel",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/Database/TableQueries/QueryCardEditCancel.test.tsx",
+   "name": "sends no update when nothing is changed after cancel",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-2"
+   ],
+   "description": "취소한 뒤 SQL만 고쳐 저장하면 테이블 연결이 그대로이고, 아무것도 고치지 않고 저장하면 저장 요청이 없어야 합니다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(jest.fn()).not.toHaveBeenCalled()\n\nExpected number of calls: 0\nReceived number of calls: 1\n\n1: {\"id\": \"query-id\", \"query\": \"SELECT 1\", \"queryUsedIn\": [{\"fullyQualifiedName\": \"service.db.schema.orders\", \"id\": \"orders-id\", \"name\": \"orders\", \"type\": \"table\"}]}, \"query\"\n    at Object.toHaveBeenCalled (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/src/components/Database/TableQueries/QueryCardEditCancel.test.tsx:174:31)",
+   "cases": [
+    {
+     "name": "sends no update when nothing is changed after cancel",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/Database/TableQueries/QueryCardEditCancel.test.tsx",
+   "name": "saves the changed tables when the edit is not cancelled",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-3"
+   ],
+   "description": "취소하지 않고 저장하면 바꾼 테이블 선택이 저장 요청에 실려야 합니다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "saves the changed tables when the edit is not cancelled",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/pages/QueryPage/QueryPageQueryUsedIn.test.tsx",
+   "name": "shows the saved table list in read and edit mode after saving",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-4"
+   ],
+   "description": "상세 쿼리 화면에서 저장한 뒤 읽기 모드와 편집 모드 모두 새 테이블 목록을 보여야 합니다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(element).not.toBeInTheDocument()\n\nexpected document not to contain element, found <a data-discover=\"true\" href=\"/table/service.db.schema.customers\">customers</a> instead\n    at Object.toBeInTheDocument (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/src/pages/QueryPage/QueryPageQueryUsedIn.test.tsx:197:11)",
+   "cases": [
+    {
+     "name": "shows the saved table list in read and edit mode after saving",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/pages/QueryPage/QueryPageQueryUsedIn.test.tsx",
+   "name": "keeps the first saved table list when only the SQL is saved next",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-5"
+   ],
+   "description": "테이블 목록을 저장한 다음 SQL만 고쳐 다시 저장해도 테이블 연결은 첫 번째 저장 결과 그대로여야 합니다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "keeps the first saved table list when only the SQL is saved next",
+     "status": "passed"
+    }
+   ]
+  }
+ ],
+ "other_failures_in_test_files": [],
+ "related": {
+  "files": [],
+  "count": 0,
+  "omitted_files": 0,
+  "new_failures": [],
+  "known_failures": []
+ },
+ "rejected_reasons": []
+}

@@ -61,7 +61,512 @@
 <div class="card"><h3>영향을 받는 곳</h3><ul><li>`QueryCard`는 테이블 Queries 탭(`TableQueries`)과 상세 쿼리 화면(`QueryPage`)이 함께 쓴다. 두 화면 모두에서 취소와 저장 동작을 확인한다.</li><li>상세 쿼리 화면에서는 저장한 뒤 읽기 모드의 테이블 링크도 새 목록으로 바로 갱신된다.</li><li>`TableQueries`의 저장 처리는 응답 전체를 병합하고, 서버의 PATCH 대상 필드에 `queryUsedIn`이 있으므로 바꾸지 않는다.</li><li>저장 요청이 실패해도 두 화면의 처리 함수가 오류를 삼켜 편집 모드가 닫힌다. 이 경우 고른 테이블 목록은 버려지고 다시 골라야 한다.</li><li>이번 수정 범위 밖의 기존 동작: 편집 중에 투표 등으로 `query`가 새로 들어오면 선택 컴포넌트는 저장값으로 돌아가지만 `selectedTables`는 남을 수 있다.</li><li>공용 `DataAssetAsyncSelectList`는 바꾸지 않는다.</li></ul></div>
 <details class="code"><summary>고르지 않은 방법</summary><ul><li>임시 선택 상태를 `QueryCard` 한 곳으로 옮기고 `QueryUsedByOtherTable`은 값을 prop으로만 받게 한다. → 원인인 상태 중복까지 없애지만 props 타입, 컴포넌트 구조, 기존 테스트를 함께 바꿔야 해 범위가 커진다.</li><li>취소할 때 `key`를 바꿔 `QueryUsedByOtherTable`을 다시 마운트한다. → `selectedTables`는 따로 지워야 하고, 초기화용 상태가 하나 더 생긴다.</li><li>편집 메뉴를 눌러 편집을 시작할 때만 초기화한다. → 저장과 취소 뒤에도 임시 선택이 남아 있게 되고, 진입점이 늘면 초기화를 빠뜨릴 수 있다.</li></ul></details>
 <h2>통과 기준</h2><div class="card"><div class="scroll"><table class="review-table"><tr><th>기준</th><th>내용</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>테이블 두 개가 연결된 쿼리를 편집해 &quot;Query used in&quot;에서 하나를 빼고 취소한 뒤 다시 편집하면, 선택 목록에는 저장된 테이블 두 개가 보여야 한다.</td></tr><tr><td><span class="nowrap">AC-2</span></td><td>&quot;Query used in&quot;에서 테이블을 빼고 취소한 뒤 다시 편집해 SQL만 고쳐 저장하면, 저장 요청의 `queryUsedIn`은 원래 저장된 두 테이블 그대로여야 한다. 아무것도 고치지 않고 저장하면 저장 요청이 없어야 한다.</td></tr><tr><td><span class="nowrap">AC-3</span></td><td>&quot;Query used in&quot;을 바꾸고 취소하지 않고 저장하면, 저장 요청의 `queryUsedIn`은 바꾼 선택이어야 한다.</td></tr><tr><td><span class="nowrap">AC-4</span></td><td>상세 쿼리 화면에서 &quot;Query used in&quot;을 바꿔 저장해 성공하면, 읽기 모드와 다시 연 편집 모드 모두 저장 응답의 테이블 목록을 보여야 한다.</td></tr><tr><td><span class="nowrap">AC-5</span></td><td>&quot;Query used in&quot;을 바꿔 저장한 뒤 다시 편집해 SQL만 고쳐 저장하면, 두 번째 저장에서 테이블 연결은 첫 번째에 저장한 목록 그대로여야 한다.</td></tr></table></div></div>
-<h2>테스트 코드</h2><div class="card">테스트를 쓰고 수정 전 코드에서 실패하는지 확인하고 있습니다. 끝나면 이 자리에 테스트 코드와 검토 버튼이 생깁니다. 이 화면은 저절로 바뀌지 않으므로 새로고침해 주세요.</div>
+<h2>테스트 코드</h2><div class="card"><h3>테스트가 확인하는 것</h3><div class="scroll"><table class="review-table"><tr><th>기준</th><th>확인하는 동작</th><th>수정 전 예상</th><th>수정 전 결과</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>&quot;Query used in&quot;에서 테이블을 빼고 취소한 뒤 다시 편집하면 저장된 두 테이블이 보여야 합니다.<br><code>shows the saved tables when editing again after cancel</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-2</span></td><td>취소한 뒤 SQL만 고쳐 저장하면 테이블 연결이 그대로이고, 아무것도 고치지 않고 저장하면 저장 요청이 없어야 합니다.<br><code>keeps the saved tables when only the SQL is saved after cancel</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-2</span></td><td>취소한 뒤 SQL만 고쳐 저장하면 테이블 연결이 그대로이고, 아무것도 고치지 않고 저장하면 저장 요청이 없어야 합니다.<br><code>sends no update when nothing is changed after cancel</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-3</span></td><td>취소하지 않고 저장하면 바꾼 테이블 선택이 저장 요청에 실려야 합니다.<br><code>saves the changed tables when the edit is not cancelled</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr><tr><td><span class="nowrap">AC-4</span></td><td>상세 쿼리 화면에서 저장한 뒤 읽기 모드와 편집 모드 모두 새 테이블 목록을 보여야 합니다.<br><code>shows the saved table list in read and edit mode after saving</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-5</span></td><td>테이블 목록을 저장한 다음 SQL만 고쳐 다시 저장해도 테이블 연결은 첫 번째 저장 결과 그대로여야 합니다.<br><code>keeps the first saved table list when only the SQL is saved next</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr></table></div></div><details class="code"><summary>openmetadata-ui/src/main/resources/ui/src/components/Database/TableQueries/QueryCardEditCancel.test.tsx</summary><pre><code>@@ -0,0 +1,189 @@
+<span class="diff-add">+/*</span>
+<span class="diff-add">+ *  Copyright 2026 Collate.</span>
+<span class="diff-add">+ *  Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span>
+<span class="diff-add">+ *  you may not use this file except in compliance with the License.</span>
+<span class="diff-add">+ *  You may obtain a copy of the License at</span>
+<span class="diff-add">+ *  http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="diff-add">+ *  Unless required by applicable law or agreed to in writing, software</span>
+<span class="diff-add">+ *  distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span>
+<span class="diff-add">+ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="diff-add">+ *  See the License for the specific language governing permissions and</span>
+<span class="diff-add">+ *  limitations under the License.</span>
+<span class="diff-add">+ */</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+import { act, fireEvent, render, screen } from &#x27;@testing-library/react&#x27;;</span>
+<span class="diff-add">+import { MemoryRouter } from &#x27;react-router-dom&#x27;;</span>
+<span class="diff-add">+import { Query } from &#x27;../../../generated/entity/data/query&#x27;;</span>
+<span class="diff-add">+import { DEFAULT_ENTITY_PERMISSION } from &#x27;../../../utils/PermissionsUtils&#x27;;</span>
+<span class="diff-add">+import { DataAssetOption } from &#x27;../../DataAssets/DataAssetAsyncSelectList/DataAssetAsyncSelectList.interface&#x27;;</span>
+<span class="diff-add">+import QueryCard from &#x27;./QueryCard&#x27;;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(&#x27;../SchemaEditor/SchemaEditor&#x27;, () =&gt; {</span>
+<span class="diff-add">+  return ({</span>
+<span class="diff-add">+    value,</span>
+<span class="diff-add">+    onChange,</span>
+<span class="diff-add">+  }: {</span>
+<span class="diff-add">+    value: string;</span>
+<span class="diff-add">+    onChange: (value: string) =&gt; void;</span>
+<span class="diff-add">+  }) =&gt; (</span>
+<span class="diff-add">+    &lt;textarea</span>
+<span class="diff-add">+      data-testid=&quot;sql-editor&quot;</span>
+<span class="diff-add">+      defaultValue={value}</span>
+<span class="diff-add">+      onChange={(event) =&gt; onChange(event.target.value)}</span>
+<span class="diff-add">+    /&gt;</span>
+<span class="diff-add">+  );</span>
+<span class="diff-add">+});</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(&#x27;./QueryCardExtraOption/QueryCardExtraOption.component&#x27;, () =&gt; {</span>
+<span class="diff-add">+  return ({ onEditClick }: { onEditClick: (value: boolean) =&gt; void }) =&gt; (</span>
+<span class="diff-add">+    &lt;button data-testid=&quot;edit-query&quot; onClick={() =&gt; onEditClick(true)}&gt;</span>
+<span class="diff-add">+      edit</span>
+<span class="diff-add">+    &lt;/button&gt;</span>
+<span class="diff-add">+  );</span>
+<span class="diff-add">+});</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(</span>
+<span class="diff-add">+  &#x27;../../DataAssets/DataAssetAsyncSelectList/DataAssetAsyncSelectList&#x27;,</span>
+<span class="diff-add">+  () =&gt;</span>
+<span class="diff-add">+    ({</span>
+<span class="diff-add">+      value,</span>
+<span class="diff-add">+      onChange,</span>
+<span class="diff-add">+    }: {</span>
+<span class="diff-add">+      value: DataAssetOption[];</span>
+<span class="diff-add">+      onChange: (value: DataAssetOption[]) =&gt; void;</span>
+<span class="diff-add">+    }) =&gt;</span>
+<span class="diff-add">+      (</span>
+<span class="diff-add">+        &lt;ul&gt;</span>
+<span class="diff-add">+          {value.map((option) =&gt; (</span>
+<span class="diff-add">+            &lt;li key={option.value}&gt;</span>
+<span class="diff-add">+              &lt;span data-testid=&quot;picked-table&quot;&gt;{option.displayName}&lt;/span&gt;</span>
+<span class="diff-add">+              &lt;button</span>
+<span class="diff-add">+                type=&quot;button&quot;</span>
+<span class="diff-add">+                onClick={() =&gt;</span>
+<span class="diff-add">+                  onChange(value.filter((item) =&gt; item.value !== option.value))</span>
+<span class="diff-add">+                }&gt;</span>
+<span class="diff-add">+                {`remove ${option.displayName}`}</span>
+<span class="diff-add">+              &lt;/button&gt;</span>
+<span class="diff-add">+            &lt;/li&gt;</span>
+<span class="diff-add">+          ))}</span>
+<span class="diff-add">+        &lt;/ul&gt;</span>
+<span class="diff-add">+      )</span>
+<span class="diff-add">+);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const savedTables = [</span>
+<span class="diff-add">+  {</span>
+<span class="diff-add">+    id: &#x27;orders-id&#x27;,</span>
+<span class="diff-add">+    type: &#x27;table&#x27;,</span>
+<span class="diff-add">+    name: &#x27;orders&#x27;,</span>
+<span class="diff-add">+    fullyQualifiedName: &#x27;service.db.schema.orders&#x27;,</span>
+<span class="diff-add">+  },</span>
+<span class="diff-add">+  {</span>
+<span class="diff-add">+    id: &#x27;customers-id&#x27;,</span>
+<span class="diff-add">+    type: &#x27;table&#x27;,</span>
+<span class="diff-add">+    name: &#x27;customers&#x27;,</span>
+<span class="diff-add">+    fullyQualifiedName: &#x27;service.db.schema.customers&#x27;,</span>
+<span class="diff-add">+  },</span>
+<span class="diff-add">+];</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const query = {</span>
+<span class="diff-add">+  id: &#x27;query-id&#x27;,</span>
+<span class="diff-add">+  query: &#x27;SELECT 1&#x27;,</span>
+<span class="diff-add">+  queryUsedIn: savedTables,</span>
+<span class="diff-add">+} as Query;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const onQueryUpdate = jest.fn();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const renderCard = () =&gt;</span>
+<span class="diff-add">+  render(</span>
+<span class="diff-add">+    &lt;QueryCard</span>
+<span class="diff-add">+      afterDeleteAction={jest.fn()}</span>
+<span class="diff-add">+      permission={DEFAULT_ENTITY_PERMISSION}</span>
+<span class="diff-add">+      query={query}</span>
+<span class="diff-add">+      onQueryUpdate={onQueryUpdate}</span>
+<span class="diff-add">+      onUpdateVote={jest.fn()}</span>
+<span class="diff-add">+    /&gt;,</span>
+<span class="diff-add">+    { wrapper: MemoryRouter }</span>
+<span class="diff-add">+  );</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const click = async (element: HTMLElement) =&gt; {</span>
+<span class="diff-add">+  await act(async () =&gt; {</span>
+<span class="diff-add">+    fireEvent.click(element);</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+};</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const startEdit = () =&gt; click(screen.getByTestId(&#x27;edit-query&#x27;));</span>
+<span class="diff-add">+const cancel = () =&gt; click(screen.getByTestId(&#x27;cancel-query-btn&#x27;));</span>
+<span class="diff-add">+const save = () =&gt; click(screen.getByTestId(&#x27;save-query-btn&#x27;));</span>
+<span class="diff-add">+const removeCustomers = () =&gt;</span>
+<span class="diff-add">+  click(screen.getByRole(&#x27;button&#x27;, { name: &#x27;remove customers&#x27; }));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const changeSql = async (value: string) =&gt; {</span>
+<span class="diff-add">+  const editor = await screen.findByTestId(&#x27;sql-editor&#x27;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  await act(async () =&gt; {</span>
+<span class="diff-add">+    fireEvent.change(editor, { target: { value } });</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+};</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const pickedTables = () =&gt;</span>
+<span class="diff-add">+  screen.queryAllByTestId(&#x27;picked-table&#x27;).map((item) =&gt; item.textContent);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+describe(&#x27;QueryCard &quot;Query used in&quot; editing&#x27;, () =&gt; {</span>
+<span class="diff-add">+  beforeEach(() =&gt; {</span>
+<span class="diff-add">+    onQueryUpdate.mockReset();</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  it(&#x27;shows the saved tables when editing again after cancel&#x27;, async () =&gt; {</span>
+<span class="diff-add">+    renderCard();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await startEdit();</span>
+<span class="diff-add">+    await removeCustomers();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    expect(pickedTables()).toEqual([&#x27;orders&#x27;]);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await cancel();</span>
+<span class="diff-add">+    await startEdit();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    expect(pickedTables()).toEqual([&#x27;orders&#x27;, &#x27;customers&#x27;]);</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  it(&#x27;keeps the saved tables when only the SQL is saved after cancel&#x27;, async () =&gt; {</span>
+<span class="diff-add">+    renderCard();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await startEdit();</span>
+<span class="diff-add">+    await removeCustomers();</span>
+<span class="diff-add">+    await cancel();</span>
+<span class="diff-add">+    await startEdit();</span>
+<span class="diff-add">+    await changeSql(&#x27;SELECT 2&#x27;);</span>
+<span class="diff-add">+    await save();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    expect(onQueryUpdate).toHaveBeenCalledTimes(1);</span>
+<span class="diff-add">+    expect(onQueryUpdate.mock.calls[0][0].query).toBe(&#x27;SELECT 2&#x27;);</span>
+<span class="diff-add">+    expect(onQueryUpdate.mock.calls[0][0].queryUsedIn).toEqual(savedTables);</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  it(&#x27;sends no update when nothing is changed after cancel&#x27;, async () =&gt; {</span>
+<span class="diff-add">+    renderCard();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await startEdit();</span>
+<span class="diff-add">+    await removeCustomers();</span>
+<span class="diff-add">+    await cancel();</span>
+<span class="diff-add">+    await startEdit();</span>
+<span class="diff-add">+    await save();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    expect(onQueryUpdate).not.toHaveBeenCalled();</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  it(&#x27;saves the changed tables when the edit is not cancelled&#x27;, async () =&gt; {</span>
+<span class="diff-add">+    renderCard();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await startEdit();</span>
+<span class="diff-add">+    await removeCustomers();</span>
+<span class="diff-add">+    await save();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    expect(onQueryUpdate).toHaveBeenCalledTimes(1);</span>
+<span class="diff-add">+    expect(onQueryUpdate.mock.calls[0][0].queryUsedIn).toEqual([</span>
+<span class="diff-add">+      savedTables[0],</span>
+<span class="diff-add">+    ]);</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+});</span></code></pre></details><details class="code"><summary>openmetadata-ui/src/main/resources/ui/src/pages/QueryPage/QueryPageQueryUsedIn.test.tsx</summary><pre><code>@@ -0,0 +1,221 @@
+<span class="diff-add">+/*</span>
+<span class="diff-add">+ *  Copyright 2026 Collate.</span>
+<span class="diff-add">+ *  Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span>
+<span class="diff-add">+ *  you may not use this file except in compliance with the License.</span>
+<span class="diff-add">+ *  You may obtain a copy of the License at</span>
+<span class="diff-add">+ *  http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="diff-add">+ *  Unless required by applicable law or agreed to in writing, software</span>
+<span class="diff-add">+ *  distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span>
+<span class="diff-add">+ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="diff-add">+ *  See the License for the specific language governing permissions and</span>
+<span class="diff-add">+ *  limitations under the License.</span>
+<span class="diff-add">+ */</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+import { act, fireEvent, render, screen } from &#x27;@testing-library/react&#x27;;</span>
+<span class="diff-add">+import { applyPatch, Operation } from &#x27;fast-json-patch&#x27;;</span>
+<span class="diff-add">+import { MemoryRouter } from &#x27;react-router-dom&#x27;;</span>
+<span class="diff-add">+import { DataAssetOption } from &#x27;../../components/DataAssets/DataAssetAsyncSelectList/DataAssetAsyncSelectList.interface&#x27;;</span>
+<span class="diff-add">+import { Query } from &#x27;../../generated/entity/data/query&#x27;;</span>
+<span class="diff-add">+import { getQueryById, patchQueries } from &#x27;../../rest/queryAPI&#x27;;</span>
+<span class="diff-add">+import QueryPage from &#x27;./QueryPage.component&#x27;;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(&#x27;../../utils/useRequiredParams&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  useRequiredParams: () =&gt; ({ queryId: &#x27;query-id&#x27; }),</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(&#x27;../../hooks/useFqn&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  useFqn: () =&gt; ({ fqn: &#x27;service.db.schema.orders&#x27; }),</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(&#x27;../../hooks/useEntityPermissions/useEntityPermissions&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  useEntityPermissions: () =&gt; ({</span>
+<span class="diff-add">+    permissions: { ViewAll: true, EditAll: true },</span>
+<span class="diff-add">+    isLoading: false,</span>
+<span class="diff-add">+    error: null,</span>
+<span class="diff-add">+    hasViewAccess: true,</span>
+<span class="diff-add">+    canViewQueries: true,</span>
+<span class="diff-add">+  }),</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(&#x27;../../components/PageLayoutV1/PageLayoutV1&#x27;, () =&gt; {</span>
+<span class="diff-add">+  return ({ children }: { children: React.ReactNode }) =&gt; &lt;div&gt;{children}&lt;/div&gt;;</span>
+<span class="diff-add">+});</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(</span>
+<span class="diff-add">+  &#x27;../../components/common/TitleBreadcrumb/TitleBreadcrumb.component&#x27;,</span>
+<span class="diff-add">+  () =&gt; {</span>
+<span class="diff-add">+    return () =&gt; &lt;div&gt;TitleBreadcrumb&lt;/div&gt;;</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(&#x27;../../components/common/Loader/Loader&#x27;, () =&gt; {</span>
+<span class="diff-add">+  return () =&gt; &lt;div&gt;Loader&lt;/div&gt;;</span>
+<span class="diff-add">+});</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(&#x27;../../components/Database/SchemaEditor/SchemaEditor&#x27;, () =&gt; {</span>
+<span class="diff-add">+  return ({</span>
+<span class="diff-add">+    value,</span>
+<span class="diff-add">+    onChange,</span>
+<span class="diff-add">+  }: {</span>
+<span class="diff-add">+    value: string;</span>
+<span class="diff-add">+    onChange: (value: string) =&gt; void;</span>
+<span class="diff-add">+  }) =&gt; (</span>
+<span class="diff-add">+    &lt;textarea</span>
+<span class="diff-add">+      data-testid=&quot;sql-editor&quot;</span>
+<span class="diff-add">+      defaultValue={value}</span>
+<span class="diff-add">+      onChange={(event) =&gt; onChange(event.target.value)}</span>
+<span class="diff-add">+    /&gt;</span>
+<span class="diff-add">+  );</span>
+<span class="diff-add">+});</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(</span>
+<span class="diff-add">+  &#x27;../../components/Database/TableQueries/QueryCardExtraOption/QueryCardExtraOption.component&#x27;,</span>
+<span class="diff-add">+  () =&gt; {</span>
+<span class="diff-add">+    return ({ onEditClick }: { onEditClick: (value: boolean) =&gt; void }) =&gt; (</span>
+<span class="diff-add">+      &lt;button data-testid=&quot;edit-query&quot; onClick={() =&gt; onEditClick(true)}&gt;</span>
+<span class="diff-add">+        edit</span>
+<span class="diff-add">+      &lt;/button&gt;</span>
+<span class="diff-add">+    );</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(</span>
+<span class="diff-add">+  &#x27;../../components/DataAssets/DataAssetAsyncSelectList/DataAssetAsyncSelectList&#x27;,</span>
+<span class="diff-add">+  () =&gt;</span>
+<span class="diff-add">+    ({</span>
+<span class="diff-add">+      value,</span>
+<span class="diff-add">+      onChange,</span>
+<span class="diff-add">+    }: {</span>
+<span class="diff-add">+      value: DataAssetOption[];</span>
+<span class="diff-add">+      onChange: (value: DataAssetOption[]) =&gt; void;</span>
+<span class="diff-add">+    }) =&gt;</span>
+<span class="diff-add">+      (</span>
+<span class="diff-add">+        &lt;ul&gt;</span>
+<span class="diff-add">+          {value.map((option) =&gt; (</span>
+<span class="diff-add">+            &lt;li key={option.value}&gt;</span>
+<span class="diff-add">+              &lt;span data-testid=&quot;picked-table&quot;&gt;{option.displayName}&lt;/span&gt;</span>
+<span class="diff-add">+              &lt;button</span>
+<span class="diff-add">+                type=&quot;button&quot;</span>
+<span class="diff-add">+                onClick={() =&gt;</span>
+<span class="diff-add">+                  onChange(value.filter((item) =&gt; item.value !== option.value))</span>
+<span class="diff-add">+                }&gt;</span>
+<span class="diff-add">+                {`remove ${option.displayName}`}</span>
+<span class="diff-add">+              &lt;/button&gt;</span>
+<span class="diff-add">+            &lt;/li&gt;</span>
+<span class="diff-add">+          ))}</span>
+<span class="diff-add">+        &lt;/ul&gt;</span>
+<span class="diff-add">+      )</span>
+<span class="diff-add">+);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(&#x27;../../rest/queryAPI&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  getQueryById: jest.fn(),</span>
+<span class="diff-add">+  patchQueries: jest.fn(),</span>
+<span class="diff-add">+  updateQueryVote: jest.fn(),</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(&#x27;../../rest/tableAPI&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  getTableDetailsByFQN: jest</span>
+<span class="diff-add">+    .fn()</span>
+<span class="diff-add">+    .mockImplementation(() =&gt;</span>
+<span class="diff-add">+      Promise.resolve(</span>
+<span class="diff-add">+        jest.requireActual(&#x27;../../mocks/TableData.mock&#x27;).MOCK_TABLE</span>
+<span class="diff-add">+      )</span>
+<span class="diff-add">+    ),</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const savedTables = [</span>
+<span class="diff-add">+  {</span>
+<span class="diff-add">+    id: &#x27;orders-id&#x27;,</span>
+<span class="diff-add">+    type: &#x27;table&#x27;,</span>
+<span class="diff-add">+    name: &#x27;orders&#x27;,</span>
+<span class="diff-add">+    fullyQualifiedName: &#x27;service.db.schema.orders&#x27;,</span>
+<span class="diff-add">+  },</span>
+<span class="diff-add">+  {</span>
+<span class="diff-add">+    id: &#x27;customers-id&#x27;,</span>
+<span class="diff-add">+    type: &#x27;table&#x27;,</span>
+<span class="diff-add">+    name: &#x27;customers&#x27;,</span>
+<span class="diff-add">+    fullyQualifiedName: &#x27;service.db.schema.customers&#x27;,</span>
+<span class="diff-add">+  },</span>
+<span class="diff-add">+];</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+let serverQuery: Query;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const copy = &lt;T,&gt;(value: T): T =&gt; JSON.parse(JSON.stringify(value));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const click = async (element: HTMLElement) =&gt; {</span>
+<span class="diff-add">+  await act(async () =&gt; {</span>
+<span class="diff-add">+    fireEvent.click(element);</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+};</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const startEdit = () =&gt; click(screen.getByTestId(&#x27;edit-query&#x27;));</span>
+<span class="diff-add">+const save = () =&gt; click(screen.getByTestId(&#x27;save-query-btn&#x27;));</span>
+<span class="diff-add">+const removeCustomers = () =&gt;</span>
+<span class="diff-add">+  click(screen.getByRole(&#x27;button&#x27;, { name: &#x27;remove customers&#x27; }));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const pickedTables = () =&gt;</span>
+<span class="diff-add">+  screen.queryAllByTestId(&#x27;picked-table&#x27;).map((item) =&gt; item.textContent);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const renderPage = async () =&gt; {</span>
+<span class="diff-add">+  await act(async () =&gt; {</span>
+<span class="diff-add">+    render(&lt;QueryPage /&gt;, { wrapper: MemoryRouter });</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+  await screen.findByTestId(&#x27;sql-editor&#x27;);</span>
+<span class="diff-add">+};</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+describe(&#x27;QueryPage &quot;Query used in&quot; saving&#x27;, () =&gt; {</span>
+<span class="diff-add">+  beforeEach(() =&gt; {</span>
+<span class="diff-add">+    serverQuery = copy({</span>
+<span class="diff-add">+      id: &#x27;query-id&#x27;,</span>
+<span class="diff-add">+      query: &#x27;SELECT 1&#x27;,</span>
+<span class="diff-add">+      queryUsedIn: savedTables,</span>
+<span class="diff-add">+    } as Query);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    (getQueryById as jest.Mock).mockImplementation(() =&gt;</span>
+<span class="diff-add">+      Promise.resolve(copy(serverQuery))</span>
+<span class="diff-add">+    );</span>
+<span class="diff-add">+    (patchQueries as jest.Mock).mockImplementation(</span>
+<span class="diff-add">+      (_id: string, patch: Operation[]) =&gt; {</span>
+<span class="diff-add">+        serverQuery = applyPatch(serverQuery, copy(patch), false, false)</span>
+<span class="diff-add">+          .newDocument;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+        return Promise.resolve(copy(serverQuery));</span>
+<span class="diff-add">+      }</span>
+<span class="diff-add">+    );</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  it(&#x27;shows the saved table list in read and edit mode after saving&#x27;, async () =&gt; {</span>
+<span class="diff-add">+    await renderPage();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await startEdit();</span>
+<span class="diff-add">+    await removeCustomers();</span>
+<span class="diff-add">+    await save();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    expect(screen.getByRole(&#x27;link&#x27;, { name: &#x27;orders&#x27; })).toBeInTheDocument();</span>
+<span class="diff-add">+    expect(</span>
+<span class="diff-add">+      screen.queryByRole(&#x27;link&#x27;, { name: &#x27;customers&#x27; })</span>
+<span class="diff-add">+    ).not.toBeInTheDocument();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await startEdit();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    expect(pickedTables()).toEqual([&#x27;orders&#x27;]);</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  it(&#x27;keeps the first saved table list when only the SQL is saved next&#x27;, async () =&gt; {</span>
+<span class="diff-add">+    await renderPage();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await startEdit();</span>
+<span class="diff-add">+    await removeCustomers();</span>
+<span class="diff-add">+    await save();</span>
+<span class="diff-add">+    await startEdit();</span>
+<span class="diff-add">+    await act(async () =&gt; {</span>
+<span class="diff-add">+      fireEvent.change(screen.getByTestId(&#x27;sql-editor&#x27;), {</span>
+<span class="diff-add">+        target: { value: &#x27;SELECT 2&#x27; },</span>
+<span class="diff-add">+      });</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+    await save();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    expect(serverQuery.query).toBe(&#x27;SELECT 2&#x27;);</span>
+<span class="diff-add">+    expect(serverQuery.queryUsedIn).toEqual([savedTables[0]]);</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+});</span></code></pre></details>
+<h2>사용자 검토</h2>
+<!-- 사용자 검토 패널 (render_solution_page.py 가 자동 삽입, 직접 수정하지 말 것) -->
+<style>
+  #user-review label { display: block; font-weight: 600; margin: 14px 0 4px; }
+  #user-review textarea, #user-review input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg); color: var(--text); font: inherit; }
+  #user-review textarea { resize: vertical; }
+  #user-review .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  #user-review button { padding: 9px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text);
+    font: inherit; font-weight: 600; cursor: pointer; }
+  #user-review button.primary { background: #1f5fd6; border-color: #1f5fd6; color: #fff; }
+  #user-review button:disabled { opacity: .5; cursor: default; }
+  #user-review .hint { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+  #user-review .result { margin: 14px 0 0; min-height: 1.6em; }
+  #user-review .result.error { color: var(--hot); }
+</style>
+<div class="card" id="user-review">
+  <p style="margin:0">해결 방안과 테스트 코드를 확인하고 다음에 할 일을 고르세요. <strong>이 테스트가 통과하면 이슈가 정말 해결된 것인지</strong>를 중심으로 보면 됩니다.</p>
+  <label for="ur-request">요청 내용</label>
+  <textarea id="ur-request" rows="5" maxlength="4000" placeholder="예: 하위 도메인이 2단계 이상일 때도 확인하는 테스트를 추가해 주세요"></textarea>
+  <p class="hint">해결 방법을 바꾸거나 위의 정할 것에 답하려면 <strong>이슈 분석 다시</strong>에 적어 주세요. 다시 만들 때는 꼭 적어야 하고, 구현할 때는 추가로 부탁할 것이 있을 때만 적으면 됩니다.</p>
+  <label for="ur-password">승인 비밀번호</label>
+  <input id="ur-password" type="password" autocomplete="off" maxlength="200">
+  <div class="actions">
+    <button type="button" data-action="reanalyze">이슈 분석 다시</button>
+    <button type="button" data-action="rewrite-tests">테스트 코드 다시 작성</button>
+    <button type="button" data-action="implement" class="primary">해결 방안 구현 및 테스트</button>
+  </div>
+  <p class="hint" id="ur-blocked" hidden></p>
+  <p class="result" role="status" aria-live="polite"></p>
+</div>
+<script type="application/json" id="user-review-config">{"sink_url": "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec", "issue": "KB-50", "revision": 1, "blocked": "", "actions_url": "https://github.com/kub938/kb-benchmark/actions"}</script>
+<script>
+(function () {
+  var config = JSON.parse(document.getElementById("user-review-config").textContent);
+  var panel = document.getElementById("user-review");
+  var request = document.getElementById("ur-request"), password = document.getElementById("ur-password");
+  var result = panel.querySelector(".result"), buttons = panel.querySelectorAll("button[data-action]");
+  var ERRORS = {
+    wrong_password: "승인 비밀번호가 맞지 않습니다.",
+    locked: "비밀번호를 여러 번 틀려 잠시 막혔습니다. 10분 뒤에 다시 시도해 주세요.",
+    request_required: "요청 내용을 적어 주세요.",
+    not_configured: "Apps Script 설정(GITHUB_DISPATCH_TOKEN, APPROVAL_PASSWORD)이 없습니다.",
+    unknown_type: "Apps Script가 예전 버전입니다. Code.gs를 새 버전으로 배포해 주세요."
+  };
+  var DONE = {
+    reanalyze: "이슈 분석을 다시 시작했습니다. 해결 방안까지 나오면 이슈에 새 댓글을 달아 드려요.",
+    "rewrite-tests": "테스트 코드를 다시 쓰기 시작했습니다. 끝나면 이 문서가 바뀝니다.",
+    implement: "구현과 테스트를 시작했습니다. 끝나면 이슈에 댓글로 알려 드려요."
+  };
+
+  function show(text, isError) { result.textContent = text; result.className = isError ? "result error" : "result"; }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].disabled = busy || (buttons[i].getAttribute("data-action") === "implement" && !!config.blocked);
+    }
+    request.disabled = password.disabled = busy;
+  }
+
+  function send(action) {
+    var text = request.value.trim();
+    if (action !== "implement" && !text) { show(ERRORS.request_required, true); request.focus(); return; }
+    if (!password.value) { show("승인 비밀번호를 입력해 주세요.", true); password.focus(); return; }
+    if (action === "implement" && !window.confirm("테스트를 승인하고 구현을 시작할까요? 승인한 테스트는 구현하는 동안 바뀌지 않습니다.")) return;
+    setBusy(true);
+    show("요청을 보내는 중...");
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(config.sink_url, { method: "POST", body: JSON.stringify({
+      type: "user_review", issue: config.issue, revision: config.revision, action: action, request: text, password: password.value }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        password.value = "";
+        if (!res.ok) { setBusy(false); show(ERRORS[res.error] || "요청 실패: " + res.error, true); return; }
+        show(DONE[action] + " ");
+        var link = document.createElement("a");
+        link.href = config.actions_url; link.target = "_blank"; link.rel = "noopener"; link.textContent = "진행 상황 보기";
+        result.appendChild(link);
+      })
+      // 응답만 받지 못했을 수 있으므로 바로 다시 누르지 않게 알린다
+      .catch(function () { setBusy(false); show("응답을 받지 못했습니다. 이미 시작됐을 수 있으니 Actions를 확인한 뒤 다시 눌러 주세요.", true); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { send(this.getAttribute("data-action")); };
+  }
+  if (config.blocked) {
+    var blocked = document.getElementById("ur-blocked");
+    blocked.hidden = false;
+    blocked.textContent = "지금은 구현을 시작할 수 없습니다. " + config.blocked;
+  }
+  setBusy(false);
+})();
+</script>
+
   <footer>이 문서는 이슈를 분석한 시점의 코드를 기준으로 한다.</footer>
 </main>
 </body>
