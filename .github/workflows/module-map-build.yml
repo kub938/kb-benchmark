@@ -1,31 +1,20 @@
-name: Module Map
+name: Module Map Build
 
-# 모듈 관계도의 모듈 설명을 만든다. 이슈와 무관하게 코드만 보고 쓴다. Actions 탭에서 직접 실행한다.
-#  1) 코드마다 모듈(폴더)을 찾고, 관계도에 설명이 없는 모듈만 묶음으로 나눈다 (파일 구성이 다르면 다른 것으로 본다)
+# 모듈 관계도에서 설명이 빠진 모듈의 설명을 만든다. 이슈와 무관하게 코드만 보고 쓴다. Actions 탭에서 직접 실행한다.
+#  1) OpenMetadata main 에서 모듈(폴더)을 찾고, 관계도에 설명이 없는 모듈만 묶음으로 나눈다 (파일 구성이 다르면 다른 것으로 본다)
 #  2) 묶음마다 Claude가 설명을 쓴다
-#  3) 검사를 통과한 설명을 관계도 브랜치에 저장한다. 다시 실행하면 빠진 것만 쓴다
+#  3) 검사를 통과한 설명을 이 저장소 main 의 module-map/ 에 저장한다. 다시 실행하면 빠진 것만 쓴다
 
 on:
   workflow_dispatch:
-    inputs:
-      refs:
-        description: "코드 브랜치 (쉼표 구분, 오래된 것부터)"
-        default: "case/c3,case/c5,case/c8,case/c6,case/c4,case/c7,case/c1,case/c2,case/c9"
-        required: true
-      map_ref:
-        description: "저장할 관계도 브랜치"
-        default: map-base
-        required: true
-      limit:
-        description: "비용을 재는 시험에서만: 처리할 묶음 수 (0이면 전체)"
-        default: "0"
 
 concurrency:
-  group: map-init-${{ inputs.map_ref }}
+  group: module-map-build
   cancel-in-progress: false
 
 env:
-  MAP_REF: ${{ inputs.map_ref }}
+  CODE_REPO: open-metadata/OpenMetadata
+  MAP_REF: main
 
 jobs:
   plan:
@@ -34,25 +23,23 @@ jobs:
       contents: read
     outputs:
       batches: ${{ steps.plan.outputs.batches }}
+      sha: ${{ steps.plan.outputs.sha }}
     steps:
       - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
+        with:
+          repository: ${{ env.CODE_REPO }}
+          ref: main
+          path: code
+          persist-credentials: false
       - name: 설명할 모듈 나누기
         id: plan
-        env:
-          REFS: ${{ inputs.refs }}
-          LIMIT: ${{ inputs.limit }}
         run: |
           set -o pipefail
-          if git fetch -q --depth 1 origin "$MAP_REF"; then git archive FETCH_HEAD module-map | tar -x -C "$RUNNER_TEMP"; fi
-          export MAP="$RUNNER_TEMP/module-map"
-          args=()
-          for ref in ${REFS//,/ }; do
-            git fetch -q --depth 1 origin "$ref"
-            mkdir -p "$RUNNER_TEMP/code/$ref"
-            git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/code/$ref"
-            args+=("$ref=$RUNNER_TEMP/code/$ref")
-          done
-          python3 .github/kb/module_map.py plan "${args[@]}" tasks | tee plan.json
+          SHA="$(git -C code rev-parse HEAD)"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          export MAP=module-map
+          python3 .github/kb/module_map.py plan "$SHA=code" tasks | tee plan.json
           echo "batches=$(jq -c .batches plan.json)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v7
         with:
@@ -77,6 +64,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          repository: ${{ env.CODE_REPO }}
           ref: ${{ matrix.code }}
           persist-credentials: false
       - uses: actions/checkout@v6
@@ -135,7 +123,6 @@ jobs:
           merge-multiple: true
       - name: 설명 검사하고 합치기
         run: |
-          if git fetch -q --depth 1 origin "$MAP_REF"; then git archive FETCH_HEAD module-map | tar -x; else mkdir -p module-map; fi
           mkdir -p "$RUNNER_TEMP/desc" .task
           python3 .github/kb/module_map.py collect "$RUNNER_TEMP/desc" module-map | tee -a "$GITHUB_STEP_SUMMARY"
           python3 .github/kb/module_map.py areas module-map .task | tee areas.json
@@ -154,11 +141,11 @@ jobs:
             --permission-mode default
             --allowedTools "Read,Write,Edit"
             --disallowedTools "WebFetch,WebSearch,Bash,Monitor"
-      - name: 관계도 브랜치에 저장
+      - name: 관계도에 저장
         env:
           TRANSCRIPT: ${{ steps.claude.outputs.execution_file }}
           GH_TOKEN: ${{ github.token }}
-          REFS: ${{ inputs.refs }}
+          CODE_SHA: ${{ needs.plan.outputs.sha }}
         run: |
           mkdir -p "$RUNNER_TEMP/desc/areas"
           if [ -f .task/areas.json ]; then
@@ -167,9 +154,9 @@ jobs:
           fi
           # 모듈 설명은 이미 넣었으므로 영역 설명만 다시 합친다
           python3 .github/kb/module_map.py collect "$RUNNER_TEMP/desc/areas" module-map
-          # 가장 오래된 코드 기준으로 사람이 볼 수 있는 문서를 만든다
-          git fetch -q --depth 1 origin "${REFS%%,*}"
-          mkdir -p "$RUNNER_TEMP/code" && git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/code"
+          git init -q "$RUNNER_TEMP/code"
+          git -C "$RUNNER_TEMP/code" fetch -q --depth 1 "https://github.com/${CODE_REPO}.git" "$CODE_SHA"
+          git -C "$RUNNER_TEMP/code" checkout -q FETCH_HEAD
           python3 .github/kb/module_map.py refresh "$RUNNER_TEMP/code" module-map | tee -a "$GITHUB_STEP_SUMMARY"
           find "$RUNNER_TEMP/desc" -name usage.json -exec cat {} + | jq -s '{"묶음": length, "비용(달러)": (map(.total_cost_usd) | add), "토큰": ([.[].modelUsage[]? | .inputTokens + .cacheCreationInputTokens + .cacheReadInputTokens + .outputTokens] | add)}' | tee usage.json | tee -a "$GITHUB_STEP_SUMMARY"
           python3 - <<'EOF'

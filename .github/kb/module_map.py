@@ -13,9 +13,9 @@
   merge   <코드> <관계도> <이슈 폴더> <기록>...  읽은 파일의 설명만 골라 저장한다
 
 refresh 와 expand 는 환경 변수 CALLS 에 적힌 파일(calls 의 출력)이 있으면 관계에 더한다. 변수의 타입으로만
-알 수 있는 호출(dao.relationshipDAO().find())은 이름이 코드에 나오지 않아 build_kb.py 로는 찾지 못한다.
+알 수 있는 호출(dao.relationshipDAO().find())은 이름이 코드에 나오지 않아 code_relations.py 로는 찾지 못한다.
 
-파이썬 표준 라이브러리만 쓴다. 이슈의 정답은 어디에서도 읽지 않는다.
+파이썬 표준 라이브러리만 쓴다.
 """
 import hashlib
 import json
@@ -27,7 +27,7 @@ import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
-import build_kb as kb
+import code_relations as kb
 
 SCHEMA_ROOT = "openmetadata-spec/src/main/resources/json/schema/"
 UI_ROOT = "openmetadata-ui/src/main/resources/ui/src/"
@@ -187,7 +187,7 @@ def alias_refs(src: dict) -> dict:
         for what, a, b in IMPORT.findall(clean(p)):
             spec = a or b
             if spec.startswith("."):
-                continue  # 상대 경로는 build_kb.ts_refs 가 찾는다
+                continue  # 상대 경로는 code_relations.ts_refs 가 찾는다
             target = resolve(p, spec)
             if not target:
                 continue
@@ -405,7 +405,7 @@ def cmd_calls(args):
 
 def cmd_plan(args):
     """여러 코드에서 (모듈, 파일 구성)이 다른 것마다 한 번씩만 설명하도록 일을 나눈다."""
-    out, limit = Path(args[-1]), int(os.environ.get("LIMIT") or 0)
+    out = Path(args[-1])
     have = read_notes(os.environ["MAP"]) if os.environ.get("MAP") else empty_notes()
     tasks, seen = [], set()
     for item in args[:-1]:
@@ -422,9 +422,6 @@ def cmd_plan(args):
     for t in tasks:
         by_code[t["code"]].append(t)
     batches = [ts[i:i + BATCH] for ts in by_code.values() for i in range(0, len(ts), BATCH)]
-    if limit:
-        # 비용을 재는 시험에서는 묶음을 고르게 뽑는다
-        batches = batches[::max(1, len(batches) // limit)][:limit]
     for n, batch in enumerate(batches):
         dump(out / f"{n}" / "tasks.json", [{k: v for k, v in t.items() if k != "digest"} for t in batch])
         text = "\n\n".join(f"## {i}. {t['module']}\n{t['digest']}" for i, t in enumerate(batch))

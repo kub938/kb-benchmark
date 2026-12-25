@@ -1,6 +1,6 @@
 ---
 name: issue-explainer
-description: GitHub 이슈 하나와 이슈를 해결하는 데 필요한 코드 모듈, 그 관계(호출, 상태·데이터 흐름)를 분석해 .issue/analysis.md 와 고칠 파일 예측을 만든다. 이슈 설명 워크플로(.github/workflows/explain.yml)의 분석 단계가 사용한다. HTML 문서는 issue-doc-writer 스킬이 이 결과로 만든다.
+description: GitHub 이슈 하나와 이슈를 해결하는 데 필요한 코드 모듈, 그 관계(호출, 상태·데이터 흐름)를 분석해 .issue/analysis.md 와 고칠 파일 예측을 만든다. 이슈 설명 워크플로(.github/workflows/issue-analysis.yml)의 분석 단계가 사용한다. HTML 문서는 issue-doc-writer 스킬이 이 결과로 만든다.
 ---
 
 # Issue Explainer
