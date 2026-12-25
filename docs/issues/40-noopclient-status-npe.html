@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#40 NoopClient를 쓰면 파이프라인 상태를 조회할 때마다 NullPointerException이 남</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; overflow-wrap: anywhere; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }
+  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; }
+  .ln { color: var(--muted); user-select: none; display: inline-block; width: 3ch; text-align: right; margin-right: 12px; }
+  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }
+  .diagram { overflow-x: auto; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .diagram svg text { fill: var(--text); font: 13px -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }
+  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .diagram svg text.edge-label { fill: var(--muted); font-size: 11px; }
+  .legend { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+  .legend .swatch { width: 14px; height: 14px; border-radius: 3px; background: var(--hot-soft); border: 1.5px solid var(--hot); }
+  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; overflow-wrap: anywhere; }
+  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  ol.flow li.hot { border-left-color: var(--hot); }
+  ol.flow li.hot::before { background: var(--hot); color: #fff; }
+  ul.files { padding-left: 18px; overflow-wrap: anywhere; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: minmax(0, 1fr); } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">
+    <span><a href="https://github.com/kub938/kb-benchmark/issues/40">이슈 #40</a></span>
+    <span>작성 기준 커밋 <code>9f1e9a84</code></span>
+    <span>2026-12-25</span>
+  </div>
+  <h1>NoopClient를 쓰면 파이프라인 상태를 조회할 때마다 NullPointerException이 남</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card">
+    <dl>
+      <dt>문제</dt><dd><code>NoopClient</code> 환경에서 <code>GET /api/v1/services/ingestionPipelines/status</code>는 예외 없이 정상 응답해야 하지만 <code>NullPointerException</code>으로 실패한다고 보고됐다. 다만 현재 <code>main</code>의 상태 조회 경로에는 이미 null 방어가 있어, 이슈의 스택 그대로 재현되는지는 확인되지 않았다.</dd>
+      <dt>문제 원인</dt><dd>
+        <ol>
+          <li><code>NoopClient</code>의 일부 메서드가 응답 객체 대신 <code>null</code>을 반환한다. <a href="https://github.com/open-metadata/OpenMetadata/blob/9f1e9a844eebcc78f605c39ee0d2166fe346ab93/openmetadata-service/src/main/java/org/openmetadata/service/clients/pipeline/noop/NoopClient.java#L37-L55">NoopClient.java:37-55</a></li>
+          <li><code>respondWithMetering</code>이 null 확인 없이 <code>result.getCode()</code>를 호출한다. <a href="https://github.com/open-metadata/OpenMetadata/blob/9f1e9a844eebcc78f605c39ee0d2166fe346ab93/openmetadata-service/src/main/java/org/openmetadata/service/clients/pipeline/MeteredPipelineServiceClient.java#L69-L75">MeteredPipelineServiceClient.java:69-75</a></li>
+          <li>경로에 따라 결과가 갈린다.
+            <ul>
+              <li>상태 조회: null이 code 500 응답으로 바뀌어 NPE는 없다. <a href="https://github.com/open-metadata/OpenMetadata/blob/9f1e9a844eebcc78f605c39ee0d2166fe346ab93/openmetadata-spec/src/main/java/org/openmetadata/service/clients/pipeline/PipelineServiceClient.java#L240-L249">PipelineServiceClient.java:240-249</a></li>
+              <li>워크플로 실행·앱 실행·앱 등록 검증: 방어 없이 NPE가 난다. <a href="https://github.com/open-metadata/OpenMetadata/blob/9f1e9a844eebcc78f605c39ee0d2166fe346ab93/openmetadata-service/src/main/java/org/openmetadata/service/clients/pipeline/MeteredPipelineServiceClient.java#L219-L235">MeteredPipelineServiceClient.java:219-235</a></li>
+              <li>이슈의 스택은 방어가 들어가기 전 코드의 것으로 보인다. <span class="badge guess">추정</span></li>
+            </ul>
+          </li>
+        </ol>
+      </dd>
+      <dt>결과</dt><dd>보고 시점에는 상태를 주기적으로 조회할 때마다 서버 로그에 같은 NPE가 쌓였다. 현재 <code>main</code>에서는 상태가 code 500 "no response"(비정상)로 보고되고, 워크플로 실행·앱 실행·앱 등록 검증 호출은 NPE로 실패한다.</dd>
+    </dl>
+  </div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 900 340" width="900" role="img" aria-label="모듈 관계도">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+
+      <g class="node"><rect x="10" y="20" width="200" height="50" rx="8"/><text x="110" y="50" text-anchor="middle">IngestionPipelineResource</text></g>
+      <g class="node"><rect x="10" y="90" width="200" height="50" rx="8"/><text x="110" y="120" text-anchor="middle">SystemRepository</text></g>
+      <g class="node"><rect x="10" y="160" width="200" height="50" rx="8"/><text x="110" y="190" text-anchor="middle">WorkflowResource</text></g>
+      <g class="node"><rect x="10" y="230" width="200" height="50" rx="8"/><text x="110" y="260" text-anchor="middle">AppMarketPlaceMapper</text></g>
+      <g class="node"><rect x="400" y="20" width="240" height="50" rx="8"/><text x="520" y="50" text-anchor="middle">PipelineServiceClientFactory</text></g>
+      <g class="node hot"><rect x="400" y="125" width="240" height="50" rx="8"/><text x="520" y="155" text-anchor="middle">MeteredPipelineServiceClient</text></g>
+      <g class="node hot"><rect x="740" y="125" width="150" height="50" rx="8"/><text x="815" y="155" text-anchor="middle">NoopClient</text></g>
+      <g class="node"><rect x="400" y="270" width="240" height="50" rx="8"/><text x="520" y="300" text-anchor="middle">PipelineServiceClient</text></g>
+
+      <path class="edge" d="M210,45 L400,134" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="300" y="80" text-anchor="middle">getServiceStatus</text>
+      <path class="edge" d="M210,115 L400,144" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="300" y="122" text-anchor="middle">getServiceStatus</text>
+      <path class="edge" d="M210,185 L400,156" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="300" y="164" text-anchor="middle">runAutomationsWorkflow</text>
+      <path class="edge" d="M210,255 L400,166" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="305" y="232" text-anchor="middle">validateAppRegistration</text>
+      <path class="edge" d="M520,70 L520,125" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="528" y="101">생성·래핑</text>
+      <path class="edge" d="M640,150 L740,150" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="690" y="142" text-anchor="middle">위임</text>
+      <path class="edge" d="M520,175 L520,270" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="528" y="226">getServiceStatus 위임</text>
+      <path class="edge" d="M815,175 L640,290" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="742" y="245">상속</text>
+    </svg>
+    <div class="legend"><span class="swatch"></span>빨간색 칸 = 이슈 발생 지점</div>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <ol class="flow">
+      <li><code>PIPELINE_SERVICE_CLIENT_ENABLED=true</code>, <code>PIPELINE_SERVICE_CLIENT_CLASS_NAME=...NoopClient</code>로 서버를 시작한다. <code>PipelineServiceClientFactory</code>가 <code>NoopClient</code>를 만들고 <code>MeteredPipelineServiceClient</code>로 감싼다.</li>
+      <li>화면이 <code>GET /api/v1/services/ingestionPipelines/status</code>를 호출한다.</li>
+      <li><code>IngestionPipelineResource.getRESTStatus</code>가 <code>pipelineServiceClient.getServiceStatus()</code>를 호출한다.</li>
+      <li><code>MeteredPipelineServiceClient.getServiceStatus</code>가 <code>respondWithMetering(GET_STATUS, decoratedClient::getServiceStatus)</code>를 실행한다.</li>
+      <li><code>PipelineServiceClient.getServiceStatus</code>가 <code>getServiceStatusInternal</code>(<code>NoopClient</code>, null 반환)의 결과를 받는다.
+        <br>현재 <code>main</code>: null이면 code 500 "no response" 응답으로 바꿔 반환한다.
+        <br>이슈 보고 시점: null을 그대로 반환했다. <span class="badge guess">추정</span></li>
+      <li class="hot"><code>respondWithMetering</code>이 <code>result.getCode()</code>를 호출한다. result가 null이면 NPE가 난다. 현재 <code>main</code>의 상태 조회 경로에서는 5단계의 방어 때문에 나지 않고, <code>runAutomationsWorkflow</code> 등 다른 <code>NoopClient</code> 호출에서 난다. <span class="badge hot">증상 발생</span></li>
+      <li class="hot"><code>getRESTStatus</code>가 code 500 응답을 받고, 비관리자에게는 reason을 가려 응답한다. 기대한 정상 응답이 아니다. <span class="badge hot">증상 발생</span></li>
+    </ol>
+  </div>
+
+  <h2>모듈별 상세 동작</h2>
+
+  <div class="card hot">
+    <h3><code>MeteredPipelineServiceClient</code> <span class="badge role">데코레이터 클래스</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>실제 파이프라인 서비스 클라이언트를 감싸 호출마다 <code>pipeline_client_request_status</code> 메트릭을 올린다.</dd>
+      <dt>입력</dt><dd>위임 대상 클라이언트의 메서드 호출</dd>
+      <dt>동작</dt><dd><code>PipelineServiceClientResponse</code>를 반환하는 메서드는 <code>respondWithMetering</code>을, <code>Map</code>/<code>String</code>을 반환하는 메서드는 <code>executeWithMetering</code>을 쓴다. <code>respondWithMetering</code>은 결과의 <code>getCode()</code>를 status 라벨로 쓴다.</dd>
+      <dt>출력</dt><dd>위임 결과 그대로. 예외는 <code>status=unknown</code> 카운터를 올리고 다시 던진다.</dd>
+      <dt>이슈 관계</dt><dd><strong>고칠 곳.</strong> 결과가 null인 경우를 처리하지 않는다.</dd>
+    </dl>
+    <pre><code><span class="ln">66</span>private PipelineServiceClientResponse respondWithMetering(
+<span class="ln">67</span>    String name, Supplier&lt;PipelineServiceClientResponse&gt; operation) {
+<span class="ln">68</span>  try {
+<span class="ln">69</span>    PipelineServiceClientResponse result = operation.get();
+<span class="ln">70</span>    Metrics.counter(
+<span class="ln">71</span>            "pipeline_client_request_status",
+<span class="ln">72</span>            "operation",
+<span class="ln">73</span>            name,
+<span class="ln">74</span>            "status",
+<span class="hl"><span class="ln">75</span>            Integer.toString(result.getCode()))</span>
+<span class="ln">76</span>        .increment();
+<span class="ln">77</span>    return result;</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/9f1e9a844eebcc78f605c39ee0d2166fe346ab93/openmetadata-service/src/main/java/org/openmetadata/service/clients/pipeline/MeteredPipelineServiceClient.java#L66-L77">MeteredPipelineServiceClient.java:66-77</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>NoopClient</code> <span class="badge role">클라이언트 구현</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>파이프라인 서비스를 쓰지 않을 때 쓰는 클라이언트. <code>PipelineServiceClient</code>를 상속한다.</dd>
+      <dt>입력</dt><dd>워크플로, 앱, 앱 마켓플레이스 정의 등 각 메서드의 인자</dd>
+      <dt>동작</dt><dd>배포·실행·삭제·토글·중단은 <code>PipelineServiceClientException</code>을 던진다.</dd>
+      <dt>출력</dt><dd>상태·워크플로·앱 관련 메서드와 로그, 호스트 IP는 null을 반환한다.</dd>
+      <dt>이슈 관계</dt><dd><strong>고칠 곳.</strong> <code>PipelineServiceClientResponse</code> 메서드의 null 반환이 NPE의 출발점이다.</dd>
+    </dl>
+    <pre><code><span class="ln">37</span>@Override
+<span class="ln">38</span>public PipelineServiceClientResponse getServiceStatusInternal() {
+<span class="hl"><span class="ln">39</span>  return null;</span>
+<span class="ln">40</span>}
+<span class="ln">42</span>@Override
+<span class="ln">43</span>public PipelineServiceClientResponse runAutomationsWorkflow(Workflow workflow) {
+<span class="hl"><span class="ln">44</span>  return null;</span>
+<span class="ln">45</span>}
+<span class="ln">47</span>@Override
+<span class="ln">48</span>public PipelineServiceClientResponse runApplicationFlow(App application) {
+<span class="hl"><span class="ln">49</span>  return null;</span>
+<span class="ln">50</span>}
+<span class="ln">52</span>@Override
+<span class="ln">53</span>public PipelineServiceClientResponse validateAppRegistration(AppMarketPlaceDefinition app) {
+<span class="hl"><span class="ln">54</span>  return null;</span>
+<span class="ln">55</span>}</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/9f1e9a844eebcc78f605c39ee0d2166fe346ab93/openmetadata-service/src/main/java/org/openmetadata/service/clients/pipeline/noop/NoopClient.java#L37-L55">NoopClient.java:37-55</a>
+  </div>
+
+  <div class="card">
+    <h3><code>PipelineServiceClient</code> <span class="badge role">추상 클래스</span></h3>
+    <dl>
+      <dt>역할</dt><dd>클라이언트 공통 로직. 상태 조회 재시도와 상태 응답 생성(<code>buildHealthyStatus</code>, <code>buildUnhealthyStatus</code>, <code>buildStatus</code>)을 맡는다.</dd>
+      <dt>입력</dt><dd><code>getServiceStatus()</code> 호출, 클라이언트 활성 여부, <code>getServiceStatusInternal</code>의 결과</dd>
+      <dt>동작</dt><dd>비활성이면 "disabled" 정상 응답을 준다. 활성이면 <code>getServiceStatusInternal</code>을 Resilience4j로 재시도해 실행한다. null은 재시도하지 않는다.</dd>
+      <dt>출력</dt><dd>결과가 null이면 code 500 "Pipeline service returned no response" 응답으로 바꾼다. 이때 <code>NoopClient</code>의 platform은 null이다. <span class="badge guess">추정</span></dd>
+      <dt>이슈 관계</dt><dd><strong>전제.</strong> 상태 조회 경로의 null은 여기서 막힌다. <code>runAutomationsWorkflow</code> 등은 여기서 감싸지 않는다.</dd>
+    </dl>
+    <pre><code><span class="ln">240</span>public PipelineServiceClientResponse getServiceStatus() {
+<span class="ln">241</span>  if (!pipelineServiceClientEnabled) {
+<span class="ln">242</span>    return buildHealthyStatus(DISABLED_STATUS).withPlatform(DISABLED_STATUS);
+<span class="ln">243</span>  }
+<span class="ln">244</span>  PipelineServiceClientResponse response =
+<span class="ln">245</span>      retryForServiceStatus().executeSupplier(this::getServiceStatusInternal);
+<span class="ln">246</span>  return response != null
+<span class="ln">247</span>      ? response
+<span class="ln">248</span>      : buildUnhealthyStatus("Pipeline service returned no response");
+<span class="ln">249</span>}</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/9f1e9a844eebcc78f605c39ee0d2166fe346ab93/openmetadata-spec/src/main/java/org/openmetadata/service/clients/pipeline/PipelineServiceClient.java#L240-L249">PipelineServiceClient.java:240-249</a>
+  </div>
+
+  <div class="card">
+    <h3><code>PipelineServiceClientFactory</code> <span class="badge role">팩토리</span></h3>
+    <dl>
+      <dt>역할</dt><dd>설정에 맞는 클라이언트를 만들어 전역으로 보관한다.</dd>
+      <dt>입력</dt><dd>설정의 <code>className</code>, <code>enabled</code></dd>
+      <dt>동작</dt><dd>리플렉션으로 클라이언트를 만들고 <code>MeteredPipelineServiceClient</code>로 감싸 캐시한다.</dd>
+      <dt>출력</dt><dd>감싼 클라이언트. <code>enabled=false</code>이면 null.</dd>
+      <dt>이슈 관계</dt><dd><strong>전제.</strong> 모든 클라이언트가 이 래퍼를 거치므로 래퍼의 null 처리가 전체에 영향을 준다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/9f1e9a844eebcc78f605c39ee0d2166fe346ab93/openmetadata-service/src/main/java/org/openmetadata/service/clients/pipeline/PipelineServiceClientFactory.java#L90-L96">PipelineServiceClientFactory.java:90-96</a>
+  </div>
+
+  <div class="card">
+    <h3><code>IngestionPipelineResource</code> <span class="badge role">REST 리소스</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>getRESTStatus</code>가 <code>/status</code>를 처리한다.</dd>
+      <dt>입력</dt><dd><code>GET /services/ingestionPipelines/status</code> 요청</dd>
+      <dt>동작</dt><dd>클라이언트가 null이면 DISABLED 응답을, 아니면 <code>getServiceStatus()</code> 결과를 돌려준다.</dd>
+      <dt>출력</dt><dd>상태 응답. 비관리자에게는 code가 200이 아닐 때 reason을 가린다.</dd>
+      <dt>이슈 관계</dt><dd><strong>쓰는 쪽.</strong> <code>status.getCode()</code>를 읽으므로 status가 null이면 여기서도 NPE가 난다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/9f1e9a844eebcc78f605c39ee0d2166fe346ab93/openmetadata-service/src/main/java/org/openmetadata/service/resources/services/ingestionpipelines/IngestionPipelineResource.java#L998-L1021">IngestionPipelineResource.java:998-1021</a>
+  </div>
+
+  <div class="card">
+    <h3><code>SystemRepository</code> <span class="badge role">저장소</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>getPipelineServiceClientValidation</code>으로 시스템 검증 단계를 처리한다.</dd>
+      <dt>입력</dt><dd><code>getServiceStatus()</code> 결과</dd>
+      <dt>동작</dt><dd><code>getCode() == 200</code>이면 통과 처리한다. 예외는 catch로 잡아 메시지로 바꾼다.</dd>
+      <dt>출력</dt><dd>검증 결과. <code>NoopClient</code>이면 code 500이라 실패 항목으로 나온다.</dd>
+      <dt>이슈 관계</dt><dd><strong>쓰는 쪽.</strong></dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/9f1e9a844eebcc78f605c39ee0d2166fe346ab93/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/SystemRepository.java#L2090-L2122">SystemRepository.java:2090-2122</a>
+  </div>
+
+  <div class="card">
+    <h3><code>AppMarketPlaceMapper</code> <span class="badge role">매퍼</span></h3>
+    <dl>
+      <dt>역할</dt><dd>외부 앱 등록을 처리한다.</dd>
+      <dt>입력</dt><dd><code>validateAppRegistration</code> 결과</dd>
+      <dt>동작</dt><dd>결과의 <code>getCode()</code>를 읽는다.</dd>
+      <dt>출력</dt><dd>결과가 null이면 여기서도 NPE가 날 수 있는 구조다.</dd>
+      <dt>이슈 관계</dt><dd><strong>쓰는 쪽.</strong> 지금은 래퍼에서 먼저 NPE가 난다. 래퍼를 고치면 null을 받게 되어 함께 영향을 받는다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/9f1e9a844eebcc78f605c39ee0d2166fe346ab93/openmetadata-service/src/main/java/org/openmetadata/service/resources/apps/AppMarketPlaceMapper.java#L85-L92">AppMarketPlaceMapper.java:85-92</a>
+  </div>
+
+  <div class="card">
+    <h3><code>WorkflowResource</code> <span class="badge role">REST 리소스</span></h3>
+    <dl>
+      <dt>역할</dt><dd>자동화 워크플로 실행을 호출한다.</dd>
+      <dt>입력</dt><dd><code>runAutomationsWorkflow</code> 결과</dd>
+      <dt>동작</dt><dd>결과를 그대로 반환한다.</dd>
+      <dt>출력</dt><dd>클라이언트 응답</dd>
+      <dt>이슈 관계</dt><dd><strong>쓰는 쪽.</strong> 지금은 래퍼에서 먼저 NPE가 난다. 래퍼를 고치면 null을 받게 되어 함께 영향을 받는다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/9f1e9a844eebcc78f605c39ee0d2166fe346ab93/openmetadata-service/src/main/java/org/openmetadata/service/resources/automations/WorkflowResource.java#L413">WorkflowResource.java:413</a>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li>현재 <code>main</code>에서 <code>NoopClient</code> 상태 조회가 NPE 없이 code 500을 주는지는 실행해 보지 않았다. 코드 읽기로만 판단했다.</li>
+    <li>이슈의 스택 시점에 <code>PipelineServiceClient.getServiceStatus()</code>에 null 방어가 없었는지는 git 기록으로 확인하지 않았다. <span class="badge guess">추정</span></li>
+    <li><code>NoopClient</code>의 <code>platform</code> 값이 어디서 설정되는지(<code>setPlatform</code> 호출 위치) 확인하지 않았다.</li>
+    <li>기대 결과가 "code 200 정상 응답"인지 "예외만 없으면 됨"인지 이슈에서 명확하지 않다. 정상 응답이라면 <code>NoopClient.getServiceStatusInternal</code>이 200(또는 disabled 계열) 응답을 만들어야 한다.</li>
+    <li><code>MeteredPipelineServiceClientTest</code>에는 null 결과 케이스가 없다. <code>IngestionPipelineResourceStatusTest</code>는 client가 null인 케이스를 다룬다.</li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul class="files">
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/9f1e9a844eebcc78f605c39ee0d2166fe346ab93/openmetadata-service/src/main/java/org/openmetadata/service/clients/pipeline/MeteredPipelineServiceClient.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/clients/pipeline/MeteredPipelineServiceClient.java</code></a> — 메트릭 데코레이터, <code>respondWithMetering</code>에서 NPE</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/9f1e9a844eebcc78f605c39ee0d2166fe346ab93/openmetadata-service/src/main/java/org/openmetadata/service/clients/pipeline/noop/NoopClient.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/clients/pipeline/noop/NoopClient.java</code></a> — null을 반환하는 클라이언트</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/9f1e9a844eebcc78f605c39ee0d2166fe346ab93/openmetadata-spec/src/main/java/org/openmetadata/service/clients/pipeline/PipelineServiceClient.java"><code>openmetadata-spec/src/main/java/org/openmetadata/service/clients/pipeline/PipelineServiceClient.java</code></a> — 상태 조회 재시도와 null 방어</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/9f1e9a844eebcc78f605c39ee0d2166fe346ab93/openmetadata-spec/src/main/java/org/openmetadata/sdk/PipelineServiceClientInterface.java"><code>openmetadata-spec/src/main/java/org/openmetadata/sdk/PipelineServiceClientInterface.java</code></a> — 클라이언트 계약 인터페이스</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/9f1e9a844eebcc78f605c39ee0d2166fe346ab93/openmetadata-service/src/main/java/org/openmetadata/service/clients/pipeline/PipelineServiceClientFactory.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/clients/pipeline/PipelineServiceClientFactory.java</code></a> — 클라이언트 생성과 래핑</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/9f1e9a844eebcc78f605c39ee0d2166fe346ab93/openmetadata-service/src/main/java/org/openmetadata/service/resources/services/ingestionpipelines/IngestionPipelineResource.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/resources/services/ingestionpipelines/IngestionPipelineResource.java</code></a> — <code>/status</code> 엔드포인트</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/9f1e9a844eebcc78f605c39ee0d2166fe346ab93/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/SystemRepository.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/SystemRepository.java</code></a> — 시스템 검증에서 상태 조회</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/9f1e9a844eebcc78f605c39ee0d2166fe346ab93/openmetadata-service/src/main/java/org/openmetadata/service/resources/apps/AppMarketPlaceMapper.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/resources/apps/AppMarketPlaceMapper.java</code></a> — 앱 등록 검증 호출</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/9f1e9a844eebcc78f605c39ee0d2166fe346ab93/openmetadata-service/src/main/java/org/openmetadata/service/resources/automations/WorkflowResource.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/resources/automations/WorkflowResource.java</code></a> — 자동화 워크플로 실행 호출</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/9f1e9a844eebcc78f605c39ee0d2166fe346ab93/openmetadata-service/src/test/java/org/openmetadata/service/clients/pipeline/MeteredPipelineServiceClientTest.java"><code>openmetadata-service/src/test/java/org/openmetadata/service/clients/pipeline/MeteredPipelineServiceClientTest.java</code></a> — 래퍼 테스트</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/9f1e9a844eebcc78f605c39ee0d2166fe346ab93/openmetadata-service/src/test/java/org/openmetadata/service/resources/services/ingestionpipelines/IngestionPipelineResourceStatusTest.java"><code>openmetadata-service/src/test/java/org/openmetadata/service/resources/services/ingestionpipelines/IngestionPipelineResourceStatusTest.java</code></a> — <code>/status</code> 테스트</li>
+  </ul>
+
+  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+<!-- codebase-map:start -->
+<!-- codebase-map: 측정용 블록 (inject_snippet.py가 자동 삽입, 직접 수정하지 말 것) -->
+<!-- 1) manifest: HTML이 "고칠 곳"이라고 판단한 파일 목록 (관련도 높은 순, 저장소 루트 기준 상대 경로) -->
+<script type="application/json" id="codebase-map-manifest">{"issue": "KB-40", "generated_at": "2026-12-25T08:58:41+00:00", "files": ["openmetadata-service/src/main/java/org/openmetadata/service/clients/pipeline/MeteredPipelineServiceClient.java", "openmetadata-service/src/main/java/org/openmetadata/service/clients/pipeline/noop/NoopClient.java", "openmetadata-spec/src/main/java/org/openmetadata/service/clients/pipeline/PipelineServiceClient.java", "openmetadata-service/src/test/java/org/openmetadata/service/clients/pipeline/MeteredPipelineServiceClientTest.java", "openmetadata-service/src/main/java/org/openmetadata/service/resources/services/ingestionpipelines/IngestionPipelineResource.java", "openmetadata-service/src/main/java/org/openmetadata/service/resources/apps/AppMarketPlaceMapper.java"]}</script>
+
+<!-- 2) 피드백 패널 -->
+<style>
+  #cbm-feedback { position: fixed; right: 16px; bottom: 16px; z-index: 2147483647;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #fff; color: #1f2328; border: 1px solid #d0d7de; border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12); padding: 12px 14px; width: 260px; }
+  #cbm-feedback p { margin: 0 0 8px; font-weight: 600; }
+  #cbm-feedback .cbm-row { display: flex; gap: 6px; }
+  #cbm-feedback button { flex: 1; padding: 6px 4px; border: 1px solid #d0d7de; border-radius: 6px;
+    background: #f6f8fa; color: inherit; font: inherit; cursor: pointer; }
+  #cbm-feedback button:hover:not(:disabled) { background: #eaeef2; }
+  #cbm-feedback button:disabled { cursor: default; opacity: .55; }
+  #cbm-feedback button.cbm-picked { border-color: #0969da; background: #ddf4ff; }
+  #cbm-feedback textarea { box-sizing: border-box; width: 100%; margin: 8px 0 6px; padding: 6px 8px;
+    border: 1px solid #d0d7de; border-radius: 6px; background: #fff; color: inherit; font: inherit; resize: vertical; }
+  #cbm-feedback .cbm-msg { margin-top: 8px; color: #59636e; min-height: 1em; }
+  #cbm-feedback .cbm-close { position: absolute; top: 4px; right: 8px; border: 0; background: none;
+    flex: none; padding: 2px; color: #59636e; }
+</style>
+<div id="cbm-feedback" role="region" aria-label="분석 피드백">
+  <button class="cbm-close" type="button" aria-label="닫기">×</button>
+  <p>이 분석이 이슈 파악에 도움이 됐나요?</p>
+  <div class="cbm-row">
+    <button type="button" data-vote="helpful">도움됨</button>
+    <button type="button" data-vote="not_helpful">도움 안 됨</button>
+    <button type="button" data-vote="wrong">분석 오류</button>
+  </div>
+  <textarea rows="3" maxlength="1000" aria-label="의견" placeholder="의견을 남겨 주세요 (선택)"></textarea>
+  <div class="cbm-row"><button type="button" class="cbm-save">저장</button></div>
+  <div class="cbm-msg" aria-live="polite"></div>
+</div>
+
+<!-- 3) 열람 기록 + 투표 전송 -->
+<script>
+(function () {
+  var SINK_URL = "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec";
+  var VIEWER_KEY = "codebase-map-viewer";
+  var LABELS = { helpful: "도움됨", not_helpful: "도움 안 됨", wrong: "분석 오류" };
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function getViewer(ask) {
+    var v = store(VIEWER_KEY);
+    if (!v && ask) {
+      v = (window.prompt("측정용으로 GitHub 아이디를 입력해 주세요 (처음 한 번만 물어봐요)") || "").trim();
+      if (v) store(VIEWER_KEY, v);
+    }
+    return v;
+  }
+
+  var manifest;
+  try { manifest = JSON.parse(document.getElementById("codebase-map-manifest").textContent); } catch (e) { return; }
+  var issue = manifest.issue;
+  var voteKey = "codebase-map-vote:" + issue;
+
+  // --- 열람 기록 (실패해도 HTML 사용에는 영향 없음)
+  try {
+    var viewPayload = JSON.stringify({ type: "view", issue: issue, viewer: getViewer(true) || "unknown",
+                                       page: String(location.href).slice(0, 200) });
+    if (navigator.sendBeacon) navigator.sendBeacon(SINK_URL, new Blob([viewPayload], { type: "text/plain" }));
+    else fetch(SINK_URL, { method: "POST", mode: "no-cors", body: viewPayload });
+  } catch (e) {}
+
+  // --- 투표 + 의견 (저장한 뒤에도 바꿔서 다시 저장할 수 있다)
+  var panel = document.getElementById("cbm-feedback");
+  var msg = panel.querySelector(".cbm-msg");
+  var buttons = panel.querySelectorAll("button[data-vote]");
+  var opinion = panel.querySelector("textarea");
+  var saveButton = panel.querySelector(".cbm-save");
+  var picked = null;
+  panel.querySelector(".cbm-close").onclick = function () { panel.style.display = "none"; };
+
+  function pick(vote) {
+    picked = vote;
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i].getAttribute("data-vote") === vote;
+      buttons[i].className = on ? "cbm-picked" : "";
+      buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) buttons[i].disabled = busy;
+    opinion.disabled = saveButton.disabled = busy;
+  }
+
+  function save() {
+    if (!picked) { msg.textContent = "세 가지 중 하나를 먼저 골라 주세요."; return; }
+    var viewer = getViewer(true);
+    if (!viewer) { msg.textContent = "GitHub 아이디가 있어야 저장할 수 있어요."; return; }
+    var data = { vote: picked, reason: opinion.value.trim() };
+    setBusy(true);
+    msg.textContent = "저장 중...";
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(SINK_URL, { method: "POST",
+                      body: JSON.stringify({ type: "vote", issue: issue, viewer: viewer, vote: data.vote,
+                                             reason: data.reason, update: true }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.ok) {
+          store(voteKey, JSON.stringify(data));
+          saveButton.textContent = "수정 저장";
+          msg.textContent = res.updated ? "수정했어요." : "저장했어요. 나중에 바꿀 수 있어요.";
+        } else if (res.error === "already_voted") {
+          msg.textContent = "수정 실패: 이미 '" + (LABELS[res.vote] || res.vote) + "'(으)로 저장돼 있어요.";
+        } else { msg.textContent = "저장 실패: " + res.error; }
+      })
+      .catch(function () { msg.textContent = "저장에 실패했어요. 잠시 후 다시 눌러 주세요."; })
+      .then(function () { setBusy(false); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { pick(this.getAttribute("data-vote")); };
+  }
+  saveButton.onclick = save;
+
+  try {
+    var previous = JSON.parse(store(voteKey));
+    if (previous && LABELS[previous.vote]) {
+      pick(previous.vote);
+      opinion.value = previous.reason || "";
+      saveButton.textContent = "수정 저장";
+      msg.textContent = "이전에 저장한 내용이에요. 바꿔서 다시 저장할 수 있어요.";
+    }
+  } catch (e) {}
+})();
+</script>
+<!-- codebase-map:end -->
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "files": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/clients/pipeline/MeteredPipelineServiceClient.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/clients/pipeline/noop/NoopClient.java",
+    "openmetadata-spec/src/main/java/org/openmetadata/service/clients/pipeline/PipelineServiceClient.java",
+    "openmetadata-service/src/test/java/org/openmetadata/service/clients/pipeline/MeteredPipelineServiceClientTest.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/services/ingestionpipelines/IngestionPipelineResource.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/apps/AppMarketPlaceMapper.java"
+  ]
+}

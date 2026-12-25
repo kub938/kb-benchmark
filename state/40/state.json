@@ -1,0 +1,10 @@
+{
+  "issue": 40,
+  "revision": 0,
+  "status": "analyzed",
+  "code_repo": "open-metadata/OpenMetadata",
+  "code_sha": "9f1e9a844eebcc78f605c39ee0d2166fe346ab93",
+  "doc": "docs/issues/40-noopclient-status-npe.html",
+  "doc_url": "https://kub938.github.io/kb-benchmark/issues/40-noopclient-status-npe.html",
+  "approved": null
+}
