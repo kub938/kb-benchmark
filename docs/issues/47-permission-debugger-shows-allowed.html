@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#47 실제로는 거부되는 접근을 권한 디버거가 허용으로 표시함</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }
+  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; overflow-wrap: normal; }
+  .ln { color: var(--muted); user-select: none; display: inline-block; width: 3ch; text-align: right; margin-right: 12px; }
+  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }
+  .diagram { overflow-x: auto; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .diagram svg text { fill: var(--text); font: 13px -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }
+  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .diagram svg .edge-label { fill: var(--muted); font-size: 11px; }
+  .legend { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+  .legend .swatch { width: 14px; height: 14px; border-radius: 3px; background: var(--hot-soft); border: 1.5px solid var(--hot); }
+  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }
+  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  ol.flow li.hot { border-left-color: var(--hot); }
+  ol.flow li.hot::before { background: var(--hot); color: #fff; }
+  ul.files { padding-left: 18px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">
+    <span><a href="https://github.com/kub938/kb-benchmark/issues/47">이슈 #47</a></span>
+    <span>작성 기준 커밋 <code>4694e12c2</code></span>
+    <span>2026-12-25</span>
+  </div>
+  <h1>실제로는 거부되는 접근을 권한 디버거가 허용으로 표시함</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card">
+    <dl>
+      <dt>문제</dt><dd>권한 디버거는 실제 접근 결과처럼 <code>DENIED</code> 를 돌려줘야 하지만 <code>allowed: true</code>, <code>finalDecision: ALLOWED</code> 를 돌려주고, 평가 단계에 소유 팀의 거부 규칙도 나오지 않는다. 사용자가 속하지 않은 팀이 소유한 자산에 그 팀 정책의 <code>ViewBasic</code> 거부 규칙이 있고, 사용자는 다른 역할로 <code>ViewAll</code> 을 허용받은 경우에 생긴다.</dd>
+      <dt>문제 원인</dt><dd>
+        <ol>
+          <li>디버거는 자산 소유자 없이 <code>getPolicies(null)</code> 을 호출한다. 실제 접근 검사는 소유자를 넘긴다. <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/PermissionDebugService.java#L421-L421">PermissionDebugService.java:421</a></li>
+          <li>그래서 사용자 본인의 정책만 돌아오고 소유 팀의 거부 규칙은 평가에서 빠진다. <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/SubjectContext.java#L283-L285">SubjectContext.java:283-285</a></li>
+          <li>결국 <code>ViewAll</code> 허용 규칙만 매칭되어 <code>ALLOWED</code> 로 판정된다. <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/PermissionDebugService.java#L456-L461">PermissionDebugService.java:456-461</a></li>
+        </ol>
+      </dd>
+      <dt>결과</dt><dd>접근이 막힌 이유를 확인하려는 관리자가 반대 결론과 거부 규칙이 빠진 단계 목록을 받아, 실제 원인을 찾지 못하고 엉뚱한 곳을 조사하게 된다. 실제 접근 제어는 올바르게 동작하며 틀리는 것은 디버그 출력뿐이다.</dd>
+    </dl>
+  </div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 720 340" width="720" role="img" aria-label="모듈 관계도: 디버거는 SubjectContext.getPolicies 에 null 을 넘기고, 실제 접근 검사는 소유자를 넘긴다">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+
+      <g class="node"><rect x="20" y="20" width="200" height="50" rx="8"/><text x="120" y="50" text-anchor="middle">PermissionsResource</text></g>
+      <g class="node"><rect x="270" y="20" width="170" height="50" rx="8"/><text x="355" y="50" text-anchor="middle">ResourceContext</text></g>
+      <g class="node"><rect x="500" y="20" width="200" height="50" rx="8"/><text x="600" y="50" text-anchor="middle">PolicyEvaluator</text></g>
+      <g class="node hot"><rect x="20" y="145" width="200" height="50" rx="8"/><text x="120" y="175" text-anchor="middle">PermissionDebugService</text></g>
+      <g class="node"><rect x="500" y="145" width="200" height="50" rx="8"/><text x="600" y="175" text-anchor="middle">SubjectContext</text></g>
+      <g class="node"><rect x="20" y="270" width="200" height="50" rx="8"/><text x="120" y="300" text-anchor="middle">CompiledRule</text></g>
+      <g class="node"><rect x="500" y="270" width="200" height="50" rx="8"/><text x="600" y="300" text-anchor="middle">SubjectCache</text></g>
+
+      <path class="edge" d="M120,70 L120,145" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="128" y="112">평가 요청 위임</text>
+      <path class="edge" d="M190,145 L300,70" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="255" y="122">생성</text>
+      <path class="edge" d="M220,170 L500,170" marker-end="url(#arrow)" style="stroke:var(--hot)"/>
+      <text class="edge-label" x="360" y="188" text-anchor="middle">getPolicies(null)</text>
+      <path class="edge" d="M420,70 L530,145" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="410" y="125" text-anchor="middle">소유자 (실제 검사)</text>
+      <path class="edge" d="M600,70 L600,145" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="608" y="112">getPolicies(owners)</text>
+      <path class="edge" d="M120,195 L120,270" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="128" y="237">규칙 매칭</text>
+      <path class="edge" d="M600,195 L600,270" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="608" y="237">정책 조회</text>
+    </svg>
+    <div class="legend"><span class="swatch"></span>빨간색 칸 = 이슈 발생 지점</div>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <ol class="flow">
+      <li>관리자가 <code>GET /api/v1/permissions/debug/evaluate?user=alice&amp;resource=table&amp;resourceId=&lt;ID&gt;&amp;operation=ViewBasic</code> 를 호출한다. 다른 사용자를 조회하므로 <code>authorizeAdmin</code> 을 통과한다.</li>
+      <li><code>debugPermissionEvaluation</code> 이 <code>alice</code> 와 테이블을 읽고 <code>SubjectContext</code>, <code>ResourceContext</code>, <code>OperationContext</code> 를 만든다.</li>
+      <li class="hot"><code>evaluatePoliciesWithTracking</code> 이 <code>getPolicies(null)</code> 로 정책을 받는다. <code>alice</code> 의 역할 정책만 있고 소유 팀 <code>governance</code> 의 정책은 없다. <span class="badge hot">증상 발생</span></li>
+      <li class="hot">각 규칙을 <code>createEvaluationStep</code> 으로 평가한다. <code>ViewAll</code> 허용 규칙이 매칭되어 <code>hasAllowMatch = true</code> 가 되고, <code>governance</code> 의 거부 규칙은 단계로 기록되지 않는다. <span class="badge hot">증상 발생</span></li>
+      <li class="hot"><code>hasDenyMatch</code> 가 false 이므로 <code>allowed: true</code>, <code>finalDecision: ALLOWED</code>, "Allowed by matching ALLOW rule(s)" 가 응답된다. <span class="badge hot">증상 발생</span></li>
+      <li>비교: 실제 접근 검사(<code>PolicyEvaluator.hasPermission</code>)는 <code>getPolicies(resourceContext.getOwners())</code> 로 <code>governance</code> 의 거부 규칙을 더하므로, <code>ViewBasic</code> 이 거부되어 <code>AuthorizationException</code> 이 난다.</li>
+    </ol>
+  </div>
+
+  <h2>모듈별 상세 동작</h2>
+
+  <div class="card hot">
+    <h3><code>PermissionDebugService.java</code> <span class="badge role">서비스</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>사용자의 권한 구성과 특정 작업의 평가 과정을 단계별로 보여 주는 디버그 서비스</dd>
+      <dt>입력</dt><dd><code>userName</code>, <code>resourceType</code>, <code>resourceIdOrFqn</code>(선택), <code>MetadataOperation</code></dd>
+      <dt>동작</dt><dd>사용자와 리소스를 조회해 컨텍스트를 만들고, 정책을 모아 규칙마다 단계를 만든다. 거부가 하나라도 매칭되면 거부, 아니면 허용 매칭 여부로 결정하고 요약에 이유를 붙인다.</dd>
+      <dt>출력</dt><dd><code>PermissionEvaluationDebugInfo</code> (<code>allowed</code>, <code>finalDecision</code>, <code>evaluationSteps</code>, <code>summary</code>)</dd>
+      <dt>이슈 관계</dt><dd>고칠 곳. <code>resourceContext</code> 를 파라미터로 이미 받지만, 정책 목록을 만들 때 <code>resourceContext.getOwners()</code> 를 넘기지 않는다.</dd>
+    </dl>
+    <pre><code><span class="ln">352</span>ResourceContext resourceContext =
+<span class="ln">353</span>    resource != null
+<span class="ln">354</span>        ? new ResourceContext(resourceType, resource, Entity.getEntityRepository(resourceType))
+<span class="ln">355</span>        : new ResourceContext(resourceType);
+<span class="ln"></span>...
+<span class="hl"><span class="ln">421</span>Iterator&lt;SubjectContext.PolicyContext&gt; policyIterator = subjectContext.getPolicies(null);   // 문제: 소유자 null</span>
+<span class="ln"></span>...
+<span class="ln">456</span>// Deny takes precedence
+<span class="ln">457</span>if (hasDenyMatch) {
+<span class="ln">458</span>  return false;
+<span class="ln">459</span>}
+<span class="ln"></span>...
+<span class="ln">461</span>return hasAllowMatch;</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/PermissionDebugService.java#L352-L461">PermissionDebugService.java:352-461</a>
+  </div>
+
+  <div class="card">
+    <h3><code>SubjectContext.java</code> <span class="badge role">보안 컨텍스트(주체)</span></h3>
+    <dl>
+      <dt>역할</dt><dd>사용자가 적용받는 정책을 모으고, 리소스 소유 팀의 거부 규칙을 더한다.</dd>
+      <dt>입력</dt><dd><code>resourceOwners</code> (null 이면 소유 팀 정책 없음)</dd>
+      <dt>동작</dt><dd>캐시된 사용자 정책을 가져온다. 소유자 중 팀이 있으면 그 팀 정책을 읽어 <code>denyRulesOnly</code> 로 거부 규칙만 더한다. 이미 속한 팀은 <code>teamsVisited</code> 로 중복을 막는다.</dd>
+      <dt>출력</dt><dd><code>Iterator&lt;PolicyContext&gt;</code></dd>
+      <dt>이슈 관계</dt><dd>이 메서드는 맞게 동작한다. 소유 팀 허용 규칙 제외 요구도 여기서 처리된다. 고칠 때 이 파일은 바꿀 필요가 없을 가능성이 높다. <span class="badge guess">추정</span></dd>
+    </dl>
+    <pre><code><span class="ln">278</span>public Iterator&lt;PolicyContext&gt; getPolicies(List&lt;EntityReference&gt; resourceOwners) {
+<span class="ln"></span>...
+<span class="ln">280</span>  List&lt;PolicyContext&gt; cachedPolicies = SubjectCache.getPolicies(user.getName());
+<span class="ln"></span>...
+<span class="hl"><span class="ln">283</span>  if (nullOrEmpty(resourceOwners)) {</span>
+<span class="hl"><span class="ln">284</span>    return cachedPolicies.iterator();                 // null 이면 여기서 끝</span>
+<span class="hl"><span class="ln">285</span>  }</span>
+<span class="ln"></span>...
+<span class="ln">293</span>  for (EntityReference owner : resourceOwners) {
+<span class="ln">294</span>    if (owner.getType().equals(Entity.TEAM)) {
+<span class="ln"></span>...
+<span class="ln">299</span>      for (PolicyContext ownerPolicy :
+<span class="ln">300</span>          SubjectCache.getTeamPoliciesForResource(owner.getId(), teamsVisited)) {
+<span class="ln">301</span>        allPolicies.add(denyRulesOnly(ownerPolicy));   // 거부 규칙만 추가</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/SubjectContext.java#L278-L301">SubjectContext.java:278-301</a>
+  </div>
+
+  <div class="card">
+    <h3><code>PolicyEvaluator.java</code> <span class="badge role">정책 평가기</span></h3>
+    <dl>
+      <dt>역할</dt><dd>실제 요청의 허용/거부를 결정한다. 디버거가 맞춰야 하는 기준 동작이다.</dd>
+      <dt>입력</dt><dd><code>subjectContext</code>, <code>resourceContext</code></dd>
+      <dt>동작</dt><dd>deny 규칙을 먼저, 그다음 allow 규칙을 평가한다. 두 단계 모두 <code>getPolicies(resourceContext.getOwners())</code> 를 쓴다.</dd>
+      <dt>출력</dt><dd>허용 또는 거부 (거부 시 <code>AuthorizationException</code>)</dd>
+      <dt>이슈 관계</dt><dd>기준 경로. 수정 대상이 아니다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/PolicyEvaluator.java#L119-L135">PolicyEvaluator.java:119-135</a>
+  </div>
+
+  <div class="card">
+    <h3><code>ResourceContext.java</code> <span class="badge role">리소스 컨텍스트</span></h3>
+    <dl>
+      <dt>역할</dt><dd>리소스 엔티티를 지연 조회하고 소유자를 돌려준다.</dd>
+      <dt>입력</dt><dd>리소스 타입, 엔티티(선택)</dd>
+      <dt>동작</dt><dd><code>getOwners()</code> 는 엔티티를 resolve 한 뒤 엔티티 소유자와 용어집·분류·데이터 프로덕트의 부모 소유자를 합친다.</dd>
+      <dt>출력</dt><dd>소유자 목록. 엔티티가 없으면 null</dd>
+      <dt>이슈 관계</dt><dd>디버거가 이 값을 <code>getPolicies</code> 에 넘기면 된다. 자산을 지정하지 않으면 null 이 되어 지금과 같은 동작이 유지된다. 디버거가 만드는 <code>ResourceContext(resourceType)</code> 의 이 동작은 읽어서 확인하지 않았다. <span class="badge guess">추정</span></dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/ResourceContext.java#L164-L186">ResourceContext.java:164-186</a>
+  </div>
+
+  <div class="card">
+    <h3><code>SubjectCache.java</code> <span class="badge role">캐시</span></h3>
+    <dl>
+      <dt>역할</dt><dd>사용자 정책과 소유 팀 정책을 로드하고 캐시한다.</dd>
+      <dt>입력</dt><dd>사용자 이름, 소유 팀 ID 와 방문한 팀</dd>
+      <dt>동작</dt><dd><code>getPolicies(userName)</code> 는 사용자 정책, <code>getVisitedTeams</code> 는 사용자 정책을 만들 때 방문한 팀, <code>getTeamPoliciesForResource</code> 는 소유 팀 정책을 다룬다.</dd>
+      <dt>출력</dt><dd>정책 목록, 방문한 팀</dd>
+      <dt>이슈 관계</dt><dd>전제가 되는 곳. 수정은 필요 없다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/SubjectCache.java#L237-L237">SubjectCache.java:237</a>
+  </div>
+
+  <div class="card">
+    <h3><code>CompiledRule.java</code> <span class="badge role">컴파일된 규칙</span></h3>
+    <dl>
+      <dt>역할</dt><dd>규칙의 작업, 리소스, 조건 매칭을 맡는다.</dd>
+      <dt>입력</dt><dd>작업, 리소스, 조건식</dd>
+      <dt>동작</dt><dd>디버거는 <code>matchResource</code>, <code>operationMatches</code>, <code>parseExpression</code> 으로 실제 검사와 같은 매칭 로직을 쓴다.</dd>
+      <dt>출력</dt><dd>규칙 매칭 여부</dd>
+      <dt>이슈 관계</dt><dd>전제가 되는 곳. 수정은 필요 없다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/PermissionDebugService.java#L573-L575">PermissionDebugService.java:573-575 (위임 지점)</a>
+  </div>
+
+  <div class="card">
+    <h3><code>PermissionsResource.java</code> <span class="badge role">REST 리소스</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>/debug/evaluate</code> 엔드포인트. 본인 외 사용자는 관리자만 조회할 수 있다.</dd>
+      <dt>입력</dt><dd><code>user</code>, <code>resource</code>, <code>resourceId</code>, <code>operation</code></dd>
+      <dt>동작</dt><dd>권한을 확인한 뒤 <code>PermissionDebugService</code> 에 위임한다.</dd>
+      <dt>출력</dt><dd>평가 디버그 응답</dd>
+      <dt>이슈 관계</dt><dd>응답 스키마와 호출 경로만 해당하며 수정은 필요 없다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/resources/permissions/PermissionsResource.java#L317-L366">PermissionsResource.java:317-366</a>
+  </div>
+
+  <div class="card">
+    <h3><code>PermissionDebugServiceTest.java</code> <span class="badge role">단위 테스트</span></h3>
+    <dl>
+      <dt>역할</dt><dd>디버거 평가를 mock 으로 검증한다.</dd>
+      <dt>입력</dt><dd><code>SubjectCache.getPolicies("alice")</code> 등의 mock</dd>
+      <dt>동작</dt><dd>소유자를 넘기도록 바뀌면 <code>getVisitedTeams</code>, <code>getTeamPoliciesForResource</code> 도 mock 해야 할 수 있다. <span class="badge guess">추정</span></dd>
+      <dt>출력</dt><dd>테스트 결과</dd>
+      <dt>이슈 관계</dt><dd>소유 팀 거부 규칙 케이스와 소유 팀 허용 규칙 제외 케이스를 추가해야 한다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/test/java/org/openmetadata/service/security/policyevaluator/PermissionDebugServiceTest.java#L456-L521">PermissionDebugServiceTest.java:456-521</a>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li>소유 팀 거부 규칙의 단계 <code>source</code> 는 <code>TEAM_POLICY</code> 로 표시될 것으로 보인다. <code>denyRulesOnly</code> 가 <code>entityType</code> 을 유지하기 때문이지만 실행해 확인하지는 않았다. <span class="badge guess">추정</span> <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/PermissionDebugService.java#L503-L513">PermissionDebugService.java:503-513</a></li>
+    <li>엔티티 없는 <code>ResourceContext(String resource)</code> 의 <code>getOwners()</code> 가 null 을 돌려주는지는 코드 전체를 읽어 확인하지 않았다. <span class="badge guess">추정</span></li>
+    <li>실제 요청과 디버거는 같은 클래스를 쓰므로 부모 소유자를 포함한 소유자 해석이 같을 것으로 보인다. <span class="badge guess">추정</span></li>
+    <li>이슈 범위 밖: 리소스 조회가 실패하면 <code>LOG.warn</code> 후 <code>resource = null</code> 로 진행해 소유자가 없는 것처럼 평가된다. 같은 종류의 불일치다. <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/PermissionDebugService.java#L341-L347">PermissionDebugService.java:341-347</a></li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul class="files">
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/PermissionDebugService.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/PermissionDebugService.java</code></a> — 디버거 평가. 소유자를 넘기지 않는 호출이 있다.</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/SubjectContext.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/SubjectContext.java</code></a> — <code>getPolicies(owners)</code> 가 소유 팀 거부 규칙만 더한다.</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/PolicyEvaluator.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/PolicyEvaluator.java</code></a> — 실제 접근 검사, 기준 동작.</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/ResourceContext.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/ResourceContext.java</code></a> — <code>getOwners()</code> 로 소유자 제공.</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/SubjectCache.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/SubjectCache.java</code></a> — 사용자·소유 팀 정책 캐시.</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/CompiledRule.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/CompiledRule.java</code></a> — 규칙 매칭.</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/resources/permissions/PermissionsResource.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/resources/permissions/PermissionsResource.java</code></a> — <code>/debug/evaluate</code> 엔드포인트.</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/test/java/org/openmetadata/service/security/policyevaluator/PermissionDebugServiceTest.java"><code>openmetadata-service/src/test/java/org/openmetadata/service/security/policyevaluator/PermissionDebugServiceTest.java</code></a> — 디버거 단위 테스트.</li>
+  </ul>
+
+  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+<!-- codebase-map:start -->
+<!-- codebase-map: 측정용 블록 (inject_snippet.py가 자동 삽입, 직접 수정하지 말 것) -->
+<!-- 1) manifest: HTML이 "고칠 곳"이라고 판단한 파일 목록 (관련도 높은 순, 저장소 루트 기준 상대 경로) -->
+<script type="application/json" id="codebase-map-manifest">{"issue": "KB-47", "generated_at": "2026-12-25T17:45:03+00:00", "files": ["openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/PermissionDebugService.java", "openmetadata-service/src/test/java/org/openmetadata/service/security/policyevaluator/PermissionDebugServiceTest.java", "openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/SubjectContext.java"]}</script>
+
+<!-- 2) 피드백 패널 -->
+<style>
+  #cbm-feedback { position: fixed; right: 16px; bottom: 16px; z-index: 2147483647;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #fff; color: #1f2328; border: 1px solid #d0d7de; border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12); padding: 12px 14px; width: 260px; }
+  #cbm-feedback p { margin: 0 0 8px; font-weight: 600; }
+  #cbm-feedback .cbm-row { display: flex; gap: 6px; }
+  #cbm-feedback button { flex: 1; padding: 6px 4px; border: 1px solid #d0d7de; border-radius: 6px;
+    background: #f6f8fa; color: inherit; font: inherit; cursor: pointer; }
+  #cbm-feedback button:hover:not(:disabled) { background: #eaeef2; }
+  #cbm-feedback button:disabled { cursor: default; opacity: .55; }
+  #cbm-feedback button.cbm-picked { border-color: #0969da; background: #ddf4ff; }
+  #cbm-feedback textarea { box-sizing: border-box; width: 100%; margin: 8px 0 6px; padding: 6px 8px;
+    border: 1px solid #d0d7de; border-radius: 6px; background: #fff; color: inherit; font: inherit; resize: vertical; }
+  #cbm-feedback .cbm-msg { margin-top: 8px; color: #59636e; min-height: 1em; }
+  #cbm-feedback .cbm-close { position: absolute; top: 4px; right: 8px; border: 0; background: none;
+    flex: none; padding: 2px; color: #59636e; }
+</style>
+<div id="cbm-feedback" role="region" aria-label="분석 피드백">
+  <button class="cbm-close" type="button" aria-label="닫기">×</button>
+  <p>이 분석이 이슈 파악에 도움이 됐나요?</p>
+  <div class="cbm-row">
+    <button type="button" data-vote="helpful">도움됨</button>
+    <button type="button" data-vote="not_helpful">도움 안 됨</button>
+    <button type="button" data-vote="wrong">분석 오류</button>
+  </div>
+  <textarea rows="3" maxlength="1000" aria-label="의견" placeholder="의견을 남겨 주세요 (선택)"></textarea>
+  <div class="cbm-row"><button type="button" class="cbm-save">저장</button></div>
+  <div class="cbm-msg" aria-live="polite"></div>
+</div>
+
+<!-- 3) 열람 기록 + 투표 전송 -->
+<script>
+(function () {
+  var SINK_URL = "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec";
+  var VIEWER_KEY = "codebase-map-viewer";
+  var LABELS = { helpful: "도움됨", not_helpful: "도움 안 됨", wrong: "분석 오류" };
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function getViewer(ask) {
+    var v = store(VIEWER_KEY);
+    if (!v && ask) {
+      v = (window.prompt("측정용으로 GitHub 아이디를 입력해 주세요 (처음 한 번만 물어봐요)") || "").trim();
+      if (v) store(VIEWER_KEY, v);
+    }
+    return v;
+  }
+
+  var manifest;
+  try { manifest = JSON.parse(document.getElementById("codebase-map-manifest").textContent); } catch (e) { return; }
+  var issue = manifest.issue;
+  var voteKey = "codebase-map-vote:" + issue;
+
+  // --- 열람 기록 (실패해도 HTML 사용에는 영향 없음)
+  try {
+    var viewPayload = JSON.stringify({ type: "view", issue: issue, viewer: getViewer(true) || "unknown",
+                                       page: String(location.href).slice(0, 200) });
+    if (navigator.sendBeacon) navigator.sendBeacon(SINK_URL, new Blob([viewPayload], { type: "text/plain" }));
+    else fetch(SINK_URL, { method: "POST", mode: "no-cors", body: viewPayload });
+  } catch (e) {}
+
+  // --- 투표 + 의견 (저장한 뒤에도 바꿔서 다시 저장할 수 있다)
+  var panel = document.getElementById("cbm-feedback");
+  var msg = panel.querySelector(".cbm-msg");
+  var buttons = panel.querySelectorAll("button[data-vote]");
+  var opinion = panel.querySelector("textarea");
+  var saveButton = panel.querySelector(".cbm-save");
+  var picked = null;
+  panel.querySelector(".cbm-close").onclick = function () { panel.style.display = "none"; };
+
+  function pick(vote) {
+    picked = vote;
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i].getAttribute("data-vote") === vote;
+      buttons[i].className = on ? "cbm-picked" : "";
+      buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) buttons[i].disabled = busy;
+    opinion.disabled = saveButton.disabled = busy;
+  }
+
+  function save() {
+    if (!picked) { msg.textContent = "세 가지 중 하나를 먼저 골라 주세요."; return; }
+    var viewer = getViewer(true);
+    if (!viewer) { msg.textContent = "GitHub 아이디가 있어야 저장할 수 있어요."; return; }
+    var data = { vote: picked, reason: opinion.value.trim() };
+    setBusy(true);
+    msg.textContent = "저장 중...";
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(SINK_URL, { method: "POST",
+                      body: JSON.stringify({ type: "vote", issue: issue, viewer: viewer, vote: data.vote,
+                                             reason: data.reason, update: true }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.ok) {
+          store(voteKey, JSON.stringify(data));
+          saveButton.textContent = "수정 저장";
+          msg.textContent = res.updated ? "수정했어요." : "저장했어요. 나중에 바꿀 수 있어요.";
+        } else if (res.error === "already_voted") {
+          msg.textContent = "수정 실패: 이미 '" + (LABELS[res.vote] || res.vote) + "'(으)로 저장돼 있어요.";
+        } else { msg.textContent = "저장 실패: " + res.error; }
+      })
+      .catch(function () { msg.textContent = "저장에 실패했어요. 잠시 후 다시 눌러 주세요."; })
+      .then(function () { setBusy(false); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { pick(this.getAttribute("data-vote")); };
+  }
+  saveButton.onclick = save;
+
+  try {
+    var previous = JSON.parse(store(voteKey));
+    if (previous && LABELS[previous.vote]) {
+      pick(previous.vote);
+      opinion.value = previous.reason || "";
+      saveButton.textContent = "수정 저장";
+      msg.textContent = "이전에 저장한 내용이에요. 바꿔서 다시 저장할 수 있어요.";
+    }
+  } catch (e) {}
+})();
+</script>
+<!-- codebase-map:end -->
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "files": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/PermissionDebugService.java",
+    "openmetadata-service/src/test/java/org/openmetadata/service/security/policyevaluator/PermissionDebugServiceTest.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/SubjectContext.java"
+  ]
+}
