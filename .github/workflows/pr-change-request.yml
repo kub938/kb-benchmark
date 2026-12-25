@@ -1,0 +1,105 @@
+name: PR Change Request
+
+# PR 에 "/fix 요청 내용" 댓글을 달면 코드를 고치고, 테스트를 통과하면 PR 에 올린 뒤 다시 리뷰한다.
+# 저장소 구성원의 댓글만 받는다. 댓글 이벤트는 기본 브랜치의 이 파일로 실행되므로 PR 의 코드가 워크플로를 바꿀 수 없다.
+
+on:
+  issue_comment:
+    types: [created]
+
+jobs:
+  check:
+    name: 요청 확인
+    if: >-
+      github.event.issue.pull_request && startsWith(github.event.comment.body, '/fix') &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    outputs:
+      issue: ${{ steps.check.outputs.issue }}
+      request: ${{ steps.check.outputs.request }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: .github
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.issue.number }}
+          COMMENT_ID: ${{ github.event.comment.id }}
+          COMMENT: ${{ github.event.comment.body }}
+        run: |
+          if ! [[ "$COMMENT" =~ ^/fix([[:space:]]|$) ]]; then exit 0; fi
+          refuse() { gh pr comment "$PR_NUMBER" --body "↩️ 요청을 실행하지 않았습니다. $1"; exit 0; }
+          gh pr view "$PR_NUMBER" --json state,headRefName,baseRefName,isCrossRepository > "$RUNNER_TEMP/pr.json"
+          get() { jq -r ".$1" "$RUNNER_TEMP/pr.json"; }
+          HEAD="$(get headRefName)"
+          if ! [[ "$HEAD" =~ ^issue/([0-9]+)/fix$ ]] || [ "$(get isCrossRepository)" != false ]; then refuse "이슈 해결 워크플로가 만든 PR이 아닙니다."; fi
+          ISSUE="${BASH_REMATCH[1]}"
+          if [ "$(get baseRefName)" != "issue/$ISSUE/before-fix" ]; then refuse "PR의 기준 브랜치가 다릅니다."; fi
+          if [ "$(get state)" != OPEN ]; then refuse "열려 있는 PR이 아닙니다."; fi
+          REQUEST="$(printf '%s' "${COMMENT#/fix}" | sed -e '1s/^[[:space:]]*//' | head -c 8000)"
+          if [ -z "${REQUEST//[[:space:]]/}" ]; then refuse "\`/fix\` 뒤에 고칠 내용을 적어 주세요."; fi
+          bash .github/issue-resolution/issue_state.sh load "$ISSUE" "$RUNNER_TEMP/state"
+          if [ "$(jq -r .status "$RUNNER_TEMP/state/state.json")" != pr_opened ]; then
+            refuse "분석이나 테스트를 다시 만들어 이 PR과 맞지 않습니다. 문서에서 구현을 다시 승인해 주세요."
+          fi
+          gh api --silent -X POST "repos/$GH_REPO/issues/comments/$COMMENT_ID/reactions" -f content=eyes
+          END="$(openssl rand -hex 16)"
+          { echo "issue=$ISSUE"; echo "request<<$END"; printf '%s\n' "$REQUEST"; echo "$END"; } >> "$GITHUB_OUTPUT"
+
+  implement:
+    name: 수정
+    needs: check
+    if: needs.check.outputs.issue != ''
+    concurrency:
+      group: issue-${{ needs.check.outputs.issue }}
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    uses: ./.github/workflows/implement.yml
+    with:
+      issue_number: ${{ needs.check.outputs.issue }}
+      request: ${{ needs.check.outputs.request }}
+      skill: issue-change-request-fixer
+      pr_number: ${{ github.event.issue.number }}
+    secrets: inherit
+
+  review:
+    name: 코드 리뷰
+    needs: [check, implement]
+    if: ${{ !cancelled() && needs.implement.outputs.pr_number != '' }}
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: ./.github/workflows/code-review.yml
+    with:
+      issue_number: ${{ needs.check.outputs.issue }}
+      pr_number: ${{ needs.implement.outputs.pr_number }}
+    secrets: inherit
+
+  report-failure:
+    name: 실패 알림
+    # 수정 실패는 implement.yml 이 이유와 함께 따로 알린다
+    needs: [check, review]
+    if: ${{ !cancelled() && contains(needs.*.result, 'failure') }}
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      pull-requests: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.issue.number }}
+          STAGE: ${{ needs.check.result == 'failure' && '요청 확인' || '코드 리뷰' }}
+        run: |
+          gh pr comment "$PR_NUMBER" --body "⚠️ **${STAGE}** 단계에서 멈췄습니다. [실행 기록](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})을 확인한 뒤 **Re-run failed jobs**로 이어서 실행할 수 있습니다."

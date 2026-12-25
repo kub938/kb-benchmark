@@ -1,0 +1,85 @@
+name: Post Merge Test
+
+# 머지한 PR 에 "/test-after-merge" 댓글을 달면 합쳐진 코드에서 테스트를 다시 돌리고 이슈에 결과를 남긴다.
+# 머지 이벤트를 쓰지 않는 이유: PR 의 기준 브랜치(issue/<번호>/before-fix)에는 워크플로 파일이 없어 pull_request 로는 실행되지 않고,
+# pull_request_target 은 공개 저장소에서 기본으로 막혀 있다. 댓글 이벤트는 기본 브랜치에서 실행된다.
+
+on:
+  issue_comment:
+    types: [created]
+
+jobs:
+  check:
+    name: PR 확인
+    if: >-
+      github.event.issue.pull_request && startsWith(github.event.comment.body, '/test-after-merge') &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    outputs:
+      issue: ${{ steps.check.outputs.issue }}
+      merged: ${{ steps.check.outputs.merged }}
+      base: ${{ steps.check.outputs.base }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.issue.number }}
+          COMMENT_ID: ${{ github.event.comment.id }}
+        run: |
+          refuse() { gh pr comment "$PR_NUMBER" --body "↩️ 테스트를 실행하지 않았습니다. $1"; exit 0; }
+          gh api "repos/$GH_REPO/pulls/$PR_NUMBER" > "$RUNNER_TEMP/pr.json"
+          get() { jq -r "$1" "$RUNNER_TEMP/pr.json"; }
+          BASE_REF="$(get .base.ref)"
+          if ! [[ "$BASE_REF" =~ ^issue/([0-9]+)/before-fix$ ]]; then refuse "이슈 해결 워크플로가 만든 PR이 아닙니다."; fi
+          ISSUE="${BASH_REMATCH[1]}"
+          if [ "$(get .merged)" != true ]; then refuse "아직 머지되지 않은 PR입니다."; fi
+          gh api --silent -X POST "repos/$GH_REPO/issues/comments/$COMMENT_ID/reactions" -f content=eyes
+          { echo "issue=$ISSUE"; echo "merged=$(get .merge_commit_sha)"; echo "base=$(get .base.sha)"; } >> "$GITHUB_OUTPUT"
+
+  test:
+    name: 테스트
+    needs: check
+    if: needs.check.outputs.issue != ''
+    permissions:
+      contents: read
+    uses: ./.github/workflows/implementation-test.yml
+    with:
+      issue_number: ${{ needs.check.outputs.issue }}
+      mode: after-fix
+      ref: ${{ needs.check.outputs.merged }}
+      base: ${{ needs.check.outputs.base }}
+      output: post-merge-result
+
+  report:
+    name: 결과 알림
+    needs: [check, test]
+    if: ${{ !cancelled() && needs.check.outputs.issue != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: .github
+      - uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          name: post-merge-result
+          path: ${{ runner.temp }}/result
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE: ${{ needs.check.outputs.issue }}
+        run: |
+          python3 .github/issue-resolution/write_pull_request_text.py merged "$RUNNER_TEMP/result/result.json" "$RUNNER_TEMP/comment.md"
+          printf '\nPR #%s · [실행 기록](%s/%s/actions/runs/%s)\n' "${{ github.event.issue.number }}" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >> "$RUNNER_TEMP/comment.md"
+          gh issue comment "$ISSUE" --body-file "$RUNNER_TEMP/comment.md"
