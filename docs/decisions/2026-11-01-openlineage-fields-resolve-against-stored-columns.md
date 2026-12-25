@@ -1,7 +1,7 @@
 # An OpenLineage field resolves through the stored columns, and a column it creates takes the connector's reserved-keyword name
 
 - **Status:** Accepted
-- **Revisions:** v1 2026-11-01 (initial) · v2 2026-12-11 (every control character gets a keyword)
+- **Revisions:** v1 2026-11-01 (initial) · v2 2026-12-11 (every control character gets a keyword) · v3 2026-12-25 (the server falls back to a case-insensitive match)
 - **Deciders:** ccurve1870
 - **Guard:** `OpenLineageMapperTest`, `OpenLineageColumnMapperTest`, `test_custom_basemodel_validation.py::test_every_control_character_is_stored_in_a_name_the_server_accepts`, `test_openlineage.py::test_get_column_lineage_uses_stored_fqn_of_special_column_names`, `OpenLineageLineageResolutionIT#columnLineage_reachesStoredColumnsOfSpecialFieldNames`
 - **Related:** #36788, #35969, #30211
@@ -19,9 +19,11 @@ not quoted.
 - A column FQN in OpenLineage lineage comes from the stored column, never from the field name
   alone.
 - On the server (`OpenLineageMapper`), a field resolves against a table's stored columns by the
-  dotted path of their names: first as sent, then with reserved keywords, and only then as
-  `<datasetFqn>.<field>`. Trying it as sent first keeps a column stored with a raw `>` matching.
-  Datasets that are not tables always use `<datasetFqn>.<field>`.
+  dotted path of their names: first exactly as sent, then exactly with reserved keywords, then
+  ignoring case as sent, and, if that finds nothing, ignoring case with reserved keywords. A
+  case-insensitive step counts only when it finds exactly one column. Otherwise the field is
+  written as `<datasetFqn>.<field>`. Trying it as sent first keeps a column stored with a raw `>`
+  matching. Datasets that are not tables always use `<datasetFqn>.<field>`.
 - In the connector (`OpenlineageSource._match_column_fqn`), a field matches a fetched column by
   case-insensitive name and takes that column's `fullyQualifiedName`. A fetched name has its
   reserved characters decoded, so it cannot be used to rebuild the FQN.
@@ -50,3 +52,9 @@ decoded back on fetch. Newline, carriage return and tab keep their named keyword
 before this still match. `OpenLineageColumnMapper.toStoredName` writes the same hex form, so an
 OpenLineage field holding one of these characters reaches its stored column, and a column created
 from an event takes the name a later metadata ingestion stores.
+
+v3 (2026-12-25): the server matched case-sensitively, so a field such as `UserUUID` missed a column
+stored as `useruuid`, and its column lineage was dropped without a report. The server now ignores
+case when no column is spelled exactly like the field. When several columns differ from the field
+only in case, it picks none of them, because choosing one could link the wrong column. The connector
+is unchanged: it still takes the first case-insensitive match.
