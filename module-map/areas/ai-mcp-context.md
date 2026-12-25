@@ -141,7 +141,6 @@ JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Tabl
 ## service:llm
 Anthropic, OpenAI, Bedrock, Google Gemini 에 대한 LLM 채팅 완성 클라이언트. LLMCompletionClient 의 동시 호출 제한과 LLMClientHolder 의 공유 인스턴스, 설정별 LLMCompletionClientFactory 를 포함한다.
 - 파일 11개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 5개 바뀜(AnthropicCompletionClient.java, BedrockCompletionClient.java, LLMClientHolder.java, LLMCompletionClient.java, OpenAICompletionClient.java); 새 이름: extractText, inferenceConfig, buildClient, getUnavailableReason, isMemoryExtractionEnabled, isMemoryExtractionSwitchedOn, supportsTemperature, usesMaxCompletionTokens, matchesModelPattern
 - 이어진 모듈: service:context/center, schema:configuration, service:jdbi3, service:ontology
 
 ## service:resources/ai

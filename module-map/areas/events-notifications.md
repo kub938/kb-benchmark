@@ -155,7 +155,6 @@ Handlebars 헬퍼의 공통 인터페이스 HandlebarsHelper. 알림 템플릿 �
 ## service:events/lifecycle/handlers
 엔티티 생명주기 핸들러. SearchIndexHandler 가 검색 문서를 갱신하고 DomainSyncHandler 가 도메인을 동기화하며 IncidentTcrsSyncHandler 가 인시던트 상태를 옮긴다.
 - 파일 3개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(DomainSyncHandler.java, IncidentTcrsSyncHandler.java, SearchIndexHandler.java); 새 이름: syncConversationDomains, hasDomainsChange, containsDomainsChange, firstAssignee; 없어진 이름: findDomainsChange, findDomainsInChanges, hasDomainsRemoved
 - 이어진 모듈: schema:type, service:jdbi3, service:, service:events/lifecycle
 
 ## service:jdbi3

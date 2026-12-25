@@ -74,7 +74,6 @@ Fernet 키 교체 도구. FernetKeyRotation 이 SQL 테이블과 Redis 의 저�
 ## service:secrets/converter
 서비스 연결 설정의 비밀 값 처리용 변환기. ClassConverterFactory 가 서비스 종류별 ConnectionClassConverter(Mysql, BigQuery, Databricks 등)를 골라 구체 클래스로 바꾼다.
 - 파일 61개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ClassConverterFactory.java); 이름은 그대로
 - 이어진 모듈: schema:entity/services/connections/database, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, schema:security/credentials, schema:entity/services/connections/database/common
 
 ## service:secrets/masker

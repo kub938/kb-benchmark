@@ -69,7 +69,6 @@ LimitsResource 가 기능별 사용 제한을 조회하는 API(getLimitsForaFeat
 ## service:resources/system
 시스템 설정과 설정 화면에 쓰는 REST API. SystemResource 가 검색 설정과 용어 관계 유형을 다루고 ConfigResource 가 인증·로그인 설정을 주며 IndexResource 가 index.html 을 서빙한다.
 - 파일 5개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 5개 바뀜(ConfigResource.java, DiagnosticsResource.java, IndexResource.java, SearchSettingsHandler.java, SystemResource.java); 새 이름: normalizeHtmlBasePath, getSilentCallbackFile, getSilentCallbackEtag, annotateHighlightableFields, listConfiguredSearchFieldsAsAllowed, allowedFieldsFor, validateHighlightFields, storedHighlightFields, unsupportedHighlightMessage, initialAssetProfile, registrySearchOverrides, preserveEffectiveScoring 외 33개
 - 이어진 모듈: schema:configuration, schema:system, ui:rest, service:
 
 ## service:resources/version
