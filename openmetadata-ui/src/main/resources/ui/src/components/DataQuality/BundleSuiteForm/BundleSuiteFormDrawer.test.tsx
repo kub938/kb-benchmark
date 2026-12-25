@@ -372,6 +372,52 @@ describe('BundleSuiteFormDrawer', () => {
     });
   });
 
+  describe('when the pipeline service client is disabled', () => {
+    const { useAirflowStatus } = jest.requireMock(
+      '../../../context/AirflowStatusProvider/AirflowStatusProvider'
+    );
+
+    beforeEach(() => {
+      (useAirflowStatus as jest.Mock).mockReturnValue({
+        isAirflowAvailable: true,
+        platform: 'disabled',
+      });
+    });
+
+    afterEach(() => {
+      (useAirflowStatus as jest.Mock).mockReturnValue({
+        isAirflowAvailable: true,
+      });
+    });
+
+    it('saves the bundle suite pipeline without deploying it', async () => {
+      const onSuccess = jest.fn();
+      await act(async () => {
+        renderDrawer({ onSuccess });
+      });
+
+      await act(async () => {
+        await capturedOnSubmit?.({
+          name: 'my-suite',
+          testCaseSelection: {
+            selectAll: true,
+            includeIds: [],
+            excludeIds: [],
+          },
+          enableScheduler: true,
+          cron: '0 0 * * *',
+        });
+      });
+
+      await waitFor(() => {
+        expect(onSuccess).toHaveBeenCalledWith(mockTestSuite);
+      });
+
+      expect(mockAddIngestionPipeline).toHaveBeenCalledTimes(1);
+      expect(mockDeployPipeline).not.toHaveBeenCalled();
+    });
+  });
+
   it('does not call addIngestionPipeline when enableScheduler is false', async () => {
     await act(async () => {
       renderDrawer();

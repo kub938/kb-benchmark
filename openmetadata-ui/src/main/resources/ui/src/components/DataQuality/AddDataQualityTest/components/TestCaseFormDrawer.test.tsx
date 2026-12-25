@@ -534,6 +534,54 @@ describe('TestCaseFormDrawer', () => {
     expect(mockDeployIngestionPipelineById).not.toHaveBeenCalled();
   });
 
+  describe('when the pipeline service client is disabled', () => {
+    const { useAirflowStatus } = jest.requireMock(
+      '../../../../context/AirflowStatusProvider/AirflowStatusProvider'
+    );
+
+    beforeEach(() => {
+      (useAirflowStatus as jest.Mock).mockReturnValue({
+        isAirflowAvailable: true,
+        platform: 'disabled',
+      });
+    });
+
+    afterEach(() => {
+      (useAirflowStatus as jest.Mock).mockReturnValue({
+        isAirflowAvailable: true,
+      });
+    });
+
+    it('saves the test case pipeline without deploying it', async () => {
+      mockCreateTestCase.mockResolvedValue({
+        name: 'transformed-test-case',
+        id: 'created-id',
+        testSuite: { id: 'suite-id', name: 'test-suite' },
+      });
+      const onClose = jest.fn();
+      renderDrawer({ onClose });
+
+      await screen.findByTestId('test-case-form-body');
+
+      await act(async () => {
+        emitContextFn?.(mockContextWithPipeline);
+      });
+
+      await act(async () => {
+        fireEvent.click(screen.getByTestId('create-btn'));
+      });
+
+      await waitFor(() => {
+        expect(onClose).toHaveBeenCalled();
+      });
+
+      expect(mockAddIngestionPipeline).toHaveBeenCalledWith({
+        name: 'pipeline-payload',
+      });
+      expect(mockDeployIngestionPipelineById).not.toHaveBeenCalled();
+    });
+  });
+
   it('should create the pipeline against the selected table FQN when the table entity has not resolved', async () => {
     (buildTestSuitePipelinePayload as jest.Mock).mockImplementationOnce(
       actualBuildTestSuitePipelinePayload

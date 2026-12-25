@@ -16,6 +16,7 @@ import { isEmpty } from 'lodash';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
+import { DISABLED } from '../../../../constants/constants';
 import { DEFAULT_SCHEDULE_CRON_DAILY } from '../../../../constants/Schedular.constants';
 import { TEST_SUITE_PIPELINE_FORM } from '../../../../constants/service-guide.constant';
 import { useAirflowStatus } from '../../../../context/AirflowStatusProvider/AirflowStatusProvider';
@@ -75,7 +76,8 @@ const TestSuitePipelineFormDrawer = ({
     testSuite,
     ingestionPipeline,
   });
-  const { isAirflowAvailable } = useAirflowStatus();
+  const { isAirflowAvailable, platform } = useAirflowStatus();
+  const canDeployPipeline = isAirflowAvailable && platform !== DISABLED;
   const { config } = useLimitStore();
   const [isSchedulerValid, setIsSchedulerValid] = useState(true);
   const fieldDocs = useFormFieldDocs(TEST_SUITE_PIPELINE_FORM);
@@ -156,7 +158,7 @@ const TestSuitePipelineFormDrawer = ({
 
       // The pipeline is saved even if deploy fails; it can be redeployed from
       // the list, so a deploy error must not keep the drawer open.
-      if (isAirflowAvailable && ingestionId) {
+      if (canDeployPipeline && ingestionId) {
         try {
           await deployIngestionPipelineById(ingestionId);
         } catch (error) {
@@ -182,7 +184,7 @@ const TestSuitePipelineFormDrawer = ({
     [
       isSchedulerValid,
       savePipeline,
-      isAirflowAvailable,
+      canDeployPipeline,
       isEditMode,
       onSuccess,
       t,
