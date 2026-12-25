@@ -1,0 +1,13 @@
+{
+  "title": "공유 설정 없는 PUT 이 Context 파일의 비공개·일부 공유 설정을 지우지 않게 수정",
+  "summary": "PUT 본문(`CreateContextFile`)에는 `shareConfig` 가 없어, 파일을 수정하면 저장된 공유 설정이 지워지고 조직 전체에 공개됐습니다. 이제 PUT 에 공유 설정이 없으면 `ContextFileUpdater` 가 저장된 값을 유지하므로 변경 기록과 메모리 후속 처리도 보존된 값을 따릅니다. PATCH 로 공유 설정을 바꾸거나 지우는 동작은 그대로이며, 이미 공유 설정이 지워진 파일은 복구되지 않습니다.",
+  "changes": [
+    {
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ContextFileRepository.java",
+      "change": "`ContextFileUpdater` 생성자에서 작업이 PUT 이고 새 값의 `shareConfig` 가 `null` 이면 저장된 `shareConfig` 를 유지합니다."
+    }
+  ],
+  "plan_differences": [
+    "계획의 단위 테스트 추가 단계는 승인된 테스트가 `ContextFileRepositoryTest` 에 이미 있어 따로 작성하지 않았습니다."
+  ]
+}
