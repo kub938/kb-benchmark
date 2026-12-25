@@ -1,0 +1,46 @@
+{
+  "verdict": "merge",
+  "summary": "머지해도 됩니다. 두 재계산 API 모두 저장 예외를 더 이상 삼키지 않아, 이슈의 재현 상황(읽기 성공, 쓰기 실패)에서 일반 실패는 500, 점검·디스크 부족은 503 과 Retry-After 로 응답합니다. 다만 회로 차단기가 이미 열려 있으면 그래프 읽기 단계에서 예외를 삼켜 여전히 200 과 0 건을 돌려주므로, 후속 처리가 필요합니다.",
+  "criteria": [
+    {
+      "id": "AC-1",
+      "met": true,
+      "reason": "`CentralityComputation.persistScores` 가 try/catch 없이 `repository.executeSparqlUpdate` 를 호출하고, `computeAndPersist` 와 `RdfInsightsService.recomputeCentrality`, `RdfResource.recomputeCentrality` 에도 예외를 잡는 곳이 없습니다. `JenaFusekiStorage.executeSparqlUpdate` 가 던지는 `RuntimeException` 은 `CatalogGenericExceptionMapper` 에서 500 이 됩니다."
+    },
+    {
+      "id": "AC-2",
+      "met": true,
+      "reason": "`CommunityComputation.persistCommunities` 도 같은 방식으로 바뀌었고, `lineage` 와 `tagCoOccurrence` 가 이 메서드를 함께 쓰므로 두 경우 모두 예외가 전달됩니다."
+    },
+    {
+      "id": "AC-3",
+      "met": true,
+      "reason": "`JenaFusekiStorage.executeSparqlUpdate` 의 `rethrowIfHeldBack` 과 `RdfLiveWritePause.isWritable` 이 `RdfStorageMaintenanceException` 을 원래 타입으로 던지고, 중간 저장소 래퍼와 `RdfDatasetManager.writeActive` 에는 이를 감싸는 코드가 없습니다. `RdfStorageMaintenanceExceptionMapper` 는 `OpenMetadataApplication` 에 등록되어 있으며 503 과 `Retry-After` 를 만듭니다. 하위 타입인 `RdfStorageLowDiskException` 도 같은 매퍼가 처리합니다."
+    },
+    {
+      "id": "AC-4",
+      "met": true,
+      "reason": "쓰기가 예외 없이 끝나면 두 `computeAndPersist` 는 이전과 같은 `Result` 를 만들어 반환합니다. 계산과 SPARQL 생성 코드는 바뀌지 않았습니다."
+    },
+    {
+      "id": "AC-5",
+      "met": true,
+      "reason": "`graph.isEmpty()` 일 때 저장 전에 0 건 `Result` 를 반환하는 분기가 두 클래스에 그대로 있습니다."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "medium",
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/rdf/insights/CentralityComputation.java",
+      "line": 94,
+      "problem": "회로 차단기가 열려 있으면 결과를 저장하지 못했는데도 여전히 200 을 돌려줍니다. `extractGraph` 의 `catch (Exception e)` 가 읽기 예외를 빈 그래프로 바꾸기 때문이며, `CommunityComputation.extractGraph`(104행)도 같습니다. 이번 변경으로 생긴 문제는 아니고 계획도 읽기 실패를 범위에서 제외했지만, 계획은 회로 차단 시 500 이 될 것으로 보았으므로 실제 동작과 다릅니다.",
+      "scenario": "다른 RDF 쓰기를 포함해 시간 초과나 502/503/504 가 5번 연속되면 `JenaFusekiStorage` 의 회로 차단기가 30초 동안 열립니다. 이 차단기는 읽기에도 적용되어 `executeSparqlQuery` 가 `RdfStorageCircuitOpenException` 을 던집니다. 이때 재계산 API 를 호출하면 예외가 빈 그래프로 바뀌어 쓰기를 시도하지 않고 200 과 0 건을 응답하며, 저장소에는 이전 값이 남습니다. 호출한 쪽은 대상이 없는 것과 장애를 구분할 수 없습니다.",
+      "suggestion": "두 `extractGraph` 에서도 조회 예외를 잡지 않고 전파합니다. 실제로 조회 결과가 비어 있을 때만 0 건을 반환하면 AC-5 도 유지됩니다. 계획의 정책 질문에 해당하므로 후속 이슈로 처리해도 됩니다."
+    }
+  ],
+  "manual_checks": [
+    "실제 서버에서 Fuseki 의 쓰기만 거절되게 한 뒤 두 API 를 호출해 500 응답을 확인합니다. 테스트는 `RdfRepository` 를 mock 으로 바꾸고 계산 클래스만 호출하므로 HTTP 응답까지는 확인하지 않습니다.",
+    "저장소 점검(compaction)으로 쓰기가 멈춘 동안 두 API 를 호출해 503 과 `Retry-After` 헤더가 오는지 확인합니다. 요청은 대기 시간이 지난 뒤에 거절될 수 있습니다.",
+    "두 API 를 주기적으로 호출하는 외부 스크립트가 있다면 500 과 503 을 처리하는지 확인합니다."
+  ]
+}
