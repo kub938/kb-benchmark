@@ -1,0 +1,94 @@
+name: Solution Prepare
+
+# 끝난 이슈 분석으로 해결 방안과 통과 기준(solution-plan.json)을 만든다. issue-opened.yml 과 user-review.yml 이 부른다.
+# 분석할 때와 같은 커밋의 코드를 읽는다. 코드는 고치지 않는다.
+
+on:
+  workflow_call:
+    inputs:
+      issue_number:
+        type: string
+        required: true
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      ISSUE_NUMBER: ${{ inputs.issue_number }}
+      TOOL: ${{ github.workspace }}/../issue-tool
+    steps:
+      - name: 스크립트 받기
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: .github
+
+      - name: 분석한 코드 확인
+        id: state
+        run: |
+          bash .github/issue-resolution/issue_state.sh load "$ISSUE_NUMBER" "$RUNNER_TEMP/state"
+          jq -r '"repo=\(.code_repo)\nsha=\(.code_sha)"' "$RUNNER_TEMP/state/state.json" >> "$GITHUB_OUTPUT"
+
+      - name: 분석한 코드 받기
+        uses: actions/checkout@v6
+        with:
+          repository: ${{ steps.state.outputs.repo }}
+          ref: ${{ steps.state.outputs.sha }}
+          persist-credentials: false
+
+      - name: 스킬 받기
+        uses: actions/checkout@v6
+        with:
+          path: .tool
+          persist-credentials: false
+          sparse-checkout: |
+            .claude/skills
+            .github
+
+      - name: 작업 준비
+        run: |
+          bash .tool/.github/issue-resolution/prepare_claude_workspace.sh "$ISSUE_NUMBER" issue-solution-planner
+          rm -f .issue/solution-plan.json
+
+      - name: Claude 해결 방안 작성
+        id: claude
+        uses: anthropics/claude-code-action@d5bb3f4e60fb9de377ffdd760488cd5aaa44232a
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: |
+            .claude/skills/issue-solution-planner/SKILL.md 를 읽고 그대로 따라 이슈 #${{ env.ISSUE_NUMBER }} 의 해결 방안을 쓰세요.
+          claude_args: |
+            --model claude-sonnet-5-6
+            --permission-mode default
+            --allowedTools "Read,Write,Edit,Glob,Grep"
+            --disallowedTools "WebFetch,WebSearch,Bash,Monitor"
+
+      - name: 형식 검사하고 저장
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 "$TOOL/issue-resolution/validate_solution_plan.py" . .issue/solution-plan.json
+          mkdir -p "$RUNNER_TEMP/new"
+          cp .issue/solution-plan.json "$RUNNER_TEMP/new/"
+          bash "$TOOL/issue-resolution/issue_state.sh" save "$ISSUE_NUMBER" "$RUNNER_TEMP/new" "state: 이슈 #${ISSUE_NUMBER} 해결 방안"
+
+      - name: 실행 기록 모으기
+        if: ${{ !cancelled() && steps.claude.outputs.execution_file != '' }}
+        env:
+          TRANSCRIPT: ${{ steps.claude.outputs.execution_file }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/record"
+          cp "$TRANSCRIPT" "$RUNNER_TEMP/record/transcript.json"
+          cp .issue/solution-plan.json "$RUNNER_TEMP/record/" || true
+
+      - name: 실행 기록 올리기
+        if: ${{ !cancelled() && steps.claude.outputs.execution_file != '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: solution-${{ inputs.issue_number }}
+          path: ${{ runner.temp }}/record
+          overwrite: true
