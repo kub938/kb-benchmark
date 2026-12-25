@@ -1,0 +1,15 @@
+{
+  "title": "Most Viewed Data Assets 차트의 팀 필터를 소유자 이름에 적용",
+  "summary": "조회 리포트 문서에는 `data.team` 이 없어 팀을 고르면 \"Most Viewed Data Assets\" 차트가 항상 비어 있었습니다. 이제 `USES_OWNER_FIELD_FOR_TEAM_FILTER` 에 있는 차트는 `data.owner` 로, 나머지 차트는 지금처럼 `data.team` 으로 거릅니다. Elasticsearch 와 OpenSearch 에 같은 분기를 넣었고 스키마, 인덱스 매핑, 화면은 바꾸지 않았습니다.",
+  "changes": [
+    {
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchDataInsightAggregatorManager.java",
+      "change": "팀 필터의 대상 필드를 차트에 따라 `data.owner` 또는 `data.team` 으로 고릅니다."
+    },
+    {
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchDataInsightAggregatorManager.java",
+      "change": "Elasticsearch 쪽과 같은 필드 선택 분기를 넣었습니다."
+    }
+  ],
+  "plan_differences": []
+}
