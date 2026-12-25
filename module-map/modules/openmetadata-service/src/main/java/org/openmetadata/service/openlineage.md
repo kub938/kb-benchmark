@@ -1,8 +1,9 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/openlineage
 
-OpenLineage 이벤트 수집. OpenLineageMapper 가 이벤트를 계보 간선으로 바꾸고 OpenLineageEntityResolver 가 데이터셋을 테이블·토픽에 연결하며 EntityCreator 가 없는 테이블을 만든다.
+OpenLineage 이벤트 수집. OpenLineageMapper 가 이벤트를 계보 간선으로 바꾸고, OpenLineageColumnMapper 가 컬럼 lineage 를 저장된 컬럼 이름에 연결하며, OpenLineageEntityResolver 가 데이터셋을 테이블·토픽에 연결하고 EntityCreator 가 없는 테이블을 만든다.
 
 ## OpenLineageColumnMapper.java
+- 설명: 스키마 facet 필드를 Column 으로 바꾸는 정적 유틸(toColumns, toColumn, 데이터 타입 별칭 매핑)이다. toStoredName 은 ::, >, 따옴표, 제어문자를 예약어로 바꾸고 대소문자는 건드리지 않는다. fqnsByFieldPath 는 저장 컬럼 이름의 점 경로를 키로 FQN 맵을 만들어 OpenLineageMapper 가 쓴다. OpenLineageEntityCreator 가 새 테이블 컬럼을 만들 때 toColumns 를 부른다.
 - 이 파일을 씀 (2): service:openlineage/ OpenLineageEntityCreator.java, OpenLineageMapper.java
 - 이 파일이 씀 (1): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java
 - 쓰는 스키마 (2): schema:api/lineage/openlineage/ openLineageFacets.json; schema:entity/data/ table.json
@@ -27,6 +28,7 @@ OpenLineage 이벤트 수집. OpenLineageMapper 가 이벤트를 계보 간선�
 - 쓰는 스키마 (2): schema:api/lineage/ addLineage.json; schema:api/lineage/openlineage/ openLineageResponse.json
 
 ## OpenLineageMapper.java
+- 설명: OpenLineage 실행 이벤트를 AddLineage edge 목록으로 바꾼다. extractColumnLineage 가 columnLineage facet 의 필드를 DatasetColumns.columnFqn 으로 저장 컬럼 FQN 에 연결하는데, 대소문자 구분 조회라 못 찾으면 datasetFqn.field 로 대체한다. OpenLineageEntityResolver.storedColumns 와 OpenLineageColumnMapper 를 쓰고, 결과의 columnsLineage 는 LineageRepository.validateLineageDetails 가 걸러낸다.
 - 이 파일을 씀 (1): service:resources/lineage/ OpenLineageResource.java
 - 이 파일이 씀 (5): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:openlineage/ OpenLineageColumnMapper.java, OpenLineageEntityResolver.java, OpenLineageEventPlan.java, OpenLineageResolution.java
 - 쓰는 스키마 (8): schema:api/lineage/ addLineage.json; schema:api/lineage/openlineage/ openLineageDataset.json, openLineageFacets.json, openLineageResponse.json, openLineageRunEvent.json; schema:configuration/ openLineageSettings.json; schema:type/ entityLineage.json, entityReference.json
