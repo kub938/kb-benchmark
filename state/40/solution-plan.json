@@ -1,0 +1,104 @@
+{
+  "cause": "NoopClient 의 getServiceStatusInternal, runAutomationsWorkflow, runApplicationFlow, validateAppRegistration 이 null 을 반환한다(openmetadata-service/src/main/java/org/openmetadata/service/clients/pipeline/noop/NoopClient.java:37-55). MeteredPipelineServiceClient.respondWithMetering 은 그 결과에 바로 result.getCode() 를 호출한다(MeteredPipelineServiceClient.java:75). 다만 현재 main 의 상태 조회 경로는 PipelineServiceClient.getServiceStatus 가 null 을 code 500 \"Pipeline service returned no response\" 응답으로 바꾸므로(openmetadata-spec/src/main/java/org/openmetadata/service/clients/pipeline/PipelineServiceClient.java:244-248) 이슈에 적힌 스택의 NPE 는 코드상 나지 않는다(실행해 확인하지는 않았다). 남은 문제는 상태 조회가 실패 상태(500)로 보고되는 것과, 나머지 세 메서드를 호출하면 같은 NPE 가 나는 것이다.",
+  "solution": "NoopClient 가 null 을 반환하지 않게 한다. 상태 조회는 서버가 '클라이언트 없음'에 이미 쓰는 계약대로 code 200, platform \"disabled\" 를 반환하고, 워크플로 실행·앱 실행·앱 등록 검증은 deploy/run 처럼 '구현하지 않음'을 알리는 PipelineServiceClientException 을 던진다. 상태가 200 이 되면서 새로 열리는 시스템 검증 통과와 화면의 배포·연결 테스트 시도는 platform 이 disabled 인지 확인해 막는다.",
+  "steps": [
+    "NoopClient.getServiceStatusInternal 이 code 200, platform PipelineServiceClientPlatform.DISABLED.value(), reason \"Pipeline Client Disabled\" 인 응답을 반환하게 한다.",
+    "NoopClient 의 runAutomationsWorkflow, runApplicationFlow, validateAppRegistration 이 기존 EXCEPTION_MSG 형식의 PipelineServiceClientException 을 던지게 한다.",
+    "SystemRepository.getPipelineServiceClientValidation 에서 응답 platform 이 disabled 이면 code 가 200 이어도 통과하지 않은 것으로 하고 \"Pipeline client disabled, please check configuration\" 메시지를 돌려준다.",
+    "TestCaseFormDrawer, TestSuitePipelineFormDrawer, BundleSuiteFormDrawer 에서 platform 이 DISABLED 이면 파이프라인을 저장만 하고 배포를 호출하지 않게 한다.",
+    "TestConnection 에서 platform 이 DISABLED 이면 연결 테스트를 사용할 수 없는 상태로 표시하고 버튼을 비활성화한다."
+  ],
+  "files": [
+    {
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/clients/pipeline/noop/NoopClient.java",
+      "change": "상태 조회는 200/disabled 응답을 반환하고, 나머지 세 메서드는 PipelineServiceClientException 을 던진다.",
+      "reason": "NPE 의 출발점인 null 반환을 없앤다.",
+      "new": false
+    },
+    {
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/SystemRepository.java",
+      "change": "platform 이 disabled 인 상태 응답은 검증 실패로 처리한다.",
+      "reason": "code 200 만 보고 통과시키면 실행기가 없는데도 \"null is available at …\" 로 표시된다.",
+      "new": false
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddDataQualityTest/components/TestCaseFormDrawer.tsx",
+      "change": "platform 이 DISABLED 이면 배포를 건너뛴다.",
+      "reason": "지금은 isAirflowAvailable 만 본다. 상태가 200 이 되면 NoopClient 의 deploy 예외가 테스트 케이스 생성 뒤에 오류로 나타난다.",
+      "new": false
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddDataQualityTest/components/TestSuitePipelineFormDrawer.tsx",
+      "change": "platform 이 DISABLED 이면 배포를 건너뛴다.",
+      "reason": "저장할 때마다 배포 실패 알림이 새로 뜨게 된다.",
+      "new": false
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/DataQuality/BundleSuiteForm/BundleSuiteFormDrawer.tsx",
+      "change": "platform 이 DISABLED 이면 배포를 건너뛴다.",
+      "reason": "배포 예외가 '파이프라인 생성 실패' 알림으로 나타나게 된다.",
+      "new": false
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/common/TestConnection/TestConnection.tsx",
+      "change": "useAirflowStatus 의 platform 도 읽어 DISABLED 이면 사용 불가로 취급한다(버튼, 툴팁, 카드 문구).",
+      "reason": "버튼이 활성화되면 워크플로 실행이 '구현하지 않음' 오류로 끝난다.",
+      "new": false
+    }
+  ],
+  "impact": [
+    "GET /services/ingestionPipelines/status: NoopClient 에서 code 500 대신 code 200, platform disabled 가 된다. 비관리자에게도 reason 이 가려지지 않는다.",
+    "화면: AirflowMessageBanner 는 '연결 불가' 대신 '비활성' 안내를 보인다. IngestionPipelineList, IngestionListTable 등 이미 DISABLED 를 확인하는 곳은 그 처리를 따른다.",
+    "SuccessScreen 의 '수집 추가'·'배포' 버튼은 isAirflowAvailable 만 보므로 NoopClient 에서 활성화된다. AddIngestionPage·EditIngestionPage 의 자동 배포는 지금처럼 '구현하지 않음' 오류를 낸다. 이번 범위에서는 바꾸지 않는다.",
+    "PIPELINE_SERVICE_CLIENT_ENABLED=false 환경도 화면의 platform disabled 처리를 함께 타므로, 데이터 품질 배포를 건너뛰고 연결 테스트가 비활성화된다.",
+    "WorkflowResource 의 워크플로 실행과 AppMarketPlaceMapper 의 외부 앱 등록은 NPE(500) 대신 400 과 원인 메시지를 돌려준다.",
+    "ENABLE_APP_HelloPipelines=true 처럼 외부 앱 시드를 켠 NoopClient 환경은 등록이 지금처럼 실패하며, 예외 종류와 메시지만 달라진다(HelloPipelines 는 기본 비활성).",
+    "PipelineServiceClient.getServiceStatusBackoff 는 NoopClient 에서 healthy 를 반환하게 된다. 서비스 코드에서 래퍼 밖의 호출부는 검색되지 않았다.",
+    "IngestionPipelineRepository.hasRunner 는 클라이언트 타입으로 판단하므로 일시정지 관련 동작은 바뀌지 않는다."
+  ],
+  "criteria": [
+    {
+      "id": "AC-1",
+      "text": "NoopClient 를 MeteredPipelineServiceClient 로 감싸 활성화한 상태에서 서비스 상태를 조회하면, 예외 없이 code 200, platform \"disabled\" 인 응답이 반환되어야 한다."
+    },
+    {
+      "id": "AC-2",
+      "text": "같은 구성에서 자동화 워크플로 실행, 앱 실행, 앱 등록 검증을 호출하면, NullPointerException 이 아니라 NoopClient 가 해당 기능을 구현하지 않는다는 메시지의 PipelineServiceClientException(HTTP 400)이 나야 한다."
+    },
+    {
+      "id": "AC-3",
+      "text": "상태 응답이 code 200, platform \"disabled\" 인 클라이언트로 시스템 검증을 하면, 파이프라인 서비스 클라이언트 항목은 통과하지 않고 비활성이라는 메시지를 보여야 한다. code 200 이고 disabled 가 아닌 클라이언트는 지금처럼 통과해야 한다."
+    },
+    {
+      "id": "AC-4",
+      "text": "화면의 상태가 사용 가능이고 platform 이 \"disabled\" 일 때 데이터 품질 테스트 케이스, 테스트 스위트 파이프라인, 번들 스위트를 저장하면, 파이프라인은 저장되고 배포 요청은 보내지 않아야 한다. disabled 가 아니면 지금처럼 배포해야 한다."
+    },
+    {
+      "id": "AC-5",
+      "text": "화면의 상태가 사용 가능이고 platform 이 \"disabled\" 일 때 연결 테스트 영역을 열면 테스트 버튼이 비활성화되어야 하고, disabled 가 아니면 지금처럼 누를 수 있어야 한다."
+    }
+  ],
+  "alternatives": [
+    {
+      "option": "MeteredPipelineServiceClient.respondWithMetering 에서 null 결과를 허용한다.",
+      "reason": "증상만 가린다. AppMarketPlaceMapper 의 response.getCode() 에서 다시 NPE 가 나고, 워크플로 실행은 빈 응답이 된다."
+    },
+    {
+      "option": "NoopClient 의 상태를 200 이 아닌 코드와 platform disabled, 분명한 reason 으로 반환한다.",
+      "reason": "화면과 SystemRepository 를 고치지 않아도 되어 범위가 훨씬 작다. 그러나 disabled 는 200 이라는 pipelineServiceClientPlatform 스키마의 설명과 어긋나고, 이슈가 기대한 '정상 응답'으로 보기 어렵다."
+    },
+    {
+      "option": "워크플로 실행·앱 실행·앱 등록 검증도 code 200 응답을 반환한다.",
+      "reason": "아무것도 실행하지 않고 성공으로 보고하게 된다."
+    },
+    {
+      "option": "AirflowStatusProvider 에서 disabled 를 '사용 불가'로 바꿔 한 곳에서 막는다.",
+      "reason": "disabled 를 '사용 가능'으로 두고 따로 처리하는 기존 화면들의 동작이 모두 달라진다."
+    }
+  ],
+  "policy_questions": [
+    "NoopClient 의 상태를 '정상(200)이지만 비활성'으로 볼지, '사용 불가'로 볼지 정해야 한다. 200/disabled 로 가정했다. '사용 불가'도 괜찮다면 NoopClient.java 만 고치는 작은 방법(대안 2)을 택할 수 있다.",
+    "NoopClient 환경에서 외부 앱 등록은 검증할 실행기가 없으므로 거부(400)한다고 가정했다. 검증 없이 등록을 허용해야 한다면 알려 달라.",
+    "SuccessScreen 버튼과 수집 추가·편집 화면의 자동 배포까지 disabled 에서 막을지는 이번 범위에서 제외했다. 함께 막아야 하는지 확인이 필요하다."
+  ]
+}
