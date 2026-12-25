@@ -1,0 +1,5 @@
+{ "files": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ContextFileRepository.java",
+  "openmetadata-service/src/test/java/org/openmetadata/service/resources/drive/ContextFileVisibilityTest.java",
+  "openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/ContextHistoryVisibilityIT.java"
+] }

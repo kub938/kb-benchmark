@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#49 Context Center 파일을 PUT으로 수정하면 비공개 설정이 풀림</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }
+  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; }
+  .ln { color: var(--muted); user-select: none; display: inline-block; width: 3ch; text-align: right; margin-right: 12px; }
+  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }
+  .diagram { overflow-x: auto; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .diagram svg text { fill: var(--text); font: 13px -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }
+  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .diagram svg text.edge-label { fill: var(--muted); font-size: 11px; }
+  .legend { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+  .legend .swatch { width: 14px; height: 14px; border-radius: 3px; background: var(--hot-soft); border: 1.5px solid var(--hot); }
+  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }
+  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  ol.flow li.hot { border-left-color: var(--hot); }
+  ol.flow li.hot::before { background: var(--hot); color: #fff; }
+  ul.files { padding-left: 18px; overflow-wrap: anywhere; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">
+    <span><a href="https://github.com/kub938/kb-benchmark/issues/49">이슈 #49</a></span>
+    <span>작성 기준 커밋 <code>4694e12c2</code></span>
+    <span>2026-12-25</span>
+  </div>
+  <h1>Context Center 파일을 PUT으로 수정하면 비공개 설정이 풀림</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card">
+    <dl>
+      <dt>문제</dt><dd>Context Center 파일(<code>ContextFile</code>)을 <code>PUT /api/v1/contextCenter/drive/files</code>로 수정해도 저장된 공유 설정(<code>shareConfig</code>, Private/Shared)은 남아야 하지만, 실제로는 지워져 파일이 조직 전체에 공개된다. 파일을 비공개로 바꾼 뒤 설명만 담아 PUT하면 재현되며, PUT 본문(<code>CreateContextFile</code>)에는 공유 설정 항목이 없어 요청자는 이 변경을 알 수 없다.</dd>
+      <dt>문제 원인</dt><dd>
+        <ol>
+          <li>PUT 본문을 변환한 엔티티의 <code>shareConfig</code>가 <code>null</code>이다. <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/resources/drive/ContextFileMapper.java#L14-L30">ContextFileMapper.java:14-30</a></li>
+          <li>PUT 병합이 원본 <code>shareConfig</code>를 보존하지 않아 <code>null</code>이 변경으로 기록·저장된다. <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ContextFileRepository.java#L887-L888">ContextFileRepository.java:887-888</a></li>
+          <li><code>null</code>은 "조직 전체 공개"로 해석되어 파일이 열리고 연결된 메모리도 따라 열린다. <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/resources/drive/ContextFileVisibility.java#L79-L84">ContextFileVisibility.java:79-84</a></li>
+        </ol>
+      </dd>
+      <dt>결과</dt><dd>비공개이거나 일부에게만 공유한 파일이 설명만 PUT해도 조직 전체에 공개되고, 그 파일에서 만들어진 메모리의 출처 공개 범위와 검색 문서도 함께 열린다. 변경 기록에는 <code>shareConfig</code> 삭제가 남으며, 소유자가 아닌 사용자가 PUT으로 소유자 전용 가드(<code>requireOwnerToRestrict</code>)를 우회해 공개 범위를 바꾸는 셈이 된다.</dd>
+    </dl>
+  </div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 860 350" role="img" aria-label="모듈 관계도">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+
+      <g class="node"><rect x="20" y="20" width="210" height="50" rx="8"/><text x="125" y="50" text-anchor="middle">ContextFileMapper</text></g>
+      <g class="node"><rect x="20" y="140" width="210" height="50" rx="8"/><text x="125" y="170" text-anchor="middle">ContextFileResource</text></g>
+      <g class="node"><rect x="330" y="140" width="190" height="50" rx="8"/><text x="425" y="162" text-anchor="middle">EntityResource /</text><text x="425" y="179" text-anchor="middle">EntityRepository</text></g>
+      <g class="node hot"><rect x="610" y="140" width="230" height="50" rx="8"/><text x="725" y="162" text-anchor="middle">ContextFileRepository</text><text x="725" y="179" text-anchor="middle">.ContextFileUpdater</text></g>
+      <g class="node"><rect x="610" y="20" width="230" height="50" rx="8"/><text x="725" y="50" text-anchor="middle">contextFile.json</text></g>
+      <g class="node"><rect x="20" y="280" width="210" height="50" rx="8"/><text x="125" y="310" text-anchor="middle">ContextMemoryVisibility</text></g>
+      <g class="node"><rect x="330" y="280" width="190" height="50" rx="8"/><text x="425" y="310" text-anchor="middle">ContextFileVisibility</text></g>
+      <g class="node"><rect x="610" y="280" width="230" height="50" rx="8"/><text x="725" y="310" text-anchor="middle">MemorySourceSharing</text></g>
+
+      <path class="edge" d="M125,140 L125,70" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="133" y="109">createToEntity</text>
+      <path class="edge" d="M230,165 L330,165" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="280" y="157" text-anchor="middle">createOrUpdate</text>
+      <path class="edge" d="M520,165 L610,165" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="565" y="157" text-anchor="middle">getUpdater</text>
+      <text class="edge-label" x="565" y="183" text-anchor="middle">(중간 추정)</text>
+      <path class="edge" d="M725,140 L725,70" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="733" y="109">shareConfig 정의</text>
+      <path class="edge" d="M725,190 L725,280" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="733" y="239">followSourceOpening</text>
+      <path class="edge" d="M650,190 L475,280" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="555" y="224" text-anchor="end">isOrgWide</text>
+      <path class="edge" d="M170,190 L370,280" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="282" y="230">PATCH 가드</text>
+      <path class="edge" d="M330,305 L230,305" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="280" y="297" text-anchor="middle">주체 매칭 공유</text>
+    </svg>
+    <div class="legend"><span class="swatch"></span>빨간색 칸 = 이슈 발생 지점</div>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <ol class="flow">
+      <li>소유자가 파일을 업로드하고 PATCH로 <code>/shareConfig</code>를 <code>visibility=PRIVATE</code>로 바꾼다. <code>isOrgWide(original)</code>은 <code>false</code>가 된다.</li>
+      <li>다른 일반 사용자는 <code>ContextFileVisibility.enforceVisibility</code> 때문에 파일을 볼 수 없다.</li>
+      <li>누군가 <code>PUT /api/v1/contextCenter/drive/files</code>로 같은 이름의 파일을 설명만 바꿔 보낸다.</li>
+      <li><code>ContextFileMapper.createToEntity</code>가 <code>ContextFile</code>을 만든다. <code>shareConfig</code>는 <code>null</code>이다.</li>
+      <li class="hot">이미 있는 파일이므로 <code>ContextFileUpdater(original, updated, PUT)</code>가 만들어진다. 생성자는 <code>assetId</code>, <code>headContentId</code>만 보존하고 <code>wasOrgWide = false</code>를 기록한다. <span class="badge hot">이슈 지점</span></li>
+      <li class="hot"><code>entitySpecificUpdate</code>가 <code>recordChange("shareConfig", PRIVATE설정, null, true)</code>로 변경을 기록한다. <span class="badge hot">증상 발생</span></li>
+      <li class="hot"><code>followSharing</code>이 <code>isOrgWide(requested)</code>를 <code>true</code>로 보고 <code>followSourceOpening</code>을 호출한다. 메모리가 파일을 다시 출처로 드러내고 검색 문서가 갱신된다. <span class="badge hot">증상 발생</span></li>
+      <li>갱신된 JSON에서 <code>shareConfig</code>가 사라진 채 저장된다.</li>
+      <li class="hot">다른 일반 사용자가 파일을 열면 <code>isOrgWide</code>가 <code>true</code>라서 파일과 메모리가 보인다. <span class="badge hot">증상 발생</span></li>
+    </ol>
+  </div>
+
+  <h2>모듈별 상세 동작</h2>
+
+  <div class="card hot">
+    <h3><code>ContextFileRepository.java</code> <span class="badge role">저장소 + ContextFileUpdater</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>ContextFile</code> 저장·조회, PUT/PATCH 갱신 시 변경 기록, 폴더·연결 자산 갱신, 공유 설정 변경에 따른 메모리 후속 처리를 한다.</dd>
+      <dt>입력</dt><dd><code>original</code>(저장된 파일), <code>updated</code>(PUT이면 매퍼가 만든 엔티티, PATCH이면 패치 적용 결과), <code>operation</code></dd>
+      <dt>동작</dt><dd>생성자에서 <code>keepStoredContent</code>로 <code>assetId</code>, <code>headContentId</code>를 보존하고 <code>requested = updated</code>, <code>wasOrgWide = isOrgWide(original)</code>을 잡는다. <code>entitySpecificUpdate</code>가 필드별 <code>recordChange</code>를 하고 <code>followSharing</code>, <code>updateFolder</code>, <code>updateRelatedEntities</code>를 부른다. 이 중 <code>updateRelatedEntities</code>는 PUT에서 값이 <code>null</code>이면 원본을 보존한다.</dd>
+      <dt>출력</dt><dd>저장된 파일, <code>ChangeDescription</code>, 메모리 후속 처리</dd>
+      <dt>이슈 관계</dt><dd>고칠 곳이다. PUT에서 <code>updated.getShareConfig() == null</code>이면 <code>original</code>의 값을 유지해야 한다. <code>followSharing</code>이 <code>requested</code>를 늦게 읽으므로, 보존은 <code>followSharing</code>과 <code>recordChange</code>보다 먼저(생성자의 <code>keepStoredContent</code> 근처나 <code>entitySpecificUpdate</code> 앞) 해야 한다. 895-896의 PUT 보존 패턴이 선례다. <code>moveContextFile</code>도 PUT으로 같은 updater를 쓰지만 <code>updated</code>가 <code>original</code>의 deepCopy라 <code>shareConfig</code>가 유지된다(<a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ContextFileRepository.java#L803-L824">803-824</a>). PATCH로 <code>shareConfig</code>를 지우는 동작은 영향받지 않아야 한다.</dd>
+    </dl>
+    <pre><code><span class="ln">867</span>private static void keepStoredContent(ContextFile original, ContextFile updated) {
+<span class="ln">868</span>  updated.setAssetId(original.getAssetId());
+<span class="ln">869</span>  updated.setHeadContentId(original.getHeadContentId());
+<span class="ln">870</span>}
+<span class="ln"></span>...
+<span class="hl"><span class="ln">887</span>  recordChange("shareConfig", original.getShareConfig(), updated.getShareConfig(), true);</span>
+<span class="hl"><span class="ln">888</span>  followSharing();</span>
+<span class="ln"></span>...
+<span class="ln">895</span>  if (operation == Operation.PUT &amp;&amp; updated.getRelatedEntities() == null) {
+<span class="ln">896</span>    updated.setRelatedEntities(original.getRelatedEntities());</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ContextFileRepository.java#L856-L923">openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ContextFileRepository.java:856-923</a>
+  </div>
+
+  <div class="card">
+    <h3><code>ContextFileMapper.java</code> <span class="badge role">매퍼</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>CreateContextFile</code>을 <code>ContextFile</code>로 바꾼다.</dd>
+      <dt>입력</dt><dd><code>CreateContextFile</code>, 사용자 이름</dd>
+      <dt>동작</dt><dd>태그, 파일 형식, 폴더, 처리 상태, 출처만 복사한다. <code>shareConfig</code>는 설정하지 않는다.</dd>
+      <dt>출력</dt><dd><code>ContextFile</code></dd>
+      <dt>이슈 관계</dt><dd><code>updated.shareConfig == null</code>의 출발점이다. 요청 스키마에 공유 설정이 없는 것은 의도이므로 매퍼가 아니라 updater에서 보존하는 편이 안전하다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/resources/drive/ContextFileMapper.java#L14-L30">openmetadata-service/src/main/java/org/openmetadata/service/resources/drive/ContextFileMapper.java:14-30</a>
+  </div>
+
+  <div class="card">
+    <h3><code>ContextFileResource.java</code> <span class="badge role">REST 리소스</span></h3>
+    <dl>
+      <dt>역할</dt><dd>파일 CRUD, 업로드, 이동 등을 제공한다.</dd>
+      <dt>입력</dt><dd>PUT 본문(<code>CreateContextFile</code>), PATCH 요청(JSON Patch)</dd>
+      <dt>동작</dt><dd><code>createOrUpdate</code>(PUT, 464-473)가 매퍼 결과를 <code>EntityResource.createOrUpdate</code>에 넘긴다. <code>patch</code>(475-492)는 보이는 파일인지 확인하고 <code>touchesSharing</code>이면 <code>requireOwnerToRestrict</code>를 실행한다.</dd>
+      <dt>출력</dt><dd>갱신 처리를 엔티티 계층에 위임한다.</dd>
+      <dt>이슈 관계</dt><dd>PUT에는 PATCH와 같은 공유 가드가 없다. 값이 보존되면 PUT은 공유 범위를 바꾸지 못하므로 가드가 필요 없다. PUT이 보이지 않는 파일을 갱신하는지는 확인하지 못했다(별도 가드는 없는 것으로 보인다). <span class="badge guess">추정</span></dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/resources/drive/ContextFileResource.java#L464-L492">openmetadata-service/src/main/java/org/openmetadata/service/resources/drive/ContextFileResource.java:464-492</a>
+  </div>
+
+  <div class="card">
+    <h3><code>ContextFileVisibility.java</code> <span class="badge role">가시성 규칙</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>shareConfig</code>로 파일을 볼 수 있는 사람을 정한다.</dd>
+      <dt>입력</dt><dd>파일의 <code>shareConfig</code>와 요청 사용자</dd>
+      <dt>동작</dt><dd><code>isOrgWide</code>는 <code>shareConfig</code>가 <code>null</code>이거나 visibility가 <code>null</code>/<code>ENTITY</code>면 <code>true</code>다. <code>visibleTo</code>는 관리자, 조직 공개, 소유자, 공유 대상이면 허용한다.</dd>
+      <dt>출력</dt><dd>조직 공개 여부, 열람 허용 여부</dd>
+      <dt>이슈 관계</dt><dd><code>null</code>을 "공개"로 보는 것이 설계이므로(44-47 주석) 값 자체를 지우지 않는 것이 해법이다. 메모리 쪽 가시성은 <code>ContextMemoryVisibility</code>와 규칙을 공유한다.</dd>
+    </dl>
+    <pre><code><span class="ln">79</span>public static boolean isOrgWide(ContextFile file) {
+<span class="ln">80</span>  MemoryShareConfig share = file.getShareConfig();
+<span class="hl"><span class="ln">81</span>  return share == null</span>
+<span class="ln">82</span>      || share.getVisibility() == null
+<span class="ln">83</span>      || share.getVisibility() == MemoryVisibility.ENTITY;
+<span class="ln">84</span>}</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/resources/drive/ContextFileVisibility.java#L79-L84">openmetadata-service/src/main/java/org/openmetadata/service/resources/drive/ContextFileVisibility.java:79-84</a>
+  </div>
+
+  <div class="card">
+    <h3><code>MemorySourceSharing.java</code> <span class="badge role">서비스</span></h3>
+    <dl>
+      <dt>역할</dt><dd>파일 공개 범위가 바뀔 때 파일에서 만들어진 메모리를 따라가게 한다.</dd>
+      <dt>입력</dt><dd>파일의 공유 범위 전환(제한 또는 공개)</dd>
+      <dt>동작</dt><dd><code>followSourceRestriction</code>(31)은 제한 쪽, <code>followSourceOpening</code>(46)은 공개 쪽을 처리한다.</dd>
+      <dt>출력</dt><dd>연결된 메모리의 검색 문서 갱신</dd>
+      <dt>이슈 관계</dt><dd>영향받는 곳이다. 공유 설정이 그대로면 호출되지 않아야 한다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/context/center/MemorySourceSharing.java#L46-L54">openmetadata-service/src/main/java/org/openmetadata/service/context/center/MemorySourceSharing.java:46-54</a>
+  </div>
+
+  <div class="card">
+    <h3><code>contextFile.json</code> <span class="badge role">스키마</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>shareConfig</code>를 <code>../context/contextMemory.json#/definitions/shareConfig</code>로 정의한다.</dd>
+      <dt>동작</dt><dd>요청 스키마 <code>CreateContextFile</code>에는 이 항목이 없다.</dd>
+      <dt>이슈 관계</dt><dd>API 계약이다. 요청 항목을 추가하지 않고 서버가 보존하는 쪽이 이슈의 기대 결과와 맞다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-spec/src/main/resources/json/schema/entity/data/contextFile.json#L184-L187">openmetadata-spec/src/main/resources/json/schema/entity/data/contextFile.json:184-187</a>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li><code>EntityRepository.createOrUpdate</code>에서 <code>getUpdater</code>까지의 중간 호출과, consolidation이 <code>original</code>/<code>updated</code>를 어떻게 다시 만드는지는 읽지 않았다. 보존 위치를 정할 때 <code>requested</code>/<code>original</code>이 교체되는지 확인해야 한다.</li>
+    <li>PUT이 새 파일을 만드는 경로(<code>original</code> 없음)는 영향이 없다고 본다. <span class="badge guess">추정</span></li>
+    <li>기존 테스트(<code>ContextFileVisibilityTest</code>, <code>ContextHistoryVisibilityIT</code>, <code>ContextMemoryIT</code>)가 PUT으로 <code>shareConfig</code>를 지우는 동작을 기대하는지는 확인하지 않았다.</li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul class="files">
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ContextFileRepository.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ContextFileRepository.java</code></a> — PUT/PATCH 갱신기 <code>ContextFileUpdater</code>, 공유 전환 후속 처리</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/resources/drive/ContextFileMapper.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/resources/drive/ContextFileMapper.java</code></a> — PUT 본문 → 엔티티 변환(<code>shareConfig</code> 없음)</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/resources/drive/ContextFileResource.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/resources/drive/ContextFileResource.java</code></a> — PUT/PATCH 엔드포인트와 PATCH 공유 가드</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/resources/drive/ContextFileVisibility.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/resources/drive/ContextFileVisibility.java</code></a> — <code>isOrgWide</code>와 가시성 규칙</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/context/center/MemorySourceSharing.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/context/center/MemorySourceSharing.java</code></a> — 공유 전환에 따른 메모리 처리</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-spec/src/main/resources/json/schema/entity/data/contextFile.json"><code>openmetadata-spec/src/main/resources/json/schema/entity/data/contextFile.json</code></a> — <code>shareConfig</code> 스키마</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/test/java/org/openmetadata/service/resources/drive/ContextFileVisibilityTest.java"><code>openmetadata-service/src/test/java/org/openmetadata/service/resources/drive/ContextFileVisibilityTest.java</code></a> — 가시성 단위 테스트(회귀 테스트 후보)</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/ContextHistoryVisibilityIT.java"><code>openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/ContextHistoryVisibilityIT.java</code></a> — 이력 가시성 통합 테스트(회귀 테스트 후보)</li>
+  </ul>
+
+  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+<!-- codebase-map:start -->
+<!-- codebase-map: 측정용 블록 (inject_snippet.py가 자동 삽입, 직접 수정하지 말 것) -->
+<!-- 1) manifest: HTML이 "고칠 곳"이라고 판단한 파일 목록 (관련도 높은 순, 저장소 루트 기준 상대 경로) -->
+<script type="application/json" id="codebase-map-manifest">{"issue": "KB-49", "generated_at": "2026-12-25T17:48:44+00:00", "files": ["openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ContextFileRepository.java", "openmetadata-service/src/test/java/org/openmetadata/service/resources/drive/ContextFileVisibilityTest.java", "openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/ContextHistoryVisibilityIT.java"]}</script>
+
+<!-- 2) 피드백 패널 -->
+<style>
+  #cbm-feedback { position: fixed; right: 16px; bottom: 16px; z-index: 2147483647;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #fff; color: #1f2328; border: 1px solid #d0d7de; border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12); padding: 12px 14px; width: 260px; }
+  #cbm-feedback p { margin: 0 0 8px; font-weight: 600; }
+  #cbm-feedback .cbm-row { display: flex; gap: 6px; }
+  #cbm-feedback button { flex: 1; padding: 6px 4px; border: 1px solid #d0d7de; border-radius: 6px;
+    background: #f6f8fa; color: inherit; font: inherit; cursor: pointer; }
+  #cbm-feedback button:hover:not(:disabled) { background: #eaeef2; }
+  #cbm-feedback button:disabled { cursor: default; opacity: .55; }
+  #cbm-feedback button.cbm-picked { border-color: #0969da; background: #ddf4ff; }
+  #cbm-feedback textarea { box-sizing: border-box; width: 100%; margin: 8px 0 6px; padding: 6px 8px;
+    border: 1px solid #d0d7de; border-radius: 6px; background: #fff; color: inherit; font: inherit; resize: vertical; }
+  #cbm-feedback .cbm-msg { margin-top: 8px; color: #59636e; min-height: 1em; }
+  #cbm-feedback .cbm-close { position: absolute; top: 4px; right: 8px; border: 0; background: none;
+    flex: none; padding: 2px; color: #59636e; }
+</style>
+<div id="cbm-feedback" role="region" aria-label="분석 피드백">
+  <button class="cbm-close" type="button" aria-label="닫기">×</button>
+  <p>이 분석이 이슈 파악에 도움이 됐나요?</p>
+  <div class="cbm-row">
+    <button type="button" data-vote="helpful">도움됨</button>
+    <button type="button" data-vote="not_helpful">도움 안 됨</button>
+    <button type="button" data-vote="wrong">분석 오류</button>
+  </div>
+  <textarea rows="3" maxlength="1000" aria-label="의견" placeholder="의견을 남겨 주세요 (선택)"></textarea>
+  <div class="cbm-row"><button type="button" class="cbm-save">저장</button></div>
+  <div class="cbm-msg" aria-live="polite"></div>
+</div>
+
+<!-- 3) 열람 기록 + 투표 전송 -->
+<script>
+(function () {
+  var SINK_URL = "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec";
+  var VIEWER_KEY = "codebase-map-viewer";
+  var LABELS = { helpful: "도움됨", not_helpful: "도움 안 됨", wrong: "분석 오류" };
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function getViewer(ask) {
+    var v = store(VIEWER_KEY);
+    if (!v && ask) {
+      v = (window.prompt("측정용으로 GitHub 아이디를 입력해 주세요 (처음 한 번만 물어봐요)") || "").trim();
+      if (v) store(VIEWER_KEY, v);
+    }
+    return v;
+  }
+
+  var manifest;
+  try { manifest = JSON.parse(document.getElementById("codebase-map-manifest").textContent); } catch (e) { return; }
+  var issue = manifest.issue;
+  var voteKey = "codebase-map-vote:" + issue;
+
+  // --- 열람 기록 (실패해도 HTML 사용에는 영향 없음)
+  try {
+    var viewPayload = JSON.stringify({ type: "view", issue: issue, viewer: getViewer(true) || "unknown",
+                                       page: String(location.href).slice(0, 200) });
+    if (navigator.sendBeacon) navigator.sendBeacon(SINK_URL, new Blob([viewPayload], { type: "text/plain" }));
+    else fetch(SINK_URL, { method: "POST", mode: "no-cors", body: viewPayload });
+  } catch (e) {}
+
+  // --- 투표 + 의견 (저장한 뒤에도 바꿔서 다시 저장할 수 있다)
+  var panel = document.getElementById("cbm-feedback");
+  var msg = panel.querySelector(".cbm-msg");
+  var buttons = panel.querySelectorAll("button[data-vote]");
+  var opinion = panel.querySelector("textarea");
+  var saveButton = panel.querySelector(".cbm-save");
+  var picked = null;
+  panel.querySelector(".cbm-close").onclick = function () { panel.style.display = "none"; };
+
+  function pick(vote) {
+    picked = vote;
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i].getAttribute("data-vote") === vote;
+      buttons[i].className = on ? "cbm-picked" : "";
+      buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) buttons[i].disabled = busy;
+    opinion.disabled = saveButton.disabled = busy;
+  }
+
+  function save() {
+    if (!picked) { msg.textContent = "세 가지 중 하나를 먼저 골라 주세요."; return; }
+    var viewer = getViewer(true);
+    if (!viewer) { msg.textContent = "GitHub 아이디가 있어야 저장할 수 있어요."; return; }
+    var data = { vote: picked, reason: opinion.value.trim() };
+    setBusy(true);
+    msg.textContent = "저장 중...";
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(SINK_URL, { method: "POST",
+                      body: JSON.stringify({ type: "vote", issue: issue, viewer: viewer, vote: data.vote,
+                                             reason: data.reason, update: true }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.ok) {
+          store(voteKey, JSON.stringify(data));
+          saveButton.textContent = "수정 저장";
+          msg.textContent = res.updated ? "수정했어요." : "저장했어요. 나중에 바꿀 수 있어요.";
+        } else if (res.error === "already_voted") {
+          msg.textContent = "수정 실패: 이미 '" + (LABELS[res.vote] || res.vote) + "'(으)로 저장돼 있어요.";
+        } else { msg.textContent = "저장 실패: " + res.error; }
+      })
+      .catch(function () { msg.textContent = "저장에 실패했어요. 잠시 후 다시 눌러 주세요."; })
+      .then(function () { setBusy(false); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { pick(this.getAttribute("data-vote")); };
+  }
+  saveButton.onclick = save;
+
+  try {
+    var previous = JSON.parse(store(voteKey));
+    if (previous && LABELS[previous.vote]) {
+      pick(previous.vote);
+      opinion.value = previous.reason || "";
+      saveButton.textContent = "수정 저장";
+      msg.textContent = "이전에 저장한 내용이에요. 바꿔서 다시 저장할 수 있어요.";
+    }
+  } catch (e) {}
+})();
+</script>
+<!-- codebase-map:end -->
+</body>
+</html>
