@@ -1,0 +1,59 @@
+{
+  "unsupported": "",
+  "tests": [
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/search/elasticsearch/ElasticSearchDataInsightTeamFilterTest.java",
+      "names": ["mostViewedTeamFilterSelectsAssetsOwnedByTheTeam"],
+      "criteria": ["AC-1"],
+      "before_fix": "fail",
+      "description": "Elasticsearch 에서 sales 팀으로 Most Viewed Data Assets 를 조회하면 sales 가 소유한 자산의 조회 기록만 대상이 되는지 확인합니다.",
+      "expected_failure": "요청이 조회 기록에 없는 data.team 을 요구해서, sales 소유 기록이 대상에서 빠집니다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/search/opensearch/OpenSearchDataInsightTeamFilterTest.java",
+      "names": ["mostViewedTeamFilterSelectsAssetsOwnedByTheTeam"],
+      "criteria": ["AC-2"],
+      "before_fix": "fail",
+      "description": "OpenSearch 에서 sales 팀으로 Most Viewed Data Assets 를 조회하면 sales 가 소유한 자산의 조회 기록만 대상이 되는지 확인합니다.",
+      "expected_failure": "요청이 조회 기록에 없는 data.team 을 요구해서, sales 소유 기록이 대상에서 빠집니다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/search/elasticsearch/ElasticSearchDataInsightTeamFilterTest.java",
+      "names": ["mostViewedTeamFilterSelectsAssetsOwnedByAnySelectedTeam"],
+      "criteria": ["AC-3"],
+      "before_fix": "fail",
+      "description": "Elasticsearch 에서 여러 팀을 고르면 그중 한 팀이 소유한 자산이 모두 대상이 되고 다른 팀의 자산은 빠지는지 확인합니다.",
+      "expected_failure": "data.team 조건 때문에 sales 소유 기록부터 대상에서 빠집니다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/search/opensearch/OpenSearchDataInsightTeamFilterTest.java",
+      "names": ["mostViewedTeamFilterSelectsAssetsOwnedByAnySelectedTeam"],
+      "criteria": ["AC-3"],
+      "before_fix": "fail",
+      "description": "OpenSearch 에서 여러 팀을 고르면 그중 한 팀이 소유한 자산이 모두 대상이 되고 다른 팀의 자산은 빠지는지 확인합니다.",
+      "expected_failure": "data.team 조건 때문에 sales 소유 기록부터 대상에서 빠집니다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/search/elasticsearch/ElasticSearchDataInsightTeamFilterTest.java",
+      "names": [
+        "mostActiveUsersTeamFilterStillSelectsByUserTeam",
+        "mostViewedWithoutTeamIsNotRestrictedByOwnerOrTeam"
+      ],
+      "criteria": ["AC-4", "AC-5"],
+      "before_fix": "pass",
+      "description": "Elasticsearch 에서 Most Active Users 는 계속 사용자의 팀으로 거르고, 팀을 고르지 않은 Most Viewed Data Assets 는 소유자나 팀으로 거르지 않는지 확인합니다.",
+      "expected_failure": ""
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/search/opensearch/OpenSearchDataInsightTeamFilterTest.java",
+      "names": [
+        "mostActiveUsersTeamFilterStillSelectsByUserTeam",
+        "mostViewedWithoutTeamIsNotRestrictedByOwnerOrTeam"
+      ],
+      "criteria": ["AC-4", "AC-5"],
+      "before_fix": "pass",
+      "description": "OpenSearch 에서 Most Active Users 는 계속 사용자의 팀으로 거르고, 팀을 고르지 않은 Most Viewed Data Assets 는 소유자나 팀으로 거르지 않는지 확인합니다.",
+      "expected_failure": ""
+    }
+  ]
+}

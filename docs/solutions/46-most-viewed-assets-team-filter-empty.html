@@ -61,7 +61,496 @@
 <div class="card"><h3>영향을 받는 곳</h3><ul><li>`USES_OWNER_FIELD_FOR_TEAM_FILTER` 에는 `PageViewsByEntities` 도 있지만 이 차트는 `SUPPORTS_TEAM_FILTER` 에 없으므로 지금처럼 팀 필터가 무시된다. 상수와 지원 목록은 바꾸지 않는다.</li><li>`MostActiveUsers`, `DailyActiveUsers` 등 팀 필터를 지원하는 다른 차트는 계속 `data.team` 을 쓴다.</li><li>Data Insights 화면은 팀의 `name` 을 `team` 값으로 보내고 조회 문서의 `owner` 에도 소유자의 `name` 이 저장되므로 화면 변경은 필요 없다.</li><li>소유자는 Data Insights 앱이 조회 기록을 집계한 시점의 값이다. 그 뒤에 소유 팀이 바뀐 자산은 이미 쌓인 기록에서는 이전 팀으로 걸린다.</li><li>조회 문서에는 첫 번째 소유자만 저장된다. 기본 소유 규칙(`Multiple Users or Single Team Ownership`)에서는 팀 소유자가 하나뿐이지만, 이 규칙을 끄고 여러 팀을 소유자로 둔 자산은 첫 번째 팀으로만 걸린다.</li></ul></div>
 <details class="code"><summary>고르지 않은 방법</summary><ul><li>조회 리포트 문서에 `team` 필드를 추가하고 집계할 때 채운다. → 스키마, 매핑, 프로세서를 모두 바꿔야 하고, 이미 쌓인 기록은 다시 집계하기 전까지 계속 비어 있다.</li><li>팀 이름을 팀 ID 로 바꿔 `data.ownerId` 로 필터한다. → `ownerId` 는 `text` 로 매핑되어 있어 정확히 일치시키기 어렵고, 조회할 때마다 팀을 찾아야 한다.</li><li>`MostViewedEntities` 를 `SUPPORTS_TEAM_FILTER` 에서 뺀다. → 빈 차트는 사라지지만 팀을 골라도 전체 결과가 나와 기대 동작을 만족하지 않는다.</li></ul></details>
 <h2>통과 기준</h2><div class="card"><div class="scroll"><table class="review-table"><tr><th>기준</th><th>내용</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>Elasticsearch 를 쓸 때 `MostViewedEntities` 차트를 `team=sales` 로 조회하면, 검색 엔진에 보내는 요청은 조회 기록의 소유자 이름(`data.owner`)이 `sales` 인 문서를 걸러야 하고 `data.team` 조건은 없어야 한다.</td></tr><tr><td><span class="nowrap">AC-2</span></td><td>OpenSearch 를 쓸 때 `MostViewedEntities` 차트를 `team=sales` 로 조회하면, 검색 엔진에 보내는 요청은 `data.owner` 가 `sales` 인 문서를 걸러야 하고 `data.team` 조건은 없어야 한다.</td></tr><tr><td><span class="nowrap">AC-3</span></td><td>두 검색 엔진 모두에서 `MostViewedEntities` 차트를 `team=sales,marketing` 으로 조회하면, 소유자가 `sales` 또는 `marketing` 중 하나인 문서가 모두 대상이 되어야 한다.</td></tr><tr><td><span class="nowrap">AC-4</span></td><td>두 검색 엔진 모두에서 `MostActiveUsers` 차트를 `team=sales` 로 조회하면, 지금처럼 `data.team` 이 `sales` 인 문서를 걸러야 하고 `data.owner` 조건은 없어야 한다.</td></tr><tr><td><span class="nowrap">AC-5</span></td><td>두 검색 엔진 모두에서 `MostViewedEntities` 차트를 팀 없이 조회하면, 검색 요청에 `data.owner` 나 `data.team` 필터 조건이 없어야 한다.</td></tr></table></div></div>
-<h2>테스트 코드</h2><div class="card">테스트를 쓰고 수정 전 코드에서 실패하는지 확인하고 있습니다. 끝나면 이 자리에 테스트 코드와 검토 버튼이 생깁니다. 이 화면은 저절로 바뀌지 않으므로 새로고침해 주세요.</div>
+<h2>테스트 코드</h2><div class="card"><h3>테스트가 확인하는 것</h3><div class="scroll"><table class="review-table"><tr><th>기준</th><th>확인하는 동작</th><th>수정 전 예상</th><th>수정 전 결과</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>Elasticsearch 에서 sales 팀으로 Most Viewed Data Assets 를 조회하면 sales 가 소유한 자산의 조회 기록만 대상이 되는지 확인합니다.<br><code>mostViewedTeamFilterSelectsAssetsOwnedByTheTeam</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-2</span></td><td>OpenSearch 에서 sales 팀으로 Most Viewed Data Assets 를 조회하면 sales 가 소유한 자산의 조회 기록만 대상이 되는지 확인합니다.<br><code>mostViewedTeamFilterSelectsAssetsOwnedByTheTeam</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-3</span></td><td>Elasticsearch 에서 여러 팀을 고르면 그중 한 팀이 소유한 자산이 모두 대상이 되고 다른 팀의 자산은 빠지는지 확인합니다.<br><code>mostViewedTeamFilterSelectsAssetsOwnedByAnySelectedTeam</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-3</span></td><td>OpenSearch 에서 여러 팀을 고르면 그중 한 팀이 소유한 자산이 모두 대상이 되고 다른 팀의 자산은 빠지는지 확인합니다.<br><code>mostViewedTeamFilterSelectsAssetsOwnedByAnySelectedTeam</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-4</span> <span class="nowrap">AC-5</span></td><td>Elasticsearch 에서 Most Active Users 는 계속 사용자의 팀으로 거르고, 팀을 고르지 않은 Most Viewed Data Assets 는 소유자나 팀으로 거르지 않는지 확인합니다.<br><code>mostActiveUsersTeamFilterStillSelectsByUserTeam</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr><tr><td><span class="nowrap">AC-4</span> <span class="nowrap">AC-5</span></td><td>Elasticsearch 에서 Most Active Users 는 계속 사용자의 팀으로 거르고, 팀을 고르지 않은 Most Viewed Data Assets 는 소유자나 팀으로 거르지 않는지 확인합니다.<br><code>mostViewedWithoutTeamIsNotRestrictedByOwnerOrTeam</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr><tr><td><span class="nowrap">AC-4</span> <span class="nowrap">AC-5</span></td><td>OpenSearch 에서 Most Active Users 는 계속 사용자의 팀으로 거르고, 팀을 고르지 않은 Most Viewed Data Assets 는 소유자나 팀으로 거르지 않는지 확인합니다.<br><code>mostActiveUsersTeamFilterStillSelectsByUserTeam</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr><tr><td><span class="nowrap">AC-4</span> <span class="nowrap">AC-5</span></td><td>OpenSearch 에서 Most Active Users 는 계속 사용자의 팀으로 거르고, 팀을 고르지 않은 Most Viewed Data Assets 는 소유자나 팀으로 거르지 않는지 확인합니다.<br><code>mostViewedWithoutTeamIsNotRestrictedByOwnerOrTeam</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr></table></div></div><details class="code"><summary>openmetadata-service/src/test/java/org/openmetadata/service/search/elasticsearch/ElasticSearchDataInsightTeamFilterTest.java</summary><pre><code>@@ -0,0 +1,201 @@
+<span class="diff-add">+/*</span>
+<span class="diff-add">+ *  Copyright 2026 Collate</span>
+<span class="diff-add">+ *  Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span>
+<span class="diff-add">+ *  you may not use this file except in compliance with the License.</span>
+<span class="diff-add">+ *  You may obtain a copy of the License at</span>
+<span class="diff-add">+ *  http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="diff-add">+ *  Unless required by applicable law or agreed to in writing, software</span>
+<span class="diff-add">+ *  distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span>
+<span class="diff-add">+ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="diff-add">+ *  See the License for the specific language governing permissions and</span>
+<span class="diff-add">+ *  limitations under the License.</span>
+<span class="diff-add">+ */</span>
+<span class="diff-add">+package org.openmetadata.service.search.elasticsearch;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+import static org.junit.jupiter.api.Assertions.assertFalse;</span>
+<span class="diff-add">+import static org.junit.jupiter.api.Assertions.assertThrows;</span>
+<span class="diff-add">+import static org.junit.jupiter.api.Assertions.assertTrue;</span>
+<span class="diff-add">+import static org.junit.jupiter.api.Assertions.fail;</span>
+<span class="diff-add">+import static org.mockito.ArgumentMatchers.any;</span>
+<span class="diff-add">+import static org.mockito.ArgumentMatchers.anyString;</span>
+<span class="diff-add">+import static org.mockito.ArgumentMatchers.eq;</span>
+<span class="diff-add">+import static org.mockito.Mockito.mock;</span>
+<span class="diff-add">+import static org.mockito.Mockito.verify;</span>
+<span class="diff-add">+import static org.mockito.Mockito.when;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+import com.fasterxml.jackson.databind.JsonNode;</span>
+<span class="diff-add">+import es.co.elastic.clients.elasticsearch.ElasticsearchClient;</span>
+<span class="diff-add">+import es.co.elastic.clients.elasticsearch.core.SearchRequest;</span>
+<span class="diff-add">+import es.co.elastic.clients.json.JsonData;</span>
+<span class="diff-add">+import es.co.elastic.clients.json.jackson.JacksonJsonpMapper;</span>
+<span class="diff-add">+import jakarta.json.stream.JsonGenerator;</span>
+<span class="diff-add">+import java.io.IOException;</span>
+<span class="diff-add">+import java.io.StringWriter;</span>
+<span class="diff-add">+import java.util.ArrayList;</span>
+<span class="diff-add">+import java.util.List;</span>
+<span class="diff-add">+import java.util.Map;</span>
+<span class="diff-add">+import org.junit.jupiter.api.AfterEach;</span>
+<span class="diff-add">+import org.junit.jupiter.api.BeforeEach;</span>
+<span class="diff-add">+import org.junit.jupiter.api.Test;</span>
+<span class="diff-add">+import org.mockito.ArgumentCaptor;</span>
+<span class="diff-add">+import org.openmetadata.schema.dataInsight.DataInsightChartResult.DataInsightChartType;</span>
+<span class="diff-add">+import org.openmetadata.schema.utils.JsonUtils;</span>
+<span class="diff-add">+import org.openmetadata.service.Entity;</span>
+<span class="diff-add">+import org.openmetadata.service.search.SearchRepository;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+/** Which report documents a Data Insights chart selects on Elasticsearch for a team filter. */</span>
+<span class="diff-add">+class ElasticSearchDataInsightTeamFilterTest {</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private SearchRepository previousSearchRepository;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @BeforeEach</span>
+<span class="diff-add">+  void setUp() {</span>
+<span class="diff-add">+    previousSearchRepository = Entity.getSearchRepository();</span>
+<span class="diff-add">+    SearchRepository searchRepository = mock(SearchRepository.class);</span>
+<span class="diff-add">+    when(searchRepository.getIndexOrAliasName(anyString())).thenAnswer(call -&gt; call.getArgument(0));</span>
+<span class="diff-add">+    Entity.setSearchRepository(searchRepository);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @AfterEach</span>
+<span class="diff-add">+  void tearDown() {</span>
+<span class="diff-add">+    Entity.setSearchRepository(previousSearchRepository);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void mostViewedTeamFilterSelectsAssetsOwnedByTheTeam() throws IOException {</span>
+<span class="diff-add">+    JsonNode query = sentQuery(DataInsightChartType.MOST_VIEWED_ENTITIES, &quot;sales&quot;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertTrue(matches(query, viewOwnedBy(&quot;sales&quot;)), query.toString());</span>
+<span class="diff-add">+    assertFalse(matches(query, viewOwnedBy(&quot;marketing&quot;)), query.toString());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void mostViewedTeamFilterSelectsAssetsOwnedByAnySelectedTeam() throws IOException {</span>
+<span class="diff-add">+    JsonNode query = sentQuery(DataInsightChartType.MOST_VIEWED_ENTITIES, &quot;sales,marketing&quot;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertTrue(matches(query, viewOwnedBy(&quot;sales&quot;)), query.toString());</span>
+<span class="diff-add">+    assertTrue(matches(query, viewOwnedBy(&quot;marketing&quot;)), query.toString());</span>
+<span class="diff-add">+    assertFalse(matches(query, viewOwnedBy(&quot;finance&quot;)), query.toString());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void mostActiveUsersTeamFilterStillSelectsByUserTeam() throws IOException {</span>
+<span class="diff-add">+    JsonNode query = sentQuery(DataInsightChartType.MOST_ACTIVE_USERS, &quot;sales&quot;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertTrue(matches(query, activityOfTeam(&quot;sales&quot;)), query.toString());</span>
+<span class="diff-add">+    assertFalse(matches(query, activityOfTeam(&quot;marketing&quot;)), query.toString());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void mostViewedWithoutTeamIsNotRestrictedByOwnerOrTeam() throws IOException {</span>
+<span class="diff-add">+    JsonNode query = sentQuery(DataInsightChartType.MOST_VIEWED_ENTITIES, null);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertTrue(matches(query, viewOwnedBy(&quot;sales&quot;)), query.toString());</span>
+<span class="diff-add">+    assertTrue(matches(query, Map.of(&quot;timestamp&quot;, &quot;1500&quot;)), query.toString());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static Map&lt;String, String&gt; viewOwnedBy(String owner) {</span>
+<span class="diff-add">+    return Map.of(&quot;timestamp&quot;, &quot;1500&quot;, &quot;data.owner&quot;, owner);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static Map&lt;String, String&gt; activityOfTeam(String team) {</span>
+<span class="diff-add">+    return Map.of(&quot;timestamp&quot;, &quot;1500&quot;, &quot;data.team&quot;, team);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static JsonNode sentQuery(DataInsightChartType chart, String team) throws IOException {</span>
+<span class="diff-add">+    ElasticsearchClient client = mock(ElasticsearchClient.class);</span>
+<span class="diff-add">+    when(client.search(any(SearchRequest.class), eq(JsonData.class)))</span>
+<span class="diff-add">+        .thenThrow(new IOException(&quot;stop after capturing the request&quot;));</span>
+<span class="diff-add">+    ElasticSearchDataInsightAggregatorManager manager =</span>
+<span class="diff-add">+        new ElasticSearchDataInsightAggregatorManager(client);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertThrows(</span>
+<span class="diff-add">+        IOException.class,</span>
+<span class="diff-add">+        () -&gt;</span>
+<span class="diff-add">+            manager.listDataInsightChartResult(</span>
+<span class="diff-add">+                1000L, 2000L, null, team, chart, 10, 0, null, &quot;report_data_index&quot;));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    ArgumentCaptor&lt;SearchRequest&gt; request = ArgumentCaptor.forClass(SearchRequest.class);</span>
+<span class="diff-add">+    verify(client).search(request.capture(), eq(JsonData.class));</span>
+<span class="diff-add">+    JacksonJsonpMapper mapper = new JacksonJsonpMapper();</span>
+<span class="diff-add">+    StringWriter json = new StringWriter();</span>
+<span class="diff-add">+    try (JsonGenerator generator = mapper.jsonProvider().createGenerator(json)) {</span>
+<span class="diff-add">+      request.getValue().query().serialize(generator, mapper);</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+    return JsonUtils.readTree(json.toString());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  /** Evaluates the query clauses a team filter can be built from against one document. */</span>
+<span class="diff-add">+  private static boolean matches(JsonNode query, Map&lt;String, String&gt; document) {</span>
+<span class="diff-add">+    String type = query.fieldNames().next();</span>
+<span class="diff-add">+    JsonNode body = query.get(type);</span>
+<span class="diff-add">+    return switch (type) {</span>
+<span class="diff-add">+      case &quot;match_all&quot; -&gt; true;</span>
+<span class="diff-add">+      case &quot;bool&quot; -&gt; matchesBool(body, document);</span>
+<span class="diff-add">+      case &quot;terms&quot; -&gt; matchesTerms(body, document);</span>
+<span class="diff-add">+      case &quot;term&quot; -&gt; matchesValue(body, &quot;value&quot;, document);</span>
+<span class="diff-add">+      case &quot;match&quot;, &quot;match_phrase&quot; -&gt; matchesValue(body, &quot;query&quot;, document);</span>
+<span class="diff-add">+      case &quot;range&quot; -&gt; matchesRange(body, document);</span>
+<span class="diff-add">+      default -&gt; fail(&quot;Unsupported query clause: &quot; + query);</span>
+<span class="diff-add">+    };</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static boolean matchesBool(JsonNode bool, Map&lt;String, String&gt; document) {</span>
+<span class="diff-add">+    List&lt;JsonNode&gt; required = clauses(bool, &quot;must&quot;);</span>
+<span class="diff-add">+    required.addAll(clauses(bool, &quot;filter&quot;));</span>
+<span class="diff-add">+    List&lt;JsonNode&gt; optional = clauses(bool, &quot;should&quot;);</span>
+<span class="diff-add">+    int minimum =</span>
+<span class="diff-add">+        bool.has(&quot;minimum_should_match&quot;)</span>
+<span class="diff-add">+            ? bool.get(&quot;minimum_should_match&quot;).asInt()</span>
+<span class="diff-add">+            : required.isEmpty() &amp;&amp; !optional.isEmpty() ? 1 : 0;</span>
+<span class="diff-add">+    return required.stream().allMatch(clause -&gt; matches(clause, document))</span>
+<span class="diff-add">+        &amp;&amp; clauses(bool, &quot;must_not&quot;).stream().noneMatch(clause -&gt; matches(clause, document))</span>
+<span class="diff-add">+        &amp;&amp; optional.stream().filter(clause -&gt; matches(clause, document)).count() &gt;= minimum;</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static List&lt;JsonNode&gt; clauses(JsonNode bool, String occurrence) {</span>
+<span class="diff-add">+    List&lt;JsonNode&gt; clauses = new ArrayList&lt;&gt;();</span>
+<span class="diff-add">+    JsonNode node = bool.path(occurrence);</span>
+<span class="diff-add">+    if (node.isArray()) {</span>
+<span class="diff-add">+      node.forEach(clauses::add);</span>
+<span class="diff-add">+    } else if (node.isObject()) {</span>
+<span class="diff-add">+      clauses.add(node);</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+    return clauses;</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static boolean matchesTerms(JsonNode terms, Map&lt;String, String&gt; document) {</span>
+<span class="diff-add">+    boolean matched = false;</span>
+<span class="diff-add">+    for (Map.Entry&lt;String, JsonNode&gt; field : terms.properties()) {</span>
+<span class="diff-add">+      if (field.getValue().isArray()) {</span>
+<span class="diff-add">+        String actual = document.get(field.getKey());</span>
+<span class="diff-add">+        for (JsonNode value : field.getValue()) {</span>
+<span class="diff-add">+          matched |= value.asText().equals(actual);</span>
+<span class="diff-add">+        }</span>
+<span class="diff-add">+      }</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+    return matched;</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static boolean matchesValue(</span>
+<span class="diff-add">+      JsonNode clause, String valueKey, Map&lt;String, String&gt; document) {</span>
+<span class="diff-add">+    String field = clause.fieldNames().next();</span>
+<span class="diff-add">+    JsonNode value = clause.get(field);</span>
+<span class="diff-add">+    String expected = value.isObject() ? value.get(valueKey).asText() : value.asText();</span>
+<span class="diff-add">+    return expected.equals(document.get(field));</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static boolean matchesRange(JsonNode range, Map&lt;String, String&gt; document) {</span>
+<span class="diff-add">+    String field = range.fieldNames().next();</span>
+<span class="diff-add">+    JsonNode bounds = range.get(field);</span>
+<span class="diff-add">+    String actual = document.get(field);</span>
+<span class="diff-add">+    boolean matched = actual != null;</span>
+<span class="diff-add">+    if (matched) {</span>
+<span class="diff-add">+      long value = Long.parseLong(actual);</span>
+<span class="diff-add">+      long lower = bounds.path(&quot;gte&quot;).asLong(bounds.path(&quot;from&quot;).asLong(Long.MIN_VALUE));</span>
+<span class="diff-add">+      long upper = bounds.path(&quot;lte&quot;).asLong(bounds.path(&quot;to&quot;).asLong(Long.MAX_VALUE));</span>
+<span class="diff-add">+      matched = value &gt;= lower &amp;&amp; value &lt;= upper;</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+    return matched;</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+}</span></code></pre></details><details class="code"><summary>openmetadata-service/src/test/java/org/openmetadata/service/search/opensearch/OpenSearchDataInsightTeamFilterTest.java</summary><pre><code>@@ -0,0 +1,193 @@
+<span class="diff-add">+/*</span>
+<span class="diff-add">+ *  Copyright 2026 Collate</span>
+<span class="diff-add">+ *  Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span>
+<span class="diff-add">+ *  you may not use this file except in compliance with the License.</span>
+<span class="diff-add">+ *  You may obtain a copy of the License at</span>
+<span class="diff-add">+ *  http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="diff-add">+ *  Unless required by applicable law or agreed to in writing, software</span>
+<span class="diff-add">+ *  distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span>
+<span class="diff-add">+ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="diff-add">+ *  See the License for the specific language governing permissions and</span>
+<span class="diff-add">+ *  limitations under the License.</span>
+<span class="diff-add">+ */</span>
+<span class="diff-add">+package org.openmetadata.service.search.opensearch;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+import static org.junit.jupiter.api.Assertions.assertFalse;</span>
+<span class="diff-add">+import static org.junit.jupiter.api.Assertions.assertThrows;</span>
+<span class="diff-add">+import static org.junit.jupiter.api.Assertions.assertTrue;</span>
+<span class="diff-add">+import static org.junit.jupiter.api.Assertions.fail;</span>
+<span class="diff-add">+import static org.mockito.ArgumentMatchers.any;</span>
+<span class="diff-add">+import static org.mockito.ArgumentMatchers.anyString;</span>
+<span class="diff-add">+import static org.mockito.ArgumentMatchers.eq;</span>
+<span class="diff-add">+import static org.mockito.Mockito.mock;</span>
+<span class="diff-add">+import static org.mockito.Mockito.verify;</span>
+<span class="diff-add">+import static org.mockito.Mockito.when;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+import com.fasterxml.jackson.databind.JsonNode;</span>
+<span class="diff-add">+import java.io.IOException;</span>
+<span class="diff-add">+import java.util.ArrayList;</span>
+<span class="diff-add">+import java.util.List;</span>
+<span class="diff-add">+import java.util.Map;</span>
+<span class="diff-add">+import org.junit.jupiter.api.AfterEach;</span>
+<span class="diff-add">+import org.junit.jupiter.api.BeforeEach;</span>
+<span class="diff-add">+import org.junit.jupiter.api.Test;</span>
+<span class="diff-add">+import org.mockito.ArgumentCaptor;</span>
+<span class="diff-add">+import org.openmetadata.schema.dataInsight.DataInsightChartResult.DataInsightChartType;</span>
+<span class="diff-add">+import org.openmetadata.schema.utils.JsonUtils;</span>
+<span class="diff-add">+import org.openmetadata.service.Entity;</span>
+<span class="diff-add">+import org.openmetadata.service.search.SearchRepository;</span>
+<span class="diff-add">+import os.org.opensearch.client.json.JsonData;</span>
+<span class="diff-add">+import os.org.opensearch.client.opensearch.OpenSearchClient;</span>
+<span class="diff-add">+import os.org.opensearch.client.opensearch.core.SearchRequest;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+/** Which report documents a Data Insights chart selects on OpenSearch for a team filter. */</span>
+<span class="diff-add">+class OpenSearchDataInsightTeamFilterTest {</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private SearchRepository previousSearchRepository;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @BeforeEach</span>
+<span class="diff-add">+  void setUp() {</span>
+<span class="diff-add">+    previousSearchRepository = Entity.getSearchRepository();</span>
+<span class="diff-add">+    SearchRepository searchRepository = mock(SearchRepository.class);</span>
+<span class="diff-add">+    when(searchRepository.getIndexOrAliasName(anyString())).thenAnswer(call -&gt; call.getArgument(0));</span>
+<span class="diff-add">+    Entity.setSearchRepository(searchRepository);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @AfterEach</span>
+<span class="diff-add">+  void tearDown() {</span>
+<span class="diff-add">+    Entity.setSearchRepository(previousSearchRepository);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void mostViewedTeamFilterSelectsAssetsOwnedByTheTeam() throws IOException {</span>
+<span class="diff-add">+    JsonNode query = sentQuery(DataInsightChartType.MOST_VIEWED_ENTITIES, &quot;sales&quot;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertTrue(matches(query, viewOwnedBy(&quot;sales&quot;)), query.toString());</span>
+<span class="diff-add">+    assertFalse(matches(query, viewOwnedBy(&quot;marketing&quot;)), query.toString());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void mostViewedTeamFilterSelectsAssetsOwnedByAnySelectedTeam() throws IOException {</span>
+<span class="diff-add">+    JsonNode query = sentQuery(DataInsightChartType.MOST_VIEWED_ENTITIES, &quot;sales,marketing&quot;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertTrue(matches(query, viewOwnedBy(&quot;sales&quot;)), query.toString());</span>
+<span class="diff-add">+    assertTrue(matches(query, viewOwnedBy(&quot;marketing&quot;)), query.toString());</span>
+<span class="diff-add">+    assertFalse(matches(query, viewOwnedBy(&quot;finance&quot;)), query.toString());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void mostActiveUsersTeamFilterStillSelectsByUserTeam() throws IOException {</span>
+<span class="diff-add">+    JsonNode query = sentQuery(DataInsightChartType.MOST_ACTIVE_USERS, &quot;sales&quot;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertTrue(matches(query, activityOfTeam(&quot;sales&quot;)), query.toString());</span>
+<span class="diff-add">+    assertFalse(matches(query, activityOfTeam(&quot;marketing&quot;)), query.toString());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void mostViewedWithoutTeamIsNotRestrictedByOwnerOrTeam() throws IOException {</span>
+<span class="diff-add">+    JsonNode query = sentQuery(DataInsightChartType.MOST_VIEWED_ENTITIES, null);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertTrue(matches(query, viewOwnedBy(&quot;sales&quot;)), query.toString());</span>
+<span class="diff-add">+    assertTrue(matches(query, Map.of(&quot;timestamp&quot;, &quot;1500&quot;)), query.toString());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static Map&lt;String, String&gt; viewOwnedBy(String owner) {</span>
+<span class="diff-add">+    return Map.of(&quot;timestamp&quot;, &quot;1500&quot;, &quot;data.owner&quot;, owner);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static Map&lt;String, String&gt; activityOfTeam(String team) {</span>
+<span class="diff-add">+    return Map.of(&quot;timestamp&quot;, &quot;1500&quot;, &quot;data.team&quot;, team);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static JsonNode sentQuery(DataInsightChartType chart, String team) throws IOException {</span>
+<span class="diff-add">+    OpenSearchClient client = mock(OpenSearchClient.class);</span>
+<span class="diff-add">+    when(client.search(any(SearchRequest.class), eq(JsonData.class)))</span>
+<span class="diff-add">+        .thenThrow(new IOException(&quot;stop after capturing the request&quot;));</span>
+<span class="diff-add">+    OpenSearchDataInsightAggregatorManager manager =</span>
+<span class="diff-add">+        new OpenSearchDataInsightAggregatorManager(client);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertThrows(</span>
+<span class="diff-add">+        IOException.class,</span>
+<span class="diff-add">+        () -&gt;</span>
+<span class="diff-add">+            manager.listDataInsightChartResult(</span>
+<span class="diff-add">+                1000L, 2000L, null, team, chart, 10, 0, null, &quot;report_data_index&quot;));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    ArgumentCaptor&lt;SearchRequest&gt; request = ArgumentCaptor.forClass(SearchRequest.class);</span>
+<span class="diff-add">+    verify(client).search(request.capture(), eq(JsonData.class));</span>
+<span class="diff-add">+    return JsonUtils.readTree(request.getValue().query().toJsonString());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  /** Evaluates the query clauses a team filter can be built from against one document. */</span>
+<span class="diff-add">+  private static boolean matches(JsonNode query, Map&lt;String, String&gt; document) {</span>
+<span class="diff-add">+    String type = query.fieldNames().next();</span>
+<span class="diff-add">+    JsonNode body = query.get(type);</span>
+<span class="diff-add">+    return switch (type) {</span>
+<span class="diff-add">+      case &quot;match_all&quot; -&gt; true;</span>
+<span class="diff-add">+      case &quot;bool&quot; -&gt; matchesBool(body, document);</span>
+<span class="diff-add">+      case &quot;terms&quot; -&gt; matchesTerms(body, document);</span>
+<span class="diff-add">+      case &quot;term&quot; -&gt; matchesValue(body, &quot;value&quot;, document);</span>
+<span class="diff-add">+      case &quot;match&quot;, &quot;match_phrase&quot; -&gt; matchesValue(body, &quot;query&quot;, document);</span>
+<span class="diff-add">+      case &quot;range&quot; -&gt; matchesRange(body, document);</span>
+<span class="diff-add">+      default -&gt; fail(&quot;Unsupported query clause: &quot; + query);</span>
+<span class="diff-add">+    };</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static boolean matchesBool(JsonNode bool, Map&lt;String, String&gt; document) {</span>
+<span class="diff-add">+    List&lt;JsonNode&gt; required = clauses(bool, &quot;must&quot;);</span>
+<span class="diff-add">+    required.addAll(clauses(bool, &quot;filter&quot;));</span>
+<span class="diff-add">+    List&lt;JsonNode&gt; optional = clauses(bool, &quot;should&quot;);</span>
+<span class="diff-add">+    int minimum =</span>
+<span class="diff-add">+        bool.has(&quot;minimum_should_match&quot;)</span>
+<span class="diff-add">+            ? bool.get(&quot;minimum_should_match&quot;).asInt()</span>
+<span class="diff-add">+            : required.isEmpty() &amp;&amp; !optional.isEmpty() ? 1 : 0;</span>
+<span class="diff-add">+    return required.stream().allMatch(clause -&gt; matches(clause, document))</span>
+<span class="diff-add">+        &amp;&amp; clauses(bool, &quot;must_not&quot;).stream().noneMatch(clause -&gt; matches(clause, document))</span>
+<span class="diff-add">+        &amp;&amp; optional.stream().filter(clause -&gt; matches(clause, document)).count() &gt;= minimum;</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static List&lt;JsonNode&gt; clauses(JsonNode bool, String occurrence) {</span>
+<span class="diff-add">+    List&lt;JsonNode&gt; clauses = new ArrayList&lt;&gt;();</span>
+<span class="diff-add">+    JsonNode node = bool.path(occurrence);</span>
+<span class="diff-add">+    if (node.isArray()) {</span>
+<span class="diff-add">+      node.forEach(clauses::add);</span>
+<span class="diff-add">+    } else if (node.isObject()) {</span>
+<span class="diff-add">+      clauses.add(node);</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+    return clauses;</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static boolean matchesTerms(JsonNode terms, Map&lt;String, String&gt; document) {</span>
+<span class="diff-add">+    boolean matched = false;</span>
+<span class="diff-add">+    for (Map.Entry&lt;String, JsonNode&gt; field : terms.properties()) {</span>
+<span class="diff-add">+      if (field.getValue().isArray()) {</span>
+<span class="diff-add">+        String actual = document.get(field.getKey());</span>
+<span class="diff-add">+        for (JsonNode value : field.getValue()) {</span>
+<span class="diff-add">+          matched |= value.asText().equals(actual);</span>
+<span class="diff-add">+        }</span>
+<span class="diff-add">+      }</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+    return matched;</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static boolean matchesValue(</span>
+<span class="diff-add">+      JsonNode clause, String valueKey, Map&lt;String, String&gt; document) {</span>
+<span class="diff-add">+    String field = clause.fieldNames().next();</span>
+<span class="diff-add">+    JsonNode value = clause.get(field);</span>
+<span class="diff-add">+    String expected = value.isObject() ? value.get(valueKey).asText() : value.asText();</span>
+<span class="diff-add">+    return expected.equals(document.get(field));</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static boolean matchesRange(JsonNode range, Map&lt;String, String&gt; document) {</span>
+<span class="diff-add">+    String field = range.fieldNames().next();</span>
+<span class="diff-add">+    JsonNode bounds = range.get(field);</span>
+<span class="diff-add">+    String actual = document.get(field);</span>
+<span class="diff-add">+    boolean matched = actual != null;</span>
+<span class="diff-add">+    if (matched) {</span>
+<span class="diff-add">+      long value = Long.parseLong(actual);</span>
+<span class="diff-add">+      long lower = bounds.path(&quot;gte&quot;).asLong(bounds.path(&quot;from&quot;).asLong(Long.MIN_VALUE));</span>
+<span class="diff-add">+      long upper = bounds.path(&quot;lte&quot;).asLong(bounds.path(&quot;to&quot;).asLong(Long.MAX_VALUE));</span>
+<span class="diff-add">+      matched = value &gt;= lower &amp;&amp; value &lt;= upper;</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+    return matched;</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+}</span></code></pre></details>
+<h2>사용자 검토</h2>
+<!-- 사용자 검토 패널 (render_solution_page.py 가 자동 삽입, 직접 수정하지 말 것) -->
+<style>
+  #user-review label { display: block; font-weight: 600; margin: 14px 0 4px; }
+  #user-review textarea, #user-review input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg); color: var(--text); font: inherit; }
+  #user-review textarea { resize: vertical; }
+  #user-review .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  #user-review button { padding: 9px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text);
+    font: inherit; font-weight: 600; cursor: pointer; }
+  #user-review button.primary { background: #1f5fd6; border-color: #1f5fd6; color: #fff; }
+  #user-review button:disabled { opacity: .5; cursor: default; }
+  #user-review .hint { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+  #user-review .result { margin: 14px 0 0; min-height: 1.6em; }
+  #user-review .result.error { color: var(--hot); }
+</style>
+<div class="card" id="user-review">
+  <p style="margin:0">해결 방안과 테스트 코드를 확인하고 다음에 할 일을 고르세요. <strong>이 테스트가 통과하면 이슈가 정말 해결된 것인지</strong>를 중심으로 보면 됩니다.</p>
+  <label for="ur-request">요청 내용</label>
+  <textarea id="ur-request" rows="5" maxlength="4000" placeholder="예: 하위 도메인이 2단계 이상일 때도 확인하는 테스트를 추가해 주세요"></textarea>
+  <p class="hint">해결 방법을 바꾸거나 위의 정할 것에 답하려면 <strong>이슈 분석 다시</strong>에 적어 주세요. 다시 만들 때는 꼭 적어야 하고, 구현할 때는 추가로 부탁할 것이 있을 때만 적으면 됩니다.</p>
+  <label for="ur-password">승인 비밀번호</label>
+  <input id="ur-password" type="password" autocomplete="off" maxlength="200">
+  <div class="actions">
+    <button type="button" data-action="reanalyze">이슈 분석 다시</button>
+    <button type="button" data-action="rewrite-tests">테스트 코드 다시 작성</button>
+    <button type="button" data-action="implement" class="primary">해결 방안 구현 및 테스트</button>
+  </div>
+  <p class="hint" id="ur-blocked" hidden></p>
+  <p class="result" role="status" aria-live="polite"></p>
+</div>
+<script type="application/json" id="user-review-config">{"sink_url": "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec", "issue": "KB-46", "revision": 1, "blocked": "", "actions_url": "https://github.com/kub938/kb-benchmark/actions"}</script>
+<script>
+(function () {
+  var config = JSON.parse(document.getElementById("user-review-config").textContent);
+  var panel = document.getElementById("user-review");
+  var request = document.getElementById("ur-request"), password = document.getElementById("ur-password");
+  var result = panel.querySelector(".result"), buttons = panel.querySelectorAll("button[data-action]");
+  var ERRORS = {
+    wrong_password: "승인 비밀번호가 맞지 않습니다.",
+    locked: "비밀번호를 여러 번 틀려 잠시 막혔습니다. 10분 뒤에 다시 시도해 주세요.",
+    request_required: "요청 내용을 적어 주세요.",
+    not_configured: "Apps Script 설정(GITHUB_DISPATCH_TOKEN, APPROVAL_PASSWORD)이 없습니다.",
+    unknown_type: "Apps Script가 예전 버전입니다. Code.gs를 새 버전으로 배포해 주세요."
+  };
+  var DONE = {
+    reanalyze: "이슈 분석을 다시 시작했습니다. 해결 방안까지 나오면 이슈에 새 댓글을 달아 드려요.",
+    "rewrite-tests": "테스트 코드를 다시 쓰기 시작했습니다. 끝나면 이 문서가 바뀝니다.",
+    implement: "구현과 테스트를 시작했습니다. 끝나면 이슈에 댓글로 알려 드려요."
+  };
+
+  function show(text, isError) { result.textContent = text; result.className = isError ? "result error" : "result"; }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].disabled = busy || (buttons[i].getAttribute("data-action") === "implement" && !!config.blocked);
+    }
+    request.disabled = password.disabled = busy;
+  }
+
+  function send(action) {
+    var text = request.value.trim();
+    if (action !== "implement" && !text) { show(ERRORS.request_required, true); request.focus(); return; }
+    if (!password.value) { show("승인 비밀번호를 입력해 주세요.", true); password.focus(); return; }
+    if (action === "implement" && !window.confirm("테스트를 승인하고 구현을 시작할까요? 승인한 테스트는 구현하는 동안 바뀌지 않습니다.")) return;
+    setBusy(true);
+    show("요청을 보내는 중...");
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(config.sink_url, { method: "POST", body: JSON.stringify({
+      type: "user_review", issue: config.issue, revision: config.revision, action: action, request: text, password: password.value }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        password.value = "";
+        if (!res.ok) { setBusy(false); show(ERRORS[res.error] || "요청 실패: " + res.error, true); return; }
+        show(DONE[action] + " ");
+        var link = document.createElement("a");
+        link.href = config.actions_url; link.target = "_blank"; link.rel = "noopener"; link.textContent = "진행 상황 보기";
+        result.appendChild(link);
+      })
+      // 응답만 받지 못했을 수 있으므로 바로 다시 누르지 않게 알린다
+      .catch(function () { setBusy(false); show("응답을 받지 못했습니다. 이미 시작됐을 수 있으니 Actions를 확인한 뒤 다시 눌러 주세요.", true); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { send(this.getAttribute("data-action")); };
+  }
+  if (config.blocked) {
+    var blocked = document.getElementById("ur-blocked");
+    blocked.hidden = false;
+    blocked.textContent = "지금은 구현을 시작할 수 없습니다. " + config.blocked;
+  }
+  setBusy(false);
+})();
+</script>
+
   <footer>이 문서는 이슈를 분석한 시점의 코드를 기준으로 한다.</footer>
 </main>
 </body>
