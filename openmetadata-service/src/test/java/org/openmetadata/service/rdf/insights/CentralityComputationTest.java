@@ -2,21 +2,30 @@ package org.openmetadata.service.rdf.insights;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.contains;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import jakarta.ws.rs.core.HttpHeaders;
+import jakarta.ws.rs.core.Response;
+import java.time.Duration;
 import java.util.Map;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
+import org.openmetadata.service.exception.RdfStorageMaintenanceExceptionMapper;
 import org.openmetadata.service.rdf.RdfRepository;
+import org.openmetadata.service.rdf.storage.RdfStorageLowDiskException;
+import org.openmetadata.service.rdf.storage.RdfStorageMaintenanceException;
 
 class CentralityComputationTest {
 
@@ -209,6 +218,94 @@ class CentralityComputationTest {
       CentralityComputation comp = new CentralityComputation(repo);
 
       CentralityComputation.Result r = comp.computeAndPersist("table");
+      assertEquals(0, r.nodesScored());
+      verify(repo, never()).executeSparqlUpdate(anyString());
+    }
+
+    private static RdfRepository repositoryRejectingWrites(RuntimeException failure) {
+      RdfRepository repo = mock(RdfRepository.class);
+      when(repo.executeAssertedSparqlQuery(anyString(), anyString()))
+          .thenReturn(
+              "{\"results\":{\"bindings\":["
+                  + "{\"from\":{\"value\":\"urn:a\"},\"to\":{\"value\":\"urn:b\"},\"predicate\":{\"value\":\"prov:wasDerivedFrom\"}}"
+                  + "]}}");
+      doThrow(failure).when(repo).executeSparqlUpdate(anyString());
+      return repo;
+    }
+
+    @Test
+    @DisplayName("Failed write is propagated to the caller")
+    void persistFailureIsPropagated() {
+      RuntimeException failure = new RuntimeException("Failed to execute SPARQL update");
+      CentralityComputation comp = new CentralityComputation(repositoryRejectingWrites(failure));
+
+      RuntimeException thrown =
+          assertThrows(RuntimeException.class, () -> comp.computeAndPersist("table"));
+
+      Throwable cause = thrown;
+      while (cause != null && cause != failure) {
+        cause = cause.getCause();
+      }
+      assertSame(failure, cause);
+    }
+
+    @Test
+    @DisplayName("Maintenance refusal is propagated unwrapped and maps to 503 with Retry-After")
+    void maintenanceRefusalMapsTo503() {
+      RdfStorageMaintenanceException refusal =
+          new RdfStorageMaintenanceException("compaction", Duration.ofSeconds(5));
+      CentralityComputation comp = new CentralityComputation(repositoryRejectingWrites(refusal));
+
+      RdfStorageMaintenanceException thrown =
+          assertThrows(
+              RdfStorageMaintenanceException.class, () -> comp.computeAndPersist("table"));
+
+      assertSame(refusal, thrown);
+      Response response = new RdfStorageMaintenanceExceptionMapper().toResponse(thrown);
+      assertEquals(503, response.getStatus());
+      assertEquals("5", response.getHeaderString(HttpHeaders.RETRY_AFTER));
+    }
+
+    @Test
+    @DisplayName("Low-disk refusal is propagated unwrapped")
+    void lowDiskRefusalIsPropagated() {
+      RdfStorageLowDiskException refusal = new RdfStorageLowDiskException("SPARQL update");
+      CentralityComputation comp = new CentralityComputation(repositoryRejectingWrites(refusal));
+
+      RdfStorageLowDiskException thrown =
+          assertThrows(RdfStorageLowDiskException.class, () -> comp.computeAndPersist("table"));
+
+      assertSame(refusal, thrown);
+    }
+
+    @Test
+    @DisplayName("Successful write returns the number of scored nodes")
+    void successfulWriteReturnsCounts() {
+      RdfRepository repo = mock(RdfRepository.class);
+      when(repo.executeAssertedSparqlQuery(anyString(), anyString()))
+          .thenReturn(
+              "{\"results\":{\"bindings\":["
+                  + "{\"from\":{\"value\":\"urn:a\"},\"to\":{\"value\":\"urn:b\"},\"predicate\":{\"value\":\"prov:wasDerivedFrom\"}}"
+                  + "]}}");
+
+      CentralityComputation.Result r = new CentralityComputation(repo).computeAndPersist("table");
+
+      assertEquals(2, r.nodesScored());
+      verify(repo).executeSparqlUpdate(anyString());
+    }
+
+    @Test
+    @DisplayName("Empty graph returns 0 nodes even when the store rejects writes")
+    void emptyGraphSkipsWrite() {
+      RdfRepository repo = mock(RdfRepository.class);
+      when(repo.executeAssertedSparqlQuery(anyString(), anyString()))
+          .thenReturn("{\"results\":{\"bindings\":[]}}");
+      doThrow(new RuntimeException("write rejected"))
+          .when(repo)
+          .executeSparqlUpdate(anyString());
+
+      CentralityComputation.Result r = new CentralityComputation(repo).computeAndPersist("table");
+
       assertEquals(0, r.nodesScored());
       verify(repo, never()).executeSparqlUpdate(anyString());
     }

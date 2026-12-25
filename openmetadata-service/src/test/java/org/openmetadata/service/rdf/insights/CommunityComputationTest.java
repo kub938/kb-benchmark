@@ -1,23 +1,31 @@
 package org.openmetadata.service.rdf.insights;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.contains;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import jakarta.ws.rs.core.HttpHeaders;
+import jakarta.ws.rs.core.Response;
+import java.time.Duration;
 import java.util.Map;
 import org.apache.jena.query.QueryFactory;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
+import org.openmetadata.service.exception.RdfStorageMaintenanceExceptionMapper;
 import org.openmetadata.service.rdf.RdfRepository;
+import org.openmetadata.service.rdf.storage.RdfStorageLowDiskException;
+import org.openmetadata.service.rdf.storage.RdfStorageMaintenanceException;
 
 class CommunityComputationTest {
 
@@ -287,6 +295,105 @@ class CommunityComputationTest {
           .executeSparqlUpdate(
               contains(
                   "<https://open-metadata.org/ontology/insights/communities/tagCoOccurrence/table>"));
+    }
+
+    private static RdfRepository repositoryRejectingWrites(RuntimeException failure) {
+      RdfRepository repo = mock(RdfRepository.class);
+      when(repo.executeAssertedSparqlQuery(anyString(), anyString()))
+          .thenReturn("{\"results\":{\"bindings\":[" + edge("urn:a", "urn:b") + "]}}");
+      doThrow(failure).when(repo).executeSparqlUpdate(anyString());
+      return repo;
+    }
+
+    private static void assertWriteFailurePropagated(String graphType) {
+      RuntimeException failure = new RuntimeException("Failed to execute SPARQL update");
+      CommunityComputation comp = new CommunityComputation(repositoryRejectingWrites(failure));
+
+      RuntimeException thrown =
+          assertThrows(RuntimeException.class, () -> comp.computeAndPersist("table", graphType));
+
+      Throwable cause = thrown;
+      while (cause != null && cause != failure) {
+        cause = cause.getCause();
+      }
+      assertSame(failure, cause);
+    }
+
+    @Test
+    @DisplayName("Failed write of lineage communities is propagated to the caller")
+    void lineagePersistFailureIsPropagated() {
+      assertWriteFailurePropagated("lineage");
+    }
+
+    @Test
+    @DisplayName("Failed write of tag co-occurrence communities is propagated to the caller")
+    void tagPersistFailureIsPropagated() {
+      assertWriteFailurePropagated("tagCoOccurrence");
+    }
+
+    @Test
+    @DisplayName("Maintenance refusal is propagated unwrapped and maps to 503 with Retry-After")
+    void maintenanceRefusalMapsTo503() {
+      RdfStorageMaintenanceException refusal =
+          new RdfStorageMaintenanceException("compaction", Duration.ofSeconds(5));
+      CommunityComputation comp = new CommunityComputation(repositoryRejectingWrites(refusal));
+
+      RdfStorageMaintenanceException thrown =
+          assertThrows(
+              RdfStorageMaintenanceException.class,
+              () -> comp.computeAndPersist("table", "lineage"));
+
+      assertSame(refusal, thrown);
+      Response response = new RdfStorageMaintenanceExceptionMapper().toResponse(thrown);
+      assertEquals(503, response.getStatus());
+      assertEquals("5", response.getHeaderString(HttpHeaders.RETRY_AFTER));
+    }
+
+    @Test
+    @DisplayName("Low-disk refusal is propagated unwrapped")
+    void lowDiskRefusalIsPropagated() {
+      RdfStorageLowDiskException refusal = new RdfStorageLowDiskException("SPARQL update");
+      CommunityComputation comp = new CommunityComputation(repositoryRejectingWrites(refusal));
+
+      RdfStorageLowDiskException thrown =
+          assertThrows(
+              RdfStorageLowDiskException.class,
+              () -> comp.computeAndPersist("table", "lineage"));
+
+      assertSame(refusal, thrown);
+    }
+
+    @Test
+    @DisplayName("Successful write returns community and member counts")
+    void successfulWriteReturnsCounts() {
+      RdfRepository repo = mock(RdfRepository.class);
+      when(repo.executeAssertedSparqlQuery(anyString(), anyString()))
+          .thenReturn("{\"results\":{\"bindings\":[" + edge("urn:a", "urn:b") + "]}}");
+
+      CommunityComputation.Result r =
+          new CommunityComputation(repo).computeAndPersist("table", "lineage");
+
+      assertEquals(1, r.communities());
+      assertEquals(2, r.membersTotal());
+      verify(repo).executeSparqlUpdate(anyString());
+    }
+
+    @Test
+    @DisplayName("Empty graph returns 0 communities even when the store rejects writes")
+    void emptyGraphSkipsWrite() {
+      RdfRepository repo = mock(RdfRepository.class);
+      when(repo.executeAssertedSparqlQuery(anyString(), anyString()))
+          .thenReturn("{\"results\":{\"bindings\":[]}}");
+      doThrow(new RuntimeException("write rejected"))
+          .when(repo)
+          .executeSparqlUpdate(anyString());
+
+      CommunityComputation.Result r =
+          new CommunityComputation(repo).computeAndPersist("table", "lineage");
+
+      assertEquals(0, r.communities());
+      assertEquals(0, r.membersTotal());
+      verify(repo, never()).executeSparqlUpdate(anyString());
     }
 
     private static String edge(String from, String to) {
