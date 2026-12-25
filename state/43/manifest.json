@@ -1,0 +1,9 @@
+{
+  "files": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/rdf/insights/CentralityComputation.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/rdf/insights/CommunityComputation.java",
+    "openmetadata-service/src/test/java/org/openmetadata/service/rdf/insights/CentralityComputationTest.java",
+    "openmetadata-service/src/test/java/org/openmetadata/service/rdf/insights/CommunityComputationTest.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/rdf/RdfResource.java"
+  ]
+}

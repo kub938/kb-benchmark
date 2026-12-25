@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#43 RDF 인사이트 재계산 API가 결과를 저장하지 못해도 200 성공을 돌려줌</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }
+  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; min-width: 0; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; overflow-wrap: normal; }
+  .ln { color: var(--muted); user-select: none; display: inline-block; width: 4ch; text-align: right; margin-right: 12px; }
+  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }
+  .diagram { overflow-x: auto; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .diagram svg text { fill: var(--text); font: 13px -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }
+  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .diagram svg text.edge-label { fill: var(--muted); font-size: 11px; }
+  .legend { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+  .legend .swatch { width: 14px; height: 14px; border-radius: 3px; background: var(--hot-soft); border: 1.5px solid var(--hot); }
+  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }
+  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  ol.flow li.hot { border-left-color: var(--hot); }
+  ol.flow li.hot::before { background: var(--hot); color: #fff; }
+  ul.files { padding-left: 18px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">
+    <span><a href="https://github.com/kub938/kb-benchmark/issues/43">이슈 #43</a></span>
+    <span>작성 기준 커밋 <code>4694e12c2</code></span>
+    <span>2026-12-25</span>
+  </div>
+  <h1>RDF 인사이트 재계산 API가 결과를 저장하지 못해도 200 성공을 돌려줌</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card">
+    <dl>
+      <dt>문제</dt><dd><code>recompute-centrality</code> 와 <code>recompute-communities</code> API는 계산 결과를 Fuseki에 저장하지 못하면 오류로, 점검 때문에 쓰기가 막히면 503 + <code>Retry-After</code> 로 응답해야 합니다. 실제로는 쓰기가 거절되거나 시간 초과가 나거나 점검으로 막혀도 200과 계산 결과를 돌려줍니다.</dd>
+      <dt>문제 원인</dt><dd>
+        <ol>
+          <li>저장 메서드가 쓰기 예외를 <code>catch (Exception e)</code> 로 잡아 로그만 남깁니다. 같은 패턴이 두 클래스에 따로 있습니다.
+            <ul>
+              <li><code>persistScores</code> <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/rdf/insights/CentralityComputation.java#L166-L170">CentralityComputation.java:166-170</a></li>
+              <li><code>persistCommunities</code> <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/rdf/insights/CommunityComputation.java#L226-L230">CommunityComputation.java:226-230</a></li>
+            </ul>
+          </li>
+          <li>두 메서드는 <code>void</code> 라서 호출자는 실패를 모른 채 성공 <code>Result</code> 를 반환합니다. <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/rdf/insights/CentralityComputation.java#L63-L64">CentralityComputation.java:63-64</a>, <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/rdf/insights/CommunityComputation.java#L62-L68">CommunityComputation.java:62-68</a></li>
+          <li>점검 예외(<code>RdfStorageMaintenanceException</code>)도 같이 삼켜져 503 매퍼에 닿지 않습니다. <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/exception/RdfStorageMaintenanceExceptionMapper.java#L28-L34">RdfStorageMaintenanceExceptionMapper.java:28-34</a></li>
+        </ol>
+      </dd>
+      <dt>결과</dt><dd>관리자는 인사이트가 갱신됐다고 믿지만 저장소에는 이전 값이 남고, 조회 API는 오래된 데이터를 반환합니다. 자동화·스케줄러는 응답 코드로 재시도할 근거가 없습니다.</dd>
+    </dl>
+  </div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 720 600" width="720" role="img" aria-label="모듈 관계도: RdfResource에서 RdfInsightsService를 거쳐 두 계산 클래스, RdfRepository, JenaFusekiStorage로 이어지고, 점검 예외는 503 매퍼로 가야 함">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker></defs>
+
+      <g class="node"><rect x="245" y="10" width="230" height="44" rx="8"/><text x="360" y="37" text-anchor="middle">RdfResource</text></g>
+      <path class="edge" d="M360,54 L360,98" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="370" y="80">recompute* 호출</text>
+
+      <g class="node"><rect x="245" y="98" width="230" height="44" rx="8"/><text x="360" y="125" text-anchor="middle">RdfInsightsService</text></g>
+      <path class="edge" d="M300,142 L180,200" marker-end="url(#arrow)"/>
+      <path class="edge" d="M420,142 L540,200" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="360" y="178" text-anchor="middle">computeAndPersist</text>
+
+      <g class="node hot"><rect x="60" y="200" width="240" height="44" rx="8"/><text x="180" y="227" text-anchor="middle">CentralityComputation</text></g>
+      <g class="node hot"><rect x="420" y="200" width="240" height="44" rx="8"/><text x="540" y="227" text-anchor="middle">CommunityComputation</text></g>
+      <path class="edge" d="M180,244 L300,302" marker-end="url(#arrow)"/>
+      <path class="edge" d="M540,244 L420,302" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="360" y="268" text-anchor="middle">executeSparqlUpdate</text>
+      <text class="edge-label" x="360" y="283" text-anchor="middle">(예외를 삼킴)</text>
+
+      <g class="node"><rect x="245" y="302" width="230" height="44" rx="8"/><text x="360" y="329" text-anchor="middle">RdfRepository</text></g>
+      <path class="edge" d="M360,346 L360,390" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="370" y="372">위임</text>
+
+      <g class="node"><rect x="245" y="390" width="230" height="44" rx="8"/><text x="360" y="417" text-anchor="middle">JenaFusekiStorage</text></g>
+      <path class="edge" d="M360,434 L360,478" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="370" y="460">점검/저디스크면 던짐</text>
+
+      <g class="node"><rect x="200" y="478" width="320" height="44" rx="8"/><text x="360" y="505" text-anchor="middle">RdfStorageMaintenanceException</text></g>
+      <path class="edge" d="M360,522 L360,550" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="370" y="540">JAX-RS 변환 (503)</text>
+
+      <g class="node"><rect x="200" y="550" width="320" height="44" rx="8"/><text x="360" y="577" text-anchor="middle">RdfStorageMaintenanceExceptionMapper</text></g>
+    </svg>
+    <div class="legend"><span class="swatch"></span>빨간색 칸 = 이슈 발생 지점</div>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <ol class="flow">
+      <li>관리자가 <code>POST /api/v1/rdf/insights/recompute-centrality?entityType=table</code> 을 호출하고 <code>authorizer.authorizeAdmin</code> 을 통과합니다.</li>
+      <li><code>RdfInsightsService.recomputeCentrality</code> → <code>CentralityComputation.computeAndPersist("table")</code></li>
+      <li><code>extractGraph</code> 가 Fuseki에서 SELECT로 그래프를 읽습니다(읽기는 정상).</li>
+      <li><code>PageRank.compute</code> 로 점수를 계산합니다.</li>
+      <li><code>persistScores</code> 가 <code>WITH &lt;graph&gt; DELETE ... ; INSERT DATA ...</code> 업데이트를 만들어 <code>repository.executeSparqlUpdate</code> 로 보냅니다.</li>
+      <li>Fuseki가 쓰기를 거절하거나, 시간 초과가 나거나, 점검 중이면 <code>JenaFusekiStorage</code> 가 예외를 던집니다(점검이면 <code>RdfStorageMaintenanceException</code>, 아니면 <code>RuntimeException</code>).</li>
+      <li class="hot"><code>persistScores</code> 의 <code>catch (Exception e)</code> 가 예외를 잡고 <code>LOG.error("Failed to persist centrality scores ...")</code> 만 남깁니다. <span class="badge hot">증상 발생</span></li>
+      <li class="hot"><code>computeAndPersist</code> 가 <code>new Result(safeType, scores.size(), iterations, converged)</code> 를 반환하고, 리소스가 <code>Response.ok(result)</code> 로 200을 응답합니다. <span class="badge hot">증상 발생</span></li>
+      <li class="hot"><code>recompute-communities</code> 도 <code>persistCommunities</code> 에서 <code>LOG.error("Failed to persist communities ...")</code> 를 남긴 뒤 200을 응답합니다. <span class="badge hot">증상 발생</span></li>
+    </ol>
+  </div>
+
+  <h2>모듈별 상세 동작</h2>
+
+  <div class="card hot">
+    <h3><code>CentralityComputation.java</code> <span class="badge role">서비스(계산 드라이버)</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>Fuseki에서 그래프를 읽어 PageRank를 돌리고 점수를 <code>om:insights/centrality/{type}</code> 그래프에 씁니다.</dd>
+      <dt>입력</dt><dd><code>entityType</code></dd>
+      <dt>동작</dt><dd>extract → compute → persist. persist는 SPARQL UPDATE 한 건을 보냅니다.</dd>
+      <dt>출력</dt><dd><code>Result(entityType, nodesScored, iterations, converged)</code>. 저장 성공 여부는 없습니다.</dd>
+      <dt>이슈 관계</dt><dd><strong>고칠 곳.</strong> 저장 예외를 삼키고, <code>:63</code> 에서 <code>persistScores</code> 를 호출한 뒤 <code>:64</code> 에서 곧바로 성공 <code>Result</code> 를 반환합니다.</dd>
+    </dl>
+    <pre><code><span class="hl"><span class="ln">166</span>    try {</span>
+<span class="hl"><span class="ln">167</span>      repository.executeSparqlUpdate(update.toString());</span>
+<span class="hl"><span class="ln">168</span>    } catch (Exception e) {</span>
+<span class="hl"><span class="ln">169</span>      LOG.error("Failed to persist centrality scores for {}", classLocalName, e);</span>
+<span class="hl"><span class="ln">170</span>    }</span></code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/rdf/insights/CentralityComputation.java#L166-L170">CentralityComputation.java:166-170</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>CommunityComputation.java</code> <span class="badge role">서비스(계산 드라이버)</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>Louvain 커뮤니티를 계산해 <code>om:insights/communities/{graphType}/{type}</code> 그래프에 저장합니다.</dd>
+      <dt>입력</dt><dd><code>entityType</code>, <code>graphType</code></dd>
+      <dt>동작</dt><dd>extract → compute → persist. 구조가 <code>CentralityComputation</code> 과 같습니다.</dd>
+      <dt>출력</dt><dd><code>Result(entityType, graphType, communities, membersTotal, modularity)</code></dd>
+      <dt>이슈 관계</dt><dd><strong>고칠 곳.</strong> 저장 예외를 삼킵니다.</dd>
+    </dl>
+    <pre><code><span class="hl"><span class="ln">226</span>    try {</span>
+<span class="hl"><span class="ln">227</span>      repository.executeSparqlUpdate(update.toString());</span>
+<span class="hl"><span class="ln">228</span>    } catch (Exception e) {</span>
+<span class="hl"><span class="ln">229</span>      LOG.error("Failed to persist communities for {} / {}", classLocalName, graphType, e);</span>
+<span class="hl"><span class="ln">230</span>    }</span></code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/rdf/insights/CommunityComputation.java#L226-L230">CommunityComputation.java:226-230</a>
+  </div>
+
+  <div class="card">
+    <h3><code>RdfResource.java</code> <span class="badge role">REST 리소스</span></h3>
+    <dl>
+      <dt>역할</dt><dd>인사이트 재계산 엔드포인트를 제공합니다.</dd>
+      <dt>입력</dt><dd><code>entityType</code> (, <code>graphType</code>)</dd>
+      <dt>동작</dt><dd>관리자 인가 후 서비스 결과를 <code>Response.ok</code> 로 감쌉니다. 자체 예외 변환은 없고 전역 ExceptionMapper에 의존합니다.</dd>
+      <dt>출력</dt><dd>200 + <code>Result</code></dd>
+      <dt>이슈 관계</dt><dd>직접 원인은 아닙니다. 다만 OpenAPI 응답 설명에 저장 실패(500/503)가 없고, 503은 "RDF service not enabled"로만 적혀 있습니다(<a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/resources/rdf/RdfResource.java#L441">:441</a>, <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/resources/rdf/RdfResource.java#L466">:466</a>).</dd>
+    </dl>
+    <pre><code><span class="ln">451</span>    authorizer.authorizeAdmin(securityContext);
+<span class="ln">452</span>    return Response.ok(insightsService().recomputeCentrality(entityType)).build();</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/resources/rdf/RdfResource.java#L451-L452">RdfResource.java:451-452</a>
+  </div>
+
+  <div class="card">
+    <h3><code>RdfInsightsService.java</code> <span class="badge role">서비스 파사드</span></h3>
+    <dl>
+      <dt>역할</dt><dd>리소스와 계산 클래스 사이의 얇은 위임 계층입니다.</dd>
+      <dt>입력</dt><dd>리소스의 재계산 호출</dd>
+      <dt>동작</dt><dd>각 계산 클래스의 <code>computeAndPersist</code> 에 위임합니다.</dd>
+      <dt>출력</dt><dd>계산 클래스의 <code>Result</code></dd>
+      <dt>이슈 관계</dt><dd>위임만 하므로 변경이 필요 없을 가능성이 높습니다. <span class="badge guess">추정</span></dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/rdf/insights/RdfInsightsService.java#L33-L39">RdfInsightsService.java:33-39</a>
+  </div>
+
+  <div class="card">
+    <h3><code>RdfRepository.java</code> <span class="badge role">저장소 파사드</span></h3>
+    <dl>
+      <dt>역할</dt><dd>SPARQL 업데이트를 저장소 구현에 넘깁니다.</dd>
+      <dt>입력</dt><dd>SPARQL UPDATE 문자열</dd>
+      <dt>동작</dt><dd><code>executeSparqlUpdate</code> 는 RDF가 비활성이면 <code>IllegalStateException("RDF not enabled")</code> 를 던지고, 아니면 storage에 위임합니다.</dd>
+      <dt>출력</dt><dd>저장소의 쓰기 결과. 예외는 그대로 전달합니다.</dd>
+      <dt>이슈 관계</dt><dd>전제 조건. 호출자가 예외를 잡지 않으면 위로 전파됩니다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/rdf/RdfRepository.java#L3996-L4002">RdfRepository.java:3996-4002</a>
+  </div>
+
+  <div class="card">
+    <h3><code>JenaFusekiStorage.java</code> <span class="badge role">저장소 구현</span></h3>
+    <dl>
+      <dt>역할</dt><dd>Fuseki에 SPARQL 업데이트를 실행합니다.</dd>
+      <dt>입력</dt><dd>SPARQL UPDATE 문자열</dd>
+      <dt>동작</dt><dd>서킷브레이커 확인 → 쓰기 실행 → 실패 시 예외 변환</dd>
+      <dt>출력</dt><dd>점검/저디스크면 <code>RdfStorageMaintenanceException</code> 을 풀어서 던지고, 그 외는 <code>RuntimeException("Failed to execute SPARQL update")</code> 로 감싸 던집니다.</dd>
+      <dt>이슈 관계</dt><dd>전제 조건. 저장소는 실패를 예외로 알리고 있습니다.</dd>
+    </dl>
+    <pre><code><span class="ln">1926</span>    } catch (Exception e) {
+<span class="ln">1927</span>      rethrowIfHeldBack(e);
+<span class="ln">1928</span>      LOG.error("Failed to execute SPARQL update on Fuseki", e);
+<span class="ln"></span>...
+<span class="ln">1932</span>      throw new RuntimeException("Failed to execute SPARQL update", e);</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/rdf/storage/JenaFusekiStorage.java#L1919-L1934">JenaFusekiStorage.java:1919-1934</a>,
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/rdf/storage/JenaFusekiStorage.java#L1126-L1136">JenaFusekiStorage.java:1126-1136</a>
+  </div>
+
+  <div class="card">
+    <h3><code>RdfStorageMaintenanceExceptionMapper.java</code> <span class="badge role">ExceptionMapper</span></h3>
+    <dl>
+      <dt>역할</dt><dd>점검 예외를 HTTP 응답으로 바꿉니다.</dd>
+      <dt>입력</dt><dd><code>RdfStorageMaintenanceException</code></dd>
+      <dt>동작</dt><dd>503과 <code>Retry-After</code>(최소 1초)를 설정합니다.</dd>
+      <dt>출력</dt><dd>503 + <code>Retry-After</code> 응답</dd>
+      <dt>이슈 관계</dt><dd>기대 동작은 이미 구현돼 있습니다. 계산 클래스가 예외를 전파하면 적용됩니다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/exception/RdfStorageMaintenanceExceptionMapper.java#L28-L34">RdfStorageMaintenanceExceptionMapper.java:28-34</a>
+  </div>
+
+  <div class="card">
+    <h3><code>CentralityComputationTest.java</code>, <code>CommunityComputationTest.java</code> <span class="badge role">테스트</span></h3>
+    <dl>
+      <dt>역할</dt><dd>두 계산 클래스의 기존 테스트입니다.</dd>
+      <dt>입력</dt><dd><code>executeSparqlUpdate</code> mock</dd>
+      <dt>동작</dt><dd>mock으로 <code>executeSparqlUpdate</code> 를 검증합니다.</dd>
+      <dt>출력</dt><dd>테스트 결과</dd>
+      <dt>이슈 관계</dt><dd>저장 실패 시 예외가 전파되는지 확인하는 테스트를 추가할 대상입니다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/test/java/org/openmetadata/service/rdf/insights/CentralityComputationTest.java#L125-L200">CentralityComputationTest.java:125-200</a>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li>일반 쓰기 실패(<code>RuntimeException</code>)의 HTTP 코드: 전역 <code>CatalogGenericExceptionMapper</code> 를 거쳐 500이 될 것으로 보이지만 매퍼 본문은 읽지 않았습니다. <span class="badge guess">추정</span></li>
+    <li><code>RdfStorageCircuitOpenException</code> 이 어떤 상태 코드로 매핑되는지 확인이 필요합니다. <code>exception/</code>, <code>resources/</code> 아래 매퍼 검색에서는 <code>RdfStorageMaintenanceExceptionMapper</code> 만 확인됐습니다.</li>
+    <li>읽기 쪽 <code>extractGraph</code> 도 같은 <code>catch</code> 패턴이라 읽기 실패가 빈 그래프로 취급되고 "엔티티 없음 → 건너뜀"이 됩니다(<a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/rdf/insights/CentralityComputation.java#L91-L97">CentralityComputation.java:91-97</a>, <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/rdf/insights/CommunityComputation.java#L101-L108">CommunityComputation.java:101-108</a>). 이슈 범위는 저장이지만 함께 볼 만합니다. <span class="badge guess">추정</span></li>
+    <li>DELETE와 INSERT DATA를 한 요청으로 보내므로, 실패 시 부분 적용 여부는 Fuseki 동작에 달려 있습니다(미확인).</li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul class="files">
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/rdf/insights/CentralityComputation.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/rdf/insights/CentralityComputation.java</code></a> — PageRank 결과 저장, 예외 삼킴 지점</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/rdf/insights/CommunityComputation.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/rdf/insights/CommunityComputation.java</code></a> — Louvain 결과 저장, 예외 삼킴 지점</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/rdf/insights/RdfInsightsService.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/rdf/insights/RdfInsightsService.java</code></a> — 리소스와 계산 클래스 연결</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/resources/rdf/RdfResource.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/resources/rdf/RdfResource.java</code></a> — 두 POST 엔드포인트와 OpenAPI 응답 정의</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/rdf/RdfRepository.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/rdf/RdfRepository.java</code></a> — <code>executeSparqlUpdate</code> 위임</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/rdf/storage/JenaFusekiStorage.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/rdf/storage/JenaFusekiStorage.java</code></a> — 쓰기 실패 변환, 점검 예외 재던짐</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/rdf/storage/RdfStorageMaintenanceException.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/rdf/storage/RdfStorageMaintenanceException.java</code></a> — 503 대상 예외</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/exception/RdfStorageMaintenanceExceptionMapper.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/exception/RdfStorageMaintenanceExceptionMapper.java</code></a> — 503 + Retry-After 매핑</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/test/java/org/openmetadata/service/rdf/insights/CentralityComputationTest.java"><code>openmetadata-service/src/test/java/org/openmetadata/service/rdf/insights/CentralityComputationTest.java</code></a> — 기존 테스트</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/test/java/org/openmetadata/service/rdf/insights/CommunityComputationTest.java"><code>openmetadata-service/src/test/java/org/openmetadata/service/rdf/insights/CommunityComputationTest.java</code></a> — 기존 테스트</li>
+  </ul>
+
+  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+<!-- codebase-map:start -->
+<!-- codebase-map: 측정용 블록 (inject_snippet.py가 자동 삽입, 직접 수정하지 말 것) -->
+<!-- 1) manifest: HTML이 "고칠 곳"이라고 판단한 파일 목록 (관련도 높은 순, 저장소 루트 기준 상대 경로) -->
+<script type="application/json" id="codebase-map-manifest">{"issue": "KB-43", "generated_at": "2026-12-25T16:49:33+00:00", "files": ["openmetadata-service/src/main/java/org/openmetadata/service/rdf/insights/CentralityComputation.java", "openmetadata-service/src/main/java/org/openmetadata/service/rdf/insights/CommunityComputation.java", "openmetadata-service/src/test/java/org/openmetadata/service/rdf/insights/CentralityComputationTest.java", "openmetadata-service/src/test/java/org/openmetadata/service/rdf/insights/CommunityComputationTest.java", "openmetadata-service/src/main/java/org/openmetadata/service/resources/rdf/RdfResource.java"]}</script>
+
+<!-- 2) 피드백 패널 -->
+<style>
+  #cbm-feedback { position: fixed; right: 16px; bottom: 16px; z-index: 2147483647;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #fff; color: #1f2328; border: 1px solid #d0d7de; border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12); padding: 12px 14px; width: 260px; }
+  #cbm-feedback p { margin: 0 0 8px; font-weight: 600; }
+  #cbm-feedback .cbm-row { display: flex; gap: 6px; }
+  #cbm-feedback button { flex: 1; padding: 6px 4px; border: 1px solid #d0d7de; border-radius: 6px;
+    background: #f6f8fa; color: inherit; font: inherit; cursor: pointer; }
+  #cbm-feedback button:hover:not(:disabled) { background: #eaeef2; }
+  #cbm-feedback button:disabled { cursor: default; opacity: .55; }
+  #cbm-feedback button.cbm-picked { border-color: #0969da; background: #ddf4ff; }
+  #cbm-feedback textarea { box-sizing: border-box; width: 100%; margin: 8px 0 6px; padding: 6px 8px;
+    border: 1px solid #d0d7de; border-radius: 6px; background: #fff; color: inherit; font: inherit; resize: vertical; }
+  #cbm-feedback .cbm-msg { margin-top: 8px; color: #59636e; min-height: 1em; }
+  #cbm-feedback .cbm-close { position: absolute; top: 4px; right: 8px; border: 0; background: none;
+    flex: none; padding: 2px; color: #59636e; }
+</style>
+<div id="cbm-feedback" role="region" aria-label="분석 피드백">
+  <button class="cbm-close" type="button" aria-label="닫기">×</button>
+  <p>이 분석이 이슈 파악에 도움이 됐나요?</p>
+  <div class="cbm-row">
+    <button type="button" data-vote="helpful">도움됨</button>
+    <button type="button" data-vote="not_helpful">도움 안 됨</button>
+    <button type="button" data-vote="wrong">분석 오류</button>
+  </div>
+  <textarea rows="3" maxlength="1000" aria-label="의견" placeholder="의견을 남겨 주세요 (선택)"></textarea>
+  <div class="cbm-row"><button type="button" class="cbm-save">저장</button></div>
+  <div class="cbm-msg" aria-live="polite"></div>
+</div>
+
+<!-- 3) 열람 기록 + 투표 전송 -->
+<script>
+(function () {
+  var SINK_URL = "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec";
+  var VIEWER_KEY = "codebase-map-viewer";
+  var LABELS = { helpful: "도움됨", not_helpful: "도움 안 됨", wrong: "분석 오류" };
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function getViewer(ask) {
+    var v = store(VIEWER_KEY);
+    if (!v && ask) {
+      v = (window.prompt("측정용으로 GitHub 아이디를 입력해 주세요 (처음 한 번만 물어봐요)") || "").trim();
+      if (v) store(VIEWER_KEY, v);
+    }
+    return v;
+  }
+
+  var manifest;
+  try { manifest = JSON.parse(document.getElementById("codebase-map-manifest").textContent); } catch (e) { return; }
+  var issue = manifest.issue;
+  var voteKey = "codebase-map-vote:" + issue;
+
+  // --- 열람 기록 (실패해도 HTML 사용에는 영향 없음)
+  try {
+    var viewPayload = JSON.stringify({ type: "view", issue: issue, viewer: getViewer(true) || "unknown",
+                                       page: String(location.href).slice(0, 200) });
+    if (navigator.sendBeacon) navigator.sendBeacon(SINK_URL, new Blob([viewPayload], { type: "text/plain" }));
+    else fetch(SINK_URL, { method: "POST", mode: "no-cors", body: viewPayload });
+  } catch (e) {}
+
+  // --- 투표 + 의견 (저장한 뒤에도 바꿔서 다시 저장할 수 있다)
+  var panel = document.getElementById("cbm-feedback");
+  var msg = panel.querySelector(".cbm-msg");
+  var buttons = panel.querySelectorAll("button[data-vote]");
+  var opinion = panel.querySelector("textarea");
+  var saveButton = panel.querySelector(".cbm-save");
+  var picked = null;
+  panel.querySelector(".cbm-close").onclick = function () { panel.style.display = "none"; };
+
+  function pick(vote) {
+    picked = vote;
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i].getAttribute("data-vote") === vote;
+      buttons[i].className = on ? "cbm-picked" : "";
+      buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) buttons[i].disabled = busy;
+    opinion.disabled = saveButton.disabled = busy;
+  }
+
+  function save() {
+    if (!picked) { msg.textContent = "세 가지 중 하나를 먼저 골라 주세요."; return; }
+    var viewer = getViewer(true);
+    if (!viewer) { msg.textContent = "GitHub 아이디가 있어야 저장할 수 있어요."; return; }
+    var data = { vote: picked, reason: opinion.value.trim() };
+    setBusy(true);
+    msg.textContent = "저장 중...";
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(SINK_URL, { method: "POST",
+                      body: JSON.stringify({ type: "vote", issue: issue, viewer: viewer, vote: data.vote,
+                                             reason: data.reason, update: true }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.ok) {
+          store(voteKey, JSON.stringify(data));
+          saveButton.textContent = "수정 저장";
+          msg.textContent = res.updated ? "수정했어요." : "저장했어요. 나중에 바꿀 수 있어요.";
+        } else if (res.error === "already_voted") {
+          msg.textContent = "수정 실패: 이미 '" + (LABELS[res.vote] || res.vote) + "'(으)로 저장돼 있어요.";
+        } else { msg.textContent = "저장 실패: " + res.error; }
+      })
+      .catch(function () { msg.textContent = "저장에 실패했어요. 잠시 후 다시 눌러 주세요."; })
+      .then(function () { setBusy(false); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { pick(this.getAttribute("data-vote")); };
+  }
+  saveButton.onclick = save;
+
+  try {
+    var previous = JSON.parse(store(voteKey));
+    if (previous && LABELS[previous.vote]) {
+      pick(previous.vote);
+      opinion.value = previous.reason || "";
+      saveButton.textContent = "수정 저장";
+      msg.textContent = "이전에 저장한 내용이에요. 바꿔서 다시 저장할 수 있어요.";
+    }
+  } catch (e) {}
+})();
+</script>
+<!-- codebase-map:end -->
+</body>
+</html>
