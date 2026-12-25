@@ -1,0 +1,19 @@
+{
+  "title": "RDF 인사이트 재계산의 저장 실패를 오류 응답으로 전달",
+  "summary": "중심성·커뮤니티 저장 단계에서 SPARQL UPDATE 예외를 삼키던 try/catch 를 없애, 저장에 실패하면 성공 결과를 반환하지 않고 예외가 호출자에게 전달되게 했습니다. 점검·저디스크 거절은 기존 매퍼를 통해 503 + Retry-After 로, 그 밖의 저장 실패는 기존 전역 예외 처리에 따라 500 으로 응답할 것으로 예상합니다.",
+  "changes": [
+    {
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/rdf/insights/CentralityComputation.java",
+      "change": "`persistScores` 에서 저장 예외를 잡아 로그만 남기던 try/catch 를 제거했습니다."
+    },
+    {
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/rdf/insights/CommunityComputation.java",
+      "change": "`persistCommunities` 에서 저장 예외를 잡아 로그만 남기던 try/catch 를 제거했습니다."
+    },
+    {
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/resources/rdf/RdfResource.java",
+      "change": "두 재계산 API 의 OpenAPI 응답 설명에 500 을 추가하고 503 설명에 저장소 점검·디스크 부족을 덧붙였습니다."
+    }
+  ],
+  "plan_differences": []
+}

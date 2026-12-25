@@ -1,7 +1,7 @@
 {
   "issue": 43,
   "revision": 1,
-  "status": "approved",
+  "status": "pr_opened",
   "code_repo": "open-metadata/OpenMetadata",
   "code_sha": "4694e12c2a2f26727ebb51803ed5d3711961cb8b",
   "doc": "docs/issues/43-rdf-recompute-200-on-failed-save.html",
@@ -15,5 +15,6 @@
     "test_hashes_sha256": "45a29bf31ef43e002cf4ebd406e94f4b3bb430ef04ac3c016ebb12f4fbb04e1d"
   },
   "comment_id": 8071566395,
-  "blocked": ""
+  "blocked": "",
+  "pr_number": 45
 }
