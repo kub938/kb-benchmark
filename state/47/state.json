@@ -1,14 +1,19 @@
 {
   "issue": 47,
   "revision": 1,
-  "status": "waiting_review",
+  "status": "approved",
   "code_repo": "open-metadata/OpenMetadata",
   "code_sha": "4694e12c2a2f26727ebb51803ed5d3711961cb8b",
   "doc": "docs/issues/47-permission-debugger-shows-allowed.html",
   "doc_url": "https://kub938.github.io/kb-benchmark/issues/47-permission-debugger-shows-allowed.html",
   "solution_doc": "docs/solutions/47-permission-debugger-shows-allowed.html",
   "solution_url": "https://kub938.github.io/kb-benchmark/solutions/47-permission-debugger-shows-allowed.html",
-  "approved": null,
+  "approved": {
+    "at": "2026-12-25T18:03:35Z",
+    "revision": 1,
+    "request": "",
+    "test_hashes_sha256": "0b0c8e0cf1636056a032354b8df494609a7e73582724c8b71a00cf956c1b751f"
+  },
   "comment_id": 8072651856,
   "blocked": ""
 }
