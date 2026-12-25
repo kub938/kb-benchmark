@@ -4,7 +4,7 @@ name: User Review
 # 버튼 → Apps Script(승인 비밀번호 확인) → repository_dispatch → 이 워크플로
 #   reanalyze      이슈 분석 다시          → issue-analysis → solution-prepare → test-prepare
 #   rewrite-tests  테스트 코드 다시 작성    → test-prepare
-#   implement      해결 방안 구현 및 테스트 → implement → code-review
+#   implement      해결 방안 구현 및 테스트 → implement → pull-request-test, code-review
 
 on:
   repository_dispatch:
@@ -124,6 +124,19 @@ jobs:
       request: ${{ github.event.client_payload.request }}
     secrets: inherit
 
+  test:
+    name: PR 테스트
+    needs: [check, implement]
+    if: ${{ !cancelled() && needs.implement.outputs.pr_number != '' }}
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+      statuses: write
+    uses: ./.github/workflows/pull-request-test.yml
+    with:
+      pr_number: ${{ needs.implement.outputs.pr_number }}
+
   review:
     name: 코드 리뷰
     needs: [check, implement]
@@ -140,7 +153,7 @@ jobs:
   report-failure:
     name: 실패 알림
     # 구현 실패는 implement.yml 이 이유와 함께 따로 알린다
-    needs: [check, analysis, solution, tests, review]
+    needs: [check, analysis, solution, tests, test, review]
     if: ${{ !cancelled() && contains(needs.*.result, 'failure') }}
     runs-on: ubuntu-latest
     permissions:
@@ -150,6 +163,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           ISSUE: ${{ github.event.client_payload.issue }}
-          STAGE: ${{ needs.check.result == 'failure' && '요청 확인' || needs.analysis.result == 'failure' && '이슈 분석' || needs.solution.result == 'failure' && '해결 방안 준비' || needs.tests.result == 'failure' && '테스트 준비' || '코드 리뷰' }}
+          STAGE: ${{ needs.check.result == 'failure' && '요청 확인' || needs.analysis.result == 'failure' && '이슈 분석' || needs.solution.result == 'failure' && '해결 방안 준비' || needs.tests.result == 'failure' && '테스트 준비' || needs.test.result == 'failure' && 'PR 테스트' || '코드 리뷰' }}
         run: |
           gh issue comment "$ISSUE" --body "⚠️ **${STAGE}** 단계에서 멈췄습니다. [실행 기록](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})을 확인한 뒤, 같은 화면의 **Re-run failed jobs**로 이어서 실행할 수 있습니다."

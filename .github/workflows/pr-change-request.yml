@@ -73,6 +73,19 @@ jobs:
       pr_number: ${{ github.event.issue.number }}
     secrets: inherit
 
+  test:
+    name: PR 테스트
+    needs: [check, implement]
+    if: ${{ !cancelled() && needs.implement.outputs.pr_number != '' }}
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+      statuses: write
+    uses: ./.github/workflows/pull-request-test.yml
+    with:
+      pr_number: ${{ needs.implement.outputs.pr_number }}
+
   review:
     name: 코드 리뷰
     needs: [check, implement]
@@ -89,7 +102,7 @@ jobs:
   report-failure:
     name: 실패 알림
     # 수정 실패는 implement.yml 이 이유와 함께 따로 알린다
-    needs: [check, review]
+    needs: [check, test, review]
     if: ${{ !cancelled() && contains(needs.*.result, 'failure') }}
     runs-on: ubuntu-latest
     permissions:
@@ -100,6 +113,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.issue.number }}
-          STAGE: ${{ needs.check.result == 'failure' && '요청 확인' || '코드 리뷰' }}
+          STAGE: ${{ needs.check.result == 'failure' && '요청 확인' || needs.test.result == 'failure' && 'PR 테스트' || '코드 리뷰' }}
         run: |
           gh pr comment "$PR_NUMBER" --body "⚠️ **${STAGE}** 단계에서 멈췄습니다. [실행 기록](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})을 확인한 뒤 **Re-run failed jobs**로 이어서 실행할 수 있습니다."
