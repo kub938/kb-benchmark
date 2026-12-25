@@ -36,6 +36,7 @@ jobs:
           CODEBASE_MAP_TOKEN: ${{ secrets.CODEBASE_MAP_TOKEN }}
         run: |
           cp -R .github/doc-feedback "$TOOL"
+          cp .github/issue-resolution/record_cost.sh "$TOOL/"
           if [ "$(jq '.improvements | length' "$FOLDER/improvements.json")" != 0 ]; then
             APPLIED_AT="$(git log -1 --format=%cI -- "$FOLDER/improvements.json")"; export APPLIED_AT
           fi
@@ -44,6 +45,7 @@ jobs:
           jq -r '"최근 \(.weeks)주 투표 \(.all.votes)건, 부정 \(.all.negative)건"' .feedback/stats.json >> "$GITHUB_STEP_SUMMARY"
 
       - name: Claude 개선안 작성
+        id: claude
         if: steps.collect.outputs.ready == 'true'
         uses: anthropics/claude-code-action@d5bb3f4e60fb9de377ffdd760488cd5aaa44232a
         with:
@@ -56,6 +58,12 @@ jobs:
             --permission-mode default
             --allowedTools "Read,Write,Glob,Grep"
             --disallowedTools "WebFetch,WebSearch,Bash,Monitor,Edit"
+
+      - name: 비용 기록
+        if: ${{ !cancelled() && steps.claude.outputs.execution_file != '' }}
+        env:
+          TRANSCRIPT: ${{ steps.claude.outputs.execution_file }}
+        run: bash "$TOOL/record_cost.sh" "프롬프트 개선안" "$TRANSCRIPT"
 
       - name: 검사하고 PR 만들기
         if: steps.collect.outputs.ready == 'true'

@@ -29,8 +29,8 @@ for attempt in 1 2 3 4 5 6; do
   mkdir -p "$S"
   cp -R "$DIR/." "$S/"
   if [ -n "$HTML" ]; then
-    # 제목이 바뀌어 파일 이름이 달라져도 이슈마다 문서는 하나만 둔다
-    rm -f "$W/site/docs/issues/${ISSUE}"-*.html
+    # 제목이 바뀌어 파일 이름이 달라져도 폴더마다 이슈의 문서는 하나만 둔다
+    rm -f "$W/site/$(dirname "$DEST")/${ISSUE}"-*.html
     mkdir -p "$W/site/$(dirname "$DEST")"
     cp "$HTML" "$W/site/$DEST"
   fi

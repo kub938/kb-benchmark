@@ -5,7 +5,7 @@ name: Issue Analysis
 #  2) 모듈 관계도(module-map/)를 현재 코드로 갱신하고, Claude가 원인 모듈을 고른 뒤 이어진 파일을 후보로 펼친다
 #  3) Claude가 이슈와 해결에 필요한 모듈 관계를 분석하고, 다른 Claude가 그 결과만 보고 설명 HTML을 만든다
 #  4) HTML에 투표·의견 패널을 넣고 예측 파일 목록을 구글 시트로 보낸다
-#  5) 문서 브랜치에 올리고(GitHub Pages) 이슈에 링크와 요약을 댓글로 단다. 다음 단계가 쓸 분석 결과도 state/<이슈번호>/ 에 저장한다
+#  5) 문서 브랜치에 올리고(GitHub Pages), 다음 단계가 쓸 분석 결과를 state/<이슈번호>/ 에 저장한다. 댓글은 해결 방안까지 나온 뒤 solution-prepare.yml 이 단다
 #  6) 이번에 읽은 파일의 설명을 관계도에 저장한다. 다음 이슈가 이어서 쓴다
 
 on:
@@ -25,7 +25,7 @@ jobs:
     timeout-minutes: 45
     permissions:
       contents: write
-      issues: write
+      issues: read
     env:
       CODE_REPO: open-metadata/OpenMetadata
       MAP_REF: main
@@ -79,6 +79,7 @@ jobs:
               echo "# 다시 분석하며 확인할 내용"
               echo
               echo "사용자가 이전 분석(\`.issue/previous-analysis.md\`)을 보고 아래 의견을 남겼다. 의견을 코드에서 확인하고, 맞으면 분석에 반영한다."
+              echo "어떻게 고칠지에 대한 의견은 다음 단계(해결 방안)가 따로 받으므로 분석에 섞지 않는다."
               echo "코드와 다르면 따르지 말고 '추가로 확인할 점'에 근거를 적는다. 이전 분석은 틀렸을 수 있으므로 그대로 옮기지 않는다."
               echo
               printf '%s\n' "$REQUEST"
@@ -190,34 +191,30 @@ jobs:
           python3 "$TOOL/doc-feedback/inject_snippet.py" "$KEY" "$DOC" .issue/manifest.json "$DOC"
           echo "path=$DOC" >> "$GITHUB_OUTPUT"
 
-      - name: 문서 게시와 이슈 댓글
+      - name: 문서 게시
         env:
           GH_TOKEN: ${{ github.token }}
           DOC: ${{ steps.doc.outputs.path }}
+          REQUEST: ${{ inputs.reanalysis_request }}
           CODE_SHA: ${{ steps.prep.outputs.sha }}
         run: |
           URL="$(jq -r .pages_base_url "$TOOL/doc-feedback/config.json")/${DOC#docs/}"
           STATE="$RUNNER_TEMP/new-state"; mkdir -p "$STATE"
           cp .issue/issue.json .issue/analysis.md .issue/manifest.json "$STATE/"
-          cp "$DOC" "$STATE/doc.html"
+          if jq -e '(.problem | strings) and (.result | strings) and (.causes | length > 0)' .issue/summary.json > /dev/null 2>&1; then
+            cp .issue/summary.json "$STATE/issue-summary.json"
+          else
+            echo "::warning::댓글용 요약(.issue/summary.json)이 없어 댓글에 이슈 요약을 넣지 못함"
+          fi
           # 회차는 이어서 센다. 새로 분석했으므로 이전 승인은 지운다
           bash "$TOOL/issue-resolution/issue_state.sh" load "$ISSUE_NUMBER" "$RUNNER_TEMP/old-state"
+          # 다시 분석해도 어떤 계획을 보고 남긴 요청인지 알 수 있게 이전 해결 방안을 넘긴다
+          if [ -n "$REQUEST" ]; then cp "$RUNNER_TEMP/old-state/solution-plan.json" "$STATE/previous-solution-plan.json" 2>/dev/null || true; fi
           REVISION="$(jq -r '.revision // 0' "$RUNNER_TEMP/old-state/state.json" 2>/dev/null || echo 0)"
           jq -n --argjson issue "$ISSUE_NUMBER" --argjson revision "$REVISION" --arg sha "$CODE_SHA" --arg repo "$CODE_REPO" --arg doc "$DOC" --arg url "$URL" \
-            '{issue: $issue, revision: $revision, status: "analyzed", code_repo: $repo, code_sha: $sha, doc: $doc, doc_url: $url, approved: null}' > "$STATE/state.json"
+            '{issue: $issue, revision: $revision, status: "analyzed", code_repo: $repo, code_sha: $sha, doc: $doc, doc_url: $url,
+              solution_doc: ($doc | sub("^docs/issues/"; "docs/solutions/")), solution_url: ($url | sub("/issues/"; "/solutions/")), approved: null}' > "$STATE/state.json"
           REPLACE=1 bash "$TOOL/issue-resolution/issue_state.sh" save "$ISSUE_NUMBER" "$STATE" "docs: explain issue #${ISSUE_NUMBER}" "$DOC" "$DOC"
-
-          OUT="$RUNNER_TEMP/comment.md"
-          if grep -q __DOC_LINK__ .issue/comment.md 2>/dev/null; then
-            sed "s#__DOC_LINK__#${URL}#g" .issue/comment.md > "$OUT"
-          else
-            printf '## 📄 이슈 설명 문서\n\n**[이슈 설명 문서 열기](%s)**\n' "$URL" > "$OUT"
-          fi
-          {
-            printf '\n분석한 코드: [%s main (%s)](https://github.com/%s/tree/%s)\n' "$CODE_REPO" "${CODE_SHA:0:9}" "$CODE_REPO" "$CODE_SHA"
-            printf '\n_(Pages 반영까지 1~2분 걸릴 수 있어요. 이어서 해결 방안과 테스트 코드를 준비하고, 끝나면 다시 알려 드려요)_\n'
-          } >> "$OUT"
-          gh issue comment "$ISSUE_NUMBER" --body-file "$OUT"
 
       - name: 관계도에 저장
         env:
@@ -239,6 +236,10 @@ jobs:
           cp "docs/issues/${ISSUE_NUMBER}"-*.html "$R/doc.html" 2>/dev/null || true
           cp "$RUNNER_TEMP/analysis-transcript.json" "$R/transcript.json" 2>/dev/null || true
           if [ -n "$WRITE_LOG" ]; then cp "$WRITE_LOG" "$R/write-transcript.json"; fi
+          C="$TOOL/issue-resolution/record_cost.sh"
+          bash "$C" "원인 모듈 고르기" "$RUNNER_TEMP/pick-transcript.json"
+          bash "$C" "이슈 분석" "$RUNNER_TEMP/analysis-transcript.json"
+          bash "$C" "설명 문서 작성" "$WRITE_LOG"
           for f in pick-transcript map expand candidates merge; do cp "$RUNNER_TEMP/$f.json" "$R/" 2>/dev/null || true; done
           cp .issue/analysis.md .issue/pick.json .issue/notes.json .issue/candidates.md "$R/" 2>/dev/null || true
           jq -n --arg issue "$ISSUE_NUMBER" --arg sha "$CODE_SHA" '{issue: $issue, code_sha: $sha}' > "$R/meta.json"

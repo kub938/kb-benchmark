@@ -1,10 +1,10 @@
 name: Test Prepare
 
-# 통과 기준마다 테스트 코드를 쓰고, 수정 전 코드에서 실패하는지 확인한 뒤 검토 화면을 올린다.
+# 통과 기준마다 테스트 코드를 쓰고, 수정 전 코드에서 실패하는지 확인한 뒤 해결 방안 문서에 넣는다.
 # issue-opened.yml 과 user-review.yml 이 부른다.
 #  1) 분석한 코드를 issue/<번호>/before-fix 브랜치로 올린다
 #  2) Claude가 테스트를 쓰고, 다른 컴퓨터에서 실행한다. 이슈를 재현하지 못하면 이유를 주고 한 번 더 쓰게 한다
-#  3) 테스트를 issue/<번호>/fix 브랜치에 올리고, 설명 문서에 해결 방안, 테스트, 검토 버튼을 넣는다
+#  3) 테스트를 issue/<번호>/fix 브랜치에 올리고, 해결 방안 문서에 테스트와 검토 버튼을 넣는다
 
 on:
   workflow_call:
@@ -173,7 +173,7 @@ jobs:
           S="$RUNNER_TEMP/tool/issue-resolution"; T="$RUNNER_TEMP/tests"; STATE="$RUNNER_TEMP/state"
           bash "$S/issue_state.sh" load "$ISSUE_NUMBER" "$STATE"
           # 이전 회차의 테스트와 승인은 지운다
-          rm -f "${STATE:?}"/{test-list,test-hashes,before-fix-result,change-summary,code-review}.json "${STATE:?}/tests.patch"
+          rm -f "${STATE:?}"/{test-list,test-hashes,before-fix-result,change-summary,code-review}.json "${STATE:?}/tests.patch" "${STATE:?}/doc.html"
           cp "$T/test-list.json" "$STATE/" 2>/dev/null || true
           REASON=""
           if [ "$BLOCKED" = true ]; then
@@ -198,26 +198,18 @@ jobs:
             gh auth setup-git
             git push -q --force "https://github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/issue/${ISSUE_NUMBER}/fix"
           fi
-          jq --arg reason "$REASON" '.revision += 1 | .status = (if $reason == "" then "waiting_review" else "tests_not_ready" end) | .blocked = $reason | .approved = null' "$STATE/state.json" > "$RUNNER_TEMP/state.json"
+          jq --arg reason "$REASON" '.revision += 1 | .status = (if $reason == "" then "waiting_review" else "tests_not_ready" end) | .blocked = $reason | .approved = null
+            # 문서를 나누기 전에 분석한 이슈에는 해결 방안 문서의 위치가 없다
+            | .solution_doc //= (.doc | sub("^docs/issues/"; "docs/solutions/")) | .solution_url //= (.doc_url | sub("/issues/"; "/solutions/"))' "$STATE/state.json" > "$RUNNER_TEMP/state.json"
           mv "$RUNNER_TEMP/state.json" "$STATE/state.json"
-          python3 "$S/render_user_review_page.py" "$STATE" "$RUNNER_TEMP/review.html"
-          DOC="$(jq -r .doc "$STATE/state.json")"
+          python3 "$S/render_solution_page.py" "$STATE" "$RUNNER_TEMP/review.html"
+          bash "$S/update_issue_comment.sh" "$ISSUE_NUMBER" "$STATE"
+          DOC="$(jq -r .solution_doc "$STATE/state.json")"
           REPLACE=1 bash "$S/issue_state.sh" save "$ISSUE_NUMBER" "$STATE" "docs: 이슈 #${ISSUE_NUMBER} 검토 화면 ($(jq -r .revision "$STATE/state.json")회차)" "$RUNNER_TEMP/review.html" "$DOC"
-
-          {
-            URL="$(jq -r .doc_url "$STATE/state.json")"
-            if [ -z "$REASON" ]; then
-              printf '## 🔎 검토해 주세요\n\n**[해결 방안과 테스트 코드 보기](%s)**\n\n' "$URL"
-              echo "테스트가 수정 전 코드에서 실패하는 것을 확인했습니다. 문서 아래쪽에서 다시 만들기를 요청하거나 구현을 시작할 수 있습니다."
-            else
-              printf '## ⚠️ 테스트 코드를 준비하지 못했습니다\n\n%s\n\n**[해결 방안 보기](%s)** · 문서 아래쪽에서 다시 만들기를 요청할 수 있습니다.\n' "$REASON" "$URL"
-            fi
-            printf '\n### 통과 기준\n'
-            jq -r '.criteria[] | "- **\(.id)** \(.text)"' "$STATE/solution-plan.json"
-            if [ "$(jq '.policy_questions | length' "$STATE/solution-plan.json")" != 0 ]; then
-              printf '\n### 승인하기 전에 정해 주세요\n'
-              jq -r '.policy_questions[] | "- \(.)"' "$STATE/solution-plan.json"
-            fi
-            printf '\n[실행 기록](%s/%s/actions/runs/%s) · _Pages 반영까지 1~2분 걸릴 수 있어요_\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
-          } > "$RUNNER_TEMP/comment.md"
-          gh issue comment "$ISSUE_NUMBER" --body-file "$RUNNER_TEMP/comment.md"
+          echo "테스트 작성 ${ATTEMPT}번 시도" >> "$GITHUB_STEP_SUMMARY"
+          # 댓글을 고치면 알림이 가지 않으므로, 멈췄을 때만 새 댓글로 알린다
+          if [ -n "$REASON" ]; then
+            printf '⚠️ **테스트 코드를 준비하지 못했습니다.** %s\n\n[해결 방안 문서](%s)에서 다시 만들기를 요청할 수 있습니다. [실행 기록](%s/%s/actions/runs/%s)\n' \
+              "$REASON" "$(jq -r .solution_url "$STATE/state.json")" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > "$RUNNER_TEMP/comment.md"
+            gh issue comment "$ISSUE_NUMBER" --body-file "$RUNNER_TEMP/comment.md"
+          fi

@@ -70,10 +70,10 @@ def body(folder, summary, result, reverted, title, out):
     for c in plan["criteria"]:
         mine = [t for t in result.get("tests", []) if c["id"] in t["criteria"]]
         rows.append(f"| {c['id']} | {cell(c['text'])} | " + "<br>".join(f"{'✅' if t['status'] == 'passed' else '❌'} `{cell(t['name'])}`" for t in mine) + " |")
-    write(out, f"이슈 #{state['issue']} · [이슈 분석과 해결 방안]({state['doc_url']})", "## 해결 내용", safe(summary.get("summary") or plan["solution"]),
+    write(out, f"이슈 #{state['issue']} · [이슈 설명]({state['doc_url']}) · [해결 방안]({state.get('solution_url') or state['doc_url']})", "## 해결 내용", safe(summary.get("summary") or plan["solution"]),
           *changes(summary, load(reverted, [])), "## 통과 기준\n\n| 기준 | 내용 | 테스트 |\n|---|---|---|\n" + "\n".join(rows), "## 테스트 결과\n\n" + tests(result),
           "## 다음에 할 일\n\n- 고칠 것이 있으면 이 PR에 `/fix 요청 내용` 댓글을 남겨 주세요. 고친 뒤 테스트와 코드 리뷰를 다시 합니다.\n"
-          "- 괜찮으면 직접 머지해 주세요. 머지한 뒤 `/test-after-merge` 댓글을 남기면 합쳐진 코드에서 테스트를 다시 돌립니다.\n"
+          "- 괜찮으면 직접 머지해 주세요. 머지하면 30분 안팎으로 합쳐진 코드에서 테스트를 다시 돌리고 이슈에 결과를 남깁니다. 바로 돌리려면 `/test-after-merge` 댓글을 남겨 주세요.\n"
           f"- 이 PR은 분석한 시점의 코드([`{state['code_sha'][:9]}`](https://github.com/{state['code_repo']}/tree/{state['code_sha']}))를 기준으로 하며, 머지해도 {state['code_repo']} 저장소에는 반영되지 않습니다.")
 
 

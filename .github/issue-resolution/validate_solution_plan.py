@@ -16,7 +16,7 @@ def text(value) -> bool:
 def problems(root: Path, plan) -> list:
     if not isinstance(plan, dict):
         return ["객체가 아님"]
-    out = [f"{key} 가 비어 있음" for key in ("cause", "solution") if not text(plan.get(key))]
+    out = [f"{key} 가 비어 있음" for key in ("cause", "summary", "solution") if not text(plan.get(key))]
     for key in ("steps", "impact", "alternatives", "policy_questions", "files", "criteria"):
         if not isinstance(plan.get(key), list):
             out.append(f"{key} 가 목록이 아님")

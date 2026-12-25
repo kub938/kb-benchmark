@@ -56,6 +56,11 @@ jobs:
             --permission-mode default
             --allowedTools "Read,Write,Edit,Glob,Grep"
             --disallowedTools "WebFetch,WebSearch,Bash,Monitor"
+      - name: 비용 기록
+        if: ${{ !cancelled() && steps.claude.outputs.execution_file != '' }}
+        env:
+          TRANSCRIPT: ${{ steps.claude.outputs.execution_file }}
+        run: bash "$TOOL/issue-resolution/record_cost.sh" "코드 리뷰" "$TRANSCRIPT"
       - name: PR 에 댓글
         env:
           GH_TOKEN: ${{ github.token }}
