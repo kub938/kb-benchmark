@@ -163,11 +163,7 @@ public final class CentralityComputation {
           .append("\"^^xsd:integer .\n");
     }
     update.append("} }");
-    try {
-      repository.executeSparqlUpdate(update.toString());
-    } catch (Exception e) {
-      LOG.error("Failed to persist centrality scores for {}", classLocalName, e);
-    }
+    repository.executeSparqlUpdate(update.toString());
   }
 
   private static String textValue(JsonNode row, String varName) {

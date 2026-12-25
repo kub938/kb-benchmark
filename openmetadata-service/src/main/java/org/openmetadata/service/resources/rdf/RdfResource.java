@@ -438,7 +438,11 @@ public class RdfResource {
       responses = {
         @ApiResponse(responseCode = "200", description = "Centrality computation result"),
         @ApiResponse(responseCode = "400", description = "Invalid entityType"),
-        @ApiResponse(responseCode = "503", description = "RDF service not enabled")
+        @ApiResponse(responseCode = "500", description = "Failed to persist centrality scores"),
+        @ApiResponse(
+            responseCode = "503",
+            description =
+                "RDF service not enabled, or writes are held back by storage maintenance or low disk space")
       })
   public Response recomputeCentrality(
       @Context SecurityContext securityContext,
@@ -463,7 +467,11 @@ public class RdfResource {
       responses = {
         @ApiResponse(responseCode = "200", description = "Community detection result"),
         @ApiResponse(responseCode = "400", description = "Invalid entityType or graphType"),
-        @ApiResponse(responseCode = "503", description = "RDF service not enabled")
+        @ApiResponse(responseCode = "500", description = "Failed to persist communities"),
+        @ApiResponse(
+            responseCode = "503",
+            description =
+                "RDF service not enabled, or writes are held back by storage maintenance or low disk space")
       })
   public Response recomputeCommunities(
       @Context SecurityContext securityContext,
