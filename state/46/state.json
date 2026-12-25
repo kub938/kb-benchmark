@@ -1,14 +1,19 @@
 {
   "issue": 46,
   "revision": 1,
-  "status": "waiting_review",
+  "status": "approved",
   "code_repo": "open-metadata/OpenMetadata",
   "code_sha": "4694e12c2a2f26727ebb51803ed5d3711961cb8b",
   "doc": "docs/issues/46-most-viewed-assets-team-filter-empty.html",
   "doc_url": "https://kub938.github.io/kb-benchmark/issues/46-most-viewed-assets-team-filter-empty.html",
   "solution_doc": "docs/solutions/46-most-viewed-assets-team-filter-empty.html",
   "solution_url": "https://kub938.github.io/kb-benchmark/solutions/46-most-viewed-assets-team-filter-empty.html",
-  "approved": null,
+  "approved": {
+    "at": "2026-12-25T18:03:21Z",
+    "revision": 1,
+    "request": "",
+    "test_hashes_sha256": "dc6a605fa40ef3184f16ff770d9d1a2cb99152ec0e02610da05e4169bda639cd"
+  },
   "comment_id": 8072643233,
   "blocked": ""
 }
