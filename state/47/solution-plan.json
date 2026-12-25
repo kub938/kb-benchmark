@@ -1,0 +1,59 @@
+{
+  "cause": "실제 접근 검사는 자산 소유자를 넘겨 정책을 모으므로, 사용자가 속하지 않은 소유 팀의 거부 규칙도 평가한다(openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/PolicyEvaluator.java:123). 권한 디버거는 리소스 컨텍스트를 만들어 두고도 `subjectContext.getPolicies(null)` 을 호출한다(openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/PermissionDebugService.java:421). 그래서 사용자 본인의 정책만 평가되고 소유 팀의 거부 규칙이 판단과 평가 단계에서 모두 빠진다.",
+  "summary": "권한 디버거도 실제 접근 검사처럼 자산 소유자를 반영해 정책을 모으도록 고쳐, 소유 팀의 거부 규칙이 판단 결과와 평가 단계에 나타나게 합니다.",
+  "solution": "디버거가 정책 목록을 가져올 때 `null` 대신 대상 자산의 소유자(`resourceContext.getOwners()`, 부모 소유자 포함)를 넘긴다. 소유 팀에서 거부 규칙만 더하는 처리는 `SubjectContext.getPolicies` 가 이미 하므로 그대로 쓴다. 특정 자산이 없는 확인(`resourceContext.isTypeLevel()`)은 지금처럼 `null` 을 넘긴다.",
+  "steps": [
+    "`PermissionDebugService.evaluatePoliciesWithTracking` 에서 `resourceContext.isTypeLevel()` 이면 `null`, 아니면 `resourceContext.getOwners()` 를 소유자 값으로 정한다.",
+    "그 값을 `subjectContext.getPolicies(...)` 에 넘기고, 기존 주석 \"Get all policies for the user\" 를 소유 팀의 거부 규칙도 포함한다는 내용으로 고친다."
+  ],
+  "files": [
+    {
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/PermissionDebugService.java",
+      "change": "`evaluatePoliciesWithTracking` 에서 자산이 지정된 경우 자산 소유자를 `getPolicies` 에 넘긴다.",
+      "reason": "원인이 있는 곳이다. 실제 접근 검사와 같은 정책 목록을 평가해야 판단이 일치한다.",
+      "new": false
+    }
+  ],
+  "impact": [
+    "`/permissions/debug/evaluate` 응답에서 소유 팀의 거부 규칙이 평가 단계(`source` 는 `TEAM_POLICY`)로 추가되고, 평가한 정책·규칙 수와 거부 규칙 수가 늘 수 있다. 화면의 권한 디버거는 이 응답을 그대로 그리므로 바꿀 필요가 없다.",
+    "소유 팀의 상위 팀에 직접 연결된 정책의 거부 규칙도 실제 검사와 똑같이 반영된다. 소유 팀의 기본 역할 정책은 실제 검사와 마찬가지로 반영되지 않는다.",
+    "특정 자산을 지정하지 않을 때 `getOwners()` 를 부르지 않아야 한다. 그냥 부르면 리소스 저장소를 mock 하지 않은 기존 `PermissionDebugServiceTest` 의 일부가 NPE 로 실패할 수 있다(코드를 읽고 판단했고 실행하지는 않았다).",
+    "`SubjectContext`, `PolicyEvaluator` 는 바꾸지 않으므로 실제 접근 결과는 달라지지 않는다."
+  ],
+  "criteria": [
+    {
+      "id": "AC-1",
+      "text": "사용자가 속하지 않은 팀이 테이블을 소유하고 그 팀의 정책이 `ViewBasic` 을 거부하며 사용자의 역할은 `ViewAll` 을 허용하는 상황에서, 그 테이블의 `ViewBasic` 을 디버거로 평가하면 `allowed` 는 false, `finalDecision` 은 `DENIED`, 이유는 \"Denied by explicit DENY rule(s)\" 가 되어야 한다."
+    },
+    {
+      "id": "AC-2",
+      "text": "AC-1 상황에서 평가하면 평가 단계 목록에 `source` 가 `TEAM_POLICY`, `sourceEntity` 이름이 소유 팀, `effect` 가 `deny`, `matched` 가 true 인 단계가 있어야 한다."
+    },
+    {
+      "id": "AC-3",
+      "text": "사용자가 속하지 않은 소유 팀의 정책에 `ViewBasic` 허용 규칙만 있고 사용자 본인에게는 허용 규칙이 없는 상황에서 평가하면, `finalDecision` 은 `DENIED`, 이유는 \"No matching ALLOW rules found\" 가 되어야 한다."
+    },
+    {
+      "id": "AC-4",
+      "text": "사용자의 역할이 작업을 허용하는 상황에서, 소유자가 없는 자산을 평가하거나 자산을 지정하지 않고 평가하면 지금처럼 `ALLOWED` 가 되고 사용자 본인의 정책만 평가 단계에 나와야 한다."
+    },
+    {
+      "id": "AC-5",
+      "text": "용어 자체에는 소유자가 없고 상위 용어집을 사용자가 속하지 않은 팀이 소유하며 그 팀의 정책이 용어의 `ViewBasic` 을 거부하는 상황에서, 사용자가 `ViewAll` 허용을 받았더라도 평가 결과는 `DENIED` 가 되어야 한다."
+    }
+  ],
+  "alternatives": [
+    {
+      "option": "디버거가 직접 판단하지 않고 `PolicyEvaluator.hasPermission` 의 결과를 최종 판단으로 쓴다.",
+      "reason": "평가 단계는 따로 만들어야 해서 판단과 단계 목록이 어긋날 수 있고, 바꾸는 범위도 더 크다."
+    },
+    {
+      "option": "디버거 안에서 소유 팀 정책을 따로 읽어 거부 규칙을 덧붙인다.",
+      "reason": "`SubjectContext.getPolicies` 의 소유 팀 처리를 중복 구현하게 되어 나중에 다시 어긋날 수 있다."
+    }
+  ],
+  "policy_questions": [
+    "실제 접근 검사는 관리자를 정책 평가 없이 통과시키고, 검토자(reviewer)는 허용 규칙 없이도 거부만 없으면 통과시킨다. 디버거는 둘 다 반영하지 않는다. \"디버거의 판단은 실제 접근 결과와 같아야 한다\"를 이것까지로 넓힐지 정해야 한다. 이번에는 이슈에 적힌 소유 팀 거부 규칙만 고치고 나머지는 별도 이슈로 둔다고 가정했다.",
+    "디버거는 지정한 자산을 읽지 못하면(잘못된 ID, 삭제된 자산 등) 경고만 남기고 자산 없이 평가해 `ALLOWED` 를 돌려줄 수 있다. 오류로 응답할지는 이번 범위에 넣지 않고 지금 동작을 유지한다고 가정했다."
+  ]
+}
