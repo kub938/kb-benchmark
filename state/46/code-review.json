@@ -1,0 +1,46 @@
+{
+  "verdict": "merge",
+  "summary": "머지해도 됩니다. 두 검색 엔진 모두 `MostViewedEntities` 의 팀 필터가 실제로 저장되는 `data.owner` 에 걸리고, 화면이 보내는 팀 이름과 저장된 소유자 이름도 같은 값이라 이슈가 해결됩니다. 기본 소유 규칙을 끄고 한 자산에 여러 팀을 소유자로 둔 환경에서만 일부 자산이 빠질 수 있으며, 이는 계획에 적힌 기존 집계 방식의 한계입니다.",
+  "criteria": [
+    {
+      "id": "AC-1",
+      "met": true,
+      "reason": "`ElasticSearchDataInsightAggregatorManager.buildSearchRequest` 385~393행: `MostViewedEntities` 는 `SUPPORTS_TEAM_FILTER` 와 `USES_OWNER_FIELD_FOR_TEAM_FILTER` 에 모두 있어 `data.owner` 의 terms 조건 하나만 붙고 `data.team` 조건은 없다. 인덱스에서 `data.owner` 는 `keyword` 이고 `WebAnalyticsEntityViewProcessor` 125행이 소유자의 `name` 을 저장하므로 정확히 일치한다."
+    },
+    {
+      "id": "AC-2",
+      "met": true,
+      "reason": "`OpenSearchDataInsightAggregatorManager.buildSearchRequestNew` 378~386행에 같은 분기가 있고, `listDataInsightChartResult` 가 이 메서드로 요청을 만든다."
+    },
+    {
+      "id": "AC-3",
+      "met": true,
+      "reason": "두 매니저 모두 `team` 을 쉼표로 나눠 terms 조건의 값 목록으로 넣으므로 `data.owner` 가 그중 하나인 문서가 모두 대상이 된다. 화면도 `axiosClient.ts` 26행의 `arrayFormat: 'comma'` 로 여러 팀을 쉼표로 이어 보낸다."
+    },
+    {
+      "id": "AC-4",
+      "met": true,
+      "reason": "`MostActiveUsers` 는 `USES_OWNER_FIELD_FOR_TEAM_FILTER` 에 없어 두 매니저 모두 전과 같이 `data.team` 을 쓰고 `data.owner` 조건은 붙지 않는다."
+    },
+    {
+      "id": "AC-5",
+      "met": true,
+      "reason": "두 매니저 모두 `team != null` 일 때만 팀 필터를 만들므로, 팀이 없으면 `data.owner` 나 `data.team` 조건이 붙지 않는다."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "medium",
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/apps/bundles/insights/workflows/webAnalytics/processors/WebAnalyticsEntityViewProcessor.java",
+      "line": 115,
+      "problem": "조회 기록에 소유자 목록의 첫 번째 소유자만 저장되어, 이제 이 값을 쓰는 팀 필터가 나머지 소유 팀을 찾지 못한다. 이번 PR 이 만든 문제는 아니며 승인된 계획의 영향 항목에 적혀 있다.",
+      "scenario": "기본으로 켜져 있는 `Multiple Users or Single Team Ownership` 규칙을 끄고 자산의 소유자를 `marketing`, `sales` 순서로 두면 `data.owner` 에는 `marketing` 만 저장된다. 이때 `team=sales` 로 조회하면 `sales` 도 소유한 이 자산이 차트에 나오지 않는다. 규칙이 켜져 있으면 팀 소유자가 하나뿐이라 생기지 않는다.",
+      "suggestion": "이번 머지를 막을 문제는 아니다. 여러 팀 소유를 지원해야 하면 별도 이슈로 모든 소유자 이름을 조회 기록에 저장하도록 스키마와 집계 코드를 바꾼다."
+    }
+  ],
+  "manual_checks": [
+    "실제 Elasticsearch 와 OpenSearch 에서 Data Insights 앱을 실행한 뒤 화면에서 팀을 하나, 여러 개 골라 차트에 해당 팀의 자산이 나오는지 확인한다. 추가된 테스트는 검색 요청의 조건만 확인하고 검색 엔진에 실제로 조회하지 않는다.",
+    "상위 데이터베이스나 스키마에서 물려받은 소유 팀의 자산도 결과에 나와도 되는지 확인한다. 이슈는 팀이 '직접 소유한' 자산이라고 적었지만, 집계 코드는 상속된 소유자를 구분하지 않는다.",
+    "팀과 이름이 같은 사용자가 소유한 자산이 결과에 섞여도 되는지 확인한다. 조회 기록의 `data.owner` 에는 이름만 있어 팀과 사용자를 구분하지 못한다."
+  ]
+}
