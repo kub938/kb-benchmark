@@ -856,6 +856,10 @@ public class ContextFileRepository extends EntityRepository<ContextFile> {
     public ContextFileUpdater(ContextFile original, ContextFile updated, Operation operation) {
       super(original, updated, operation);
       keepStoredContent(original, updated);
+      // A PUT body (CreateContextFile) has no shareConfig, so a PUT keeps the stored sharing.
+      if (operation == Operation.PUT && updated.getShareConfig() == null) {
+        updated.setShareConfig(original.getShareConfig());
+      }
       // Consolidated edits still need distinct timestamps for conditional processing writes.
       if (original.getUpdatedAt() != null && updated.getUpdatedAt() != null) {
         updated.setUpdatedAt(Math.max(updated.getUpdatedAt(), original.getUpdatedAt() + 1));
