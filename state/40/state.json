@@ -1,7 +1,7 @@
 {
   "issue": 40,
   "revision": 1,
-  "status": "approved",
+  "status": "pr_opened",
   "code_repo": "open-metadata/OpenMetadata",
   "code_sha": "9f1e9a844eebcc78f605c39ee0d2166fe346ab93",
   "doc": "docs/issues/40-noopclient-status-npe.html",
@@ -12,5 +12,6 @@
     "request": "",
     "test_hashes_sha256": "fc23ca3f594d4247abdf9dfbf9987e4228105c59bed80240e165b71cb65c493a"
   },
-  "blocked": ""
+  "blocked": "",
+  "pr_number": 41
 }
