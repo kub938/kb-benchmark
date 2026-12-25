@@ -7,7 +7,6 @@ Helpers with no area of their own. The ITs that name them, their callers' areas 
 ## service:
 서버 핵심 모듈. OpenMetadataApplication 이 서비스를 기동하고, Entity 가 저장소를 등록하며, TypeRegistry 가 사용자 정의 속성 스키마를, ResourceRegistry 가 리소스 권한을 관리한다.
 - 이 영역의 파일 1개 (폴더 전체 10개): FunctionList.java
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 7개 바뀜(Entity.java, JsonPatchMessageBodyReader.java, JsonPatchProvider.java, OpenMetadataApplication.java, OpenMetadataApplicationConfig.java, OpenMetadataServerHealthCheck.java 외 1개); 새 이름: getEntityRepositories, inheritedParentTerms, setFieldTags, getEntityTypesWithLifecycleStage, startCredentialVerifier, createAssetServlet, getDao, registerSamlServlets, isSamlServletRegistered, reconcileDeploymentSettings, settingsChangeWatcher, initialize 외 26개; 없어진 이름: registerMCPServer, registerHealthCheckJobs, registerAuthServlets, registerUserMetricsServlet, isHttps, registerDistributedRdfJobParticipant
 - 이어진 모듈: service:resources/policies, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, schema:type
 
 ## service:util
@@ -45,13 +44,11 @@ MySQL·Postgres DB 튜닝 도구. MysqlAutoTuner, PostgresAutoTuner가 테이블
 ## service:util/jdbi
 JDBI 설정과 DB 접근 보조. JdbiUtils 초기화, BindFQN, BindJson, BindUUID 등 바인더, AWS RDS·Azure 데이터베이스 인증 제공자, 느린 쿼리 로거 OMSqlLogger를 둔다.
 - 파일 16개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(OMSqlLogger.java); 이름은 그대로
 - 이어진 모듈: service:jdbi3, service:util, service:resources/dqtests, common/src/main/java/org/openmetadata/common/utils
 
 ## service:util/relationshipcleanup
 관계 정리(orphan 제거) 검증. RelationshipValidator 구현체가 관계의 고아 여부를 판단하고 BatchEntityExistenceResolver가 엔티티 존재를 일괄 조회한다.
 - 파일 4개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(BatchEntityExistenceResolver.java); 새 이름: existsInConversationRepository; 없어진 이름: existsInFeedRepository
 - 이어진 모듈: service:jdbi3, service:util, schema:type, service:
 
 ## service:util/resourcepath

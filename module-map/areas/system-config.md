@@ -13,7 +13,6 @@ Configuration, settings, system and health endpoints, limits, monitoring, loggin
 ## service:
 서버 핵심 모듈. OpenMetadataApplication 이 서비스를 기동하고, Entity 가 저장소를 등록하며, TypeRegistry 가 사용자 정의 속성 스키마를, ResourceRegistry 가 리소스 권한을 관리한다.
 - 이 영역의 파일 1개 (폴더 전체 10개): OpenMetadataServerHealthCheck.java
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 7개 바뀜(Entity.java, JsonPatchMessageBodyReader.java, JsonPatchProvider.java, OpenMetadataApplication.java, OpenMetadataApplicationConfig.java, OpenMetadataServerHealthCheck.java 외 1개); 새 이름: getEntityRepositories, inheritedParentTerms, setFieldTags, getEntityTypesWithLifecycleStage, startCredentialVerifier, createAssetServlet, getDao, registerSamlServlets, isSamlServletRegistered, reconcileDeploymentSettings, settingsChangeWatcher, initialize 외 26개; 없어진 이름: registerMCPServer, registerHealthCheckJobs, registerAuthServlets, registerUserMetricsServlet, isHttps, registerDistributedRdfJobParticipant
 - 이어진 모듈: service:search, service:resources/system
 
 ## service:config
