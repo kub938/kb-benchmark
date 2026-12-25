@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#46 팀 필터를 고르면 "Most Viewed Data Assets" 차트가 항상 비어 있음</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; overflow-wrap: anywhere; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }
+  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; min-width: 0; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; overflow-wrap: normal; }
+  .ln { color: var(--muted); user-select: none; display: inline-block; width: 3ch; text-align: right; margin-right: 12px; }
+  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }
+  .diagram { overflow-x: auto; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .diagram svg text { fill: var(--text); font: 13px -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }
+  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .diagram svg text.edge-label { fill: var(--muted); font-size: 11px; }
+  .legend { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+  .legend .swatch { width: 14px; height: 14px; border-radius: 3px; background: var(--hot-soft); border: 1.5px solid var(--hot); }
+  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }
+  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  ol.flow li.hot { border-left-color: var(--hot); }
+  ol.flow li.hot::before { background: var(--hot); color: #fff; }
+  ul.files { padding-left: 18px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">
+    <span><a href="https://github.com/kub938/kb-benchmark/issues/46">이슈 #46</a></span>
+    <span>작성 기준 커밋 <code>4694e12c2</code></span>
+    <span>2026-12-25</span>
+  </div>
+  <h1>팀 필터를 고르면 "Most Viewed Data Assets" 차트가 항상 비어 있음</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card">
+    <dl>
+      <dt>문제</dt><dd>Data Insights에서 팀을 고르면 그 팀이 직접 소유한 자산의 조회 결과가 나와야 하지만, "Most Viewed Data Assets"(<code>MostViewedEntities</code>) 차트는 항상 비어 있다. API는 200으로 응답하되 집계 버킷이 없으며 Elasticsearch, OpenSearch 모두 같다. 팀 필터를 쓰는 <code>MostActiveUsers</code>는 정상이다.</dd>
+      <dt>문제 원인</dt><dd>
+        <ol>
+          <li><code>MostViewedEntities</code>는 팀 필터 적용 대상(<code>SUPPORTS_TEAM_FILTER</code>)이다. <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/DataInsightChartRepository.java#L49-L57">DataInsightChartRepository.java:49-57</a></li>
+          <li>팀 필터는 차트와 관계없이 <code>data.team</code> 필드에 <code>must</code> 조건으로 걸린다. <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchDataInsightAggregatorManager.java#L379-L393">ES:379-393</a>, <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchDataInsightAggregatorManager.java#L372-L386">OS:372-386</a></li>
+          <li>조회 리포트 문서에는 <code>team</code> 필드가 없어 매칭이 0건이 된다. <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-spec/src/main/resources/json/schema/analytics/reportDataType/webAnalyticEntityViewReportData.json#L8-L44">webAnalyticEntityViewReportData.json:8-44</a></li>
+          <li>소유자 필드로 필터하려던 상수 <code>USES_OWNER_FIELD_FOR_TEAM_FILTER</code>는 정의만 있고 참조되지 않는다. <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/DataInsightChartRepository.java#L59-L60">DataInsightChartRepository.java:59-60</a></li>
+        </ol>
+      </dd>
+      <dt>결과</dt><dd>소유 자산의 조회 데이터가 있어도 팀 필터를 고른 사용자는 항상 빈 차트를 본다. 에러가 없어 발견하기 어렵고, 데이터가 없다고 오해하게 된다.</dd>
+    </dl>
+  </div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 760 500" role="img" aria-label="모듈 관계도">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+
+      <g class="node"><rect x="20" y="20" width="330" height="46" rx="8"/><text x="185" y="48" text-anchor="middle">DataInsightChartResource</text></g>
+      <path class="edge" d="M185,66 L185,110" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="195" y="92">team 파라미터 전달</text>
+
+      <g class="node"><rect x="20" y="110" width="330" height="46" rx="8"/><text x="185" y="138" text-anchor="middle">SearchRepository</text></g>
+      <path class="edge" d="M185,156 L185,200" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="195" y="182">위임</text>
+
+      <g class="node"><rect x="20" y="200" width="330" height="46" rx="8"/><text x="185" y="228" text-anchor="middle">ElasticSearchClient / OpenSearchClient</text></g>
+      <path class="edge" d="M185,246 L185,290" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="195" y="272">buildSearchRequest</text>
+
+      <g class="node hot"><rect x="20" y="290" width="330" height="60" rx="8"/><text x="185" y="316" text-anchor="middle">ElasticSearch / OpenSearch</text><text x="185" y="336" text-anchor="middle">DataInsightAggregatorManager</text></g>
+
+      <path class="edge" d="M350,320 L430,320" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="390" y="312" text-anchor="middle">상수 참조</text>
+      <g class="node hot"><rect x="430" y="297" width="310" height="46" rx="8"/><text x="585" y="325" text-anchor="middle">DataInsightChartRepository</text></g>
+
+      <path class="edge" d="M185,350 L185,420" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="195" y="390">집계 결과 변환</text>
+      <g class="node"><rect x="20" y="420" width="330" height="60" rx="8"/><text x="185" y="446" text-anchor="middle">ES / OS 구현체 →</text><text x="185" y="466" text-anchor="middle">MostViewedEntitiesAggregator</text></g>
+
+      <g class="node"><rect x="430" y="20" width="310" height="46" rx="8"/><text x="585" y="48" text-anchor="middle">WebAnalyticsEntityViewProcessor</text></g>
+      <path class="edge" d="M585,66 L585,140" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="595" y="107">생성·저장 (owner만, team 없음)</text>
+
+      <g class="node"><rect x="430" y="140" width="310" height="60" rx="8"/><text x="585" y="166" text-anchor="middle">조회 리포트 문서 인덱스</text><text x="585" y="186" text-anchor="middle">WebAnalyticEntityViewReportData</text></g>
+      <path class="edge" d="M585,246 L585,200" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="595" y="228">문서 형태 정의</text>
+      <g class="node"><rect x="430" y="246" width="310" height="36" rx="8"/><text x="585" y="269" text-anchor="middle">webAnalyticEntityViewReportData.json</text></g>
+
+      <path class="edge" d="M350,296 L430,190" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="380" y="232" text-anchor="end">data.team 조회</text>
+    </svg>
+    <div class="legend"><span class="swatch"></span>빨간색 칸 = 이슈 발생 지점</div>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <ol class="flow">
+      <li>사용자가 Data Insights 화면에서 팀 <code>sales</code>를 선택한다.</li>
+      <li>화면이 <code>dataInsightChartName=MostViewedEntities&amp;team=sales</code>로 API를 호출한다. 화면이 보내는 값은 팀 이름으로 본다. <span class="badge guess">추정</span></li>
+      <li><code>DataInsightChartResource.listDataInsightChartResult</code>가 권한을 확인하고 <code>searchRepository.listDataInsightChartResult</code>를 호출한다.</li>
+      <li>검색 클라이언트(ES/OS)의 <code>dataInsightAggregatorManager.listDataInsightChartResult</code>가 <code>buildSearchRequest</code>를 호출한다.</li>
+      <li class="hot"><code>SUPPORTS_TEAM_FILTER.contains("MostViewedEntities")</code>가 true이므로 <code>terms(data.team in [sales])</code>를 <code>must</code>에 추가한다. <span class="badge hot">증상 발생</span></li>
+      <li>대상 인덱스(entity view report data) 문서에는 <code>data.team</code>이 없어 매칭이 0건이다.</li>
+      <li><code>entityFqn</code> terms 집계(size 10)의 버킷이 비어 <code>MostViewedEntitiesAggregator.aggregate()</code>가 빈 리스트를 반환한다.</li>
+      <li class="hot">200 응답과 함께 빈 차트가 표시된다. <span class="badge hot">증상 발생</span></li>
+    </ol>
+  </div>
+
+  <h2>모듈별 상세 동작</h2>
+
+  <div class="card hot">
+    <h3><code>ElasticSearchDataInsightAggregatorManager</code> <span class="badge role">서비스(검색 클라이언트 매니저)</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>Data Insight 차트용 ES 쿼리를 만들고 실행해 결과를 변환한다.</dd>
+      <dt>입력</dt><dd><code>team</code>, <code>tier</code>, <code>startTs</code>, <code>endTs</code>, <code>dataInsightChartName</code>, <code>queryFilter</code>, <code>dataReportIndex</code></dd>
+      <dt>동작</dt><dd>차트가 <code>SUPPORTS_TEAM_FILTER</code>에 있으면 <code>data.team</code>에 terms 쿼리를 건다. 쉼표로 나눈 여러 팀을 <code>terms</code>로 넣으므로 OR 의미다. <code>MOST_VIEWED_ENTITIES</code>는 <code>data.entityFqn</code> terms 집계와 <code>data.owner</code> 등의 하위 집계를 쓴다.</dd>
+      <dt>출력</dt><dd><code>SearchRequest</code>, 이후 <code>DataInsightChartResult</code></dd>
+      <dt>이슈 관계</dt><dd>고칠 곳. 차트별로 팀 필터 필드를 달리해야 한다. 390행이 <code>MostViewedEntities</code>에도 <code>data.team</code>을 쓰는 문제 줄이다.</dd>
+    </dl>
+    <pre><code><span class="ln">379</span>if (team != null
+<span class="ln">380</span>    &amp;&amp; DataInsightChartRepository.SUPPORTS_TEAM_FILTER.contains(dataInsightChartName.value())) {
+<span class="ln">381</span>  List&lt;String&gt; teamArray = Arrays.asList(team.split("\\s*,\\s*"));
+<span class="ln"></span>...
+<span class="ln">385</span>  Query teamQuery =
+<span class="ln">386</span>      Query.of(
+<span class="ln">387</span>          q -&gt;
+<span class="ln">388</span>              q.terms(
+<span class="ln">389</span>                  t -&gt;
+<span class="hl"><span class="ln">390</span>                      t.field(DataInsightChartRepository.DATA_TEAM)</span>
+<span class="ln">391</span>                          .terms(tv -&gt; tv.value(teamValues))));
+<span class="ln">392</span>  boolQueryBuilder.must(teamQuery);</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchDataInsightAggregatorManager.java#L379-L393">ElasticSearchDataInsightAggregatorManager.java:379-393</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>OpenSearchDataInsightAggregatorManager</code> <span class="badge role">서비스</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>ES 매니저와 같은 구조의 복제본으로, OpenSearch용 차트 쿼리를 담당한다.</dd>
+      <dt>입력</dt><dd>ES 매니저와 같은 구조</dd>
+      <dt>동작</dt><dd>372-386행에 같은 <code>data.team</code> 필터가 있다.</dd>
+      <dt>출력</dt><dd>ES 매니저와 같은 구조</dd>
+      <dt>이슈 관계</dt><dd>고칠 곳. ES 매니저와 함께 고쳐야 한다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchDataInsightAggregatorManager.java#L372-L386">OpenSearchDataInsightAggregatorManager.java:372-386</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>DataInsightChartRepository</code> <span class="badge role">리포지토리</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>차트 집계에서 쓰는 필드 이름 상수와 차트별 필터 지원 목록을 둔다.</dd>
+      <dt>입력</dt><dd>없음 (상수 정의)</dd>
+      <dt>동작</dt><dd>매니저가 <code>SUPPORTS_TEAM_FILTER</code>, <code>DATA_TEAM</code>, <code>DATA_OWNER</code> 상수를 참조한다.</dd>
+      <dt>출력</dt><dd>필드 이름과 차트 이름 목록</dd>
+      <dt>이슈 관계</dt><dd>고칠 곳(또는 상수 활용). <code>USES_OWNER_FIELD_FOR_TEAM_FILTER</code>가 정의만 있고 사용되지 않는다.</dd>
+    </dl>
+    <pre><code><span class="ln">49</span>public static final List&lt;String&gt; SUPPORTS_TEAM_FILTER =
+<span class="ln">50</span>    Arrays.asList(..., "MostActiveUsers", "MostViewedEntities");
+<span class="ln">59</span>public static final List&lt;String&gt; USES_OWNER_FIELD_FOR_TEAM_FILTER =
+<span class="ln">60</span>    Arrays.asList("MostViewedEntities", "PageViewsByEntities");</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/DataInsightChartRepository.java#L49-L60">DataInsightChartRepository.java:49-60</a>
+  </div>
+
+  <div class="card">
+    <h3><code>MostViewedEntitiesAggregator</code> <span class="badge role">집계 결과 변환기(추상 클래스)</span></h3>
+    <dl>
+      <dt>역할</dt><dd>집계 결과를 <code>MostViewedEntities</code>로 변환한다. 구현체는 <code>ElasticSearchMostViewedEntitiesAggregator</code>, <code>OpenSearchMostViewedEntitiesAggregator</code>다.</dd>
+      <dt>입력</dt><dd><code>entityFqn</code> 버킷</dd>
+      <dt>동작</dt><dd>버킷에서 <code>pageViews</code>, <code>owners</code>, <code>entityType</code>, <code>entityHref</code>를 읽는다.</dd>
+      <dt>출력</dt><dd><code>MostViewedEntities</code> 목록</dd>
+      <dt>이슈 관계</dt><dd>전제. 필터 때문에 버킷이 비면 빈 리스트가 된다. 고칠 필요는 없다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/dataInsight/MostViewedEntitiesAggregator.java">MostViewedEntitiesAggregator.java</a>
+  </div>
+
+  <div class="card">
+    <h3><code>WebAnalyticsEntityViewProcessor</code> <span class="badge role">앱 워크플로 프로세서</span></h3>
+    <dl>
+      <dt>역할</dt><dd>조회 이벤트를 엔티티별 <code>WebAnalyticEntityViewReportData</code>로 집계한다.</dd>
+      <dt>입력</dt><dd>조회 이벤트</dd>
+      <dt>동작</dt><dd><code>getOwners()</code> 첫 항목의 이름을 <code>owner</code>, id를 <code>ownerId</code>에 설정한다. 조회자가 소유자 본인이면 이벤트를 건너뛴다.</dd>
+      <dt>출력</dt><dd><code>team</code> 필드를 채우지 않은 리포트 문서</dd>
+      <dt>이슈 관계</dt><dd>전제. 문서에는 <code>team</code> 없이 <code>owner</code>만 있다. 소유자가 팀이면 <code>owner</code>에 팀 이름이 들어가므로, <code>data.owner</code> 필터는 "팀이 직접 소유한 자산"이라는 기대와 맞는다. 다만 소유자가 여럿이면 첫 번째만 저장된다.</dd>
+    </dl>
+    <pre><code><span class="ln">111</span>Optional&lt;List&lt;EntityReference&gt;&gt; oEntityOwners = Optional.ofNullable(entity.getOwners());
+<span class="ln">114</span>if (oEntityOwners.isPresent() &amp;&amp; !oEntityOwners.get().isEmpty()) {
+<span class="ln">115</span>  EntityReference entityOwner = oEntityOwners.get().get(0);
+<span class="ln">124</span>  webAnalyticEntityViewReportData.setOwnerId(entityOwner.getId().toString());
+<span class="ln">125</span>  webAnalyticEntityViewReportData.setOwner(entityOwner.getName());</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/apps/bundles/insights/workflows/webAnalytics/processors/WebAnalyticsEntityViewProcessor.java#L111-L126">WebAnalyticsEntityViewProcessor.java:111-126</a>
+  </div>
+
+  <div class="card">
+    <h3><code>webAnalyticEntityViewReportData.json</code> <span class="badge role">JSON 스키마</span></h3>
+    <dl>
+      <dt>역할</dt><dd>엔티티 조회 리포트 문서의 형태를 정의한다.</dd>
+      <dt>입력</dt><dd>없음 (스키마 정의)</dd>
+      <dt>동작</dt><dd><code>owner</code>, <code>ownerId</code>, <code>views</code>, <code>entityFqn</code>, <code>entityHref</code>, <code>entityTier</code> 등의 필드를 둔다.</dd>
+      <dt>출력</dt><dd><code>WebAnalyticEntityViewReportData</code> 문서 형태</dd>
+      <dt>이슈 관계</dt><dd>전제. <code>team</code> 필드가 없다는 것이 원인의 근거다. <code>team</code>은 <code>MostActiveUsers</code>가 쓰는 <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-spec/src/main/resources/json/schema/analytics/reportDataType/webAnalyticUserActivityReportData.json#L17-L20">webAnalyticUserActivityReportData.json:17-20</a>에만 있다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-spec/src/main/resources/json/schema/analytics/reportDataType/webAnalyticEntityViewReportData.json#L8-L44">webAnalyticEntityViewReportData.json:8-44</a>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li>실제 인덱스 매핑에서 <code>data.owner</code>가 keyword로 매핑되어 terms 쿼리가 정확히 일치하는지 확인이 필요하다. 매핑 파일은 읽지 않았다. <span class="badge guess">추정</span></li>
+    <li>소유자가 여러 명인 자산은 첫 소유자만 <code>owner</code>에 저장된다. "그중 하나라도 소유한 자산"이라는 기대가 이 경우까지 충족되는지, <code>ownerId</code>를 쓸지는 결정이 필요하다.</li>
+    <li>필터를 owner로 바꿀 때 소유자가 팀인 경우만 의도되는지(사용자 소유 자산 제외 여부) 확인이 필요하다.</li>
+    <li>프론트엔드가 팀 필터에 이름과 FQN 중 어떤 값을 보내는지 확인하지 않았다. 이름으로 본다. <span class="badge guess">추정</span></li>
+    <li><code>PageViewsByEntities</code>는 <code>SUPPORTS_TEAM_FILTER</code>에 없어 팀 필터가 무시된다. 이슈 범위 밖이다.</li>
+    <li><code>DataInsightReportAccessTest</code>, <code>DataInsightSnapshotAccessIT</code>에 <code>MostViewedEntities</code> 언급이 있으나, 팀 필터 테스트 여부는 읽지 않았다.</li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul class="files">
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchDataInsightAggregatorManager.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchDataInsightAggregatorManager.java</code></a> — ES 쿼리 빌더, 팀 필터 적용 지점</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchDataInsightAggregatorManager.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchDataInsightAggregatorManager.java</code></a> — OS 쪽 같은 로직</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/DataInsightChartRepository.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/DataInsightChartRepository.java</code></a> — 필드 상수, <code>SUPPORTS_TEAM_FILTER</code>, 미사용 <code>USES_OWNER_FIELD_FOR_TEAM_FILTER</code></li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/dataInsight/MostViewedEntitiesAggregator.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/dataInsight/MostViewedEntitiesAggregator.java</code></a> — 결과 변환</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/dataInsightAggregators/ElasticSearchMostViewedEntitiesAggregator.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/dataInsightAggregators/ElasticSearchMostViewedEntitiesAggregator.java</code></a> — ES 버킷 접근 구현</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/apps/bundles/insights/workflows/webAnalytics/processors/WebAnalyticsEntityViewProcessor.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/apps/bundles/insights/workflows/webAnalytics/processors/WebAnalyticsEntityViewProcessor.java</code></a> — 조회 문서 생성, owner 채움</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-service/src/main/java/org/openmetadata/service/resources/datainsight/DataInsightChartResource.java#L531-L597"><code>openmetadata-service/src/main/java/org/openmetadata/service/resources/datainsight/DataInsightChartResource.java</code></a> — REST 진입점</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-spec/src/main/resources/json/schema/analytics/reportDataType/webAnalyticEntityViewReportData.json"><code>openmetadata-spec/src/main/resources/json/schema/analytics/reportDataType/webAnalyticEntityViewReportData.json</code></a> — <code>team</code> 없는 스키마</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/4694e12c2a2f26727ebb51803ed5d3711961cb8b/openmetadata-spec/src/main/resources/json/schema/analytics/reportDataType/webAnalyticUserActivityReportData.json"><code>openmetadata-spec/src/main/resources/json/schema/analytics/reportDataType/webAnalyticUserActivityReportData.json</code></a> — <code>team</code>이 있는 스키마(MostActiveUsers)</li>
+  </ul>
+
+  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+<!-- codebase-map:start -->
+<!-- codebase-map: 측정용 블록 (inject_snippet.py가 자동 삽입, 직접 수정하지 말 것) -->
+<!-- 1) manifest: HTML이 "고칠 곳"이라고 판단한 파일 목록 (관련도 높은 순, 저장소 루트 기준 상대 경로) -->
+<script type="application/json" id="codebase-map-manifest">{"issue": "KB-46", "generated_at": "2026-12-25T17:44:44+00:00", "files": ["openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchDataInsightAggregatorManager.java", "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchDataInsightAggregatorManager.java", "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/DataInsightChartRepository.java", "openmetadata-service/src/test/java/org/openmetadata/service/dataInsight/DataInsightReportAccessTest.java", "openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/DataInsightSnapshotAccessIT.java"]}</script>
+
+<!-- 2) 피드백 패널 -->
+<style>
+  #cbm-feedback { position: fixed; right: 16px; bottom: 16px; z-index: 2147483647;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #fff; color: #1f2328; border: 1px solid #d0d7de; border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12); padding: 12px 14px; width: 260px; }
+  #cbm-feedback p { margin: 0 0 8px; font-weight: 600; }
+  #cbm-feedback .cbm-row { display: flex; gap: 6px; }
+  #cbm-feedback button { flex: 1; padding: 6px 4px; border: 1px solid #d0d7de; border-radius: 6px;
+    background: #f6f8fa; color: inherit; font: inherit; cursor: pointer; }
+  #cbm-feedback button:hover:not(:disabled) { background: #eaeef2; }
+  #cbm-feedback button:disabled { cursor: default; opacity: .55; }
+  #cbm-feedback button.cbm-picked { border-color: #0969da; background: #ddf4ff; }
+  #cbm-feedback textarea { box-sizing: border-box; width: 100%; margin: 8px 0 6px; padding: 6px 8px;
+    border: 1px solid #d0d7de; border-radius: 6px; background: #fff; color: inherit; font: inherit; resize: vertical; }
+  #cbm-feedback .cbm-msg { margin-top: 8px; color: #59636e; min-height: 1em; }
+  #cbm-feedback .cbm-close { position: absolute; top: 4px; right: 8px; border: 0; background: none;
+    flex: none; padding: 2px; color: #59636e; }
+</style>
+<div id="cbm-feedback" role="region" aria-label="분석 피드백">
+  <button class="cbm-close" type="button" aria-label="닫기">×</button>
+  <p>이 분석이 이슈 파악에 도움이 됐나요?</p>
+  <div class="cbm-row">
+    <button type="button" data-vote="helpful">도움됨</button>
+    <button type="button" data-vote="not_helpful">도움 안 됨</button>
+    <button type="button" data-vote="wrong">분석 오류</button>
+  </div>
+  <textarea rows="3" maxlength="1000" aria-label="의견" placeholder="의견을 남겨 주세요 (선택)"></textarea>
+  <div class="cbm-row"><button type="button" class="cbm-save">저장</button></div>
+  <div class="cbm-msg" aria-live="polite"></div>
+</div>
+
+<!-- 3) 열람 기록 + 투표 전송 -->
+<script>
+(function () {
+  var SINK_URL = "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec";
+  var VIEWER_KEY = "codebase-map-viewer";
+  var LABELS = { helpful: "도움됨", not_helpful: "도움 안 됨", wrong: "분석 오류" };
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function getViewer(ask) {
+    var v = store(VIEWER_KEY);
+    if (!v && ask) {
+      v = (window.prompt("측정용으로 GitHub 아이디를 입력해 주세요 (처음 한 번만 물어봐요)") || "").trim();
+      if (v) store(VIEWER_KEY, v);
+    }
+    return v;
+  }
+
+  var manifest;
+  try { manifest = JSON.parse(document.getElementById("codebase-map-manifest").textContent); } catch (e) { return; }
+  var issue = manifest.issue;
+  var voteKey = "codebase-map-vote:" + issue;
+
+  // --- 열람 기록 (실패해도 HTML 사용에는 영향 없음)
+  try {
+    var viewPayload = JSON.stringify({ type: "view", issue: issue, viewer: getViewer(true) || "unknown",
+                                       page: String(location.href).slice(0, 200) });
+    if (navigator.sendBeacon) navigator.sendBeacon(SINK_URL, new Blob([viewPayload], { type: "text/plain" }));
+    else fetch(SINK_URL, { method: "POST", mode: "no-cors", body: viewPayload });
+  } catch (e) {}
+
+  // --- 투표 + 의견 (저장한 뒤에도 바꿔서 다시 저장할 수 있다)
+  var panel = document.getElementById("cbm-feedback");
+  var msg = panel.querySelector(".cbm-msg");
+  var buttons = panel.querySelectorAll("button[data-vote]");
+  var opinion = panel.querySelector("textarea");
+  var saveButton = panel.querySelector(".cbm-save");
+  var picked = null;
+  panel.querySelector(".cbm-close").onclick = function () { panel.style.display = "none"; };
+
+  function pick(vote) {
+    picked = vote;
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i].getAttribute("data-vote") === vote;
+      buttons[i].className = on ? "cbm-picked" : "";
+      buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) buttons[i].disabled = busy;
+    opinion.disabled = saveButton.disabled = busy;
+  }
+
+  function save() {
+    if (!picked) { msg.textContent = "세 가지 중 하나를 먼저 골라 주세요."; return; }
+    var viewer = getViewer(true);
+    if (!viewer) { msg.textContent = "GitHub 아이디가 있어야 저장할 수 있어요."; return; }
+    var data = { vote: picked, reason: opinion.value.trim() };
+    setBusy(true);
+    msg.textContent = "저장 중...";
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(SINK_URL, { method: "POST",
+                      body: JSON.stringify({ type: "vote", issue: issue, viewer: viewer, vote: data.vote,
+                                             reason: data.reason, update: true }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.ok) {
+          store(voteKey, JSON.stringify(data));
+          saveButton.textContent = "수정 저장";
+          msg.textContent = res.updated ? "수정했어요." : "저장했어요. 나중에 바꿀 수 있어요.";
+        } else if (res.error === "already_voted") {
+          msg.textContent = "수정 실패: 이미 '" + (LABELS[res.vote] || res.vote) + "'(으)로 저장돼 있어요.";
+        } else { msg.textContent = "저장 실패: " + res.error; }
+      })
+      .catch(function () { msg.textContent = "저장에 실패했어요. 잠시 후 다시 눌러 주세요."; })
+      .then(function () { setBusy(false); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { pick(this.getAttribute("data-vote")); };
+  }
+  saveButton.onclick = save;
+
+  try {
+    var previous = JSON.parse(store(voteKey));
+    if (previous && LABELS[previous.vote]) {
+      pick(previous.vote);
+      opinion.value = previous.reason || "";
+      saveButton.textContent = "수정 저장";
+      msg.textContent = "이전에 저장한 내용이에요. 바꿔서 다시 저장할 수 있어요.";
+    }
+  } catch (e) {}
+})();
+</script>
+<!-- codebase-map:end -->
+</body>
+</html>

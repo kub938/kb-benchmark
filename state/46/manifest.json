@@ -1,0 +1,9 @@
+{
+  "files": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchDataInsightAggregatorManager.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchDataInsightAggregatorManager.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/DataInsightChartRepository.java",
+    "openmetadata-service/src/test/java/org/openmetadata/service/dataInsight/DataInsightReportAccessTest.java",
+    "openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/DataInsightSnapshotAccessIT.java"
+  ]
+}
