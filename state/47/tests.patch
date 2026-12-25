@@ -1,0 +1,287 @@
+diff --git a/openmetadata-service/src/test/java/org/openmetadata/service/security/policyevaluator/PermissionDebugServiceTest.java b/openmetadata-service/src/test/java/org/openmetadata/service/security/policyevaluator/PermissionDebugServiceTest.java
+index 891fd9fd..03be7e4b 100644
+--- a/openmetadata-service/src/test/java/org/openmetadata/service/security/policyevaluator/PermissionDebugServiceTest.java
++++ b/openmetadata-service/src/test/java/org/openmetadata/service/security/policyevaluator/PermissionDebugServiceTest.java
+@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
+ import static org.junit.jupiter.api.Assertions.assertFalse;
+ import static org.junit.jupiter.api.Assertions.assertIterableEquals;
+ import static org.junit.jupiter.api.Assertions.assertTrue;
++import static org.mockito.ArgumentMatchers.any;
++import static org.mockito.ArgumentMatchers.anyList;
+ import static org.mockito.ArgumentMatchers.eq;
+ import static org.mockito.ArgumentMatchers.isNull;
+ import static org.mockito.Mockito.mock;
+@@ -19,6 +21,8 @@ import org.mockito.MockedStatic;
+ import org.mockito.Mockito;
+ import org.openmetadata.schema.EntityInterface;
+ import org.openmetadata.schema.api.teams.CreateTeam.TeamType;
++import org.openmetadata.schema.entity.data.Glossary;
++import org.openmetadata.schema.entity.data.GlossaryTerm;
+ import org.openmetadata.schema.entity.data.Table;
+ import org.openmetadata.schema.entity.policies.Policy;
+ import org.openmetadata.schema.entity.policies.accessControl.Rule;
+@@ -605,6 +609,264 @@ class PermissionDebugServiceTest {
+     }
+   }
+ 
++  @Test
++  void debugDeniesWhenOwningTeamOutsideMembershipDeniesOperation() {
++    EntityReference governance = teamOwner("governance");
++
++    PermissionEvaluationDebugInfo debugInfo =
++        evaluateTableViewBasic(
++            List.of(governance),
++            List.of(userViewPolicy(Entity.TABLE)),
++            governance,
++            teamViewBasicPolicy(Rule.Effect.DENY, Entity.TABLE),
++            true);
++
++    assertFalse(debugInfo.isAllowed());
++    assertEquals("DENIED", debugInfo.getFinalDecision());
++    assertIterableEquals(
++        List.of("Denied by explicit DENY rule(s)"),
++        debugInfo.getSummary().getReasonsForDecision());
++  }
++
++  @Test
++  void debugListsOwningTeamDenyRuleAsMatchedStep() {
++    EntityReference governance = teamOwner("governance");
++
++    PermissionEvaluationDebugInfo debugInfo =
++        evaluateTableViewBasic(
++            List.of(governance),
++            List.of(userViewPolicy(Entity.TABLE)),
++            governance,
++            teamViewBasicPolicy(Rule.Effect.DENY, Entity.TABLE),
++            true);
++
++    assertTrue(
++        debugInfo.getEvaluationSteps().stream()
++            .anyMatch(
++                step ->
++                    "TEAM_POLICY".equals(step.getSource())
++                        && "governance".equals(step.getSourceEntity().getName())
++                        && "deny".equals(step.getEffect())
++                        && step.isMatched()),
++        "The owning team's deny rule must be reported as a matched evaluation step");
++  }
++
++  @Test
++  void debugDoesNotApplyOwningTeamAllowRuleToNonMember() {
++    EntityReference governance = teamOwner("governance");
++
++    PermissionEvaluationDebugInfo debugInfo =
++        evaluateTableViewBasic(
++            List.of(governance),
++            List.of(),
++            governance,
++            teamViewBasicPolicy(Rule.Effect.ALLOW, Entity.TABLE),
++            true);
++
++    assertFalse(debugInfo.isAllowed());
++    assertEquals("DENIED", debugInfo.getFinalDecision());
++    assertIterableEquals(
++        List.of("No matching ALLOW rules found"),
++        debugInfo.getSummary().getReasonsForDecision());
++  }
++
++  @Test
++  void debugEvaluatesOnlyUserPoliciesForAssetWithoutOwners() {
++    EntityReference governance = teamOwner("governance");
++
++    PermissionEvaluationDebugInfo debugInfo =
++        evaluateTableViewBasic(
++            List.of(),
++            List.of(userViewPolicy(Entity.TABLE)),
++            governance,
++            teamViewBasicPolicy(Rule.Effect.DENY, Entity.TABLE),
++            true);
++
++    assertTrue(debugInfo.isAllowed());
++    assertEquals("ALLOWED", debugInfo.getFinalDecision());
++    assertIterableEquals(
++        List.of("user-view-policy"),
++        debugInfo.getEvaluationSteps().stream().map(s -> s.getPolicy().getName()).toList());
++  }
++
++  @Test
++  void debugEvaluatesOnlyUserPoliciesWhenNoAssetIsSpecified() {
++    EntityReference governance = teamOwner("governance");
++
++    PermissionEvaluationDebugInfo debugInfo =
++        evaluateTableViewBasic(
++            List.of(governance),
++            List.of(userViewPolicy(Entity.TABLE)),
++            governance,
++            teamViewBasicPolicy(Rule.Effect.DENY, Entity.TABLE),
++            false);
++
++    assertTrue(debugInfo.isAllowed());
++    assertEquals("ALLOWED", debugInfo.getFinalDecision());
++    assertIterableEquals(
++        List.of("user-view-policy"),
++        debugInfo.getEvaluationSteps().stream().map(s -> s.getPolicy().getName()).toList());
++  }
++
++  @Test
++  void debugDeniesGlossaryTermWhenParentGlossaryOwnerTeamDenies() {
++    UserRepository userRepository = mock(UserRepository.class);
++    TeamRepository teamRepository = mock(TeamRepository.class);
++    RoleRepository roleRepository = mock(RoleRepository.class);
++    PolicyRepository policyRepository = mock(PolicyRepository.class);
++    EntityRepository<EntityInterface<?>> termRepository = mock(EntityRepository.class);
++    EntityRepository<EntityInterface<?>> glossaryRepository = mock(EntityRepository.class);
++
++    stubFields(userRepository, teamRepository, roleRepository, policyRepository, termRepository);
++    when(termRepository.getEntityType()).thenReturn(Entity.GLOSSARY_TERM);
++
++    User user = new User().withId(UUID.randomUUID()).withName("alice");
++    EntityReference governance = teamOwner("governance");
++    Glossary glossary =
++        new Glossary()
++            .withId(UUID.randomUUID())
++            .withName("business")
++            .withFullyQualifiedName("business")
++            .withOwners(List.of(governance));
++    GlossaryTerm term =
++        new GlossaryTerm()
++            .withId(UUID.randomUUID())
++            .withName("revenue")
++            .withFullyQualifiedName("business.revenue")
++            .withGlossary(
++                new EntityReference()
++                    .withType(Entity.GLOSSARY)
++                    .withId(glossary.getId())
++                    .withName(glossary.getName()));
++
++    when(userRepository.getByName(isNull(), eq("alice"), eq(EntityUtil.Fields.EMPTY_FIELDS)))
++        .thenReturn(user);
++    Mockito.<EntityInterface<?>>when(
++            termRepository.get(isNull(), eq(term.getId()), eq(EntityUtil.Fields.EMPTY_FIELDS)))
++        .thenReturn(term);
++    Mockito.<EntityInterface<?>>when(
++            glossaryRepository.get(isNull(), eq(glossary.getId()), any(EntityUtil.Fields.class)))
++        .thenReturn(glossary);
++
++    try (MockedStatic<Entity> entityMock = mockStatic(Entity.class);
++        MockedStatic<SubjectCache> subjectCacheMock = mockStatic(SubjectCache.class)) {
++      stubRepositories(
++          entityMock, userRepository, teamRepository, roleRepository, policyRepository);
++      entityMock
++          .when(() -> Entity.getEntityRepository(Entity.GLOSSARY_TERM))
++          .thenReturn(termRepository);
++      entityMock
++          .when(() -> Entity.getEntityRepository(Entity.GLOSSARY))
++          .thenReturn(glossaryRepository);
++      subjectCacheMock
++          .when(() -> SubjectCache.getPolicies("alice"))
++          .thenReturn(List.of(userViewPolicy(Entity.GLOSSARY_TERM)));
++      subjectCacheMock
++          .when(() -> SubjectCache.getTeamPoliciesForResource(eq(governance.getId()), anyList()))
++          .thenReturn(List.of(teamViewBasicPolicy(Rule.Effect.DENY, Entity.GLOSSARY_TERM)));
++
++      PermissionEvaluationDebugInfo debugInfo =
++          new PermissionDebugService()
++              .debugPermissionEvaluation(
++                  "alice",
++                  Entity.GLOSSARY_TERM,
++                  term.getId().toString(),
++                  MetadataOperation.VIEW_BASIC);
++
++      assertFalse(debugInfo.isAllowed());
++      assertEquals("DENIED", debugInfo.getFinalDecision());
++    }
++  }
++
++  private static PermissionEvaluationDebugInfo evaluateTableViewBasic(
++      List<EntityReference> tableOwners,
++      List<SubjectContext.PolicyContext> userPolicies,
++      EntityReference team,
++      SubjectContext.PolicyContext teamPolicy,
++      boolean specifyAsset) {
++    UserRepository userRepository = mock(UserRepository.class);
++    TeamRepository teamRepository = mock(TeamRepository.class);
++    RoleRepository roleRepository = mock(RoleRepository.class);
++    PolicyRepository policyRepository = mock(PolicyRepository.class);
++    EntityRepository<EntityInterface<?>> resourceRepository = mock(EntityRepository.class);
++
++    stubFields(
++        userRepository, teamRepository, roleRepository, policyRepository, resourceRepository);
++    when(resourceRepository.getFields("")).thenReturn(EntityUtil.Fields.EMPTY_FIELDS);
++    when(resourceRepository.getEntityType()).thenReturn(Entity.TABLE);
++
++    User user = new User().withId(UUID.randomUUID()).withName("alice");
++    Table table =
++        new Table()
++            .withId(UUID.randomUUID())
++            .withName("sales")
++            .withFullyQualifiedName("service.db.schema.sales")
++            .withOwners(tableOwners);
++
++    when(userRepository.getByName(isNull(), eq("alice"), eq(EntityUtil.Fields.EMPTY_FIELDS)))
++        .thenReturn(user);
++    Mockito.<EntityInterface<?>>when(
++            resourceRepository.get(isNull(), eq(table.getId()), eq(EntityUtil.Fields.EMPTY_FIELDS)))
++        .thenReturn(table);
++
++    try (MockedStatic<Entity> entityMock = mockStatic(Entity.class);
++        MockedStatic<SubjectCache> subjectCacheMock = mockStatic(SubjectCache.class)) {
++      stubRepositories(
++          entityMock,
++          userRepository,
++          teamRepository,
++          roleRepository,
++          policyRepository,
++          resourceRepository);
++      subjectCacheMock.when(() -> SubjectCache.getPolicies("alice")).thenReturn(userPolicies);
++      subjectCacheMock
++          .when(() -> SubjectCache.getTeamPoliciesForResource(eq(team.getId()), anyList()))
++          .thenReturn(List.of(teamPolicy));
++
++      return new PermissionDebugService()
++          .debugPermissionEvaluation(
++              "alice",
++              Entity.TABLE,
++              specifyAsset ? table.getId().toString() : null,
++              MetadataOperation.VIEW_BASIC);
++    }
++  }
++
++  private static EntityReference teamOwner(String name) {
++    return new EntityReference().withType(Entity.TEAM).withId(UUID.randomUUID()).withName(name);
++  }
++
++  private static SubjectContext.PolicyContext userViewPolicy(String resource) {
++    return new SubjectContext.PolicyContext(
++        Entity.USER,
++        "alice",
++        "analyst",
++        "user-view-policy",
++        List.of(
++            compiledRule(
++                "allow-view-all",
++                Rule.Effect.ALLOW,
++                List.of(MetadataOperation.VIEW_ALL),
++                List.of(resource),
++                null)));
++  }
++
++  private static SubjectContext.PolicyContext teamViewBasicPolicy(
++      Rule.Effect effect, String resource) {
++    return new SubjectContext.PolicyContext(
++        Entity.TEAM,
++        "governance",
++        null,
++        "team-view-policy",
++        List.of(
++            compiledRule(
++                "team-view-basic",
++                effect,
++                List.of(MetadataOperation.VIEW_BASIC),
++                List.of(resource),
++                null)));
++  }
++
+   private static void stubRepositories(
+       MockedStatic<Entity> entityMock,
+       UserRepository userRepository,

@@ -1,0 +1,48 @@
+{
+  "unsupported": "",
+  "tests": [
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/security/policyevaluator/PermissionDebugServiceTest.java",
+      "names": ["debugDeniesWhenOwningTeamOutsideMembershipDeniesOperation"],
+      "criteria": ["AC-1"],
+      "before_fix": "fail",
+      "description": "사용자가 속하지 않은 소유 팀이 ViewBasic 을 거부하면, 사용자 역할이 ViewAll 을 허용해도 디버거는 DENIED 와 거부 이유를 돌려준다.",
+      "expected_failure": "소유 팀 정책이 빠져 allowed 가 true, finalDecision 이 ALLOWED 로 나와 실패한다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/security/policyevaluator/PermissionDebugServiceTest.java",
+      "names": ["debugListsOwningTeamDenyRuleAsMatchedStep"],
+      "criteria": ["AC-2"],
+      "before_fix": "fail",
+      "description": "평가 단계 목록에 소유 팀의 거부 규칙이 TEAM_POLICY 출처의 매칭된 단계로 나온다.",
+      "expected_failure": "평가 단계에 사용자 본인의 허용 규칙만 있어 소유 팀 거부 단계를 찾지 못해 실패한다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/security/policyevaluator/PermissionDebugServiceTest.java",
+      "names": ["debugDoesNotApplyOwningTeamAllowRuleToNonMember"],
+      "criteria": ["AC-3"],
+      "before_fix": "pass",
+      "description": "소유 팀의 허용 규칙은 그 팀에 속하지 않은 사용자를 허용으로 바꾸지 않는다.",
+      "expected_failure": ""
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/security/policyevaluator/PermissionDebugServiceTest.java",
+      "names": [
+        "debugEvaluatesOnlyUserPoliciesForAssetWithoutOwners",
+        "debugEvaluatesOnlyUserPoliciesWhenNoAssetIsSpecified"
+      ],
+      "criteria": ["AC-4"],
+      "before_fix": "pass",
+      "description": "소유자가 없는 자산이나 자산을 지정하지 않은 확인은 사용자 본인의 정책만 평가해 ALLOWED 가 된다.",
+      "expected_failure": ""
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/security/policyevaluator/PermissionDebugServiceTest.java",
+      "names": ["debugDeniesGlossaryTermWhenParentGlossaryOwnerTeamDenies"],
+      "criteria": ["AC-5"],
+      "before_fix": "fail",
+      "description": "상위 용어집을 소유한 팀의 거부 규칙도 용어 평가에 적용되어 DENIED 가 된다.",
+      "expected_failure": "상위 용어집 소유 팀의 정책이 빠져 allowed 가 true 로 나와 실패한다."
+    }
+  ]
+}

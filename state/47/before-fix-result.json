@@ -1,0 +1,123 @@
+{
+ "mode": "before-fix",
+ "outcome": "accepted",
+ "tests": [
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/security/policyevaluator/PermissionDebugServiceTest.java",
+   "name": "debugDeniesWhenOwningTeamOutsideMembershipDeniesOperation",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-1"
+   ],
+   "description": "사용자가 속하지 않은 소유 팀이 ViewBasic 을 거부하면, 사용자 역할이 ViewAll 을 허용해도 디버거는 DENIED 와 거부 이유를 돌려준다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "expected: <false> but was: <true>\norg.opentest4j.AssertionFailedError: expected: <false> but was: <true>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)\n\tat org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)\n\tat org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:31)\n\tat org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:231)\n\tat org.openmetadata.service.security.policyevaluator.PermissionDebugServiceTest.debugDeniesWhenOwningTeamOutsideMembershipDeniesOperation(PermissionDebugServiceTest.java:624)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "debugDeniesWhenOwningTeamOutsideMembershipDeniesOperation",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/security/policyevaluator/PermissionDebugServiceTest.java",
+   "name": "debugListsOwningTeamDenyRuleAsMatchedStep",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-2"
+   ],
+   "description": "평가 단계 목록에 소유 팀의 거부 규칙이 TEAM_POLICY 출처의 매칭된 단계로 나온다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "The owning team's deny rule must be reported as a matched evaluation step ==> expected: <true> but was: <false>\norg.opentest4j.AssertionFailedError: The owning team's deny rule must be reported as a matched evaluation step ==> expected: <true> but was: <false>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)\n\tat org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)\n\tat org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)\n\tat org.openmetadata.service.security.policyevaluator.PermissionDebugServiceTest.debugListsOwningTeamDenyRuleAsMatchedStep(PermissionDebugServiceTest.java:643)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "debugListsOwningTeamDenyRuleAsMatchedStep",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/security/policyevaluator/PermissionDebugServiceTest.java",
+   "name": "debugDoesNotApplyOwningTeamAllowRuleToNonMember",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-3"
+   ],
+   "description": "소유 팀의 허용 규칙은 그 팀에 속하지 않은 사용자를 허용으로 바꾸지 않는다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "debugDoesNotApplyOwningTeamAllowRuleToNonMember",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/security/policyevaluator/PermissionDebugServiceTest.java",
+   "name": "debugEvaluatesOnlyUserPoliciesForAssetWithoutOwners",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-4"
+   ],
+   "description": "소유자가 없는 자산이나 자산을 지정하지 않은 확인은 사용자 본인의 정책만 평가해 ALLOWED 가 된다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "debugEvaluatesOnlyUserPoliciesForAssetWithoutOwners",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/security/policyevaluator/PermissionDebugServiceTest.java",
+   "name": "debugEvaluatesOnlyUserPoliciesWhenNoAssetIsSpecified",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-4"
+   ],
+   "description": "소유자가 없는 자산이나 자산을 지정하지 않은 확인은 사용자 본인의 정책만 평가해 ALLOWED 가 된다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "debugEvaluatesOnlyUserPoliciesWhenNoAssetIsSpecified",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/security/policyevaluator/PermissionDebugServiceTest.java",
+   "name": "debugDeniesGlossaryTermWhenParentGlossaryOwnerTeamDenies",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-5"
+   ],
+   "description": "상위 용어집을 소유한 팀의 거부 규칙도 용어 평가에 적용되어 DENIED 가 된다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "expected: <false> but was: <true>\norg.opentest4j.AssertionFailedError: expected: <false> but was: <true>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)\n\tat org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)\n\tat org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:31)\n\tat org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:231)\n\tat org.openmetadata.service.security.policyevaluator.PermissionDebugServiceTest.debugDeniesGlossaryTermWhenParentGlossaryOwnerTeamDenies(PermissionDebugServiceTest.java:776)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "debugDeniesGlossaryTermWhenParentGlossaryOwnerTeamDenies",
+     "status": "failed"
+    }
+   ]
+  }
+ ],
+ "other_failures_in_test_files": [],
+ "related": {
+  "files": [],
+  "count": 0,
+  "omitted_files": 0,
+  "new_failures": [],
+  "known_failures": []
+ },
+ "rejected_reasons": []
+}

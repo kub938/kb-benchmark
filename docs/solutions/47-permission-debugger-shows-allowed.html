@@ -61,7 +61,384 @@
 <div class="card"><h3>영향을 받는 곳</h3><ul><li>`/permissions/debug/evaluate` 응답에서 소유 팀의 거부 규칙이 평가 단계(`source` 는 `TEAM_POLICY`)로 추가되고, 평가한 정책·규칙 수와 거부 규칙 수가 늘 수 있다. 화면의 권한 디버거는 이 응답을 그대로 그리므로 바꿀 필요가 없다.</li><li>소유 팀의 상위 팀에 직접 연결된 정책의 거부 규칙도 실제 검사와 똑같이 반영된다. 소유 팀의 기본 역할 정책은 실제 검사와 마찬가지로 반영되지 않는다.</li><li>특정 자산을 지정하지 않을 때 `getOwners()` 를 부르지 않아야 한다. 그냥 부르면 리소스 저장소를 mock 하지 않은 기존 `PermissionDebugServiceTest` 의 일부가 NPE 로 실패할 수 있다(코드를 읽고 판단했고 실행하지는 않았다).</li><li>`SubjectContext`, `PolicyEvaluator` 는 바꾸지 않으므로 실제 접근 결과는 달라지지 않는다.</li></ul></div>
 <details class="code"><summary>고르지 않은 방법</summary><ul><li>디버거가 직접 판단하지 않고 `PolicyEvaluator.hasPermission` 의 결과를 최종 판단으로 쓴다. → 평가 단계는 따로 만들어야 해서 판단과 단계 목록이 어긋날 수 있고, 바꾸는 범위도 더 크다.</li><li>디버거 안에서 소유 팀 정책을 따로 읽어 거부 규칙을 덧붙인다. → `SubjectContext.getPolicies` 의 소유 팀 처리를 중복 구현하게 되어 나중에 다시 어긋날 수 있다.</li></ul></details>
 <h2>통과 기준</h2><div class="card"><div class="scroll"><table class="review-table"><tr><th>기준</th><th>내용</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>사용자가 속하지 않은 팀이 테이블을 소유하고 그 팀의 정책이 `ViewBasic` 을 거부하며 사용자의 역할은 `ViewAll` 을 허용하는 상황에서, 그 테이블의 `ViewBasic` 을 디버거로 평가하면 `allowed` 는 false, `finalDecision` 은 `DENIED`, 이유는 &quot;Denied by explicit DENY rule(s)&quot; 가 되어야 한다.</td></tr><tr><td><span class="nowrap">AC-2</span></td><td>AC-1 상황에서 평가하면 평가 단계 목록에 `source` 가 `TEAM_POLICY`, `sourceEntity` 이름이 소유 팀, `effect` 가 `deny`, `matched` 가 true 인 단계가 있어야 한다.</td></tr><tr><td><span class="nowrap">AC-3</span></td><td>사용자가 속하지 않은 소유 팀의 정책에 `ViewBasic` 허용 규칙만 있고 사용자 본인에게는 허용 규칙이 없는 상황에서 평가하면, `finalDecision` 은 `DENIED`, 이유는 &quot;No matching ALLOW rules found&quot; 가 되어야 한다.</td></tr><tr><td><span class="nowrap">AC-4</span></td><td>사용자의 역할이 작업을 허용하는 상황에서, 소유자가 없는 자산을 평가하거나 자산을 지정하지 않고 평가하면 지금처럼 `ALLOWED` 가 되고 사용자 본인의 정책만 평가 단계에 나와야 한다.</td></tr><tr><td><span class="nowrap">AC-5</span></td><td>용어 자체에는 소유자가 없고 상위 용어집을 사용자가 속하지 않은 팀이 소유하며 그 팀의 정책이 용어의 `ViewBasic` 을 거부하는 상황에서, 사용자가 `ViewAll` 허용을 받았더라도 평가 결과는 `DENIED` 가 되어야 한다.</td></tr></table></div></div>
-<h2>테스트 코드</h2><div class="card">테스트를 쓰고 수정 전 코드에서 실패하는지 확인하고 있습니다. 끝나면 이 자리에 테스트 코드와 검토 버튼이 생깁니다. 이 화면은 저절로 바뀌지 않으므로 새로고침해 주세요.</div>
+<h2>테스트 코드</h2><div class="card"><h3>테스트가 확인하는 것</h3><div class="scroll"><table class="review-table"><tr><th>기준</th><th>확인하는 동작</th><th>수정 전 예상</th><th>수정 전 결과</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>사용자가 속하지 않은 소유 팀이 ViewBasic 을 거부하면, 사용자 역할이 ViewAll 을 허용해도 디버거는 DENIED 와 거부 이유를 돌려준다.<br><code>debugDeniesWhenOwningTeamOutsideMembershipDeniesOperation</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-2</span></td><td>평가 단계 목록에 소유 팀의 거부 규칙이 TEAM_POLICY 출처의 매칭된 단계로 나온다.<br><code>debugListsOwningTeamDenyRuleAsMatchedStep</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-3</span></td><td>소유 팀의 허용 규칙은 그 팀에 속하지 않은 사용자를 허용으로 바꾸지 않는다.<br><code>debugDoesNotApplyOwningTeamAllowRuleToNonMember</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr><tr><td><span class="nowrap">AC-4</span></td><td>소유자가 없는 자산이나 자산을 지정하지 않은 확인은 사용자 본인의 정책만 평가해 ALLOWED 가 된다.<br><code>debugEvaluatesOnlyUserPoliciesForAssetWithoutOwners</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr><tr><td><span class="nowrap">AC-4</span></td><td>소유자가 없는 자산이나 자산을 지정하지 않은 확인은 사용자 본인의 정책만 평가해 ALLOWED 가 된다.<br><code>debugEvaluatesOnlyUserPoliciesWhenNoAssetIsSpecified</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr><tr><td><span class="nowrap">AC-5</span></td><td>상위 용어집을 소유한 팀의 거부 규칙도 용어 평가에 적용되어 DENIED 가 된다.<br><code>debugDeniesGlossaryTermWhenParentGlossaryOwnerTeamDenies</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr></table></div></div><details class="code"><summary>openmetadata-service/src/test/java/org/openmetadata/service/security/policyevaluator/PermissionDebugServiceTest.java</summary><pre><code>@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
+ import static org.junit.jupiter.api.Assertions.assertFalse;
+ import static org.junit.jupiter.api.Assertions.assertIterableEquals;
+ import static org.junit.jupiter.api.Assertions.assertTrue;
+<span class="diff-add">+import static org.mockito.ArgumentMatchers.any;</span>
+<span class="diff-add">+import static org.mockito.ArgumentMatchers.anyList;</span>
+ import static org.mockito.ArgumentMatchers.eq;
+ import static org.mockito.ArgumentMatchers.isNull;
+ import static org.mockito.Mockito.mock;
+@@ -19,6 +21,8 @@ import org.mockito.MockedStatic;
+ import org.mockito.Mockito;
+ import org.openmetadata.schema.EntityInterface;
+ import org.openmetadata.schema.api.teams.CreateTeam.TeamType;
+<span class="diff-add">+import org.openmetadata.schema.entity.data.Glossary;</span>
+<span class="diff-add">+import org.openmetadata.schema.entity.data.GlossaryTerm;</span>
+ import org.openmetadata.schema.entity.data.Table;
+ import org.openmetadata.schema.entity.policies.Policy;
+ import org.openmetadata.schema.entity.policies.accessControl.Rule;
+@@ -605,6 +609,264 @@ class PermissionDebugServiceTest {
+     }
+   }
+ 
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void debugDeniesWhenOwningTeamOutsideMembershipDeniesOperation() {</span>
+<span class="diff-add">+    EntityReference governance = teamOwner(&quot;governance&quot;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    PermissionEvaluationDebugInfo debugInfo =</span>
+<span class="diff-add">+        evaluateTableViewBasic(</span>
+<span class="diff-add">+            List.of(governance),</span>
+<span class="diff-add">+            List.of(userViewPolicy(Entity.TABLE)),</span>
+<span class="diff-add">+            governance,</span>
+<span class="diff-add">+            teamViewBasicPolicy(Rule.Effect.DENY, Entity.TABLE),</span>
+<span class="diff-add">+            true);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertFalse(debugInfo.isAllowed());</span>
+<span class="diff-add">+    assertEquals(&quot;DENIED&quot;, debugInfo.getFinalDecision());</span>
+<span class="diff-add">+    assertIterableEquals(</span>
+<span class="diff-add">+        List.of(&quot;Denied by explicit DENY rule(s)&quot;),</span>
+<span class="diff-add">+        debugInfo.getSummary().getReasonsForDecision());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void debugListsOwningTeamDenyRuleAsMatchedStep() {</span>
+<span class="diff-add">+    EntityReference governance = teamOwner(&quot;governance&quot;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    PermissionEvaluationDebugInfo debugInfo =</span>
+<span class="diff-add">+        evaluateTableViewBasic(</span>
+<span class="diff-add">+            List.of(governance),</span>
+<span class="diff-add">+            List.of(userViewPolicy(Entity.TABLE)),</span>
+<span class="diff-add">+            governance,</span>
+<span class="diff-add">+            teamViewBasicPolicy(Rule.Effect.DENY, Entity.TABLE),</span>
+<span class="diff-add">+            true);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertTrue(</span>
+<span class="diff-add">+        debugInfo.getEvaluationSteps().stream()</span>
+<span class="diff-add">+            .anyMatch(</span>
+<span class="diff-add">+                step -&gt;</span>
+<span class="diff-add">+                    &quot;TEAM_POLICY&quot;.equals(step.getSource())</span>
+<span class="diff-add">+                        &amp;&amp; &quot;governance&quot;.equals(step.getSourceEntity().getName())</span>
+<span class="diff-add">+                        &amp;&amp; &quot;deny&quot;.equals(step.getEffect())</span>
+<span class="diff-add">+                        &amp;&amp; step.isMatched()),</span>
+<span class="diff-add">+        &quot;The owning team&#x27;s deny rule must be reported as a matched evaluation step&quot;);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void debugDoesNotApplyOwningTeamAllowRuleToNonMember() {</span>
+<span class="diff-add">+    EntityReference governance = teamOwner(&quot;governance&quot;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    PermissionEvaluationDebugInfo debugInfo =</span>
+<span class="diff-add">+        evaluateTableViewBasic(</span>
+<span class="diff-add">+            List.of(governance),</span>
+<span class="diff-add">+            List.of(),</span>
+<span class="diff-add">+            governance,</span>
+<span class="diff-add">+            teamViewBasicPolicy(Rule.Effect.ALLOW, Entity.TABLE),</span>
+<span class="diff-add">+            true);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertFalse(debugInfo.isAllowed());</span>
+<span class="diff-add">+    assertEquals(&quot;DENIED&quot;, debugInfo.getFinalDecision());</span>
+<span class="diff-add">+    assertIterableEquals(</span>
+<span class="diff-add">+        List.of(&quot;No matching ALLOW rules found&quot;),</span>
+<span class="diff-add">+        debugInfo.getSummary().getReasonsForDecision());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void debugEvaluatesOnlyUserPoliciesForAssetWithoutOwners() {</span>
+<span class="diff-add">+    EntityReference governance = teamOwner(&quot;governance&quot;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    PermissionEvaluationDebugInfo debugInfo =</span>
+<span class="diff-add">+        evaluateTableViewBasic(</span>
+<span class="diff-add">+            List.of(),</span>
+<span class="diff-add">+            List.of(userViewPolicy(Entity.TABLE)),</span>
+<span class="diff-add">+            governance,</span>
+<span class="diff-add">+            teamViewBasicPolicy(Rule.Effect.DENY, Entity.TABLE),</span>
+<span class="diff-add">+            true);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertTrue(debugInfo.isAllowed());</span>
+<span class="diff-add">+    assertEquals(&quot;ALLOWED&quot;, debugInfo.getFinalDecision());</span>
+<span class="diff-add">+    assertIterableEquals(</span>
+<span class="diff-add">+        List.of(&quot;user-view-policy&quot;),</span>
+<span class="diff-add">+        debugInfo.getEvaluationSteps().stream().map(s -&gt; s.getPolicy().getName()).toList());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void debugEvaluatesOnlyUserPoliciesWhenNoAssetIsSpecified() {</span>
+<span class="diff-add">+    EntityReference governance = teamOwner(&quot;governance&quot;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    PermissionEvaluationDebugInfo debugInfo =</span>
+<span class="diff-add">+        evaluateTableViewBasic(</span>
+<span class="diff-add">+            List.of(governance),</span>
+<span class="diff-add">+            List.of(userViewPolicy(Entity.TABLE)),</span>
+<span class="diff-add">+            governance,</span>
+<span class="diff-add">+            teamViewBasicPolicy(Rule.Effect.DENY, Entity.TABLE),</span>
+<span class="diff-add">+            false);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertTrue(debugInfo.isAllowed());</span>
+<span class="diff-add">+    assertEquals(&quot;ALLOWED&quot;, debugInfo.getFinalDecision());</span>
+<span class="diff-add">+    assertIterableEquals(</span>
+<span class="diff-add">+        List.of(&quot;user-view-policy&quot;),</span>
+<span class="diff-add">+        debugInfo.getEvaluationSteps().stream().map(s -&gt; s.getPolicy().getName()).toList());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void debugDeniesGlossaryTermWhenParentGlossaryOwnerTeamDenies() {</span>
+<span class="diff-add">+    UserRepository userRepository = mock(UserRepository.class);</span>
+<span class="diff-add">+    TeamRepository teamRepository = mock(TeamRepository.class);</span>
+<span class="diff-add">+    RoleRepository roleRepository = mock(RoleRepository.class);</span>
+<span class="diff-add">+    PolicyRepository policyRepository = mock(PolicyRepository.class);</span>
+<span class="diff-add">+    EntityRepository&lt;EntityInterface&lt;?&gt;&gt; termRepository = mock(EntityRepository.class);</span>
+<span class="diff-add">+    EntityRepository&lt;EntityInterface&lt;?&gt;&gt; glossaryRepository = mock(EntityRepository.class);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    stubFields(userRepository, teamRepository, roleRepository, policyRepository, termRepository);</span>
+<span class="diff-add">+    when(termRepository.getEntityType()).thenReturn(Entity.GLOSSARY_TERM);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    User user = new User().withId(UUID.randomUUID()).withName(&quot;alice&quot;);</span>
+<span class="diff-add">+    EntityReference governance = teamOwner(&quot;governance&quot;);</span>
+<span class="diff-add">+    Glossary glossary =</span>
+<span class="diff-add">+        new Glossary()</span>
+<span class="diff-add">+            .withId(UUID.randomUUID())</span>
+<span class="diff-add">+            .withName(&quot;business&quot;)</span>
+<span class="diff-add">+            .withFullyQualifiedName(&quot;business&quot;)</span>
+<span class="diff-add">+            .withOwners(List.of(governance));</span>
+<span class="diff-add">+    GlossaryTerm term =</span>
+<span class="diff-add">+        new GlossaryTerm()</span>
+<span class="diff-add">+            .withId(UUID.randomUUID())</span>
+<span class="diff-add">+            .withName(&quot;revenue&quot;)</span>
+<span class="diff-add">+            .withFullyQualifiedName(&quot;business.revenue&quot;)</span>
+<span class="diff-add">+            .withGlossary(</span>
+<span class="diff-add">+                new EntityReference()</span>
+<span class="diff-add">+                    .withType(Entity.GLOSSARY)</span>
+<span class="diff-add">+                    .withId(glossary.getId())</span>
+<span class="diff-add">+                    .withName(glossary.getName()));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    when(userRepository.getByName(isNull(), eq(&quot;alice&quot;), eq(EntityUtil.Fields.EMPTY_FIELDS)))</span>
+<span class="diff-add">+        .thenReturn(user);</span>
+<span class="diff-add">+    Mockito.&lt;EntityInterface&lt;?&gt;&gt;when(</span>
+<span class="diff-add">+            termRepository.get(isNull(), eq(term.getId()), eq(EntityUtil.Fields.EMPTY_FIELDS)))</span>
+<span class="diff-add">+        .thenReturn(term);</span>
+<span class="diff-add">+    Mockito.&lt;EntityInterface&lt;?&gt;&gt;when(</span>
+<span class="diff-add">+            glossaryRepository.get(isNull(), eq(glossary.getId()), any(EntityUtil.Fields.class)))</span>
+<span class="diff-add">+        .thenReturn(glossary);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    try (MockedStatic&lt;Entity&gt; entityMock = mockStatic(Entity.class);</span>
+<span class="diff-add">+        MockedStatic&lt;SubjectCache&gt; subjectCacheMock = mockStatic(SubjectCache.class)) {</span>
+<span class="diff-add">+      stubRepositories(</span>
+<span class="diff-add">+          entityMock, userRepository, teamRepository, roleRepository, policyRepository);</span>
+<span class="diff-add">+      entityMock</span>
+<span class="diff-add">+          .when(() -&gt; Entity.getEntityRepository(Entity.GLOSSARY_TERM))</span>
+<span class="diff-add">+          .thenReturn(termRepository);</span>
+<span class="diff-add">+      entityMock</span>
+<span class="diff-add">+          .when(() -&gt; Entity.getEntityRepository(Entity.GLOSSARY))</span>
+<span class="diff-add">+          .thenReturn(glossaryRepository);</span>
+<span class="diff-add">+      subjectCacheMock</span>
+<span class="diff-add">+          .when(() -&gt; SubjectCache.getPolicies(&quot;alice&quot;))</span>
+<span class="diff-add">+          .thenReturn(List.of(userViewPolicy(Entity.GLOSSARY_TERM)));</span>
+<span class="diff-add">+      subjectCacheMock</span>
+<span class="diff-add">+          .when(() -&gt; SubjectCache.getTeamPoliciesForResource(eq(governance.getId()), anyList()))</span>
+<span class="diff-add">+          .thenReturn(List.of(teamViewBasicPolicy(Rule.Effect.DENY, Entity.GLOSSARY_TERM)));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      PermissionEvaluationDebugInfo debugInfo =</span>
+<span class="diff-add">+          new PermissionDebugService()</span>
+<span class="diff-add">+              .debugPermissionEvaluation(</span>
+<span class="diff-add">+                  &quot;alice&quot;,</span>
+<span class="diff-add">+                  Entity.GLOSSARY_TERM,</span>
+<span class="diff-add">+                  term.getId().toString(),</span>
+<span class="diff-add">+                  MetadataOperation.VIEW_BASIC);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      assertFalse(debugInfo.isAllowed());</span>
+<span class="diff-add">+      assertEquals(&quot;DENIED&quot;, debugInfo.getFinalDecision());</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static PermissionEvaluationDebugInfo evaluateTableViewBasic(</span>
+<span class="diff-add">+      List&lt;EntityReference&gt; tableOwners,</span>
+<span class="diff-add">+      List&lt;SubjectContext.PolicyContext&gt; userPolicies,</span>
+<span class="diff-add">+      EntityReference team,</span>
+<span class="diff-add">+      SubjectContext.PolicyContext teamPolicy,</span>
+<span class="diff-add">+      boolean specifyAsset) {</span>
+<span class="diff-add">+    UserRepository userRepository = mock(UserRepository.class);</span>
+<span class="diff-add">+    TeamRepository teamRepository = mock(TeamRepository.class);</span>
+<span class="diff-add">+    RoleRepository roleRepository = mock(RoleRepository.class);</span>
+<span class="diff-add">+    PolicyRepository policyRepository = mock(PolicyRepository.class);</span>
+<span class="diff-add">+    EntityRepository&lt;EntityInterface&lt;?&gt;&gt; resourceRepository = mock(EntityRepository.class);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    stubFields(</span>
+<span class="diff-add">+        userRepository, teamRepository, roleRepository, policyRepository, resourceRepository);</span>
+<span class="diff-add">+    when(resourceRepository.getFields(&quot;&quot;)).thenReturn(EntityUtil.Fields.EMPTY_FIELDS);</span>
+<span class="diff-add">+    when(resourceRepository.getEntityType()).thenReturn(Entity.TABLE);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    User user = new User().withId(UUID.randomUUID()).withName(&quot;alice&quot;);</span>
+<span class="diff-add">+    Table table =</span>
+<span class="diff-add">+        new Table()</span>
+<span class="diff-add">+            .withId(UUID.randomUUID())</span>
+<span class="diff-add">+            .withName(&quot;sales&quot;)</span>
+<span class="diff-add">+            .withFullyQualifiedName(&quot;service.db.schema.sales&quot;)</span>
+<span class="diff-add">+            .withOwners(tableOwners);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    when(userRepository.getByName(isNull(), eq(&quot;alice&quot;), eq(EntityUtil.Fields.EMPTY_FIELDS)))</span>
+<span class="diff-add">+        .thenReturn(user);</span>
+<span class="diff-add">+    Mockito.&lt;EntityInterface&lt;?&gt;&gt;when(</span>
+<span class="diff-add">+            resourceRepository.get(isNull(), eq(table.getId()), eq(EntityUtil.Fields.EMPTY_FIELDS)))</span>
+<span class="diff-add">+        .thenReturn(table);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    try (MockedStatic&lt;Entity&gt; entityMock = mockStatic(Entity.class);</span>
+<span class="diff-add">+        MockedStatic&lt;SubjectCache&gt; subjectCacheMock = mockStatic(SubjectCache.class)) {</span>
+<span class="diff-add">+      stubRepositories(</span>
+<span class="diff-add">+          entityMock,</span>
+<span class="diff-add">+          userRepository,</span>
+<span class="diff-add">+          teamRepository,</span>
+<span class="diff-add">+          roleRepository,</span>
+<span class="diff-add">+          policyRepository,</span>
+<span class="diff-add">+          resourceRepository);</span>
+<span class="diff-add">+      subjectCacheMock.when(() -&gt; SubjectCache.getPolicies(&quot;alice&quot;)).thenReturn(userPolicies);</span>
+<span class="diff-add">+      subjectCacheMock</span>
+<span class="diff-add">+          .when(() -&gt; SubjectCache.getTeamPoliciesForResource(eq(team.getId()), anyList()))</span>
+<span class="diff-add">+          .thenReturn(List.of(teamPolicy));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      return new PermissionDebugService()</span>
+<span class="diff-add">+          .debugPermissionEvaluation(</span>
+<span class="diff-add">+              &quot;alice&quot;,</span>
+<span class="diff-add">+              Entity.TABLE,</span>
+<span class="diff-add">+              specifyAsset ? table.getId().toString() : null,</span>
+<span class="diff-add">+              MetadataOperation.VIEW_BASIC);</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static EntityReference teamOwner(String name) {</span>
+<span class="diff-add">+    return new EntityReference().withType(Entity.TEAM).withId(UUID.randomUUID()).withName(name);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static SubjectContext.PolicyContext userViewPolicy(String resource) {</span>
+<span class="diff-add">+    return new SubjectContext.PolicyContext(</span>
+<span class="diff-add">+        Entity.USER,</span>
+<span class="diff-add">+        &quot;alice&quot;,</span>
+<span class="diff-add">+        &quot;analyst&quot;,</span>
+<span class="diff-add">+        &quot;user-view-policy&quot;,</span>
+<span class="diff-add">+        List.of(</span>
+<span class="diff-add">+            compiledRule(</span>
+<span class="diff-add">+                &quot;allow-view-all&quot;,</span>
+<span class="diff-add">+                Rule.Effect.ALLOW,</span>
+<span class="diff-add">+                List.of(MetadataOperation.VIEW_ALL),</span>
+<span class="diff-add">+                List.of(resource),</span>
+<span class="diff-add">+                null)));</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static SubjectContext.PolicyContext teamViewBasicPolicy(</span>
+<span class="diff-add">+      Rule.Effect effect, String resource) {</span>
+<span class="diff-add">+    return new SubjectContext.PolicyContext(</span>
+<span class="diff-add">+        Entity.TEAM,</span>
+<span class="diff-add">+        &quot;governance&quot;,</span>
+<span class="diff-add">+        null,</span>
+<span class="diff-add">+        &quot;team-view-policy&quot;,</span>
+<span class="diff-add">+        List.of(</span>
+<span class="diff-add">+            compiledRule(</span>
+<span class="diff-add">+                &quot;team-view-basic&quot;,</span>
+<span class="diff-add">+                effect,</span>
+<span class="diff-add">+                List.of(MetadataOperation.VIEW_BASIC),</span>
+<span class="diff-add">+                List.of(resource),</span>
+<span class="diff-add">+                null)));</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+   private static void stubRepositories(
+       MockedStatic&lt;Entity&gt; entityMock,
+       UserRepository userRepository,</code></pre></details>
+<h2>사용자 검토</h2>
+<!-- 사용자 검토 패널 (render_solution_page.py 가 자동 삽입, 직접 수정하지 말 것) -->
+<style>
+  #user-review label { display: block; font-weight: 600; margin: 14px 0 4px; }
+  #user-review textarea, #user-review input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg); color: var(--text); font: inherit; }
+  #user-review textarea { resize: vertical; }
+  #user-review .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  #user-review button { padding: 9px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text);
+    font: inherit; font-weight: 600; cursor: pointer; }
+  #user-review button.primary { background: #1f5fd6; border-color: #1f5fd6; color: #fff; }
+  #user-review button:disabled { opacity: .5; cursor: default; }
+  #user-review .hint { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+  #user-review .result { margin: 14px 0 0; min-height: 1.6em; }
+  #user-review .result.error { color: var(--hot); }
+</style>
+<div class="card" id="user-review">
+  <p style="margin:0">해결 방안과 테스트 코드를 확인하고 다음에 할 일을 고르세요. <strong>이 테스트가 통과하면 이슈가 정말 해결된 것인지</strong>를 중심으로 보면 됩니다.</p>
+  <label for="ur-request">요청 내용</label>
+  <textarea id="ur-request" rows="5" maxlength="4000" placeholder="예: 하위 도메인이 2단계 이상일 때도 확인하는 테스트를 추가해 주세요"></textarea>
+  <p class="hint">해결 방법을 바꾸거나 위의 정할 것에 답하려면 <strong>이슈 분석 다시</strong>에 적어 주세요. 다시 만들 때는 꼭 적어야 하고, 구현할 때는 추가로 부탁할 것이 있을 때만 적으면 됩니다.</p>
+  <label for="ur-password">승인 비밀번호</label>
+  <input id="ur-password" type="password" autocomplete="off" maxlength="200">
+  <div class="actions">
+    <button type="button" data-action="reanalyze">이슈 분석 다시</button>
+    <button type="button" data-action="rewrite-tests">테스트 코드 다시 작성</button>
+    <button type="button" data-action="implement" class="primary">해결 방안 구현 및 테스트</button>
+  </div>
+  <p class="hint" id="ur-blocked" hidden></p>
+  <p class="result" role="status" aria-live="polite"></p>
+</div>
+<script type="application/json" id="user-review-config">{"sink_url": "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec", "issue": "KB-47", "revision": 1, "blocked": "", "actions_url": "https://github.com/kub938/kb-benchmark/actions"}</script>
+<script>
+(function () {
+  var config = JSON.parse(document.getElementById("user-review-config").textContent);
+  var panel = document.getElementById("user-review");
+  var request = document.getElementById("ur-request"), password = document.getElementById("ur-password");
+  var result = panel.querySelector(".result"), buttons = panel.querySelectorAll("button[data-action]");
+  var ERRORS = {
+    wrong_password: "승인 비밀번호가 맞지 않습니다.",
+    locked: "비밀번호를 여러 번 틀려 잠시 막혔습니다. 10분 뒤에 다시 시도해 주세요.",
+    request_required: "요청 내용을 적어 주세요.",
+    not_configured: "Apps Script 설정(GITHUB_DISPATCH_TOKEN, APPROVAL_PASSWORD)이 없습니다.",
+    unknown_type: "Apps Script가 예전 버전입니다. Code.gs를 새 버전으로 배포해 주세요."
+  };
+  var DONE = {
+    reanalyze: "이슈 분석을 다시 시작했습니다. 해결 방안까지 나오면 이슈에 새 댓글을 달아 드려요.",
+    "rewrite-tests": "테스트 코드를 다시 쓰기 시작했습니다. 끝나면 이 문서가 바뀝니다.",
+    implement: "구현과 테스트를 시작했습니다. 끝나면 이슈에 댓글로 알려 드려요."
+  };
+
+  function show(text, isError) { result.textContent = text; result.className = isError ? "result error" : "result"; }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].disabled = busy || (buttons[i].getAttribute("data-action") === "implement" && !!config.blocked);
+    }
+    request.disabled = password.disabled = busy;
+  }
+
+  function send(action) {
+    var text = request.value.trim();
+    if (action !== "implement" && !text) { show(ERRORS.request_required, true); request.focus(); return; }
+    if (!password.value) { show("승인 비밀번호를 입력해 주세요.", true); password.focus(); return; }
+    if (action === "implement" && !window.confirm("테스트를 승인하고 구현을 시작할까요? 승인한 테스트는 구현하는 동안 바뀌지 않습니다.")) return;
+    setBusy(true);
+    show("요청을 보내는 중...");
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(config.sink_url, { method: "POST", body: JSON.stringify({
+      type: "user_review", issue: config.issue, revision: config.revision, action: action, request: text, password: password.value }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        password.value = "";
+        if (!res.ok) { setBusy(false); show(ERRORS[res.error] || "요청 실패: " + res.error, true); return; }
+        show(DONE[action] + " ");
+        var link = document.createElement("a");
+        link.href = config.actions_url; link.target = "_blank"; link.rel = "noopener"; link.textContent = "진행 상황 보기";
+        result.appendChild(link);
+      })
+      // 응답만 받지 못했을 수 있으므로 바로 다시 누르지 않게 알린다
+      .catch(function () { setBusy(false); show("응답을 받지 못했습니다. 이미 시작됐을 수 있으니 Actions를 확인한 뒤 다시 눌러 주세요.", true); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { send(this.getAttribute("data-action")); };
+  }
+  if (config.blocked) {
+    var blocked = document.getElementById("ur-blocked");
+    blocked.hidden = false;
+    blocked.textContent = "지금은 구현을 시작할 수 없습니다. " + config.blocked;
+  }
+  setBusy(false);
+})();
+</script>
+
   <footer>이 문서는 이슈를 분석한 시점의 코드를 기준으로 한다.</footer>
 </main>
 </body>
