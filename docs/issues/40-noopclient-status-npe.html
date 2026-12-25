@@ -302,7 +302,524 @@
     <li><a href="https://github.com/open-metadata/OpenMetadata/blob/9f1e9a844eebcc78f605c39ee0d2166fe346ab93/openmetadata-service/src/test/java/org/openmetadata/service/resources/services/ingestionpipelines/IngestionPipelineResourceStatusTest.java"><code>openmetadata-service/src/test/java/org/openmetadata/service/resources/services/ingestionpipelines/IngestionPipelineResourceStatusTest.java</code></a> — <code>/status</code> 테스트</li>
   </ul>
 
-  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+  <style>
+  .review-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .review-table th, .review-table td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+  .review-table th { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .scroll { overflow-x: auto; }
+  details.code { margin: 12px 0; } details.code summary { cursor: pointer; font-weight: 600; overflow-wrap: anywhere; }
+  .diff-add { background: rgba(46,160,67,.16); display: inline-block; min-width: 100%; }
+  .diff-del { background: rgba(209,36,47,.14); display: inline-block; min-width: 100%; }
+</style>
+<h2>해결 방안</h2>
+<div class="card"><dl><dt>원인</dt><dd>NoopClient 의 getServiceStatusInternal, runAutomationsWorkflow, runApplicationFlow, validateAppRegistration 이 null 을 반환한다(openmetadata-service/src/main/java/org/openmetadata/service/clients/pipeline/noop/NoopClient.java:37-55). MeteredPipelineServiceClient.respondWithMetering 은 그 결과에 바로 result.getCode() 를 호출한다(MeteredPipelineServiceClient.java:75). 다만 현재 main 의 상태 조회 경로는 PipelineServiceClient.getServiceStatus 가 null 을 code 500 &quot;Pipeline service returned no response&quot; 응답으로 바꾸므로(openmetadata-spec/src/main/java/org/openmetadata/service/clients/pipeline/PipelineServiceClient.java:244-248) 이슈에 적힌 스택의 NPE 는 코드상 나지 않는다(실행해 확인하지는 않았다). 남은 문제는 상태 조회가 실패 상태(500)로 보고되는 것과, 나머지 세 메서드를 호출하면 같은 NPE 가 나는 것이다.</dd><dt>해결 방안</dt><dd>NoopClient 가 null 을 반환하지 않게 한다. 상태 조회는 서버가 &#x27;클라이언트 없음&#x27;에 이미 쓰는 계약대로 code 200, platform &quot;disabled&quot; 를 반환하고, 워크플로 실행·앱 실행·앱 등록 검증은 deploy/run 처럼 &#x27;구현하지 않음&#x27;을 알리는 PipelineServiceClientException 을 던진다. 상태가 200 이 되면서 새로 열리는 시스템 검증 통과와 화면의 배포·연결 테스트 시도는 platform 이 disabled 인지 확인해 막는다.</dd><dt>구현 순서</dt><dd><ol><li>NoopClient.getServiceStatusInternal 이 code 200, platform PipelineServiceClientPlatform.DISABLED.value(), reason &quot;Pipeline Client Disabled&quot; 인 응답을 반환하게 한다.</li><li>NoopClient 의 runAutomationsWorkflow, runApplicationFlow, validateAppRegistration 이 기존 EXCEPTION_MSG 형식의 PipelineServiceClientException 을 던지게 한다.</li><li>SystemRepository.getPipelineServiceClientValidation 에서 응답 platform 이 disabled 이면 code 가 200 이어도 통과하지 않은 것으로 하고 &quot;Pipeline client disabled, please check configuration&quot; 메시지를 돌려준다.</li><li>TestCaseFormDrawer, TestSuitePipelineFormDrawer, BundleSuiteFormDrawer 에서 platform 이 DISABLED 이면 파이프라인을 저장만 하고 배포를 호출하지 않게 한다.</li><li>TestConnection 에서 platform 이 DISABLED 이면 연결 테스트를 사용할 수 없는 상태로 표시하고 버튼을 비활성화한다.</li></ol></dd></dl></div>
+<div class="card hot"><h3>승인하기 전에 정해 주세요</h3><ul><li>NoopClient 의 상태를 &#x27;정상(200)이지만 비활성&#x27;으로 볼지, &#x27;사용 불가&#x27;로 볼지 정해야 한다. 200/disabled 로 가정했다. &#x27;사용 불가&#x27;도 괜찮다면 NoopClient.java 만 고치는 작은 방법(대안 2)을 택할 수 있다.</li><li>NoopClient 환경에서 외부 앱 등록은 검증할 실행기가 없으므로 거부(400)한다고 가정했다. 검증 없이 등록을 허용해야 한다면 알려 달라.</li><li>SuccessScreen 버튼과 수집 추가·편집 화면의 자동 배포까지 disabled 에서 막을지는 이번 범위에서 제외했다. 함께 막아야 하는지 확인이 필요하다.</li></ul></div>
+<div class="card"><h3>바꿀 파일</h3><div class="scroll"><table class="review-table"><tr><th>파일</th><th>바꿀 내용</th><th>이유</th></tr><tr><td><code>openmetadata-service/src/main/java/org/openmetadata/service/clients/pipeline/noop/NoopClient.java</code></td><td>상태 조회는 200/disabled 응답을 반환하고, 나머지 세 메서드는 PipelineServiceClientException 을 던진다.</td><td>NPE 의 출발점인 null 반환을 없앤다.</td></tr><tr><td><code>openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/SystemRepository.java</code></td><td>platform 이 disabled 인 상태 응답은 검증 실패로 처리한다.</td><td>code 200 만 보고 통과시키면 실행기가 없는데도 &quot;null is available at …&quot; 로 표시된다.</td></tr><tr><td><code>openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddDataQualityTest/components/TestCaseFormDrawer.tsx</code></td><td>platform 이 DISABLED 이면 배포를 건너뛴다.</td><td>지금은 isAirflowAvailable 만 본다. 상태가 200 이 되면 NoopClient 의 deploy 예외가 테스트 케이스 생성 뒤에 오류로 나타난다.</td></tr><tr><td><code>openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddDataQualityTest/components/TestSuitePipelineFormDrawer.tsx</code></td><td>platform 이 DISABLED 이면 배포를 건너뛴다.</td><td>저장할 때마다 배포 실패 알림이 새로 뜨게 된다.</td></tr><tr><td><code>openmetadata-ui/src/main/resources/ui/src/components/DataQuality/BundleSuiteForm/BundleSuiteFormDrawer.tsx</code></td><td>platform 이 DISABLED 이면 배포를 건너뛴다.</td><td>배포 예외가 &#x27;파이프라인 생성 실패&#x27; 알림으로 나타나게 된다.</td></tr><tr><td><code>openmetadata-ui/src/main/resources/ui/src/components/common/TestConnection/TestConnection.tsx</code></td><td>useAirflowStatus 의 platform 도 읽어 DISABLED 이면 사용 불가로 취급한다(버튼, 툴팁, 카드 문구).</td><td>버튼이 활성화되면 워크플로 실행이 &#x27;구현하지 않음&#x27; 오류로 끝난다.</td></tr></table></div></div>
+<div class="card"><h3>영향을 받는 곳</h3><ul><li>GET /services/ingestionPipelines/status: NoopClient 에서 code 500 대신 code 200, platform disabled 가 된다. 비관리자에게도 reason 이 가려지지 않는다.</li><li>화면: AirflowMessageBanner 는 &#x27;연결 불가&#x27; 대신 &#x27;비활성&#x27; 안내를 보인다. IngestionPipelineList, IngestionListTable 등 이미 DISABLED 를 확인하는 곳은 그 처리를 따른다.</li><li>SuccessScreen 의 &#x27;수집 추가&#x27;·&#x27;배포&#x27; 버튼은 isAirflowAvailable 만 보므로 NoopClient 에서 활성화된다. AddIngestionPage·EditIngestionPage 의 자동 배포는 지금처럼 &#x27;구현하지 않음&#x27; 오류를 낸다. 이번 범위에서는 바꾸지 않는다.</li><li>PIPELINE_SERVICE_CLIENT_ENABLED=false 환경도 화면의 platform disabled 처리를 함께 타므로, 데이터 품질 배포를 건너뛰고 연결 테스트가 비활성화된다.</li><li>WorkflowResource 의 워크플로 실행과 AppMarketPlaceMapper 의 외부 앱 등록은 NPE(500) 대신 400 과 원인 메시지를 돌려준다.</li><li>ENABLE_APP_HelloPipelines=true 처럼 외부 앱 시드를 켠 NoopClient 환경은 등록이 지금처럼 실패하며, 예외 종류와 메시지만 달라진다(HelloPipelines 는 기본 비활성).</li><li>PipelineServiceClient.getServiceStatusBackoff 는 NoopClient 에서 healthy 를 반환하게 된다. 서비스 코드에서 래퍼 밖의 호출부는 검색되지 않았다.</li><li>IngestionPipelineRepository.hasRunner 는 클라이언트 타입으로 판단하므로 일시정지 관련 동작은 바뀌지 않는다.</li></ul></div>
+<details class="code"><summary>고르지 않은 방법</summary><ul><li>MeteredPipelineServiceClient.respondWithMetering 에서 null 결과를 허용한다. → 증상만 가린다. AppMarketPlaceMapper 의 response.getCode() 에서 다시 NPE 가 나고, 워크플로 실행은 빈 응답이 된다.</li><li>NoopClient 의 상태를 200 이 아닌 코드와 platform disabled, 분명한 reason 으로 반환한다. → 화면과 SystemRepository 를 고치지 않아도 되어 범위가 훨씬 작다. 그러나 disabled 는 200 이라는 pipelineServiceClientPlatform 스키마의 설명과 어긋나고, 이슈가 기대한 &#x27;정상 응답&#x27;으로 보기 어렵다.</li><li>워크플로 실행·앱 실행·앱 등록 검증도 code 200 응답을 반환한다. → 아무것도 실행하지 않고 성공으로 보고하게 된다.</li><li>AirflowStatusProvider 에서 disabled 를 &#x27;사용 불가&#x27;로 바꿔 한 곳에서 막는다. → disabled 를 &#x27;사용 가능&#x27;으로 두고 따로 처리하는 기존 화면들의 동작이 모두 달라진다.</li></ul></details>
+<h2>통과 기준</h2><div class="card"><div class="scroll"><table class="review-table"><tr><th>기준</th><th>내용</th></tr><tr><td>AC-1</td><td>NoopClient 를 MeteredPipelineServiceClient 로 감싸 활성화한 상태에서 서비스 상태를 조회하면, 예외 없이 code 200, platform &quot;disabled&quot; 인 응답이 반환되어야 한다.</td></tr><tr><td>AC-2</td><td>같은 구성에서 자동화 워크플로 실행, 앱 실행, 앱 등록 검증을 호출하면, NullPointerException 이 아니라 NoopClient 가 해당 기능을 구현하지 않는다는 메시지의 PipelineServiceClientException(HTTP 400)이 나야 한다.</td></tr><tr><td>AC-3</td><td>상태 응답이 code 200, platform &quot;disabled&quot; 인 클라이언트로 시스템 검증을 하면, 파이프라인 서비스 클라이언트 항목은 통과하지 않고 비활성이라는 메시지를 보여야 한다. code 200 이고 disabled 가 아닌 클라이언트는 지금처럼 통과해야 한다.</td></tr><tr><td>AC-4</td><td>화면의 상태가 사용 가능이고 platform 이 &quot;disabled&quot; 일 때 데이터 품질 테스트 케이스, 테스트 스위트 파이프라인, 번들 스위트를 저장하면, 파이프라인은 저장되고 배포 요청은 보내지 않아야 한다. disabled 가 아니면 지금처럼 배포해야 한다.</td></tr><tr><td>AC-5</td><td>화면의 상태가 사용 가능이고 platform 이 &quot;disabled&quot; 일 때 연결 테스트 영역을 열면 테스트 버튼이 비활성화되어야 하고, disabled 가 아니면 지금처럼 누를 수 있어야 한다.</td></tr></table></div></div>
+<h2>테스트 코드</h2><div class="card"><h3>테스트가 확인하는 것</h3><div class="scroll"><table class="review-table"><tr><th>기준</th><th>확인하는 동작</th><th>수정 전 예상</th><th>수정 전 결과</th></tr><tr><td>AC-1</td><td>NoopClient 상태를 조회하면 예외 없이 code 200, platform disabled 응답이 온다.<br><code>serviceStatusIsSuccessfulAndDisabled</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td>AC-2</td><td>NoopClient 에서 워크플로 실행, 앱 실행, 앱 등록 검증을 호출하면 구현하지 않는다는 400 오류가 난다.<br><code>runningAnAutomationWorkflowReportsItIsNotImplemented</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td>AC-2</td><td>NoopClient 에서 워크플로 실행, 앱 실행, 앱 등록 검증을 호출하면 구현하지 않는다는 400 오류가 난다.<br><code>runningAnApplicationReportsItIsNotImplemented</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td>AC-2</td><td>NoopClient 에서 워크플로 실행, 앱 실행, 앱 등록 검증을 호출하면 구현하지 않는다는 400 오류가 난다.<br><code>validatingAnAppRegistrationReportsItIsNotImplemented</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td>AC-3</td><td>비활성인 파이프라인 클라이언트는 시스템 검증을 통과하지 않고 비활성 메시지를 보인다.<br><code>disabledPipelineClientDoesNotPassValidation</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td>AC-3</td><td>정상인 파이프라인 클라이언트는 지금처럼 시스템 검증을 통과한다.<br><code>healthyPipelineClientPassesValidation</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr><tr><td>AC-4</td><td>비활성 상태에서 테스트 케이스를 저장하면 파이프라인은 저장하고 배포하지 않는다.<br><code>saves the test case pipeline without deploying it</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td>AC-4</td><td>비활성 상태에서 테스트 스위트 파이프라인을 만들거나 고치면 저장만 하고 배포하지 않는다.<br><code>saves a new suite pipeline without deploying it</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td>AC-4</td><td>비활성 상태에서 테스트 스위트 파이프라인을 만들거나 고치면 저장만 하고 배포하지 않는다.<br><code>saves an edited suite pipeline without deploying it</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td>AC-4</td><td>비활성 상태에서 번들 스위트를 저장하면 파이프라인은 저장하고 배포하지 않는다.<br><code>saves the bundle suite pipeline without deploying it</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td>AC-5</td><td>비활성 상태에서는 연결 테스트 버튼이 비활성화된다.<br><code>Should disable the test connection button when the platform is disabled</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td>AC-5</td><td>비활성 상태에서는 연결 테스트 버튼이 비활성화된다.<br><code>Should disable the compact test connection button when the platform is disabled</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td>AC-5</td><td>비활성이 아닌 상태에서는 지금처럼 연결 테스트 버튼을 누를 수 있다.<br><code>Should keep the test connection button enabled for an active platform</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr></table></div></div><details class="code"><summary>openmetadata-service/src/test/java/org/openmetadata/service/clients/pipeline/noop/NoopClientTest.java</summary><pre><code>@@ -0,0 +1,72 @@
+<span class="diff-add">+/*</span>
+<span class="diff-add">+ *  Copyright 2026 Collate</span>
+<span class="diff-add">+ *  Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span>
+<span class="diff-add">+ *  you may not use this file except in compliance with the License.</span>
+<span class="diff-add">+ *  You may obtain a copy of the License at</span>
+<span class="diff-add">+ *  http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="diff-add">+ *  Unless required by applicable law or agreed to in writing, software</span>
+<span class="diff-add">+ *  distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span>
+<span class="diff-add">+ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="diff-add">+ *  See the License for the specific language governing permissions and</span>
+<span class="diff-add">+ *  limitations under the License.</span>
+<span class="diff-add">+ */</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+package org.openmetadata.service.clients.pipeline.noop;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;</span>
+<span class="diff-add">+import static org.junit.jupiter.api.Assertions.assertEquals;</span>
+<span class="diff-add">+import static org.junit.jupiter.api.Assertions.assertThrows;</span>
+<span class="diff-add">+import static org.junit.jupiter.api.Assertions.assertTrue;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+import org.junit.jupiter.api.Test;</span>
+<span class="diff-add">+import org.junit.jupiter.api.function.Executable;</span>
+<span class="diff-add">+import org.openmetadata.schema.api.configuration.pipelineServiceClient.PipelineServiceClientConfiguration;</span>
+<span class="diff-add">+import org.openmetadata.schema.entity.app.App;</span>
+<span class="diff-add">+import org.openmetadata.schema.entity.app.AppMarketPlaceDefinition;</span>
+<span class="diff-add">+import org.openmetadata.schema.entity.automations.Workflow;</span>
+<span class="diff-add">+import org.openmetadata.schema.entity.services.ingestionPipelines.PipelineServiceClientPlatform;</span>
+<span class="diff-add">+import org.openmetadata.schema.entity.services.ingestionPipelines.PipelineServiceClientResponse;</span>
+<span class="diff-add">+import org.openmetadata.sdk.exception.PipelineServiceClientException;</span>
+<span class="diff-add">+import org.openmetadata.service.clients.pipeline.MeteredPipelineServiceClient;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+class NoopClientTest {</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private final MeteredPipelineServiceClient client =</span>
+<span class="diff-add">+      new MeteredPipelineServiceClient(</span>
+<span class="diff-add">+          new NoopClient(</span>
+<span class="diff-add">+              new PipelineServiceClientConfiguration()</span>
+<span class="diff-add">+                  .withEnabled(true)</span>
+<span class="diff-add">+                  .withIngestionIpInfoEnabled(false)));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void serviceStatusIsSuccessfulAndDisabled() {</span>
+<span class="diff-add">+    PipelineServiceClientResponse status = assertDoesNotThrow(client::getServiceStatus);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertEquals(200, status.getCode());</span>
+<span class="diff-add">+    assertEquals(PipelineServiceClientPlatform.DISABLED.value(), status.getPlatform());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void runningAnAutomationWorkflowReportsItIsNotImplemented() {</span>
+<span class="diff-add">+    assertNotImplemented(() -&gt; client.runAutomationsWorkflow(new Workflow()));</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void runningAnApplicationReportsItIsNotImplemented() {</span>
+<span class="diff-add">+    assertNotImplemented(() -&gt; client.runApplicationFlow(new App()));</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void validatingAnAppRegistrationReportsItIsNotImplemented() {</span>
+<span class="diff-add">+    assertNotImplemented(() -&gt; client.validateAppRegistration(new AppMarketPlaceDefinition()));</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private void assertNotImplemented(Executable call) {</span>
+<span class="diff-add">+    PipelineServiceClientException exception =</span>
+<span class="diff-add">+        assertThrows(PipelineServiceClientException.class, call);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertTrue(</span>
+<span class="diff-add">+        exception.getMessage().contains(&quot;NoopClient does not implement&quot;), exception.getMessage());</span>
+<span class="diff-add">+    assertEquals(400, exception.getResponse().getStatus());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+}</span></code></pre></details><details class="code"><summary>openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/SystemRepositoryPipelineClientValidationTest.java</summary><pre><code>@@ -0,0 +1,103 @@
+<span class="diff-add">+/*</span>
+<span class="diff-add">+ *  Copyright 2026 Collate</span>
+<span class="diff-add">+ *  Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span>
+<span class="diff-add">+ *  you may not use this file except in compliance with the License.</span>
+<span class="diff-add">+ *  You may obtain a copy of the License at</span>
+<span class="diff-add">+ *  http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="diff-add">+ *  Unless required by applicable law or agreed to in writing, software</span>
+<span class="diff-add">+ *  distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span>
+<span class="diff-add">+ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="diff-add">+ *  See the License for the specific language governing permissions and</span>
+<span class="diff-add">+ *  limitations under the License.</span>
+<span class="diff-add">+ */</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+package org.openmetadata.service.jdbi3;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+import static org.junit.jupiter.api.Assertions.assertFalse;</span>
+<span class="diff-add">+import static org.junit.jupiter.api.Assertions.assertTrue;</span>
+<span class="diff-add">+import static org.mockito.Mockito.mock;</span>
+<span class="diff-add">+import static org.mockito.Mockito.mockStatic;</span>
+<span class="diff-add">+import static org.mockito.Mockito.when;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+import java.util.Locale;</span>
+<span class="diff-add">+import org.junit.jupiter.api.AfterEach;</span>
+<span class="diff-add">+import org.junit.jupiter.api.BeforeEach;</span>
+<span class="diff-add">+import org.junit.jupiter.api.Test;</span>
+<span class="diff-add">+import org.mockito.MockedStatic;</span>
+<span class="diff-add">+import org.openmetadata.schema.api.configuration.pipelineServiceClient.PipelineServiceClientConfiguration;</span>
+<span class="diff-add">+import org.openmetadata.schema.entity.services.ingestionPipelines.PipelineServiceClientPlatform;</span>
+<span class="diff-add">+import org.openmetadata.schema.entity.services.ingestionPipelines.PipelineServiceClientResponse;</span>
+<span class="diff-add">+import org.openmetadata.schema.system.StepValidation;</span>
+<span class="diff-add">+import org.openmetadata.sdk.PipelineServiceClientInterface;</span>
+<span class="diff-add">+import org.openmetadata.service.Entity;</span>
+<span class="diff-add">+import org.openmetadata.service.OpenMetadataApplicationConfig;</span>
+<span class="diff-add">+import org.openmetadata.service.jdbi3.SystemTokenDAOs.SystemDAO;</span>
+<span class="diff-add">+import org.openmetadata.service.migration.MigrationValidationClient;</span>
+<span class="diff-add">+import org.openmetadata.service.search.SearchClient;</span>
+<span class="diff-add">+import org.openmetadata.service.search.SearchRepository;</span>
+<span class="diff-add">+import org.openmetadata.service.security.JwtFilter;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+class SystemRepositoryPipelineClientValidationTest {</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private MockedStatic&lt;Entity&gt; entityMock;</span>
+<span class="diff-add">+  private MockedStatic&lt;MigrationValidationClient&gt; migrationMock;</span>
+<span class="diff-add">+  private OpenMetadataApplicationConfig appConfig;</span>
+<span class="diff-add">+  private SystemRepository systemRepository;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @BeforeEach</span>
+<span class="diff-add">+  void setup() {</span>
+<span class="diff-add">+    entityMock = mockStatic(Entity.class);</span>
+<span class="diff-add">+    migrationMock = mockStatic(MigrationValidationClient.class);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    CollectionDAO collectionDAO = mock(CollectionDAO.class);</span>
+<span class="diff-add">+    when(collectionDAO.systemDAO()).thenReturn(mock(SystemDAO.class));</span>
+<span class="diff-add">+    entityMock.when(Entity::getCollectionDAO).thenReturn(collectionDAO);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    MigrationValidationClient migrationClient = mock(MigrationValidationClient.class);</span>
+<span class="diff-add">+    migrationMock.when(MigrationValidationClient::getInstance).thenReturn(migrationClient);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    SearchRepository searchRepository = mock(SearchRepository.class);</span>
+<span class="diff-add">+    when(searchRepository.getSearchClient()).thenReturn(mock(SearchClient.class));</span>
+<span class="diff-add">+    entityMock.when(Entity::getSearchRepository).thenReturn(searchRepository);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    appConfig = mock(OpenMetadataApplicationConfig.class);</span>
+<span class="diff-add">+    when(appConfig.getPipelineServiceClientConfiguration())</span>
+<span class="diff-add">+        .thenReturn(</span>
+<span class="diff-add">+            new PipelineServiceClientConfiguration().withApiEndpoint(&quot;http://localhost:8080&quot;));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    systemRepository = new SystemRepository();</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @AfterEach</span>
+<span class="diff-add">+  void tearDown() {</span>
+<span class="diff-add">+    entityMock.close();</span>
+<span class="diff-add">+    migrationMock.close();</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void disabledPipelineClientDoesNotPassValidation() {</span>
+<span class="diff-add">+    StepValidation result = validate(PipelineServiceClientPlatform.DISABLED.value());</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertFalse(result.getPassed(), result.getMessage());</span>
+<span class="diff-add">+    assertTrue(</span>
+<span class="diff-add">+        result.getMessage().toLowerCase(Locale.ROOT).contains(&quot;disabled&quot;), result.getMessage());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void healthyPipelineClientPassesValidation() {</span>
+<span class="diff-add">+    StepValidation result = validate(&quot;Airflow&quot;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertTrue(result.getPassed(), result.getMessage());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private StepValidation validate(String platform) {</span>
+<span class="diff-add">+    PipelineServiceClientInterface client = mock(PipelineServiceClientInterface.class);</span>
+<span class="diff-add">+    when(client.getServiceStatus())</span>
+<span class="diff-add">+        .thenReturn(new PipelineServiceClientResponse().withCode(200).withPlatform(platform));</span>
+<span class="diff-add">+    when(client.getPlatform()).thenReturn(platform);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    return systemRepository</span>
+<span class="diff-add">+        .validateSystem(appConfig, client, mock(JwtFilter.class))</span>
+<span class="diff-add">+        .getPipelineServiceClient();</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+}</span></code></pre></details><details class="code"><summary>openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddDataQualityTest/components/TestCaseFormDrawer.test.tsx</summary><pre><code>@@ -534,6 +534,54 @@ describe(&#x27;TestCaseFormDrawer&#x27;, () =&gt; {
+     expect(mockDeployIngestionPipelineById).not.toHaveBeenCalled();
+   });
+ 
+<span class="diff-add">+  describe(&#x27;when the pipeline service client is disabled&#x27;, () =&gt; {</span>
+<span class="diff-add">+    const { useAirflowStatus } = jest.requireMock(</span>
+<span class="diff-add">+      &#x27;../../../../context/AirflowStatusProvider/AirflowStatusProvider&#x27;</span>
+<span class="diff-add">+    );</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    beforeEach(() =&gt; {</span>
+<span class="diff-add">+      (useAirflowStatus as jest.Mock).mockReturnValue({</span>
+<span class="diff-add">+        isAirflowAvailable: true,</span>
+<span class="diff-add">+        platform: &#x27;disabled&#x27;,</span>
+<span class="diff-add">+      });</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    afterEach(() =&gt; {</span>
+<span class="diff-add">+      (useAirflowStatus as jest.Mock).mockReturnValue({</span>
+<span class="diff-add">+        isAirflowAvailable: true,</span>
+<span class="diff-add">+      });</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    it(&#x27;saves the test case pipeline without deploying it&#x27;, async () =&gt; {</span>
+<span class="diff-add">+      mockCreateTestCase.mockResolvedValue({</span>
+<span class="diff-add">+        name: &#x27;transformed-test-case&#x27;,</span>
+<span class="diff-add">+        id: &#x27;created-id&#x27;,</span>
+<span class="diff-add">+        testSuite: { id: &#x27;suite-id&#x27;, name: &#x27;test-suite&#x27; },</span>
+<span class="diff-add">+      });</span>
+<span class="diff-add">+      const onClose = jest.fn();</span>
+<span class="diff-add">+      renderDrawer({ onClose });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      await screen.findByTestId(&#x27;test-case-form-body&#x27;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      await act(async () =&gt; {</span>
+<span class="diff-add">+        emitContextFn?.(mockContextWithPipeline);</span>
+<span class="diff-add">+      });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      await act(async () =&gt; {</span>
+<span class="diff-add">+        fireEvent.click(screen.getByTestId(&#x27;create-btn&#x27;));</span>
+<span class="diff-add">+      });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      await waitFor(() =&gt; {</span>
+<span class="diff-add">+        expect(onClose).toHaveBeenCalled();</span>
+<span class="diff-add">+      });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      expect(mockAddIngestionPipeline).toHaveBeenCalledWith({</span>
+<span class="diff-add">+        name: &#x27;pipeline-payload&#x27;,</span>
+<span class="diff-add">+      });</span>
+<span class="diff-add">+      expect(mockDeployIngestionPipelineById).not.toHaveBeenCalled();</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+</span>
+   it(&#x27;should create the pipeline against the selected table FQN when the table entity has not resolved&#x27;, async () =&gt; {
+     (buildTestSuitePipelinePayload as jest.Mock).mockImplementationOnce(
+       actualBuildTestSuitePipelinePayload</code></pre></details><details class="code"><summary>openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddDataQualityTest/components/TestSuitePipelineFormDrawer.test.tsx</summary><pre><code>@@ -48,7 +48,7 @@ jest.mock(&#x27;../../../../utils/ToastUtils&#x27;, () =&gt; ({
+ jest.mock(
+   &#x27;../../../../context/AirflowStatusProvider/AirflowStatusProvider&#x27;,
+   () =&gt; ({
+<span class="diff-del">-    useAirflowStatus: () =&gt; ({ isAirflowAvailable: true }),</span>
+<span class="diff-add">+    useAirflowStatus: jest.fn(() =&gt; ({ isAirflowAvailable: true })),</span>
+   })
+ );
+ 
+@@ -298,6 +298,68 @@ describe(&#x27;TestSuitePipelineFormDrawer&#x27;, () =&gt; {
+     await waitFor(() =&gt; expect(onClose).toHaveBeenCalled());
+   });
+ 
+<span class="diff-add">+  describe(&#x27;when the pipeline service client is disabled&#x27;, () =&gt; {</span>
+<span class="diff-add">+    const { useAirflowStatus } = jest.requireMock(</span>
+<span class="diff-add">+      &#x27;../../../../context/AirflowStatusProvider/AirflowStatusProvider&#x27;</span>
+<span class="diff-add">+    );</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    beforeEach(() =&gt; {</span>
+<span class="diff-add">+      (useAirflowStatus as jest.Mock).mockReturnValue({</span>
+<span class="diff-add">+        isAirflowAvailable: true,</span>
+<span class="diff-add">+        platform: &#x27;disabled&#x27;,</span>
+<span class="diff-add">+      });</span>
+<span class="diff-add">+      (deployIngestionPipelineById as jest.Mock).mockResolvedValue({});</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    afterEach(() =&gt; {</span>
+<span class="diff-add">+      (useAirflowStatus as jest.Mock).mockReturnValue({</span>
+<span class="diff-add">+        isAirflowAvailable: true,</span>
+<span class="diff-add">+      });</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    it(&#x27;saves a new suite pipeline without deploying it&#x27;, async () =&gt; {</span>
+<span class="diff-add">+      (addIngestionPipeline as jest.Mock).mockResolvedValue({ id: &#x27;pipe-id&#x27; });</span>
+<span class="diff-add">+      const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });</span>
+<span class="diff-add">+      const { onClose } = renderDrawer();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      await user.click(</span>
+<span class="diff-add">+        await screen.findByRole(&#x27;switch&#x27;, { name: /select-all-entity/ })</span>
+<span class="diff-add">+      );</span>
+<span class="diff-add">+      await user.click(screen.getByTestId(&#x27;deploy-button&#x27;));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      await waitFor(() =&gt; expect(onClose).toHaveBeenCalled());</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      expect(addIngestionPipeline).toHaveBeenCalled();</span>
+<span class="diff-add">+      expect(deployIngestionPipelineById).not.toHaveBeenCalled();</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    it(&#x27;saves an edited suite pipeline without deploying it&#x27;, async () =&gt; {</span>
+<span class="diff-add">+      (updateIngestionPipeline as jest.Mock).mockResolvedValue({</span>
+<span class="diff-add">+        id: &#x27;pipe-id&#x27;,</span>
+<span class="diff-add">+      });</span>
+<span class="diff-add">+      const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });</span>
+<span class="diff-add">+      const onClose = jest.fn();</span>
+<span class="diff-add">+      render(</span>
+<span class="diff-add">+        &lt;TestSuitePipelineFormDrawer</span>
+<span class="diff-add">+          open</span>
+<span class="diff-add">+          ingestionPipeline={EDITED_PIPELINE}</span>
+<span class="diff-add">+          onClose={onClose}</span>
+<span class="diff-add">+          onSuccess={jest.fn()}</span>
+<span class="diff-add">+        /&gt;</span>
+<span class="diff-add">+      );</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      const name = await screen.findByTestId(&#x27;pipeline-name&#x27;);</span>
+<span class="diff-add">+      await user.clear(name);</span>
+<span class="diff-add">+      await user.type(name, &#x27;Hourly&#x27;);</span>
+<span class="diff-add">+      await user.click(screen.getByTestId(&#x27;deploy-button&#x27;));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      await waitFor(() =&gt; expect(onClose).toHaveBeenCalled());</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      expect(updateIngestionPipeline).toHaveBeenCalled();</span>
+<span class="diff-add">+      expect(deployIngestionPipelineById).not.toHaveBeenCalled();</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+</span>
+   it(&#x27;opens on the first field doc and hides the hint panel with Show Hint&#x27;, async () =&gt; {
+     renderDrawer();
+ </code></pre></details><details class="code"><summary>openmetadata-ui/src/main/resources/ui/src/components/DataQuality/BundleSuiteForm/BundleSuiteFormDrawer.test.tsx</summary><pre><code>@@ -372,6 +372,52 @@ describe(&#x27;BundleSuiteFormDrawer&#x27;, () =&gt; {
+     });
+   });
+ 
+<span class="diff-add">+  describe(&#x27;when the pipeline service client is disabled&#x27;, () =&gt; {</span>
+<span class="diff-add">+    const { useAirflowStatus } = jest.requireMock(</span>
+<span class="diff-add">+      &#x27;../../../context/AirflowStatusProvider/AirflowStatusProvider&#x27;</span>
+<span class="diff-add">+    );</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    beforeEach(() =&gt; {</span>
+<span class="diff-add">+      (useAirflowStatus as jest.Mock).mockReturnValue({</span>
+<span class="diff-add">+        isAirflowAvailable: true,</span>
+<span class="diff-add">+        platform: &#x27;disabled&#x27;,</span>
+<span class="diff-add">+      });</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    afterEach(() =&gt; {</span>
+<span class="diff-add">+      (useAirflowStatus as jest.Mock).mockReturnValue({</span>
+<span class="diff-add">+        isAirflowAvailable: true,</span>
+<span class="diff-add">+      });</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    it(&#x27;saves the bundle suite pipeline without deploying it&#x27;, async () =&gt; {</span>
+<span class="diff-add">+      const onSuccess = jest.fn();</span>
+<span class="diff-add">+      await act(async () =&gt; {</span>
+<span class="diff-add">+        renderDrawer({ onSuccess });</span>
+<span class="diff-add">+      });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      await act(async () =&gt; {</span>
+<span class="diff-add">+        await capturedOnSubmit?.({</span>
+<span class="diff-add">+          name: &#x27;my-suite&#x27;,</span>
+<span class="diff-add">+          testCaseSelection: {</span>
+<span class="diff-add">+            selectAll: true,</span>
+<span class="diff-add">+            includeIds: [],</span>
+<span class="diff-add">+            excludeIds: [],</span>
+<span class="diff-add">+          },</span>
+<span class="diff-add">+          enableScheduler: true,</span>
+<span class="diff-add">+          cron: &#x27;0 0 * * *&#x27;,</span>
+<span class="diff-add">+        });</span>
+<span class="diff-add">+      });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      await waitFor(() =&gt; {</span>
+<span class="diff-add">+        expect(onSuccess).toHaveBeenCalledWith(mockTestSuite);</span>
+<span class="diff-add">+      });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      expect(mockAddIngestionPipeline).toHaveBeenCalledTimes(1);</span>
+<span class="diff-add">+      expect(mockDeployPipeline).not.toHaveBeenCalled();</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+</span>
+   it(&#x27;does not call addIngestionPipeline when enableScheduler is false&#x27;, async () =&gt; {
+     await act(async () =&gt; {
+       renderDrawer();</code></pre></details><details class="code"><summary>openmetadata-ui/src/main/resources/ui/src/components/common/TestConnection/TestConnection.test.tsx</summary><pre><code>@@ -722,6 +722,45 @@ describe(&#x27;Test Connection Component&#x27;, () =&gt; {
+     ).toBeGreaterThan(0);
+   });
+ 
+<span class="diff-add">+  it(&#x27;Should disable the test connection button when the platform is disabled&#x27;, async () =&gt; {</span>
+<span class="diff-add">+    (useAirflowStatus as jest.Mock).mockImplementation(() =&gt; ({</span>
+<span class="diff-add">+      isAirflowAvailable: true,</span>
+<span class="diff-add">+      platform: &#x27;disabled&#x27;,</span>
+<span class="diff-add">+    }));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await act(async () =&gt; {</span>
+<span class="diff-add">+      render(&lt;TestConnection {...mockProps} /&gt;);</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    expect(screen.getByTestId(&#x27;test-connection-btn&#x27;)).toBeDisabled();</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  it(&#x27;Should disable the compact test connection button when the platform is disabled&#x27;, async () =&gt; {</span>
+<span class="diff-add">+    (useAirflowStatus as jest.Mock).mockImplementation(() =&gt; ({</span>
+<span class="diff-add">+      isAirflowAvailable: true,</span>
+<span class="diff-add">+      platform: &#x27;disabled&#x27;,</span>
+<span class="diff-add">+    }));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await act(async () =&gt; {</span>
+<span class="diff-add">+      render(&lt;TestConnection {...mockProps} showDetails={false} /&gt;);</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    expect(screen.getByTestId(&#x27;test-connection-button&#x27;)).toBeDisabled();</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  it(&#x27;Should keep the test connection button enabled for an active platform&#x27;, async () =&gt; {</span>
+<span class="diff-add">+    (useAirflowStatus as jest.Mock).mockImplementation(() =&gt; ({</span>
+<span class="diff-add">+      isAirflowAvailable: true,</span>
+<span class="diff-add">+      platform: &#x27;Airflow&#x27;,</span>
+<span class="diff-add">+    }));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await act(async () =&gt; {</span>
+<span class="diff-add">+      render(&lt;TestConnection {...mockProps} /&gt;);</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    expect(screen.getByTestId(&#x27;test-connection-btn&#x27;)).toBeEnabled();</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+</span>
+   it(&#x27;Should render the configure airflow message if airflow is not available&#x27;, async () =&gt; {
+     (useAirflowStatus as jest.Mock).mockImplementationOnce(() =&gt; ({
+       isAirflowAvailable: false,</code></pre></details>
+<h2>사용자 검토</h2>
+<!-- 사용자 검토 패널 (render_user_review_page.py 가 자동 삽입, 직접 수정하지 말 것) -->
+<style>
+  #user-review label { display: block; font-weight: 600; margin: 14px 0 4px; }
+  #user-review textarea, #user-review input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg); color: var(--text); font: inherit; }
+  #user-review textarea { resize: vertical; }
+  #user-review .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  #user-review button { padding: 9px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text);
+    font: inherit; font-weight: 600; cursor: pointer; }
+  #user-review button.primary { background: #1f5fd6; border-color: #1f5fd6; color: #fff; }
+  #user-review button:disabled { opacity: .5; cursor: default; }
+  #user-review .hint { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+  #user-review .result { margin: 14px 0 0; min-height: 1.6em; }
+  #user-review .result.error { color: var(--hot); }
+  /* 오른쪽 아래의 투표 패널이 버튼을 가리지 않게 비워 둔다 */
+  main { padding-bottom: 320px; }
+</style>
+<div class="card" id="user-review">
+  <p style="margin:0">해결 방안과 테스트 코드를 확인하고 다음에 할 일을 고르세요. <strong>이 테스트가 통과하면 이슈가 정말 해결된 것인지</strong>를 중심으로 보면 됩니다.</p>
+  <label for="ur-request">요청 내용</label>
+  <textarea id="ur-request" rows="5" maxlength="4000" placeholder="예: 하위 도메인이 2단계 이상일 때도 확인하는 테스트를 추가해 주세요"></textarea>
+  <p class="hint">다시 만들 때는 꼭 적어야 하고, 구현할 때는 추가로 부탁할 것이 있을 때만 적으면 됩니다.</p>
+  <label for="ur-password">승인 비밀번호</label>
+  <input id="ur-password" type="password" autocomplete="off" maxlength="200">
+  <div class="actions">
+    <button type="button" data-action="reanalyze">이슈 분석 다시</button>
+    <button type="button" data-action="rewrite-tests">테스트 코드 다시 작성</button>
+    <button type="button" data-action="implement" class="primary">해결 방안 구현 및 테스트</button>
+  </div>
+  <p class="hint" id="ur-blocked" hidden></p>
+  <p class="result" role="status" aria-live="polite"></p>
+</div>
+<script type="application/json" id="user-review-config">{"sink_url": "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec", "issue": "KB-40", "revision": 1, "blocked": "", "actions_url": "https://github.com/kub938/kb-benchmark/actions"}</script>
+<script>
+(function () {
+  var config = JSON.parse(document.getElementById("user-review-config").textContent);
+  var panel = document.getElementById("user-review");
+  var request = document.getElementById("ur-request"), password = document.getElementById("ur-password");
+  var result = panel.querySelector(".result"), buttons = panel.querySelectorAll("button[data-action]");
+  var ERRORS = {
+    wrong_password: "승인 비밀번호가 맞지 않습니다.",
+    locked: "비밀번호를 여러 번 틀려 잠시 막혔습니다. 10분 뒤에 다시 시도해 주세요.",
+    request_required: "요청 내용을 적어 주세요.",
+    not_configured: "Apps Script 설정(GITHUB_DISPATCH_TOKEN, APPROVAL_PASSWORD)이 없습니다.",
+    unknown_type: "Apps Script가 예전 버전입니다. Code.gs를 새 버전으로 배포해 주세요."
+  };
+  var DONE = {
+    reanalyze: "이슈 분석을 다시 시작했습니다.",
+    "rewrite-tests": "테스트 코드를 다시 쓰기 시작했습니다.",
+    implement: "구현과 테스트를 시작했습니다."
+  };
+
+  function show(text, isError) { result.textContent = text; result.className = isError ? "result error" : "result"; }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].disabled = busy || (buttons[i].getAttribute("data-action") === "implement" && !!config.blocked);
+    }
+    request.disabled = password.disabled = busy;
+  }
+
+  function send(action) {
+    var text = request.value.trim();
+    if (action !== "implement" && !text) { show(ERRORS.request_required, true); request.focus(); return; }
+    if (!password.value) { show("승인 비밀번호를 입력해 주세요.", true); password.focus(); return; }
+    if (action === "implement" && !window.confirm("테스트를 승인하고 구현을 시작할까요? 승인한 테스트는 구현하는 동안 바뀌지 않습니다.")) return;
+    setBusy(true);
+    show("요청을 보내는 중...");
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(config.sink_url, { method: "POST", body: JSON.stringify({
+      type: "user_review", issue: config.issue, revision: config.revision, action: action, request: text, password: password.value }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        password.value = "";
+        if (!res.ok) { setBusy(false); show(ERRORS[res.error] || "요청 실패: " + res.error, true); return; }
+        show(DONE[action] + " 끝나면 이슈에 댓글로 알려 드려요. ");
+        var link = document.createElement("a");
+        link.href = config.actions_url; link.target = "_blank"; link.rel = "noopener"; link.textContent = "진행 상황 보기";
+        result.appendChild(link);
+      })
+      // 응답만 받지 못했을 수 있으므로 바로 다시 누르지 않게 알린다
+      .catch(function () { setBusy(false); show("응답을 받지 못했습니다. 이미 시작됐을 수 있으니 Actions를 확인한 뒤 다시 눌러 주세요.", true); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { send(this.getAttribute("data-action")); };
+  }
+  if (config.blocked) {
+    var blocked = document.getElementById("ur-blocked");
+    blocked.hidden = false;
+    blocked.textContent = "지금은 구현을 시작할 수 없습니다. " + config.blocked;
+  }
+  setBusy(false);
+})();
+</script>
+
+<footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
 </main>
 <!-- codebase-map:start -->
 <!-- codebase-map: 측정용 블록 (inject_snippet.py가 자동 삽입, 직접 수정하지 말 것) -->

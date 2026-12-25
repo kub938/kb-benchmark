@@ -1,0 +1,435 @@
+diff --git a/openmetadata-service/src/test/java/org/openmetadata/service/clients/pipeline/noop/NoopClientTest.java b/openmetadata-service/src/test/java/org/openmetadata/service/clients/pipeline/noop/NoopClientTest.java
+new file mode 100644
+index 00000000..4c2de593
+--- /dev/null
++++ b/openmetadata-service/src/test/java/org/openmetadata/service/clients/pipeline/noop/NoopClientTest.java
+@@ -0,0 +1,72 @@
++/*
++ *  Copyright 2026 Collate
++ *  Licensed under the Apache License, Version 2.0 (the "License");
++ *  you may not use this file except in compliance with the License.
++ *  You may obtain a copy of the License at
++ *  http://www.apache.org/licenses/LICENSE-2.0
++ *  Unless required by applicable law or agreed to in writing, software
++ *  distributed under the License is distributed on an "AS IS" BASIS,
++ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ *  See the License for the specific language governing permissions and
++ *  limitations under the License.
++ */
++
++package org.openmetadata.service.clients.pipeline.noop;
++
++import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
++import static org.junit.jupiter.api.Assertions.assertEquals;
++import static org.junit.jupiter.api.Assertions.assertThrows;
++import static org.junit.jupiter.api.Assertions.assertTrue;
++
++import org.junit.jupiter.api.Test;
++import org.junit.jupiter.api.function.Executable;
++import org.openmetadata.schema.api.configuration.pipelineServiceClient.PipelineServiceClientConfiguration;
++import org.openmetadata.schema.entity.app.App;
++import org.openmetadata.schema.entity.app.AppMarketPlaceDefinition;
++import org.openmetadata.schema.entity.automations.Workflow;
++import org.openmetadata.schema.entity.services.ingestionPipelines.PipelineServiceClientPlatform;
++import org.openmetadata.schema.entity.services.ingestionPipelines.PipelineServiceClientResponse;
++import org.openmetadata.sdk.exception.PipelineServiceClientException;
++import org.openmetadata.service.clients.pipeline.MeteredPipelineServiceClient;
++
++class NoopClientTest {
++
++  private final MeteredPipelineServiceClient client =
++      new MeteredPipelineServiceClient(
++          new NoopClient(
++              new PipelineServiceClientConfiguration()
++                  .withEnabled(true)
++                  .withIngestionIpInfoEnabled(false)));
++
++  @Test
++  void serviceStatusIsSuccessfulAndDisabled() {
++    PipelineServiceClientResponse status = assertDoesNotThrow(client::getServiceStatus);
++
++    assertEquals(200, status.getCode());
++    assertEquals(PipelineServiceClientPlatform.DISABLED.value(), status.getPlatform());
++  }
++
++  @Test
++  void runningAnAutomationWorkflowReportsItIsNotImplemented() {
++    assertNotImplemented(() -> client.runAutomationsWorkflow(new Workflow()));
++  }
++
++  @Test
++  void runningAnApplicationReportsItIsNotImplemented() {
++    assertNotImplemented(() -> client.runApplicationFlow(new App()));
++  }
++
++  @Test
++  void validatingAnAppRegistrationReportsItIsNotImplemented() {
++    assertNotImplemented(() -> client.validateAppRegistration(new AppMarketPlaceDefinition()));
++  }
++
++  private void assertNotImplemented(Executable call) {
++    PipelineServiceClientException exception =
++        assertThrows(PipelineServiceClientException.class, call);
++
++    assertTrue(
++        exception.getMessage().contains("NoopClient does not implement"), exception.getMessage());
++    assertEquals(400, exception.getResponse().getStatus());
++  }
++}
+diff --git a/openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/SystemRepositoryPipelineClientValidationTest.java b/openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/SystemRepositoryPipelineClientValidationTest.java
+new file mode 100644
+index 00000000..ad2235b7
+--- /dev/null
++++ b/openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/SystemRepositoryPipelineClientValidationTest.java
+@@ -0,0 +1,103 @@
++/*
++ *  Copyright 2026 Collate
++ *  Licensed under the Apache License, Version 2.0 (the "License");
++ *  you may not use this file except in compliance with the License.
++ *  You may obtain a copy of the License at
++ *  http://www.apache.org/licenses/LICENSE-2.0
++ *  Unless required by applicable law or agreed to in writing, software
++ *  distributed under the License is distributed on an "AS IS" BASIS,
++ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ *  See the License for the specific language governing permissions and
++ *  limitations under the License.
++ */
++
++package org.openmetadata.service.jdbi3;
++
++import static org.junit.jupiter.api.Assertions.assertFalse;
++import static org.junit.jupiter.api.Assertions.assertTrue;
++import static org.mockito.Mockito.mock;
++import static org.mockito.Mockito.mockStatic;
++import static org.mockito.Mockito.when;
++
++import java.util.Locale;
++import org.junit.jupiter.api.AfterEach;
++import org.junit.jupiter.api.BeforeEach;
++import org.junit.jupiter.api.Test;
++import org.mockito.MockedStatic;
++import org.openmetadata.schema.api.configuration.pipelineServiceClient.PipelineServiceClientConfiguration;
++import org.openmetadata.schema.entity.services.ingestionPipelines.PipelineServiceClientPlatform;
++import org.openmetadata.schema.entity.services.ingestionPipelines.PipelineServiceClientResponse;
++import org.openmetadata.schema.system.StepValidation;
++import org.openmetadata.sdk.PipelineServiceClientInterface;
++import org.openmetadata.service.Entity;
++import org.openmetadata.service.OpenMetadataApplicationConfig;
++import org.openmetadata.service.jdbi3.SystemTokenDAOs.SystemDAO;
++import org.openmetadata.service.migration.MigrationValidationClient;
++import org.openmetadata.service.search.SearchClient;
++import org.openmetadata.service.search.SearchRepository;
++import org.openmetadata.service.security.JwtFilter;
++
++class SystemRepositoryPipelineClientValidationTest {
++
++  private MockedStatic<Entity> entityMock;
++  private MockedStatic<MigrationValidationClient> migrationMock;
++  private OpenMetadataApplicationConfig appConfig;
++  private SystemRepository systemRepository;
++
++  @BeforeEach
++  void setup() {
++    entityMock = mockStatic(Entity.class);
++    migrationMock = mockStatic(MigrationValidationClient.class);
++
++    CollectionDAO collectionDAO = mock(CollectionDAO.class);
++    when(collectionDAO.systemDAO()).thenReturn(mock(SystemDAO.class));
++    entityMock.when(Entity::getCollectionDAO).thenReturn(collectionDAO);
++
++    MigrationValidationClient migrationClient = mock(MigrationValidationClient.class);
++    migrationMock.when(MigrationValidationClient::getInstance).thenReturn(migrationClient);
++
++    SearchRepository searchRepository = mock(SearchRepository.class);
++    when(searchRepository.getSearchClient()).thenReturn(mock(SearchClient.class));
++    entityMock.when(Entity::getSearchRepository).thenReturn(searchRepository);
++
++    appConfig = mock(OpenMetadataApplicationConfig.class);
++    when(appConfig.getPipelineServiceClientConfiguration())
++        .thenReturn(
++            new PipelineServiceClientConfiguration().withApiEndpoint("http://localhost:8080"));
++
++    systemRepository = new SystemRepository();
++  }
++
++  @AfterEach
++  void tearDown() {
++    entityMock.close();
++    migrationMock.close();
++  }
++
++  @Test
++  void disabledPipelineClientDoesNotPassValidation() {
++    StepValidation result = validate(PipelineServiceClientPlatform.DISABLED.value());
++
++    assertFalse(result.getPassed(), result.getMessage());
++    assertTrue(
++        result.getMessage().toLowerCase(Locale.ROOT).contains("disabled"), result.getMessage());
++  }
++
++  @Test
++  void healthyPipelineClientPassesValidation() {
++    StepValidation result = validate("Airflow");
++
++    assertTrue(result.getPassed(), result.getMessage());
++  }
++
++  private StepValidation validate(String platform) {
++    PipelineServiceClientInterface client = mock(PipelineServiceClientInterface.class);
++    when(client.getServiceStatus())
++        .thenReturn(new PipelineServiceClientResponse().withCode(200).withPlatform(platform));
++    when(client.getPlatform()).thenReturn(platform);
++
++    return systemRepository
++        .validateSystem(appConfig, client, mock(JwtFilter.class))
++        .getPipelineServiceClient();
++  }
++}
+diff --git a/openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddDataQualityTest/components/TestCaseFormDrawer.test.tsx b/openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddDataQualityTest/components/TestCaseFormDrawer.test.tsx
+index 645cd383..4bcecc3c 100644
+--- a/openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddDataQualityTest/components/TestCaseFormDrawer.test.tsx
++++ b/openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddDataQualityTest/components/TestCaseFormDrawer.test.tsx
+@@ -534,6 +534,54 @@ describe('TestCaseFormDrawer', () => {
+     expect(mockDeployIngestionPipelineById).not.toHaveBeenCalled();
+   });
+ 
++  describe('when the pipeline service client is disabled', () => {
++    const { useAirflowStatus } = jest.requireMock(
++      '../../../../context/AirflowStatusProvider/AirflowStatusProvider'
++    );
++
++    beforeEach(() => {
++      (useAirflowStatus as jest.Mock).mockReturnValue({
++        isAirflowAvailable: true,
++        platform: 'disabled',
++      });
++    });
++
++    afterEach(() => {
++      (useAirflowStatus as jest.Mock).mockReturnValue({
++        isAirflowAvailable: true,
++      });
++    });
++
++    it('saves the test case pipeline without deploying it', async () => {
++      mockCreateTestCase.mockResolvedValue({
++        name: 'transformed-test-case',
++        id: 'created-id',
++        testSuite: { id: 'suite-id', name: 'test-suite' },
++      });
++      const onClose = jest.fn();
++      renderDrawer({ onClose });
++
++      await screen.findByTestId('test-case-form-body');
++
++      await act(async () => {
++        emitContextFn?.(mockContextWithPipeline);
++      });
++
++      await act(async () => {
++        fireEvent.click(screen.getByTestId('create-btn'));
++      });
++
++      await waitFor(() => {
++        expect(onClose).toHaveBeenCalled();
++      });
++
++      expect(mockAddIngestionPipeline).toHaveBeenCalledWith({
++        name: 'pipeline-payload',
++      });
++      expect(mockDeployIngestionPipelineById).not.toHaveBeenCalled();
++    });
++  });
++
+   it('should create the pipeline against the selected table FQN when the table entity has not resolved', async () => {
+     (buildTestSuitePipelinePayload as jest.Mock).mockImplementationOnce(
+       actualBuildTestSuitePipelinePayload
+diff --git a/openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddDataQualityTest/components/TestSuitePipelineFormDrawer.test.tsx b/openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddDataQualityTest/components/TestSuitePipelineFormDrawer.test.tsx
+index 726154fc..51289528 100644
+--- a/openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddDataQualityTest/components/TestSuitePipelineFormDrawer.test.tsx
++++ b/openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddDataQualityTest/components/TestSuitePipelineFormDrawer.test.tsx
+@@ -48,7 +48,7 @@ jest.mock('../../../../utils/ToastUtils', () => ({
+ jest.mock(
+   '../../../../context/AirflowStatusProvider/AirflowStatusProvider',
+   () => ({
+-    useAirflowStatus: () => ({ isAirflowAvailable: true }),
++    useAirflowStatus: jest.fn(() => ({ isAirflowAvailable: true })),
+   })
+ );
+ 
+@@ -298,6 +298,68 @@ describe('TestSuitePipelineFormDrawer', () => {
+     await waitFor(() => expect(onClose).toHaveBeenCalled());
+   });
+ 
++  describe('when the pipeline service client is disabled', () => {
++    const { useAirflowStatus } = jest.requireMock(
++      '../../../../context/AirflowStatusProvider/AirflowStatusProvider'
++    );
++
++    beforeEach(() => {
++      (useAirflowStatus as jest.Mock).mockReturnValue({
++        isAirflowAvailable: true,
++        platform: 'disabled',
++      });
++      (deployIngestionPipelineById as jest.Mock).mockResolvedValue({});
++    });
++
++    afterEach(() => {
++      (useAirflowStatus as jest.Mock).mockReturnValue({
++        isAirflowAvailable: true,
++      });
++    });
++
++    it('saves a new suite pipeline without deploying it', async () => {
++      (addIngestionPipeline as jest.Mock).mockResolvedValue({ id: 'pipe-id' });
++      const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
++      const { onClose } = renderDrawer();
++
++      await user.click(
++        await screen.findByRole('switch', { name: /select-all-entity/ })
++      );
++      await user.click(screen.getByTestId('deploy-button'));
++
++      await waitFor(() => expect(onClose).toHaveBeenCalled());
++
++      expect(addIngestionPipeline).toHaveBeenCalled();
++      expect(deployIngestionPipelineById).not.toHaveBeenCalled();
++    });
++
++    it('saves an edited suite pipeline without deploying it', async () => {
++      (updateIngestionPipeline as jest.Mock).mockResolvedValue({
++        id: 'pipe-id',
++      });
++      const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
++      const onClose = jest.fn();
++      render(
++        <TestSuitePipelineFormDrawer
++          open
++          ingestionPipeline={EDITED_PIPELINE}
++          onClose={onClose}
++          onSuccess={jest.fn()}
++        />
++      );
++
++      const name = await screen.findByTestId('pipeline-name');
++      await user.clear(name);
++      await user.type(name, 'Hourly');
++      await user.click(screen.getByTestId('deploy-button'));
++
++      await waitFor(() => expect(onClose).toHaveBeenCalled());
++
++      expect(updateIngestionPipeline).toHaveBeenCalled();
++      expect(deployIngestionPipelineById).not.toHaveBeenCalled();
++    });
++  });
++
+   it('opens on the first field doc and hides the hint panel with Show Hint', async () => {
+     renderDrawer();
+ 
+diff --git a/openmetadata-ui/src/main/resources/ui/src/components/DataQuality/BundleSuiteForm/BundleSuiteFormDrawer.test.tsx b/openmetadata-ui/src/main/resources/ui/src/components/DataQuality/BundleSuiteForm/BundleSuiteFormDrawer.test.tsx
+index a9fc5d19..1b7fbd87 100644
+--- a/openmetadata-ui/src/main/resources/ui/src/components/DataQuality/BundleSuiteForm/BundleSuiteFormDrawer.test.tsx
++++ b/openmetadata-ui/src/main/resources/ui/src/components/DataQuality/BundleSuiteForm/BundleSuiteFormDrawer.test.tsx
+@@ -372,6 +372,52 @@ describe('BundleSuiteFormDrawer', () => {
+     });
+   });
+ 
++  describe('when the pipeline service client is disabled', () => {
++    const { useAirflowStatus } = jest.requireMock(
++      '../../../context/AirflowStatusProvider/AirflowStatusProvider'
++    );
++
++    beforeEach(() => {
++      (useAirflowStatus as jest.Mock).mockReturnValue({
++        isAirflowAvailable: true,
++        platform: 'disabled',
++      });
++    });
++
++    afterEach(() => {
++      (useAirflowStatus as jest.Mock).mockReturnValue({
++        isAirflowAvailable: true,
++      });
++    });
++
++    it('saves the bundle suite pipeline without deploying it', async () => {
++      const onSuccess = jest.fn();
++      await act(async () => {
++        renderDrawer({ onSuccess });
++      });
++
++      await act(async () => {
++        await capturedOnSubmit?.({
++          name: 'my-suite',
++          testCaseSelection: {
++            selectAll: true,
++            includeIds: [],
++            excludeIds: [],
++          },
++          enableScheduler: true,
++          cron: '0 0 * * *',
++        });
++      });
++
++      await waitFor(() => {
++        expect(onSuccess).toHaveBeenCalledWith(mockTestSuite);
++      });
++
++      expect(mockAddIngestionPipeline).toHaveBeenCalledTimes(1);
++      expect(mockDeployPipeline).not.toHaveBeenCalled();
++    });
++  });
++
+   it('does not call addIngestionPipeline when enableScheduler is false', async () => {
+     await act(async () => {
+       renderDrawer();
+diff --git a/openmetadata-ui/src/main/resources/ui/src/components/common/TestConnection/TestConnection.test.tsx b/openmetadata-ui/src/main/resources/ui/src/components/common/TestConnection/TestConnection.test.tsx
+index 47ef2125..f4b42442 100644
+--- a/openmetadata-ui/src/main/resources/ui/src/components/common/TestConnection/TestConnection.test.tsx
++++ b/openmetadata-ui/src/main/resources/ui/src/components/common/TestConnection/TestConnection.test.tsx
+@@ -722,6 +722,45 @@ describe('Test Connection Component', () => {
+     ).toBeGreaterThan(0);
+   });
+ 
++  it('Should disable the test connection button when the platform is disabled', async () => {
++    (useAirflowStatus as jest.Mock).mockImplementation(() => ({
++      isAirflowAvailable: true,
++      platform: 'disabled',
++    }));
++
++    await act(async () => {
++      render(<TestConnection {...mockProps} />);
++    });
++
++    expect(screen.getByTestId('test-connection-btn')).toBeDisabled();
++  });
++
++  it('Should disable the compact test connection button when the platform is disabled', async () => {
++    (useAirflowStatus as jest.Mock).mockImplementation(() => ({
++      isAirflowAvailable: true,
++      platform: 'disabled',
++    }));
++
++    await act(async () => {
++      render(<TestConnection {...mockProps} showDetails={false} />);
++    });
++
++    expect(screen.getByTestId('test-connection-button')).toBeDisabled();
++  });
++
++  it('Should keep the test connection button enabled for an active platform', async () => {
++    (useAirflowStatus as jest.Mock).mockImplementation(() => ({
++      isAirflowAvailable: true,
++      platform: 'Airflow',
++    }));
++
++    await act(async () => {
++      render(<TestConnection {...mockProps} />);
++    });
++
++    expect(screen.getByTestId('test-connection-btn')).toBeEnabled();
++  });
++
+   it('Should render the configure airflow message if airflow is not available', async () => {
+     (useAirflowStatus as jest.Mock).mockImplementationOnce(() => ({
+       isAirflowAvailable: false,

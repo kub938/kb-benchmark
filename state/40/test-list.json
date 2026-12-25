@@ -1,0 +1,87 @@
+{
+  "unsupported": "",
+  "tests": [
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/clients/pipeline/noop/NoopClientTest.java",
+      "names": ["serviceStatusIsSuccessfulAndDisabled"],
+      "criteria": ["AC-1"],
+      "before_fix": "fail",
+      "description": "NoopClient 상태를 조회하면 예외 없이 code 200, platform disabled 응답이 온다.",
+      "expected_failure": "code 가 200 대신 500(Pipeline service returned no response)이라 실패한다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/clients/pipeline/noop/NoopClientTest.java",
+      "names": [
+        "runningAnAutomationWorkflowReportsItIsNotImplemented",
+        "runningAnApplicationReportsItIsNotImplemented",
+        "validatingAnAppRegistrationReportsItIsNotImplemented"
+      ],
+      "criteria": ["AC-2"],
+      "before_fix": "fail",
+      "description": "NoopClient 에서 워크플로 실행, 앱 실행, 앱 등록 검증을 호출하면 구현하지 않는다는 400 오류가 난다.",
+      "expected_failure": "PipelineServiceClientException 대신 NullPointerException 이 나서 assertThrows 가 실패한다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/SystemRepositoryPipelineClientValidationTest.java",
+      "names": ["disabledPipelineClientDoesNotPassValidation"],
+      "criteria": ["AC-3"],
+      "before_fix": "fail",
+      "description": "비활성인 파이프라인 클라이언트는 시스템 검증을 통과하지 않고 비활성 메시지를 보인다.",
+      "expected_failure": "code 200 만 보고 통과(passed=true)로 처리해 실패한다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/SystemRepositoryPipelineClientValidationTest.java",
+      "names": ["healthyPipelineClientPassesValidation"],
+      "criteria": ["AC-3"],
+      "before_fix": "pass",
+      "description": "정상인 파이프라인 클라이언트는 지금처럼 시스템 검증을 통과한다.",
+      "expected_failure": ""
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddDataQualityTest/components/TestCaseFormDrawer.test.tsx",
+      "names": ["saves the test case pipeline without deploying it"],
+      "criteria": ["AC-4"],
+      "before_fix": "fail",
+      "description": "비활성 상태에서 테스트 케이스를 저장하면 파이프라인은 저장하고 배포하지 않는다.",
+      "expected_failure": "deployIngestionPipelineById 가 'pipeline-id' 로 호출되어 실패한다."
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddDataQualityTest/components/TestSuitePipelineFormDrawer.test.tsx",
+      "names": [
+        "saves a new suite pipeline without deploying it",
+        "saves an edited suite pipeline without deploying it"
+      ],
+      "criteria": ["AC-4"],
+      "before_fix": "fail",
+      "description": "비활성 상태에서 테스트 스위트 파이프라인을 만들거나 고치면 저장만 하고 배포하지 않는다.",
+      "expected_failure": "deployIngestionPipelineById 가 'pipe-id' 로 호출되어 실패한다."
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/DataQuality/BundleSuiteForm/BundleSuiteFormDrawer.test.tsx",
+      "names": ["saves the bundle suite pipeline without deploying it"],
+      "criteria": ["AC-4"],
+      "before_fix": "fail",
+      "description": "비활성 상태에서 번들 스위트를 저장하면 파이프라인은 저장하고 배포하지 않는다.",
+      "expected_failure": "deployIngestionPipelineById 가 'pipe-1' 로 호출되어 실패한다."
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/common/TestConnection/TestConnection.test.tsx",
+      "names": [
+        "Should disable the test connection button when the platform is disabled",
+        "Should disable the compact test connection button when the platform is disabled"
+      ],
+      "criteria": ["AC-5"],
+      "before_fix": "fail",
+      "description": "비활성 상태에서는 연결 테스트 버튼이 비활성화된다.",
+      "expected_failure": "버튼이 활성화되어 있어 toBeDisabled 가 실패한다."
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/common/TestConnection/TestConnection.test.tsx",
+      "names": ["Should keep the test connection button enabled for an active platform"],
+      "criteria": ["AC-5"],
+      "before_fix": "pass",
+      "description": "비활성이 아닌 상태에서는 지금처럼 연결 테스트 버튼을 누를 수 있다.",
+      "expected_failure": ""
+    }
+  ]
+}

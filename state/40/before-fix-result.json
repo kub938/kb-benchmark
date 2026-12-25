@@ -1,0 +1,249 @@
+{
+ "mode": "before-fix",
+ "outcome": "accepted",
+ "tests": [
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/clients/pipeline/noop/NoopClientTest.java",
+   "name": "serviceStatusIsSuccessfulAndDisabled",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-1"
+   ],
+   "description": "NoopClient 상태를 조회하면 예외 없이 code 200, platform disabled 응답이 온다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "expected: <200> but was: <500>\norg.opentest4j.AssertionFailedError: expected: <200> but was: <500>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)\n\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)\n\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)\n\tat org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:538)\n\tat org.openmetadata.service.clients.pipeline.noop.NoopClientTest.serviceStatusIsSuccessfulAndDisabled(NoopClientTest.java:45)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "serviceStatusIsSuccessfulAndDisabled",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/clients/pipeline/noop/NoopClientTest.java",
+   "name": "runningAnAutomationWorkflowReportsItIsNotImplemented",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-2"
+   ],
+   "description": "NoopClient 에서 워크플로 실행, 앱 실행, 앱 등록 검증을 호출하면 구현하지 않는다는 400 오류가 난다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "Unexpected exception type thrown, expected: <org.openmetadata.sdk.exception.PipelineServiceClientException> but was: <java.lang.NullPointerException>\norg.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <org.openmetadata.sdk.exception.PipelineServiceClientException> but was: <java.lang.NullPointerException>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:67)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)\n\tat org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)\n\tat org.openmetadata.service.clients.pipeline.noop.NoopClientTest.assertNotImplemented(NoopClientTest.java:66)\n\tat org.openmetadata.service.clients.pipeline.noop.NoopClientTest.runningAnAutomationWorkflowReportsItIsNotImplemented(NoopClientTest.java:51)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)\nCaused by: java.lang.NullPointerException: Cannot invoke \"org.openmetadata.schema.entity.services.ingestionPipelines.PipelineServiceClientResponse.getCode()\" because \"result\" is null\n\tat org.openmetadata.service.clients.pipeline.MeteredPipelineServiceClient.respondWithMetering(MeteredPipelineServiceClient.java:75)\n\tat org.openmetadata.service.clients.pipeline.MeteredPipelineServiceClient.runAutomationsWorkflow(MeteredPipelineServiceClient.java:221)\n\tat org.openmetadata.service.clients.pipeline.noop.NoopClientTest.lambda$runningAnAutomationWorkflowReportsItIsNotImplemented$0(NoopClientTest.java:51)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)\n\t... 10 more",
+   "cases": [
+    {
+     "name": "runningAnAutomationWorkflowReportsItIsNotImplemented",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/clients/pipeline/noop/NoopClientTest.java",
+   "name": "runningAnApplicationReportsItIsNotImplemented",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-2"
+   ],
+   "description": "NoopClient 에서 워크플로 실행, 앱 실행, 앱 등록 검증을 호출하면 구현하지 않는다는 400 오류가 난다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "Unexpected exception type thrown, expected: <org.openmetadata.sdk.exception.PipelineServiceClientException> but was: <java.lang.NullPointerException>\norg.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <org.openmetadata.sdk.exception.PipelineServiceClientException> but was: <java.lang.NullPointerException>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:67)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)\n\tat org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)\n\tat org.openmetadata.service.clients.pipeline.noop.NoopClientTest.assertNotImplemented(NoopClientTest.java:66)\n\tat org.openmetadata.service.clients.pipeline.noop.NoopClientTest.runningAnApplicationReportsItIsNotImplemented(NoopClientTest.java:56)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)\nCaused by: java.lang.NullPointerException: Cannot invoke \"org.openmetadata.schema.entity.services.ingestionPipelines.PipelineServiceClientResponse.getCode()\" because \"result\" is null\n\tat org.openmetadata.service.clients.pipeline.MeteredPipelineServiceClient.respondWithMetering(MeteredPipelineServiceClient.java:75)\n\tat org.openmetadata.service.clients.pipeline.MeteredPipelineServiceClient.runApplicationFlow(MeteredPipelineServiceClient.java:227)\n\tat org.openmetadata.service.clients.pipeline.noop.NoopClientTest.lambda$runningAnApplicationReportsItIsNotImplemented$1(NoopClientTest.java:56)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)\n\t... 10 more",
+   "cases": [
+    {
+     "name": "runningAnApplicationReportsItIsNotImplemented",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/clients/pipeline/noop/NoopClientTest.java",
+   "name": "validatingAnAppRegistrationReportsItIsNotImplemented",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-2"
+   ],
+   "description": "NoopClient 에서 워크플로 실행, 앱 실행, 앱 등록 검증을 호출하면 구현하지 않는다는 400 오류가 난다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "Unexpected exception type thrown, expected: <org.openmetadata.sdk.exception.PipelineServiceClientException> but was: <java.lang.NullPointerException>\norg.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <org.openmetadata.sdk.exception.PipelineServiceClientException> but was: <java.lang.NullPointerException>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:67)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)\n\tat org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)\n\tat org.openmetadata.service.clients.pipeline.noop.NoopClientTest.assertNotImplemented(NoopClientTest.java:66)\n\tat org.openmetadata.service.clients.pipeline.noop.NoopClientTest.validatingAnAppRegistrationReportsItIsNotImplemented(NoopClientTest.java:61)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)\nCaused by: java.lang.NullPointerException: Cannot invoke \"org.openmetadata.schema.entity.services.ingestionPipelines.PipelineServiceClientResponse.getCode()\" because \"result\" is null\n\tat org.openmetadata.service.clients.pipeline.MeteredPipelineServiceClient.respondWithMetering(MeteredPipelineServiceClient.java:75)\n\tat org.openmetadata.service.clients.pipeline.MeteredPipelineServiceClient.validateAppRegistration(MeteredPipelineServiceClient.java:233)\n\tat org.openmetadata.service.clients.pipeline.noop.NoopClientTest.lambda$validatingAnAppRegistrationReportsItIsNotImplemented$2(NoopClientTest.java:61)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)\n\t... 10 more",
+   "cases": [
+    {
+     "name": "validatingAnAppRegistrationReportsItIsNotImplemented",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/SystemRepositoryPipelineClientValidationTest.java",
+   "name": "disabledPipelineClientDoesNotPassValidation",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-3"
+   ],
+   "description": "비활성인 파이프라인 클라이언트는 시스템 검증을 통과하지 않고 비활성 메시지를 보인다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "disabled is available at http://localhost:8080 ==> expected: <false> but was: <true>\norg.opentest4j.AssertionFailedError: disabled is available at http://localhost:8080 ==> expected: <false> but was: <true>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)\n\tat org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)\n\tat org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)\n\tat org.openmetadata.service.jdbi3.SystemRepositoryPipelineClientValidationTest.disabledPipelineClientDoesNotPassValidation(SystemRepositoryPipelineClientValidationTest.java:81)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "disabledPipelineClientDoesNotPassValidation",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/SystemRepositoryPipelineClientValidationTest.java",
+   "name": "healthyPipelineClientPassesValidation",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-3"
+   ],
+   "description": "정상인 파이프라인 클라이언트는 지금처럼 시스템 검증을 통과한다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "healthyPipelineClientPassesValidation",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddDataQualityTest/components/TestCaseFormDrawer.test.tsx",
+   "name": "saves the test case pipeline without deploying it",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-4"
+   ],
+   "description": "비활성 상태에서 테스트 케이스를 저장하면 파이프라인은 저장하고 배포하지 않는다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(jest.fn()).not.toHaveBeenCalled()\n\nExpected number of calls: 0\nReceived number of calls: 1\n\n1: \"pipeline-id\"\n    at Object.toHaveBeenCalled (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddDataQualityTest/components/TestCaseFormDrawer.test.tsx:581:51)",
+   "cases": [
+    {
+     "name": "saves the test case pipeline without deploying it",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddDataQualityTest/components/TestSuitePipelineFormDrawer.test.tsx",
+   "name": "saves a new suite pipeline without deploying it",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-4"
+   ],
+   "description": "비활성 상태에서 테스트 스위트 파이프라인을 만들거나 고치면 저장만 하고 배포하지 않는다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(jest.fn()).not.toHaveBeenCalled()\n\nExpected number of calls: 0\nReceived number of calls: 1\n\n1: \"pipe-id\"\n    at Object.toHaveBeenCalled (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddDataQualityTest/components/TestSuitePipelineFormDrawer.test.tsx:333:47)",
+   "cases": [
+    {
+     "name": "saves a new suite pipeline without deploying it",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddDataQualityTest/components/TestSuitePipelineFormDrawer.test.tsx",
+   "name": "saves an edited suite pipeline without deploying it",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-4"
+   ],
+   "description": "비활성 상태에서 테스트 스위트 파이프라인을 만들거나 고치면 저장만 하고 배포하지 않는다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(jest.fn()).not.toHaveBeenCalled()\n\nExpected number of calls: 0\nReceived number of calls: 1\n\n1: \"pipe-id\"\n    at Object.toHaveBeenCalled (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddDataQualityTest/components/TestSuitePipelineFormDrawer.test.tsx:359:47)",
+   "cases": [
+    {
+     "name": "saves an edited suite pipeline without deploying it",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/DataQuality/BundleSuiteForm/BundleSuiteFormDrawer.test.tsx",
+   "name": "saves the bundle suite pipeline without deploying it",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-4"
+   ],
+   "description": "비활성 상태에서 번들 스위트를 저장하면 파이프라인은 저장하고 배포하지 않는다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(jest.fn()).not.toHaveBeenCalled()\n\nExpected number of calls: 0\nReceived number of calls: 1\n\n1: \"pipe-1\"\n    at Object.toHaveBeenCalled (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/src/components/DataQuality/BundleSuiteForm/BundleSuiteFormDrawer.test.tsx:417:38)",
+   "cases": [
+    {
+     "name": "saves the bundle suite pipeline without deploying it",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/common/TestConnection/TestConnection.test.tsx",
+   "name": "Should disable the test connection button when the platform is disabled",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-5"
+   ],
+   "description": "비활성 상태에서는 연결 테스트 버튼이 비활성화된다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(element).toBeDisabled()\n\nReceived element is not disabled:\n  <button class=\"tw:group tw:relative tw:inline-flex tw:h-max tw:cursor-pointer tw:items-center tw:justify-center tw:whitespace-nowrap tw:transition tw:duration-100 tw:ease-linear tw:in-data-input-wrapper:shadow-xs tw:in-data-input-wrapper:focus:!z-50 tw:in-data-input-wrapper:in-data-leading:-mr-px tw:in-data-input-wrapper:in-data-leading:rounded-r-none tw:in-data-input-wrapper:in-data-leading:before:rounded-r-none tw:in-data-input-wrapper:in-data-trailing:-ml-px tw:in-data-input-wrapper:in-data-trailing:rounded-l-none tw:in-data-input-wrapper:in-data-trailing:before:rounded-l-none tw:disabled:not-data-loading:cursor-not-allowed tw:disabled:not-data-loading:text-fg-disabled tw:dark:disabled:not-data-loading:before:hidden tw:dark:disabled:not-data-loading:after:outline-disabled tw:disabled:not-data-loading:*:data-icon:text-fg-disabled_subtle tw:*:data-icon:pointer-events-none tw:*:data-icon:shrink-0 tw:*:data-icon:transition-inherit-all tw:*:data-icon:**:[vector-effect:non-scaling-stroke] tw:outline-brand tw:focus-visible:outline-2 tw:focus-visible:outline-offset-2 tw:gap-1 tw:rounded-lg tw:px-3 tw:py-2 tw:text-sm tw:font-medium tw:before:rounded-[7px] tw:data-icon-only:p-2.25 tw:in-data-input-wrapper:px-3.5 tw:in-data-input-wrapper:py-2.5 tw:in-data-input-wrapper:data-icon-only:p-2.75 tw:*:data-icon:size-4.5 tw:*:data-icon:p-[0.25px] tw:bg-brand-solid tw:text-white tw:shadow-xs-skeuomorphic tw:hover:bg-brand-solid_hover tw:data-loading:bg-brand-solid_hover tw:after:pointer-events-none tw:after:absolute tw:after:inset-0 tw:after:rounded-[inherit] tw:after:outline-1 tw:after:-outline-offset-1 tw:after:outline-transparent tw:before:absolute tw:before:inset-px tw:before:border tw:before:border-white/12 tw:before:mask-b-from-0% tw:disabled:not-data-loading:bg-disabled tw:disabled:not-data-loading:shadow-xs tw:disabled:not-data-loading:after:outline-disabled_subtle tw:*:data-icon:text-white\" data-rac=\"\" data-react-aria-pressable=\"true\" data-testid=\"test-connection-btn\" id=\"react-aria-:r58:\" tabindex=\"0\" type=\"button\" />\n    at Object.toBeDisabled (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/src/components/common/TestConnection/TestConnection.test.tsx:735:55)",
+   "cases": [
+    {
+     "name": "Should disable the test connection button when the platform is disabled",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/common/TestConnection/TestConnection.test.tsx",
+   "name": "Should disable the compact test connection button when the platform is disabled",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-5"
+   ],
+   "description": "비활성 상태에서는 연결 테스트 버튼이 비활성화된다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(element).toBeDisabled()\n\nReceived element is not disabled:\n  <button class=\"tw:group tw:relative tw:inline-flex tw:h-max tw:cursor-pointer tw:items-center tw:justify-center tw:whitespace-nowrap tw:transition tw:duration-100 tw:ease-linear tw:in-data-input-wrapper:shadow-xs tw:in-data-input-wrapper:focus:!z-50 tw:in-data-input-wrapper:in-data-leading:-mr-px tw:in-data-input-wrapper:in-data-leading:rounded-r-none tw:in-data-input-wrapper:in-data-leading:before:rounded-r-none tw:in-data-input-wrapper:in-data-trailing:-ml-px tw:in-data-input-wrapper:in-data-trailing:rounded-l-none tw:in-data-input-wrapper:in-data-trailing:before:rounded-l-none tw:disabled:not-data-loading:cursor-not-allowed tw:disabled:not-data-loading:text-fg-disabled tw:dark:disabled:not-data-loading:before:hidden tw:dark:disabled:not-data-loading:after:outline-disabled tw:disabled:not-data-loading:*:data-icon:text-fg-disabled_subtle tw:*:data-icon:pointer-events-none tw:*:data-icon:shrink-0 tw:*:data-icon:transition-inherit-all tw:*:data-icon:**:[vector-effect:non-scaling-stroke] tw:outline-brand tw:focus-visible:outline-2 tw:focus-visible:outline-offset-2 tw:gap-1 tw:rounded-lg tw:px-3 tw:py-1.5 tw:text-sm tw:font-medium tw:before:rounded-[7px] tw:data-icon-only:p-1.75 tw:*:data-icon:size-4.5 tw:*:data-icon:p-[0.25px] tw:bg-brand-solid tw:text-white tw:shadow-xs-skeuomorphic tw:hover:bg-brand-solid_hover tw:data-loading:bg-brand-solid_hover tw:after:pointer-events-none tw:after:absolute tw:after:inset-0 tw:after:rounded-[inherit] tw:after:outline-1 tw:after:-outline-offset-1 tw:after:outline-transparent tw:before:absolute tw:before:inset-px tw:before:border tw:before:border-white/12 tw:before:mask-b-from-0% tw:disabled:not-data-loading:bg-disabled tw:disabled:not-data-loading:shadow-xs tw:disabled:not-data-loading:after:outline-disabled_subtle tw:*:data-icon:text-white\" data-rac=\"\" data-react-aria-pressable=\"true\" data-testid=\"test-connection-button\" id=\"react-aria-:r5b:\" tabindex=\"0\" type=\"button\" />\n    at Object.toBeDisabled (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/src/components/common/TestConnection/TestConnection.test.tsx:748:58)",
+   "cases": [
+    {
+     "name": "Should disable the compact test connection button when the platform is disabled",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/common/TestConnection/TestConnection.test.tsx",
+   "name": "Should keep the test connection button enabled for an active platform",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-5"
+   ],
+   "description": "비활성이 아닌 상태에서는 지금처럼 연결 테스트 버튼을 누를 수 있다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "Should keep the test connection button enabled for an active platform",
+     "status": "passed"
+    }
+   ]
+  }
+ ],
+ "other_failures_in_test_files": [],
+ "related": {
+  "files": [],
+  "count": 0,
+  "omitted_files": 0,
+  "new_failures": [],
+  "known_failures": []
+ },
+ "rejected_reasons": []
+}
