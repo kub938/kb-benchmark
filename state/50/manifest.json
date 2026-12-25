@@ -1,0 +1,9 @@
+{
+  "files": [
+    "openmetadata-ui/src/main/resources/ui/src/components/Database/TableQueries/QueryCard.tsx",
+    "openmetadata-ui/src/main/resources/ui/src/components/Database/TableQueries/QueryUsedByOtherTable/QueryUsedByOtherTable.component.tsx",
+    "openmetadata-ui/src/main/resources/ui/src/components/Database/TableQueries/TableQueries.interface.ts",
+    "openmetadata-ui/src/main/resources/ui/src/components/Database/TableQueries/QueryUsedByOtherTable/QueryUsedByOtherTable.test.tsx",
+    "openmetadata-ui/src/main/resources/ui/src/components/Database/TableQueries/QueryCard.test.tsx"
+  ]
+}
