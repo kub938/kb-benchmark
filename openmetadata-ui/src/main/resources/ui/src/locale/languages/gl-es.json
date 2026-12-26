@@ -7365,6 +7365,7 @@
     "table-columns-list": "Columnas: {{columns}}",
     "table-rows-empty-removed-on-save": "Filas: {{count}}. As filas baleiras elimínanse ao gardar.",
     "tag-update-confirmation": "Desexas proceder coa actualización das etiquetas?",
+    "tags-changed-elsewhere": "As etiquetas cambiáronse noutro lugar, polo que o teu cambio non se gardou. Cargouse o contido máis recente. Téntao de novo.",
     "tailor-experience-for-persona": "¡Adapta a experiencia especificamente para o persona {{persona}}, proba!",
     "take-quick-product-tour": "Facer un percorrido polo produto",
     "target-value-formatted": "Obxectivo {{value}}",

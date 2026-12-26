@@ -7365,6 +7365,7 @@
     "table-columns-list": "स्तंभ: {{columns}}",
     "table-rows-empty-removed-on-save": "पंक्ती: {{count}}. रिकाम्या पंक्ती जतन करताना काढल्या जातात.",
     "tag-update-confirmation": "नवीन टॅग जोडण्यासाठी तुम्हाला पुढे जायचे आहे का?",
+    "tags-changed-elsewhere": "टॅग इतरत्र बदलले गेल्यामुळे तुमचा बदल जतन केला नाही. नवीनतम मजकूर लोड केला आहे. कृपया पुन्हा प्रयत्न करा.",
     "tailor-experience-for-persona": "{{persona}} पर्सोनासाठी अनुभव अनुकूलित करा, प्रयत्न करा!",
     "take-quick-product-tour": "उत्पादनाचा फेरफटका घ्या",
     "target-value-formatted": "लक्ष्य {{value}}",

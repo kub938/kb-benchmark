@@ -32,6 +32,7 @@ import { Paging } from '../generated/type/paging';
 import { ListParams } from '../interface/API.interface';
 import { QueryVote } from '../interface/entity/vote.interface';
 import type { NameSortParams } from '../utils/EntitySortUtils';
+import { getVersionETag } from '../utils/ETagUtils';
 import { getEncodedFqn } from '../utils/StringUtils';
 import APIClient from './axiosClient';
 
@@ -86,10 +87,19 @@ export const getTableDetailsByFQN = async (
   return response.data;
 };
 
-export const patchTableDetails = async (id: string, data: Operation[]) => {
+export const patchTableDetails = async (
+  id: string,
+  data: Operation[],
+  version?: number
+) => {
+  const config =
+    version === undefined
+      ? undefined
+      : { headers: { 'If-Match': getVersionETag(version) } };
   const response = await APIClient.patch<Operation[], AxiosResponse<Table>>(
     `${BASE_URL}/${id}`,
-    data
+    data,
+    config
   );
 
   return response.data;

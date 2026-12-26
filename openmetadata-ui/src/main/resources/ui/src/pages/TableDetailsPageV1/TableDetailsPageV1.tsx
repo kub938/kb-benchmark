@@ -16,7 +16,7 @@ import { Collapse, Expand } from '@openmetadata/ui-core-components/icons';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
 import { compare } from 'fast-json-patch';
-import { isEmpty } from 'lodash';
+import { isEmpty, isEqual } from 'lodash';
 import { EntityTags } from 'Models';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -118,7 +118,11 @@ import {
   updateCertificationTag,
   updateTierTag,
 } from '../../utils/TagsPureUtils';
-import { showErrorToast, showSuccessToast } from '../../utils/ToastUtils';
+import {
+  showErrorToast,
+  showSuccessToast,
+  showWarningToast,
+} from '../../utils/ToastUtils';
 import { useRequiredParams } from '../../utils/useRequiredParams';
 import { useTestCaseStore } from '../IncidentManager/IncidentManagerDetailPage/useTestCase.store';
 // The incidents API 403s without ViewTests/ViewAll, so skip it and report no incidents.
@@ -137,6 +141,14 @@ const fetchOpenIncidents = (tableFqn: string, canViewTests: boolean) =>
         limit: DQ_INDICATOR_FETCH_LIMIT,
       })
     : Promise.resolve({ data: [], paging: { total: 0 } });
+
+// Which tags are applied, ignoring their order and presentation details such as style.
+const getTagKeys = (tags: Table['tags'] = []) =>
+  tags
+    .map(({ source, tagFQN, labelType }) =>
+      JSON.stringify([source, tagFQN, labelType])
+    )
+    .sort();
 
 // useQuery rather than a fetch effect plus a loading flag: isFetching is already true on
 // the render that starts the request, so the badge never flashes a placeholder 0.
@@ -497,22 +509,78 @@ const TableDetailsPageV1: React.FC = () => {
     }
   };
 
+  const showStaleTagsWarning = useCallback(
+    () => showWarningToast(t('message.tags-changed-elsewhere')),
+    [t]
+  );
+
+  // Tag patches address array positions, so they are only safe against the tags the server
+  // has now. Returns undefined when nothing was saved because this screen is out of date.
+  const saveTableTags = useCallback(
+    async (tags: Table['tags'], seenTags: Table['tags']) => {
+      const latest = await tableQueryFn(tableFqn, tableFields)();
+
+      if (!isEqual(getTagKeys(latest.tags), getTagKeys(seenTags))) {
+        setTableDetails(latest);
+        showStaleTagsWarning();
+
+        return undefined;
+      }
+
+      try {
+        return await patchTableDetails(
+          tableId,
+          compare(latest, { ...latest, tags }),
+          latest.version
+        );
+      } catch (error) {
+        if (
+          (error as AxiosError).response?.status !==
+          ClientErrors.PRECONDITION_FAILED
+        ) {
+          throw error;
+        }
+        showStaleTagsWarning();
+        await refetchTableDetails();
+
+        return undefined;
+      }
+    },
+    [
+      tableFqn,
+      tableFields,
+      tableId,
+      setTableDetails,
+      refetchTableDetails,
+      showStaleTagsWarning,
+    ]
+  );
+
   const saveUpdatedTableData = useCallback(
     (updatedData: Table) => {
       if (!tableDetails) {
         return updatedData;
       }
-      const jsonPatch = compare(tableDetails, updatedData);
 
-      return patchTableDetails(tableId, jsonPatch);
+      if (
+        !isEmpty(compare(tableDetails.tags ?? [], updatedData.tags ?? []))
+      ) {
+        return saveTableTags(updatedData.tags, tableDetails.tags);
+      }
+
+      return patchTableDetails(tableId, compare(tableDetails, updatedData));
     },
-    [tableDetails, tableId]
+    [tableDetails, tableId, saveTableTags]
   );
 
   const onTableUpdate = useCallback(
     async (updatedTable: Table, key?: keyof Table) => {
       try {
         const res = await saveUpdatedTableData(updatedTable);
+
+        if (!res) {
+          return;
+        }
 
         setTableDetails((previous) => {
           if (!previous) {

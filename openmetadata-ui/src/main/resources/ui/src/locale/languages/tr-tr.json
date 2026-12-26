@@ -7365,6 +7365,7 @@
     "table-columns-list": "Sütunlar: {{columns}}",
     "table-rows-empty-removed-on-save": "Satır: {{count}}. Boş satırlar kaydedilirken kaldırılır.",
     "tag-update-confirmation": "Etiketleri güncellemekle devam etmek istiyor musunuz?",
+    "tags-changed-elsewhere": "Etiketler başka bir yerden değiştirildiği için değişikliğiniz kaydedilmedi. En güncel içerik yüklendi. Lütfen tekrar deneyin.",
     "tailor-experience-for-persona": "Deneyimi özellikle {{persona}} kişiliği için uyarlayın, deneyin!",
     "take-quick-product-tour": "Ürün turuna katıl",
     "target-value-formatted": "Hedef {{value}}",

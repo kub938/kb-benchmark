@@ -7365,6 +7365,7 @@
     "table-columns-list": "열: {{columns}}",
     "table-rows-empty-removed-on-save": "행: {{count}}. 빈 행은 저장 시 제거됩니다.",
     "tag-update-confirmation": "새 태그를 추가하시겠습니까?",
+    "tags-changed-elsewhere": "다른 곳에서 태그가 변경되어 저장하지 않았습니다. 최신 내용을 불러왔으니 다시 시도하세요.",
     "tailor-experience-for-persona": "{{persona}} 페르소나에 맞게 경험을 맞춤 설정하고 시도해보세요!",
     "take-quick-product-tour": "제품 둘러보기",
     "target-value-formatted": "목표 {{value}}",

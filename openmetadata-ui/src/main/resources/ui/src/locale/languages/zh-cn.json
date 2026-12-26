@@ -7365,6 +7365,7 @@
     "table-columns-list": "列：{{columns}}",
     "table-rows-empty-removed-on-save": "行数：{{count}}。空行将在保存时移除。",
     "tag-update-confirmation": "您要继续更新标签吗？",
+    "tags-changed-elsewhere": "标签已在其他位置被更改，因此您的更改未保存。已加载最新内容，请重试。",
     "tailor-experience-for-persona": "为{{persona}}角色量身定制体验，试试看！",
     "take-quick-product-tour": "产品导览",
     "target-value-formatted": "目标 {{value}}",

@@ -7365,6 +7365,7 @@
     "table-columns-list": "עמודות: {{columns}}",
     "table-rows-empty-removed-on-save": "שורות: {{count}}. שורות ריקות יוסרו בעת השמירה.",
     "tag-update-confirmation": "האם ברצונך להמשיך בעדכון התגים?",
+    "tags-changed-elsewhere": "התגים שונו ממקום אחר, ולכן השינוי שלך לא נשמר. התוכן העדכני נטען. נא לנסות שוב.",
     "tailor-experience-for-persona": "התאם את החוויה במיוחד עבור אישיות {{persona}}, נסה את זה!",
     "take-quick-product-tour": "סיור במוצר",
     "target-value-formatted": "יעד {{value}}",

@@ -7365,6 +7365,7 @@
     "table-columns-list": "Kolumner: {{columns}}",
     "table-rows-empty-removed-on-save": "Rader: {{count}}. Tomma rader tas bort när du sparar.",
     "tag-update-confirmation": "Vill du fortsätta med att uppdatera taggarna?",
+    "tags-changed-elsewhere": "Taggarna har ändrats på annat håll, så din ändring sparades inte. Det senaste innehållet har lästs in. Försök igen.",
     "tailor-experience-for-persona": "Skräddarsy upplevelsen specifikt för personan {{persona}}, prova bara!",
     "take-quick-product-tour": "Ta en produktrundtur",
     "target-value-formatted": "Mål {{value}}",

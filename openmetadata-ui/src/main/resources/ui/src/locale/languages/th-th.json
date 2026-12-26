@@ -7365,6 +7365,7 @@
     "table-columns-list": "คอลัมน์: {{columns}}",
     "table-rows-empty-removed-on-save": "แถว: {{count}} แถวว่างจะถูกลบออกเมื่อบันทึก",
     "tag-update-confirmation": "คุณต้องการดำเนินการอัปเดตแท็กหรือไม่?",
+    "tags-changed-elsewhere": "แท็กถูกเปลี่ยนจากที่อื่น จึงไม่ได้บันทึกการเปลี่ยนแปลงของคุณ โหลดเนื้อหาล่าสุดแล้ว โปรดลองอีกครั้ง",
     "tailor-experience-for-persona": "ปรับแต่งประสบการณ์เฉพาะสำหรับบุคลิกภาพ {{persona}} ลองดูสิ!",
     "take-quick-product-tour": "ชมทัวร์ผลิตภัณฑ์",
     "target-value-formatted": "เป้าหมาย {{value}}",

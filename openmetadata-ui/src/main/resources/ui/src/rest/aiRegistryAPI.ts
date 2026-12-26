@@ -24,6 +24,8 @@ import { buildDomainFilter } from '../utils/elasticsearchQueryBuilder';
 import { getTermQuery } from '../utils/SearchPureUtils';
 import { searchQuery } from './searchAPI';
 
+import { getVersionETag } from '../utils/ETagUtils';
+
 import { isAxiosError } from 'axios';
 import type { Operation } from 'fast-json-patch';
 import type { AIApplication } from '../generated/entity/ai/aiApplication';
@@ -122,9 +124,6 @@ export const createRegistryAsset = async <T extends RegistryAssetType>(
   return data;
 };
 
-const registryVersionETag = (version: number) =>
-  `W/"${Number.isInteger(version) ? version.toFixed(1) : version}"`;
-
 export const patchRegistryAsset = async <T extends RegistryAssetType>(
   type: T,
   id: string,
@@ -138,7 +137,7 @@ export const patchRegistryAsset = async <T extends RegistryAssetType>(
       headers: {
         'Content-Type': 'application/json-patch+json',
         ...(version !== undefined && {
-          'If-Match': registryVersionETag(version),
+          'If-Match': getVersionETag(version),
         }),
       },
     }
@@ -159,7 +158,7 @@ export const transitionRegistryAsset = async <T extends RegistryAssetType>(
     note?.trim() ? { comment: note } : undefined,
     version === undefined
       ? undefined
-      : { headers: { 'If-Match': registryVersionETag(version) } }
+      : { headers: { 'If-Match': getVersionETag(version) } }
   );
 
   return data;

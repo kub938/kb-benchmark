@@ -7365,6 +7365,7 @@
     "table-columns-list": "Colunas: {{columns}}",
     "table-rows-empty-removed-on-save": "Linhas: {{count}}. As linhas vazias são removidas ao guardar.",
     "tag-update-confirmation": "Deseja prosseguir com a atualização das etiquetas?",
+    "tags-changed-elsewhere": "As etiquetas foram alteradas noutro local, pelo que a sua alteração não foi guardada. O conteúdo mais recente foi carregado. Tente novamente.",
     "tailor-experience-for-persona": "Adapte a experiência especificamente para o persona {{persona}}, experimente!",
     "take-quick-product-tour": "Fazer uma visita guiada ao produto",
     "target-value-formatted": "Meta {{value}}",

@@ -7365,6 +7365,7 @@
     "table-columns-list": "Spalten: {{columns}}",
     "table-rows-empty-removed-on-save": "Zeilen: {{count}}. Leere Zeilen werden beim Speichern entfernt.",
     "tag-update-confirmation": "Möchten Sie mit der Aktualisierung der Tags fortfahren?",
+    "tags-changed-elsewhere": "Die Tags wurden an anderer Stelle geändert, daher wurde Ihre Änderung nicht gespeichert. Der neueste Inhalt wurde geladen. Bitte versuchen Sie es erneut.",
     "tailor-experience-for-persona": "Passen Sie die Erfahrung speziell für das {{persona}}-Persona an, probieren Sie es aus!",
     "take-quick-product-tour": "Produkttour starten",
     "target-value-formatted": "Ziel {{value}}",
