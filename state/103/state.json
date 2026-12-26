@@ -1,14 +1,19 @@
 {
   "issue": 103,
   "revision": 1,
-  "status": "waiting_review",
+  "status": "approved",
   "code_repo": "open-metadata/OpenMetadata",
   "code_sha": "fef58a01bf80d02c8e743522228e07424db074d2",
   "doc": "docs/issues/103-data-product-filter-status-zero.html",
   "doc_url": "https://kub938.github.io/kb-benchmark/issues/103-data-product-filter-status-zero.html",
   "solution_doc": "docs/solutions/103-data-product-filter-status-zero.html",
   "solution_url": "https://kub938.github.io/kb-benchmark/solutions/103-data-product-filter-status-zero.html",
-  "approved": null,
+  "approved": {
+    "at": "2026-12-26T19:09:14Z",
+    "revision": 1,
+    "request": "",
+    "test_hashes_sha256": "23a6e0799ebaffbc73d8a7a44840d70527026e8675250062581ed173ececf4ac"
+  },
   "comment_id": 8099644393,
   "blocked": ""
 }
