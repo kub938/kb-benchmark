@@ -61,7 +61,396 @@
 <div class="card"><h3>영향을 받는 곳</h3><ul><li>파이프라인 단건·목록 조회, 서비스 일괄 삭제, 태그를 포함해 파이프라인을 일괄로 읽는 다른 작업의 조회 횟수가 함께 줄어든다.</li><li>태스크 태그 결과는 지금과 같아야 한다. 직접 태그, 용어집 파생 태그, 인증(certification) 분류 태그 제외, 정렬 순서를 확인한다.</li><li>드문 차이 1: 단건 getTags 는 파생 태그를 붙인 뒤 인증 태그를 거르고, batchFetchTags 는 거른 뒤에 파생 태그를 붙인다. 용어집 용어 자체에 인증 분류 태그가 달려 있으면 태스크에 파생 태그로 남을 수 있다. 파이프라인 태그의 일괄 읽기는 이미 이 순서이다.</li><li>드문 차이 2: batchFetchTags 는 태그·용어의 이름과 설명을 한꺼번에 채우므로, 그 조회가 실패하면 삭제된 항목 하나가 아니라 해당 종류의 라벨 전체에서 이름과 설명이 빠질 수 있다. 라벨 자체는 남는다.</li><li>IN 목록은 30,000개 단위로 나뉘므로 태스크가 50,000개이면 태그 조회는 2번이다.</li><li>50,000개 태스크의 MySQL 서비스 삭제 시간은 단위 테스트로 확인할 수 없다. 삭제 경로의 다른 비용은 측정하지 않았다.</li></ul></div>
 <details class="code"><summary>고르지 않은 방법</summary><ul><li>테이블 컬럼처럼 Entity.populateEntityFieldTags(FQN 접두사 조회)를 재사용한다. → 파이프라인마다 한 번씩 조회하게 되고, 부모의 용어집 용어를 하위 필드에 상속시켜 태스크 태그가 지금과 달라질 수 있다.</li><li>getTaskTags 만 일괄 조회로 바꾸고 호출 구조는 그대로 둔다. → 일괄 읽기에서 파이프라인마다 조회하고, 중복 실행 때문에 태그 없는 태스크를 다시 조회한다.</li><li>삭제 경로에서만 태스크 태그를 읽지 않는다. → 읽기가 느린 문제는 남고, 공용 삭제 로직을 바꿔야 해 범위가 커진다.</li></ul></details>
 <h2>통과 기준</h2><div class="card"><div class="scroll"><table class="review-table"><tr><th>기준</th><th>내용</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>태그가 비어 있는 태스크가 여러 개인 파이프라인 하나를 태그를 포함해 읽으면, 태스크 태그는 모든 태스크 FQN 을 담은 일괄 조회 한 번으로 읽히고 태스크 FQN 하나만 받는 태그 조회는 한 번도 실행되지 않아야 한다.</td></tr><tr><td><span class="nowrap">AC-2</span></td><td>태스크가 있는 파이프라인 여러 개를 tags 와 tasks 를 요청해 일괄로 읽으면, 태스크 태그 조회는 전체 태스크를 통틀어 한 번만 실행되어야 한다(태그가 없는 태스크가 섞여 있어도 다시 조회하지 않아야 한다).</td></tr><tr><td><span class="nowrap">AC-3</span></td><td>직접 태그, 용어집 용어(파생 태그가 있는 것), 인증 분류 태그가 달린 태스크와 태그가 없는 태스크를 함께 읽으면, 각 태스크에는 자기 직접 태그와 파생 태그만 정렬되어 붙고 인증 분류 태그는 빠지며 태그가 없는 태스크는 빈 목록이어야 한다.</td></tr><tr><td><span class="nowrap">AC-4</span></td><td>용어집 태그가 달린 태스크가 여러 개여도, 파생 태그 조회는 태스크 수와 무관하게 한 번에 묶여 실행되어야 한다.</td></tr><tr><td><span class="nowrap">AC-5</span></td><td>태그를 요청하지 않고 파이프라인을 단건 또는 일괄로 읽으면, 태스크 태그 조회가 실행되지 않고 태스크에 이미 있던 태그 값은 그대로여야 한다.</td></tr></table></div></div>
-<h2>테스트 코드</h2><div class="card">테스트를 쓰고 수정 전 코드에서 실패하는지 확인하고 있습니다. 끝나면 이 자리에 테스트 코드와 검토 버튼이 생깁니다. 이 화면은 저절로 바뀌지 않으므로 새로고침해 주세요.</div>
+<h2>테스트 코드</h2><div class="card"><h3>테스트가 확인하는 것</h3><div class="scroll"><table class="review-table"><tr><th>기준</th><th>확인하는 동작</th><th>수정 전 예상</th><th>수정 전 결과</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>태스크가 여러 개인 파이프라인 하나를 태그와 함께 읽으면, 모든 태스크 태그를 한 번의 조회로 읽고 세 번째 태스크의 태그도 제대로 붙는다.<br><code>singleReadLooksUpAllTaskTagsAtOnce</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-2</span></td><td>파이프라인 여러 개를 일괄로 읽으면, 전체 태스크의 태그를 통틀어 한 번만 조회하고 두 번째 파이프라인의 태스크 태그도 제대로 붙는다.<br><code>bulkReadLooksUpTaskTagsOfAllPipelinesOnce</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-3</span></td><td>각 태스크에는 자기 태그와 용어집 파생 태그만 정렬되어 붙고 인증 태그는 빠지며, 태그는 일괄 조회로 읽는다.<br><code>taskTagsHoldOwnAndDerivedTagsWithoutCertification</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-4</span></td><td>용어집 태그가 달린 태스크가 여러 개여도 파생 태그는 한 번에 묶어 조회한다.<br><code>derivedTagsOfAllTasksAreLookedUpOnce</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-5</span></td><td>태그를 요청하지 않고 단건이나 일괄로 읽으면 태스크 태그를 조회하지 않고, 이미 있던 태그는 그대로 둔다.<br><code>readingWithoutTagsLooksUpNoTaskTags</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr></table></div></div><details class="code"><summary>openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/PipelineTaskTagLoadingTest.java</summary><pre><code>@@ -0,0 +1,294 @@
+<span class="diff-add">+/*</span>
+<span class="diff-add">+ *  Copyright 2021 Collate</span>
+<span class="diff-add">+ *  Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span>
+<span class="diff-add">+ *  you may not use this file except in compliance with the License.</span>
+<span class="diff-add">+ *  You may obtain a copy of the License at</span>
+<span class="diff-add">+ *  http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="diff-add">+ *  Unless required by applicable law or agreed to in writing, software</span>
+<span class="diff-add">+ *  distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span>
+<span class="diff-add">+ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="diff-add">+ *  See the License for the specific language governing permissions and</span>
+<span class="diff-add">+ *  limitations under the License.</span>
+<span class="diff-add">+ */</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+package org.openmetadata.service.jdbi3;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+import static org.junit.jupiter.api.Assertions.assertAll;</span>
+<span class="diff-add">+import static org.junit.jupiter.api.Assertions.assertEquals;</span>
+<span class="diff-add">+import static org.junit.jupiter.api.Assertions.assertTrue;</span>
+<span class="diff-add">+import static org.mockito.ArgumentMatchers.any;</span>
+<span class="diff-add">+import static org.mockito.ArgumentMatchers.anyList;</span>
+<span class="diff-add">+import static org.mockito.ArgumentMatchers.anyString;</span>
+<span class="diff-add">+import static org.mockito.ArgumentMatchers.eq;</span>
+<span class="diff-add">+import static org.mockito.Mockito.CALLS_REAL_METHODS;</span>
+<span class="diff-add">+import static org.mockito.Mockito.mock;</span>
+<span class="diff-add">+import static org.mockito.Mockito.mockStatic;</span>
+<span class="diff-add">+import static org.mockito.Mockito.when;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+import java.util.ArrayList;</span>
+<span class="diff-add">+import java.util.Arrays;</span>
+<span class="diff-add">+import java.util.HashMap;</span>
+<span class="diff-add">+import java.util.List;</span>
+<span class="diff-add">+import java.util.Map;</span>
+<span class="diff-add">+import java.util.UUID;</span>
+<span class="diff-add">+import org.junit.jupiter.api.AfterEach;</span>
+<span class="diff-add">+import org.junit.jupiter.api.BeforeEach;</span>
+<span class="diff-add">+import org.junit.jupiter.api.Test;</span>
+<span class="diff-add">+import org.mockito.MockedStatic;</span>
+<span class="diff-add">+import org.openmetadata.schema.configuration.AssetCertificationSettings;</span>
+<span class="diff-add">+import org.openmetadata.schema.entity.data.Pipeline;</span>
+<span class="diff-add">+import org.openmetadata.schema.settings.SettingsType;</span>
+<span class="diff-add">+import org.openmetadata.schema.type.TagLabel;</span>
+<span class="diff-add">+import org.openmetadata.schema.type.Task;</span>
+<span class="diff-add">+import org.openmetadata.service.Entity;</span>
+<span class="diff-add">+import org.openmetadata.service.jdbi3.ClassificationTagDAOs.TagUsageDAO;</span>
+<span class="diff-add">+import org.openmetadata.service.resources.settings.SettingsCache;</span>
+<span class="diff-add">+import org.openmetadata.service.util.EntityUtil.RelationIncludes;</span>
+<span class="diff-add">+import org.openmetadata.service.util.FullyQualifiedName;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+/** Task tags of a pipeline are looked up in bulk, not once per task. */</span>
+<span class="diff-add">+class PipelineTaskTagLoadingTest {</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static final String FIRST_FQN = &quot;airflow.first&quot;;</span>
+<span class="diff-add">+  private static final String SECOND_FQN = &quot;airflow.second&quot;;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private final Map&lt;String, List&lt;String&gt;&gt; storedTags = new HashMap&lt;&gt;();</span>
+<span class="diff-add">+  private final Map&lt;String, List&lt;String&gt;&gt; derivedTags = new HashMap&lt;&gt;();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  /** Every tag lookup, as the list of target FQNs it asked for. */</span>
+<span class="diff-add">+  private final List&lt;List&lt;String&gt;&gt; tagLookups = new ArrayList&lt;&gt;();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private final List&lt;List&lt;String&gt;&gt; derivedLookups = new ArrayList&lt;&gt;();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private MockedStatic&lt;SettingsCache&gt; settings;</span>
+<span class="diff-add">+  private PipelineRepository repository;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @BeforeEach</span>
+<span class="diff-add">+  void setUp() {</span>
+<span class="diff-add">+    CollectionDAO collectionDAO = mock(CollectionDAO.class);</span>
+<span class="diff-add">+    TagUsageDAO tagUsageDAO = mock(TagUsageDAO.class);</span>
+<span class="diff-add">+    when(collectionDAO.tagUsageDAO()).thenReturn(tagUsageDAO);</span>
+<span class="diff-add">+    when(collectionDAO.relationshipDAO())</span>
+<span class="diff-add">+        .thenReturn(mock(CollectionDAO.EntityRelationshipDAO.class));</span>
+<span class="diff-add">+    when(collectionDAO.pipelineDAO()).thenReturn(mock(CollectionDAO.PipelineDAO.class));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    when(tagUsageDAO.getTags(anyString()))</span>
+<span class="diff-add">+        .thenAnswer(</span>
+<span class="diff-add">+            call -&gt; {</span>
+<span class="diff-add">+              String fqn = call.getArgument(0);</span>
+<span class="diff-add">+              tagLookups.add(List.of(fqn));</span>
+<span class="diff-add">+              return new ArrayList&lt;&gt;(</span>
+<span class="diff-add">+                  storedTags.getOrDefault(fqn, List.of()).stream()</span>
+<span class="diff-add">+                      .map(tagFqn -&gt; row(fqn, tagFqn).toTagLabel())</span>
+<span class="diff-add">+                      .toList());</span>
+<span class="diff-add">+            });</span>
+<span class="diff-add">+    when(tagUsageDAO.getTagsInternalBatch(anyList()))</span>
+<span class="diff-add">+        .thenAnswer(</span>
+<span class="diff-add">+            call -&gt; {</span>
+<span class="diff-add">+              List&lt;String&gt; fqns = List.copyOf(call.getArgument(0));</span>
+<span class="diff-add">+              tagLookups.add(fqns);</span>
+<span class="diff-add">+              return new ArrayList&lt;&gt;(</span>
+<span class="diff-add">+                  fqns.stream()</span>
+<span class="diff-add">+                      .distinct()</span>
+<span class="diff-add">+                      .flatMap(</span>
+<span class="diff-add">+                          fqn -&gt;</span>
+<span class="diff-add">+                              storedTags.getOrDefault(fqn, List.of()).stream()</span>
+<span class="diff-add">+                                  .map(tagFqn -&gt; row(fqn, tagFqn)))</span>
+<span class="diff-add">+                      .toList());</span>
+<span class="diff-add">+            });</span>
+<span class="diff-add">+    when(tagUsageDAO.getDerivedTagsBatch(anyList()))</span>
+<span class="diff-add">+        .thenAnswer(</span>
+<span class="diff-add">+            call -&gt; {</span>
+<span class="diff-add">+              List&lt;String&gt; termFqns = List.copyOf(call.getArgument(0));</span>
+<span class="diff-add">+              derivedLookups.add(termFqns);</span>
+<span class="diff-add">+              Map&lt;String, List&lt;TagLabel&gt;&gt; result = new HashMap&lt;&gt;();</span>
+<span class="diff-add">+              for (String termFqn : termFqns) {</span>
+<span class="diff-add">+                if (derivedTags.containsKey(termFqn)) {</span>
+<span class="diff-add">+                  result.put(</span>
+<span class="diff-add">+                      FullyQualifiedName.buildHash(termFqn),</span>
+<span class="diff-add">+                      new ArrayList&lt;&gt;(</span>
+<span class="diff-add">+                          derivedTags.get(termFqn).stream()</span>
+<span class="diff-add">+                              .map(</span>
+<span class="diff-add">+                                  tagFqn -&gt;</span>
+<span class="diff-add">+                                      new TagLabel()</span>
+<span class="diff-add">+                                          .withTagFQN(tagFqn)</span>
+<span class="diff-add">+                                          .withSource(TagLabel.TagSource.CLASSIFICATION)</span>
+<span class="diff-add">+                                          .withLabelType(TagLabel.LabelType.DERIVED))</span>
+<span class="diff-add">+                              .toList()));</span>
+<span class="diff-add">+                }</span>
+<span class="diff-add">+              }</span>
+<span class="diff-add">+              return result;</span>
+<span class="diff-add">+            });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    settings = mockStatic(SettingsCache.class, CALLS_REAL_METHODS);</span>
+<span class="diff-add">+    settings.when(SettingsCache::isGlossaryTagPropagationEnabled).thenReturn(true);</span>
+<span class="diff-add">+    settings</span>
+<span class="diff-add">+        .when(</span>
+<span class="diff-add">+            () -&gt;</span>
+<span class="diff-add">+                SettingsCache.getSettingOrDefault(</span>
+<span class="diff-add">+                    eq(SettingsType.ASSET_CERTIFICATION_SETTINGS),</span>
+<span class="diff-add">+                    any(),</span>
+<span class="diff-add">+                    eq(AssetCertificationSettings.class)))</span>
+<span class="diff-add">+        .thenReturn(new AssetCertificationSettings().withAllowedClassification(&quot;Certification&quot;));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    Entity.setCollectionDAO(collectionDAO);</span>
+<span class="diff-add">+    repository = new PipelineRepository();</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @AfterEach</span>
+<span class="diff-add">+  void tearDown() {</span>
+<span class="diff-add">+    settings.close();</span>
+<span class="diff-add">+    Entity.setCollectionDAO(null);</span>
+<span class="diff-add">+    Entity.cleanup();</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void singleReadLooksUpAllTaskTagsAtOnce() {</span>
+<span class="diff-add">+    Pipeline pipeline = pipeline(FIRST_FQN, &quot;extract&quot;, &quot;transform&quot;, &quot;load&quot;);</span>
+<span class="diff-add">+    storedTags.put(taskFqn(FIRST_FQN, &quot;load&quot;), List.of(&quot;PII.Sensitive&quot;));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    readOne(pipeline, &quot;tags,tasks&quot;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertEquals(</span>
+<span class="diff-add">+        List.of(</span>
+<span class="diff-add">+            List.of(</span>
+<span class="diff-add">+                taskFqn(FIRST_FQN, &quot;extract&quot;),</span>
+<span class="diff-add">+                taskFqn(FIRST_FQN, &quot;load&quot;),</span>
+<span class="diff-add">+                taskFqn(FIRST_FQN, &quot;transform&quot;))),</span>
+<span class="diff-add">+        taskTagLookups(),</span>
+<span class="diff-add">+        &quot;one lookup carrying every task FQN&quot;);</span>
+<span class="diff-add">+    assertEquals(List.of(&quot;PII.Sensitive&quot;), tagFqns(pipeline.getTasks().get(2)));</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void bulkReadLooksUpTaskTagsOfAllPipelinesOnce() {</span>
+<span class="diff-add">+    Pipeline first = pipeline(FIRST_FQN, &quot;extract&quot;, &quot;load&quot;);</span>
+<span class="diff-add">+    Pipeline second = pipeline(SECOND_FQN, &quot;extract&quot;, &quot;load&quot;);</span>
+<span class="diff-add">+    storedTags.put(taskFqn(SECOND_FQN, &quot;load&quot;), List.of(&quot;PII.Sensitive&quot;));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    repository.setFieldsInBulk(repository.getFields(&quot;tags,tasks&quot;), List.of(first, second));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertEquals(</span>
+<span class="diff-add">+        List.of(</span>
+<span class="diff-add">+            List.of(</span>
+<span class="diff-add">+                taskFqn(FIRST_FQN, &quot;extract&quot;),</span>
+<span class="diff-add">+                taskFqn(FIRST_FQN, &quot;load&quot;),</span>
+<span class="diff-add">+                taskFqn(SECOND_FQN, &quot;extract&quot;),</span>
+<span class="diff-add">+                taskFqn(SECOND_FQN, &quot;load&quot;))),</span>
+<span class="diff-add">+        taskTagLookups(),</span>
+<span class="diff-add">+        &quot;one lookup for the tasks of every pipeline&quot;);</span>
+<span class="diff-add">+    assertEquals(List.of(&quot;PII.Sensitive&quot;), tagFqns(second.getTasks().get(1)));</span>
+<span class="diff-add">+    assertTrue(tagFqns(first.getTasks().get(1)).isEmpty());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void taskTagsHoldOwnAndDerivedTagsWithoutCertification() {</span>
+<span class="diff-add">+    Pipeline pipeline = pipeline(FIRST_FQN, &quot;untagged&quot;, &quot;direct&quot;, &quot;glossary&quot;, &quot;certified&quot;);</span>
+<span class="diff-add">+    storedTags.put(taskFqn(FIRST_FQN, &quot;direct&quot;), List.of(&quot;PII.Sensitive&quot;));</span>
+<span class="diff-add">+    storedTags.put(taskFqn(FIRST_FQN, &quot;glossary&quot;), List.of(&quot;Business.Revenue&quot;));</span>
+<span class="diff-add">+    storedTags.put(taskFqn(FIRST_FQN, &quot;certified&quot;), List.of(&quot;Certification.Gold&quot;, &quot;Tier.Tier1&quot;));</span>
+<span class="diff-add">+    derivedTags.put(&quot;Business.Revenue&quot;, List.of(&quot;PersonalData.Personal&quot;, &quot;AAA.First&quot;));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    readOne(pipeline, &quot;tags,tasks&quot;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    List&lt;Task&gt; tasks = pipeline.getTasks();</span>
+<span class="diff-add">+    assertAll(</span>
+<span class="diff-add">+        () -&gt; assertEquals(List.of(), tagFqns(tasks.get(0))),</span>
+<span class="diff-add">+        () -&gt; assertEquals(List.of(&quot;PII.Sensitive&quot;), tagFqns(tasks.get(1))),</span>
+<span class="diff-add">+        () -&gt;</span>
+<span class="diff-add">+            assertEquals(</span>
+<span class="diff-add">+                List.of(&quot;AAA.First&quot;, &quot;Business.Revenue&quot;, &quot;PersonalData.Personal&quot;),</span>
+<span class="diff-add">+                tagFqns(tasks.get(2))),</span>
+<span class="diff-add">+        () -&gt; assertEquals(List.of(&quot;Tier.Tier1&quot;), tagFqns(tasks.get(3))),</span>
+<span class="diff-add">+        () -&gt; assertEquals(1, taskTagLookups().size(), &quot;task tags are looked up in bulk&quot;));</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void derivedTagsOfAllTasksAreLookedUpOnce() {</span>
+<span class="diff-add">+    Pipeline pipeline = pipeline(FIRST_FQN, &quot;extract&quot;, &quot;transform&quot;, &quot;load&quot;);</span>
+<span class="diff-add">+    storedTags.put(taskFqn(FIRST_FQN, &quot;extract&quot;), List.of(&quot;Business.Revenue&quot;));</span>
+<span class="diff-add">+    storedTags.put(taskFqn(FIRST_FQN, &quot;transform&quot;), List.of(&quot;Business.Cost&quot;));</span>
+<span class="diff-add">+    storedTags.put(taskFqn(FIRST_FQN, &quot;load&quot;), List.of(&quot;Business.Margin&quot;));</span>
+<span class="diff-add">+    derivedTags.put(&quot;Business.Margin&quot;, List.of(&quot;PII.Sensitive&quot;));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    readOne(pipeline, &quot;tags,tasks&quot;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertEquals(1, derivedLookups.size(), &quot;one derived tag lookup for all tasks&quot;);</span>
+<span class="diff-add">+    assertEquals(</span>
+<span class="diff-add">+        List.of(&quot;Business.Cost&quot;, &quot;Business.Margin&quot;, &quot;Business.Revenue&quot;),</span>
+<span class="diff-add">+        derivedLookups.get(0).stream().sorted().toList());</span>
+<span class="diff-add">+    assertEquals(</span>
+<span class="diff-add">+        List.of(&quot;Business.Margin&quot;, &quot;PII.Sensitive&quot;), tagFqns(pipeline.getTasks().get(2)));</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void readingWithoutTagsLooksUpNoTaskTags() {</span>
+<span class="diff-add">+    Pipeline single = pipeline(FIRST_FQN, &quot;extract&quot;, &quot;load&quot;);</span>
+<span class="diff-add">+    Pipeline bulk = pipeline(SECOND_FQN, &quot;extract&quot;, &quot;load&quot;);</span>
+<span class="diff-add">+    TagLabel existing = new TagLabel().withTagFQN(&quot;PII.Sensitive&quot;);</span>
+<span class="diff-add">+    single.getTasks().get(1).setTags(new ArrayList&lt;&gt;(List.of(existing)));</span>
+<span class="diff-add">+    bulk.getTasks().get(1).setTags(new ArrayList&lt;&gt;(List.of(existing)));</span>
+<span class="diff-add">+    storedTags.put(taskFqn(FIRST_FQN, &quot;extract&quot;), List.of(&quot;Tier.Tier1&quot;));</span>
+<span class="diff-add">+    storedTags.put(taskFqn(SECOND_FQN, &quot;extract&quot;), List.of(&quot;Tier.Tier1&quot;));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    readOne(single, &quot;tasks&quot;);</span>
+<span class="diff-add">+    repository.setFieldsInBulk(repository.getFields(&quot;tasks,owners&quot;), List.of(bulk));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertEquals(List.of(), taskTagLookups());</span>
+<span class="diff-add">+    assertEquals(List.of(&quot;PII.Sensitive&quot;), tagFqns(single.getTasks().get(1)));</span>
+<span class="diff-add">+    assertEquals(List.of(&quot;PII.Sensitive&quot;), tagFqns(bulk.getTasks().get(1)));</span>
+<span class="diff-add">+    assertTrue(tagFqns(single.getTasks().get(0)).isEmpty());</span>
+<span class="diff-add">+    assertTrue(tagFqns(bulk.getTasks().get(0)).isEmpty());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private void readOne(Pipeline pipeline, String fields) {</span>
+<span class="diff-add">+    repository.setFields(pipeline, repository.getFields(fields), RelationIncludes.fromInclude(null));</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  /** The lookups that asked for any task, each with its task FQNs sorted. */</span>
+<span class="diff-add">+  private List&lt;List&lt;String&gt;&gt; taskTagLookups() {</span>
+<span class="diff-add">+    return tagLookups.stream()</span>
+<span class="diff-add">+        .map(</span>
+<span class="diff-add">+            fqns -&gt;</span>
+<span class="diff-add">+                fqns.stream()</span>
+<span class="diff-add">+                    .filter(fqn -&gt; !List.of(FIRST_FQN, SECOND_FQN).contains(fqn))</span>
+<span class="diff-add">+                    .sorted()</span>
+<span class="diff-add">+                    .toList())</span>
+<span class="diff-add">+        .filter(fqns -&gt; !fqns.isEmpty())</span>
+<span class="diff-add">+        .toList();</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static Pipeline pipeline(String fqn, String... taskNames) {</span>
+<span class="diff-add">+    return new Pipeline()</span>
+<span class="diff-add">+        .withId(UUID.randomUUID())</span>
+<span class="diff-add">+        .withName(fqn.substring(fqn.indexOf(&#x27;.&#x27;) + 1))</span>
+<span class="diff-add">+        .withFullyQualifiedName(fqn)</span>
+<span class="diff-add">+        .withTasks(</span>
+<span class="diff-add">+            Arrays.stream(taskNames)</span>
+<span class="diff-add">+                .map(name -&gt; new Task().withName(name).withFullyQualifiedName(taskFqn(fqn, name)))</span>
+<span class="diff-add">+                .toList());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static String taskFqn(String pipelineFqn, String taskName) {</span>
+<span class="diff-add">+    return FullyQualifiedName.add(pipelineFqn, taskName);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static List&lt;String&gt; tagFqns(Task task) {</span>
+<span class="diff-add">+    return task.getTags() == null</span>
+<span class="diff-add">+        ? List.of()</span>
+<span class="diff-add">+        : task.getTags().stream().map(TagLabel::getTagFQN).toList();</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static TagUsageDAO.TagLabelWithFQNHash row(String targetFqn, String tagFqn) {</span>
+<span class="diff-add">+    TagUsageDAO.TagLabelWithFQNHash row = new TagUsageDAO.TagLabelWithFQNHash();</span>
+<span class="diff-add">+    row.setTargetFQNHash(FullyQualifiedName.buildHash(targetFqn));</span>
+<span class="diff-add">+    row.setTagFQN(tagFqn);</span>
+<span class="diff-add">+    row.setSource(</span>
+<span class="diff-add">+        tagFqn.startsWith(&quot;Business.&quot;)</span>
+<span class="diff-add">+            ? TagLabel.TagSource.GLOSSARY.ordinal()</span>
+<span class="diff-add">+            : TagLabel.TagSource.CLASSIFICATION.ordinal());</span>
+<span class="diff-add">+    row.setLabelType(TagLabel.LabelType.MANUAL.ordinal());</span>
+<span class="diff-add">+    row.setState(TagLabel.State.CONFIRMED.ordinal());</span>
+<span class="diff-add">+    return row;</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+}</span></code></pre></details>
+<h2>사용자 검토</h2>
+<!-- 사용자 검토 패널 (render_solution_page.py 가 자동 삽입, 직접 수정하지 말 것) -->
+<style>
+  #user-review label { display: block; font-weight: 600; margin: 14px 0 4px; }
+  #user-review textarea, #user-review input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg); color: var(--text); font: inherit; }
+  #user-review textarea { resize: vertical; }
+  #user-review .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  #user-review button { padding: 9px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text);
+    font: inherit; font-weight: 600; cursor: pointer; }
+  #user-review button.primary { background: #1f5fd6; border-color: #1f5fd6; color: #fff; }
+  #user-review button:disabled { opacity: .5; cursor: default; }
+  #user-review .hint { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+  #user-review .result { margin: 14px 0 0; min-height: 1.6em; }
+  #user-review .result.error { color: var(--hot); }
+</style>
+<div class="card" id="user-review">
+  <p style="margin:0">해결 방안과 테스트 코드를 확인하고 다음에 할 일을 고르세요. <strong>이 테스트가 통과하면 이슈가 정말 해결된 것인지</strong>를 중심으로 보면 됩니다.</p>
+  <label for="ur-request">요청 내용</label>
+  <textarea id="ur-request" rows="5" maxlength="4000" placeholder="예: 하위 도메인이 2단계 이상일 때도 확인하는 테스트를 추가해 주세요"></textarea>
+  <p class="hint">해결 방법을 바꾸거나 위의 정할 것에 답하려면 <strong>이슈 분석 다시</strong>에 적어 주세요. 다시 만들 때는 꼭 적어야 하고, 구현할 때는 추가로 부탁할 것이 있을 때만 적으면 됩니다.</p>
+  <label for="ur-password">승인 비밀번호</label>
+  <input id="ur-password" type="password" autocomplete="off" maxlength="200">
+  <div class="actions">
+    <button type="button" data-action="reanalyze">이슈 분석 다시</button>
+    <button type="button" data-action="rewrite-tests">테스트 코드 다시 작성</button>
+    <button type="button" data-action="implement" class="primary">해결 방안 구현 및 테스트</button>
+  </div>
+  <p class="hint" id="ur-blocked" hidden></p>
+  <p class="result" role="status" aria-live="polite"></p>
+</div>
+<script type="application/json" id="user-review-config">{"sink_url": "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec", "issue": "KB-68", "revision": 1, "blocked": "", "actions_url": "https://github.com/kub938/kb-benchmark/actions"}</script>
+<script>
+(function () {
+  var config = JSON.parse(document.getElementById("user-review-config").textContent);
+  var panel = document.getElementById("user-review");
+  var request = document.getElementById("ur-request"), password = document.getElementById("ur-password");
+  var result = panel.querySelector(".result"), buttons = panel.querySelectorAll("button[data-action]");
+  var ERRORS = {
+    wrong_password: "승인 비밀번호가 맞지 않습니다.",
+    locked: "비밀번호를 여러 번 틀려 잠시 막혔습니다. 10분 뒤에 다시 시도해 주세요.",
+    request_required: "요청 내용을 적어 주세요.",
+    not_configured: "Apps Script 설정(GITHUB_DISPATCH_TOKEN, APPROVAL_PASSWORD)이 없습니다.",
+    unknown_type: "Apps Script가 예전 버전입니다. Code.gs를 새 버전으로 배포해 주세요."
+  };
+  var DONE = {
+    reanalyze: "이슈 분석을 다시 시작했습니다. 해결 방안까지 나오면 이슈에 새 댓글을 달아 드려요.",
+    "rewrite-tests": "테스트 코드를 다시 쓰기 시작했습니다. 끝나면 이 문서가 바뀝니다.",
+    implement: "구현과 테스트를 시작했습니다. 끝나면 이슈에 댓글로 알려 드려요."
+  };
+
+  function show(text, isError) { result.textContent = text; result.className = isError ? "result error" : "result"; }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].disabled = busy || (buttons[i].getAttribute("data-action") === "implement" && !!config.blocked);
+    }
+    request.disabled = password.disabled = busy;
+  }
+
+  function send(action) {
+    var text = request.value.trim();
+    if (action !== "implement" && !text) { show(ERRORS.request_required, true); request.focus(); return; }
+    if (!password.value) { show("승인 비밀번호를 입력해 주세요.", true); password.focus(); return; }
+    if (action === "implement" && !window.confirm("테스트를 승인하고 구현을 시작할까요? 승인한 테스트는 구현하는 동안 바뀌지 않습니다.")) return;
+    setBusy(true);
+    show("요청을 보내는 중...");
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(config.sink_url, { method: "POST", body: JSON.stringify({
+      type: "user_review", issue: config.issue, revision: config.revision, action: action, request: text, password: password.value }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        password.value = "";
+        if (!res.ok) { setBusy(false); show(ERRORS[res.error] || "요청 실패: " + res.error, true); return; }
+        show(DONE[action] + " ");
+        var link = document.createElement("a");
+        link.href = config.actions_url; link.target = "_blank"; link.rel = "noopener"; link.textContent = "진행 상황 보기";
+        result.appendChild(link);
+      })
+      // 응답만 받지 못했을 수 있으므로 바로 다시 누르지 않게 알린다
+      .catch(function () { setBusy(false); show("응답을 받지 못했습니다. 이미 시작됐을 수 있으니 Actions를 확인한 뒤 다시 눌러 주세요.", true); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { send(this.getAttribute("data-action")); };
+  }
+  if (config.blocked) {
+    var blocked = document.getElementById("ur-blocked");
+    blocked.hidden = false;
+    blocked.textContent = "지금은 구현을 시작할 수 없습니다. " + config.blocked;
+  }
+  setBusy(false);
+})();
+</script>
+
   <footer>이 문서는 이슈를 분석한 시점의 코드를 기준으로 한다.</footer>
 </main>
 </body>

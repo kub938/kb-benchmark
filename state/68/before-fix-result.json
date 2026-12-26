@@ -1,0 +1,104 @@
+{
+ "mode": "before-fix",
+ "outcome": "accepted",
+ "tests": [
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/PipelineTaskTagLoadingTest.java",
+   "name": "singleReadLooksUpAllTaskTagsAtOnce",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-1"
+   ],
+   "description": "태스크가 여러 개인 파이프라인 하나를 태그와 함께 읽으면, 모든 태스크 태그를 한 번의 조회로 읽고 세 번째 태스크의 태그도 제대로 붙는다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "one lookup carrying every task FQN ==> expected: <[[airflow.first.extract, airflow.first.load, airflow.first.transform]]> but was: <[[airflow.first.extract], [airflow.first.transform], [airflow.first.load]]>\norg.opentest4j.AssertionFailedError: one lookup carrying every task FQN ==> expected: <[[airflow.first.extract, airflow.first.load, airflow.first.transform]]> but was: <[[airflow.first.extract], [airflow.first.transform], [airflow.first.load]]>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)\n\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)\n\tat org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)\n\tat org.openmetadata.service.jdbi3.PipelineTaskTagLoadingTest.singleReadLooksUpAllTaskTagsAtOnce(PipelineTaskTagLoadingTest.java:152)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "singleReadLooksUpAllTaskTagsAtOnce",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/PipelineTaskTagLoadingTest.java",
+   "name": "bulkReadLooksUpTaskTagsOfAllPipelinesOnce",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-2"
+   ],
+   "description": "파이프라인 여러 개를 일괄로 읽으면, 전체 태스크의 태그를 통틀어 한 번만 조회하고 두 번째 파이프라인의 태스크 태그도 제대로 붙는다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "one lookup for the tasks of every pipeline ==> expected: <[[airflow.first.extract, airflow.first.load, airflow.second.extract, airflow.second.load]]> but was: <[[airflow.first.extract], [airflow.first.load], [airflow.second.extract], [airflow.second.load], [airflow.first.extract], [airflow.first.load], [airflow.second.extract]]>\norg.opentest4j.AssertionFailedError: one lookup for the tasks of every pipeline ==> expected: <[[airflow.first.extract, airflow.first.load, airflow.second.extract, airflow.second.load]]> but was: <[[airflow.first.extract], [airflow.first.load], [airflow.second.extract], [airflow.second.load], [airflow.first.extract], [airflow.first.load], [airflow.second.extract]]>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)\n\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)\n\tat org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)\n\tat org.openmetadata.service.jdbi3.PipelineTaskTagLoadingTest.bulkReadLooksUpTaskTagsOfAllPipelinesOnce(PipelineTaskTagLoadingTest.java:171)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "bulkReadLooksUpTaskTagsOfAllPipelinesOnce",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/PipelineTaskTagLoadingTest.java",
+   "name": "taskTagsHoldOwnAndDerivedTagsWithoutCertification",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-3"
+   ],
+   "description": "각 태스크에는 자기 태그와 용어집 파생 태그만 정렬되어 붙고 인증 태그는 빠지며, 태그는 일괄 조회로 읽는다.",
+   "status": "failed",
+   "type": "org.opentest4j.MultipleFailuresError",
+   "message": "Multiple Failures (1 failure)\n\torg.opentest4j.AssertionFailedError: task tags are looked up in bulk ==> expected: <1> but was: <4>\norg.opentest4j.MultipleFailuresError: \nMultiple Failures (1 failure)\n\torg.opentest4j.AssertionFailedError: task tags are looked up in bulk ==> expected: <1> but was: <4>\n\tat org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)\n\tat org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)\n\tat org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)\n\tat org.junit.jupiter.api.Assertions.assertAll(Assertions.java:2944)\n\tat org.openmetadata.service.jdbi3.PipelineTaskTagLoadingTest.taskTagsHoldOwnAndDerivedTagsWithoutCertification(PipelineTaskTagLoadingTest.java:195)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)\n\tSuppressed: org.opentest4j.AssertionFailedError: task tags are looked up in bulk ==> expected: <1> but was: <4>\n\t\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\t\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\t\tat org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)\n\t\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)\n\t\tat org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:563)\n\t\tat org.openmetadata.service.jdbi3.PipelineTaskTagLoadingTest.lambda$taskTagsHoldOwnAndDerivedTagsWithoutCertification$12(PipelineTaskTagLoadingTest.java:203)\n\t\tat org.junit.jupiter.api.AssertAll.lambda$assertAll$0(AssertAll.java:68)\n\t\tat java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)\n\t\tat java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)\n\t\tat java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)\n\t\tat java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)\n\t\tat java.base/java.util.stream.ReduceOps$ReduceOp.evaluateSequential(ReduceOps.java:921)\n\t\tat java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)\n\t\tat java.base/java.util.stream.ReferencePipeline.collect(ReferencePipeline.java:682)\n\t\tat org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:77)\n\t\t... 10 more",
+   "cases": [
+    {
+     "name": "taskTagsHoldOwnAndDerivedTagsWithoutCertification",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/PipelineTaskTagLoadingTest.java",
+   "name": "derivedTagsOfAllTasksAreLookedUpOnce",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-4"
+   ],
+   "description": "용어집 태그가 달린 태스크가 여러 개여도 파생 태그는 한 번에 묶어 조회한다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "one derived tag lookup for all tasks ==> expected: <1> but was: <3>\norg.opentest4j.AssertionFailedError: one derived tag lookup for all tasks ==> expected: <1> but was: <3>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)\n\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)\n\tat org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:563)\n\tat org.openmetadata.service.jdbi3.PipelineTaskTagLoadingTest.derivedTagsOfAllTasksAreLookedUpOnce(PipelineTaskTagLoadingTest.java:216)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "derivedTagsOfAllTasksAreLookedUpOnce",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/PipelineTaskTagLoadingTest.java",
+   "name": "readingWithoutTagsLooksUpNoTaskTags",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-5"
+   ],
+   "description": "태그를 요청하지 않고 단건이나 일괄로 읽으면 태스크 태그를 조회하지 않고, 이미 있던 태그는 그대로 둔다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "readingWithoutTagsLooksUpNoTaskTags",
+     "status": "passed"
+    }
+   ]
+  }
+ ],
+ "other_failures_in_test_files": [],
+ "related": {
+  "files": [],
+  "count": 0,
+  "new_failures": [],
+  "known_failures": []
+ },
+ "rejected_reasons": []
+}
