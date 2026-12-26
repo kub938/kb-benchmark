@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#66 데이터 제품의 포트 lineage에서 자산의 상위 경로가 보이지 않음</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }
+  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; }
+  .ln { color: var(--muted); user-select: none; display: inline-block; width: 3ch; text-align: right; margin-right: 12px; }
+  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }
+  .diagram { overflow-x: auto; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .diagram svg text { fill: var(--text); font: 13px -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }
+  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .diagram svg text.edge-label { fill: var(--muted); font-size: 11px; }
+  .legend { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+  .legend .swatch { width: 14px; height: 14px; border-radius: 3px; background: var(--hot-soft); border: 1.5px solid var(--hot); }
+  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }
+  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  ol.flow li.hot { border-left-color: var(--hot); }
+  ol.flow li.hot::before { background: var(--hot); color: #fff; }
+  ul.files { padding-left: 18px; overflow-wrap: anywhere; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">
+    <span><a href="https://github.com/kub938/kb-benchmark/issues/66">이슈 #66</a></span>
+    <span>작성 기준 커밋 <code>98652e9b</code></span>
+    <span>2026-12-26</span>
+  </div>
+  <h1>데이터 제품의 포트 lineage에서 자산의 상위 경로가 보이지 않음</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card">
+    <dl>
+      <dt>문제</dt><dd>데이터 제품의 Input/Output Ports 탭에서 "Port Lineage"를 펼치면 포트 노드에 <code>mysql / shop_db / shop</code> 같은 전체 경로 대신 서비스 이름(<code>mysql</code>)만 보입니다. 테이블이 dbt 모델이어도 일반 lineage에 나오는 dbt 아이콘이 없습니다.</dd>
+      <dt>문제 원인</dt><dd>
+        <ol>
+          <li><code>PortNode</code>가 <code>port</code>에서 <code>entityType</code>을 버립니다. <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/PortsLineageView/PortNode.component.tsx#L23">PortNode.component.tsx:23</a></li>
+          <li>그 값을 <code>type</code> 필드에만 넣어 <code>LineageNodeLabelV1</code>에 넘깁니다. <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/PortsLineageView/PortNode.component.tsx#L59">PortNode.component.tsx:59</a></li>
+          <li>라벨은 모든 판단을 <code>node.entityType</code>으로 하므로 다음이 어긋납니다.
+            <ul>
+              <li>breadcrumb: 서비스만 돌려주는 폴백을 탑니다. <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/utils/EntityBreadcrumbPureUtils.ts#L329-L335">EntityBreadcrumbPureUtils.ts:329-335</a></li>
+              <li>dbt 아이콘: <code>showDbtIcon</code>이 항상 <code>false</code>입니다. <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityLineage/LineageNodeLabelV1.tsx#L114-L118">LineageNodeLabelV1.tsx:114-118</a></li>
+              <li>서비스 아이콘: 일반 lineage와 다를 수 있습니다. <span class="badge guess">추정</span> <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/utils/EntityServiceIconUtils.tsx#L20-L43">EntityServiceIconUtils.tsx:20-43</a></li>
+              <li>푸터(컬럼 수, 타입 배지): 나오지 않을 수 있습니다. <span class="badge guess">추정</span> <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/utils/EntityLineageNodeUtils.ts#L165">EntityLineageNodeUtils.ts:165</a></li>
+            </ul>
+          </li>
+        </ol>
+      </dd>
+      <dt>결과</dt><dd>사용자는 포트 lineage에서 테이블이 어느 DB/스키마에 있는지 구분하지 못합니다. 서비스와 테이블 이름이 같은 포트가 여럿이면 서로 구별되지 않고, dbt 아이콘 같은 자산 종류별 표시도 일반 lineage와 달라집니다.</dd>
+    </dl>
+  </div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 860 560" role="img" aria-label="모듈 관계도">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+
+      <g class="node"><rect x="120" y="10" width="240" height="44" rx="8"/><text x="240" y="37" text-anchor="middle">InputOutputPortsTab</text></g>
+      <g class="node"><rect x="540" y="10" width="240" height="44" rx="8"/><text x="660" y="37" text-anchor="middle">dataProductAPI</text></g>
+      <path class="edge" d="M360,32 L540,32" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="450" y="24" text-anchor="middle">포트 목록 조회</text>
+
+      <path class="edge" d="M240,54 L240,104" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="250" y="83">포트 데이터 전달</text>
+      <g class="node"><rect x="120" y="104" width="240" height="44" rx="8"/><text x="240" y="131" text-anchor="middle">PortsLineageView</text></g>
+
+      <path class="edge" d="M240,148 L240,198" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="250" y="177">data.port</text>
+      <g class="node hot"><rect x="120" y="198" width="240" height="44" rx="8"/><text x="240" y="225" text-anchor="middle">PortNode</text></g>
+      <g class="node"><rect x="540" y="198" width="240" height="44" rx="8"/><text x="660" y="225" text-anchor="middle">CustomNodeV1 (일반 lineage)</text></g>
+
+      <path class="edge" d="M240,242 L390,308" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="305" y="272" text-anchor="end">entityType 없이 전달</text>
+      <path class="edge" d="M660,242 L510,308" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="595" y="272">node 그대로 전달</text>
+      <g class="node"><rect x="330" y="308" width="240" height="44" rx="8"/><text x="450" y="335" text-anchor="middle">LineageNodeLabelV1</text></g>
+
+      <path class="edge" d="M390,352 L140,420" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="245" y="378" text-anchor="end">getEntityBreadcrumbs</text>
+      <path class="edge" d="M450,352 L450,420" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="458" y="392">getServiceIcon</text>
+      <path class="edge" d="M510,352 L720,420" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="630" y="378">getEntityChildrenAndLabel</text>
+
+      <g class="node"><rect x="20" y="420" width="260" height="44" rx="8"/><text x="150" y="447" text-anchor="middle">EntityBreadcrumbPureUtils</text></g>
+      <g class="node"><rect x="330" y="420" width="240" height="44" rx="8"/><text x="450" y="447" text-anchor="middle">EntityServiceIconUtils</text></g>
+      <g class="node"><rect x="600" y="420" width="240" height="44" rx="8"/><text x="720" y="447" text-anchor="middle">EntityLineageNodeUtils</text></g>
+
+      <path class="edge" d="M150,464 L150,508" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="160" y="490">builder 선택</text>
+      <g class="node"><rect x="20" y="508" width="260" height="44" rx="8"/><text x="150" y="535" text-anchor="middle">EntityDataBreadcrumbUtils</text></g>
+    </svg>
+    <div class="legend"><span class="swatch"></span>빨간색 칸 = 이슈 발생 지점</div>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <ol class="flow">
+      <li>사용자가 데이터 제품의 Input/Output Ports 탭에서 "Port Lineage" 아코디언을 펼칩니다. <code>isLineageExpanded</code>가 <code>true</code>가 됩니다.</li>
+      <li><code>InputOutputPortsTab</code>의 effect(<code>:587-591</code>)가 <code>fetchLineageData</code>를 부릅니다. <code>getDataProductPortsView(dataProductFqn)</code>로 포트 목록을 받아 <code>{ _source: entity }</code>로 감싸 state에 저장합니다.</li>
+      <li><code>PortsLineageView.buildNodesAndEdges</code>(<code>:74</code>)가 포트마다 <code>type: 'portNode'</code> 노드를 만들고 <code>data.port = port</code>로 넣습니다.</li>
+      <li class="hot">React Flow가 <code>PortNode</code>를 렌더합니다. <code>PortNode</code>가 <code>entityType</code>을 빼고 <code>type: port.entityType</code>으로 바꿔 라벨에 넘기면서 <code>node.entityType</code>이 사라집니다. <span class="badge hot">증상 발생</span></li>
+      <li class="hot"><code>EntityLabel</code>이 <code>getEntityBreadcrumbs(node, undefined, false)</code>를 부릅니다. 맞는 builder가 없어 서비스만 있는 breadcrumb가 나옵니다. <span class="badge hot">증상 발생</span></li>
+      <li class="hot"><code>showDbtIcon</code>이 <code>false</code>라 dbt 아이콘이 그려지지 않습니다. <span class="badge hot">증상 발생</span></li>
+      <li>화면에는 테이블 이름과 함께 <code>mysql</code>만 보입니다.</li>
+    </ol>
+  </div>
+
+  <h2>모듈별 상세 동작</h2>
+
+  <div class="card hot">
+    <h3><code>PortNode.component.tsx</code> <span class="badge role">React Flow 커스텀 노드</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>포트 한 개를 lineage 노드로 그립니다. 좌우 <code>Handle</code>과 <code>LineageNodeLabelV1</code> 라벨을 둡니다.</dd>
+      <dt>입력</dt><dd><code>data: { port, isInputPort, handleId, onPortClick }</code>, <code>id</code></dd>
+      <dt>동작</dt><dd><code>port</code>에서 <code>entityType</code>을 빼고 나머지를 라벨의 <code>node</code>로 넘기며, <code>type</code>에 <code>entityType</code> 값을 넣습니다.</dd>
+      <dt>출력</dt><dd><code>.lineage-node</code> 요소</dd>
+      <dt>이슈 관계</dt><dd>고칠 곳입니다. 라벨은 <code>type</code>이 아니라 <code>entityType</code>을 읽습니다.</dd>
+    </dl>
+    <pre><code><span class="hl"><span class="ln">23</span>  const { entityType: _, ...portWithoutEntityType } = port;</span>
+<span class="ln"></span>...
+<span class="ln">58</span>          &lt;LineageNodeLabelV1
+<span class="hl"><span class="ln">59</span>            node={{ ...portWithoutEntityType, id, type: port.entityType ?? '' }}</span>
+<span class="ln">60</span>            onEntityClick={onPortClick ? handleNameClick : undefined}
+<span class="ln">61</span>          /&gt;</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/PortsLineageView/PortNode.component.tsx#L23-L61">PortNode.component.tsx:23-61</a>
+  </div>
+
+  <div class="card">
+    <h3><code>LineageNodeLabelV1.tsx</code> <span class="badge role">공유 컴포넌트</span></h3>
+    <dl>
+      <dt>역할</dt><dd>노드 이름, 서비스 아이콘, breadcrumb, dbt/삭제 아이콘, 컬럼 푸터를 그립니다. 일반 lineage와 포트 lineage가 함께 씁니다.</dd>
+      <dt>입력</dt><dd><code>node: LineageNodeType</code>, <code>onEntityClick</code>, 푸터 관련 props. <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/interface/lineage.interface.ts#L94"><code>LineageNodeType</code></a>은 <code>EntityReference</code>의 <code>type</code>과 별개로 <code>entityType</code>을 읽는 타입입니다.</dd>
+      <dt>동작</dt><dd><code>node.entityType</code>으로 dbt 아이콘 여부, breadcrumb, 푸터를 결정합니다. <code>node.isTempTable</code>이면 breadcrumb를 비웁니다.</dd>
+      <dt>출력</dt><dd>라벨 DOM</dd>
+      <dt>이슈 관계</dt><dd>이 파일 자체는 정상이며, 입력에 <code>entityType</code>이 없어 증상이 납니다. 이 파일을 고치는 선택지도 있지만 일반 lineage와 공유하므로 영향 범위를 확인해야 합니다.</dd>
+    </dl>
+    <pre><code><span class="ln">112</span>  const { showDeletedIcon, showDbtIcon } = useMemo(() =&gt; {
+<span class="ln">113</span>    return {
+<span class="ln">114</span>      showDbtIcon:
+<span class="ln">115</span>        !node.deleted &amp;&amp;
+<span class="hl"><span class="ln">116</span>        node.entityType === EntityType.TABLE &amp;&amp;</span>
+<span class="ln">117</span>        (node as Table)?.dataModel?.modelType === ModelType.Dbt &amp;&amp;
+<span class="ln"></span>...
+<span class="ln">131</span>        : getEntityBreadcrumbs(
+<span class="ln">132</span>            node as unknown as Table,
+<span class="hl"><span class="ln">133</span>            node.entityType as EntityType,</span>
+<span class="ln">134</span>            false
+<span class="ln">135</span>          )</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityLineage/LineageNodeLabelV1.tsx#L112-L135">LineageNodeLabelV1.tsx:112-135</a>
+  </div>
+
+  <div class="card">
+    <h3><code>EntityBreadcrumbPureUtils.ts</code> <span class="badge role">유틸 함수</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>entityType</code>별로 breadcrumb builder를 골라 <code>BreadcrumbLink[]</code>를 만듭니다.</dd>
+      <dt>입력</dt><dd><code>entity</code>, <code>entityType</code>, <code>includeCurrent</code></dd>
+      <dt>동작</dt><dd><code>breadcrumbBuilders[entityType]</code>가 없으면 <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/utils/EntityDataBreadcrumbUtils.ts#L166"><code>getBreadcrumbForEntitiesWithServiceOnly</code></a>를 씁니다. <code>EntityType.TABLE</code>일 때 쓰는 <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/utils/EntityDataBreadcrumbUtils.ts#L32"><code>getBreadcrumbForTable</code></a>은 service, database, databaseSchema를 모두 돌려줍니다.</dd>
+      <dt>출력</dt><dd><code>BreadcrumbLink[]</code></dd>
+      <dt>이슈 관계</dt><dd><code>entityType</code>이 <code>undefined</code>일 때 서비스만 돌려주는 폴백이 증상을 만듭니다. 이 파일은 고칠 필요가 없습니다.</dd>
+    </dl>
+    <pre><code><span class="ln">329</span>  const builder = getOwnHandler(breadcrumbBuilders, entityType);
+<span class="ln">330</span>
+<span class="ln">331</span>  return (
+<span class="ln">332</span>    builder ??
+<span class="ln">333</span>    (() =&gt;
+<span class="hl"><span class="ln">334</span>      getBreadcrumbForEntitiesWithServiceOnly(entity as Topic, includeCurrent))</span>
+<span class="ln">335</span>  )();</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/utils/EntityBreadcrumbPureUtils.ts#L329-L335">EntityBreadcrumbPureUtils.ts:329-335</a>
+  </div>
+
+  <div class="card">
+    <h3><code>PortsLineageView.component.tsx</code> <span class="badge role">컴포넌트</span></h3>
+    <dl>
+      <dt>역할</dt><dd>데이터 제품과 입력/출력 포트를 React Flow 그래프로 배치합니다.</dd>
+      <dt>입력</dt><dd><code>dataProduct</code>, <code>inputPortsData</code>, <code>outputPortsData</code>, <code>onPortClick</code> 등</dd>
+      <dt>동작</dt><dd>포트마다 <code>portNode</code> 노드를 만들고 <code>data.port = portData._source</code>를 넣습니다(<code>:99</code>, <code>:109-118</code>). 노드의 <code>data.label</code>은 <code>getEntityName(port)</code>입니다.</dd>
+      <dt>출력</dt><dd>포트 lineage 그래프. <code>nodeTypes.portNode</code>로 <code>PortNode</code>를 렌더합니다.</dd>
+      <dt>이슈 관계</dt><dd><code>port</code>에 <code>entityType</code>이 들어 있다는 전제로 씁니다. 이 파일은 수정이 필요 없을 가능성이 높습니다. <span class="badge guess">추정</span></dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/PortsLineageView/PortsLineageView.component.tsx#L109-L118">PortsLineageView.component.tsx:109-118</a>
+  </div>
+
+  <div class="card">
+    <h3><code>InputOutputPortsTab.component.tsx</code> <span class="badge role">컴포넌트</span></h3>
+    <dl>
+      <dt>역할</dt><dd>포트 목록 두 개와 포트 lineage 아코디언을 배치하고 포트 데이터를 불러옵니다.</dd>
+      <dt>입력</dt><dd>"Port Lineage" 아코디언 펼침, <code>dataProductFqn</code></dd>
+      <dt>동작</dt><dd><code>getDataProductPortsView</code>가 <code>GET .../name/{fqn}/portsView</code>를 호출하고, 응답의 <code>data</code>를 <code>_source</code>로 감쌉니다(<code>:464-474</code>).</dd>
+      <dt>출력</dt><dd><code>ReactFlowProvider</code> 안의 <code>PortsLineageView</code>에 <code>lineageInputPortsData</code>, <code>lineageOutputPortsData</code>를 넘깁니다.</dd>
+      <dt>이슈 관계</dt><dd>데이터 공급 경로입니다. 서버 응답에 <code>entityType</code>, <code>service</code>, <code>database</code>, <code>databaseSchema</code>, <code>dataModel</code>이 들어 있는지는 코드로 확인하지 못했습니다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/InputOutputPortsTab.component.tsx#L464-L474">InputOutputPortsTab.component.tsx:464-474</a>
+  </div>
+
+  <div class="card">
+    <h3><code>CustomNodeV1.component.tsx</code> <span class="badge role">일반 lineage 노드</span></h3>
+    <dl>
+      <dt>역할</dt><dd>정상 동작을 비교하는 대상입니다.</dd>
+      <dt>입력</dt><dd><code>entityType</code>이 살아 있는 <code>node</code></dd>
+      <dt>동작</dt><dd><code>LineageNodeLabelV1</code>에 <code>node={node}</code>를 그대로 넘깁니다.</dd>
+      <dt>출력</dt><dd>일반 lineage의 노드 라벨</dd>
+      <dt>이슈 관계</dt><dd>수정 대상이 아닙니다. 같은 라벨 컴포넌트가 정상 동작하는 근거입니다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityLineage/CustomNodeV1.component.tsx#L406">CustomNodeV1.component.tsx:406</a>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li><code>GET /v1/dataProducts/name/{fqn}/portsView</code> 응답의 포트 항목에 <code>entityType</code>, <code>service</code>, <code>database</code>, <code>databaseSchema</code>, <code>dataModel</code>이 실제로 들어 있는지 확인하지 못했습니다. 서버가 <code>EntityReference</code> 정도만 돌려주면 UI만 고쳐서는 부족할 수 있습니다. <code>DataProductPortsView</code> 스키마와 <code>DataProductRepository</code>를 확인해야 하며, 이번 분석에서는 열어 보지 않았습니다.</li>
+    <li><code>getServiceIcon</code>과 <code>getEntityChildrenAndLabel</code>의 결과가 포트 노드에서 실제로 어떻게 달라지는지는 화면에서 확인하지 않았습니다.</li>
+    <li>기존 테스트(<code>PortNode</code>, <code>PortsLineageView</code>의 <code>*.test.tsx</code>)가 <code>type</code> 값을 기대하는지는 확인하지 않았습니다.</li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul class="files">
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/PortsLineageView/PortNode.component.tsx"><code>openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/PortsLineageView/PortNode.component.tsx</code></a> — 포트 노드. <code>entityType</code>을 지우는 곳</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/PortsLineageView/PortsLineageView.component.tsx"><code>openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/PortsLineageView/PortsLineageView.component.tsx</code></a> — 그래프와 노드 생성</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/PortsLineageView/PortsLineageView.types.ts"><code>openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/PortsLineageView/PortsLineageView.types.ts</code></a> — <code>PortNodeData</code> 타입</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/InputOutputPortsTab.component.tsx"><code>openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/InputOutputPortsTab.component.tsx</code></a> — 포트 데이터를 불러옴</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityLineage/LineageNodeLabelV1.tsx"><code>openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityLineage/LineageNodeLabelV1.tsx</code></a> — 공유 노드 라벨</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityLineage/CustomNodeV1.component.tsx"><code>openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityLineage/CustomNodeV1.component.tsx</code></a> — 일반 lineage 노드 (정상 비교)</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/utils/EntityBreadcrumbPureUtils.ts"><code>openmetadata-ui/src/main/resources/ui/src/utils/EntityBreadcrumbPureUtils.ts</code></a> — breadcrumb builder 선택</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/utils/EntityDataBreadcrumbUtils.ts"><code>openmetadata-ui/src/main/resources/ui/src/utils/EntityDataBreadcrumbUtils.ts</code></a> — 테이블 전체 경로와 서비스 전용 breadcrumb</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/utils/EntityServiceIconUtils.tsx"><code>openmetadata-ui/src/main/resources/ui/src/utils/EntityServiceIconUtils.tsx</code></a> — <code>entityType</code>별 서비스 아이콘</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/utils/EntityLineageNodeUtils.ts"><code>openmetadata-ui/src/main/resources/ui/src/utils/EntityLineageNodeUtils.ts</code></a> — <code>entityType</code>별 children resolver</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/rest/dataProductAPI.ts"><code>openmetadata-ui/src/main/resources/ui/src/rest/dataProductAPI.ts</code></a> — <code>getDataProductPortsView</code></li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/interface/lineage.interface.ts"><code>openmetadata-ui/src/main/resources/ui/src/interface/lineage.interface.ts</code></a> — <code>LineageNodeType</code></li>
+  </ul>
+
+  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+<!-- codebase-map:start -->
+<!-- codebase-map: 측정용 블록 (inject_snippet.py가 자동 삽입, 직접 수정하지 말 것) -->
+<!-- 1) manifest: HTML이 "고칠 곳"이라고 판단한 파일 목록 (관련도 높은 순, 저장소 루트 기준 상대 경로) -->
+<script type="application/json" id="codebase-map-manifest">{"issue": "KB-66", "generated_at": "2026-12-26T04:43:12+00:00", "files": ["openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/PortsLineageView/PortNode.component.tsx", "openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/PortsLineageView/PortNode.component.test.tsx", "openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityLineage/LineageNodeLabelV1.tsx", "openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/PortsLineageView/PortsLineageView.types.ts", "openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/PortsLineageView/PortsLineageView.component.tsx", "openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/PortsLineageView/PortsLineageView.component.test.tsx"]}</script>
+
+<!-- 2) 피드백 패널 -->
+<style>
+  #cbm-feedback { position: fixed; right: 16px; bottom: 16px; z-index: 2147483647;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #fff; color: #1f2328; border: 1px solid #d0d7de; border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12); padding: 12px 14px; width: 260px; }
+  #cbm-feedback p { margin: 0 0 8px; font-weight: 600; }
+  #cbm-feedback .cbm-row { display: flex; gap: 6px; }
+  #cbm-feedback button { flex: 1; padding: 6px 4px; border: 1px solid #d0d7de; border-radius: 6px;
+    background: #f6f8fa; color: inherit; font: inherit; cursor: pointer; }
+  #cbm-feedback button:hover:not(:disabled) { background: #eaeef2; }
+  #cbm-feedback button:disabled { cursor: default; opacity: .55; }
+  #cbm-feedback button.cbm-picked { border-color: #0969da; background: #ddf4ff; }
+  #cbm-feedback textarea { box-sizing: border-box; width: 100%; margin: 8px 0 6px; padding: 6px 8px;
+    border: 1px solid #d0d7de; border-radius: 6px; background: #fff; color: inherit; font: inherit; resize: vertical; }
+  #cbm-feedback .cbm-msg { margin-top: 8px; color: #59636e; min-height: 1em; }
+  #cbm-feedback .cbm-close { position: absolute; top: 4px; right: 8px; border: 0; background: none;
+    flex: none; padding: 2px; color: #59636e; }
+</style>
+<div id="cbm-feedback" role="region" aria-label="분석 피드백">
+  <button class="cbm-close" type="button" aria-label="닫기">×</button>
+  <p>이 분석이 이슈 파악에 도움이 됐나요?</p>
+  <div class="cbm-row">
+    <button type="button" data-vote="helpful">도움됨</button>
+    <button type="button" data-vote="not_helpful">도움 안 됨</button>
+    <button type="button" data-vote="wrong">분석 오류</button>
+  </div>
+  <textarea rows="3" maxlength="1000" aria-label="의견" placeholder="의견을 남겨 주세요 (선택)"></textarea>
+  <div class="cbm-row"><button type="button" class="cbm-save">저장</button></div>
+  <div class="cbm-msg" aria-live="polite"></div>
+</div>
+
+<!-- 3) 열람 기록 + 투표 전송 -->
+<script>
+(function () {
+  var SINK_URL = "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec";
+  var VIEWER_KEY = "codebase-map-viewer";
+  var LABELS = { helpful: "도움됨", not_helpful: "도움 안 됨", wrong: "분석 오류" };
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function getViewer(ask) {
+    var v = store(VIEWER_KEY);
+    if (!v && ask) {
+      v = (window.prompt("측정용으로 GitHub 아이디를 입력해 주세요 (처음 한 번만 물어봐요)") || "").trim();
+      if (v) store(VIEWER_KEY, v);
+    }
+    return v;
+  }
+
+  var manifest;
+  try { manifest = JSON.parse(document.getElementById("codebase-map-manifest").textContent); } catch (e) { return; }
+  var issue = manifest.issue;
+  var voteKey = "codebase-map-vote:" + issue;
+
+  // --- 열람 기록 (실패해도 HTML 사용에는 영향 없음)
+  try {
+    var viewPayload = JSON.stringify({ type: "view", issue: issue, viewer: getViewer(true) || "unknown",
+                                       page: String(location.href).slice(0, 200) });
+    if (navigator.sendBeacon) navigator.sendBeacon(SINK_URL, new Blob([viewPayload], { type: "text/plain" }));
+    else fetch(SINK_URL, { method: "POST", mode: "no-cors", body: viewPayload });
+  } catch (e) {}
+
+  // --- 투표 + 의견 (저장한 뒤에도 바꿔서 다시 저장할 수 있다)
+  var panel = document.getElementById("cbm-feedback");
+  var msg = panel.querySelector(".cbm-msg");
+  var buttons = panel.querySelectorAll("button[data-vote]");
+  var opinion = panel.querySelector("textarea");
+  var saveButton = panel.querySelector(".cbm-save");
+  var picked = null;
+  panel.querySelector(".cbm-close").onclick = function () { panel.style.display = "none"; };
+
+  function pick(vote) {
+    picked = vote;
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i].getAttribute("data-vote") === vote;
+      buttons[i].className = on ? "cbm-picked" : "";
+      buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) buttons[i].disabled = busy;
+    opinion.disabled = saveButton.disabled = busy;
+  }
+
+  function save() {
+    if (!picked) { msg.textContent = "세 가지 중 하나를 먼저 골라 주세요."; return; }
+    var viewer = getViewer(true);
+    if (!viewer) { msg.textContent = "GitHub 아이디가 있어야 저장할 수 있어요."; return; }
+    var data = { vote: picked, reason: opinion.value.trim() };
+    setBusy(true);
+    msg.textContent = "저장 중...";
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(SINK_URL, { method: "POST",
+                      body: JSON.stringify({ type: "vote", issue: issue, viewer: viewer, vote: data.vote,
+                                             reason: data.reason, update: true }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.ok) {
+          store(voteKey, JSON.stringify(data));
+          saveButton.textContent = "수정 저장";
+          msg.textContent = res.updated ? "수정했어요." : "저장했어요. 나중에 바꿀 수 있어요.";
+        } else if (res.error === "already_voted") {
+          msg.textContent = "수정 실패: 이미 '" + (LABELS[res.vote] || res.vote) + "'(으)로 저장돼 있어요.";
+        } else { msg.textContent = "저장 실패: " + res.error; }
+      })
+      .catch(function () { msg.textContent = "저장에 실패했어요. 잠시 후 다시 눌러 주세요."; })
+      .then(function () { setBusy(false); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { pick(this.getAttribute("data-vote")); };
+  }
+  saveButton.onclick = save;
+
+  try {
+    var previous = JSON.parse(store(voteKey));
+    if (previous && LABELS[previous.vote]) {
+      pick(previous.vote);
+      opinion.value = previous.reason || "";
+      saveButton.textContent = "수정 저장";
+      msg.textContent = "이전에 저장한 내용이에요. 바꿔서 다시 저장할 수 있어요.";
+    }
+  } catch (e) {}
+})();
+</script>
+<!-- codebase-map:end -->
+</body>
+</html>
