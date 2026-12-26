@@ -1,0 +1,41 @@
+{
+  "verdict": "merge",
+  "summary": "머지해도 됩니다. `PortNode` 가 `entityType` 을 그대로 넘기게 되어 이슈의 테이블 포트에 서비스·데이터베이스·스키마 경로와 dbt 아이콘이 일반 lineage 와 같은 코드로 그려지고, 필요한 값은 `portsView` 응답에 이미 들어 있습니다. 하위 컨테이너·디렉터리 포트의 상위 폴더가 여전히 빠지는 한계가 있지만 이번 변경이 만든 문제는 아니며 후속으로 처리할 수 있습니다.",
+  "criteria": [
+    {
+      "id": "AC-1",
+      "met": true,
+      "reason": "`PortNode` 가 `...port` 를 그대로 넘겨 `node.entityType` 이 `table` 이 되고, `getEntityBreadcrumbs` 가 `getBreadcrumbForTable` 로 service, database, databaseSchema 를 순서대로 만든다. 서버도 `TableRepository.setFieldsInBulk` 가 `fields` 와 관계없이 세 참조를 채우고 `clearFields` 는 이를 지우지 않으며, `EntityWithType` 이 `entityType` 을 함께 내려준다. 입력·출력 포트는 같은 라벨을 쓴다. 이름이 길어 노드 최대 너비(400px)를 넘으면 일반 lineage 와 똑같이 가운데 항목이 `…` 로 접힌다."
+    },
+    {
+      "id": "AC-2",
+      "met": true,
+      "reason": "`EntityLabel` 의 `showDbtIcon` 조건(`entityType` 이 table, `modelType` 이 dbt, `resourceType` 이 seed 가 아님)이 포트에서도 성립한다. `TableRepository.clearFields` 가 `dataModel` 을 지우지 않으므로 `fields` 없이 부르는 `portsView` 응답에도 값이 온다."
+    },
+    {
+      "id": "AC-3",
+      "met": true,
+      "reason": "`isFooterReadOnly` 이면 `EntityFooter` 가 종류 배지와 개수 텍스트만 그리고 `children-info-dropdown-btn` 과 `lineage-filter-button` 은 그리지 않는다. 테이블의 `columns` 도 `clearFields` 에서 지워지지 않아 실제 응답으로 개수가 나온다. 푸터에 클릭 전파를 막는 버튼이 없어 푸터를 눌러도 `PortsLineageView` 의 `onNodeClick` 으로 미리보기가 열린다."
+    },
+    {
+      "id": "AC-4",
+      "met": true,
+      "reason": "`isFooterReadOnly` 의 기본값이 `false` 이고 일반 lineage 의 `CustomNodeV1` 은 이 속성을 넘기지 않는다. 기존 두 버튼의 속성과 처리 함수는 그대로 조건 분기 안으로 옮겨졌다."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "low",
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/PortsLineageView/PortNode.component.tsx",
+      "line": 59,
+      "problem": "다른 컨테이너나 디렉터리 안에 있는 자산은 포트 경로에 상위 컨테이너·디렉터리가 나오지 않는다. 경로를 만드는 코드는 `parent` 를 읽지만, `portsView` 를 `fields` 없이 부르면 `ContainerRepository.clearFields` 와 `DirectoryRepository.setFieldsInBulk` 가 `parent` 를 비운다. 계획의 영향 항목에는 컨테이너의 `dataModel` 만 적혀 있고 이 점은 없다.",
+      "scenario": "`s3` 서비스의 `bucket` 안에 있는 컨테이너 `raw` 를 입력 포트로 추가하면 경로가 `s3 / bucket / raw` 가 아니라 `s3 / raw` 로 보인다. 수정 전에는 `s3` 만 보였으므로 나빠진 것은 아니며, 이슈의 재현 대상인 테이블에는 영향이 없다.",
+      "suggestion": "후속 이슈로 서버의 포트 조회가 컨테이너와 디렉터리의 `parent` 를 함께 돌려주게 한다. 화면에서 `fields=parent` 를 붙이는 방법은 `DataProductResource.validatePortFields` 가 400 으로 거부하므로 쓸 수 없다."
+    }
+  ],
+  "manual_checks": [
+    "컬럼이 있는 테이블 포트를 입력과 출력에 각각 2개 이상 넣고 노드가 위아래로 겹치지 않는지 확인한다. 일반 lineage 의 푸터 포함 노드 높이 상수(109)는 포트 배치 간격(140)보다 작아 겹치지 않을 것으로 보이지만 실제 화면으로 재지는 못했다.",
+    "서비스·데이터베이스·스키마 이름이 긴 테이블을 입력 포트로 넣고, 넓어진 노드(최대 400px)와 가운데 데이터 제품 노드(x 좌표 440) 사이의 연결선과 화살표가 알아볼 수 있게 보이는지 확인한다.",
+    "라이트·다크 모드에서 푸터의 개수 텍스트가 종류 배지와 나란히 잘 읽히는지 확인한다."
+  ]
+}
