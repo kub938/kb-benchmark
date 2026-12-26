@@ -48,12 +48,11 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             .claude/skills/issue-module-picker
-            .claude/skills/issue-explainer
+            .claude/skills/issue-analyzer
             .claude/skills/issue-doc-writer
             .github/doc-feedback
             .github/issue-resolution
             .github/kb
-            .github/prompt-improvements
 
       - name: 분석 준비
         id: prep
@@ -62,17 +61,13 @@ jobs:
           REQUEST: ${{ inputs.reanalysis_request }}
         run: |
           mkdir -p "$TOOL"
-          mv .tool/.claude/skills/issue-module-picker .tool/.claude/skills/issue-explainer .tool/.claude/skills/issue-doc-writer .tool/.github/doc-feedback .tool/.github/issue-resolution .tool/.github/kb .tool/.github/prompt-improvements "$TOOL/"
+          mv .tool/.claude/skills/issue-module-picker .tool/.claude/skills/issue-analyzer .tool/.claude/skills/issue-doc-writer .tool/.github/doc-feedback .tool/.github/issue-resolution .tool/.github/kb "$TOOL/"
           rm -rf .tool
           # 받은 코드에 든 훅, MCP, 지시문이 이 저장소의 권한으로 실행되지 않게 지운다
           find . -path ./.git -prune -o \( -name .claude -o -name .mcp.json -o -name CLAUDE.md -o -name CLAUDE.local.md -o -name AGENTS.md \) -prune -exec rm -rf {} +
           mkdir -p .claude/skills .issue docs/issues
-          cp -R "$TOOL/issue-module-picker" "$TOOL/issue-explainer" "$TOOL/issue-doc-writer" .claude/skills/
+          cp -R "$TOOL/issue-module-picker" "$TOOL/issue-analyzer" "$TOOL/issue-doc-writer" .claude/skills/
           gh issue view "$ISSUE_NUMBER" --json number,title,body,labels,url > .issue/issue.json
-          # 부정 의견에서 뽑아 사용자가 승인한 개선안. 있을 때만 읽게 한다
-          for f in issue-explainer issue-doc-writer; do
-            if [ -s "$TOOL/prompt-improvements/$f.md" ]; then cp "$TOOL/prompt-improvements/$f.md" ".issue/improvements-$f.md"; fi
-          done
           if [ -n "$REQUEST" ]; then
             bash "$TOOL/issue-resolution/issue_state.sh" load "$ISSUE_NUMBER" "$RUNNER_TEMP/state"
             cp "$RUNNER_TEMP/state/analysis.md" .issue/previous-analysis.md 2>/dev/null || true
@@ -90,12 +85,11 @@ jobs:
           echo "sha=$SHA" >> "$GITHUB_OUTPUT"
           # 실행마다 달라지는 값만 파일로 넘긴다. 분석 방법은 모두 스킬에 있다
           exists() { if [ -s "$1" ]; then echo "$1"; fi; }
-          jq -n --arg repo "$CODE_REPO" --arg sha "$SHA" --arg improve "$(exists .issue/improvements-issue-explainer.md)" \
-            --arg request "$(exists .issue/reanalysis-request.md)" --arg writer "$(exists .issue/improvements-issue-doc-writer.md)" '{
+          jq -n --arg repo "$CODE_REPO" --arg sha "$SHA" \
+            --arg request "$(exists .issue/reanalysis-request.md)" '{
             code_repo: $repo,
             code_link_base: "https://github.com/\($repo)/blob/\($sha)",
-            guides: ([$improve, $request] | map(select(. != ""))),
-            writer_guides: ([$writer] | map(select(. != "")))
+            guides: ([$request] | map(select(. != "")))
           }' > .issue/run.json
 
       - name: Java 호출 분석
@@ -145,7 +139,7 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ github.token }}
           prompt: |
-            .claude/skills/issue-explainer/SKILL.md 를 읽고 그대로 따라 이슈 #${{ env.ISSUE_NUMBER }} 을 분석하세요.
+            .claude/skills/issue-analyzer/SKILL.md 를 읽고 그대로 따라 이슈 #${{ env.ISSUE_NUMBER }} 을 분석하세요.
           # 액션의 기본값인 auto 모드는 목록에 없는 도구도 승인할 수 있어 default 로 고정한다.
           # 셸과 웹은 도구 목록에서 아예 뺀다. 이슈나 코드에 적힌 지시로 명령이 실행되지 않는다.
           claude_args: |

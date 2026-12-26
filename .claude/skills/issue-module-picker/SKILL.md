@@ -1,11 +1,11 @@
 ---
 name: issue-module-picker
-description: 이슈와 모듈맵(모듈 관계도)만 보고 이슈의 원인이 있을 만한 모듈을 골라 .issue/pick.json 에 쓴다. 코드는 읽지 않는다. 이슈 설명 워크플로(.github/workflows/issue-analysis.yml)가 issue-explainer 스킬 앞에서 사용한다. 고른 모듈로 스크립트가 후보 파일 목록(.issue/candidates.md)을 만든다.
+description: 이슈와 모듈맵(모듈 관계도)만 보고 이슈의 원인이 있을 만한 모듈을 골라 .issue/pick.json 에 쓴다. 코드는 읽지 않는다. 이슈 설명 워크플로(.github/workflows/issue-analysis.yml)가 issue-analyzer 스킬 앞에서 사용한다. 고른 모듈로 스크립트가 후보 파일 목록(.issue/candidates.md)을 만든다.
 ---
 
 # Issue Module Picker
 
-이슈의 원인이 있을 만한 모듈을 고른다. 코드는 읽지 않는다. 이슈와 관계도만 보고 정한다. 분석과 문서 작성은 하지 않는다. 다음 단계에서 스크립트가 고른 모듈의 파일과 거기에 이어진 파일을 모아 `.issue/candidates.md` 를 만들고, `issue-explainer` 가 그 목록부터 읽고 분석한다. 여기서 빠진 모듈은 후보에도 빠지기 쉽다.
+이슈의 원인이 있을 만한 모듈을 고른다. 코드는 읽지 않는다. 이슈와 관계도만 보고 정한다. 분석과 문서 작성은 하지 않는다. 다음 단계에서 스크립트가 고른 모듈의 파일과 거기에 이어진 파일을 모아 `.issue/candidates.md` 를 만들고, `issue-analyzer` 가 그 목록부터 읽고 분석한다. 여기서 빠진 모듈은 후보에도 빠지기 쉽다.
 
 ## 공통 규칙
 

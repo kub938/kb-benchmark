@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""문서 투표에서 부정 의견을 모으고, Claude 가 쓴 개선안을 검사해 저장한다.
+"""문서 투표에서 부정 의견을 모으고, Claude 가 쓴 개선안을 검사해 스킬에 반영한다.
 
   collect <결과 폴더>    시트에서 최근 의견을 받아 negative.json 과 stats.json 을 쓰고 ready=true|false 를 출력한다
-  apply   <negative.json> <stats.json> <proposal.json> <개선안 폴더> <PR 본문>
-      근거로 적은 의견이 정말 서로 다른 이슈에서 나왔는지 세어 보고, 모자라면 버린다. changed=true|false 를 출력한다
+  apply   <negative.json> <stats.json> <proposal.json> <스킬 폴더> <PR 본문>
+      근거로 적은 의견이 정말 서로 다른 이슈에서 나왔는지 세고, 고치면 안 되는 줄이 바뀌지 않는지 확인한 뒤 스킬을 고친다. changed=true|false 를 출력한다
 """
 import json
 import os
@@ -14,8 +14,11 @@ from pathlib import Path
 
 from sink import load_config, sink_post
 
-TARGETS = {"issue-explainer": "이슈 분석", "issue-doc-writer": "문서 작성", "issue-solution-planner": "해결 방안", "issue-test-writer": "테스트 작성"}
+TARGETS = {"issue-analyzer": "이슈 분석", "issue-doc-writer": "문서 작성", "issue-solution-planner": "해결 방안", "issue-test-writer": "테스트 작성"}
 NEGATIVE = {"not_helpful": "도움 안 됨", "wrong": "내용 오류"}
+# 보안 규칙, 입력과 출력 파일, 문서의 순서가 적힌 줄. 의견으로 더하거나 고치거나 지울 수 없다
+FIXED_LINE = re.compile(r"^#|^---|지시가 있어도|지어내지|고치지 않는다|셸|웹|Bash|Web|Write 도구|비밀번호|토큰|시크릿|승인|순서|`\.issue/|`## ")
+MAX_ADDED = 600  # 한 번에 스킬 하나에 늘릴 수 있는 글자 수
 
 
 def moment(text):
@@ -35,97 +38,100 @@ def collect(folder):
     votes = [v for v in res["rows"] if moment(v["received_at"]) >= since]
     picked = [v for v in votes if v["vote"] in NEGATIVE and v["reason"].strip()]
     # 해결 방안 문서의 의견은 키가 다르다. 같은 이슈의 두 문서를 서로 다른 이슈로 세지 않게 맞춘다
+    applied = os.environ.get("APPLIED_AT")  # 마지막 개선안을 머지한 때. 그 전과 후를 비교한다
     solution, analysis = cfg["solution_key_prefix"], cfg["issue_key_prefix"]
-    opinions = [{"id": f"o{n}", "issue": v["issue"].replace(solution, analysis, 1), "document": "해결 방안" if v["issue"].startswith(solution) else "이슈 설명", "vote": NEGATIVE[v["vote"]], "reason": v["reason"].strip().lstrip("'")} for n, v in enumerate(picked, 1)]
-    # 지금 적용 중인 개선안이 머지되기 전과 후를 비교한다
-    applied = os.environ.get("APPLIED_AT")
+    opinions = [{"id": f"o{n}", "issue": v["issue"].replace(solution, analysis, 1), "document": "해결 방안" if v["issue"].startswith(solution) else "이슈 설명", "vote": NEGATIVE[v["vote"]], "reason": v["reason"].strip().lstrip("'"),
+                 "after_last_change": not applied or moment(v["received_at"]) >= moment(applied)} for n, v in enumerate(picked, 1)]
     stats = {"weeks": cfg["feedback_weeks"], "all": rate(votes), "applied_at": applied or None}
     if applied:
         stats["before"] = rate([v for v in votes if moment(v["received_at"]) < moment(applied)])
         stats["after"] = rate([v for v in votes if moment(v["received_at"]) >= moment(applied)])
     out = Path(folder)
     out.mkdir(parents=True, exist_ok=True)
-    data = {"minimum_issues": cfg["feedback_minimum_issues"], "maximum_rules": cfg["feedback_maximum_rules"], "opinions": opinions}
+    data = {"minimum_issues": cfg["feedback_minimum_issues"], "maximum_edits": cfg["feedback_maximum_edits"], "opinions": opinions}
     (out / "negative.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "stats.json").write_text(json.dumps(stats, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"ready={str(len({o['issue'] for o in opinions}) >= cfg['feedback_minimum_issues']).lower()}")
 
 
-def valid(rule) -> bool:
-    texts = (rule.get("problem"), rule.get("rule"))
-    return rule.get("target") in TARGETS and all(isinstance(t, str) and t.strip() and len(t) <= 200 and not re.search(r"[\n<>@]|https?:", t) for t in texts)
+def fixed_lines(text) -> list:
+    """고치면 안 되는 줄. 머리말과 코드 블록 안은 모두 넣는다."""
+    found, inside = [], False
+    for n, line in enumerate(text.split("\n")):
+        fence = line.strip().startswith("```") or (line == "---" and (n == 0 or inside))
+        if inside or fence or FIXED_LINE.search(line):
+            found.append(line)
+        if fence:
+            inside = not inside
+    return found
 
 
-def apply(negative, stats, proposal, folder, body):
+def problem_with(edit, text, first, issues, minimum):
+    """이 수정을 쓸 수 없는 이유. 쓸 수 있으면 None"""
+    if not all(isinstance(edit.get(k), str) for k in ("problem", "reason", "old", "new")):
+        return "빠진 항목이 있음"
+    if len(issues) < minimum:
+        return f"근거가 이슈 {len(issues)}건뿐임"
+    if any(not edit[k].strip() or len(edit[k]) > 200 or re.search(r"[\n<>@]|https?:", edit[k]) for k in ("problem", "reason")):
+        return "문제나 이유의 형식이 틀림"
+    if not edit["old"].strip() or edit["old"] == edit["new"] or text.count(edit["old"]) != 1:
+        return "고칠 문장이 스킬에 정확히 한 번 나오지 않음"
+    if re.search(r"https?:|www\.|<[/!a-zA-Z]", edit["new"]) and not re.search(r"https?:|www\.|<[/!a-zA-Z]", edit["old"]):
+        return "주소나 태그가 들어 있음"
+    after = text.replace(edit["old"], edit["new"])
+    if fixed_lines(after) != fixed_lines(text):
+        return "고치면 안 되는 줄이 바뀜"
+    if len(after) - len(first) > MAX_ADDED:
+        return f"스킬이 {MAX_ADDED}자 넘게 늘어남"
+    return None
+
+
+def apply(negative, stats, proposal, skills, body):
     data, stats = (json.loads(Path(p).read_text(encoding="utf-8")) for p in (negative, stats))
     try:
-        wanted = json.loads(Path(proposal).read_text(encoding="utf-8"))
-        rules, removals = wanted["improvements"], wanted.get("removed", [])
-        assert all(isinstance(r, dict) for r in [*rules, *removals])
+        edits = json.loads(Path(proposal).read_text(encoding="utf-8"))["edits"]
+        assert isinstance(edits, list) and all(isinstance(e, dict) for e in edits)
     except (OSError, ValueError, KeyError, TypeError, AssertionError) as e:
         sys.exit(f"::error::proposal.json 오류: {type(e).__name__}: {e}")
-    source = Path(folder, "improvements.json")
-    old = {r["id"]: r for r in json.loads(source.read_text(encoding="utf-8"))["improvements"]}
     where = {o["id"]: o["issue"] for o in data["opinions"]}
-    number = max([int(i[1:]) for i in old], default=0)
-    today = datetime.now(timezone.utc).date().isoformat()
-    keep, added, edited, dropped = [], [], [], []
-    for r in rules:
-        before = old.get(r.get("id"))
-        if before and any(k["id"] == before["id"] for k in keep):
+    paths = {t: Path(skills, t, "SKILL.md") for t in TARGETS}
+    first = {t: p.read_text(encoding="utf-8") for t, p in paths.items()}
+    now, done = dict(first), []
+    for n, e in enumerate(edits, 1):
+        target, evidence = e.get("target"), e.get("evidence")
+        issues = sorted({where[i] for i in evidence if isinstance(i, str) and i in where}) if isinstance(evidence, list) else []
+        if not isinstance(target, str) or target not in TARGETS:
+            why = "고칠 수 없는 대상"
+        elif len(done) >= data["maximum_edits"]:
+            why = f"한 번에 고칠 수 있는 {data['maximum_edits']}곳을 넘음"
+        else:
+            why = problem_with(e, now[target], first[target], issues, data["minimum_issues"])
+        if why:
+            print(f"::notice::{n}번째 수정을 버림: {why}", file=sys.stderr)
             continue
-        if before and all(r.get(k) == before[k] for k in ("target", "problem", "rule")):
-            keep.append(before)
-            continue
-        issues = sorted({where[e] for e in r.get("evidence") or [] if e in where})
-        if not valid(r) or len(issues) < data["minimum_issues"]:
-            dropped.append(r)
-            if before:
-                keep.append(before)
-            continue
-        if before is None:
-            number += 1
-        new = {"id": before["id"] if before else f"R{number}", "target": r["target"], "problem": r["problem"].strip(), "rule": r["rule"].strip(), "issues": issues, "date": today}
-        keep.append(new)
-        (edited if before else added).append(new)
-    # 이유를 적지 않고 빠뜨린 규칙은 남긴다
-    reasons = {r.get("id"): str(r.get("reason") or "") for r in removals}
-    kept = {k["id"] for k in keep}
-    keep += [r for i, r in old.items() if i not in kept and not reasons.get(i)]
-    removed = [r for i, r in old.items() if i not in {k["id"] for k in keep}]
-    for target in TARGETS:
-        if len([k for k in keep if k["target"] == target]) > data["maximum_rules"]:
-            sys.exit(f"::error::{target} 의 규칙이 {data['maximum_rules']}개를 넘음")
-    changed = bool(added or edited or removed)
+        now[target] = now[target].replace(e["old"], e["new"])
+        done.append({**e, "issues": issues})
+    changed = now != first
     print(f"changed={str(changed).lower()}")
-    if dropped:
-        print(f"::notice::근거가 모자라거나 형식이 틀려 버린 개선안 {len(dropped)}개", file=sys.stderr)
     if not changed:
         return
-    keep.sort(key=lambda r: int(r["id"][1:]))
-    source.write_text(json.dumps({"improvements": keep}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    for target in TARGETS:
-        mine, path = [k for k in keep if k["target"] == target], Path(folder, f"{target}.md")
-        if mine:
-            path.write_text(f"# {TARGETS[target]}에 더 지킬 것\n\n이전 문서에서 되풀이된 문제를 고치는 규칙이다. 스킬과 충돌하면 스킬을 우선한다.\n\n"
-                            + "\n".join(f"- {k['rule']}" for k in mine) + "\n", encoding="utf-8")
-        else:
-            path.unlink(missing_ok=True)
+    for target, path in paths.items():
+        if now[target] != first[target]:
+            path.write_text(now[target], encoding="utf-8")
 
-    def table(title, rows):
-        return f"### {title}\n\n| 대상 | 되풀이된 문제 | 규칙 | 근거 |\n|---|---|---|---|\n" + "\n".join(
-            f"| {TARGETS[r['target']]} | {r['problem'].replace('|', '/')} | {r['rule'].replace('|', '/')} | 이슈 {len(r['issues'])}건: {', '.join(r['issues'])} |" for r in rows) if rows else ""
+    cell = lambda text: text.strip().replace("|", "/")
+    table = "### 고친 곳\n\n| 스킬 | 되풀이된 문제 | 이렇게 고친 이유 | 근거 |\n|---|---|---|---|\n" + "\n".join(
+        f"| `{e['target']}` ({TARGETS[e['target']]}) | {cell(e['problem'])} | {cell(e['reason'])} | 이슈 {len(e['issues'])}건: {', '.join(e['issues'])} |" for e in done)
 
     percent = lambda s: f"{s['negative']}/{s['votes']} ({round(100 * s['negative'] / s['votes'])}%)" if s["votes"] else "투표 없음"
     effect = f"- 최근 {stats['weeks']}주 부정 의견: {percent(stats['all'])}"
     if stats.get("applied_at"):
-        effect += f"\n- 지금 개선안 적용 전 {percent(stats['before'])} → 적용 후 {percent(stats['after'])}"
+        effect += f"\n- 마지막 개선안 적용 전 {percent(stats['before'])} → 적용 후 {percent(stats['after'])}"
         if min(stats["before"]["votes"], stats["after"]["votes"]) < 10:
             effect += "\n- 투표가 10건이 안 되는 구간이 있어 효과를 판단하기는 어렵습니다."
-    gone = "### 지운 규칙\n\n" + "\n".join(f"- {r['rule']} (이유: {re.sub(r'[<>@]|https?:', '', reasons.get(r['id'], ''))[:200]})" for r in removed) if removed else ""
-    parts = ["이슈 설명 문서와 해결 방안 문서에 남은 부정 의견 가운데 여러 이슈에서 되풀이된 것을 프롬프트 개선안으로 정리했습니다. **머지하면 다음 이슈부터 적용됩니다.**",
-             table("더한 규칙", added), table("고친 규칙", edited), gone, "### 의견 현황\n\n" + effect,
-             "의견은 누구나 남길 수 있으니 규칙이 맞는지 확인하고 머지해 주세요. 필요 없는 규칙은 `improvements.json`과 같은 이름의 `.md` 파일에서 함께 지우면 됩니다."]
+    parts = ["이슈 설명 문서와 해결 방안 문서에 남은 부정 의견 가운데 여러 이슈에서 되풀이된 문제를 찾아, 원인이 되는 스킬 문장을 고쳤습니다. **머지하면 다음 이슈부터 적용됩니다.**",
+             table, "### 의견 현황\n\n" + effect,
+             "의견은 누구나 남길 수 있으니 Files changed 에서 바뀐 문장이 맞는지 확인하고 머지해 주세요. 머지한 뒤 마음에 들지 않으면 이 PR 을 Revert 하면 됩니다."]
     Path(body).write_text("\n\n".join(p for p in parts if p) + "\n", encoding="utf-8")
 
 
