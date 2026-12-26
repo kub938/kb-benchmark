@@ -61,7 +61,246 @@
 <div class="card"><h3>영향을 받는 곳</h3><ul><li>GET /api/v1/glossaries/{id}/exportOntology 결과의 모든 직렬화 형식에서 예약 IRI 의 domain/range 가 빠진다.</li><li>domain 또는 range 가 예약 IRI 뿐인 관계 타입은 해당 축 없이 object property 로 계속 내보내진다.</li><li>내보내기에 포함할 관계 타입을 고르는 기준(GlossaryOntologyModelBuilder.isRelevant)은 바꾸지 않으므로 포함되는 타입 목록은 같다.</li><li>저장된 RelationshipType 과 조회 API 응답에는 예약 IRI 가 그대로 남는다.</li><li>OntologyPropertyRdfWriter 도 온톨로지 속성의 domain/range 를 거르지 않고 쓴다. 용어집 내보내기가 아닌 릴리스 투영(OntologyReleaseProjection)에서 쓰이며, 저장 검증이 예약 IRI 를 막는지는 확인하지 않았다. 이번 범위에서는 바꾸지 않는다.</li></ul></div>
 <details class="code"><summary>고르지 않은 방법</summary><ul><li>관계 타입을 만들거나 고칠 때 예약 IRI 를 거부한다 → 이미 저장된 값이 있으면 내보내기는 계속 잘못되고, 기존에 성공하던 API 요청이 실패하게 된다. 이슈의 기대 결과는 내보내기에서 빼는 것이다.</li><li>isReservedVocabulary 로 걸러 SKOS 까지 뺀다 → 이슈가 말한 범위는 RDF, RDFS, OWL, XSD 이고, skos:Concept 같은 정상 클래스까지 사라진다.</li><li>직렬화 직전에 모델 전체에서 예약 IRI 의 domain/range 트리플을 지운다 → 원인을 두고 증상만 가리며, 병합된 다른 트리플까지 지울 수 있다.</li></ul></details>
 <h2>통과 기준</h2><div class="card"><div class="scroll"><table class="review-table"><tr><th>기준</th><th>내용</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>내보내기에 포함되는 관계 타입의 domain 과 range 에 XSD, RDF, RDFS, OWL 의 예약 IRI(예: xsd:string, rdf:Property, rdfs:Literal, owl:Thing)가 있는 상황에서 용어집 온톨로지를 만들면, 그 IRI 는 해당 속성의 rdfs:domain / rdfs:range 에 없어야 하고 owl:Class 로 선언되지도 않아야 한다.</td></tr><tr><td><span class="nowrap">AC-2</span></td><td>같은 domain 과 range 에 예약 IRI 와 일반 IRI(예: https://example.org/retail/Retailer)를 함께 적은 상황에서 내보내면, 일반 IRI 는 그대로 domain / range 에 있고 owl:Class 로 선언되어야 한다.</td></tr><tr><td><span class="nowrap">AC-3</span></td><td>domain 또는 range 에 예약 IRI 를 적은 관계 타입이 있는 용어집을 내보내고 OWL API 로 OWL 2 DL 검사를 하면, 위반이 하나도 없어야 한다.</td></tr><tr><td><span class="nowrap">AC-4</span></td><td>domain 과 range 가 예약 IRI 뿐이고 용어 관계에 실제로 쓰인 관계 타입을 내보내면, 그 속성은 domain / range 없이 owl:ObjectProperty 로 선언되고 label 과 특성(characteristics), 용어 관계 트리플은 그대로 있어야 한다.</td></tr><tr><td><span class="nowrap">AC-5</span></td><td>domain 또는 range 에 SKOS 클래스(예: skos:Concept)를 적은 관계 타입을 내보내면, 그 값은 지금처럼 domain / range 에 있어야 한다.</td></tr></table></div></div>
-<h2>테스트 코드</h2><div class="card">테스트를 쓰고 수정 전 코드에서 실패하는지 확인하고 있습니다. 끝나면 이 자리에 테스트 코드와 검토 버튼이 생깁니다. 이 화면은 저절로 바뀌지 않으므로 새로고침해 주세요.</div>
+<h2>테스트 코드</h2><div class="card"><h3>테스트가 확인하는 것</h3><div class="scroll"><table class="review-table"><tr><th>기준</th><th>확인하는 동작</th><th>수정 전 예상</th><th>수정 전 결과</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>domain 과 range 에 적은 XSD, RDF, RDFS, OWL 예약 IRI 는 내보내기의 domain/range 에 들어가지 않고 클래스로 선언되지도 않는다.<br><code>omitsBuiltInIrisFromDomainAndRange</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-2</span></td><td>예약 IRI 와 함께 적은 일반 IRI 여러 개는 모두 domain/range 에 남고 owl:Class 로 선언되며, 예약 IRI 는 빠진다.<br><code>keepsOrdinaryClassesListedBesideBuiltInIris</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-3</span></td><td>domain 이나 range 에 예약 IRI 를 적은 관계 타입이 있어도 내보낸 온톨로지에 OWL 2 DL 위반이 없다.<br><code>staysOwl2DlWhenDomainAndRangeNameBuiltInIris</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-4</span></td><td>domain/range 가 예약 IRI 뿐인 사용 중인 관계 타입은 domain/range 없이 object property 로 남고 label, 특성, 용어 관계는 유지된다.<br><code>keepsAUsedPropertyWhoseDomainAndRangeAreOnlyBuiltInIris</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-5</span></td><td>domain/range 에 적은 SKOS 클래스는 지금처럼 그대로 내보낸다.<br><code>keepsSkosClassesInDomainAndRange</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr></table></div></div><details class="code"><summary>openmetadata-service/src/test/java/org/openmetadata/service/rdf/GlossaryOntologyModelBuilderTest.java</summary><pre><code>@@ -23,7 +23,9 @@ import java.io.InputStream;
+ import java.net.URI;
+ import java.nio.charset.StandardCharsets;
+ import java.util.ArrayList;
+<span class="diff-add">+import java.util.Arrays;</span>
+ import java.util.HashSet;
+<span class="diff-add">+import java.util.LinkedHashSet;</span>
+ import java.util.List;
+ import java.util.Map;
+ import java.util.Set;
+@@ -70,6 +72,7 @@ class GlossaryOntologyModelBuilderTest {
+   private static final URI BASE = URI.create(&quot;https://open-metadata.org/&quot;);
+   private static final String EX = &quot;https://example.org/retail/&quot;;
+   private static final String OM = &quot;https://open-metadata.org/ontology/&quot;;
+<span class="diff-add">+  private static final String XSD_STRING = &quot;http://www.w3.org/2001/XMLSchema#string&quot;;</span>
+   private static final OWLDataFactory OWL = OWLManager.getOWLDataFactory();
+   private static final List&lt;RelationshipType&gt; SEEDED_TYPES = seededRelationshipTypes();
+   private static final UUID EXTERNAL_TERM = UUID.randomUUID();
+@@ -201,6 +204,113 @@ class GlossaryOntologyModelBuilderTest {
+         });
+   }
+ 
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void omitsBuiltInIrisFromDomainAndRange() {</span>
+<span class="diff-add">+    final RelationshipType supplies =</span>
+<span class="diff-add">+        customType(&quot;supplies&quot;, EX + &quot;supplies&quot;)</span>
+<span class="diff-add">+            .withDomain(classReferences(EX + &quot;Retailer&quot;, XSD_STRING, RDF.Property.getURI()))</span>
+<span class="diff-add">+            .withRange(</span>
+<span class="diff-add">+                classReferences(EX + &quot;Customer&quot;, RDFS.Literal.getURI(), OWL2.Thing.getURI()));</span>
+<span class="diff-add">+    withProjection(</span>
+<span class="diff-add">+        source(true, List.of(supplies)),</span>
+<span class="diff-add">+        true,</span>
+<span class="diff-add">+        (model, ontology) -&gt; {</span>
+<span class="diff-add">+          final Resource property = model.getResource(EX + &quot;supplies&quot;);</span>
+<span class="diff-add">+          for (final String builtIn :</span>
+<span class="diff-add">+              List.of(</span>
+<span class="diff-add">+                  XSD_STRING,</span>
+<span class="diff-add">+                  RDF.Property.getURI(),</span>
+<span class="diff-add">+                  RDFS.Literal.getURI(),</span>
+<span class="diff-add">+                  OWL2.Thing.getURI())) {</span>
+<span class="diff-add">+            final Resource reserved = model.getResource(builtIn);</span>
+<span class="diff-add">+            assertFalse(model.contains(property, RDFS.domain, reserved), builtIn + &quot; as domain&quot;);</span>
+<span class="diff-add">+            assertFalse(model.contains(property, RDFS.range, reserved), builtIn + &quot; as range&quot;);</span>
+<span class="diff-add">+            assertFalse(model.contains(reserved, RDF.type, OWL2.Class), builtIn + &quot; as class&quot;);</span>
+<span class="diff-add">+          }</span>
+<span class="diff-add">+        });</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void keepsOrdinaryClassesListedBesideBuiltInIris() {</span>
+<span class="diff-add">+    final String wholesaler = EX + &quot;Wholesaler&quot;;</span>
+<span class="diff-add">+    final String distributor = EX + &quot;Distributor&quot;;</span>
+<span class="diff-add">+    final RelationshipType supplies =</span>
+<span class="diff-add">+        customType(&quot;supplies&quot;, EX + &quot;supplies&quot;)</span>
+<span class="diff-add">+            .withDomain(classReferences(XSD_STRING, EX + &quot;Retailer&quot;, wholesaler))</span>
+<span class="diff-add">+            .withRange(classReferences(OWL2.Thing.getURI(), EX + &quot;Customer&quot;, distributor));</span>
+<span class="diff-add">+    withProjection(</span>
+<span class="diff-add">+        source(true, List.of(supplies)),</span>
+<span class="diff-add">+        true,</span>
+<span class="diff-add">+        (model, ontology) -&gt; {</span>
+<span class="diff-add">+          final Resource property = model.getResource(EX + &quot;supplies&quot;);</span>
+<span class="diff-add">+          assertEquals(</span>
+<span class="diff-add">+              Set.of(model.getResource(EX + &quot;Retailer&quot;), model.getResource(wholesaler)),</span>
+<span class="diff-add">+              objects(model, property, RDFS.domain));</span>
+<span class="diff-add">+          assertEquals(</span>
+<span class="diff-add">+              Set.of(model.getResource(EX + &quot;Customer&quot;), model.getResource(distributor)),</span>
+<span class="diff-add">+              objects(model, property, RDFS.range));</span>
+<span class="diff-add">+          for (final String ordinary :</span>
+<span class="diff-add">+              List.of(EX + &quot;Retailer&quot;, wholesaler, EX + &quot;Customer&quot;, distributor)) {</span>
+<span class="diff-add">+            assertTrue(</span>
+<span class="diff-add">+                model.contains(model.getResource(ordinary), RDF.type, OWL2.Class),</span>
+<span class="diff-add">+                ordinary + &quot; is declared&quot;);</span>
+<span class="diff-add">+          }</span>
+<span class="diff-add">+        });</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void staysOwl2DlWhenDomainAndRangeNameBuiltInIris() {</span>
+<span class="diff-add">+    final RelationshipType supplies =</span>
+<span class="diff-add">+        customType(&quot;supplies&quot;, EX + &quot;supplies&quot;)</span>
+<span class="diff-add">+            .withDomain(classReferences(EX + &quot;Retailer&quot;, XSD_STRING))</span>
+<span class="diff-add">+            .withRange(classReferences(EX + &quot;Customer&quot;, RDF.Property.getURI()));</span>
+<span class="diff-add">+    withProjection(</span>
+<span class="diff-add">+        source(true, List.of(supplies)),</span>
+<span class="diff-add">+        true,</span>
+<span class="diff-add">+        (model, ontology) -&gt; assertEquals(List.of(), OwlApiProjection.dlViolations(ontology)));</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void keepsAUsedPropertyWhoseDomainAndRangeAreOnlyBuiltInIris() {</span>
+<span class="diff-add">+    final RelationshipType supplies =</span>
+<span class="diff-add">+        customType(&quot;supplies&quot;, EX + &quot;supplies&quot;)</span>
+<span class="diff-add">+            .withDomain(classReferences(XSD_STRING, RDFS.Literal.getURI()))</span>
+<span class="diff-add">+            .withRange(classReferences(RDF.Property.getURI(), OWL2.Thing.getURI()));</span>
+<span class="diff-add">+    relate(retailer, &quot;supplies&quot;, customer);</span>
+<span class="diff-add">+    withProjection(</span>
+<span class="diff-add">+        source(true, List.of(supplies)),</span>
+<span class="diff-add">+        true,</span>
+<span class="diff-add">+        (model, ontology) -&gt; {</span>
+<span class="diff-add">+          final Resource property = model.getResource(EX + &quot;supplies&quot;);</span>
+<span class="diff-add">+          assertEquals(Set.of(), objects(model, property, RDFS.domain));</span>
+<span class="diff-add">+          assertEquals(Set.of(), objects(model, property, RDFS.range));</span>
+<span class="diff-add">+          assertTrue(model.contains(property, RDF.type, OWL2.ObjectProperty));</span>
+<span class="diff-add">+          assertTrue(model.contains(property, RDF.type, OWL2.AsymmetricProperty));</span>
+<span class="diff-add">+          assertTrue(model.contains(property, RDFS.label, &quot;supplies&quot;));</span>
+<span class="diff-add">+          assertTrue(</span>
+<span class="diff-add">+              model.contains(</span>
+<span class="diff-add">+                  resource(model, retailer),</span>
+<span class="diff-add">+                  model.createProperty(EX + &quot;supplies&quot;),</span>
+<span class="diff-add">+                  resource(model, customer)));</span>
+<span class="diff-add">+        });</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void keepsSkosClassesInDomainAndRange() {</span>
+<span class="diff-add">+    final RelationshipType classifies =</span>
+<span class="diff-add">+        customType(&quot;classifies&quot;, EX + &quot;classifies&quot;)</span>
+<span class="diff-add">+            .withDomain(classReferences(EX + &quot;Retailer&quot;, SKOS.Concept.getURI()))</span>
+<span class="diff-add">+            .withRange(classReferences(EX + &quot;Customer&quot;, SKOS.Collection.getURI()));</span>
+<span class="diff-add">+    withProjection(</span>
+<span class="diff-add">+        source(true, List.of(classifies)),</span>
+<span class="diff-add">+        true,</span>
+<span class="diff-add">+        (model, ontology) -&gt; {</span>
+<span class="diff-add">+          final Resource property = model.getResource(EX + &quot;classifies&quot;);</span>
+<span class="diff-add">+          assertTrue(model.contains(property, RDFS.domain, SKOS.Concept));</span>
+<span class="diff-add">+          assertTrue(model.contains(property, RDFS.range, SKOS.Collection));</span>
+<span class="diff-add">+        });</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+   @Test
+   void owlApiGateRejectsReservedVocabularyDeclaredAsTransitive() {
+     final Model model = ModelFactory.createDefaultModel();
+@@ -341,6 +451,12 @@ class GlossaryOntologyModelBuilderTest {
+         .withDisjointWith(Set.of(reference(&quot;antonym&quot;)));
+   }
+ 
+<span class="diff-add">+  private static Set&lt;SemanticReference&gt; classReferences(final String... iris) {</span>
+<span class="diff-add">+    return Arrays.stream(iris)</span>
+<span class="diff-add">+        .map(iri -&gt; new SemanticReference().withIri(URI.create(iri)))</span>
+<span class="diff-add">+        .collect(Collectors.toCollection(LinkedHashSet::new));</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+   private static EntityReference reference(final String name) {
+     final RelationshipType type =
+         SEEDED_TYPES.stream().filter(seed -&gt; seed.getName().equals(name)).findFirst().orElseThrow();</code></pre></details>
+<h2>사용자 검토</h2>
+<!-- 사용자 검토 패널 (render_solution_page.py 가 자동 삽입, 직접 수정하지 말 것) -->
+<style>
+  #user-review label { display: block; font-weight: 600; margin: 14px 0 4px; }
+  #user-review textarea, #user-review input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg); color: var(--text); font: inherit; }
+  #user-review textarea { resize: vertical; }
+  #user-review .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  #user-review button { padding: 9px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text);
+    font: inherit; font-weight: 600; cursor: pointer; }
+  #user-review button.primary { background: #1f5fd6; border-color: #1f5fd6; color: #fff; }
+  #user-review button:disabled { opacity: .5; cursor: default; }
+  #user-review .hint { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+  #user-review .result { margin: 14px 0 0; min-height: 1.6em; }
+  #user-review .result.error { color: var(--hot); }
+</style>
+<div class="card" id="user-review">
+  <p style="margin:0">해결 방안과 테스트 코드를 확인하고 다음에 할 일을 고르세요. <strong>이 테스트가 통과하면 이슈가 정말 해결된 것인지</strong>를 중심으로 보면 됩니다.</p>
+  <label for="ur-request">요청 내용</label>
+  <textarea id="ur-request" rows="5" maxlength="4000" placeholder="예: 하위 도메인이 2단계 이상일 때도 확인하는 테스트를 추가해 주세요"></textarea>
+  <p class="hint">해결 방법을 바꾸거나 위의 정할 것에 답하려면 <strong>이슈 분석 다시</strong>에 적어 주세요. 다시 만들 때는 꼭 적어야 하고, 구현할 때는 추가로 부탁할 것이 있을 때만 적으면 됩니다.</p>
+  <label for="ur-password">승인 비밀번호</label>
+  <input id="ur-password" type="password" autocomplete="off" maxlength="200">
+  <div class="actions">
+    <button type="button" data-action="reanalyze">이슈 분석 다시</button>
+    <button type="button" data-action="rewrite-tests">테스트 코드 다시 작성</button>
+    <button type="button" data-action="implement" class="primary">해결 방안 구현 및 테스트</button>
+  </div>
+  <p class="hint" id="ur-blocked" hidden></p>
+  <p class="result" role="status" aria-live="polite"></p>
+</div>
+<script type="application/json" id="user-review-config">{"sink_url": "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec", "issue": "KB-67", "revision": 1, "blocked": "", "actions_url": "https://github.com/kub938/kb-benchmark/actions"}</script>
+<script>
+(function () {
+  var config = JSON.parse(document.getElementById("user-review-config").textContent);
+  var panel = document.getElementById("user-review");
+  var request = document.getElementById("ur-request"), password = document.getElementById("ur-password");
+  var result = panel.querySelector(".result"), buttons = panel.querySelectorAll("button[data-action]");
+  var ERRORS = {
+    wrong_password: "승인 비밀번호가 맞지 않습니다.",
+    locked: "비밀번호를 여러 번 틀려 잠시 막혔습니다. 10분 뒤에 다시 시도해 주세요.",
+    request_required: "요청 내용을 적어 주세요.",
+    not_configured: "Apps Script 설정(GITHUB_DISPATCH_TOKEN, APPROVAL_PASSWORD)이 없습니다.",
+    unknown_type: "Apps Script가 예전 버전입니다. Code.gs를 새 버전으로 배포해 주세요."
+  };
+  var DONE = {
+    reanalyze: "이슈 분석을 다시 시작했습니다. 해결 방안까지 나오면 이슈에 새 댓글을 달아 드려요.",
+    "rewrite-tests": "테스트 코드를 다시 쓰기 시작했습니다. 끝나면 이 문서가 바뀝니다.",
+    implement: "구현과 테스트를 시작했습니다. 끝나면 이슈에 댓글로 알려 드려요."
+  };
+
+  function show(text, isError) { result.textContent = text; result.className = isError ? "result error" : "result"; }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].disabled = busy || (buttons[i].getAttribute("data-action") === "implement" && !!config.blocked);
+    }
+    request.disabled = password.disabled = busy;
+  }
+
+  function send(action) {
+    var text = request.value.trim();
+    if (action !== "implement" && !text) { show(ERRORS.request_required, true); request.focus(); return; }
+    if (!password.value) { show("승인 비밀번호를 입력해 주세요.", true); password.focus(); return; }
+    if (action === "implement" && !window.confirm("테스트를 승인하고 구현을 시작할까요? 승인한 테스트는 구현하는 동안 바뀌지 않습니다.")) return;
+    setBusy(true);
+    show("요청을 보내는 중...");
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(config.sink_url, { method: "POST", body: JSON.stringify({
+      type: "user_review", issue: config.issue, revision: config.revision, action: action, request: text, password: password.value }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        password.value = "";
+        if (!res.ok) { setBusy(false); show(ERRORS[res.error] || "요청 실패: " + res.error, true); return; }
+        show(DONE[action] + " ");
+        var link = document.createElement("a");
+        link.href = config.actions_url; link.target = "_blank"; link.rel = "noopener"; link.textContent = "진행 상황 보기";
+        result.appendChild(link);
+      })
+      // 응답만 받지 못했을 수 있으므로 바로 다시 누르지 않게 알린다
+      .catch(function () { setBusy(false); show("응답을 받지 못했습니다. 이미 시작됐을 수 있으니 Actions를 확인한 뒤 다시 눌러 주세요.", true); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { send(this.getAttribute("data-action")); };
+  }
+  if (config.blocked) {
+    var blocked = document.getElementById("ur-blocked");
+    blocked.hidden = false;
+    blocked.textContent = "지금은 구현을 시작할 수 없습니다. " + config.blocked;
+  }
+  setBusy(false);
+})();
+</script>
+
   <footer>이 문서는 이슈를 분석한 시점의 코드를 기준으로 한다.</footer>
 </main>
 </body>

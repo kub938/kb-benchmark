@@ -1,0 +1,149 @@
+diff --git a/openmetadata-service/src/test/java/org/openmetadata/service/rdf/GlossaryOntologyModelBuilderTest.java b/openmetadata-service/src/test/java/org/openmetadata/service/rdf/GlossaryOntologyModelBuilderTest.java
+index 33c9f96e..ead8a8fa 100644
+--- a/openmetadata-service/src/test/java/org/openmetadata/service/rdf/GlossaryOntologyModelBuilderTest.java
++++ b/openmetadata-service/src/test/java/org/openmetadata/service/rdf/GlossaryOntologyModelBuilderTest.java
+@@ -23,7 +23,9 @@ import java.io.InputStream;
+ import java.net.URI;
+ import java.nio.charset.StandardCharsets;
+ import java.util.ArrayList;
++import java.util.Arrays;
+ import java.util.HashSet;
++import java.util.LinkedHashSet;
+ import java.util.List;
+ import java.util.Map;
+ import java.util.Set;
+@@ -70,6 +72,7 @@ class GlossaryOntologyModelBuilderTest {
+   private static final URI BASE = URI.create("https://open-metadata.org/");
+   private static final String EX = "https://example.org/retail/";
+   private static final String OM = "https://open-metadata.org/ontology/";
++  private static final String XSD_STRING = "http://www.w3.org/2001/XMLSchema#string";
+   private static final OWLDataFactory OWL = OWLManager.getOWLDataFactory();
+   private static final List<RelationshipType> SEEDED_TYPES = seededRelationshipTypes();
+   private static final UUID EXTERNAL_TERM = UUID.randomUUID();
+@@ -201,6 +204,113 @@ class GlossaryOntologyModelBuilderTest {
+         });
+   }
+ 
++  @Test
++  void omitsBuiltInIrisFromDomainAndRange() {
++    final RelationshipType supplies =
++        customType("supplies", EX + "supplies")
++            .withDomain(classReferences(EX + "Retailer", XSD_STRING, RDF.Property.getURI()))
++            .withRange(
++                classReferences(EX + "Customer", RDFS.Literal.getURI(), OWL2.Thing.getURI()));
++    withProjection(
++        source(true, List.of(supplies)),
++        true,
++        (model, ontology) -> {
++          final Resource property = model.getResource(EX + "supplies");
++          for (final String builtIn :
++              List.of(
++                  XSD_STRING,
++                  RDF.Property.getURI(),
++                  RDFS.Literal.getURI(),
++                  OWL2.Thing.getURI())) {
++            final Resource reserved = model.getResource(builtIn);
++            assertFalse(model.contains(property, RDFS.domain, reserved), builtIn + " as domain");
++            assertFalse(model.contains(property, RDFS.range, reserved), builtIn + " as range");
++            assertFalse(model.contains(reserved, RDF.type, OWL2.Class), builtIn + " as class");
++          }
++        });
++  }
++
++  @Test
++  void keepsOrdinaryClassesListedBesideBuiltInIris() {
++    final String wholesaler = EX + "Wholesaler";
++    final String distributor = EX + "Distributor";
++    final RelationshipType supplies =
++        customType("supplies", EX + "supplies")
++            .withDomain(classReferences(XSD_STRING, EX + "Retailer", wholesaler))
++            .withRange(classReferences(OWL2.Thing.getURI(), EX + "Customer", distributor));
++    withProjection(
++        source(true, List.of(supplies)),
++        true,
++        (model, ontology) -> {
++          final Resource property = model.getResource(EX + "supplies");
++          assertEquals(
++              Set.of(model.getResource(EX + "Retailer"), model.getResource(wholesaler)),
++              objects(model, property, RDFS.domain));
++          assertEquals(
++              Set.of(model.getResource(EX + "Customer"), model.getResource(distributor)),
++              objects(model, property, RDFS.range));
++          for (final String ordinary :
++              List.of(EX + "Retailer", wholesaler, EX + "Customer", distributor)) {
++            assertTrue(
++                model.contains(model.getResource(ordinary), RDF.type, OWL2.Class),
++                ordinary + " is declared");
++          }
++        });
++  }
++
++  @Test
++  void staysOwl2DlWhenDomainAndRangeNameBuiltInIris() {
++    final RelationshipType supplies =
++        customType("supplies", EX + "supplies")
++            .withDomain(classReferences(EX + "Retailer", XSD_STRING))
++            .withRange(classReferences(EX + "Customer", RDF.Property.getURI()));
++    withProjection(
++        source(true, List.of(supplies)),
++        true,
++        (model, ontology) -> assertEquals(List.of(), OwlApiProjection.dlViolations(ontology)));
++  }
++
++  @Test
++  void keepsAUsedPropertyWhoseDomainAndRangeAreOnlyBuiltInIris() {
++    final RelationshipType supplies =
++        customType("supplies", EX + "supplies")
++            .withDomain(classReferences(XSD_STRING, RDFS.Literal.getURI()))
++            .withRange(classReferences(RDF.Property.getURI(), OWL2.Thing.getURI()));
++    relate(retailer, "supplies", customer);
++    withProjection(
++        source(true, List.of(supplies)),
++        true,
++        (model, ontology) -> {
++          final Resource property = model.getResource(EX + "supplies");
++          assertEquals(Set.of(), objects(model, property, RDFS.domain));
++          assertEquals(Set.of(), objects(model, property, RDFS.range));
++          assertTrue(model.contains(property, RDF.type, OWL2.ObjectProperty));
++          assertTrue(model.contains(property, RDF.type, OWL2.AsymmetricProperty));
++          assertTrue(model.contains(property, RDFS.label, "supplies"));
++          assertTrue(
++              model.contains(
++                  resource(model, retailer),
++                  model.createProperty(EX + "supplies"),
++                  resource(model, customer)));
++        });
++  }
++
++  @Test
++  void keepsSkosClassesInDomainAndRange() {
++    final RelationshipType classifies =
++        customType("classifies", EX + "classifies")
++            .withDomain(classReferences(EX + "Retailer", SKOS.Concept.getURI()))
++            .withRange(classReferences(EX + "Customer", SKOS.Collection.getURI()));
++    withProjection(
++        source(true, List.of(classifies)),
++        true,
++        (model, ontology) -> {
++          final Resource property = model.getResource(EX + "classifies");
++          assertTrue(model.contains(property, RDFS.domain, SKOS.Concept));
++          assertTrue(model.contains(property, RDFS.range, SKOS.Collection));
++        });
++  }
++
+   @Test
+   void owlApiGateRejectsReservedVocabularyDeclaredAsTransitive() {
+     final Model model = ModelFactory.createDefaultModel();
+@@ -341,6 +451,12 @@ class GlossaryOntologyModelBuilderTest {
+         .withDisjointWith(Set.of(reference("antonym")));
+   }
+ 
++  private static Set<SemanticReference> classReferences(final String... iris) {
++    return Arrays.stream(iris)
++        .map(iri -> new SemanticReference().withIri(URI.create(iri)))
++        .collect(Collectors.toCollection(LinkedHashSet::new));
++  }
++
+   private static EntityReference reference(final String name) {
+     final RelationshipType type =
+         SEEDED_TYPES.stream().filter(seed -> seed.getName().equals(name)).findFirst().orElseThrow();

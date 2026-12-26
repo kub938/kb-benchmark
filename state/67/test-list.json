@@ -1,0 +1,45 @@
+{
+  "unsupported": "",
+  "tests": [
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/rdf/GlossaryOntologyModelBuilderTest.java",
+      "names": ["omitsBuiltInIrisFromDomainAndRange"],
+      "criteria": ["AC-1"],
+      "before_fix": "fail",
+      "description": "domain 과 range 에 적은 XSD, RDF, RDFS, OWL 예약 IRI 는 내보내기의 domain/range 에 들어가지 않고 클래스로 선언되지도 않는다.",
+      "expected_failure": "수정 전에는 xsd:string 같은 예약 IRI 가 rdfs:domain 에 그대로 있거나, OWL API 가 결과를 해석하지 못해 단언이 실패한다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/rdf/GlossaryOntologyModelBuilderTest.java",
+      "names": ["keepsOrdinaryClassesListedBesideBuiltInIris"],
+      "criteria": ["AC-2"],
+      "before_fix": "fail",
+      "description": "예약 IRI 와 함께 적은 일반 IRI 여러 개는 모두 domain/range 에 남고 owl:Class 로 선언되며, 예약 IRI 는 빠진다.",
+      "expected_failure": "수정 전에는 domain/range 값 집합에 예약 IRI 가 더 들어 있거나, OWL API 가 결과를 해석하지 못해 단언이 실패한다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/rdf/GlossaryOntologyModelBuilderTest.java",
+      "names": ["staysOwl2DlWhenDomainAndRangeNameBuiltInIris"],
+      "criteria": ["AC-3"],
+      "before_fix": "fail",
+      "description": "domain 이나 range 에 예약 IRI 를 적은 관계 타입이 있어도 내보낸 온톨로지에 OWL 2 DL 위반이 없다.",
+      "expected_failure": "수정 전에는 OWL 2 DL 위반 목록이 비어 있지 않거나, OWL API 가 처리하지 못한 트리플이 남아 단언이 실패한다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/rdf/GlossaryOntologyModelBuilderTest.java",
+      "names": ["keepsAUsedPropertyWhoseDomainAndRangeAreOnlyBuiltInIris"],
+      "criteria": ["AC-4"],
+      "before_fix": "fail",
+      "description": "domain/range 가 예약 IRI 뿐인 사용 중인 관계 타입은 domain/range 없이 object property 로 남고 label, 특성, 용어 관계는 유지된다.",
+      "expected_failure": "수정 전에는 domain/range 에 예약 IRI 가 남아 있거나, OWL API 가 결과를 해석하지 못해 단언이 실패한다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/rdf/GlossaryOntologyModelBuilderTest.java",
+      "names": ["keepsSkosClassesInDomainAndRange"],
+      "criteria": ["AC-5"],
+      "before_fix": "pass",
+      "description": "domain/range 에 적은 SKOS 클래스는 지금처럼 그대로 내보낸다.",
+      "expected_failure": "수정 전에도 통과한다."
+    }
+  ]
+}

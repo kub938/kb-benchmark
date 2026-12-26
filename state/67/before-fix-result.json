@@ -1,0 +1,104 @@
+{
+ "mode": "before-fix",
+ "outcome": "accepted",
+ "tests": [
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/rdf/GlossaryOntologyModelBuilderTest.java",
+   "name": "omitsBuiltInIrisFromDomainAndRange",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-1"
+   ],
+   "description": "domain 과 range 에 적은 XSD, RDF, RDFS, OWL 예약 IRI 는 내보내기의 domain/range 에 들어가지 않고 클래스로 선언되지도 않는다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "http://www.w3.org/2001/XMLSchema#string as domain ==> expected: <false> but was: <true>\norg.opentest4j.AssertionFailedError: http://www.w3.org/2001/XMLSchema#string as domain ==> expected: <false> but was: <true>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)\n\tat org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)\n\tat org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)\n\tat org.openmetadata.service.rdf.GlossaryOntologyModelBuilderTest.lambda$omitsBuiltInIrisFromDomainAndRange$6(GlossaryOntologyModelBuilderTest.java:226)\n\tat org.openmetadata.service.rdf.GlossaryOntologyModelBuilderTest.withProjection(GlossaryOntologyModelBuilderTest.java:359)\n\tat org.openmetadata.service.rdf.GlossaryOntologyModelBuilderTest.omitsBuiltInIrisFromDomainAndRange(GlossaryOntologyModelBuilderTest.java:214)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "omitsBuiltInIrisFromDomainAndRange",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/rdf/GlossaryOntologyModelBuilderTest.java",
+   "name": "keepsOrdinaryClassesListedBesideBuiltInIris",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-2"
+   ],
+   "description": "예약 IRI 와 함께 적은 일반 IRI 여러 개는 모두 domain/range 에 남고 owl:Class 로 선언되며, 예약 IRI 는 빠진다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "expected: <[https://example.org/retail/Retailer, https://example.org/retail/Wholesaler]> but was: <[https://example.org/retail/Retailer, http://www.w3.org/2001/XMLSchema#string, https://example.org/retail/Wholesaler]>\norg.opentest4j.AssertionFailedError: expected: <[https://example.org/retail/Retailer, https://example.org/retail/Wholesaler]> but was: <[https://example.org/retail/Retailer, http://www.w3.org/2001/XMLSchema#string, https://example.org/retail/Wholesaler]>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)\n\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)\n\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)\n\tat org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)\n\tat org.openmetadata.service.rdf.GlossaryOntologyModelBuilderTest.lambda$keepsOrdinaryClassesListedBesideBuiltInIris$7(GlossaryOntologyModelBuilderTest.java:246)\n\tat org.openmetadata.service.rdf.GlossaryOntologyModelBuilderTest.withProjection(GlossaryOntologyModelBuilderTest.java:359)\n\tat org.openmetadata.service.rdf.GlossaryOntologyModelBuilderTest.keepsOrdinaryClassesListedBesideBuiltInIris(GlossaryOntologyModelBuilderTest.java:241)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "keepsOrdinaryClassesListedBesideBuiltInIris",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/rdf/GlossaryOntologyModelBuilderTest.java",
+   "name": "staysOwl2DlWhenDomainAndRangeNameBuiltInIris",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-3"
+   ],
+   "description": "domain 이나 range 에 예약 IRI 를 적은 관계 타입이 있어도 내보낸 온톨로지에 OWL 2 DL 위반이 없다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "expected: <[]> but was: <[Datatype IRI also used as Class IRI: http://www.w3.org/2001/XMLSchema#string [DataPropertyAssertion(<https://open-metadata.org/ontology/fullyQualifiedName> <https://example.org/retail/Customer> \"Retail.Customer\"^^xsd:string) in OntologyID(OntologyIRI(<https://open-metadata.org/entity/glossary/7c262771-a927-465b-be46-2a0907c73d66>) VersionIRI(<null>))], Datatype IRI also used as Class IRI: http://www.w3.org/2001/XMLSchema#string [DataPropertyAssertion(<https://open-metadata.org/ontology/fullyQualifiedName> <https://example.org/retail/Retailer> \"Retail.Retailer\"^^xsd:string) in OntologyID(OntologyIRI(<https://open-metadata.org/entity/glossary/7c262771-a927-465b-be46-2a0907c73d66>) VersionIRI(<null>))], Datatype IRI also used as Class IRI: http://www.w3.org/2001/XMLSchema#string [DataPropertyAssertion(<https://open-metadata.org/ontology/fullyQualifiedName> <https://open-metadata.org/entity/glossary/7c262771-a927-465b-be46-2a0907c73d66> \"Retail\"^^xsd:string) in OntologyID(OntologyIRI(<https://open-metadata.org/entity/glossary/7c262771-a927-465b-be46-2a0907c73d66>) VersionIRI(<null>))], Datatype IRI also used as Class IRI: http://www.w3.org/2001/XMLSchema#string [DataPropertyAssertion(<https://open-metadata.org/ontology/fullyQualifiedName> <https://open-metadata.org/entity/glossaryTerm/19adffe9-2f6b-4782-abe2-a339e691e052> \"Retail.Order\"^^xsd:string) in OntologyID(OntologyIRI(<https://open-metadata.org/entity/glossary/7c262771-a927-465b-be46-2a0907c73d66>) VersionIRI(<null>))], Datatype IRI also used as Class IRI: http://www.w3.org/2001/XMLSchema#string [DataPropertyAssertion(<https://open-metadata.org/ontology/fullyQualifiedName> <https://open-metadata.org/entity/glossaryTerm/3ecaf129-4c93-49bf-a9df-8e8bce22dfb3> \"Retail.Legacy\"^^xsd:string) in OntologyID(OntologyIRI(<https://open-metadata.org/entity/glossary/7c262771-a927-465b-be46-2a0907c73d66>) VersionIRI(<null>))], Datatype IRI also used as Class IRI: http://www.w3.org/2001/XMLSchema#string [DataPropertyAssertion(<https://open-metadata.org/ontology/fullyQualifiedName> <https://open-metadata.org/entity/glossaryTerm/a0eea477-d627-4020-82a3-4c81050780e0> \"Retail.Party\"^^xsd:string) in OntologyID(OntologyIRI(<https://open-metadata.org/entity/glossary/7c262771-a927-465b-be46-2a0907c73d66>) VersionIRI(<null>))], Datatype IRI also used as Class IRI: http://www.w3.org/2001/XMLSchema#string [DataPropertyAssertion(<https://open-metadata.org/ontology/fullyQualifiedName> <https://open-metadata.org/entity/glossaryTerm/b72cb603-57f8-46f1-a73d-66729c54b1ab> \"Retail.Finance\"^^xsd:string) in OntologyID(OntologyIRI(<https://open-metadata.org/entity/glossary/7c262771-a927-465b-be46-2a0907c73d66>) VersionIRI(<null>))], Datatype IRI also used as Class IRI: http://www.w3.org/2001/XMLSchema#string [DataPropertyAssertion(<https://open-metadata.org/ontology/fullyQualifiedName> <https://open-metadata.org/entity/glossaryTerm/c829ab6b-1d21-49b6-9844-f5f5d0032ce9> \"Retail.Revenue\"^^xsd:string) in On",
+   "cases": [
+    {
+     "name": "staysOwl2DlWhenDomainAndRangeNameBuiltInIris",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/rdf/GlossaryOntologyModelBuilderTest.java",
+   "name": "keepsAUsedPropertyWhoseDomainAndRangeAreOnlyBuiltInIris",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-4"
+   ],
+   "description": "domain/range 가 예약 IRI 뿐인 사용 중인 관계 타입은 domain/range 없이 object property 로 남고 label, 특성, 용어 관계는 유지된다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "expected: <[]> but was: <[http://www.w3.org/2000/01/rdf-schema#Literal, http://www.w3.org/2001/XMLSchema#string]>\norg.opentest4j.AssertionFailedError: expected: <[]> but was: <[http://www.w3.org/2000/01/rdf-schema#Literal, http://www.w3.org/2001/XMLSchema#string]>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)\n\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)\n\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)\n\tat org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)\n\tat org.openmetadata.service.rdf.GlossaryOntologyModelBuilderTest.lambda$keepsAUsedPropertyWhoseDomainAndRangeAreOnlyBuiltInIris$9(GlossaryOntologyModelBuilderTest.java:285)\n\tat org.openmetadata.service.rdf.GlossaryOntologyModelBuilderTest.withProjection(GlossaryOntologyModelBuilderTest.java:359)\n\tat org.openmetadata.service.rdf.GlossaryOntologyModelBuilderTest.keepsAUsedPropertyWhoseDomainAndRangeAreOnlyBuiltInIris(GlossaryOntologyModelBuilderTest.java:280)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "keepsAUsedPropertyWhoseDomainAndRangeAreOnlyBuiltInIris",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/rdf/GlossaryOntologyModelBuilderTest.java",
+   "name": "keepsSkosClassesInDomainAndRange",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-5"
+   ],
+   "description": "domain/range 에 적은 SKOS 클래스는 지금처럼 그대로 내보낸다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "keepsSkosClassesInDomainAndRange",
+     "status": "passed"
+    }
+   ]
+  }
+ ],
+ "other_failures_in_test_files": [],
+ "related": {
+  "files": [],
+  "count": 0,
+  "new_failures": [],
+  "known_failures": []
+ },
+ "rejected_reasons": []
+}
