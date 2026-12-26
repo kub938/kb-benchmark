@@ -1,0 +1,79 @@
+{
+  "cause": "일괄 처리 함수 `approveRejectAllSuggestions` 가 `GET /tasks` 를 `limit: 100` 으로 한 번만 호출하고 `after` 커서를 따라가지 않는다(openmetadata-ui/src/main/resources/ui/src/rest/suggestionsAPI.ts:239-248). 종류(`suggestionType`)도 서버가 아니라 받아온 100개 안에서 거르기 때문에(suggestionsAPI.ts:255-260) 다른 종류의 제안이 조회 범위를 차지한다. 개별 `resolveTask` 실패는 삼켜지고(suggestionsAPI.ts:274-276), 화면은 결과를 확인하지 않고 그 사용자의 로드된 제안을 모두 지운다(openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.tsx:225-241).",
+  "summary": "일괄 수락/거절 시 고른 종류의 열린 제안을 끝 페이지까지 모두 가져와 처리하고, 처리 후에는 서버에 남은 제안을 다시 불러와 보여 주며 실패가 있으면 오류를 알립니다.",
+  "solution": "서버의 `suggestionType` 필터를 쓰고 `paging.after` 커서를 따라 대상 태스크를 모두 모은 뒤 순서대로 처리합니다. 처리 함수는 성공한 제안과 실패 건수를 돌려줍니다. 화면은 로드된 제안을 임의로 지우지 않고 서버에서 다시 불러오며, 조회나 처리에 실패한 것이 있으면 오류 토스트를 띄웁니다. 서버 코드는 바꾸지 않습니다.",
+  "steps": [
+    "`approveRejectAllSuggestions` 의 조회에 `suggestionType`(`SuggestDescription` 은 `Description`, `SuggestTagLabel` 은 `Tag`)을 넣습니다.",
+    "`paging.after` 가 없을 때까지 `after` 를 넘겨 다음 페이지를 조회해 대상 태스크를 모두 모읍니다. 권한 필터로 한 페이지의 `data` 가 비어도 커서가 있으면 계속합니다.",
+    "모두 모은 뒤 지금처럼 순서대로 `resolveTask` 를 호출합니다. 하나가 실패해도 계속하고, 성공한 제안 목록과 실패 건수를 `data` 로 돌려줍니다. 기존의 클라이언트 종류 필터는 안전장치로 남깁니다.",
+    "`acceptRejectAllSuggestions` 는 설명과 태그를 동시에 처리하지 않고 차례로 처리합니다. 한 종류가 실패해도 다른 종류는 처리합니다.",
+    "처리 후에는 로컬 목록을 걸러 내는 대신 `fetchSuggestions(undefined, true)` 로 서버 상태를 다시 불러옵니다.",
+    "수락일 때는 실제로 성공한 제안에만 `updateDetails` 를 발행하고 상세 쿼리를 무효화합니다.",
+    "실패 건이 있거나 한 종류의 호출이 거부되면 기존 문구 `server.entity-updating-error` 로 오류 토스트를 띄웁니다."
+  ],
+  "files": [
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/rest/suggestionsAPI.ts",
+      "change": "`approveRejectAllSuggestions` 에 서버 종류 필터와 커서 페이징을 넣고, 성공한 제안 목록과 실패 건수를 반환합니다.",
+      "reason": "첫 100건만 조회하는 것이 원인이고, 화면이 결과를 알 수 있어야 합니다.",
+      "new": false
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.tsx",
+      "change": "일괄 처리를 종류별로 차례로 실행하고, 끝나면 서버에서 다시 불러오며, 성공분만 반영하고 실패를 알립니다.",
+      "reason": "처리되지 않은 제안이 화면에서 사라지면 안 됩니다. 설명과 태그를 동시에 처리하면 같은 자산의 버전 충돌이 날 수 있습니다.",
+      "new": false
+    }
+  ],
+  "impact": [
+    "제안이 많으면 요청이 건수만큼 순서대로 나가므로, 버튼의 로딩 상태가 지금보다 오래 유지됩니다. 도중에 화면을 벗어나거나 새로고침하면 남은 제안은 열린 상태로 남을 수 있습니다.",
+    "일괄 처리 후 다시 불러올 때 `limit` 은 처리 전 전체 건수입니다. 다른 사용자의 아직 로드되지 않았던 제안까지 한 번에 보일 수 있고, '+N more' 수가 서버 기준으로 갱신됩니다.",
+    "`updateDetails` 는 화면에 로드되지 않았던 제안도 성공했으면 발행됩니다. 이를 받는 `TableDetailsPageV1`, `SchemaTable` 의 갱신 결과를 확인해야 합니다.",
+    "`SuggestionsSlider` 는 호출 방식이 같아 바꾸지 않습니다. 일괄 처리 후 선택한 사용자는 지금처럼 해제됩니다.",
+    "`suggestionsAPI.test.ts`, `SuggestionsProvider.test.tsx` 와 관련 테스트의 `approveRejectAllSuggestions` 목(mock)은 새 반환 형식에 맞춰야 합니다. 로컬에서 바로 목록을 지우는 것을 전제한 테스트는 다시 불러온 결과를 확인하도록 바꿔야 합니다."
+  ],
+  "criteria": [
+    {
+      "id": "AC-1",
+      "text": "한 사용자의 고른 종류 열린 제안이 여러 페이지(예: 100개씩 3페이지, 총 250개)에 걸쳐 있을 때 일괄 수락 또는 거절을 하면, 250개 모두에 대해 해당 동작(Approved 또는 Rejected)의 처리 요청이 한 번씩 나가야 한다. 중간 페이지의 목록이 비어 있어도 다음 커서가 있으면 그 뒤의 제안도 처리되어야 한다."
+    },
+    {
+      "id": "AC-2",
+      "text": "설명 제안을 일괄 처리하면 목록 조회는 `suggestionType=Description`, 태그 제안은 `suggestionType=Tag` 로 요청되어야 하고, 응답에 다른 종류의 태스크가 섞여 있어도 그 태스크는 처리되지 않아야 한다."
+    },
+    {
+      "id": "AC-3",
+      "text": "일괄 처리 중 일부 제안의 처리가 실패하면 나머지 제안은 계속 처리되어야 하고, 오류 토스트가 표시되어야 하며, 서버에 열린 상태로 남은 제안은 화면 목록에 계속 보여야 한다."
+    },
+    {
+      "id": "AC-4",
+      "text": "설명 또는 태그 중 한 종류의 목록 조회가 실패하면 다른 종류는 처리되어야 하고, 오류 토스트가 표시되며, 처리되지 않은 제안은 화면에서 사라지지 않아야 한다."
+    },
+    {
+      "id": "AC-5",
+      "text": "모든 제안의 처리가 성공하면 오류 토스트 없이, 다시 불러온 서버 결과에 따라 해당 사용자의 제안은 사라지고 다른 사용자의 제안은 남아야 한다. 수락이었다면 상세 화면 데이터가 갱신되어야 한다."
+    }
+  ],
+  "alternatives": [
+    {
+      "option": "`limit` 을 1000000 처럼 크게 올려 한 번에 조회",
+      "reason": "변경은 작지만 상한이 다시 생기고, 응답 하나가 지나치게 커질 수 있습니다."
+    },
+    {
+      "option": "처리한 뒤 열린 제안이 없어질 때까지 첫 페이지를 반복 조회",
+      "reason": "처리에 실패한 제안이 계속 첫 페이지에 남아 끝나지 않을 수 있습니다."
+    },
+    {
+      "option": "서버에 조건 기반 일괄 처리 API 를 새로 추가",
+      "reason": "API 계약, 권한 검사, 서버 테스트까지 바뀌어 범위가 훨씬 큽니다. 기존 조회 API 가 필터와 커서를 이미 지원합니다."
+    },
+    {
+      "option": "성공한 ID 만 로컬 목록에서 제거",
+      "reason": "화면에 로드되지 않았던 제안까지 처리되므로 전체 건수와 '+N more' 를 직접 맞춰야 해 어긋나기 쉽습니다."
+    }
+  ],
+  "policy_questions": [
+    "일부가 실패했을 때는 건수 없이 기존의 일반 오류 문구(`server.entity-updating-error`)를 보여 주는 것으로 가정했습니다. '몇 건 중 몇 건 실패' 문구가 필요하면 번역 키를 새로 추가해야 합니다.",
+    "제안이 수백 개여도 진행률 표시 없이 버튼 로딩만 보여 주는 것으로 가정했습니다."
+  ]
+}
