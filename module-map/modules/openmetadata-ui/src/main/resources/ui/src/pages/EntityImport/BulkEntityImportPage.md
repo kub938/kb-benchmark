@@ -1,6 +1,6 @@
 # openmetadata-ui/src/main/resources/ui/src/pages/EntityImport/BulkEntityImportPage
 
-CSV 일괄 가져오기·편집 페이지. BulkEntityImportPage 가 비동기 가져오기 작업(CSVImportAsyncJob)과 웹소켓 응답을 처리한다.
+CSV 일괄 가져오기·편집 페이지. BulkEntityImportPage 가 업로드(Step0), 편집 그리드(Step1), 결과(Step2) 단계와 진행 중인 가져오기 배너(ActiveImportBanner), 마법사 푸터(ImportWizardFooter)를 그린다.
 
 ## BulkEntityImportPage.interface.ts
 - 이 파일을 씀 (4): ui:components/BulkEditEntity/ BulkEditEntity.interface.ts; ui:components/common/EntityImport/ EntityImport.component.tsx; ui:pages/EntityImport/BulkEntityImportPage/ BulkEntityImportPage.tsx; ui:pages/MetricsPage/MetricListPage/ MetricListPage.tsx

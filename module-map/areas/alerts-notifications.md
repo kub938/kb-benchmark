@@ -100,7 +100,6 @@
 ## ui:components/Settings/Alerts/AlertsDetails
 알림(Alert) 상세 화면. AlertDetailsComponent 가 알림 설정과 정보를 보여 준다.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AlertDetails.component.tsx); 이름은 그대로
 - 이어진 모듈: ui-core:icons, ui:components/PageHeader, ui:components/common/TitleBreadcrumb, ui:utils/Alerts
 
 ## ui:pages/AddObservabilityPage

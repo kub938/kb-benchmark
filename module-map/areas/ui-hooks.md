@@ -28,7 +28,6 @@ URL 의 쿼리 문자열(location.search)을 파싱해 돌려주는 useLocationS
 ## ui:hooks/currentUserStore
 현재 사용자의 UI 설정을 저장하는 useCurrentUserPreferences 스토어. 최근 검색, 부팅 시 앱 모드 등을 로컬과 백엔드에 동기화한다(hydrateBackendSyncedPreferences).
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(useCurrentUserStore.ts); 새 이름: useSetCurrentUserPreference
 - 이어진 모듈: ui:hooks, ui:utils, ui:components/AppModeSwitcher, ui:components/Auth/AuthProviders
 
 ## ui:hooks/entity
@@ -65,7 +64,6 @@ URL 의 쿼리 문자열(location.search)을 파싱해 돌려주는 useLocationS
 ## ui:hooks/insights
 데이터 인사이트 차트 색을 테마에서 구해 주는 useDataInsightChartColors 훅.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(useDataInsightChartColors.ts); 이름은 그대로
 - 이어진 모듈: ui:components/DataInsight, ui:context/UntitledUIThemeProvider, ui:utils/common
 
 ## ui:hooks/lineage
@@ -92,7 +90,6 @@ URL 의 쿼리 문자열(location.search)을 파싱해 돌려주는 useLocationS
 ## ui:hooks/platform
 플랫폼 설정용 훅. 페르소나 문서와 보기 모드(usePersonaDocument, usePersonaViewMode), 설정 출처, 시스템 공지 조회와 저장(useSystemAnnouncements), 위젯 패널 간 드래그 이동을 다룬다.
 - 파일 5개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(useLeftPanelCrossDrop.ts, useSystemAnnouncements.ts); 이름은 그대로
 - 이어진 모듈: ui:components/discovery/personal-space/Profile/tabs/platform-settings, ui:constants/platform, ui:rest, ui:rest/queries
 
 ## ui:hooks/popover
@@ -103,7 +100,6 @@ URL 의 쿼리 문자열(location.search)을 파싱해 돌려주는 useLocationS
 ## ui:hooks/useCustomLocation
 react-router 의 location 을 감싸 현재 경로와 쿼리 상태를 돌려주는 useCustomLocation 훅.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(useCustomLocation.ts); 이름은 그대로
 - 이어진 모듈: ui:components/Database/TableQueries, ui:components/observability/IncidentManager/IncidentGroups, ui:pages/DataQuality, ui:pages/IncidentManager/IncidentManagerDetailPage
 
 ## ui:hooks/useEntityPermissions

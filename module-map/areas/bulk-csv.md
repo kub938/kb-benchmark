@@ -7,13 +7,11 @@ CSV import/export and bulk asset operations.
 ## openmetadata-service/src/main/java/org/openmetadata/csv
 엔터티 CSV 가져오기와 내보내기 공통 코드. EntityCsv 가 행을 검증해 저장하고, CsvUtil 이 필드를 변환하며, CsvEntityDiff 가 변경 없는 행을 가려낸다.
 - 파일 9개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(CsvEntityDiff.java, EntityCsv.java); 새 이름: normalizeCustomProperties, plainValue, isReferenceList, flushQueuedRowOf, writeAlone, afterWritingAlone
 - 이어진 모듈: service:jdbi3, schema:type, service:security, service:util
 
 ## service:csv
 CSV 가져오기와 내보내기 비동기 작업. CsvAsyncJobManager 가 작업을 만들고 CsvImportExportJobHandler 가 실행하며 CsvExportPayload 와 CsvExportSpool 이 결과를 저장한다.
 - 파일 10개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(BulkImportVersioning.java, CsvAsyncJobArgs.java, CsvAsyncJobManager.java, CsvImportExportJobHandler.java); 새 이름: ColumnImpactExportArgs, TestCaseExportArgs, configureLimits, jobLimits, maxActiveJobsPerUser, createColumnImpactExportJob, createTestCaseExportJob, getImportResult, decodeImportResult, refusalMessage, importCsv, runTestCaseExport 외 5개
 - 이어진 모듈: service:jobs, service:jdbi3, service:util, schema:type
 
 ## service:jobs
@@ -24,7 +22,6 @@ CSV 가져오기와 내보내기 비동기 작업. CsvAsyncJobManager 가 작업
 ## service:resources/csv
 CSV 가져오기·내보내기 비동기 작업 API. CsvAsyncJobResource 가 작업 목록, 상태, 결과 스트리밍, 취소를 맡고 CsvDocumentationResource 가 CSV 형식 문서를 제공한다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(CsvAsyncJobResource.java); 새 이름: getImportResult
 - 이어진 모듈: service:csv, service:, service:security, schema:type
 
 ## service:util
