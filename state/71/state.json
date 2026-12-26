@@ -1,14 +1,19 @@
 {
   "issue": 71,
   "revision": 1,
-  "status": "waiting_review",
+  "status": "approved",
   "code_repo": "open-metadata/OpenMetadata",
   "code_sha": "98652e9b5b12c87fcdf67e82eee490190160b5c0",
   "doc": "docs/issues/71-members-import-stuck-with-other-csv-job.html",
   "doc_url": "https://kub938.github.io/kb-benchmark/issues/71-members-import-stuck-with-other-csv-job.html",
   "solution_doc": "docs/solutions/71-members-import-stuck-with-other-csv-job.html",
   "solution_url": "https://kub938.github.io/kb-benchmark/solutions/71-members-import-stuck-with-other-csv-job.html",
-  "approved": null,
+  "approved": {
+    "at": "2026-12-26T10:23:57Z",
+    "revision": 1,
+    "request": "",
+    "test_hashes_sha256": "954ae0203a513f43b7c81ee71660d1da5dcbe95e05fafa98e26828170bd5580a"
+  },
   "comment_id": 8085087946,
   "blocked": ""
 }
