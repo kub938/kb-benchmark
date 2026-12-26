@@ -475,9 +475,12 @@ const MembersImportForm: FC<MembersImportFormProps> = ({
   const [activeJob, setActiveJob] = useState<ActiveJob>();
   const activeJobRef = useRef<CSVImportJobType>();
   // A fast CSV can emit COMPLETED on the socket before `runImport` resolves and
-  // registers activeJobRef. Buffer that early response (single slot — only one
-  // import runs at a time) so the start handler can drain it once the id is known.
-  const pendingResponseRef = useRef<CSVImportAsyncWebsocketResponse>();
+  // registers activeJobRef. The channel is shared by all of the user's CSV jobs,
+  // so buffer early responses per jobId; the start handler drains its own once
+  // the id is known.
+  const pendingResponsesRef = useRef(
+    new Map<string, CSVImportAsyncWebsocketResponse>()
+  );
 
   const entity = importType === 'users' ? t('label.user') : t('label.team');
 
@@ -592,9 +595,9 @@ const MembersImportForm: FC<MembersImportFormProps> = ({
     (job: CSVImportJobType) => {
       activeJobRef.current = job;
       setActiveJob({ jobId: job.jobId });
-      const buffered = pendingResponseRef.current;
-      if (buffered && buffered.jobId === job.jobId) {
-        pendingResponseRef.current = undefined;
+      const buffered = pendingResponsesRef.current.get(job.jobId);
+      pendingResponsesRef.current.clear();
+      if (buffered) {
         void processImportResponse(buffered, job);
       }
     },
@@ -607,6 +610,7 @@ const MembersImportForm: FC<MembersImportFormProps> = ({
     }
     setProcessingType('preview');
     setActiveJob({});
+    pendingResponsesRef.current.clear();
     try {
       const response = await runImport(selectedFile.content, true);
       registerJob({
@@ -627,6 +631,7 @@ const MembersImportForm: FC<MembersImportFormProps> = ({
     setProcessingType('import');
     setActiveStep(VALIDATION_STEP.UPDATE);
     setActiveJob({});
+    pendingResponsesRef.current.clear();
     try {
       const response = await runImport(selectedFile.content, false);
       registerJob({ ...response, type: 'onValidate' });
@@ -665,7 +670,7 @@ const MembersImportForm: FC<MembersImportFormProps> = ({
       if (!job) {
         // The id isn't registered yet (fast CSV finished before runImport
         // resolved); buffer so registerJob can drain it.
-        pendingResponseRef.current = response;
+        pendingResponsesRef.current.set(response.jobId, response);
 
         return;
       }
