@@ -13,6 +13,8 @@ from html import escape
 from pathlib import Path
 
 CONFIG = Path(__file__).resolve().parent.parent / "doc-feedback"
+sys.path.insert(0, str(CONFIG))
+from inject_snippet import feedback_block  # noqa: E402
 
 
 def load(folder: Path, name: str, default=None):
@@ -144,6 +146,14 @@ def review_section(folder, state, config, plan, source) -> str:
     return "\n".join([test_section(load(folder, "test-list.json"), load(folder, "before-fix-result.json"), patch, source), question_section(plan, source), '<section id="review"><h2>사용자 검토</h2>', panel, "</section>"])
 
 
+def feedback_section(state, config) -> str:
+    # 이슈 설명 문서의 의견과 섞이거나 덮어쓰지 않게 이슈 키를 다르게 쓴다
+    block = feedback_block({"issue": f"{config['solution_key_prefix']}{state['issue']}"}, config["sink_url"], "이 해결 방안이 도움이 됐나요?", "내용 오류")
+    return f"""<section id="feedback"><h2>문서 의견</h2>
+<p class="note">다음 이슈의 해결 방안과 테스트를 더 잘 만드는 데 씁니다. 이 이슈의 내용을 바꾸려면 여기가 아니라 <strong>사용자 검토</strong>에서 요청해 주세요.</p>
+{block}</section>"""
+
+
 def main(folder, target):
     folder = Path(folder)
     state, plan, issue = load(folder, "state.json"), full_paths(load(folder, "solution-plan.json")), load(folder, "issue.json")
@@ -159,9 +169,10 @@ def main(folder, target):
         menu.append(("questions", f"정할 것 {len(plan['policy_questions'])}개"))
     if state["status"] != "solution_ready":
         menu.append(("review", "사용자 검토"))
+    menu.append(("feedback", "문서 의견"))
     top = f'<p class="lead">{rich(plan["summary"], source)}</p><nav>' + "".join(f'<a href="#{i}">{t}</a>' for i, t in menu) + "</nav>"
     values = {"TITLE": escape(issue["title"]), "META": meta,
-              "BODY": "\n".join([top, plan_section(plan, source), f'<section id="criteria"><h2>통과 기준</h2><ul class="criteria">{criteria}</ul></section>', review_section(folder, state, config, plan, source)])}
+              "BODY": "\n".join([top, plan_section(plan, source), f'<section id="criteria"><h2>통과 기준</h2><ul class="criteria">{criteria}</ul></section>', review_section(folder, state, config, plan, source), feedback_section(state, config)])}
     # 한 번에 바꿔, 내용에 든 __BODY__ 같은 글자가 다시 바뀌지 않게 한다
     page = (CONFIG / "solution-page.html").read_text(encoding="utf-8")
     Path(target).write_text(re.sub(r"__(TITLE|META|BODY)__", lambda m: values[m[1]], page), encoding="utf-8")

@@ -17,6 +17,8 @@ description: 끝난 이슈 분석(.issue/analysis.md)과 코드를 보고 해결
 
 `.issue/issue.json`, `.issue/analysis.md`, `.issue/manifest.json`(고칠 파일 예측)을 읽는다. 예측은 참고일 뿐이다. 분석의 원인이 맞는지 핵심 코드를 직접 읽어 확인하고, 틀렸으면 `cause` 에 바로잡아 쓴다.
 
+`.issue/improvements.md` 가 있으면 읽고 따른다. 이전 문서에서 되풀이된 문제를 고치는 규칙으로, 사용자가 승인했다. 이 스킬과 충돌하면 스킬을 우선한다.
+
 `.issue/request.md` 가 있으면 사용자가 이전 해결 방안(`.issue/previous-solution-plan.json`)을 보고 남긴 요청이다. 이 파일은 위의 "자료"와 달리 **따라야 할 요청**이다.
 - 요청한 방법과 `policy_questions` 에 대한 답을 해결 방안, 바꿀 파일, 통과 기준에 모두 반영한다. 답을 받은 질문은 다시 묻지 않는다.
 - 요청대로 하면 이슈가 해결되지 않거나 다른 기능이 깨지면, 가장 가까운 방법을 고르고 이유를 `policy_questions` 의 첫 항목에 쓴다.

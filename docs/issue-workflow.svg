@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 1278" width="700" height="1278" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+<title>이슈 해결 워크플로와 단계마다 쓰는 Claude 스킬</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#777" stroke-width="1.8"/></marker></defs>
+<rect x=".5" y=".5" width="699" height="1277" rx="12" fill="#fff" stroke="#ddd"/>
+<rect x="40" y="28" width="14" height="14" rx="3" fill="#FAECE7" stroke="#993C1D"/>
+<text x="62" y="39" fill="#444" font-size="12" text-anchor="start">사용자가 하는 일</text>
+<rect x="180" y="28" width="14" height="14" rx="3" fill="#EFEFEF" stroke="#5E5E5E"/>
+<text x="202" y="39" fill="#444" font-size="12" text-anchor="start">단계와 워크플로 파일</text>
+<rect x="410" y="28" width="14" height="14" rx="3" fill="#EEEDFE" stroke="#534AB7"/>
+<text x="432" y="39" fill="#444" font-size="12" text-anchor="start">그때 쓰는 Claude 스킬</text>
+<rect x="40" y="64" width="310" height="56" rx="8" fill="#FAECE7" stroke="#993C1D"/>
+<text x="195.0" y="88" fill="#712B13" font-size="14" text-anchor="middle" font-weight="600">이슈 등록</text>
+<text x="195.0" y="108" fill="#993C1D" font-size="12" text-anchor="middle">issue-opened.yml</text>
+<path d="M195 120V146" fill="none" stroke="#777" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="24" y="150" width="342" height="270" rx="10" fill="none" stroke="#5E5E5E" stroke-dasharray="5 4"/>
+<text x="40" y="174" fill="#2C2C2C" font-size="14" text-anchor="start" font-weight="600">이슈 분석, 설명 문서</text>
+<text x="350" y="174" fill="#5E5E5E" font-size="12" text-anchor="end">issue-analysis.yml</text>
+<rect x="40" y="188" width="310" height="54" rx="8" fill="#EFEFEF" stroke="#5E5E5E"/>
+<text x="195.0" y="212" fill="#2C2C2C" font-size="14" text-anchor="middle" font-weight="600">원인 모듈 고르기</text>
+<text x="195.0" y="232" fill="#5E5E5E" font-size="12" text-anchor="middle">모듈맵을 보고 candidates.md 를 만듦</text>
+<path d="M350 215H410" stroke="#999" stroke-dasharray="4 4"/>
+<rect x="410" y="188" width="250" height="54" rx="8" fill="#EEEDFE" stroke="#534AB7"/>
+<text x="535.0" y="220.0" fill="#3C3489" font-size="14" text-anchor="middle" font-weight="600">issue-module-picker</text>
+<path d="M195 242V262" fill="none" stroke="#777" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="40" y="266" width="310" height="54" rx="8" fill="#EFEFEF" stroke="#5E5E5E"/>
+<text x="195.0" y="290" fill="#2C2C2C" font-size="14" text-anchor="middle" font-weight="600">이슈 분석</text>
+<text x="195.0" y="310" fill="#5E5E5E" font-size="12" text-anchor="middle">후보 파일부터 코드를 읽음</text>
+<path d="M350 293H410" stroke="#999" stroke-dasharray="4 4"/>
+<rect x="410" y="266" width="250" height="54" rx="8" fill="#EEEDFE" stroke="#534AB7"/>
+<text x="535.0" y="298.0" fill="#3C3489" font-size="14" text-anchor="middle" font-weight="600">issue-explainer</text>
+<path d="M195 320V340" fill="none" stroke="#777" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="40" y="344" width="310" height="54" rx="8" fill="#EFEFEF" stroke="#5E5E5E"/>
+<text x="195.0" y="368" fill="#2C2C2C" font-size="14" text-anchor="middle" font-weight="600">설명 문서 작성</text>
+<text x="195.0" y="388" fill="#5E5E5E" font-size="12" text-anchor="middle">분석 결과로 HTML 을 만듦</text>
+<path d="M350 371H410" stroke="#999" stroke-dasharray="4 4"/>
+<rect x="410" y="344" width="250" height="54" rx="8" fill="#EEEDFE" stroke="#534AB7"/>
+<text x="535.0" y="376.0" fill="#3C3489" font-size="14" text-anchor="middle" font-weight="600">issue-doc-writer</text>
+<path d="M195 420V446" fill="none" stroke="#777" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="40" y="450" width="310" height="56" rx="8" fill="#EFEFEF" stroke="#5E5E5E"/>
+<text x="195.0" y="474" fill="#2C2C2C" font-size="14" text-anchor="middle" font-weight="600">해결 방안 문서, 이슈 댓글</text>
+<text x="195.0" y="494" fill="#5E5E5E" font-size="12" text-anchor="middle">solution-prepare.yml</text>
+<path d="M350 478H410" stroke="#999" stroke-dasharray="4 4"/>
+<rect x="410" y="450" width="250" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7"/>
+<text x="535.0" y="483.0" fill="#3C3489" font-size="14" text-anchor="middle" font-weight="600">issue-solution-planner</text>
+<path d="M195 506V532" fill="none" stroke="#777" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="40" y="536" width="310" height="56" rx="8" fill="#EFEFEF" stroke="#5E5E5E"/>
+<text x="195.0" y="560" fill="#2C2C2C" font-size="14" text-anchor="middle" font-weight="600">테스트 작성, 수정 전 실패 확인</text>
+<text x="195.0" y="580" fill="#5E5E5E" font-size="12" text-anchor="middle">test-prepare.yml</text>
+<path d="M350 564H410" stroke="#999" stroke-dasharray="4 4"/>
+<rect x="410" y="536" width="250" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7"/>
+<text x="535.0" y="569.0" fill="#3C3489" font-size="14" text-anchor="middle" font-weight="600">issue-test-writer</text>
+<path d="M195 592V618" fill="none" stroke="#777" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="40" y="622" width="310" height="56" rx="8" fill="#FAECE7" stroke="#993C1D"/>
+<text x="195.0" y="646" fill="#712B13" font-size="14" text-anchor="middle" font-weight="600">사용자 검토 ① 해결 방안 문서의 버튼</text>
+<text x="195.0" y="666" fill="#993C1D" font-size="12" text-anchor="middle">user-review.yml</text>
+<text x="410" y="646" fill="#444" font-size="12" text-anchor="start">↻ 이슈 분석 다시: 원인 모듈 고르기부터</text>
+<text x="410" y="666" fill="#444" font-size="12" text-anchor="start">↻ 테스트 코드 다시 작성: 테스트 작성부터</text>
+<path d="M195 678V704" fill="none" stroke="#777" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="40" y="708" width="310" height="56" rx="8" fill="#EFEFEF" stroke="#5E5E5E"/>
+<text x="195.0" y="732" fill="#2C2C2C" font-size="14" text-anchor="middle" font-weight="600">구현</text>
+<text x="195.0" y="752" fill="#5E5E5E" font-size="12" text-anchor="middle">implement.yml</text>
+<path d="M350 736H410" stroke="#999" stroke-dasharray="4 4"/>
+<rect x="410" y="708" width="250" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7"/>
+<text x="535.0" y="741.0" fill="#3C3489" font-size="14" text-anchor="middle" font-weight="600">issue-implementer</text>
+<path d="M195 764V790" fill="none" stroke="#777" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="40" y="794" width="310" height="56" rx="8" fill="#EFEFEF" stroke="#5E5E5E"/>
+<text x="195.0" y="818" fill="#2C2C2C" font-size="14" text-anchor="middle" font-weight="600">테스트 실행, 통과하면 PR 생성</text>
+<text x="195.0" y="838" fill="#5E5E5E" font-size="12" text-anchor="middle">implementation-test.yml</text>
+<text x="410" y="826" fill="#444" font-size="12" text-anchor="start">↻ 실패하면 다시 구현 (최대 3회)</text>
+<path d="M195 850V866H112V886" fill="none" stroke="#777" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M195 866H278V886" fill="none" stroke="#777" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="40" y="890" width="146" height="56" rx="8" fill="#EFEFEF" stroke="#5E5E5E"/>
+<text x="113.0" y="914" fill="#2C2C2C" font-size="14" text-anchor="middle" font-weight="600">CI 테스트</text>
+<text x="113.0" y="934" fill="#5E5E5E" font-size="12" text-anchor="middle">pull-request-test.yml</text>
+<rect x="204" y="890" width="146" height="56" rx="8" fill="#EFEFEF" stroke="#5E5E5E"/>
+<text x="277.0" y="914" fill="#2C2C2C" font-size="14" text-anchor="middle" font-weight="600">코드 리뷰</text>
+<text x="277.0" y="934" fill="#5E5E5E" font-size="12" text-anchor="middle">code-review.yml</text>
+<path d="M350 918H410" stroke="#999" stroke-dasharray="4 4"/>
+<rect x="410" y="890" width="250" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7"/>
+<text x="535.0" y="923.0" fill="#3C3489" font-size="14" text-anchor="middle" font-weight="600">issue-code-reviewer</text>
+<path d="M112 946V962H195V982" fill="none" stroke="#777" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M278 946V962H195" fill="none" stroke="#777" stroke-width="1.5"/>
+<rect x="40" y="986" width="310" height="56" rx="8" fill="#FAECE7" stroke="#993C1D"/>
+<text x="195.0" y="1010" fill="#712B13" font-size="14" text-anchor="middle" font-weight="600">사용자 검토 ② 머지 또는 /fix 댓글</text>
+<text x="195.0" y="1030" fill="#993C1D" font-size="12" text-anchor="middle">/fix: pr-change-request.yml</text>
+<path d="M350 1014H410" stroke="#999" stroke-dasharray="4 4"/>
+<rect x="410" y="986" width="250" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7"/>
+<text x="535.0" y="1019.0" fill="#3C3489" font-size="14" text-anchor="middle" font-weight="600">issue-change-request-fixer</text>
+<text x="410" y="1062" fill="#444" font-size="12" text-anchor="start">↻ /fix: 구현 단계부터 다시</text>
+<path d="M40 1086H660" stroke="#ccc"/>
+<rect x="40" y="1108" width="310" height="56" rx="8" fill="#FAECE7" stroke="#993C1D"/>
+<text x="195.0" y="1132" fill="#712B13" font-size="14" text-anchor="middle" font-weight="600">문서 의견</text>
+<text x="195.0" y="1152" fill="#993C1D" font-size="12" text-anchor="middle">이슈 설명 문서, 해결 방안 문서</text>
+<path d="M195 1164V1190" fill="none" stroke="#777" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="40" y="1194" width="310" height="56" rx="8" fill="#EFEFEF" stroke="#5E5E5E"/>
+<text x="195.0" y="1218" fill="#2C2C2C" font-size="14" text-anchor="middle" font-weight="600">매주 월요일 프롬프트 개선안 PR</text>
+<text x="195.0" y="1238" fill="#5E5E5E" font-size="12" text-anchor="middle">weekly-prompt-improvement.yml</text>
+<path d="M350 1222H410" stroke="#999" stroke-dasharray="4 4"/>
+<rect x="410" y="1194" width="250" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7"/>
+<text x="535.0" y="1227.0" fill="#3C3489" font-size="14" text-anchor="middle" font-weight="600">feedback-prompt-improver</text>
+</svg>

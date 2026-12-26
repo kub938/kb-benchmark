@@ -1,11 +1,11 @@
 ---
 name: feedback-prompt-improver
-description: 이슈 설명 문서가 도움이 안 됐다는 의견(.feedback/negative.json)을 묶어, 여러 이슈에서 되풀이된 문제의 개선안을 .feedback/proposal.json 에 쓴다. 주간 프롬프트 개선 워크플로(.github/workflows/weekly-prompt-improvement.yml)가 사용한다.
+description: 이슈 설명 문서나 해결 방안 문서가 도움이 안 됐다는 의견(.feedback/negative.json)을 묶어, 여러 이슈에서 되풀이된 문제의 개선안을 .feedback/proposal.json 에 쓴다. 주간 프롬프트 개선 워크플로(.github/workflows/weekly-prompt-improvement.yml)가 사용한다.
 ---
 
 # Feedback Prompt Improver
 
-이슈 설명 문서를 읽은 사람들이 "도움 안 됨", "분석 오류"를 고르고 남긴 의견에서 **되풀이되는 문제**를 찾아, 앞으로 문서를 만들 Claude 가 따를 규칙으로 바꾼다. 결과는 PR 로 올라가고 사용자가 머지해야 적용된다.
+이슈 설명 문서와 해결 방안 문서를 읽은 사람들이 "도움 안 됨", "내용 오류"를 고르고 남긴 의견에서 **되풀이되는 문제**를 찾아, 앞으로 문서를 만들 Claude 가 따를 규칙으로 바꾼다. 결과는 PR 로 올라가고 사용자가 머지해야 적용된다.
 
 ## 지킬 것
 
@@ -15,9 +15,9 @@ description: 이슈 설명 문서가 도움이 안 됐다는 의견(.feedback/ne
 
 ## 1. 자료 읽기
 
-- `.feedback/negative.json`: `minimum_issues`(되풀이로 보는 최소 이슈 수), `maximum_rules`(대상마다 둘 수 있는 규칙 수), `opinions`(id, 이슈 키, 투표, 의견)
+- `.feedback/negative.json`: `minimum_issues`(되풀이로 보는 최소 이슈 수), `maximum_rules`(대상마다 둘 수 있는 규칙 수), `opinions`(id, 이슈 키, `document`: 의견을 남긴 문서, 투표, 의견)
 - `.github/prompt-improvements/improvements.json`: 지금 적용 중인 규칙
-- `.claude/skills/issue-explainer/SKILL.md`(분석), `.claude/skills/issue-doc-writer/SKILL.md`(문서 작성): 규칙이 더해질 스킬
+- `.claude/skills/issue-explainer/SKILL.md`(분석), `.claude/skills/issue-doc-writer/SKILL.md`(문서 작성), `.claude/skills/issue-solution-planner/SKILL.md`(해결 방안), `.claude/skills/issue-test-writer/SKILL.md`(테스트 작성): 규칙이 더해질 스킬
 
 ## 2. 묶고 고르기
 
@@ -25,7 +25,10 @@ description: 이슈 설명 문서가 도움이 안 됐다는 의견(.feedback/ne
 2. **서로 다른 이슈가 `minimum_issues` 개 이상**인 묶음만 남긴다. 한 이슈에 의견이 여러 개여도 하나로 센다. 스크립트가 근거를 다시 세어 모자라면 버린다. 수를 맞추려고 다른 문제를 묶지 않는다.
 3. 묶음마다 어디를 고칠지 정한다.
    - `issue-explainer`: 원인이 틀림, 관련 파일이 빠짐, 근거 부족처럼 **분석 내용**의 문제
-   - `issue-doc-writer`: 어려운 말, 너무 긴 설명, 그림이 이해되지 않음처럼 **표현**의 문제
+   - `issue-doc-writer`: 어려운 말, 너무 긴 설명, 그림이 이해되지 않음처럼 이슈 설명 문서의 **표현** 문제
+   - `issue-solution-planner`: 고치는 방법이 맞지 않음, 바꿀 파일이나 통과 기준이 빠짐, 해결 방안의 설명이 어려움처럼 **해결 방안**의 문제
+   - `issue-test-writer`: 이슈를 제대로 확인하지 않음, 빠진 경우가 있음처럼 **테스트 코드**의 문제
+   - `document` 가 "해결 방안"이어도 원인 분석이 틀렸다는 의견이면 `issue-explainer` 를 고친다
 4. 이미 스킬이나 적용 중인 규칙에 있으면 새로 만들지 않는다. 있는데도 되풀이되면 기존 규칙을 더 분명하게 고친다.
 
 ## 3. 규칙 쓰기

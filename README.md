@@ -5,21 +5,13 @@
 
 ## 진행 순서
 
-```
-이슈 등록 ─→ 이슈 설명 문서 ─→ 해결 방안 문서, 이슈 댓글 ─→ 테스트 작성(수정 전 실패 확인)
-                                                        │
-                                       사용자 검토 ① 해결 방안 문서의 버튼
-        ┌──────────────────────┬────────────────────────┤
-  이슈 분석 다시      테스트 코드 다시 작성      해결 방안 구현 및 테스트
-                                                        │
-                              구현 ⇄ 테스트 (최대 3회) ─→ PR ─→ CI 테스트, 코드 리뷰
-                                                        │
-                                       사용자 검토 ② PR 에서 /fix 또는 머지(CI 통과 필요)
-```
+![이슈 등록부터 머지까지의 단계, 워크플로 파일, 단계마다 쓰는 Claude 스킬](docs/issue-workflow.svg)
 
 | 단계 | 사용자가 하는 일 | 워크플로 | 스킬(프롬프트) |
 |---|---|---|---|
-| 이슈 분석, 설명 문서 | 이슈 등록 | `issue-opened.yml` → `issue-analysis.yml` | `issue-explainer`, `issue-doc-writer` |
+| 원인 모듈 고르기 | 이슈 등록 | `issue-opened.yml` → `issue-analysis.yml` | `issue-module-picker` |
+| 이슈 분석 | | `issue-analysis.yml` | `issue-explainer` |
+| 설명 문서 작성 | | `issue-analysis.yml` | `issue-doc-writer` |
 | 해결 방안 문서, 이슈 댓글 | | `solution-prepare.yml` | `issue-solution-planner` |
 | 테스트 작성, 수정 전 실패 확인 | | `test-prepare.yml` | `issue-test-writer` |
 | 사용자 검토 ① | 해결 방안 문서의 버튼 3개 중 하나 | `user-review.yml` | |
@@ -29,7 +21,7 @@
 | 코드 리뷰 | | `code-review.yml` | `issue-code-reviewer` |
 | 사용자 검토 ② | PR 에 `/fix 요청 내용` 댓글 또는 머지 | `pr-change-request.yml` | `issue-change-request-fixer` |
 | 매주 프롬프트 개선 | 개선안 PR 확인 후 머지 | `weekly-prompt-improvement.yml` | `feedback-prompt-improver` |
-| 모듈 관계도 설명 만들기 | 필요할 때 직접 실행 | `module-map-build.yml` | `.github/kb/MODULE_PROMPT.md` |
+| 모듈 관계도 설명 만들기 | 필요할 때 직접 실행 | `module-map-build.yml` | `module-map-writer` |
 
 순서, 조건, 반복은 워크플로(`.github/workflows/`)가 정하고 Claude 가 할 일은 스킬(`.claude/skills/<이름>/SKILL.md`)에만 적습니다.
 
@@ -58,7 +50,7 @@
 
 ## 매주 프롬프트 개선
 
-매주 월요일 09:00(한국 시간)에 최근 8주의 "도움 안 됨", "분석 오류" 의견을 모읍니다. **서로 다른 이슈 2건 이상**에서 되풀이된 문제만 규칙으로 바꿔 PR 을 만들고, 머지하면 `.github/prompt-improvements/` 에 저장돼 다음 이슈부터 적용됩니다. 되풀이된 것이 없으면 PR 을 만들지 않습니다.
+매주 월요일 09:00(한국 시간)에 최근 8주의 이슈 설명 문서와 해결 방안 문서에 남은 "도움 안 됨", "분석 오류", "내용 오류" 의견을 모읍니다. **서로 다른 이슈 2건 이상**에서 되풀이된 문제만 규칙으로 바꿔 PR 을 만들고, 머지하면 `.github/prompt-improvements/` 에 저장돼 다음 이슈부터 적용됩니다. 되풀이된 것이 없으면 PR 을 만들지 않습니다.
 
 - 기간, 최소 이슈 수, 규칙 수는 `.github/doc-feedback/config.json` 의 `feedback_*` 값으로 바꿉니다.
 - 공개 저장소는 60일 동안 활동이 없으면 GitHub 가 예약 실행을 끕니다. Actions → **Weekly Prompt Improvement** → Enable workflow 로 다시 켭니다.
@@ -80,7 +72,9 @@
 
 ## 문서 투표와 의견
 
-문서 오른쪽 아래에서 도움이 됐는지 고르고 의견을 남길 수 있습니다. 저장한 뒤에도 바꿀 수 있고 마지막 내용만 남습니다. 열람, 투표, 예측 파일, 검토 요청은 구글 시트에 `KB-이슈번호` 로 쌓입니다(`view`, `vote`, `manifest`, `user_review` 탭).
+이슈 설명 문서는 오른쪽 아래에서, 해결 방안 문서는 맨 아래 **문서 의견**에서 도움이 됐는지 고르고 의견을 남길 수 있습니다. 저장한 뒤에도 바꿀 수 있고 마지막 내용만 남습니다. 열람, 투표, 예측 파일, 검토 요청은 구글 시트에 `KB-이슈번호` 로 쌓입니다(`view`, `vote`, `manifest`, `user_review` 탭). 해결 방안 문서의 열람과 투표는 `KBS-이슈번호` 로 따로 쌓입니다.
+
+의견은 다음 이슈부터 쓰는 프롬프트를 고치는 데만 씁니다. 지금 이슈의 해결 방안이나 테스트를 바꾸려면 해결 방안 문서의 **사용자 검토**에서 요청합니다.
 
 ## 모듈 관계도
 
