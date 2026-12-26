@@ -1,0 +1,32 @@
+{
+  "verdict": "merge",
+  "summary": "머지해도 됩니다. OMJob 의 `exitHandlerSpec` 을 만드는 두 곳 모두에 `mainPodSpec` 과 같은 `imagePullSecrets` 가 들어가고, 직렬화·CRD·오퍼레이터가 이 값을 종료 처리 Pod 까지 전달하는 것을 코드로 확인했습니다. 계획에 없는 변경이나 새로 생긴 문제는 찾지 못했습니다.",
+  "criteria": [
+    {
+      "id": "AC-1",
+      "met": true,
+      "reason": "`runPipeline` 이 쓰는 `buildOMJob` 은 `buildIngestionOMJobSpec` 을 부르고, 이 메서드의 `mainPodSpec` 과 `exitHandlerSpec` 이 같은 `k8sConfig.getImagePullSecrets()` 목록을 넣으므로 이름과 순서가 같다. `OMJob.toMap()` 은 두 spec 모두 `K8sJobUtils.buildPodSpecMap` 으로 변환하며, 여기서 `imagePullSecrets` 를 내보낸다. `omjob-crd.yaml` 의 `exitHandlerSpec` 에도 이 필드가 있고, 오퍼레이터의 `PodManager` 는 `getExitHandlerSpec()` 을 `buildPod` 에 넘겨 `withImagePullSecrets` 로 Pod 에 넣는다."
+    },
+    {
+      "id": "AC-2",
+      "met": true,
+      "reason": "`buildCronOMJob` 도 같은 `buildIngestionOMJobSpec` 을 쓰고, `CronOMJob.toMap()` 이 `exitHandlerSpec` 을 `K8sJobUtils.buildPodSpecMap` 으로 변환한다. `cronomjob-crd.yaml` 의 `exitHandlerSpec` 에 필드가 있으며, `CronOMJobReconciler.deepCopyPodSpec` 이 OMJob 을 만들 때 `imagePullSecrets` 를 복사한다."
+    },
+    {
+      "id": "AC-3",
+      "met": true,
+      "reason": "`runApplicationFlow` 가 쓰는 `buildApplicationOMJob` 의 `exitHandlerSpec` 에도 `mainPodSpec` 과 같은 식으로 `imagePullSecrets` 를 넣었다. 이후 변환과 Pod 생성 경로는 AC-1 과 같다."
+    },
+    {
+      "id": "AC-4",
+      "met": true,
+      "reason": "설정이 비어 있으면 `K8sPipelineClientConfig.parseImagePullSecrets` 가 `null` 이 아닌 빈 목록을 돌려주므로 `isEmpty()` 호출이 안전하고, 두 spec 에 `null` 이 들어간다. `K8sJobUtils.buildPodSpecMap` 은 `null` 이나 빈 목록이면 `imagePullSecrets` 키를 넣지 않는다."
+    }
+  ],
+  "findings": [],
+  "manual_checks": [
+    "실제 클러스터에서 이미지가 캐시되지 않은 노드로 수집 파이프라인(즉시·예약)과 애플리케이션을 실행해, `-exit` Pod 가 비공개 레지스트리의 이미지를 받아 끝나고 OMJob 이 정리되는지 확인한다. 테스트는 생성 요청에 담긴 spec 까지만 확인한다.",
+    "이미 배포된 CronOMJob 에는 옛 `exitHandlerSpec` 이 남아 있다. 서버를 업그레이드한 뒤 예약 파이프라인을 다시 배포하고 `exitHandlerSpec.imagePullSecrets` 가 들어갔는지 확인한다.",
+    "수정 전에 `ImagePullBackOff` 로 쌓인 OMJob 과 Pod 는 이 수정으로 바뀌지 않으므로, 남아 있으면 직접 정리할지 확인한다."
+  ]
+}
