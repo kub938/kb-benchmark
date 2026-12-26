@@ -1,0 +1,62 @@
+{
+  "verdict": "merge",
+  "summary": "머지해도 됩니다. 이슈의 재현 단계를 코드로 따라가 보면 출력이 더는 `catalog_a` 테이블로 해석되지 않고 `catalog_b` 테이블 생성으로 이어지며, 통과 기준 5개를 모두 만족합니다. 다만 3단 경로 이름, 점이 들어간 카탈로그 이름, `_` 가 들어간 카탈로그 이름에서는 잘못 해석되는 경우가 있으니, 해당하는 환경이 있으면 이어서 고치는 것이 좋습니다.",
+  "criteria": [
+    {
+      "id": "AC-1",
+      "met": true,
+      "reason": "`catalog_b.first_schema.table` 은 `databaseNamed` 가 true 라서 `trino_svc.catalog_b.first_schema.table` 패턴과 `.catalog_b.first_schema.table` 접미사로만 조회한다. 둘 다 `catalog_a` 테이블과 맞지 않아 `createMissingTable` 로 넘어가고, `tableLocation` 이 (`trino_svc`, `catalog_b`, `first_schema`, `table`) 위치로 생성을 요청한다. 입력이 먼저 만들어진 경우도 같다."
+    },
+    {
+      "id": "AC-2",
+      "met": true,
+      "reason": "카탈로그를 버리는 조회 세 가지(매핑 와일드카드, datasource 와일드카드, `schema.table` 접미사)가 모두 `!databaseNamed` 일 때만 실행된다. 네임스페이스 매핑과 datasource facet 유무에 관계없이 찾지 못하고, 자동 생성이 꺼져 있으면 `CREATION_DISABLED` 를 돌려준다."
+    },
+    {
+      "id": "AC-3",
+      "met": true,
+      "reason": "매핑이 있으면 `trino_svc.catalog_b.first_schema.table` 패턴, 없으면 `.catalog_b.first_schema.table` 접미사로 찾아 `catalog_b` 테이블만 맞는다."
+    },
+    {
+      "id": "AC-4",
+      "met": true,
+      "reason": "카탈로그가 적힌 이름은 접미사 앞에 점을 붙여 `%.b.first_schema.table` 로 조회하므로 `trino_svc.db_b.first_schema.table` 과 맞지 않고, `schema.table` 대체 조회도 실행되지 않는다."
+    },
+    {
+      "id": "AC-5",
+      "met": true,
+      "reason": "2단 이름과 Glue symlink 는 `parts.length` 가 2라서 `databaseNamed` 가 false 이다. 매핑된 서비스의 `service.%.schema.table` 조회와 `resolveBySchemaAndTable` 의 대체 조회가 그대로 실행된다."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "medium",
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageEntityResolver.java",
+      "line": 458,
+      "problem": "`parts.length >= 3` 이면 모두 카탈로그가 적힌 이름으로 보는데, `OpenLineageDatasetNameNormalizer` 는 점이 없는 세 단계 경로도 3단 이름으로 바꾼다. 이때 첫 단계는 카탈로그가 아니라 폴더 이름일 수 있다. 계획의 영향 목록에 없는 동작 변화이다.",
+      "scenario": "네임스페이스 `hdfs://nn`, 이름 `/warehouse/my_db/my_table` 은 `warehouse.my_db.my_table` 이 된다(`hdfs://` 는 `STORAGE_URI_SCHEMES` 에 없다). 전에는 `my_db.my_table` 접미사 조회로 기존 `hive_svc.default.my_db.my_table` 에 연결됐지만 이제 연결되지 않는다. 자동 생성이 켜져 있고 네임스페이스가 매핑되어 있으며 컬럼 정보가 있으면 `warehouse` database 아래에 중복 테이블이 생긴다.",
+      "suggestion": "`DatasetCandidate` 에 원래 이름이 점 형식이었는지를 담고, 경로에서 만든 3단 이름은 지금처럼 `schema.table` 대체 조회를 허용한다."
+    },
+    {
+      "severity": "medium",
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageEntityResolver.java",
+      "line": 461,
+      "problem": "카탈로그 이름에 점이 있으면 `split(\"\\\\.\")` 이 카탈로그를 쪼개 뒷부분만 `database` 로 쓴다. 쪼개는 방식은 전부터 있었지만, 전에는 `schema.table` 대체 조회가 이를 가려 주었고 이제는 그 조회를 하지 않는다.",
+      "scenario": "BigQuery 의 도메인 프로젝트 `example.com:proj.ds.orders` 는 `database` 가 `com:proj` 가 된다. 저장된 FQN 은 `bq_svc.\"example.com:proj\".ds.orders` 라서 `.com:proj.ds.orders` 와 맞지 않는다. 전에는 `ds.orders` 접미사로 연결됐지만 이제 미해결이 되거나, 자동 생성 조건이 맞으면 `com:proj` 라는 잘못된 database 아래에 테이블이 새로 생긴다.",
+      "suggestion": "마지막 두 단계를 뺀 앞부분 전체를 `FullyQualifiedName.quoteName` 으로 감싼 이름도 카탈로그 후보로 조회하고, `tableLocation` 도 같은 규칙을 쓰게 한다. `service.catalog.schema.table` 처럼 서비스가 앞에 붙은 4단 이름은 지금처럼 `parts[length - 3]` 으로도 조회해야 한다."
+    },
+    {
+      "severity": "medium",
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageEntityResolver.java",
+      "line": 508,
+      "problem": "조회 값의 `_` 를 이스케이프하지 않아 LIKE 에서 임의의 한 글자와 맞는다. 카탈로그 이름이 한 글자만 다르면 이슈와 같은 증상이 남는다. 전부터 있던 동작이고, 승인된 계획에서 이번 범위 밖으로 둔 것이다.",
+      "scenario": "`trino_svc.catalog-b.first_schema.table` 만 있을 때 `catalog_b.first_schema.table` 로 가는 이벤트를 보내면 `catalog-b` 테이블에 연결되고 `catalog_b` 테이블은 만들어지지 않는다. 입력이 `catalog-b` 쪽이면 자기 자신과 연결된다. 472줄의 접미사 조회도 같다.",
+      "suggestion": "후속 작업으로 `resolveBareTokenInService` 처럼 값을 `LikeEscape.escape` 로 감싸고 `ListFilterByFqnPattern(pattern, true)` 로 조회한다. `ListFilterByFqnSuffix` 에도 같은 이스케이프를 넣는다."
+    }
+  ],
+  "manual_checks": [
+    "실제 서버에서 이슈의 재현 단계대로 `POST /api/v1/openlineage/lineage` 를 보내 `catalog_b` 의 database, schema, 테이블이 만들어지고 `catalog_a` 에서 이어지는 lineage 가 저장되는지 확인한다. 추가된 테스트는 저장소와 `OpenLineageEntityCreator` 를 mock 으로 대신한다.",
+    "OpenLineage 의 카탈로그 이름과 OpenMetadata 의 database 이름이 다른 환경(예: `spark_catalog` 와 `default`)이 있는지 확인한다. 이런 환경에서는 기존 lineage 가 더는 연결되지 않거나 중복 테이블이 생긴다. 계획의 정책 질문에 적힌 내용이며, 승인 기록에는 이에 대한 답이 따로 없다.",
+    "이벤트에 `first_schema.table` 같은 2단 symlink 와 3단 데이터셋 이름이 함께 오는지 확인한다. symlink 를 먼저 조회하므로 이 경우에는 여전히 다른 카탈로그의 테이블에 연결될 수 있다. 계획의 영향 목록에 적힌 한계이다."
+  ]
+}
