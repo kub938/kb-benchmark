@@ -1,0 +1,11 @@
+{
+  "title": "파이프라인 태스크 태그를 태스크마다 조회하지 않고 일괄 조회",
+  "summary": "태그가 비어 있는 태스크의 FQN 을 모아 태그를 일괄 조회하고(DAO 가 대량이면 청크로 나눔), 용어집 파생 태그도 한 번에 읽어 태스크별로 합칩니다. 일괄 읽기에서는 모든 파이프라인의 태스크를 묶어 한 번만 조회하며, 태그를 요청했을 때 태스크 처리가 두 번 실행되던 것을 없앴습니다.",
+  "changes": [
+    {
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/PipelineRepository.java",
+      "change": "getTaskTags 를 일괄 조회로 바꾸고, 일괄 읽기에서 전체 태스크를 모아 한 번 호출하며, 태스크 처리의 중복 호출을 없앴습니다."
+    }
+  ],
+  "plan_differences": []
+}
