@@ -56,6 +56,7 @@
 - 쓰는 스키마 (5): schema:entity/ai/ aiApplication.json, llmModel.json, mcpServer.json, promptTemplate.json; schema:type/ include.json
 
 ## aiRegistryAPI.ts
+- 설명: AI 레지스트리 REST 클라이언트. patchRegistryAsset 과 transitionRegistryAsset 이 version 이 있으면 If-Match: W/"<version>" 헤더를 붙여 보낸다. 서버의 EntityETag 약한 ETag 형식과 짝이 된다.
 - 이 파일을 씀 (24): ui:components/Explore/ ExplorePage.interface.ts; ui:components/governance/ai-registry/ RegistryAssetActions.tsx, RegistryAssetField.tsx, RegistryAssetForm.constants.ts, RegistryAssetForm.tsx, RegistryAssetForm.types.ts, RegistryAssetForm.utils.ts, useRegistryReferences.ts; ui:constants/ aiRegistryPermissions.constants.ts; ui:hooks/governance/ useRegistryCreateTypes.ts; ui:pages/governance/ai-registry/ AIRegistryDetailPage.tsx, RegistryAssetHeader.tsx, RegistryBrowse.utils.ts, RegistryDetail.utils.ts, RegistryDetailContent.tsx, RegistryDetailEditor.tsx, RegistryLineage.tsx, RegistryMetadata.tsx, RegistryPresentation.constants.ts, RegistrySocialActions.tsx, RegistryStatus.utils.ts, RegistryVersionHistory.tsx; ui:utils/ EntityByFqnUtils.ts, EntityUtilClassBase.ts
 - 이 파일이 씀 (9): ui:constants/ constants.ts; ui:enums/ search.enum.ts; ui:interface/entity/ vote.interface.ts; ui:rest/ axiosClient.ts, searchAPI.ts; ui:utils/ DomainFilterUtils.ts, SearchPureUtils.ts, StringUtils.ts, elasticsearchQueryBuilder.ts
 - 쓰는 스키마 (7): schema:entity/ai/ aiApplication.json, aiSkill.json, llmModel.json, mcpServer.json, promptTemplate.json; schema:type/ entityHistory.json, entityReference.json

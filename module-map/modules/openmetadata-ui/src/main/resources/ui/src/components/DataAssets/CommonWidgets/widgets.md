@@ -47,6 +47,7 @@
 - 이 파일이 씀 (4): ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/DataAssets/CommonWidgets/ CommonWidgets.types.ts; ui:components/DataAssets/ReviewerLabelV2/ ReviewerLabelV2.tsx; ui:components/common/Skeleton/EntityDetailWidgetSkeleton/ EntityDetailWidgetSkeleton.component.tsx
 
 ## TagsWidget.tsx
+- 설명: 분류 태그 위젯. useGenericContext 의 data 와 useTierSplit 으로 태그를 고르고 useTagsUpdateHandler 의 onTagsChange 를 TagsContainerV2 의 onSelectionChange 에 연결한다. CommonWidgets 레지스트리가 렌더한다.
 - 이 파일을 씀 (1): ui:components/DataAssets/CommonWidgets/ CommonWidgets.registry.ts
 - 이 파일이 씀 (8): ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/Customization/GenericProvider/ GenericContext.ts; ui:components/DataAssets/CommonWidgets/ CommonWidgets.hooks.tsx, CommonWidgets.types.ts; ui:components/Tag/TagsContainerV2/ TagsContainerV2.tsx; ui:components/Tag/TagsViewer/ TagsViewer.interface.ts; ui:components/common/Skeleton/EntityDetailWidgetSkeleton/ EntityDetailWidgetSkeleton.component.tsx; ui:utils/ PermissionDerivation.ts
 - 쓰는 스키마 (1): schema:type/ tagLabel.json

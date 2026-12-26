@@ -3,6 +3,7 @@
 데이터 자산 상세 페이지 공통 우측 위젯. CommonWidgets 디스패처, 위젯 레지스트리, resolveWidgetKey, 태그·설명 갱신 훅(useTagsUpdateHandler)이 있다.
 
 ## CommonWidgets.hooks.tsx
+- 설명: 공통 위젯 훅. useTagsUpdateHandler 의 onTagsChange 가 선택 태그를 createTagObject 로 바꿔 onUpdate({...data, tags: [tier, ...tags]}) 로 저장하고, 용어집 용어이며 전파 설정이 켜져 있으면 확인 모달을 거친다. useTierSplit 은 티어와 일반 태그를 나눈다. TagsWidget, GlossaryWidget 이 쓰고 GenericContext 의 onUpdate 를 부른다.
 - 이 파일을 씀 (3): ui:components/DataAssets/CommonWidgets/widgets/ DescriptionWidget.tsx, GlossaryWidget.tsx, TagsWidget.tsx
 - 이 파일이 씀 (12): ui:components/AppRouter/ withSuspenseFallback.tsx; ui:components/Customization/GenericProvider/ GenericContext.ts; ui:components/DataAssets/CommonWidgets/ CommonWidgets.types.ts; ui:components/Glossary/GlossaryUpdateConfirmationModal/ GlossaryUpdateConfirmationModal.tsx; ui:constants/ Feeds.constants.ts; ui:enums/ entity.enum.ts; ui:rest/ settingConfigAPI.ts; ui:utils/ EntityVersionUtils.interface.ts, EntityVersionUtilsPure.ts, TablePureUtils.ts, TagsPureUtils.ts, ToastUtils.ts
 - 쓰는 스키마 (3): schema:entity/data/ glossaryTerm.json; schema:settings/ settings.json; schema:type/ tagLabel.json
