@@ -242,9 +242,10 @@ public class PermissionsResource {
           @QueryParam("ids")
           List<UUID> ids) {
     // User must have read access to policies
-    OperationContext operationContext =
-        new OperationContext(Entity.POLICY, MetadataOperation.VIEW_ALL);
     for (UUID id : ids) {
+      // Evaluation consumes the requested operations, so each policy needs a fresh context
+      OperationContext operationContext =
+          new OperationContext(Entity.POLICY, MetadataOperation.VIEW_ALL);
       ResourceContext<?> resourceContext = new ResourceContext(Entity.POLICY, id, null);
       authorizer.authorize(securityContext, operationContext, resourceContext);
     }
