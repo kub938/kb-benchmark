@@ -1,0 +1,8 @@
+{
+  "files": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestCaseResultRepository.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestCaseRepository.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/tags/TagLabelUtil.java"
+  ]
+}

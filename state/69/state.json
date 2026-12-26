@@ -1,0 +1,12 @@
+{
+  "issue": 69,
+  "revision": 0,
+  "status": "analyzed",
+  "code_repo": "open-metadata/OpenMetadata",
+  "code_sha": "98652e9b5b12c87fcdf67e82eee490190160b5c0",
+  "doc": "docs/issues/69-column-term-tag-blocks-test-result.html",
+  "doc_url": "https://kub938.github.io/kb-benchmark/issues/69-column-term-tag-blocks-test-result.html",
+  "solution_doc": "docs/solutions/69-column-term-tag-blocks-test-result.html",
+  "solution_url": "https://kub938.github.io/kb-benchmark/solutions/69-column-term-tag-blocks-test-result.html",
+  "approved": null
+}
