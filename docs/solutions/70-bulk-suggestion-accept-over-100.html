@@ -61,7 +61,534 @@
 <div class="card"><h3>영향을 받는 곳</h3><ul><li>제안이 많으면 요청이 건수만큼 순서대로 나가므로, 버튼의 로딩 상태가 지금보다 오래 유지됩니다. 도중에 화면을 벗어나거나 새로고침하면 남은 제안은 열린 상태로 남을 수 있습니다.</li><li>일괄 처리 후 다시 불러올 때 `limit` 은 처리 전 전체 건수입니다. 다른 사용자의 아직 로드되지 않았던 제안까지 한 번에 보일 수 있고, &#x27;+N more&#x27; 수가 서버 기준으로 갱신됩니다.</li><li>`updateDetails` 는 화면에 로드되지 않았던 제안도 성공했으면 발행됩니다. 이를 받는 `TableDetailsPageV1`, `SchemaTable` 의 갱신 결과를 확인해야 합니다.</li><li>`SuggestionsSlider` 는 호출 방식이 같아 바꾸지 않습니다. 일괄 처리 후 선택한 사용자는 지금처럼 해제됩니다.</li><li>`suggestionsAPI.test.ts`, `SuggestionsProvider.test.tsx` 와 관련 테스트의 `approveRejectAllSuggestions` 목(mock)은 새 반환 형식에 맞춰야 합니다. 로컬에서 바로 목록을 지우는 것을 전제한 테스트는 다시 불러온 결과를 확인하도록 바꿔야 합니다.</li></ul></div>
 <details class="code"><summary>고르지 않은 방법</summary><ul><li>`limit` 을 1000000 처럼 크게 올려 한 번에 조회 → 변경은 작지만 상한이 다시 생기고, 응답 하나가 지나치게 커질 수 있습니다.</li><li>처리한 뒤 열린 제안이 없어질 때까지 첫 페이지를 반복 조회 → 처리에 실패한 제안이 계속 첫 페이지에 남아 끝나지 않을 수 있습니다.</li><li>서버에 조건 기반 일괄 처리 API 를 새로 추가 → API 계약, 권한 검사, 서버 테스트까지 바뀌어 범위가 훨씬 큽니다. 기존 조회 API 가 필터와 커서를 이미 지원합니다.</li><li>성공한 ID 만 로컬 목록에서 제거 → 화면에 로드되지 않았던 제안까지 처리되므로 전체 건수와 &#x27;+N more&#x27; 를 직접 맞춰야 해 어긋나기 쉽습니다.</li></ul></details>
 <h2>통과 기준</h2><div class="card"><div class="scroll"><table class="review-table"><tr><th>기준</th><th>내용</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>한 사용자의 고른 종류 열린 제안이 여러 페이지(예: 100개씩 3페이지, 총 250개)에 걸쳐 있을 때 일괄 수락 또는 거절을 하면, 250개 모두에 대해 해당 동작(Approved 또는 Rejected)의 처리 요청이 한 번씩 나가야 한다. 중간 페이지의 목록이 비어 있어도 다음 커서가 있으면 그 뒤의 제안도 처리되어야 한다.</td></tr><tr><td><span class="nowrap">AC-2</span></td><td>설명 제안을 일괄 처리하면 목록 조회는 `suggestionType=Description`, 태그 제안은 `suggestionType=Tag` 로 요청되어야 하고, 응답에 다른 종류의 태스크가 섞여 있어도 그 태스크는 처리되지 않아야 한다.</td></tr><tr><td><span class="nowrap">AC-3</span></td><td>일괄 처리 중 일부 제안의 처리가 실패하면 나머지 제안은 계속 처리되어야 하고, 오류 토스트가 표시되어야 하며, 서버에 열린 상태로 남은 제안은 화면 목록에 계속 보여야 한다.</td></tr><tr><td><span class="nowrap">AC-4</span></td><td>설명 또는 태그 중 한 종류의 목록 조회가 실패하면 다른 종류는 처리되어야 하고, 오류 토스트가 표시되며, 처리되지 않은 제안은 화면에서 사라지지 않아야 한다.</td></tr><tr><td><span class="nowrap">AC-5</span></td><td>모든 제안의 처리가 성공하면 오류 토스트 없이, 다시 불러온 서버 결과에 따라 해당 사용자의 제안은 사라지고 다른 사용자의 제안은 남아야 한다. 수락이었다면 상세 화면 데이터가 갱신되어야 한다.</td></tr></table></div></div>
-<h2>테스트 코드</h2><div class="card">테스트를 쓰고 수정 전 코드에서 실패하는지 확인하고 있습니다. 끝나면 이 자리에 테스트 코드와 검토 버튼이 생깁니다. 이 화면은 저절로 바뀌지 않으므로 새로고침해 주세요.</div>
+<h2>테스트 코드</h2><div class="card"><h3>테스트가 확인하는 것</h3><div class="scroll"><table class="review-table"><tr><th>기준</th><th>확인하는 동작</th><th>수정 전 예상</th><th>수정 전 결과</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>열린 제안 250개가 여러 페이지(빈 페이지 포함)에 걸쳐 있어도 일괄 수락/거절이 모두를 한 번씩 처리한다.<br><code>accepts all 250 suggestions across pages, including those after an empty page</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-1</span></td><td>열린 제안 250개가 여러 페이지(빈 페이지 포함)에 걸쳐 있어도 일괄 수락/거절이 모두를 한 번씩 처리한다.<br><code>rejects all 250 tag suggestions across three pages</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-2</span></td><td>목록을 고른 종류로만 요청하고, 응답에 다른 종류가 섞여 있어도 처리하지 않는다.<br><code>asks the server only for Description and skips other types in the response</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-2</span></td><td>목록을 고른 종류로만 요청하고, 응답에 다른 종류가 섞여 있어도 처리하지 않는다.<br><code>asks the server only for Tag and skips other types in the response</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-3</span></td><td>한 제안의 처리가 실패해도 나머지는 처리되고, 오류가 표시되며, 실패한 제안은 목록에 남는다.<br><code>keeps the suggestion that failed listed, resolves the rest and shows an error</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-4</span></td><td>설명 목록 조회가 실패해도 태그는 처리되고, 오류가 표시되며, 설명 제안은 목록에 남는다.<br><code>processes tags and keeps descriptions listed when the description list request fails</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-5</span></td><td>모두 성공하면 오류 없이 그 사용자의 제안만 사라지고 상세 데이터가 갱신된다.<br><code>removes only that user and refreshes the details without an error when all succeed</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr><tr><td><span class="nowrap">AC-5</span></td><td>일괄 수락 후 화면에는 다른 사용자의 제안만 남는다(다시 불러오는 방식도 허용하도록 고친 기존 테스트).<br><code>handles acceptRejectAllSuggestions with active user</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr><tr><td><span class="nowrap">AC-5</span></td><td>일괄 수락 후 화면에는 다른 사용자의 제안만 남는다(다시 불러오는 방식도 허용하도록 고친 기존 테스트).<br><code>treats refs with the same user id but different names as one user</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr></table></div></div><details class="code"><summary>openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.acceptRejectAll.test.tsx</summary><pre><code>@@ -0,0 +1,340 @@
+<span class="diff-add">+/*</span>
+<span class="diff-add">+ *  Copyright 2026 Collate.</span>
+<span class="diff-add">+ *  Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span>
+<span class="diff-add">+ *  you may not use this file except in compliance with the License.</span>
+<span class="diff-add">+ *  You may obtain a copy of the License at</span>
+<span class="diff-add">+ *  http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="diff-add">+ *  Unless required by applicable law or agreed to in writing, software</span>
+<span class="diff-add">+ *  distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span>
+<span class="diff-add">+ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="diff-add">+ *  See the License for the specific language governing permissions and</span>
+<span class="diff-add">+ *  limitations under the License.</span>
+<span class="diff-add">+ */</span>
+<span class="diff-add">+import { useQueryClient } from &#x27;@tanstack/react-query&#x27;;</span>
+<span class="diff-add">+import { fireEvent, render, screen, waitFor } from &#x27;@testing-library/react&#x27;;</span>
+<span class="diff-add">+import { SuggestionAction } from &#x27;../../../enums/Suggestion.enum&#x27;;</span>
+<span class="diff-add">+import APIClient from &#x27;../../../rest/axiosClient&#x27;;</span>
+<span class="diff-add">+import { approveRejectAllSuggestions } from &#x27;../../../rest/suggestionsAPI&#x27;;</span>
+<span class="diff-add">+import {</span>
+<span class="diff-add">+  TaskEntityStatus,</span>
+<span class="diff-add">+  TaskResolutionType,</span>
+<span class="diff-add">+} from &#x27;../../../rest/tasksAPI&#x27;;</span>
+<span class="diff-add">+import { SuggestionType } from &#x27;../../../types/taskSuggestion&#x27;;</span>
+<span class="diff-add">+import { showErrorToast } from &#x27;../../../utils/ToastUtils&#x27;;</span>
+<span class="diff-add">+import SuggestionsProvider, {</span>
+<span class="diff-add">+  useSuggestionsContext,</span>
+<span class="diff-add">+} from &#x27;./SuggestionsProvider&#x27;;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(&#x27;../../../rest/axiosClient&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  __esModule: true,</span>
+<span class="diff-add">+  default: { get: jest.fn(), post: jest.fn() },</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(&#x27;@tanstack/react-query&#x27;, () =&gt; {</span>
+<span class="diff-add">+  const queryClient = { invalidateQueries: jest.fn() };</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  return {</span>
+<span class="diff-add">+    ...jest.requireActual(&#x27;@tanstack/react-query&#x27;),</span>
+<span class="diff-add">+    useQueryClient: () =&gt; queryClient,</span>
+<span class="diff-add">+  };</span>
+<span class="diff-add">+});</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(&#x27;../../../hooks/useFqn&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  useFqn: jest.fn().mockReturnValue({ fqn: &#x27;mockFQN&#x27;, entityFqn: &#x27;mockFQN&#x27; }),</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(&#x27;../../../utils/useRequiredParams&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  useRequiredParams: jest.fn().mockReturnValue({ entityType: &#x27;table&#x27; }),</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(&#x27;../../../hooks/usePubSub&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  usePub: jest.fn().mockReturnValue(jest.fn()),</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(&#x27;../../../context/PermissionProvider/PermissionProvider&#x27;, () =&gt; {</span>
+<span class="diff-add">+  const permissions = { table: { ViewAll: true } };</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  return { usePermissionProvider: () =&gt; ({ permissions }) };</span>
+<span class="diff-add">+});</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(&#x27;../../../utils/ToastUtils&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  showErrorToast: jest.fn(),</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+interface FakeTask {</span>
+<span class="diff-add">+  id: string;</span>
+<span class="diff-add">+  userId: string;</span>
+<span class="diff-add">+  type: &#x27;Description&#x27; | &#x27;Tag&#x27;;</span>
+<span class="diff-add">+  hidden?: boolean;</span>
+<span class="diff-add">+}</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const SERVER_PAGE_SIZE = 100;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const makeTasks = (</span>
+<span class="diff-add">+  prefix: string,</span>
+<span class="diff-add">+  count: number,</span>
+<span class="diff-add">+  type: FakeTask[&#x27;type&#x27;],</span>
+<span class="diff-add">+  extra: Partial&lt;FakeTask&gt; = {}</span>
+<span class="diff-add">+): FakeTask[] =&gt;</span>
+<span class="diff-add">+  Array.from({ length: count }, (_, index) =&gt; ({</span>
+<span class="diff-add">+    id: `${prefix}-${index}`,</span>
+<span class="diff-add">+    userId: &#x27;user-1&#x27;,</span>
+<span class="diff-add">+    type,</span>
+<span class="diff-add">+    ...extra,</span>
+<span class="diff-add">+  }));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const toServerTask = ({ id, userId, type }: FakeTask) =&gt; ({</span>
+<span class="diff-add">+  id,</span>
+<span class="diff-add">+  about: { type: &#x27;table&#x27;, fullyQualifiedName: &#x27;mockFQN&#x27; },</span>
+<span class="diff-add">+  payload: {</span>
+<span class="diff-add">+    fieldPath: `columns.${id}.${type === &#x27;Tag&#x27; ? &#x27;tags&#x27; : &#x27;description&#x27;}`,</span>
+<span class="diff-add">+    suggestionType: type,</span>
+<span class="diff-add">+    suggestedValue: type === &#x27;Tag&#x27; ? &#x27;[{&quot;tagFQN&quot;:&quot;PII.Sensitive&quot;}]&#x27; : id,</span>
+<span class="diff-add">+  },</span>
+<span class="diff-add">+  status: TaskEntityStatus.Open,</span>
+<span class="diff-add">+  createdBy: { id: userId, name: userId, type: &#x27;user&#x27; },</span>
+<span class="diff-add">+});</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+// A `/tasks` endpoint with server side filters, a keyset cursor and resolve.</span>
+<span class="diff-add">+// `hidden` tasks are scanned into a page but dropped from its data, like the</span>
+<span class="diff-add">+// server&#x27;s permission filter does.</span>
+<span class="diff-add">+const startFakeServer = (</span>
+<span class="diff-add">+  tasks: FakeTask[],</span>
+<span class="diff-add">+  {</span>
+<span class="diff-add">+    failResolve = [],</span>
+<span class="diff-add">+    failListType,</span>
+<span class="diff-add">+  }: { failResolve?: string[]; failListType?: FakeTask[&#x27;type&#x27;] } = {}</span>
+<span class="diff-add">+) =&gt; {</span>
+<span class="diff-add">+  const resolved: { id: string; resolutionType: string }[] = [];</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  (APIClient.get as jest.Mock).mockImplementation(async (_, { params }) =&gt; {</span>
+<span class="diff-add">+    if (</span>
+<span class="diff-add">+      failListType &amp;&amp;</span>
+<span class="diff-add">+      params.createdById &amp;&amp;</span>
+<span class="diff-add">+      params.suggestionType === failListType</span>
+<span class="diff-add">+    ) {</span>
+<span class="diff-add">+      throw new Error(&#x27;list failed&#x27;);</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+    const types: string[] | undefined = params.suggestionType?.split(&#x27;,&#x27;);</span>
+<span class="diff-add">+    const matching = tasks</span>
+<span class="diff-add">+      .map((task, index) =&gt; ({ task, index }))</span>
+<span class="diff-add">+      .filter(</span>
+<span class="diff-add">+        ({ task }) =&gt;</span>
+<span class="diff-add">+          !resolved.some(({ id }) =&gt; id === task.id) &amp;&amp;</span>
+<span class="diff-add">+          (!params.createdById || task.userId === params.createdById) &amp;&amp;</span>
+<span class="diff-add">+          (!types || types.includes(task.type))</span>
+<span class="diff-add">+      );</span>
+<span class="diff-add">+    const rest = matching.filter(</span>
+<span class="diff-add">+      ({ index }) =&gt; index &gt; Number(params.after ?? -1)</span>
+<span class="diff-add">+    );</span>
+<span class="diff-add">+    const page = rest.slice(</span>
+<span class="diff-add">+      0,</span>
+<span class="diff-add">+      Math.min(params.limit ?? SERVER_PAGE_SIZE, SERVER_PAGE_SIZE)</span>
+<span class="diff-add">+    );</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    return {</span>
+<span class="diff-add">+      data: {</span>
+<span class="diff-add">+        data: page</span>
+<span class="diff-add">+          .filter(({ task }) =&gt; !task.hidden)</span>
+<span class="diff-add">+          .map(({ task }) =&gt; toServerTask(task)),</span>
+<span class="diff-add">+        paging: {</span>
+<span class="diff-add">+          total: matching.filter(({ task }) =&gt; !task.hidden).length,</span>
+<span class="diff-add">+          after:</span>
+<span class="diff-add">+            rest.length &gt; page.length</span>
+<span class="diff-add">+              ? String(page[page.length - 1].index)</span>
+<span class="diff-add">+              : undefined,</span>
+<span class="diff-add">+        },</span>
+<span class="diff-add">+      },</span>
+<span class="diff-add">+    };</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  (APIClient.post as jest.Mock).mockImplementation(</span>
+<span class="diff-add">+    async (url: string, body: { resolutionType: string }) =&gt; {</span>
+<span class="diff-add">+      const id = url.split(&#x27;/&#x27;)[2];</span>
+<span class="diff-add">+      if (failResolve.includes(id)) {</span>
+<span class="diff-add">+        throw new Error(&#x27;409 Conflict&#x27;);</span>
+<span class="diff-add">+      }</span>
+<span class="diff-add">+      resolved.push({ id, resolutionType: body.resolutionType });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      return { data: { id } };</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+  );</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  return resolved;</span>
+<span class="diff-add">+};</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const TestComponent = () =&gt; {</span>
+<span class="diff-add">+  const { suggestions, onUpdateActiveUser, acceptRejectAllSuggestions } =</span>
+<span class="diff-add">+    useSuggestionsContext();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  return (</span>
+<span class="diff-add">+    &lt;&gt;</span>
+<span class="diff-add">+      &lt;button</span>
+<span class="diff-add">+        onClick={() =&gt;</span>
+<span class="diff-add">+          onUpdateActiveUser({ id: &#x27;user-1&#x27;, name: &#x27;user-1&#x27;, type: &#x27;user&#x27; })</span>
+<span class="diff-add">+        }&gt;</span>
+<span class="diff-add">+        Active User</span>
+<span class="diff-add">+      &lt;/button&gt;</span>
+<span class="diff-add">+      &lt;button</span>
+<span class="diff-add">+        onClick={() =&gt; acceptRejectAllSuggestions(SuggestionAction.Accept)}&gt;</span>
+<span class="diff-add">+        Accept All</span>
+<span class="diff-add">+      &lt;/button&gt;</span>
+<span class="diff-add">+      &lt;div data-testid=&quot;ids&quot;&gt;</span>
+<span class="diff-add">+        {suggestions</span>
+<span class="diff-add">+          .map((suggestion) =&gt; suggestion.id)</span>
+<span class="diff-add">+          .sort()</span>
+<span class="diff-add">+          .join(&#x27;,&#x27;)}</span>
+<span class="diff-add">+      &lt;/div&gt;</span>
+<span class="diff-add">+    &lt;/&gt;</span>
+<span class="diff-add">+  );</span>
+<span class="diff-add">+};</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const listedIds = () =&gt; screen.getByTestId(&#x27;ids&#x27;).textContent;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const acceptAllForUser = async (initialIds: string) =&gt; {</span>
+<span class="diff-add">+  render(</span>
+<span class="diff-add">+    &lt;SuggestionsProvider&gt;</span>
+<span class="diff-add">+      &lt;TestComponent /&gt;</span>
+<span class="diff-add">+    &lt;/SuggestionsProvider&gt;</span>
+<span class="diff-add">+  );</span>
+<span class="diff-add">+  await waitFor(() =&gt; expect(listedIds()).toBe(initialIds));</span>
+<span class="diff-add">+  fireEvent.click(screen.getByText(&#x27;Active User&#x27;));</span>
+<span class="diff-add">+  fireEvent.click(screen.getByText(&#x27;Accept All&#x27;));</span>
+<span class="diff-add">+};</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const MIXED_TASKS: FakeTask[] = [</span>
+<span class="diff-add">+  { id: &#x27;other-1&#x27;, userId: &#x27;user-2&#x27;, type: &#x27;Description&#x27; },</span>
+<span class="diff-add">+  ...makeTasks(&#x27;desc&#x27;, 3, &#x27;Description&#x27;),</span>
+<span class="diff-add">+  ...makeTasks(&#x27;tag&#x27;, 2, &#x27;Tag&#x27;),</span>
+<span class="diff-add">+];</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const ALL_MIXED_IDS = &#x27;desc-0,desc-1,desc-2,other-1,tag-0,tag-1&#x27;;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+describe(&#x27;accept all / reject all suggestions&#x27;, () =&gt; {</span>
+<span class="diff-add">+  it(&#x27;accepts all 250 suggestions across pages, including those after an empty page&#x27;, async () =&gt; {</span>
+<span class="diff-add">+    const before = makeTasks(&#x27;first&#x27;, 100, &#x27;Description&#x27;);</span>
+<span class="diff-add">+    const hidden = makeTasks(&#x27;hidden&#x27;, 100, &#x27;Description&#x27;, { hidden: true });</span>
+<span class="diff-add">+    const after = makeTasks(&#x27;later&#x27;, 150, &#x27;Description&#x27;);</span>
+<span class="diff-add">+    const resolved = startFakeServer([...before, ...hidden, ...after]);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await approveRejectAllSuggestions(</span>
+<span class="diff-add">+      &#x27;user-1&#x27;,</span>
+<span class="diff-add">+      &#x27;mockFQN&#x27;,</span>
+<span class="diff-add">+      SuggestionType.SuggestDescription,</span>
+<span class="diff-add">+      SuggestionAction.Accept</span>
+<span class="diff-add">+    );</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    expect(resolved.map(({ id }) =&gt; id).sort()).toEqual(</span>
+<span class="diff-add">+      [...before, ...after].map(({ id }) =&gt; id).sort()</span>
+<span class="diff-add">+    );</span>
+<span class="diff-add">+    expect(</span>
+<span class="diff-add">+      new Set(resolved.map(({ resolutionType }) =&gt; resolutionType))</span>
+<span class="diff-add">+    ).toEqual(new Set([TaskResolutionType.Approved]));</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  it(&#x27;rejects all 250 tag suggestions across three pages&#x27;, async () =&gt; {</span>
+<span class="diff-add">+    const tasks = makeTasks(&#x27;tag&#x27;, 250, &#x27;Tag&#x27;);</span>
+<span class="diff-add">+    const resolved = startFakeServer(tasks);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await approveRejectAllSuggestions(</span>
+<span class="diff-add">+      &#x27;user-1&#x27;,</span>
+<span class="diff-add">+      &#x27;mockFQN&#x27;,</span>
+<span class="diff-add">+      SuggestionType.SuggestTagLabel,</span>
+<span class="diff-add">+      SuggestionAction.Reject</span>
+<span class="diff-add">+    );</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    expect(resolved.map(({ id }) =&gt; id).sort()).toEqual(</span>
+<span class="diff-add">+      tasks.map(({ id }) =&gt; id).sort()</span>
+<span class="diff-add">+    );</span>
+<span class="diff-add">+    expect(</span>
+<span class="diff-add">+      new Set(resolved.map(({ resolutionType }) =&gt; resolutionType))</span>
+<span class="diff-add">+    ).toEqual(new Set([TaskResolutionType.Rejected]));</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  it.each([</span>
+<span class="diff-add">+    [&#x27;Description&#x27;, SuggestionType.SuggestDescription, [&#x27;desc-1&#x27;, &#x27;desc-2&#x27;]],</span>
+<span class="diff-add">+    [&#x27;Tag&#x27;, SuggestionType.SuggestTagLabel, [&#x27;tag-1&#x27;, &#x27;tag-2&#x27;]],</span>
+<span class="diff-add">+  ])(</span>
+<span class="diff-add">+    &#x27;asks the server only for %s and skips other types in the response&#x27;,</span>
+<span class="diff-add">+    async (serverType, suggestionType, expectedIds) =&gt; {</span>
+<span class="diff-add">+      (APIClient.get as jest.Mock).mockResolvedValue({</span>
+<span class="diff-add">+        data: {</span>
+<span class="diff-add">+          data: (</span>
+<span class="diff-add">+            [</span>
+<span class="diff-add">+              [&#x27;desc-1&#x27;, &#x27;Description&#x27;],</span>
+<span class="diff-add">+              [&#x27;tag-1&#x27;, &#x27;Tag&#x27;],</span>
+<span class="diff-add">+              [&#x27;desc-2&#x27;, &#x27;Description&#x27;],</span>
+<span class="diff-add">+              [&#x27;tag-2&#x27;, &#x27;Tag&#x27;],</span>
+<span class="diff-add">+            ] as const</span>
+<span class="diff-add">+          ).map(([id, type]) =&gt;</span>
+<span class="diff-add">+            toServerTask({ id, type, userId: &#x27;user-1&#x27; })</span>
+<span class="diff-add">+          ),</span>
+<span class="diff-add">+          paging: {},</span>
+<span class="diff-add">+        },</span>
+<span class="diff-add">+      });</span>
+<span class="diff-add">+      (APIClient.post as jest.Mock).mockResolvedValue({ data: {} });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      await approveRejectAllSuggestions(</span>
+<span class="diff-add">+        &#x27;user-1&#x27;,</span>
+<span class="diff-add">+        &#x27;mockFQN&#x27;,</span>
+<span class="diff-add">+        suggestionType,</span>
+<span class="diff-add">+        SuggestionAction.Accept</span>
+<span class="diff-add">+      );</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      expect(</span>
+<span class="diff-add">+        (APIClient.get as jest.Mock).mock.calls.map(</span>
+<span class="diff-add">+          ([, config]) =&gt; config.params.suggestionType</span>
+<span class="diff-add">+        )</span>
+<span class="diff-add">+      ).toEqual([serverType]);</span>
+<span class="diff-add">+      expect(</span>
+<span class="diff-add">+        (APIClient.post as jest.Mock).mock.calls.map(([url]) =&gt; url)</span>
+<span class="diff-add">+      ).toEqual(expectedIds.map((id) =&gt; `/tasks/${id}/resolve`));</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+  );</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  it(&#x27;removes only that user and refreshes the details without an error when all succeed&#x27;, async () =&gt; {</span>
+<span class="diff-add">+    startFakeServer(MIXED_TASKS);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await acceptAllForUser(ALL_MIXED_IDS);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await waitFor(() =&gt; expect(listedIds()).toBe(&#x27;other-1&#x27;));</span>
+<span class="diff-add">+    await waitFor(() =&gt;</span>
+<span class="diff-add">+      expect(useQueryClient().invalidateQueries).toHaveBeenCalledWith({</span>
+<span class="diff-add">+        queryKey: [&#x27;table&#x27;, &#x27;mockFQN&#x27;],</span>
+<span class="diff-add">+      })</span>
+<span class="diff-add">+    );</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    expect(showErrorToast).not.toHaveBeenCalled();</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  it(&#x27;keeps the suggestion that failed listed, resolves the rest and shows an error&#x27;, async () =&gt; {</span>
+<span class="diff-add">+    const resolved = startFakeServer(MIXED_TASKS, { failResolve: [&#x27;desc-1&#x27;] });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await acceptAllForUser(ALL_MIXED_IDS);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await waitFor(() =&gt; expect(showErrorToast).toHaveBeenCalled());</span>
+<span class="diff-add">+    await waitFor(() =&gt; expect(listedIds()).toBe(&#x27;desc-1,other-1&#x27;));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    expect(resolved.map(({ id }) =&gt; id).sort()).toEqual([</span>
+<span class="diff-add">+      &#x27;desc-0&#x27;,</span>
+<span class="diff-add">+      &#x27;desc-2&#x27;,</span>
+<span class="diff-add">+      &#x27;tag-0&#x27;,</span>
+<span class="diff-add">+      &#x27;tag-1&#x27;,</span>
+<span class="diff-add">+    ]);</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  it(&#x27;processes tags and keeps descriptions listed when the description list request fails&#x27;, async () =&gt; {</span>
+<span class="diff-add">+    const resolved = startFakeServer(MIXED_TASKS, {</span>
+<span class="diff-add">+      failListType: &#x27;Description&#x27;,</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await acceptAllForUser(ALL_MIXED_IDS);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await waitFor(() =&gt; expect(showErrorToast).toHaveBeenCalled());</span>
+<span class="diff-add">+    await waitFor(() =&gt;</span>
+<span class="diff-add">+      expect(listedIds()).toBe(&#x27;desc-0,desc-1,desc-2,other-1&#x27;)</span>
+<span class="diff-add">+    );</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    expect(resolved.map(({ id }) =&gt; id).sort()).toEqual([&#x27;tag-0&#x27;, &#x27;tag-1&#x27;]);</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+});</span></code></pre></details><details class="code"><summary>openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.test.tsx</summary><pre><code>@@ -59,10 +59,34 @@ jest.mock(&#x27;../../../rest/suggestionsAPI&#x27;, () =&gt; ({
+   getSuggestionsList: jest.fn(),
+   getSuggestionsByUserId: jest.fn(),
+   fetchSuggestionsByUserId: jest.fn(),
+<span class="diff-del">-  approveRejectAllSuggestions: jest.fn().mockResolvedValue({}),</span>
+<span class="diff-add">+  approveRejectAllSuggestions: jest.fn(</span>
+<span class="diff-add">+    jest.requireActual(&#x27;../../../rest/suggestionsAPI&#x27;)</span>
+<span class="diff-add">+      .approveRejectAllSuggestions</span>
+<span class="diff-add">+  ),</span>
+   updateSuggestionStatus: jest.fn().mockResolvedValue({}),
+ }));
+ 
+<span class="diff-add">+// Accept-all runs for real, so each type finds one task and resolves it.</span>
+<span class="diff-add">+jest.mock(&#x27;../../../rest/axiosClient&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  __esModule: true,</span>
+<span class="diff-add">+  default: {</span>
+<span class="diff-add">+    get: jest.fn().mockResolvedValue({</span>
+<span class="diff-add">+      data: {</span>
+<span class="diff-add">+        data: [</span>
+<span class="diff-add">+          {</span>
+<span class="diff-add">+            id: &#x27;1&#x27;,</span>
+<span class="diff-add">+            payload: { suggestionType: &#x27;Description&#x27; },</span>
+<span class="diff-add">+            status: &#x27;Open&#x27;,</span>
+<span class="diff-add">+          },</span>
+<span class="diff-add">+          { id: &#x27;2&#x27;, payload: { suggestionType: &#x27;Tag&#x27; }, status: &#x27;Open&#x27; },</span>
+<span class="diff-add">+        ],</span>
+<span class="diff-add">+        paging: {},</span>
+<span class="diff-add">+      },</span>
+<span class="diff-add">+    }),</span>
+<span class="diff-add">+    post: jest.fn().mockResolvedValue({ data: {} }),</span>
+<span class="diff-add">+  },</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+</span>
+ jest.mock(&#x27;../../../context/PermissionProvider/PermissionProvider&#x27;, () =&gt; ({
+   usePermissionProvider: jest.fn().mockImplementation(() =&gt; ({
+     permissions: mockEntityPermissions,
+@@ -397,6 +421,13 @@ describe(&#x27;SuggestionsProvider&#x27;, () =&gt; {
+   });
+ 
+   it(&#x27;handles acceptRejectAllSuggestions with active user&#x27;, async () =&gt; {
+<span class="diff-add">+    (getSuggestionsList as jest.Mock)</span>
+<span class="diff-add">+      .mockResolvedValueOnce(mockPagingResponse)</span>
+<span class="diff-add">+      .mockResolvedValue({</span>
+<span class="diff-add">+        data: [MOCK_SUGGESTIONS[1]],</span>
+<span class="diff-add">+        paging: { total: 1, after: null, before: null },</span>
+<span class="diff-add">+      });</span>
+<span class="diff-add">+</span>
+     render(
+       &lt;SuggestionsProvider&gt;
+         &lt;TestComponent /&gt;
+@@ -430,7 +461,7 @@ describe(&#x27;SuggestionsProvider&#x27;, () =&gt; {
+       );
+     });
+ 
+<span class="diff-del">-    // Should optimistically remove user&#x27;s suggestions</span>
+<span class="diff-add">+    // Only the other user&#x27;s suggestion is left</span>
+     await waitFor(() =&gt; {
+       expect(screen.getByTestId(&#x27;suggestions-count&#x27;)).toHaveTextContent(&#x27;1&#x27;); // Removed 2 user suggestions
+     });
+@@ -439,17 +470,22 @@ describe(&#x27;SuggestionsProvider&#x27;, () =&gt; {
+   it(&#x27;treats refs with the same user id but different names as one user&#x27;, async () =&gt; {
+     // getTaskCreatedBy builds a minimal ref named after task.updatedBy when the
+     // expanded createdBy is missing, so one user can arrive under two names.
+<span class="diff-del">-    (getSuggestionsList as jest.Mock).mockResolvedValue({</span>
+<span class="diff-del">-      ...mockPagingResponse,</span>
+<span class="diff-del">-      data: [</span>
+<span class="diff-del">-        MOCK_SUGGESTIONS[0],</span>
+<span class="diff-del">-        MOCK_SUGGESTIONS[1],</span>
+<span class="diff-del">-        {</span>
+<span class="diff-del">-          ...MOCK_SUGGESTIONS[2],</span>
+<span class="diff-del">-          createdBy: { id: &#x27;1&#x27;, name: &#x27;ingestion-bot&#x27;, type: &#x27;user&#x27; },</span>
+<span class="diff-del">-        },</span>
+<span class="diff-del">-      ],</span>
+<span class="diff-del">-    });</span>
+<span class="diff-add">+    (getSuggestionsList as jest.Mock)</span>
+<span class="diff-add">+      .mockResolvedValueOnce({</span>
+<span class="diff-add">+        ...mockPagingResponse,</span>
+<span class="diff-add">+        data: [</span>
+<span class="diff-add">+          MOCK_SUGGESTIONS[0],</span>
+<span class="diff-add">+          MOCK_SUGGESTIONS[1],</span>
+<span class="diff-add">+          {</span>
+<span class="diff-add">+            ...MOCK_SUGGESTIONS[2],</span>
+<span class="diff-add">+            createdBy: { id: &#x27;1&#x27;, name: &#x27;ingestion-bot&#x27;, type: &#x27;user&#x27; },</span>
+<span class="diff-add">+          },</span>
+<span class="diff-add">+        ],</span>
+<span class="diff-add">+      })</span>
+<span class="diff-add">+      .mockResolvedValue({</span>
+<span class="diff-add">+        data: [MOCK_SUGGESTIONS[1]],</span>
+<span class="diff-add">+        paging: { total: 1, after: null, before: null },</span>
+<span class="diff-add">+      });</span>
+ 
+     render(
+       &lt;SuggestionsProvider&gt;</code></pre></details>
+<h2>사용자 검토</h2>
+<!-- 사용자 검토 패널 (render_solution_page.py 가 자동 삽입, 직접 수정하지 말 것) -->
+<style>
+  #user-review label { display: block; font-weight: 600; margin: 14px 0 4px; }
+  #user-review textarea, #user-review input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg); color: var(--text); font: inherit; }
+  #user-review textarea { resize: vertical; }
+  #user-review .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  #user-review button { padding: 9px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text);
+    font: inherit; font-weight: 600; cursor: pointer; }
+  #user-review button.primary { background: #1f5fd6; border-color: #1f5fd6; color: #fff; }
+  #user-review button:disabled { opacity: .5; cursor: default; }
+  #user-review .hint { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+  #user-review .result { margin: 14px 0 0; min-height: 1.6em; }
+  #user-review .result.error { color: var(--hot); }
+</style>
+<div class="card" id="user-review">
+  <p style="margin:0">해결 방안과 테스트 코드를 확인하고 다음에 할 일을 고르세요. <strong>이 테스트가 통과하면 이슈가 정말 해결된 것인지</strong>를 중심으로 보면 됩니다.</p>
+  <label for="ur-request">요청 내용</label>
+  <textarea id="ur-request" rows="5" maxlength="4000" placeholder="예: 하위 도메인이 2단계 이상일 때도 확인하는 테스트를 추가해 주세요"></textarea>
+  <p class="hint">해결 방법을 바꾸거나 위의 정할 것에 답하려면 <strong>이슈 분석 다시</strong>에 적어 주세요. 다시 만들 때는 꼭 적어야 하고, 구현할 때는 추가로 부탁할 것이 있을 때만 적으면 됩니다.</p>
+  <label for="ur-password">승인 비밀번호</label>
+  <input id="ur-password" type="password" autocomplete="off" maxlength="200">
+  <div class="actions">
+    <button type="button" data-action="reanalyze">이슈 분석 다시</button>
+    <button type="button" data-action="rewrite-tests">테스트 코드 다시 작성</button>
+    <button type="button" data-action="implement" class="primary">해결 방안 구현 및 테스트</button>
+  </div>
+  <p class="hint" id="ur-blocked" hidden></p>
+  <p class="result" role="status" aria-live="polite"></p>
+</div>
+<script type="application/json" id="user-review-config">{"sink_url": "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec", "issue": "KB-70", "revision": 1, "blocked": "", "actions_url": "https://github.com/kub938/kb-benchmark/actions"}</script>
+<script>
+(function () {
+  var config = JSON.parse(document.getElementById("user-review-config").textContent);
+  var panel = document.getElementById("user-review");
+  var request = document.getElementById("ur-request"), password = document.getElementById("ur-password");
+  var result = panel.querySelector(".result"), buttons = panel.querySelectorAll("button[data-action]");
+  var ERRORS = {
+    wrong_password: "승인 비밀번호가 맞지 않습니다.",
+    locked: "비밀번호를 여러 번 틀려 잠시 막혔습니다. 10분 뒤에 다시 시도해 주세요.",
+    request_required: "요청 내용을 적어 주세요.",
+    not_configured: "Apps Script 설정(GITHUB_DISPATCH_TOKEN, APPROVAL_PASSWORD)이 없습니다.",
+    unknown_type: "Apps Script가 예전 버전입니다. Code.gs를 새 버전으로 배포해 주세요."
+  };
+  var DONE = {
+    reanalyze: "이슈 분석을 다시 시작했습니다. 해결 방안까지 나오면 이슈에 새 댓글을 달아 드려요.",
+    "rewrite-tests": "테스트 코드를 다시 쓰기 시작했습니다. 끝나면 이 문서가 바뀝니다.",
+    implement: "구현과 테스트를 시작했습니다. 끝나면 이슈에 댓글로 알려 드려요."
+  };
+
+  function show(text, isError) { result.textContent = text; result.className = isError ? "result error" : "result"; }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].disabled = busy || (buttons[i].getAttribute("data-action") === "implement" && !!config.blocked);
+    }
+    request.disabled = password.disabled = busy;
+  }
+
+  function send(action) {
+    var text = request.value.trim();
+    if (action !== "implement" && !text) { show(ERRORS.request_required, true); request.focus(); return; }
+    if (!password.value) { show("승인 비밀번호를 입력해 주세요.", true); password.focus(); return; }
+    if (action === "implement" && !window.confirm("테스트를 승인하고 구현을 시작할까요? 승인한 테스트는 구현하는 동안 바뀌지 않습니다.")) return;
+    setBusy(true);
+    show("요청을 보내는 중...");
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(config.sink_url, { method: "POST", body: JSON.stringify({
+      type: "user_review", issue: config.issue, revision: config.revision, action: action, request: text, password: password.value }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        password.value = "";
+        if (!res.ok) { setBusy(false); show(ERRORS[res.error] || "요청 실패: " + res.error, true); return; }
+        show(DONE[action] + " ");
+        var link = document.createElement("a");
+        link.href = config.actions_url; link.target = "_blank"; link.rel = "noopener"; link.textContent = "진행 상황 보기";
+        result.appendChild(link);
+      })
+      // 응답만 받지 못했을 수 있으므로 바로 다시 누르지 않게 알린다
+      .catch(function () { setBusy(false); show("응답을 받지 못했습니다. 이미 시작됐을 수 있으니 Actions를 확인한 뒤 다시 눌러 주세요.", true); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { send(this.getAttribute("data-action")); };
+  }
+  if (config.blocked) {
+    var blocked = document.getElementById("ur-blocked");
+    blocked.hidden = false;
+    blocked.textContent = "지금은 구현을 시작할 수 없습니다. " + config.blocked;
+  }
+  setBusy(false);
+})();
+</script>
+
   <footer>이 문서는 이슈를 분석한 시점의 코드를 기준으로 한다.</footer>
 </main>
 </body>

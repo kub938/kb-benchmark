@@ -1,0 +1,68 @@
+{
+  "unsupported": "",
+  "tests": [
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.acceptRejectAll.test.tsx",
+      "names": [
+        "accepts all 250 suggestions across pages, including those after an empty page",
+        "rejects all 250 tag suggestions across three pages"
+      ],
+      "criteria": ["AC-1"],
+      "before_fix": "fail",
+      "description": "열린 제안 250개가 여러 페이지(빈 페이지 포함)에 걸쳐 있어도 일괄 수락/거절이 모두를 한 번씩 처리한다.",
+      "expected_failure": "첫 페이지의 100개만 처리되어 처리 요청 목록이 250개가 아니다."
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.acceptRejectAll.test.tsx",
+      "names": [
+        "asks the server only for Description and skips other types in the response",
+        "asks the server only for Tag and skips other types in the response"
+      ],
+      "criteria": ["AC-2"],
+      "before_fix": "fail",
+      "description": "목록을 고른 종류로만 요청하고, 응답에 다른 종류가 섞여 있어도 처리하지 않는다.",
+      "expected_failure": "요청의 suggestionType 이 undefined 이다."
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.acceptRejectAll.test.tsx",
+      "names": [
+        "keeps the suggestion that failed listed, resolves the rest and shows an error"
+      ],
+      "criteria": ["AC-3"],
+      "before_fix": "fail",
+      "description": "한 제안의 처리가 실패해도 나머지는 처리되고, 오류가 표시되며, 실패한 제안은 목록에 남는다.",
+      "expected_failure": "오류 토스트가 한 번도 호출되지 않는다."
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.acceptRejectAll.test.tsx",
+      "names": [
+        "processes tags and keeps descriptions listed when the description list request fails"
+      ],
+      "criteria": ["AC-4"],
+      "before_fix": "fail",
+      "description": "설명 목록 조회가 실패해도 태그는 처리되고, 오류가 표시되며, 설명 제안은 목록에 남는다.",
+      "expected_failure": "오류 토스트가 한 번도 호출되지 않는다."
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.acceptRejectAll.test.tsx",
+      "names": [
+        "removes only that user and refreshes the details without an error when all succeed"
+      ],
+      "criteria": ["AC-5"],
+      "before_fix": "pass",
+      "description": "모두 성공하면 오류 없이 그 사용자의 제안만 사라지고 상세 데이터가 갱신된다.",
+      "expected_failure": ""
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.test.tsx",
+      "names": [
+        "handles acceptRejectAllSuggestions with active user",
+        "treats refs with the same user id but different names as one user"
+      ],
+      "criteria": ["AC-5"],
+      "before_fix": "pass",
+      "description": "일괄 수락 후 화면에는 다른 사용자의 제안만 남는다(다시 불러오는 방식도 허용하도록 고친 기존 테스트).",
+      "expected_failure": ""
+    }
+  ]
+}

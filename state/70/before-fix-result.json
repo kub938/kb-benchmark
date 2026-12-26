@@ -1,0 +1,176 @@
+{
+ "mode": "before-fix",
+ "outcome": "accepted",
+ "tests": [
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.acceptRejectAll.test.tsx",
+   "name": "accepts all 250 suggestions across pages, including those after an empty page",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-1"
+   ],
+   "description": "열린 제안 250개가 여러 페이지(빈 페이지 포함)에 걸쳐 있어도 일괄 수락/거절이 모두를 한 번씩 처리한다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 150\n+ Received  +   0\n\n@@ -97,156 +97,6 @@\n    \"first-95\",\n    \"first-96\",\n    \"first-97\",\n    \"first-98\",\n    \"first-99\",\n-   \"later-0\",\n-   \"later-1\",\n-   \"later-10\",\n-   \"later-100\",\n-   \"later-101\",\n-   \"later-102\",\n-   \"later-103\",\n-   \"later-104\",\n-   \"later-105\",\n-   \"later-106\",\n-   \"later-107\",\n-   \"later-108\",\n-   \"later-109\",\n-   \"later-11\",\n-   \"later-110\",\n-   \"later-111\",\n-   \"later-112\",\n-   \"later-113\",\n-   \"later-114\",\n-   \"later-115\",\n-   \"later-116\",\n-   \"later-117\",\n-   \"later-118\",\n-   \"later-119\",\n-   \"later-12\",\n-   \"later-120\",\n-   \"later-121\",\n-   \"later-122\",\n-   \"later-123\",\n-   \"later-124\",\n-   \"later-125\",\n-   \"later-126\",\n-   \"later-127\",\n-   \"later-128\",\n-   \"later-129\",\n-   \"later-13\",\n-   \"later-130\",\n-   \"later-131\",\n-   \"later-132\",\n-   \"later-133\",\n-   \"later-134\",\n-   \"later-135\",\n-   \"later-136\",\n-   \"later-137\",\n-   \"later-138\",\n-   \"later-139\",\n-   \"later-14\",\n-   \"later-140\",\n-   \"later-141\",\n-   \"later-142\",\n-   \"later-143\",\n-   \"later-144\",\n-   \"later-145\",\n-   \"later-146\",\n-   \"later-147\",\n-   \"later-148\",\n-   \"later-149\",\n-   \"later-15\",\n-   \"later-16\",\n-   \"later-17\",\n-   \"later-18\",\n-   \"later-19\",\n-   \"later-2\",\n-   \"later-20\",\n-   \"later-21\",\n-   \"later-22\",\n-   \"later-23\",\n-   \"later-24\",\n-   \"later-25\",\n-   \"later-26\",\n-   \"later-27\",\n-   \"later-28\",\n-   \"later-29\",\n-   \"later-3\",\n-   \"later-30\",\n-   \"later-31\",\n-   \"later-32\",\n-   \"later-33\",\n-   \"later-34\",\n-   \"later-35\",\n-   \"later-36\",\n-   \"later-37\",\n-   \"later-38\",\n-   \"later-39\",\n-   \"later-4\",\n-   \"later-40\",\n-   \"later-41\",\n-   \"later-42\",\n-   \"later-43\",\n-   \"later-44\",\n-   \"later-45\",\n-   \"later-46\",\n-   \"later-47\",\n-   \"later-48\",\n-   \"later-49\",\n-   \"later-5\",\n-   \"later-50\",\n-   \"later-51\",\n-   \"later-52\",\n-   \"later-53\",\n-   \"later-54\",\n-   \"later-55\",\n-   \"later-56\",\n-   \"later-57\",\n-   \"later-58\",\n-   \"later-59\",\n-   \"later-6\",\n-   \"later-60\",\n-   \"later-61\",\n-   \"later-62\",\n-   \"later-63\",\n-   \"later-64\",\n-   \"later-65\",\n-   \"later-66\",\n-   \"later-67\",\n-   \"later-68\",\n-   \"later-69\",\n-   \"later-7\",\n-   \"later-70\",\n-   \"later-71\",\n-   \"later-72\",\n-   \"later-73\",\n-   \"later-74\",\n-   \"later-75\",\n-   \"later-76\",\n-   \"later-77\",\n-   \"later-78\",\n-   \"later-79\",\n-   \"later-8\",\n-   \"later-80\",\n-   \"later-81\",\n-   \"later-82\",\n-   \"later-83\",\n-   \"later-84\",\n-   \"later-85\",\n-   \"later-86\",\n-   \"later-87\",\n-   \"later-88\",\n-   \"later-89\",\n-   \"later-9\",\n-   \"later-90\",\n-   \"later-91\",\n-   \"later-92\",\n-   \"later-93\",\n-   \"later-94\",\n-   \"later-95\",\n-   \"later-96\",\n-   \"later-97\",\n-   \"later-98\",\n-   \"later-99\",\n  ]\n    at Object.toEqual (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.acceptRejectAll.test.tsx:227:49)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)",
+   "cases": [
+    {
+     "name": "accepts all 250 suggestions across pages, including those after an empty page",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.acceptRejectAll.test.tsx",
+   "name": "rejects all 250 tag suggestions across three pages",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-1"
+   ],
+   "description": "열린 제안 250개가 여러 페이지(빈 페이지 포함)에 걸쳐 있어도 일괄 수락/거절이 모두를 한 번씩 처리한다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 150\n+ Received  +   0\n\n@@ -1,174 +1,24 @@\n  Array [\n    \"tag-0\",\n    \"tag-1\",\n    \"tag-10\",\n-   \"tag-100\",\n-   \"tag-101\",\n-   \"tag-102\",\n-   \"tag-103\",\n-   \"tag-104\",\n-   \"tag-105\",\n-   \"tag-106\",\n-   \"tag-107\",\n-   \"tag-108\",\n-   \"tag-109\",\n    \"tag-11\",\n-   \"tag-110\",\n-   \"tag-111\",\n-   \"tag-112\",\n-   \"tag-113\",\n-   \"tag-114\",\n-   \"tag-115\",\n-   \"tag-116\",\n-   \"tag-117\",\n-   \"tag-118\",\n-   \"tag-119\",\n    \"tag-12\",\n-   \"tag-120\",\n-   \"tag-121\",\n-   \"tag-122\",\n-   \"tag-123\",\n-   \"tag-124\",\n-   \"tag-125\",\n-   \"tag-126\",\n-   \"tag-127\",\n-   \"tag-128\",\n-   \"tag-129\",\n    \"tag-13\",\n-   \"tag-130\",\n-   \"tag-131\",\n-   \"tag-132\",\n-   \"tag-133\",\n-   \"tag-134\",\n-   \"tag-135\",\n-   \"tag-136\",\n-   \"tag-137\",\n-   \"tag-138\",\n-   \"tag-139\",\n    \"tag-14\",\n-   \"tag-140\",\n-   \"tag-141\",\n-   \"tag-142\",\n-   \"tag-143\",\n-   \"tag-144\",\n-   \"tag-145\",\n-   \"tag-146\",\n-   \"tag-147\",\n-   \"tag-148\",\n-   \"tag-149\",\n    \"tag-15\",\n-   \"tag-150\",\n-   \"tag-151\",\n-   \"tag-152\",\n-   \"tag-153\",\n-   \"tag-154\",\n-   \"tag-155\",\n-   \"tag-156\",\n-   \"tag-157\",\n-   \"tag-158\",\n-   \"tag-159\",\n    \"tag-16\",\n-   \"tag-160\",\n-   \"tag-161\",\n-   \"tag-162\",\n-   \"tag-163\",\n-   \"tag-164\",\n-   \"tag-165\",\n-   \"tag-166\",\n-   \"tag-167\",\n-   \"tag-168\",\n-   \"tag-169\",\n    \"tag-17\",\n-   \"tag-170\",\n-   \"tag-171\",\n-   \"tag-172\",\n-   \"tag-173\",\n-   \"tag-174\",\n-   \"tag-175\",\n-   \"tag-176\",\n-   \"tag-177\",\n-   \"tag-178\",\n-   \"tag-179\",\n    \"tag-18\",\n-   \"tag-180\",\n-   \"tag-181\",\n-   \"tag-182\",\n-   \"tag-183\",\n-   \"tag-184\",\n-   \"tag-185\",\n-   \"tag-186\",\n-   \"tag-187\",\n-   \"tag-188\",\n-   \"tag-189\",\n    \"tag-19\",\n-   \"tag-190\",\n-   \"tag-191\",\n-   \"tag-192\",\n-   \"tag-193\",\n-   \"tag-194\",\n-   \"tag-195\",\n-   \"tag-196\",\n-   \"tag-197\",\n-   \"tag-198\",\n-   \"tag-199\",\n    \"tag-2\",\n    \"tag-20\",\n-   \"tag-200\",\n-   \"tag-201\",\n-   \"tag-202\",\n-   \"tag-203\",\n-   \"tag-204\",\n-   \"tag-205\",\n-   \"tag-206\",\n-   \"tag-207\",\n-   \"tag-208\",\n-   \"tag-209\",\n    \"tag-21\",\n-   \"tag-210\",\n-   \"tag-211\",\n-   \"tag-212\",\n-   \"tag-213\",\n-   \"tag-214\",\n-   \"tag-215\",\n-   \"tag-216\",\n-   \"tag-217\",\n-   \"tag-218\",\n-   \"tag-219\",\n    \"tag-22\",\n-   \"tag-220\",\n-   \"tag-221\",\n-   \"tag-222\",\n-   \"tag-223\",\n-   \"tag-224\",\n-   \"tag-225\",\n-   \"tag-226\",\n-   \"tag-227\",\n-   \"tag-228\",\n-   \"tag-229\",\n    \"tag-23\",\n-   \"tag-230\",\n-   \"tag-231\",\n-   \"tag-232\",\n-   \"tag-233\",\n-   \"tag-234\",\n-   \"tag-235\",\n-   \"tag-236\",\n-   \"tag-237\",\n-   \"tag-238\",\n-   \"tag-239\",\n    \"tag-24\",\n-   \"tag-240\",\n-   \"tag-241\",\n-   \"tag-242\",\n-   \"tag-243\",\n-   \"tag-244\",\n-   \"tag-245\",\n-   \"tag-246\",\n-   \"tag-247\",\n-   \"tag-248\",\n-   \"tag-249\",\n    \"tag-25\",\n    \"tag-26\",\n    \"tag-27\",\n    \"tag-28\",\n    \"tag-29\",\n    at Object.toEqual (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.acceptRejectAll.test.tsx:246:49)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)",
+   "cases": [
+    {
+     "name": "rejects all 250 tag suggestions across three pages",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.acceptRejectAll.test.tsx",
+   "name": "asks the server only for Description and skips other types in the response",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-2"
+   ],
+   "description": "목록을 고른 종류로만 요청하고, 응답에 다른 종류가 섞여 있어도 처리하지 않는다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 1\n\n  Array [\n-   \"Description\",\n+   undefined,\n  ]\n    at toEqual (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.acceptRejectAll.test.tsx:288:9)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)",
+   "cases": [
+    {
+     "name": "asks the server only for Description and skips other types in the response",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.acceptRejectAll.test.tsx",
+   "name": "asks the server only for Tag and skips other types in the response",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-2"
+   ],
+   "description": "목록을 고른 종류로만 요청하고, 응답에 다른 종류가 섞여 있어도 처리하지 않는다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 1\n\n  Array [\n-   \"Tag\",\n+   undefined,\n  ]\n    at toEqual (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.acceptRejectAll.test.tsx:288:9)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)",
+   "cases": [
+    {
+     "name": "asks the server only for Tag and skips other types in the response",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.acceptRejectAll.test.tsx",
+   "name": "keeps the suggestion that failed listed, resolves the rest and shows an error",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-3"
+   ],
+   "description": "한 제안의 처리가 실패해도 나머지는 처리되고, 오류가 표시되며, 실패한 제안은 목록에 남는다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(jest.fn()).toHaveBeenCalled()\n\nExpected number of calls: >= 1\nReceived number of calls:    0\n\nIgnored nodes: comments, script, style\n<html>\n  <head />\n  <body>\n    <div>\n      <button>\n        Active User\n      </button>\n      <button>\n        Accept All\n      </button>\n      <div\n        data-testid=\"ids\"\n      >\n        other-1\n      </div>\n    </div>\n  </body>\n</html>\n    at toHaveBeenCalled (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.acceptRejectAll.test.tsx:315:48)\n    at runWithExpensiveErrorDiagnosticsDisabled (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/@testing-library/dom/dist/config.js:47:12)\n    at checkCallback (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/@testing-library/dom/dist/wait-for.js:124:77)\n    at /home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/@testing-library/dom/dist/wait-for.js:82:9",
+   "cases": [
+    {
+     "name": "keeps the suggestion that failed listed, resolves the rest and shows an error",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.acceptRejectAll.test.tsx",
+   "name": "processes tags and keeps descriptions listed when the description list request fails",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-4"
+   ],
+   "description": "설명 목록 조회가 실패해도 태그는 처리되고, 오류가 표시되며, 설명 제안은 목록에 남는다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(jest.fn()).toHaveBeenCalled()\n\nExpected number of calls: >= 1\nReceived number of calls:    0\n\nIgnored nodes: comments, script, style\n<html>\n  <head />\n  <body>\n    <div>\n      <button>\n        Active User\n      </button>\n      <button>\n        Accept All\n      </button>\n      <div\n        data-testid=\"ids\"\n      >\n        other-1\n      </div>\n    </div>\n  </body>\n</html>\n    at toHaveBeenCalled (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.acceptRejectAll.test.tsx:333:48)\n    at runWithExpensiveErrorDiagnosticsDisabled (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/@testing-library/dom/dist/config.js:47:12)\n    at checkCallback (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/@testing-library/dom/dist/wait-for.js:124:77)\n    at /home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/@testing-library/dom/dist/wait-for.js:82:9",
+   "cases": [
+    {
+     "name": "processes tags and keeps descriptions listed when the description list request fails",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.acceptRejectAll.test.tsx",
+   "name": "removes only that user and refreshes the details without an error when all succeed",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-5"
+   ],
+   "description": "모두 성공하면 오류 없이 그 사용자의 제안만 사라지고 상세 데이터가 갱신된다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "removes only that user and refreshes the details without an error when all succeed",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.test.tsx",
+   "name": "handles acceptRejectAllSuggestions with active user",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-5"
+   ],
+   "description": "일괄 수락 후 화면에는 다른 사용자의 제안만 남는다(다시 불러오는 방식도 허용하도록 고친 기존 테스트).",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "handles acceptRejectAllSuggestions with active user",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.test.tsx",
+   "name": "treats refs with the same user id but different names as one user",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-5"
+   ],
+   "description": "일괄 수락 후 화면에는 다른 사용자의 제안만 남는다(다시 불러오는 방식도 허용하도록 고친 기존 테스트).",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "treats refs with the same user id but different names as one user",
+     "status": "passed"
+    }
+   ]
+  }
+ ],
+ "other_failures_in_test_files": [],
+ "related": {
+  "files": [],
+  "count": 0,
+  "new_failures": [],
+  "known_failures": []
+ },
+ "rejected_reasons": []
+}
