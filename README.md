@@ -5,7 +5,9 @@
 
 ## 진행 순서
 
-![이슈 등록부터 머지까지의 단계, 워크플로 파일, 단계마다 쓰는 Claude 스킬](docs/issue-workflow.svg)
+[![이슈 등록부터 머지까지의 단계, 워크플로 파일, 단계마다 쓰는 Claude 스킬](docs/issue-workflow.svg)](https://kub938.github.io/kb-benchmark/issue-workflow.svg)
+
+그림을 누르면 크게 열리고, 거기서 스킬 칸을 누르면 스킬 페이지가 새 탭으로 열립니다.
 
 | 단계 | 사용자가 하는 일 | 워크플로 | 스킬(프롬프트) |
 |---|---|---|---|
