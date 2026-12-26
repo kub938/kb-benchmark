@@ -1,47 +1,40 @@
 {
-  "verdict": "fix_first",
-  "summary": "테이블 태그 저장 문제는 코드상 해결됐고 통과 기준도 모두 만족합니다. 하지만 함께 정리한 `aiRegistryAPI.ts` 에서 `getVersionETag` 를 import 하지 않아, AI 레지스트리 자산의 수정과 검토 요청이 항상 실패합니다. import 한 줄을 추가한 뒤 머지해야 합니다.",
+  "verdict": "merge",
+  "summary": "머지해도 됩니다. 테이블 화면의 태그, 용어, 티어 저장은 최신 태그를 다시 읽어 비교한 뒤에만 보내므로, 이슈의 재현 절차에서 `A.Public` 이 지워지지 않고 안내 메시지가 뜹니다. 코드를 따라가 확인한 범위에서 새로 생긴 문제는 찾지 못했습니다.",
   "criteria": [
     {
       "id": "AC-1",
       "met": true,
-      "reason": "`onUpdate` 와 `onTierUpdate` 가 모두 `onTableUpdate` → `saveUpdatedTableData` → `saveTableTags` 를 거칩니다. 최신 테이블의 `source`, `tagFQN`, `labelType` 목록이 화면의 태그와 다르면 버전과 상관없이 PATCH 없이 `setTableDetails(latest)` 와 경고를 실행합니다. 선택기는 다시 열 때 최신 값으로 초기화되므로(`tree-select.tsx:453`), 다시 시도해도 이전 선택으로 덮어쓰지 않습니다."
+      "reason": "`TagsWidget`, `GlossaryWidget`, `onTierUpdate` 는 모두 `onTableUpdate` 를 거쳐 `saveTableTags` 로 간다. 여기서 최신 테이블을 읽어 `source`, `tagFQN`, `labelType` 을 비교하고, 다르면 `patchTableDetails` 를 부르지 않고 `setTableDetails(latest)` 와 경고 메시지를 실행한다. 버전이 아니라 태그 내용을 비교하고, 서버의 GET ETag 도 본문 해시라서(`EntityETag.generateETag`) 버전이 그대로여도 옛 본문이 304 로 재사용되지 않는다."
     },
     {
       "id": "AC-2",
       "met": true,
-      "reason": "`getTagKeys` 가 정렬한 뒤 비교하고 `style` 을 보지 않아 저장이 진행됩니다. 패치는 `compare(latest, { ...latest, tags })` 로 만들어, 최신 배열에 적용하면 사용자가 선택한 태그가 됩니다."
+      "reason": "`getTagKeys` 는 정렬한 뒤 비교하고 `style` 을 보지 않으므로 순서나 스타일만 다르면 저장이 진행된다. 패치는 `compare(latest, { ...latest, tags })` 로 최신 배열을 기준으로 만들어지므로 적용 결과가 선택한 태그와 같다."
     },
     {
       "id": "AC-3",
       "met": true,
-      "reason": "`latest.version` 을 넘겨 `If-Match: W/\"1.0\"` 형식으로 보내며, 이는 서버의 `EntityETag.generateWeakETag` 형식과 같습니다. 응답은 `mergeEntityStateUpdate` 로 화면 상태에 반영됩니다."
+      "reason": "`latest.version` 이 `getVersionETag` 를 거쳐 `W/\"1.0\"` 형태의 `If-Match` 로 전달되고, 서버의 `EntityETag.generateWeakETag` 형식과 일치한다. 저장 응답은 `mergeEntityStateUpdate` 로 화면에 반영된다. PATCH 응답의 태그는 `withInheritedTags` 로 상속 태그까지 채워져 GET 과 같으므로, 이어서 저장할 때 잘못된 경고가 뜨지 않는다."
     },
     {
       "id": "AC-4",
       "met": true,
-      "reason": "`saveTableTags` 가 412 를 잡아 서버 원문 대신 `message.tags-changed-elsewhere` 경고를 띄우고 `refetchTableDetails` 를 호출합니다. 다른 오류는 다시 던져 기존처럼 처리합니다."
+      "reason": "서버는 `PreconditionFailedException` 을 412 로 돌려주고(`CatalogGenericExceptionMapper`), `saveTableTags` 는 412 일 때만 같은 경고를 띄운 뒤 `refetchTableDetails` 를 호출한다. 다른 오류는 다시 던져 기존처럼 `showErrorToast` 로 보인다."
     },
     {
       "id": "AC-5",
       "met": true,
-      "reason": "`tableDetails.tags` 와 `updatedData.tags` 에 차이가 없으면 기존처럼 `patchTableDetails(tableId, compare(tableDetails, updatedData))` 만 호출하며, 추가 조회와 `If-Match` 가 없습니다."
+      "reason": "`tableDetails.tags` 와 `updatedData.tags` 의 차이가 없으면 `patchTableDetails(tableId, compare(tableDetails, updatedData))` 를 버전 없이 부른다. 추가 조회가 없고 `If-Match` 헤더도 붙지 않는다."
     }
   ],
-  "findings": [
-    {
-      "severity": "high",
-      "path": "openmetadata-ui/src/main/resources/ui/src/rest/aiRegistryAPI.ts",
-      "line": 138,
-      "problem": "파일 안의 `registryVersionETag` 를 지우고 `getVersionETag` 를 호출하도록 바꿨지만 import 가 없습니다. 138번과 159번 줄이 정의되지 않은 이름을 참조합니다. Jest 는 타입을 검사하지 않고(`jest.config.js:51`) 두 함수를 부르는 단위 테스트도 없어, 테스트 통과로는 드러나지 않습니다.",
-      "scenario": "AI 레지스트리 상세 화면이나 수정 폼에서 자산을 고쳐 저장하면 `patchRegistryAsset` 에 `asset.version` 이 전달되어, 요청을 보내기 전에 `ReferenceError: getVersionETag is not defined` 가 나고 저장되지 않습니다. 새 자산을 만들면서 검토를 요청하면 자산은 만들어지지만 `transitionRegistryAsset` 이 같은 오류로 실패합니다. 이 PR 전에는 되던 기능이며, `yarn tsc:check` 도 실패합니다.",
-      "suggestion": "`aiRegistryAPI.ts` 에 `import { getVersionETag } from '../utils/ETagUtils';` 를 추가합니다. `version` 을 넘긴 `patchRegistryAsset` 과 `transitionRegistryAsset` 이 `If-Match` 헤더를 보내는지 확인하는 단위 테스트도 추가하는 것이 좋습니다."
-    }
-  ],
+  "findings": [],
   "manual_checks": [
-    "import 를 추가한 뒤 `yarn tsc:check` 가 통과하는지 확인합니다. 이 리뷰에서는 셸을 쓸 수 없어 실행하지 못했습니다.",
-    "AI 레지스트리에서 기존 자산 수정과 새 자산의 검토 요청이 실제로 저장되는지 확인합니다.",
-    "실제 서버에서 이슈의 재현 절차를 따라, 스타일이 있는 용어가 섞인 테이블에서도 `A.Public` 이 유지되고 `style` 400 오류 없이 경고가 보이는지 확인합니다.",
-    "계획에 적힌 남은 한계를 받아들일지 판단합니다. 최신 값을 읽은 직후 같은 사용자의 연속 PATCH 로 버전이 그대로인 채 태그가 바뀌면 걸러지지 않으며, 탐색 화면의 요약 패널 등 다른 태그 저장 경로는 바뀌지 않았습니다."
+    "실제 서버에서 이슈의 재현 절차를 그대로 해 본다. 같은 계정으로 API 를 호출해 버전이 그대로인 경우와, `style` 이 있는 용어가 섞인 경우를 모두 확인한다. 테스트는 `APIClient` 를 모의 객체로 바꿔 서버의 `If-Match` 처리와 JSON Patch 적용을 거치지 않는다.",
+    "경고가 뜬 뒤 태그 선택 창을 다시 열면 최신 태그가 선택되어 있고, 다시 저장하면 다른 사람이 추가한 태그가 유지되는지 확인한다.",
+    "태그를 연달아 저장하면 버전 기록이 저장할 때마다 늘어난다. `If-Match` 가 있으면 서버가 변경을 합치지 않기 때문이며 계획에 적힌 영향이다. 이 정도 증가를 받아들일 수 있는지 판단한다.",
+    "계획에 적힌 남은 한계를 받아들일 수 있는지 판단한다. 최신 태그를 읽은 직후부터 저장 전까지 같은 사용자의 PATCH 가 버전을 올리지 않고 합쳐지면 걸러지지 않는다. 탐색 화면의 요약 패널과 데이터베이스 스키마의 테이블 목록처럼 `patchTableDetails` 를 쓰는 다른 화면은 이번에 바뀌지 않았다.",
+    "계획에 없던 변경으로 `ETagUtils.ts` 를 새로 만들고 `aiRegistryAPI.ts` 가 이를 쓰게 했으며 `ClientErrors.PRECONDITION_FAILED` 를 추가했다. 만들어지는 헤더 값은 이전과 같다. 범위에 포함해도 되는지만 확인한다.",
+    "새 안내 문구의 번역(20개 언어)이 자연스러운지 확인한다."
   ]
 }
