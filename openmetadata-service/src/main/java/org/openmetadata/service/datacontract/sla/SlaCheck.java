@@ -100,17 +100,23 @@ final class SlaCheck {
 
   private void checkRefreshFrequency(Observation newest) {
     RefreshFrequency frequency = sla.getRefreshFrequency();
-    if (frequency != null) {
-      String unit = frequency.getUnit().value();
-      Instant cutoff = now.minus(frequency.getInterval(), RefreshTimes.unit(unit)).toInstant();
-      boolean met = !newest.refreshedAt().isBefore(cutoff);
-      validation.setRefreshFrequencyMet(met);
-      if (!met) {
-        notes.add(
-            String.format(
-                "Refresh frequency missed: the data was last refreshed at %s, more than %s ago.",
-                newest.refreshedAt(), RefreshTimes.describe(frequency.getInterval(), unit)));
-      }
+    if (frequency != null && frequency.getUnit() != null) {
+      checkRefreshFrequency(newest, frequency);
+    } else if (frequency != null) {
+      notes.add("Refresh frequency is not evaluated: it has no unit.");
+    }
+  }
+
+  private void checkRefreshFrequency(Observation newest, RefreshFrequency frequency) {
+    String unit = frequency.getUnit().value();
+    Instant cutoff = now.minus(frequency.getInterval(), RefreshTimes.unit(unit)).toInstant();
+    boolean met = !newest.refreshedAt().isBefore(cutoff);
+    validation.setRefreshFrequencyMet(met);
+    if (!met) {
+      notes.add(
+          String.format(
+              "Refresh frequency missed: the data was last refreshed at %s, more than %s ago.",
+              newest.refreshedAt(), RefreshTimes.describe(frequency.getInterval(), unit)));
     }
   }
 

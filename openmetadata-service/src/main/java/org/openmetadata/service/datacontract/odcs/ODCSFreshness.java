@@ -63,6 +63,8 @@ final class ODCSFreshness {
   }
 
   static String describe(RefreshFrequency frequency) {
-    return String.format("%d %s(s)", frequency.getInterval(), frequency.getUnit().value());
+    return frequency.getUnit() == null
+        ? String.format("%d (no unit)", frequency.getInterval())
+        : String.format("%d %s(s)", frequency.getInterval(), frequency.getUnit().value());
   }
 }
