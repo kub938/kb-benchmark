@@ -1,6 +1,6 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/resources/docstore
 
-문서 저장소 REST API. DocStoreResource 가 Document 엔티티의 목록·조회·생성·수정을 처리하고 이메일 템플릿 검증(validateEmailTemplate)을 맡는다.
+문서 저장소 REST API. DocStoreResource 가 Document 엔티티의 목록·조회·생성·수정을 처리하고, 비공개 문서(requirePublicDocument)와 페르소나 레이아웃(getAssignedPersonaLayout)을 구분하며 이메일 템플릿 검증(validateEmailTemplate)과 관리자 확인(requireAdminForEmailTemplates)을 맡는다.
 
 ## DocStoreMapper.java
 - 이 파일을 씀 (1): service:resources/docstore/ DocStoreResource.java

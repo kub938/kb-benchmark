@@ -34,6 +34,7 @@ Context Center 메모리 REST 와 접근 제어. ContextMemoryResource 가 메�
 - 쓰는 스키마 (5): schema:entity/context/ contextMemory.json, contextMemoryStatus.json; schema:entity/teams/ user.json; schema:type/ entityReference.json, include.json
 
 ## ContextMemoryWriteAccess.java
+- 설명: 메모리 작성 권한 검사 유틸. isPrivilegedWriter 는 이름이 admin 이면 사용자 조회 없이 true 이고 아니면 isAdminOrBot(SubjectContext, 사용자 없음 예외는 삼킴)로 판단한다. requireOwnedByWriter, requireOwnersUnchanged, requireViewableReferences, requireSourceTypeAllowed 가 ContextMemoryRepository 에서 호출된다.
 - 이 파일을 씀 (5): service:context/center/ MemoryReviewHolds.java, MemorySourceLifecycle.java; service:context/review/ ExtractedMemoryApprover.java; service:jdbi3/ ContextMemoryRepository.java; service:resources/context/ ContextMemoryVisibility.java
 - 이 파일이 씀 (9): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ ContextMemoryRepository.java; service:resources/context/ ContextMemoryAnchorAccess.java, ContextMemoryVisibility.java; service:security/ AuthorizationException.java, SecurityUtil.java; service:security/policyevaluator/ SubjectContext.java
 - 쓰는 스키마 (3): schema:entity/context/ contextMemory.json; schema:type/ entityReference.json, include.json

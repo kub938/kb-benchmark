@@ -15,15 +15,13 @@ JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Tabl
 - 이어진 모듈: schema:type, service:context/center, service:util, schema:entity/data
 
 ## service:resources/docstore
-문서 저장소 REST API. DocStoreResource 가 Document 엔티티의 목록·조회·생성·수정을 처리하고 이메일 템플릿 검증(validateEmailTemplate)을 맡는다.
+문서 저장소 REST API. DocStoreResource 가 Document 엔티티의 목록·조회·생성·수정을 처리하고, 비공개 문서(requirePublicDocument)와 페르소나 레이아웃(getAssignedPersonaLayout)을 구분하며 이메일 템플릿 검증(validateEmailTemplate)과 관리자 확인(requireAdminForEmailTemplates)을 맡는다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(DocStoreMapper.java, DocStoreResource.java); 새 이름: getAssignedPersonaLayout, requirePublicDocument, storedEntityType, requireAdminForEmailTemplates
 - 이어진 모듈: service:jdbi3, schema:email, service:, service:docstore
 
 ## service:resources/knowledge
-지식 페이지 REST API. KnowledgePageResource 가 페이지 목록과 검색 기반 조회, 계층 구조(listHierarchy) 조회, 생성·수정을 처리하고 KnowledgePageMapper 가 변환한다.
+지식 페이지 REST API. KnowledgePageResource 가 페이지 목록과 검색 기반 조회, 계층 구조(listHierarchy) 조회, 생성·수정, 메모리 추출 요청(requestExtraction)을 처리하고 KnowledgePageMapper 가 변환한다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(KnowledgePageResource.java); 새 이름: requestExtraction
 - 이어진 모듈: schema:type, service:jdbi3, service:security, service:context/center
 
 ## service:resources/learning

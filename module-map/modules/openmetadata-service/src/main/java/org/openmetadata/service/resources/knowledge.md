@@ -1,6 +1,6 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/resources/knowledge
 
-지식 페이지 REST API. KnowledgePageResource 가 페이지 목록과 검색 기반 조회, 계층 구조(listHierarchy) 조회, 생성·수정을 처리하고 KnowledgePageMapper 가 변환한다.
+지식 페이지 REST API. KnowledgePageResource 가 페이지 목록과 검색 기반 조회, 계층 구조(listHierarchy) 조회, 생성·수정, 메모리 추출 요청(requestExtraction)을 처리하고 KnowledgePageMapper 가 변환한다.
 
 ## KnowledgePageMapper.java
 - 이 파일을 씀 (1): service:resources/knowledge/ KnowledgePageResource.java
