@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>해결 방안: OpenLineage에서 카탈로그가 다른데 스키마와 테이블 이름이 같으면 엉뚱한 테이블에 연결됨</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+  .review-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .review-table th, .review-table td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+  .review-table th { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .scroll { overflow-x: auto; }
+  details.code { margin: 12px 0; } details.code summary { cursor: pointer; font-weight: 600; overflow-wrap: anywhere; }
+  .diff-add { background: rgba(46,160,67,.16); display: inline-block; min-width: 100%; }
+  .diff-del { background: rgba(209,36,47,.14); display: inline-block; min-width: 100%; }
+  .nowrap { white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta"><span><a href="https://github.com/kub938/kb-benchmark/issues/72">이슈 #72</a></span><span><a href="https://kub938.github.io/kb-benchmark/issues/72-openlineage-wrong-catalog-table.html">이슈 설명 문서</a></span><span>분석한 코드 <a href="https://github.com/open-metadata/OpenMetadata/tree/98652e9b5b12c87fcdf67e82eee490190160b5c0"><code>98652e9b5</code></a></span></div>
+  <h1>해결 방안: OpenLineage에서 카탈로그가 다른데 스키마와 테이블 이름이 같으면 엉뚱한 테이블에 연결됨</h1>
+<h2>해결 방안</h2>
+<div class="card"><dl><dt>원인</dt><dd>데이터셋 이름에 카탈로그가 적혀 있어도 일부 조회가 이를 버리고 찾는다. (1) openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageEntityResolver.java:497 의 네임스페이스 매핑 대체 조회 `service.%.%schema.table` 은 카탈로그를 무시하고 schema 앞의 점도 빠져 있다. (2) 같은 파일 469줄의 datasource 패턴과 472줄의 `schema.table` 접미사 조회도 카탈로그를 무시한다. 다른 카탈로그의 테이블이 맞으면 기존 테이블로 판단해 생성을 건너뛴다(169-172줄). 추가로 466줄의 `database.schema.table` 접미사 조회는 앞에 점이 없어, 이름이 그 카탈로그 이름으로 끝나는 다른 카탈로그(예: `b` 와 `db_b`)와도 맞는다.</dd><dt>해결 방안</dt><dd>3단 이상 이름처럼 카탈로그가 직접 적힌 경우에는 카탈로그를 버리는 세 가지 대체 조회를 건너뛰고, 접미사 조회는 카탈로그 이름 전체가 같아야 맞도록 바꿉니다. 2단 이름과 Glue ARN 계정 ID로 카탈로그를 추정한 경우에는 지금의 대체 조회를 유지합니다. 네임스페이스 매핑 패턴에서 빠진 점도 채웁니다. 수정 대상은 resolver 한 파일입니다.</dd><dt>구현 순서</dt><dd><ol><li>`resolveCandidateFqn` 에서 이름에 카탈로그가 직접 적혀 있는지(`parts.length &gt;= 3`)를 Glue 계정 ID로 추정한 `database` 와 구분해 둔다.</li><li>`resolveViaNamespaceMapping` 은 카탈로그가 직접 적힌 경우 정확한 `service.database.schema.table` 조회만 하고, 그 밖의 경우에는 점을 채운 `service.%.schema.table` 로 대체 조회한다.</li><li>카탈로그가 직접 적힌 경우 `datasource.%.schema.table` 패턴 조회와 `schema.table` 접미사 조회를 건너뛴다.</li><li>카탈로그가 직접 적힌 경우의 접미사 조회는 `.database.schema.table` 로 찾아 카탈로그 이름의 일부만 같은 테이블이 맞지 않게 하고, 추정한 `database` 의 접미사 조회는 그대로 둔다.</li></ol></dd></dl></div>
+<div class="card hot"><h3>승인하기 전에 정해 주세요</h3><ul><li>3단 이름의 카탈로그와 일치하는 테이블이 없으면, 자동 생성이 꺼져 있어도 `schema.table` 만 같은 테이블에 연결하지 않는 것으로 가정했습니다. OpenLineage 의 카탈로그 이름과 OpenMetadata 의 database 이름이 다른 환경(예: 수집 시 database 이름을 `default` 로 둔 경우)은 기존 lineage 연결이 끊길 수 있습니다. 그런 경우에도 후보가 하나뿐이면 연결해야 하는지 정해 주세요.</li></ul></div>
+<div class="card"><h3>바꿀 파일</h3><div class="scroll"><table class="review-table"><tr><th>파일</th><th>바꿀 내용</th><th>이유</th></tr><tr><td><code>openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageEntityResolver.java</code></td><td>`resolveCandidateFqn` 과 `resolveViaNamespaceMapping` 에서 카탈로그가 직접 적힌 이름은 카탈로그를 버리는 대체 조회를 하지 않게 하고, 접미사 조회의 카탈로그 경계와 매핑 패턴의 빠진 점을 고친다.</td><td>잘못된 테이블을 고르는 조회가 모두 이 두 메서드에 있다. 하나만 고치면 다른 대체 조회가 같은 증상을 만든다.</td></tr></table></div></div>
+<div class="card"><h3>영향을 받는 곳</h3><ul><li>3단 이름의 카탈로그가 OpenMetadata 의 database 이름과 다른 환경에서는, 지금까지 `schema.table` 만으로 연결되던 lineage 가 연결되지 않는다. 자동 생성이 켜져 있고 네임스페이스가 매핑되어 있으며 컬럼 정보가 있으면 카탈로그 이름의 database 아래에 테이블이 새로 생긴다.</li><li>`OpenLineageMapper` 는 고치지 않는다. 해석 결과가 바뀌므로 응답의 미해결 데이터셋 목록과 저장되는 엣지가 달라질 수 있다.</li><li>매핑 패턴의 점을 채우면 2단 이름에서 schema 이름의 뒷부분만 같은 테이블(예: `raw_sales` 와 `sales`)은 매핑 조회에 더는 맞지 않는다. 다만 뒤의 `schema.table` 접미사 조회는 앞에 점이 없는 상태로 남아, 2단 이름은 여전히 그런 테이블에 연결될 수 있다. 이번 이슈 범위 밖이라 바꾸지 않는다.</li><li>`database.schema.table` 접미사 조회는 여전히 모든 서비스를 대상으로 한다. 매핑된 서비스에 테이블이 없고 다른 서비스에 카탈로그까지 같은 테이블이 있으면, 새로 만들지 않고 그 테이블에 연결한다(기존 동작).</li><li>조회 값의 `_` 는 이스케이프하지 않아 LIKE 에서 임의의 한 글자와 맞는다(예: `catalog_b` 와 `catalog-b`). 기존 동작이며 이번에 바꾸지 않는다.</li><li>symlink 가 2단 이름이고 데이터셋 이름이 3단인 이벤트는 symlink 후보를 먼저 조회하므로, 그 후보에는 카탈로그 제한이 적용되지 않는다.</li></ul></div>
+<details class="code"><summary>고르지 않은 방법</summary><ul><li>`OpenLineageMapper.buildEdges` 에서 입력과 출력이 같은 테이블인 엣지를 건너뛴다 → 자기 연결만 가리고 출력 테이블은 여전히 잘못 해석된다. 정상적인 자기 갱신 작업의 엣지도 사라질 수 있다.</li><li>매핑 패턴의 빠진 점만 채운다 → `service.%.schema.table` 도 다른 카탈로그와 맞고, 뒤의 대체 조회도 카탈로그를 버려 증상이 남는다.</li><li>`database` 가 있으면 추정한 경우까지 모든 대체 조회를 없앤다 → Glue 서비스를 별도 database 이름으로 수집한 환경의 연결이 깨진다. 기존 테스트 `resolveTable_glueSymlinkNoAccountScopedTable_fallsBackToSuffixMatch` 가 이 동작을 요구한다.</li><li>모든 조회 값을 `LikeEscape` 로 이스케이프한다 → `_` 오탐까지 막지만 접미사 조회 필터와 조회 문자열을 확인하는 기존 테스트까지 바꿔야 해 범위가 커진다.</li></ul></details>
+<h2>통과 기준</h2><div class="card"><div class="scroll"><table class="review-table"><tr><th>기준</th><th>내용</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>자동 생성이 켜져 있고 네임스페이스 `trino://trino:8080` 이 서비스에 매핑되어 있으며 그 서비스에 `catalog_a.first_schema.table` 만 있는 상황에서, 컬럼 정보가 있는 출력 `catalog_b.first_schema.table` 을 해석하면 `catalog_a` 테이블이 선택되지 않고 database `catalog_b`, schema `first_schema`, 이름 `table` 인 테이블의 생성이 요청되어 그 테이블이 결과가 되어야 한다</td></tr><tr><td><span class="nowrap">AC-2</span></td><td>자동 생성이 꺼져 있고 `catalog_a.first_schema.table` 만 있는 상황에서 `catalog_b.first_schema.table` 을 해석하면, 네임스페이스 매핑이 있든 없든, datasource facet 이 있든 없든 해석되지 않고 미해결(`CREATION_DISABLED`)로 보고되어야 한다</td></tr><tr><td><span class="nowrap">AC-3</span></td><td>`catalog_a.first_schema.table` 과 `catalog_b.first_schema.table` 이 모두 있는 상황에서 `catalog_b.first_schema.table` 을 해석하면 `catalog_b` 테이블에 연결되어야 한다</td></tr><tr><td><span class="nowrap">AC-4</span></td><td>네임스페이스 매핑이 없고 이름이 `db_b.first_schema.table` 인 테이블만 있는 상황에서 `b.first_schema.table` 을 해석하면 `db_b` 테이블에 연결되지 않아야 한다</td></tr><tr><td><span class="nowrap">AC-5</span></td><td>카탈로그가 없는 2단 이름 `first_schema.table` 이나, Glue 계정 ID 와 다른 database 에 테이블이 있는 Glue symlink 를 해석하면 지금처럼 `schema.table` 이 일치하는 기존 테이블에 연결되어야 한다</td></tr></table></div></div>
+<h2>테스트 코드</h2><div class="card">테스트를 쓰고 수정 전 코드에서 실패하는지 확인하고 있습니다. 끝나면 이 자리에 테스트 코드와 검토 버튼이 생깁니다. 이 화면은 저절로 바뀌지 않으므로 새로고침해 주세요.</div>
+  <footer>이 문서는 이슈를 분석한 시점의 코드를 기준으로 한다.</footer>
+</main>
+</body>
+</html>
