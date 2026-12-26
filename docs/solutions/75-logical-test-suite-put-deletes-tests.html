@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>해결 방안: 논리 테스트 스위트를 PUT으로 저장하면 모든 테스트가 삭제된 것으로 기록됨</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+  .review-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .review-table th, .review-table td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+  .review-table th { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .scroll { overflow-x: auto; }
+  details.code { margin: 12px 0; } details.code summary { cursor: pointer; font-weight: 600; overflow-wrap: anywhere; }
+  .diff-add { background: rgba(46,160,67,.16); display: inline-block; min-width: 100%; }
+  .diff-del { background: rgba(209,36,47,.14); display: inline-block; min-width: 100%; }
+  .nowrap { white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta"><span><a href="https://github.com/kub938/kb-benchmark/issues/75">이슈 #75</a></span><span><a href="https://kub938.github.io/kb-benchmark/issues/75-logical-test-suite-put-deletes-tests.html">이슈 설명 문서</a></span><span>분석한 코드 <a href="https://github.com/open-metadata/OpenMetadata/tree/98652e9b5b12c87fcdf67e82eee490190160b5c0"><code>98652e9b5</code></a></span></div>
+  <h1>해결 방안: 논리 테스트 스위트를 PUT으로 저장하면 모든 테스트가 삭제된 것으로 기록됨</h1>
+<h2>해결 방안</h2>
+<div class="card"><dl><dt>원인</dt><dd>PUT 갱신 때 원본과 요청의 출처가 다른 필드를 그대로 비교한다. openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java:5449 에서 원본의 `tests` 는 저장된 테스트 케이스 관계로 채워진다. 요청 본문 `CreateTestSuite` 에는 `tests` 가 없다. 그런데 openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestSuiteRepository.java:1187-1193 이 PUT 에서도 둘을 비교해 테스트 케이스가 모두 빠진 것으로 기록하고 버전을 올린다. 같은 파일 1194-1203 의 `testCaseResultSummary` 도 구조가 같다. 이 값은 파이프라인 실행 후 스위트에 저장되지만(1049-1056) 요청에는 없으므로, 실행 결과가 있는 스위트는 `tests` 만 고쳐서는 여전히 버전이 올라간다. 코드상 `tests` 는 빈 목록과 비교되므로 `fieldsUpdated` 에 남을 것으로 보이며, 이슈에 적힌 `fieldsDeleted` 와의 차이는 실행으로 확인하지 못했다.</dd><dt>해결 방안</dt><dd>`TestSuiteUpdater` 가 PUT 일 때는 `tests` 를 비교하지 않게 한다. 서버가 계산해 저장하는 `testCaseResultSummary` 는 PUT 에서 원본 값을 이어받게 해, 거짓 변경 기록과 저장된 요약의 삭제를 함께 막는다. PATCH 와 삭제 동작, 공통 갱신 코드는 바꾸지 않는다.</dd><dt>구현 순서</dt><dd><ol><li>`TestSuiteUpdater.entitySpecificUpdate` 앞부분에서 `basic` 을 원본 값으로 유지하는 것처럼, `operation.isPut()` 이면 `updated` 의 `testCaseResultSummary` 를 원본 값으로 설정한다.</li><li>`tests` 비교는 `operation.isPut()` 이 아닐 때만 실행한다.</li><li>`TestSuiteRepositoryTest` 에 PUT 에서 `tests` 와 `testCaseResultSummary` 변경이 기록되지 않는지 확인하는 단위 테스트를 추가하고, 기존 테스트가 통과하는지 확인한다.</li></ol></dd></dl></div>
+<div class="card hot"><h3>승인하기 전에 정해 주세요</h3><ul><li>이슈는 `tests` 만 말하지만, 실행 결과가 있는 스위트도 &quot;바뀐 것이 없으면 버전 유지&quot;를 만족하도록 `testCaseResultSummary` 까지 고치는 것으로 가정했다. `tests` 만 고치기를 원하는지 확인이 필요하다.</li><li>`dataContract` 는 PUT 요청에 담을 수 있는 필드다. 데이터 계약이 연결된 스위트를 `dataContract` 없이 PUT 하면 지금은 연결 정보가 지워지고 삭제로 기록된다. 이번에는 이 동작을 바꾸지 않는 것으로 가정했다. 생략하면 기존 값을 유지해야 한다면 알려 주어야 한다.</li></ul></div>
+<div class="card"><h3>바꿀 파일</h3><div class="scroll"><table class="review-table"><tr><th>파일</th><th>바꿀 내용</th><th>이유</th></tr><tr><td><code>openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestSuiteRepository.java</code></td><td>`TestSuiteUpdater.entitySpecificUpdate` 에서 PUT 일 때 `tests` 비교를 건너뛰고 `testCaseResultSummary` 는 원본 값을 유지한다.</td><td>거짓 변경 기록과 버전 증가가 생기는 곳이다.</td></tr></table></div></div>
+<div class="card"><h3>영향을 받는 곳</h3><ul><li>논리 스위트의 PUT 과 `/basic`, `/executable` PUT 은 같은 `TestSuiteUpdater` 를 쓰므로 모두 함께 고쳐진다.</li><li>데이터 계약이 스위트에 파이프라인을 붙일 때 호출하는 `createOrUpdate` 도 PUT 경로다. 이 경로에서도 `tests` 비교가 빠진다.</li><li>`updated.tests` 가 null 인지만 보는 방식은 쓰지 않는다. `setFields` 를 거친 객체는 `tests` 가 빈 목록이 될 수 있어 같은 증상이 남을 수 있다.</li><li>테스트 케이스를 스위트에 넣고 빼는 동작은 관계를 직접 다루는 별도 경로라 영향이 없다.</li><li>이미 쌓인 잘못된 변경 기록은 이 수정으로 지워지지 않는다.</li></ul></div>
+<details class="code"><summary>고르지 않은 방법</summary><ul><li>PUT 처리 전에 `updated.tests` 에 원본 `tests` 를 복사해 비교 결과를 같게 만든다. → 큰 스위트의 테스트 목록이 PUT 응답과 변경 이벤트의 엔티티에 함께 실려 응답과 기록이 커진다.</li><li>`TestSuiteRepository` 의 `putFields` 에서 `tests` 를 뺀다. → `putFields` 는 논리 스위트 삭제에서도 원본을 채우는 데 쓰여 영향 범위가 넓어진다.</li><li>`TestSuiteResource` 의 PUT 이 `patchedFields` 를 넘기는 `createOrUpdate` 를 쓴다. → 비교할 필드를 모두 나열해야 해 누락되기 쉽고, 데이터 계약처럼 리소스를 거치지 않는 호출은 고쳐지지 않는다.</li></ul></details>
+<h2>통과 기준</h2><div class="card"><div class="scroll"><table class="review-table"><tr><th>기준</th><th>내용</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>테스트 케이스가 들어 있는 논리 테스트 스위트를 같은 내용으로 PUT 하면, 변경 기록의 추가·수정·삭제 어디에도 `tests` 가 없고 버전이 그대로여야 한다.</td></tr><tr><td><span class="nowrap">AC-2</span></td><td>테스트 케이스가 들어 있는 스위트를 설명만 바꿔 PUT 하면, 변경 기록에는 설명의 변경만 남고 `tests` 는 없어야 한다.</td></tr><tr><td><span class="nowrap">AC-3</span></td><td>테스트 실행 결과 요약이 저장된 스위트를 같은 내용으로 PUT 하면, `testCaseResultSummary` 변경이 기록되지 않고 버전이 그대로이며 저장된 요약이 유지되어야 한다.</td></tr><tr><td><span class="nowrap">AC-4</span></td><td>PUT 이 아닌 PATCH 갱신에서 원본과 갱신 내용의 `tests` 가 다르면, 지금처럼 `tests` 변경이 기록되어야 한다.</td></tr></table></div></div>
+<h2>테스트 코드</h2><div class="card">테스트를 쓰고 수정 전 코드에서 실패하는지 확인하고 있습니다. 끝나면 이 자리에 테스트 코드와 검토 버튼이 생깁니다. 이 화면은 저절로 바뀌지 않으므로 새로고침해 주세요.</div>
+  <footer>이 문서는 이슈를 분석한 시점의 코드를 기준으로 한다.</footer>
+</main>
+</body>
+</html>
