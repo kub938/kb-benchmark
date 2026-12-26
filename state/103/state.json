@@ -1,7 +1,7 @@
 {
   "issue": 103,
   "revision": 1,
-  "status": "approved",
+  "status": "pr_opened",
   "code_repo": "open-metadata/OpenMetadata",
   "code_sha": "fef58a01bf80d02c8e743522228e07424db074d2",
   "doc": "docs/issues/103-data-product-filter-status-zero.html",
@@ -15,5 +15,6 @@
     "test_hashes_sha256": "23a6e0799ebaffbc73d8a7a44840d70527026e8675250062581ed173ececf4ac"
   },
   "comment_id": 8099644393,
-  "blocked": ""
+  "blocked": "",
+  "pr_number": 104
 }
