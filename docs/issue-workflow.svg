@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 1392" width="700" height="1392" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 1408" width="700" height="1408" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+<style>a:hover rect,a:focus rect{stroke-width:2.5}</style>
 <title>이슈 해결 워크플로와 단계마다 쓰는 Claude 스킬</title>
 <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#777" stroke-width="1.8"/></marker></defs>
-<rect x=".5" y=".5" width="699" height="1391" rx="12" fill="#fff" stroke="#ddd"/>
+<rect x=".5" y=".5" width="699" height="1407" rx="12" fill="#fff" stroke="#ddd"/>
 <rect x="40" y="28" width="14" height="14" rx="3" fill="#FAECE7" stroke="#993C1D"/>
 <text x="62" y="39" fill="#444" font-size="12" text-anchor="start">사용자가 하는 일</text>
 <rect x="180" y="28" width="14" height="14" rx="3" fill="#EFEFEF" stroke="#5E5E5E"/>
@@ -12,8 +13,10 @@
 <text x="195.0" y="88" fill="#2C2C2C" font-size="14" text-anchor="middle" font-weight="600">모듈맵 설명 한꺼번에 쓰기</text>
 <text x="195.0" y="108" fill="#5E5E5E" font-size="12" text-anchor="middle">module-map-build.yml (필요할 때 직접 실행)</text>
 <path d="M350 92H410" stroke="#999" stroke-dasharray="4 4"/>
+<a href="https://github.com/kub938/kb-benchmark/blob/main/.claude/skills/module-map-writer/SKILL.md" target="_blank" rel="noopener">
 <rect x="410" y="64" width="250" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7"/>
 <text x="535.0" y="97.0" fill="#3C3489" font-size="14" text-anchor="middle" font-weight="600">module-map-writer</text>
+</a>
 <path d="M40 142H660" stroke="#ccc"/>
 <text x="410" y="166" fill="#444" font-size="12" text-anchor="start">↓ 여기부터 이슈마다 실행</text>
 <rect x="40" y="164" width="310" height="56" rx="8" fill="#FAECE7" stroke="#993C1D"/>
@@ -28,37 +31,47 @@
 <text x="195.0" y="312" fill="#2C2C2C" font-size="14" text-anchor="middle" font-weight="600">원인 모듈 고르기</text>
 <text x="195.0" y="332" fill="#5E5E5E" font-size="12" text-anchor="middle">모듈맵을 보고 candidates.md 를 만듦</text>
 <path d="M350 315H410" stroke="#999" stroke-dasharray="4 4"/>
+<a href="https://github.com/kub938/kb-benchmark/blob/main/.claude/skills/issue-module-picker/SKILL.md" target="_blank" rel="noopener">
 <rect x="410" y="288" width="250" height="54" rx="8" fill="#EEEDFE" stroke="#534AB7"/>
 <text x="535.0" y="320.0" fill="#3C3489" font-size="14" text-anchor="middle" font-weight="600">issue-module-picker</text>
+</a>
 <path d="M195 342V362" fill="none" stroke="#777" stroke-width="1.5" marker-end="url(#a)"/>
 <rect x="40" y="366" width="310" height="54" rx="8" fill="#EFEFEF" stroke="#5E5E5E"/>
 <text x="195.0" y="390" fill="#2C2C2C" font-size="14" text-anchor="middle" font-weight="600">이슈 분석</text>
 <text x="195.0" y="410" fill="#5E5E5E" font-size="12" text-anchor="middle">후보 파일부터 코드를 읽음</text>
 <path d="M350 393H410" stroke="#999" stroke-dasharray="4 4"/>
+<a href="https://github.com/kub938/kb-benchmark/blob/main/.claude/skills/issue-analyzer/SKILL.md" target="_blank" rel="noopener">
 <rect x="410" y="366" width="250" height="54" rx="8" fill="#EEEDFE" stroke="#534AB7"/>
 <text x="535.0" y="398.0" fill="#3C3489" font-size="14" text-anchor="middle" font-weight="600">issue-analyzer</text>
+</a>
 <path d="M195 420V440" fill="none" stroke="#777" stroke-width="1.5" marker-end="url(#a)"/>
 <rect x="40" y="444" width="310" height="54" rx="8" fill="#EFEFEF" stroke="#5E5E5E"/>
 <text x="195.0" y="468" fill="#2C2C2C" font-size="14" text-anchor="middle" font-weight="600">설명 문서 작성</text>
 <text x="195.0" y="488" fill="#5E5E5E" font-size="12" text-anchor="middle">분석 결과로 HTML 을 만듦</text>
 <path d="M350 471H410" stroke="#999" stroke-dasharray="4 4"/>
+<a href="https://github.com/kub938/kb-benchmark/blob/main/.claude/skills/issue-doc-writer/SKILL.md" target="_blank" rel="noopener">
 <rect x="410" y="444" width="250" height="54" rx="8" fill="#EEEDFE" stroke="#534AB7"/>
 <text x="535.0" y="476.0" fill="#3C3489" font-size="14" text-anchor="middle" font-weight="600">issue-doc-writer</text>
+</a>
 <text x="195" y="523" fill="#5E5E5E" font-size="12" text-anchor="middle">↻ 모듈맵도 함께 갱신 (다음 이슈에서 사용)</text>
 <path d="M195 534V560" fill="none" stroke="#777" stroke-width="1.5" marker-end="url(#a)"/>
 <rect x="40" y="564" width="310" height="56" rx="8" fill="#EFEFEF" stroke="#5E5E5E"/>
 <text x="195.0" y="588" fill="#2C2C2C" font-size="14" text-anchor="middle" font-weight="600">해결 방안 문서, 이슈 댓글</text>
 <text x="195.0" y="608" fill="#5E5E5E" font-size="12" text-anchor="middle">solution-prepare.yml</text>
 <path d="M350 592H410" stroke="#999" stroke-dasharray="4 4"/>
+<a href="https://github.com/kub938/kb-benchmark/blob/main/.claude/skills/issue-solution-planner/SKILL.md" target="_blank" rel="noopener">
 <rect x="410" y="564" width="250" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7"/>
 <text x="535.0" y="597.0" fill="#3C3489" font-size="14" text-anchor="middle" font-weight="600">issue-solution-planner</text>
+</a>
 <path d="M195 620V646" fill="none" stroke="#777" stroke-width="1.5" marker-end="url(#a)"/>
 <rect x="40" y="650" width="310" height="56" rx="8" fill="#EFEFEF" stroke="#5E5E5E"/>
 <text x="195.0" y="674" fill="#2C2C2C" font-size="14" text-anchor="middle" font-weight="600">테스트 작성, 수정 전 실패 확인</text>
 <text x="195.0" y="694" fill="#5E5E5E" font-size="12" text-anchor="middle">test-prepare.yml</text>
 <path d="M350 678H410" stroke="#999" stroke-dasharray="4 4"/>
+<a href="https://github.com/kub938/kb-benchmark/blob/main/.claude/skills/issue-test-writer/SKILL.md" target="_blank" rel="noopener">
 <rect x="410" y="650" width="250" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7"/>
 <text x="535.0" y="683.0" fill="#3C3489" font-size="14" text-anchor="middle" font-weight="600">issue-test-writer</text>
+</a>
 <path d="M195 706V732" fill="none" stroke="#777" stroke-width="1.5" marker-end="url(#a)"/>
 <rect x="40" y="736" width="310" height="56" rx="8" fill="#FAECE7" stroke="#993C1D"/>
 <text x="195.0" y="760" fill="#712B13" font-size="14" text-anchor="middle" font-weight="600">사용자 검토 ① 해결 방안 문서의 버튼</text>
@@ -70,8 +83,10 @@
 <text x="195.0" y="846" fill="#2C2C2C" font-size="14" text-anchor="middle" font-weight="600">구현</text>
 <text x="195.0" y="866" fill="#5E5E5E" font-size="12" text-anchor="middle">implement.yml</text>
 <path d="M350 850H410" stroke="#999" stroke-dasharray="4 4"/>
+<a href="https://github.com/kub938/kb-benchmark/blob/main/.claude/skills/issue-implementer/SKILL.md" target="_blank" rel="noopener">
 <rect x="410" y="822" width="250" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7"/>
 <text x="535.0" y="855.0" fill="#3C3489" font-size="14" text-anchor="middle" font-weight="600">issue-implementer</text>
+</a>
 <path d="M195 878V904" fill="none" stroke="#777" stroke-width="1.5" marker-end="url(#a)"/>
 <rect x="40" y="908" width="310" height="56" rx="8" fill="#EFEFEF" stroke="#5E5E5E"/>
 <text x="195.0" y="932" fill="#2C2C2C" font-size="14" text-anchor="middle" font-weight="600">테스트 실행, 통과하면 PR 생성</text>
@@ -86,16 +101,20 @@
 <text x="277.0" y="1028" fill="#2C2C2C" font-size="14" text-anchor="middle" font-weight="600">코드 리뷰</text>
 <text x="277.0" y="1048" fill="#5E5E5E" font-size="12" text-anchor="middle">code-review.yml</text>
 <path d="M350 1032H410" stroke="#999" stroke-dasharray="4 4"/>
+<a href="https://github.com/kub938/kb-benchmark/blob/main/.claude/skills/issue-code-reviewer/SKILL.md" target="_blank" rel="noopener">
 <rect x="410" y="1004" width="250" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7"/>
 <text x="535.0" y="1037.0" fill="#3C3489" font-size="14" text-anchor="middle" font-weight="600">issue-code-reviewer</text>
+</a>
 <path d="M112 1060V1076H195V1096" fill="none" stroke="#777" stroke-width="1.5" marker-end="url(#a)"/>
 <path d="M278 1060V1076H195" fill="none" stroke="#777" stroke-width="1.5"/>
 <rect x="40" y="1100" width="310" height="56" rx="8" fill="#FAECE7" stroke="#993C1D"/>
 <text x="195.0" y="1124" fill="#712B13" font-size="14" text-anchor="middle" font-weight="600">사용자 검토 ② 머지 또는 /fix 댓글</text>
 <text x="195.0" y="1144" fill="#993C1D" font-size="12" text-anchor="middle">/fix: pr-change-request.yml</text>
 <path d="M350 1128H410" stroke="#999" stroke-dasharray="4 4"/>
+<a href="https://github.com/kub938/kb-benchmark/blob/main/.claude/skills/issue-change-request-fixer/SKILL.md" target="_blank" rel="noopener">
 <rect x="410" y="1100" width="250" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7"/>
 <text x="535.0" y="1133.0" fill="#3C3489" font-size="14" text-anchor="middle" font-weight="600">issue-change-request-fixer</text>
+</a>
 <text x="410" y="1176" fill="#444" font-size="12" text-anchor="start">↻ /fix: 구현 단계부터 다시</text>
 <path d="M40 1200H660" stroke="#ccc"/>
 <rect x="40" y="1222" width="310" height="56" rx="8" fill="#FAECE7" stroke="#993C1D"/>
@@ -103,9 +122,12 @@
 <text x="195.0" y="1266" fill="#993C1D" font-size="12" text-anchor="middle">이슈 설명 문서, 해결 방안 문서</text>
 <path d="M195 1278V1304" fill="none" stroke="#777" stroke-width="1.5" marker-end="url(#a)"/>
 <rect x="40" y="1308" width="310" height="56" rx="8" fill="#EFEFEF" stroke="#5E5E5E"/>
-<text x="195.0" y="1332" fill="#2C2C2C" font-size="14" text-anchor="middle" font-weight="600">매주 월요일 프롬프트 개선안 PR</text>
+<text x="195.0" y="1332" fill="#2C2C2C" font-size="14" text-anchor="middle" font-weight="600">매주 월요일 스킬을 고치는 PR</text>
 <text x="195.0" y="1352" fill="#5E5E5E" font-size="12" text-anchor="middle">weekly-prompt-improvement.yml</text>
 <path d="M350 1336H410" stroke="#999" stroke-dasharray="4 4"/>
+<a href="https://github.com/kub938/kb-benchmark/blob/main/.claude/skills/feedback-prompt-improver/SKILL.md" target="_blank" rel="noopener">
 <rect x="410" y="1308" width="250" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7"/>
 <text x="535.0" y="1341.0" fill="#3C3489" font-size="14" text-anchor="middle" font-weight="600">feedback-prompt-improver</text>
+</a>
+<text x="410" y="1384" fill="#444" font-size="12" text-anchor="start">↻ 머지하면 다음 이슈부터 고친 스킬 사용</text>
 </svg>
