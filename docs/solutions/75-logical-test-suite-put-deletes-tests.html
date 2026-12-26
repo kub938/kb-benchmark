@@ -61,7 +61,253 @@
 <div class="card"><h3>영향을 받는 곳</h3><ul><li>논리 스위트의 PUT 과 `/basic`, `/executable` PUT 은 같은 `TestSuiteUpdater` 를 쓰므로 모두 함께 고쳐진다.</li><li>데이터 계약이 스위트에 파이프라인을 붙일 때 호출하는 `createOrUpdate` 도 PUT 경로다. 이 경로에서도 `tests` 비교가 빠진다.</li><li>`updated.tests` 가 null 인지만 보는 방식은 쓰지 않는다. `setFields` 를 거친 객체는 `tests` 가 빈 목록이 될 수 있어 같은 증상이 남을 수 있다.</li><li>테스트 케이스를 스위트에 넣고 빼는 동작은 관계를 직접 다루는 별도 경로라 영향이 없다.</li><li>이미 쌓인 잘못된 변경 기록은 이 수정으로 지워지지 않는다.</li></ul></div>
 <details class="code"><summary>고르지 않은 방법</summary><ul><li>PUT 처리 전에 `updated.tests` 에 원본 `tests` 를 복사해 비교 결과를 같게 만든다. → 큰 스위트의 테스트 목록이 PUT 응답과 변경 이벤트의 엔티티에 함께 실려 응답과 기록이 커진다.</li><li>`TestSuiteRepository` 의 `putFields` 에서 `tests` 를 뺀다. → `putFields` 는 논리 스위트 삭제에서도 원본을 채우는 데 쓰여 영향 범위가 넓어진다.</li><li>`TestSuiteResource` 의 PUT 이 `patchedFields` 를 넘기는 `createOrUpdate` 를 쓴다. → 비교할 필드를 모두 나열해야 해 누락되기 쉽고, 데이터 계약처럼 리소스를 거치지 않는 호출은 고쳐지지 않는다.</li></ul></details>
 <h2>통과 기준</h2><div class="card"><div class="scroll"><table class="review-table"><tr><th>기준</th><th>내용</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>테스트 케이스가 들어 있는 논리 테스트 스위트를 같은 내용으로 PUT 하면, 변경 기록의 추가·수정·삭제 어디에도 `tests` 가 없고 버전이 그대로여야 한다.</td></tr><tr><td><span class="nowrap">AC-2</span></td><td>테스트 케이스가 들어 있는 스위트를 설명만 바꿔 PUT 하면, 변경 기록에는 설명의 변경만 남고 `tests` 는 없어야 한다.</td></tr><tr><td><span class="nowrap">AC-3</span></td><td>테스트 실행 결과 요약이 저장된 스위트를 같은 내용으로 PUT 하면, `testCaseResultSummary` 변경이 기록되지 않고 버전이 그대로이며 저장된 요약이 유지되어야 한다.</td></tr><tr><td><span class="nowrap">AC-4</span></td><td>PUT 이 아닌 PATCH 갱신에서 원본과 갱신 내용의 `tests` 가 다르면, 지금처럼 `tests` 변경이 기록되어야 한다.</td></tr></table></div></div>
-<h2>테스트 코드</h2><div class="card">테스트를 쓰고 수정 전 코드에서 실패하는지 확인하고 있습니다. 끝나면 이 자리에 테스트 코드와 검토 버튼이 생깁니다. 이 화면은 저절로 바뀌지 않으므로 새로고침해 주세요.</div>
+<h2>테스트 코드</h2><div class="card"><h3>테스트가 확인하는 것</h3><div class="scroll"><table class="review-table"><tr><th>기준</th><th>확인하는 동작</th><th>수정 전 예상</th><th>수정 전 결과</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>테스트 케이스가 두 개 든 논리 스위트를 같은 내용으로 PUT 하면 변경 기록이 없고 버전이 그대로입니다.<br><code>aPutOfTheSameContentRecordsNoChangeAndKeepsTheVersion</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-2</span></td><td>설명만 바꿔 PUT 하면 변경 기록에는 설명의 변경만 남습니다.<br><code>aPutThatChangesTheDescriptionRecordsOnlyTheDescription</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-3</span></td><td>실행 결과 요약이 저장된 스위트를 같은 내용으로 PUT 하면 변경 기록과 버전 증가가 없고 요약이 유지됩니다.<br><code>aPutKeepsTheStoredResultSummaryWithoutRecordingAChange</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-4</span></td><td>PATCH 로 두 번째 테스트 케이스를 빼면 지금처럼 `tests` 변경이 기록됩니다.<br><code>aPatchThatRemovesATestCaseStillRecordsTheTestsChange</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr></table></div></div><details class="code"><summary>openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/TestSuiteRepositoryTest.java</summary><pre><code>@@ -25,6 +25,7 @@ import java.util.List;
+ import java.util.Map;
+ import java.util.Set;
+ import java.util.UUID;
+<span class="diff-add">+import java.util.stream.Stream;</span>
+ import org.junit.jupiter.api.Test;
+ import org.junit.jupiter.params.ParameterizedTest;
+ import org.junit.jupiter.params.provider.ValueSource;
+@@ -37,8 +38,11 @@ import org.openmetadata.schema.tests.TestSuite;
+ import org.openmetadata.schema.tests.type.ColumnTestSummaryDefinition;
+ import org.openmetadata.schema.tests.type.TestCaseStatus;
+ import org.openmetadata.schema.tests.type.TestSummary;
+<span class="diff-add">+import org.openmetadata.schema.type.ChangeDescription;</span>
+ import org.openmetadata.schema.type.EntityReference;
+<span class="diff-add">+import org.openmetadata.schema.type.FieldChange;</span>
+ import org.openmetadata.schema.type.Include;
+<span class="diff-add">+import org.openmetadata.schema.type.Relationship;</span>
+ import org.openmetadata.service.Entity;
+ import org.openmetadata.service.events.lifecycle.EntityLifecycleEventDispatcher;
+ import org.openmetadata.service.events.lifecycle.EntityLifecycleEventHandler;
+@@ -285,6 +289,131 @@ class TestSuiteRepositoryTest {
+     assertEquals(List.of(), read.getFirst().getTests());
+   }
+ 
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void aPutOfTheSameContentRecordsNoChangeAndKeepsTheVersion() {</span>
+<span class="diff-add">+    final TestSuite stored = storedLogicalSuite();</span>
+<span class="diff-add">+    final TestSuite request = putRequestFor(stored);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    final List&lt;String&gt; changed =</span>
+<span class="diff-add">+        changedFields(stored, request, EntityRepository.Operation.PUT, twoTestCases());</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertEquals(List.of(), changed);</span>
+<span class="diff-add">+    assertEquals(0.1, request.getVersion());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void aPutThatChangesTheDescriptionRecordsOnlyTheDescription() {</span>
+<span class="diff-add">+    final TestSuite stored = storedLogicalSuite();</span>
+<span class="diff-add">+    final TestSuite request = putRequestFor(stored).withDescription(&quot;new description&quot;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    final List&lt;String&gt; changed =</span>
+<span class="diff-add">+        changedFields(stored, request, EntityRepository.Operation.PUT, twoTestCases());</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertEquals(List.of(Entity.FIELD_DESCRIPTION), changed);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void aPutKeepsTheStoredResultSummaryWithoutRecordingAChange() {</span>
+<span class="diff-add">+    final List&lt;ResultSummary&gt; results =</span>
+<span class="diff-add">+        List.of(</span>
+<span class="diff-add">+            new ResultSummary()</span>
+<span class="diff-add">+                .withTestCaseName(&quot;svc.db.schema.orders.row_count&quot;)</span>
+<span class="diff-add">+                .withStatus(TestCaseStatus.Success)</span>
+<span class="diff-add">+                .withTimestamp(1L),</span>
+<span class="diff-add">+            new ResultSummary()</span>
+<span class="diff-add">+                .withTestCaseName(&quot;svc.db.schema.orders.id_not_null&quot;)</span>
+<span class="diff-add">+                .withStatus(TestCaseStatus.Failed)</span>
+<span class="diff-add">+                .withTimestamp(2L));</span>
+<span class="diff-add">+    final TestSuite stored = storedLogicalSuite().withTestCaseResultSummary(results);</span>
+<span class="diff-add">+    final TestSuite request = putRequestFor(stored);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    final List&lt;String&gt; changed =</span>
+<span class="diff-add">+        changedFields(stored, request, EntityRepository.Operation.PUT, twoTestCases());</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertEquals(List.of(), changed);</span>
+<span class="diff-add">+    assertEquals(0.1, request.getVersion());</span>
+<span class="diff-add">+    assertEquals(results, request.getTestCaseResultSummary());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void aPatchThatRemovesATestCaseStillRecordsTheTestsChange() {</span>
+<span class="diff-add">+    final List&lt;EntityReference&gt; testCases = twoTestCases();</span>
+<span class="diff-add">+    final TestSuite stored = storedLogicalSuite();</span>
+<span class="diff-add">+    final TestSuite patched = putRequestFor(stored).withTests(List.of(testCases.getFirst()));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    final List&lt;String&gt; changed =</span>
+<span class="diff-add">+        changedFields(stored, patched, EntityRepository.Operation.PATCH, testCases);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertEquals(List.of(&quot;tests&quot;), changed);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static TestSuite storedLogicalSuite() {</span>
+<span class="diff-add">+    return new TestSuite()</span>
+<span class="diff-add">+        .withId(UUID.randomUUID())</span>
+<span class="diff-add">+        .withName(&quot;orders_suite&quot;)</span>
+<span class="diff-add">+        .withFullyQualifiedName(&quot;orders_suite&quot;)</span>
+<span class="diff-add">+        .withDescription(&quot;orders checks&quot;)</span>
+<span class="diff-add">+        .withBasic(false)</span>
+<span class="diff-add">+        .withVersion(0.1)</span>
+<span class="diff-add">+        .withUpdatedBy(&quot;admin&quot;)</span>
+<span class="diff-add">+        .withUpdatedAt(1L);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static TestSuite putRequestFor(final TestSuite stored) {</span>
+<span class="diff-add">+    return new TestSuite()</span>
+<span class="diff-add">+        .withId(UUID.randomUUID())</span>
+<span class="diff-add">+        .withName(stored.getName())</span>
+<span class="diff-add">+        .withFullyQualifiedName(stored.getFullyQualifiedName())</span>
+<span class="diff-add">+        .withDescription(stored.getDescription())</span>
+<span class="diff-add">+        .withBasic(false)</span>
+<span class="diff-add">+        .withUpdatedBy(&quot;admin&quot;)</span>
+<span class="diff-add">+        .withUpdatedAt(2L);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static List&lt;EntityReference&gt; twoTestCases() {</span>
+<span class="diff-add">+    return List.of(testCaseReference(&quot;row_count&quot;), testCaseReference(&quot;id_not_null&quot;));</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static EntityReference testCaseReference(final String name) {</span>
+<span class="diff-add">+    return new EntityReference()</span>
+<span class="diff-add">+        .withId(UUID.randomUUID())</span>
+<span class="diff-add">+        .withType(TEST_CASE)</span>
+<span class="diff-add">+        .withName(name)</span>
+<span class="diff-add">+        .withFullyQualifiedName(&quot;svc.db.schema.orders.&quot; + name);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  /** Loads the stored suite the way an update does, then diffs it without writing any row. */</span>
+<span class="diff-add">+  private static List&lt;String&gt; changedFields(</span>
+<span class="diff-add">+      final TestSuite stored,</span>
+<span class="diff-add">+      final TestSuite updated,</span>
+<span class="diff-add">+      final EntityRepository.Operation operation,</span>
+<span class="diff-add">+      final List&lt;EntityReference&gt; testCases) {</span>
+<span class="diff-add">+    Entity.setCollectionDAO(mock(CollectionDAO.class, Mockito.RETURNS_MOCKS));</span>
+<span class="diff-add">+    Entity.setEntityRelationshipRepository(mock(EntityRelationshipRepository.class));</span>
+<span class="diff-add">+    try {</span>
+<span class="diff-add">+      final TestSuiteRepository repository = spy(new TestSuiteRepository());</span>
+<span class="diff-add">+      doReturn(testCases)</span>
+<span class="diff-add">+          .when(repository)</span>
+<span class="diff-add">+          .findTo(any(), eq(Entity.TEST_SUITE), eq(Relationship.CONTAINS), eq(TEST_CASE));</span>
+<span class="diff-add">+      repository.setFieldsInternal(stored, repository.putFields);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      final var updater = repository.getUpdater(stored, updated, operation, null);</span>
+<span class="diff-add">+      updater.updateWithDeferredStore();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      final ChangeDescription change = updater.getIncrementalChangeDescription();</span>
+<span class="diff-add">+      return Stream.of(</span>
+<span class="diff-add">+              change.getFieldsAdded(), change.getFieldsUpdated(), change.getFieldsDeleted())</span>
+<span class="diff-add">+          .flatMap(List::stream)</span>
+<span class="diff-add">+          .map(FieldChange::getName)</span>
+<span class="diff-add">+          .toList();</span>
+<span class="diff-add">+    } finally {</span>
+<span class="diff-add">+      EntityLifecycleEventDispatcher.getInstance()</span>
+<span class="diff-add">+          .unregisterHandler(&quot;TestSuitePipelineStatusHandler&quot;);</span>
+<span class="diff-add">+      Entity.setCollectionDAO(null);</span>
+<span class="diff-add">+      Entity.cleanup();</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+   private static List&lt;TestSuite&gt; bulkRead(
+       final CollectionDAO.EntityRelationshipDAO relationships, final Set&lt;String&gt; fieldNames) {
+     final CollectionDAO collectionDAO = mock(CollectionDAO.class);</code></pre></details>
+<h2>사용자 검토</h2>
+<!-- 사용자 검토 패널 (render_solution_page.py 가 자동 삽입, 직접 수정하지 말 것) -->
+<style>
+  #user-review label { display: block; font-weight: 600; margin: 14px 0 4px; }
+  #user-review textarea, #user-review input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg); color: var(--text); font: inherit; }
+  #user-review textarea { resize: vertical; }
+  #user-review .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  #user-review button { padding: 9px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text);
+    font: inherit; font-weight: 600; cursor: pointer; }
+  #user-review button.primary { background: #1f5fd6; border-color: #1f5fd6; color: #fff; }
+  #user-review button:disabled { opacity: .5; cursor: default; }
+  #user-review .hint { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+  #user-review .result { margin: 14px 0 0; min-height: 1.6em; }
+  #user-review .result.error { color: var(--hot); }
+</style>
+<div class="card" id="user-review">
+  <p style="margin:0">해결 방안과 테스트 코드를 확인하고 다음에 할 일을 고르세요. <strong>이 테스트가 통과하면 이슈가 정말 해결된 것인지</strong>를 중심으로 보면 됩니다.</p>
+  <label for="ur-request">요청 내용</label>
+  <textarea id="ur-request" rows="5" maxlength="4000" placeholder="예: 하위 도메인이 2단계 이상일 때도 확인하는 테스트를 추가해 주세요"></textarea>
+  <p class="hint">해결 방법을 바꾸거나 위의 정할 것에 답하려면 <strong>이슈 분석 다시</strong>에 적어 주세요. 다시 만들 때는 꼭 적어야 하고, 구현할 때는 추가로 부탁할 것이 있을 때만 적으면 됩니다.</p>
+  <label for="ur-password">승인 비밀번호</label>
+  <input id="ur-password" type="password" autocomplete="off" maxlength="200">
+  <div class="actions">
+    <button type="button" data-action="reanalyze">이슈 분석 다시</button>
+    <button type="button" data-action="rewrite-tests">테스트 코드 다시 작성</button>
+    <button type="button" data-action="implement" class="primary">해결 방안 구현 및 테스트</button>
+  </div>
+  <p class="hint" id="ur-blocked" hidden></p>
+  <p class="result" role="status" aria-live="polite"></p>
+</div>
+<script type="application/json" id="user-review-config">{"sink_url": "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec", "issue": "KB-75", "revision": 1, "blocked": "", "actions_url": "https://github.com/kub938/kb-benchmark/actions"}</script>
+<script>
+(function () {
+  var config = JSON.parse(document.getElementById("user-review-config").textContent);
+  var panel = document.getElementById("user-review");
+  var request = document.getElementById("ur-request"), password = document.getElementById("ur-password");
+  var result = panel.querySelector(".result"), buttons = panel.querySelectorAll("button[data-action]");
+  var ERRORS = {
+    wrong_password: "승인 비밀번호가 맞지 않습니다.",
+    locked: "비밀번호를 여러 번 틀려 잠시 막혔습니다. 10분 뒤에 다시 시도해 주세요.",
+    request_required: "요청 내용을 적어 주세요.",
+    not_configured: "Apps Script 설정(GITHUB_DISPATCH_TOKEN, APPROVAL_PASSWORD)이 없습니다.",
+    unknown_type: "Apps Script가 예전 버전입니다. Code.gs를 새 버전으로 배포해 주세요."
+  };
+  var DONE = {
+    reanalyze: "이슈 분석을 다시 시작했습니다. 해결 방안까지 나오면 이슈에 새 댓글을 달아 드려요.",
+    "rewrite-tests": "테스트 코드를 다시 쓰기 시작했습니다. 끝나면 이 문서가 바뀝니다.",
+    implement: "구현과 테스트를 시작했습니다. 끝나면 이슈에 댓글로 알려 드려요."
+  };
+
+  function show(text, isError) { result.textContent = text; result.className = isError ? "result error" : "result"; }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].disabled = busy || (buttons[i].getAttribute("data-action") === "implement" && !!config.blocked);
+    }
+    request.disabled = password.disabled = busy;
+  }
+
+  function send(action) {
+    var text = request.value.trim();
+    if (action !== "implement" && !text) { show(ERRORS.request_required, true); request.focus(); return; }
+    if (!password.value) { show("승인 비밀번호를 입력해 주세요.", true); password.focus(); return; }
+    if (action === "implement" && !window.confirm("테스트를 승인하고 구현을 시작할까요? 승인한 테스트는 구현하는 동안 바뀌지 않습니다.")) return;
+    setBusy(true);
+    show("요청을 보내는 중...");
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(config.sink_url, { method: "POST", body: JSON.stringify({
+      type: "user_review", issue: config.issue, revision: config.revision, action: action, request: text, password: password.value }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        password.value = "";
+        if (!res.ok) { setBusy(false); show(ERRORS[res.error] || "요청 실패: " + res.error, true); return; }
+        show(DONE[action] + " ");
+        var link = document.createElement("a");
+        link.href = config.actions_url; link.target = "_blank"; link.rel = "noopener"; link.textContent = "진행 상황 보기";
+        result.appendChild(link);
+      })
+      // 응답만 받지 못했을 수 있으므로 바로 다시 누르지 않게 알린다
+      .catch(function () { setBusy(false); show("응답을 받지 못했습니다. 이미 시작됐을 수 있으니 Actions를 확인한 뒤 다시 눌러 주세요.", true); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { send(this.getAttribute("data-action")); };
+  }
+  if (config.blocked) {
+    var blocked = document.getElementById("ur-blocked");
+    blocked.hidden = false;
+    blocked.textContent = "지금은 구현을 시작할 수 없습니다. " + config.blocked;
+  }
+  setBusy(false);
+})();
+</script>
+
   <footer>이 문서는 이슈를 분석한 시점의 코드를 기준으로 한다.</footer>
 </main>
 </body>

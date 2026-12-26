@@ -1,0 +1,86 @@
+{
+ "mode": "before-fix",
+ "outcome": "accepted",
+ "tests": [
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/TestSuiteRepositoryTest.java",
+   "name": "aPutOfTheSameContentRecordsNoChangeAndKeepsTheVersion",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-1"
+   ],
+   "description": "테스트 케이스가 두 개 든 논리 스위트를 같은 내용으로 PUT 하면 변경 기록이 없고 버전이 그대로입니다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "expected: <[]> but was: <[tests]>\norg.opentest4j.AssertionFailedError: expected: <[]> but was: <[tests]>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)\n\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)\n\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)\n\tat org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)\n\tat org.openmetadata.service.jdbi3.TestSuiteRepositoryTest.aPutOfTheSameContentRecordsNoChangeAndKeepsTheVersion(TestSuiteRepositoryTest.java:300)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "aPutOfTheSameContentRecordsNoChangeAndKeepsTheVersion",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/TestSuiteRepositoryTest.java",
+   "name": "aPutThatChangesTheDescriptionRecordsOnlyTheDescription",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-2"
+   ],
+   "description": "설명만 바꿔 PUT 하면 변경 기록에는 설명의 변경만 남습니다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "expected: <[description]> but was: <[description, tests]>\norg.opentest4j.AssertionFailedError: expected: <[description]> but was: <[description, tests]>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)\n\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)\n\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)\n\tat org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)\n\tat org.openmetadata.service.jdbi3.TestSuiteRepositoryTest.aPutThatChangesTheDescriptionRecordsOnlyTheDescription(TestSuiteRepositoryTest.java:312)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "aPutThatChangesTheDescriptionRecordsOnlyTheDescription",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/TestSuiteRepositoryTest.java",
+   "name": "aPutKeepsTheStoredResultSummaryWithoutRecordingAChange",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-3"
+   ],
+   "description": "실행 결과 요약이 저장된 스위트를 같은 내용으로 PUT 하면 변경 기록과 버전 증가가 없고 요약이 유지됩니다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "expected: <[]> but was: <[tests, testCaseResultSummary]>\norg.opentest4j.AssertionFailedError: expected: <[]> but was: <[tests, testCaseResultSummary]>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)\n\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)\n\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)\n\tat org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)\n\tat org.openmetadata.service.jdbi3.TestSuiteRepositoryTest.aPutKeepsTheStoredResultSummaryWithoutRecordingAChange(TestSuiteRepositoryTest.java:333)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "aPutKeepsTheStoredResultSummaryWithoutRecordingAChange",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/TestSuiteRepositoryTest.java",
+   "name": "aPatchThatRemovesATestCaseStillRecordsTheTestsChange",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-4"
+   ],
+   "description": "PATCH 로 두 번째 테스트 케이스를 빼면 지금처럼 `tests` 변경이 기록됩니다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "aPatchThatRemovesATestCaseStillRecordsTheTestsChange",
+     "status": "passed"
+    }
+   ]
+  }
+ ],
+ "other_failures_in_test_files": [],
+ "related": {
+  "files": [],
+  "count": 0,
+  "new_failures": [],
+  "known_failures": []
+ },
+ "rejected_reasons": []
+}
