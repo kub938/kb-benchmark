@@ -1,0 +1,44 @@
+/*
+ *  Copyright 2025 Collate.
+ *  Licensed under the Apache License, Version 2.0 (the "License");
+ *  you may not use this file except in compliance with the License.
+ *  You may obtain a copy of the License at
+ *  http://www.apache.org/licenses/LICENSE-2.0
+ *  Unless required by applicable law or agreed to in writing, software
+ *  distributed under the License is distributed on an "AS IS" BASIS,
+ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *  See the License for the specific language governing permissions and
+ *  limitations under the License.
+ */
+
+.ports-lineage-view {
+  .react-flow__renderer {
+    background-color: var(--tw-background-color-secondary);
+  }
+
+  .react-flow__controls {
+    box-shadow: 0 2px 8px var(--om-legacy-color-0-0-0-0-1);
+    border-radius: var(--om-radius-lg);
+    border: 1px solid var(--tw-border-color-secondary);
+    overflow: hidden;
+
+    .react-flow__controls-button {
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-bottom: 1px solid var(--tw-border-color-secondary);
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      &:hover {
+        background-color: var(--tw-background-color-tertiary);
+      }
+    }
+  }
+
+  .react-flow__edge-path {
+    stroke-linecap: round;
+  }
+}
