@@ -1,0 +1,47 @@
+{
+  "verdict": "merge",
+  "summary": "머지해도 됩니다. 이벤트의 `owners` 가 비어 있을 때만 저장된 엔티티의 소유자를 읽으므로 팔로우, 투표, 일괄 자산 변경 알림이 소유자에게 가고, 이벤트에 소유자가 있을 때의 동작은 그대로입니다. 이 변경으로 되던 것이 깨지는 경우는 찾지 못했으며, 팔로워 대상 알림에 남은 같은 종류의 문제는 이 이슈의 범위 밖입니다.",
+  "criteria": [
+    {
+      "id": "AC-1",
+      "met": true,
+      "reason": "`EntityRepository.addFollower` 와 `updateVote` 는 `find(...)` 로 읽은 엔티티를, `recordBulkAssetsChange` 는 `\"id\"` 필드만 읽은 엔티티를 이벤트에 담아 `owners` 가 비어 있다. `OwnerRecipientResolver.ofEventEntity` 가 null 과 빈 목록을 모두 `nullOrEmpty` 로 확인하고, `stored(...)` 로 `owners` 필드를 포함해 다시 읽은 엔티티의 사용자와 팀을 `Principals.of` 로 수신자로 바꾼다."
+    },
+    {
+      "id": "AC-2",
+      "met": true,
+      "reason": "이벤트 엔티티의 `owners` 가 비어 있지 않으면 `ofEventEntity` 가 기존 `of(entity, directory)` 만 호출하고 저장된 엔티티를 읽지 않으므로, 저장된 소유자가 섞이지 않는다."
+    },
+    {
+      "id": "AC-3",
+      "met": true,
+      "reason": "저장된 엔티티의 `owners` 도 비어 있으면 `Principals.idsOf` 가 `listOrEmpty` 로 빈 목록을 만들어 수신자와 실패가 모두 없다. 폴백은 한 번만 실행되어 반복되지 않는다."
+    },
+    {
+      "id": "AC-4",
+      "met": true,
+      "reason": "저장된 자산이 없으면 `EntityNotFoundException`, `owners` 를 지원하지 않는 타입이면 `EntityUtil.Fields` 생성자가 `IllegalArgumentException` 을 던진다. `Lookup.of` 가 두 예외를 `Absent` 로 분류하고 `Recipients.from` 이 `none()` 을 돌려준다. 저장소가 등록되지 않은 타입도 `Entity.getEntityRepository` 가 `EntityNotFoundException` 을 던져 같은 결과가 된다."
+    },
+    {
+      "id": "AC-5",
+      "met": true,
+      "reason": "그 밖의 `RuntimeException` 은 `stored(...)` 안의 `Lookup.of` 가 잡아 `Failed` 로 바꾸고, `Recipients.from` 이 사유를 `failures` 에 담는다. 예외는 밖으로 나가지 않는다."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "low",
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/alerting/audience/FollowerRecipientResolver.java",
+      "line": 56,
+      "problem": "짝 구현인 팔로워 수신자 결정에는 같은 폴백이 없다. 이번 변경으로 생긴 문제가 아니라 전부터 있던 문제이며, 승인된 계획에서 범위 밖으로 정한 것이다.",
+      "scenario": "팔로워가 있는 테이블에 다른 사용자가 투표하면 `updateVote` 는 `votes` 필드만 채운 엔티티를 이벤트에 담는다. 이벤트 경로는 `entity.getFollowers()` 만 보므로 팔로워 대상 알림의 수신자가 0명이 된다. `\"id\"` 만 읽는 일괄 자산 변경 이벤트도 같다.",
+      "suggestion": "이 PR 을 막을 필요는 없다. 별도 이슈로 등록해 이벤트의 `followers` 가 비어 있으면 같은 클래스의 `stored(...)` 로 다시 읽도록 고친다."
+    }
+  ],
+  "manual_checks": [
+    "실제 서버에서 소유자에게 Slack 주소를 등록한 테이블을 다른 사용자가 팔로우하고 투표했을 때 소유자에게 Slack 알림이 가는지 확인한다. 추가된 테스트는 `Entity` 를 모의 객체로 바꾼 단위 테스트라 실제 저장소 조회와 전송은 거치지 않는다.",
+    "도메인이나 데이터 프로덕트에 자산을 일괄 추가·제거했을 때 그 도메인이나 데이터 프로덕트의 소유자에게 알림이 가는지 확인한다. 이벤트의 주체는 추가된 자산이 아니라 도메인이나 데이터 프로덕트이므로 개별 자산의 소유자에게는 가지 않는다.",
+    "`owners` 가 빈 모든 이벤트에 폴백이 적용되어, 상위에서 상속받은 소유자를 포함해 지금까지 가지 않던 소유자 알림이 새로 간다. 늘어나는 알림이 의도에 맞는지 확인한다.",
+    "소프트 삭제된 자산은 이벤트에 소유자가 없으면 알림이 가지 않는다(`Include.NON_DELETED`). 알림 조건 평가는 삭제된 자산도 읽으므로 조건은 통과해도 수신자가 없을 수 있다. 계획의 정책 질문에 적힌 이 동작을 받아들일지 결정한다."
+  ]
+}
