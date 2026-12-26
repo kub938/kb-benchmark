@@ -1,7 +1,7 @@
 {
   "issue": 61,
   "revision": 1,
-  "status": "approved",
+  "status": "pr_opened",
   "code_repo": "open-metadata/OpenMetadata",
   "code_sha": "98652e9b5b12c87fcdf67e82eee490190160b5c0",
   "doc": "docs/issues/61-test-suite-restore-not-working.html",
@@ -15,5 +15,6 @@
     "test_hashes_sha256": "363fb438593f551021ff4cfbe6e0835a39f76265846fd31e9c2d288b742f1c63"
   },
   "comment_id": 8084539949,
-  "blocked": ""
+  "blocked": "",
+  "pr_number": 96
 }
