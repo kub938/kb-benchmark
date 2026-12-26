@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>해결 방안: 데이터 제품의 포트 lineage에서 자산의 상위 경로가 보이지 않음</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+  .review-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .review-table th, .review-table td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+  .review-table th { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .scroll { overflow-x: auto; }
+  details.code { margin: 12px 0; } details.code summary { cursor: pointer; font-weight: 600; overflow-wrap: anywhere; }
+  .diff-add { background: rgba(46,160,67,.16); display: inline-block; min-width: 100%; }
+  .diff-del { background: rgba(209,36,47,.14); display: inline-block; min-width: 100%; }
+  .nowrap { white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta"><span><a href="https://github.com/kub938/kb-benchmark/issues/66">이슈 #66</a></span><span><a href="https://kub938.github.io/kb-benchmark/issues/66-port-lineage-missing-parent-path.html">이슈 설명 문서</a></span><span>분석한 코드 <a href="https://github.com/open-metadata/OpenMetadata/tree/98652e9b5b12c87fcdf67e82eee490190160b5c0"><code>98652e9b5</code></a></span></div>
+  <h1>해결 방안: 데이터 제품의 포트 lineage에서 자산의 상위 경로가 보이지 않음</h1>
+<h2>해결 방안</h2>
+<div class="card"><dl><dt>원인</dt><dd>`openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/PortsLineageView/PortNode.component.tsx:23` 에서 포트의 `entityType` 을 버리고 `:59` 에서 `type` 에만 넣는다. 공유 라벨은 `node.entityType` 을 읽으므로(`openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityLineage/LineageNodeLabelV1.tsx:116`, `:133`) 상위 경로는 서비스만 있는 폴백으로 만들어지고 dbt 아이콘은 나오지 않는다. 서버의 `portsView` 는 `fields` 없이도 테이블의 `service`, `database`, `databaseSchema` 를 채우고 `entityType` 을 함께 돌려주는 코드여서 서버는 고치지 않아도 된다.</dd><dt>해결 방안</dt><dd>`PortNode` 가 `entityType` 을 지우지 않고 `LineageNodeLabelV1` 에 넘기게 한다. 그러면 테이블 포트에 컬럼 수 푸터도 나타나는데, 포트 화면에는 컬럼 펼치기와 필터 기능이 없다. 그래서 라벨에 읽기 전용 푸터 옵션을 추가해 종류 배지와 개수는 보여 주고 버튼은 없앤다. 일반 lineage 의 동작은 바꾸지 않는다.</dd><dt>구현 순서</dt><dd><ol><li>`LineageNodeLabelV1` 에 선택 속성 `isFooterReadOnly`(기본값 `false`)를 추가하고 `EntityFooter` 까지 전달한다.</li><li>`isFooterReadOnly` 이면 푸터의 개수를 버튼이 아닌 텍스트로 그리고 `lineage-filter-button` 은 그리지 않는다.</li><li>`PortNode` 에서 `entityType` 을 빼는 구조 분해를 없애고 `node={{ ...port, id, type: port.entityType ?? &#x27;&#x27; }}` 로 넘기며 `isFooterReadOnly` 를 지정한다(타입이 맞지 않으면 `any` 없이 `LineageNodeType` 에 맞춘다).</li></ol></dd></dl></div>
+<div class="card hot"><h3>승인하기 전에 정해 주세요</h3><ul><li>포트 노드에 컬럼 수 푸터를 보여 줄지 정해야 한다. &#x27;종류별 표시를 일반 lineage 와 같게&#x27;라는 요구에 따라 배지와 개수는 보여 주고 버튼만 없애는 것으로 가정했다. 푸터 전체를 숨기거나 컬럼 펼치기까지 지원하기를 원하면 알려 달라.</li><li>대시보드의 차트 수, 컨테이너의 컬럼 수처럼 현재 응답에 없는 정보까지 일반 lineage 와 맞춰야 하는지 정해야 한다. 이슈의 재현 대상이 테이블이므로 이번에는 제외하는 것으로 가정했다.</li></ul></div>
+<div class="card"><h3>바꿀 파일</h3><div class="scroll"><table class="review-table"><tr><th>파일</th><th>바꿀 내용</th><th>이유</th></tr><tr><td><code>openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/PortsLineageView/PortNode.component.tsx</code></td><td>`entityType` 을 유지해 라벨에 넘기고 `isFooterReadOnly` 를 지정한다.</td><td>상위 경로, dbt 아이콘, 종류별 아이콘이 어긋나는 원인이 있는 곳이다.</td></tr><tr><td><code>openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityLineage/LineageNodeLabelV1.tsx</code></td><td>`isFooterReadOnly` 속성을 추가해, 지정되면 푸터를 버튼 없이 배지와 개수 텍스트로만 그린다.</td><td>`entityType` 을 넘기면 컬럼이 있는 포트에 푸터가 생기고, 처리 함수가 없는 버튼은 눌러도 반응이 없으며 클릭 전파까지 막아 미리보기도 열리지 않는다.</td></tr></table></div></div>
+<div class="card"><h3>영향을 받는 곳</h3><ul><li>포트 노드의 서비스 아이콘 선택(`getServiceIcon`)도 `entityType` 을 따르게 되어, 서비스가 없는 종류의 자산은 종류 아이콘으로 바뀔 수 있다.</li><li>테이블, 토픽처럼 응답에 컬럼이나 스키마 필드가 있는 포트는 푸터가 생겨 노드가 높아진다. `PortsLineageView` 의 고정 배치 간격(`NODE_HEIGHT` 120 + 20)에서 노드가 겹치지 않는지 화면에서 확인해야 한다.</li><li>`portsView` 를 `fields` 없이 부르므로 대시보드의 차트와 컨테이너의 `dataModel` 은 오지 않는다. 이 종류의 포트에는 개수 푸터가 나오지 않는다.</li><li>`testSuite` 도 오지 않으므로 포트 노드에는 데이터 품질 요약이 나오지 않는다.</li><li>일반 lineage(`CustomNodeV1`)는 새 속성을 넘기지 않아 동작이 같다.</li></ul></div>
+<details class="code"><summary>고르지 않은 방법</summary><ul><li>`entityType` 만 넘기고 푸터는 일반 lineage 컴포넌트 그대로 둔다. → 변경은 더 작지만 눌러도 반응이 없는 버튼 두 개가 새로 생긴다.</li><li>포트 lineage 에도 컬럼 펼치기와 필터를 구현한다. → 컬럼 목록, 노드 배치, 컬럼 lineage 데이터까지 필요한 새 기능이어서 이 버그의 범위를 넘는다.</li><li>`LineageNodeLabelV1` 이 `entityType` 이 없으면 `type` 을 대신 읽게 한다. → 원인은 `PortNode` 가 값을 지우는 것이고, 공유 컴포넌트의 `type` 은 일반 lineage 에서 다른 뜻으로도 쓰인다.</li></ul></details>
+<h2>통과 기준</h2><div class="card"><div class="scroll"><table class="review-table"><tr><th>기준</th><th>내용</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>서비스 `mysql`, 데이터베이스 `shop_db`, 스키마 `shop` 인 테이블(`entityType` 이 `table`)을 입력 포트 또는 출력 포트 노드로 그리면, 테이블 이름 아래 상위 경로에 `mysql`, `shop_db`, `shop` 이 이 순서로 모두 보여야 한다.</td></tr><tr><td><span class="nowrap">AC-2</span></td><td>`dataModel.modelType` 이 dbt 이고 `resourceType` 이 `seed` 가 아닌 테이블을 포트 노드로 그리면 dbt 아이콘이 보여야 하고, dbt 모델이 아닌 테이블에서는 보이지 않아야 한다.</td></tr><tr><td><span class="nowrap">AC-3</span></td><td>컬럼이 2개인 테이블을 포트 노드로 그리면 테이블 종류 배지와 컬럼 2개라는 표시가 보여야 하고, 컬럼 펼치기 버튼과 lineage 컬럼 필터 버튼은 없어야 한다.</td></tr><tr><td><span class="nowrap">AC-4</span></td><td>일반 lineage 노드에서 컬럼이 있는 테이블을 그리면 지금처럼 컬럼 펼치기 버튼과 컬럼 필터 버튼이 보이고, 누르면 각각의 동작이 실행되어야 한다.</td></tr></table></div></div>
+<h2>테스트 코드</h2><div class="card">테스트를 쓰고 수정 전 코드에서 실패하는지 확인하고 있습니다. 끝나면 이 자리에 테스트 코드와 검토 버튼이 생깁니다. 이 화면은 저절로 바뀌지 않으므로 새로고침해 주세요.</div>
+  <footer>이 문서는 이슈를 분석한 시점의 코드를 기준으로 한다.</footer>
+</main>
+</body>
+</html>
