@@ -1,0 +1,13 @@
+{
+  "title": "테스트 스위트를 PUT 으로 저장할 때 거짓 `tests` 변경이 기록되고 버전이 올라가는 문제 수정",
+  "summary": "PUT 요청에는 테스트 목록과 서버가 계산하는 실행 결과 요약이 담기지 않는데, 저장된 값과 비교해 삭제나 변경으로 기록하던 것이 원인입니다. 이제 PUT 에서는 `tests` 를 비교하지 않고 `testCaseResultSummary` 는 저장된 값을 유지합니다. PATCH 등 PUT 이 아닌 갱신의 비교 방식은 그대로입니다.",
+  "changes": [
+    {
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestSuiteRepository.java",
+      "change": "`TestSuiteUpdater.entitySpecificUpdate` 가 PUT 일 때는 `tests` 비교를 건너뛰고 `testCaseResultSummary` 를 원본 값으로 설정합니다."
+    }
+  ],
+  "plan_differences": [
+    "계획의 단위 테스트 추가 단계는 승인된 테스트가 `TestSuiteRepositoryTest` 에 이미 있어 따로 하지 않았습니다."
+  ]
+}

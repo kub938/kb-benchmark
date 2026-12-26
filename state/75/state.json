@@ -1,7 +1,7 @@
 {
   "issue": 75,
   "revision": 1,
-  "status": "approved",
+  "status": "pr_opened",
   "code_repo": "open-metadata/OpenMetadata",
   "code_sha": "98652e9b5b12c87fcdf67e82eee490190160b5c0",
   "doc": "docs/issues/75-logical-test-suite-put-deletes-tests.html",
@@ -15,5 +15,6 @@
     "test_hashes_sha256": "9aa1d89da8401239f45b3499414072fd287010781b711c42877af13a96e80fbf"
   },
   "comment_id": 8085368500,
-  "blocked": ""
+  "blocked": "",
+  "pr_number": 91
 }
