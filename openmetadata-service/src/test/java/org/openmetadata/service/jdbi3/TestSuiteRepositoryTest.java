@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -37,8 +38,11 @@ import org.openmetadata.schema.tests.TestSuite;
 import org.openmetadata.schema.tests.type.ColumnTestSummaryDefinition;
 import org.openmetadata.schema.tests.type.TestCaseStatus;
 import org.openmetadata.schema.tests.type.TestSummary;
+import org.openmetadata.schema.type.ChangeDescription;
 import org.openmetadata.schema.type.EntityReference;
+import org.openmetadata.schema.type.FieldChange;
 import org.openmetadata.schema.type.Include;
+import org.openmetadata.schema.type.Relationship;
 import org.openmetadata.service.Entity;
 import org.openmetadata.service.events.lifecycle.EntityLifecycleEventDispatcher;
 import org.openmetadata.service.events.lifecycle.EntityLifecycleEventHandler;
@@ -283,6 +287,131 @@ class TestSuiteRepositoryTest {
 
     verify(relationships).findToBatch(anyList(), anyInt(), eq(Entity.TEST_SUITE), eq(TEST_CASE));
     assertEquals(List.of(), read.getFirst().getTests());
+  }
+
+  @Test
+  void aPutOfTheSameContentRecordsNoChangeAndKeepsTheVersion() {
+    final TestSuite stored = storedLogicalSuite();
+    final TestSuite request = putRequestFor(stored);
+
+    final List<String> changed =
+        changedFields(stored, request, EntityRepository.Operation.PUT, twoTestCases());
+
+    assertEquals(List.of(), changed);
+    assertEquals(0.1, request.getVersion());
+  }
+
+  @Test
+  void aPutThatChangesTheDescriptionRecordsOnlyTheDescription() {
+    final TestSuite stored = storedLogicalSuite();
+    final TestSuite request = putRequestFor(stored).withDescription("new description");
+
+    final List<String> changed =
+        changedFields(stored, request, EntityRepository.Operation.PUT, twoTestCases());
+
+    assertEquals(List.of(Entity.FIELD_DESCRIPTION), changed);
+  }
+
+  @Test
+  void aPutKeepsTheStoredResultSummaryWithoutRecordingAChange() {
+    final List<ResultSummary> results =
+        List.of(
+            new ResultSummary()
+                .withTestCaseName("svc.db.schema.orders.row_count")
+                .withStatus(TestCaseStatus.Success)
+                .withTimestamp(1L),
+            new ResultSummary()
+                .withTestCaseName("svc.db.schema.orders.id_not_null")
+                .withStatus(TestCaseStatus.Failed)
+                .withTimestamp(2L));
+    final TestSuite stored = storedLogicalSuite().withTestCaseResultSummary(results);
+    final TestSuite request = putRequestFor(stored);
+
+    final List<String> changed =
+        changedFields(stored, request, EntityRepository.Operation.PUT, twoTestCases());
+
+    assertEquals(List.of(), changed);
+    assertEquals(0.1, request.getVersion());
+    assertEquals(results, request.getTestCaseResultSummary());
+  }
+
+  @Test
+  void aPatchThatRemovesATestCaseStillRecordsTheTestsChange() {
+    final List<EntityReference> testCases = twoTestCases();
+    final TestSuite stored = storedLogicalSuite();
+    final TestSuite patched = putRequestFor(stored).withTests(List.of(testCases.getFirst()));
+
+    final List<String> changed =
+        changedFields(stored, patched, EntityRepository.Operation.PATCH, testCases);
+
+    assertEquals(List.of("tests"), changed);
+  }
+
+  private static TestSuite storedLogicalSuite() {
+    return new TestSuite()
+        .withId(UUID.randomUUID())
+        .withName("orders_suite")
+        .withFullyQualifiedName("orders_suite")
+        .withDescription("orders checks")
+        .withBasic(false)
+        .withVersion(0.1)
+        .withUpdatedBy("admin")
+        .withUpdatedAt(1L);
+  }
+
+  private static TestSuite putRequestFor(final TestSuite stored) {
+    return new TestSuite()
+        .withId(UUID.randomUUID())
+        .withName(stored.getName())
+        .withFullyQualifiedName(stored.getFullyQualifiedName())
+        .withDescription(stored.getDescription())
+        .withBasic(false)
+        .withUpdatedBy("admin")
+        .withUpdatedAt(2L);
+  }
+
+  private static List<EntityReference> twoTestCases() {
+    return List.of(testCaseReference("row_count"), testCaseReference("id_not_null"));
+  }
+
+  private static EntityReference testCaseReference(final String name) {
+    return new EntityReference()
+        .withId(UUID.randomUUID())
+        .withType(TEST_CASE)
+        .withName(name)
+        .withFullyQualifiedName("svc.db.schema.orders." + name);
+  }
+
+  /** Loads the stored suite the way an update does, then diffs it without writing any row. */
+  private static List<String> changedFields(
+      final TestSuite stored,
+      final TestSuite updated,
+      final EntityRepository.Operation operation,
+      final List<EntityReference> testCases) {
+    Entity.setCollectionDAO(mock(CollectionDAO.class, Mockito.RETURNS_MOCKS));
+    Entity.setEntityRelationshipRepository(mock(EntityRelationshipRepository.class));
+    try {
+      final TestSuiteRepository repository = spy(new TestSuiteRepository());
+      doReturn(testCases)
+          .when(repository)
+          .findTo(any(), eq(Entity.TEST_SUITE), eq(Relationship.CONTAINS), eq(TEST_CASE));
+      repository.setFieldsInternal(stored, repository.putFields);
+
+      final var updater = repository.getUpdater(stored, updated, operation, null);
+      updater.updateWithDeferredStore();
+
+      final ChangeDescription change = updater.getIncrementalChangeDescription();
+      return Stream.of(
+              change.getFieldsAdded(), change.getFieldsUpdated(), change.getFieldsDeleted())
+          .flatMap(List::stream)
+          .map(FieldChange::getName)
+          .toList();
+    } finally {
+      EntityLifecycleEventDispatcher.getInstance()
+          .unregisterHandler("TestSuitePipelineStatusHandler");
+      Entity.setCollectionDAO(null);
+      Entity.cleanup();
+    }
   }
 
   private static List<TestSuite> bulkRead(
