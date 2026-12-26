@@ -1,0 +1,40 @@
+{
+  "verdict": "merge",
+  "summary": "머지해도 됩니다. 정책마다 `OperationContext` 를 새로 만들어 두 번째 이후 정책도 거부·허용 규칙을 처음부터 평가하며, 이 변경으로 새로 깨지는 곳은 찾지 못했습니다. 다만 같은 원인의 버그가 이 PR 범위 밖인 `TestCaseResource` 의 테스트 케이스 일괄 제거에 원래부터 남아 있어 별도 이슈로 고치는 것이 좋습니다.",
+  "criteria": [
+    {
+      "id": "AC-1",
+      "met": true,
+      "reason": "`getPermissionForPolicies` 가 ID 마다 `VIEW_ALL` 이 담긴 새 `OperationContext` 를 만든다. A 의 허용 평가가 연산을 지워도 B 의 연산 목록은 비어 있지 않아 `evaluateDenyRule` 이 실행되고 `PolicyDeniedException` 이 난다. 이 예외는 `AuthorizationException` 의 하위 클래스라 `CatalogGenericExceptionMapper` 에서 403 이 된다. 권한 목록은 루프가 끝난 뒤에만 만들어지므로 반환되지 않는다."
+    },
+    {
+      "id": "AC-2",
+      "met": true,
+      "reason": "B 가 먼저 오면 첫 반복에서 거부 규칙에 걸려 예외가 나고 루프가 끝난다. 정책별 평가가 서로 독립적이라 순서의 영향을 받지 않는다."
+    },
+    {
+      "id": "AC-3",
+      "met": true,
+      "reason": "B 를 허용하는 규칙이 없으면 새 `OperationContext` 에 `VIEW_ALL` 이 남아, `PolicyEvaluator.hasPermission` 이 허용 평가 뒤 `AuthorizationException` 을 던진다."
+    },
+    {
+      "id": "AC-4",
+      "met": true,
+      "reason": "모든 정책이 허용되면 예외 없이 루프를 마치고, 바뀌지 않은 `populateEntityReferencesById` 와 `PolicyEvaluator.listPermission` 이 두 정책의 규칙을 합친 권한 목록을 만든다. 관리자는 `authorizeSubject` 에서 규칙 평가를 건너뛰므로 그대로다."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "medium",
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/resources/dqtests/TestCaseResource.java",
+      "line": 1216,
+      "problem": "이 PR 이 만든 문제는 아니고 원래 있던 버그다. `authorizeLogicalTestCaseDeletion` 이 `testCaseDeleteOpContext` 를 루프 밖에서 한 번만 만들어 모든 테스트 케이스의 인가에 다시 쓴다. 이슈 #74 와 같은 원인이다.",
+      "scenario": "테스트 스위트의 `EDIT_ALL` 은 허용되지 않았지만(명시적 거부는 없음) 테스트 케이스 A 의 `DELETE` 는 허용되고 B 는 조건부 거부 규칙에 걸리는 사용자가 `POST .../logicalTestCases/bulk/remove` 로 A, B 를 함께 보낸다. A 를 평가하면서 `DELETE` 가 목록에서 지워져 B 는 빈 목록으로 평가되고, `ANY` 판정에서 성공으로 처리되어 B 도 스위트에서 제거된다. B 만 보내면 403 이다.",
+      "suggestion": "승인된 계획 밖이므로 이 PR 을 막을 필요는 없다. 별도 이슈로 `testCaseDeleteOpContext` 생성을 `for` 루프 안으로 옮기고, 허용되는 항목 뒤에 거부되는 항목이 오는 테스트를 추가한다."
+    }
+  ],
+  "manual_checks": [
+    "실제 서버에서 관리자가 아닌 사용자로 `GET /v1/permissions/policies?ids=<A>&ids=<B>` 를 호출해 순서와 상관없이 403 이 오는지 확인한다. 추가된 테스트는 리소스 메서드를 직접 부르고 저장소와 `SubjectContext` 를 mock 하므로 HTTP 응답 코드까지 확인하지는 않는다.",
+    "이슈 재현 단계의 쉼표 형식 `ids=<A>,<B>` 가 서버에서 어떻게 처리되는지 확인한다. 파라미터가 `List<UUID>` 이고 서비스 코드에서 쉼표를 나누는 `ParamConverter` 를 찾지 못했으며, 기존 통합 테스트는 `ids=` 를 반복하는 형식을 쓴다. 쉼표 형식은 UUID 변환에 실패해 403 이나 200 이 아닌 오류가 될 수 있다. 이 PR 이 바꾼 동작은 아니다."
+  ]
+}
