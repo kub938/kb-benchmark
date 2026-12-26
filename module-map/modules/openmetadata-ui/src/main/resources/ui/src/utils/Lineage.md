@@ -1,6 +1,6 @@
 # openmetadata-ui/src/main/resources/ui/src/utils/Lineage
 
-리니지 그래프 유틸리티. 서버 조회 쿼리(LineageQuery.utils), 아키텍처 레이어 매칭·편집, 컬럼 변환 파싱, 캔버스 엣지 적중 판정과 저장된 엣지 갱신을 맡는다.
+리니지 그래프 유틸리티. 서버 조회 쿼리(LineageQuery.utils), LineageUtils 와 LineagePureUtils 의 노드·엣지 헬퍼, 아키텍처 레이어 매칭·편집·배치, 컬럼 변환 파싱, 캔버스 엣지 적중 판정, 노드와 엣지 상세 갱신을 맡는다.
 
 ## CanvasHitTest.utils.ts
 - 이 파일을 씀 (1): ui:hooks/ useCanvasEdgeRenderer.ts
