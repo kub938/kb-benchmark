@@ -1,7 +1,7 @@
 {
   "issue": 73,
   "revision": 1,
-  "status": "approved",
+  "status": "pr_opened",
   "code_repo": "open-metadata/OpenMetadata",
   "code_sha": "98652e9b5b12c87fcdf67e82eee490190160b5c0",
   "doc": "docs/issues/73-memory-extraction-fails-without-admin.html",
@@ -15,5 +15,6 @@
     "test_hashes_sha256": "cd49f27c3123f5d758259f7ae09f067f2f8b72a1efdabc18bd84df514d589212"
   },
   "comment_id": 8085372651,
-  "blocked": ""
+  "blocked": "",
+  "pr_number": 90
 }

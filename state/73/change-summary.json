@@ -1,0 +1,11 @@
+{
+  "title": "admin 사용자가 없는 서버에서 메모리 추출이 실패하는 문제 수정",
+  "summary": "새 메모리의 기본 소유자를 정할 때 작성자에 해당하는 사용자가 없으면, 예외를 던지지 않고 소유자 없이 저장 준비를 계속하도록 했습니다. 추출과 메모리 복사는 같은 생성 경로를 쓰므로 두 경우 모두에 적용됩니다. 작성자 사용자가 있거나 소유자를 직접 정한 경우의 동작은 그대로입니다.",
+  "changes": [
+    {
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ContextMemoryRepository.java",
+      "change": "`setCreatorAsDefaultOwner` 가 작성자 사용자 조회의 `EntityNotFoundException` 을 잡아 debug 로그를 남기고 소유자를 비워 두게 했으며, 그 이유를 메서드 주석에 적었습니다."
+    }
+  ],
+  "plan_differences": []
+}
