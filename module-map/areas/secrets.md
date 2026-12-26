@@ -49,7 +49,6 @@ Fernet 키 교체 도구. FernetKeyRotation 이 SQL 테이블과 Redis 의 저�
 ## service:migration/utils/v210
 2.1.0 마이그레이션. Conversation V2 전환, 작업 필드 경로 변환, 웹훅 비밀값 암호화, 알림 목적지 id 부여, 사용자 첫 접속 플래그, 사용자 정의 속성 참조와 서비스 FQN 복구 등을 처리한다.
 - 이 영역의 파일 3개 (폴더 전체 40개): AuthenticationSecretsEncryptionMigration.java, StoredWebhookSecrets.java, WebhookSecretsMigration.java
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(ConversationMigration.java, DeltaLakeRetirementMigration.java, OntologyMigration.java, ServiceLineagePipelineHopRepairMigration.java); 새 이름: connectPipelineServiceClient, convertOnce, convert, hasRelationshipTypes, repairUnresolvedInverses, dropDuplicateNames, isSystemDefined, resolveUnresolvedInverses, resolveInverse, pointAtResolvedType, addInverse, copyDirectionalConstraints 외 18개; 없어진 이름: upsert, upsertSql
 - 이어진 모듈: service:jdbi3, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, service:fernet, service:migration/mysql/v210
 
 ## service:resources/events/subscription

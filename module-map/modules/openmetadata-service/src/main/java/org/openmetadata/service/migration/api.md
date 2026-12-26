@@ -1,6 +1,6 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/migration/api
 
-마이그레이션 실행 틀을 정의하는 모듈. MigrationProcess 인터페이스와 MigrationProcessImpl 이 스키마 변경 SQL과 데이터 이전을 실행하고, MigrationWorkflow 가 실행할 버전을 골라 순서대로 돌린다.
+마이그레이션 실행 틀을 정의하는 모듈. MigrationProcess 와 MigrationProcessImpl 이 SQL과 데이터 이전을 실행하고 executeUnlessAlreadyRun, recordExecution 으로 실행 기록을 남기며, MigrationWorkflow 가 selectPendingMigrations 로 실행할 버전을 골라 순서대로 돌리고 recordDataMigration 으로 기록한다.
 
 ## MigrationProcess.java
 - 이 파일을 씀 (4): service:migration/api/ MigrationProcessExtensionProvider.java, MigrationProcessImpl.java, MigrationWorkflow.java; service:migration/context/ MigrationWorkflowContext.java
@@ -16,5 +16,6 @@
 - 쓰는 스키마 (1): schema:configuration/ authenticationConfiguration.json
 
 ## MigrationWorkflow.java
+- 설명: 대기 중인 마이그레이션 버전을 순서대로 실행한다. runDataMigration 과 recordDataMigration 을 runStepAndAddStatus 한 단계로 묶어, 예외가 없을 때만 SERVER_MIGRATION_SQL_LOGS 에 identity 를 기록한다. hasPendingDataMigration 은 기록이 있으면 재실행하지 않는다. forceMigrations 가 아니면 단계 예외를 다시 던진다.
 - 이 파일을 씀 (3): service:/ OpenMetadataApplication.java; service:migration/api/ MigrationProcessImpl.java; service:util/ OpenMetadataOperations.java
 - 이 파일이 씀 (15): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ OpenMetadataApplicationConfig.java; service:jdbi3/ MigrationDAO.java; service:jdbi3/locator/ ConnectionType.java; service:migration/ QueryStatus.java; service:migration/api/ MigrationProcess.java, MigrationProcessExtensionProvider.java, MigrationProcessImpl.java; service:migration/context/ MigrationContext.java, MigrationWorkflowContext.java; service:migration/utils/ FlywayMigrationFile.java, MigrationFile.java; service:util/ AsciiTable.java, EntityUtil.java, OpenMetadataOperations.java

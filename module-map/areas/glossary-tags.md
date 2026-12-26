@@ -7,7 +7,6 @@ Glossaries, glossary terms, tags, classifications, recognizers.
 ## service:glossary
 용어집 용어 속성 정의와 값 관리. GlossaryTermPropertyGuard, GlossaryTermPropertyRules 가 검증하고, Resolver, Visibility, CSV, History 클래스가 상속, 노출, 내보내기를 처리한다.
 - 파일 25개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(GlossaryTermPropertyChange.java); 새 이름: normalized
 - 이어진 모듈: service:jdbi3, schema:type, schema:entity/data, common/src/main/java/org/openmetadata/common/utils
 
 ## service:jdbi3
@@ -18,13 +17,11 @@ JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Tabl
 ## service:resources/glossary
 용어집 REST API. GlossaryResource 와 GlossaryTermResource 가 용어집과 용어의 목록·조회·생성·수정·투표를 처리하고 용어 검색과 관계 유형 사용 수를 제공한다.
 - 파일 4개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(GlossaryMapper.java, GlossaryResource.java, GlossaryTermMapper.java, GlossaryTermResource.java); 새 이름: authorizeCreateOrUpdate, authorizeDefinitionsOfPut, getPropertyImpact, exportOntology, queryOntology, ontologyExporter, ontologySparqlQueryService, authorizeCreateOrUpdate, authorizePropertiesOfNewTerm, authorizePropertiesOfPut, retainViewableValues, viewableValues 외 27개
 - 이어진 모듈: schema:type, schema:api/data, service:security, service:jdbi3
 
 ## service:resources/tags
 분류(Classification)와 태그(Tag)를 관리하는 REST API. ClassificationResource, TagResource 가 CRUD 를 처리하고 TagLabelUtil 이 태그·용어 라벨을 채우며 파생 태그와 상호 배타 검사를 한다.
 - 파일 5개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(ClassificationResource.java, TagLabelUtil.java, TagMapper.java, TagResource.java); 새 이름: exportCsvAsync, exportCsv, importCsv, importCsvAsync, resolveTagSource, resolveTagSourcesByFqn, isExistingGlossaryTerm, getTagsForValidation, batchFetchDerivedTagsGracefully, ownTagsWith, isSystemGenerated, checkMutuallyExclusiveForUserAppliedTags 외 5개
 - 이어진 모듈: service:jdbi3, schema:type, service:util, schema:entity/classification
 
 ## service:util
