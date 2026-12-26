@@ -1,0 +1,6 @@
+{
+  "files": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/migration/utils/v1104/MigrationUtil.java",
+    "openmetadata-service/src/test/java/org/openmetadata/service/migration/utils/v1104/MigrationUtilTest.java"
+  ]
+}
