@@ -1,7 +1,7 @@
 {
   "issue": 76,
   "revision": 1,
-  "status": "approved",
+  "status": "pr_opened",
   "code_repo": "open-metadata/OpenMetadata",
   "code_sha": "98652e9b5b12c87fcdf67e82eee490190160b5c0",
   "doc": "docs/issues/76-stale-screen-tag-save-loses-changes.html",
@@ -15,5 +15,6 @@
     "test_hashes_sha256": "e19f8fcd6792037ce355ac10226ca5afd8e44746da64b4128d39bc12e165f07d"
   },
   "comment_id": 8085384286,
-  "blocked": ""
+  "blocked": "",
+  "pr_number": 94
 }
