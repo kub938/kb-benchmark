@@ -61,7 +61,326 @@
 <div class="card"><h3>영향을 받는 곳</h3><ul><li>팔로우, 투표, 일괄 자산 변경에 국한되지 않고, 이벤트 엔티티에 `owners` 가 비어 있는 모든 이벤트의 소유자 대상 알림이 저장된 현재 소유자에게 간다. 지금까지 전송되지 않던 알림이 전송되기 시작한다.</li><li>저장된 소유자 조회는 상속된 소유자도 반영하므로, 직접 소유자가 없고 상위에서 소유자를 상속받은 자산도 상속 소유자에게 알림이 간다.</li><li>`owners` 를 빼는 변경처럼 이벤트의 소유자가 빈 경우에는 전송 시점의 저장된 소유자를 읽는다. 저장된 값도 비어 있으면 지금처럼 아무에게도 보내지 않는다.</li><li>이벤트에 소유자가 없는 경우에만 이벤트와 목적지마다 저장소 조회가 한 번 늘어난다.</li><li>하위(downstream) 알림은 이미 저장된 소유자를 읽는 ID 경로를 쓰므로 그 부분은 바뀌지 않는다. 다만 이벤트 자산 자체의 소유자는 새로 수신자에 포함될 수 있다.</li><li>대화와 태스크 이벤트는 별도 분기라 동작이 바뀌지 않는다.</li></ul></div>
 <details class="code"><summary>고르지 않은 방법</summary><ul><li>팔로우, 투표, 일괄 자산 변경의 이벤트 생성부에서 `owners` 를 채워 담는다. → 여러 생성 지점을 각각 고쳐야 하고 빠지는 곳이 생길 수 있다. 이벤트 내용이 바뀌어 다른 이벤트 소비자에게도 영향을 주며, 이미 저장된 이벤트는 해결되지 않는다.</li><li>알림 전송 전에 공통 단계에서 이벤트 엔티티를 저장된 값으로 보강한다. → 소유자 대상이 아닌 알림과 메시지 내용에도 영향을 주어 이 이슈에 필요한 범위를 넘는다.</li></ul></details>
 <h2>통과 기준</h2><div class="card"><div class="scroll"><table class="review-table"><tr><th>기준</th><th>내용</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>이벤트에 담긴 테이블에는 소유자가 없고 저장된 테이블에는 채널 주소가 있는 소유자가 있는 상황에서 소유자 대상 수신자를 정하면, 그 소유자가 수신자가 되어야 한다.</td></tr><tr><td><span class="nowrap">AC-2</span></td><td>이벤트에 담긴 테이블에 소유자가 있고 저장된 테이블의 소유자가 다른 상황에서 수신자를 정하면, 이벤트에 담긴 소유자만 수신자가 되어야 한다.</td></tr><tr><td><span class="nowrap">AC-3</span></td><td>이벤트에 담긴 테이블과 저장된 테이블 모두에 소유자가 없는 상황에서 수신자를 정하면, 수신자와 조회 실패가 모두 없어야 한다.</td></tr><tr><td><span class="nowrap">AC-4</span></td><td>이벤트에 소유자가 없고, 저장된 자산이 이미 없거나 그 타입이 `owners` 필드를 지원하지 않는 상황에서 수신자를 정하면, 예외 없이 수신자와 조회 실패가 모두 없어야 한다.</td></tr><tr><td><span class="nowrap">AC-5</span></td><td>이벤트에 소유자가 없고 저장된 자산을 읽다가 그 밖의 오류가 나는 상황에서 수신자를 정하면, 예외가 밖으로 나가지 않고 조회 실패 사유가 기록되어야 한다.</td></tr></table></div></div>
-<h2>테스트 코드</h2><div class="card">테스트를 쓰고 수정 전 코드에서 실패하는지 확인하고 있습니다. 끝나면 이 자리에 테스트 코드와 검토 버튼이 생깁니다. 이 화면은 저절로 바뀌지 않으므로 새로고침해 주세요.</div>
+<h2>테스트 코드</h2><div class="card"><h3>테스트가 확인하는 것</h3><div class="scroll"><table class="review-table"><tr><th>기준</th><th>확인하는 동작</th><th>수정 전 예상</th><th>수정 전 결과</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>이벤트의 테이블에 소유자가 없거나 빈 목록이면 저장된 테이블의 모든 소유자(사용자와 팀)가 알림을 받는다.<br><code>eventWithoutOwnersReachesTheStoredOwner</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-1</span></td><td>이벤트의 테이블에 소유자가 없거나 빈 목록이면 저장된 테이블의 모든 소유자(사용자와 팀)가 알림을 받는다.<br><code>eventWithAnEmptyOwnerListReachesEveryStoredOwner</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-2</span></td><td>이벤트에 소유자가 있으면 저장된 소유자가 달라도 이벤트의 소유자만 알림을 받는다.<br><code>eventOwnersWinOverTheStoredOwners</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr><tr><td><span class="nowrap">AC-3</span></td><td>이벤트와 저장된 테이블 모두에 소유자가 없으면 수신자도 조회 실패도 없다.<br><code>eventAndStoredTableWithoutOwnersReachNobody</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr><tr><td><span class="nowrap">AC-4</span></td><td>저장된 자산이 없거나 소유자 필드를 지원하지 않으면 예외 없이 아무에게도 보내지 않는다.<br><code>eventAboutAnEntityThatIsGoneReachesNobody</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr><tr><td><span class="nowrap">AC-4</span></td><td>저장된 자산이 없거나 소유자 필드를 지원하지 않으면 예외 없이 아무에게도 보내지 않는다.<br><code>eventAboutATypeWithoutOwnersReachesNobody</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr><tr><td><span class="nowrap">AC-5</span></td><td>저장된 자산을 읽다가 오류가 나면 예외를 던지지 않고 조회 실패 사유를 남긴다.<br><code>failedReadOfTheStoredOwnersIsReported</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr></table></div></div><details class="code"><summary>openmetadata-service/src/test/java/org/openmetadata/service/alerting/audience/OwnerRecipientResolverTest.java</summary><pre><code>@@ -13,10 +13,16 @@
+ 
+ package org.openmetadata.service.alerting.audience;
+ 
+<span class="diff-add">+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;</span>
+ import static org.junit.jupiter.api.Assertions.assertEquals;
+<span class="diff-add">+import static org.junit.jupiter.api.Assertions.assertFalse;</span>
+<span class="diff-add">+import static org.junit.jupiter.api.Assertions.assertTrue;</span>
+ import static org.mockito.ArgumentMatchers.any;
+<span class="diff-add">+import static org.mockito.ArgumentMatchers.anyString;</span>
+ import static org.mockito.ArgumentMatchers.eq;
+<span class="diff-add">+import static org.mockito.Mockito.mock;</span>
+ import static org.mockito.Mockito.mockStatic;
+<span class="diff-add">+import static org.mockito.Mockito.when;</span>
+ 
+ import java.util.List;
+ import java.util.Set;
+@@ -24,11 +30,13 @@ import java.util.UUID;
+ import java.util.stream.Collectors;
+ import org.junit.jupiter.api.Test;
+ import org.mockito.MockedStatic;
+<span class="diff-add">+import org.mockito.stubbing.Answer;</span>
+ import org.openmetadata.schema.entity.data.Table;
+ import org.openmetadata.schema.entity.events.SubscriptionDestination;
+ import org.openmetadata.schema.entity.events.SubscriptionDestination.SubscriptionType;
+ import org.openmetadata.schema.entity.feed.Conversation;
+ import org.openmetadata.schema.entity.tasks.Task;
+<span class="diff-add">+import org.openmetadata.schema.entity.teams.Team;</span>
+ import org.openmetadata.schema.entity.teams.User;
+ import org.openmetadata.schema.type.ChangeEvent;
+ import org.openmetadata.schema.type.EntityReference;
+@@ -37,6 +45,7 @@ import org.openmetadata.schema.utils.JsonUtils;
+ import org.openmetadata.service.Entity;
+ import org.openmetadata.service.alerting.channel.Channels;
+ import org.openmetadata.service.exception.EntityNotFoundException;
+<span class="diff-add">+import org.openmetadata.service.jdbi3.EntityRepository;</span>
+ 
+ /**
+  * A conversation or a task has no owners of its own. Its owners are its creator, unless a bot, and
+@@ -147,6 +156,185 @@ class OwnerRecipientResolverTest {
+     }
+   }
+ 
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void eventWithoutOwnersReachesTheStoredOwner() {</span>
+<span class="diff-add">+    EntityRepository&lt;?&gt; tables = tableRepository();</span>
+<span class="diff-add">+    try (MockedStatic&lt;Entity&gt; entityMock = mockStatic(Entity.class)) {</span>
+<span class="diff-add">+      stubTableEvents(entityMock, tables);</span>
+<span class="diff-add">+      stubUsers(entityMock, STEWARD);</span>
+<span class="diff-add">+      stubStoredTable(entityMock, invocation -&gt; storedTable(ref(STEWARD)));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      assertEquals(</span>
+<span class="diff-add">+          Set.of(STEWARD.getEmail()),</span>
+<span class="diff-add">+          emailsOf(owners.resolve(tableEvent(eventTable()), null, email(), directory())));</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void eventWithAnEmptyOwnerListReachesEveryStoredOwner() {</span>
+<span class="diff-add">+    EntityRepository&lt;?&gt; tables = tableRepository();</span>
+<span class="diff-add">+    try (MockedStatic&lt;Entity&gt; entityMock = mockStatic(Entity.class)) {</span>
+<span class="diff-add">+      stubTableEvents(entityMock, tables);</span>
+<span class="diff-add">+      stubUsers(entityMock, CREATOR, STEWARD);</span>
+<span class="diff-add">+      Team team =</span>
+<span class="diff-add">+          new Team()</span>
+<span class="diff-add">+              .withId(UUID.randomUUID())</span>
+<span class="diff-add">+              .withName(&quot;data-team&quot;)</span>
+<span class="diff-add">+              .withEmail(&quot;data-team@open-metadata.org&quot;);</span>
+<span class="diff-add">+      entityMock</span>
+<span class="diff-add">+          .when(</span>
+<span class="diff-add">+              () -&gt;</span>
+<span class="diff-add">+                  Entity.getEntity(</span>
+<span class="diff-add">+                      eq(Entity.TEAM), eq(team.getId()), any(), eq(Include.NON_DELETED)))</span>
+<span class="diff-add">+          .thenReturn(team);</span>
+<span class="diff-add">+      EntityReference teamRef = new EntityReference().withId(team.getId()).withType(Entity.TEAM);</span>
+<span class="diff-add">+      stubStoredTable(</span>
+<span class="diff-add">+          entityMock, invocation -&gt; storedTable(ref(CREATOR), ref(STEWARD), teamRef));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      assertEquals(</span>
+<span class="diff-add">+          Set.of(CREATOR.getEmail(), STEWARD.getEmail(), team.getEmail()),</span>
+<span class="diff-add">+          emailsOf(</span>
+<span class="diff-add">+              owners.resolve(</span>
+<span class="diff-add">+                  tableEvent(eventTable().withOwners(List.of())), null, email(), directory())));</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void eventOwnersWinOverTheStoredOwners() {</span>
+<span class="diff-add">+    EntityRepository&lt;?&gt; tables = tableRepository();</span>
+<span class="diff-add">+    try (MockedStatic&lt;Entity&gt; entityMock = mockStatic(Entity.class)) {</span>
+<span class="diff-add">+      stubTableEvents(entityMock, tables);</span>
+<span class="diff-add">+      User former = user(&quot;former&quot;, false);</span>
+<span class="diff-add">+      stubUsers(entityMock, CREATOR, STEWARD, former);</span>
+<span class="diff-add">+      stubStoredTable(entityMock, invocation -&gt; storedTable(ref(former)));</span>
+<span class="diff-add">+      Table table = eventTable().withOwners(List.of(ref(CREATOR), ref(STEWARD)));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      assertEquals(</span>
+<span class="diff-add">+          Set.of(CREATOR.getEmail(), STEWARD.getEmail()),</span>
+<span class="diff-add">+          emailsOf(owners.resolve(tableEvent(table), null, email(), directory())));</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void eventAndStoredTableWithoutOwnersReachNobody() {</span>
+<span class="diff-add">+    EntityRepository&lt;?&gt; tables = tableRepository();</span>
+<span class="diff-add">+    try (MockedStatic&lt;Entity&gt; entityMock = mockStatic(Entity.class)) {</span>
+<span class="diff-add">+      stubTableEvents(entityMock, tables);</span>
+<span class="diff-add">+      stubStoredTable(entityMock, invocation -&gt; storedTable());</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      assertEquals(</span>
+<span class="diff-add">+          Recipients.none(),</span>
+<span class="diff-add">+          owners.resolve(tableEvent(eventTable()), null, email(), directory()));</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void eventAboutAnEntityThatIsGoneReachesNobody() {</span>
+<span class="diff-add">+    EntityRepository&lt;?&gt; tables = tableRepository();</span>
+<span class="diff-add">+    try (MockedStatic&lt;Entity&gt; entityMock = mockStatic(Entity.class)) {</span>
+<span class="diff-add">+      stubTableEvents(entityMock, tables);</span>
+<span class="diff-add">+      stubStoredTable(</span>
+<span class="diff-add">+          entityMock,</span>
+<span class="diff-add">+          invocation -&gt; {</span>
+<span class="diff-add">+            throw EntityNotFoundException.byMessage(&quot;table not found&quot;);</span>
+<span class="diff-add">+          });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      Recipients recipients =</span>
+<span class="diff-add">+          assertDoesNotThrow(</span>
+<span class="diff-add">+              () -&gt; owners.resolve(tableEvent(eventTable()), null, email(), directory()));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      assertEquals(Recipients.none(), recipients);</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void eventAboutATypeWithoutOwnersReachesNobody() {</span>
+<span class="diff-add">+    EntityRepository&lt;?&gt; tables = tableRepository();</span>
+<span class="diff-add">+    try (MockedStatic&lt;Entity&gt; entityMock = mockStatic(Entity.class)) {</span>
+<span class="diff-add">+      stubTableEvents(entityMock, tables);</span>
+<span class="diff-add">+      stubStoredTable(</span>
+<span class="diff-add">+          entityMock,</span>
+<span class="diff-add">+          invocation -&gt; {</span>
+<span class="diff-add">+            throw new IllegalArgumentException(&quot;Invalid field name owners&quot;);</span>
+<span class="diff-add">+          });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      Recipients recipients =</span>
+<span class="diff-add">+          assertDoesNotThrow(</span>
+<span class="diff-add">+              () -&gt; owners.resolve(tableEvent(eventTable()), null, email(), directory()));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      assertEquals(Recipients.none(), recipients);</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void failedReadOfTheStoredOwnersIsReported() {</span>
+<span class="diff-add">+    EntityRepository&lt;?&gt; tables = tableRepository();</span>
+<span class="diff-add">+    try (MockedStatic&lt;Entity&gt; entityMock = mockStatic(Entity.class)) {</span>
+<span class="diff-add">+      stubTableEvents(entityMock, tables);</span>
+<span class="diff-add">+      stubStoredTable(</span>
+<span class="diff-add">+          entityMock,</span>
+<span class="diff-add">+          invocation -&gt; {</span>
+<span class="diff-add">+            throw new IllegalStateException(&quot;database unavailable&quot;);</span>
+<span class="diff-add">+          });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      Recipients recipients =</span>
+<span class="diff-add">+          assertDoesNotThrow(</span>
+<span class="diff-add">+              () -&gt; owners.resolve(tableEvent(eventTable()), null, email(), directory()));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      assertTrue(recipients.found().isEmpty());</span>
+<span class="diff-add">+      assertFalse(recipients.failures().isEmpty(), &quot;the failed read must be recorded&quot;);</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static EntityRepository&lt;?&gt; tableRepository() {</span>
+<span class="diff-add">+    EntityRepository&lt;?&gt; repository = mock(EntityRepository.class);</span>
+<span class="diff-add">+    when(repository.isSupportsOwners()).thenReturn(true);</span>
+<span class="diff-add">+    return repository;</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static void stubTableEvents(</span>
+<span class="diff-add">+      MockedStatic&lt;Entity&gt; entityMock, EntityRepository&lt;?&gt; tables) {</span>
+<span class="diff-add">+    entityMock.when(() -&gt; Entity.getEntityClassFromType(Entity.TABLE)).thenReturn(Table.class);</span>
+<span class="diff-add">+    entityMock.when(() -&gt; Entity.getEntityRepository(Entity.TABLE)).thenReturn(tables);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static void stubStoredTable(MockedStatic&lt;Entity&gt; entityMock, Answer&lt;Table&gt; read) {</span>
+<span class="diff-add">+    entityMock</span>
+<span class="diff-add">+        .when(</span>
+<span class="diff-add">+            () -&gt;</span>
+<span class="diff-add">+                Entity.getEntity(</span>
+<span class="diff-add">+                    eq(Entity.TABLE), eq(TABLE_ID), anyString(), any(Include.class)))</span>
+<span class="diff-add">+        .thenAnswer(read);</span>
+<span class="diff-add">+    entityMock</span>
+<span class="diff-add">+        .when(</span>
+<span class="diff-add">+            () -&gt;</span>
+<span class="diff-add">+                Entity.getEntityOrNull(</span>
+<span class="diff-add">+                    eq(Entity.TABLE), eq(TABLE_ID), anyString(), any(Include.class)))</span>
+<span class="diff-add">+        .thenAnswer(</span>
+<span class="diff-add">+            invocation -&gt; {</span>
+<span class="diff-add">+              try {</span>
+<span class="diff-add">+                return read.answer(invocation);</span>
+<span class="diff-add">+              } catch (EntityNotFoundException gone) {</span>
+<span class="diff-add">+                return null;</span>
+<span class="diff-add">+              }</span>
+<span class="diff-add">+            });</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static Table eventTable() {</span>
+<span class="diff-add">+    return new Table().withId(TABLE_ID).withName(&quot;orders&quot;);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static Table storedTable(EntityReference... tableOwners) {</span>
+<span class="diff-add">+    return eventTable().withOwners(List.of(tableOwners));</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static ChangeEvent tableEvent(Table table) {</span>
+<span class="diff-add">+    return new ChangeEvent()</span>
+<span class="diff-add">+        .withId(UUID.randomUUID())</span>
+<span class="diff-add">+        .withEntityType(Entity.TABLE)</span>
+<span class="diff-add">+        .withEntity(JsonUtils.pojoToJson(table));</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+   private static void stubUsers(MockedStatic&lt;Entity&gt; entityMock, User... users) {
+     for (User user : users) {
+       entityMock</code></pre></details>
+<h2>사용자 검토</h2>
+<!-- 사용자 검토 패널 (render_solution_page.py 가 자동 삽입, 직접 수정하지 말 것) -->
+<style>
+  #user-review label { display: block; font-weight: 600; margin: 14px 0 4px; }
+  #user-review textarea, #user-review input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg); color: var(--text); font: inherit; }
+  #user-review textarea { resize: vertical; }
+  #user-review .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  #user-review button { padding: 9px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text);
+    font: inherit; font-weight: 600; cursor: pointer; }
+  #user-review button.primary { background: #1f5fd6; border-color: #1f5fd6; color: #fff; }
+  #user-review button:disabled { opacity: .5; cursor: default; }
+  #user-review .hint { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+  #user-review .result { margin: 14px 0 0; min-height: 1.6em; }
+  #user-review .result.error { color: var(--hot); }
+</style>
+<div class="card" id="user-review">
+  <p style="margin:0">해결 방안과 테스트 코드를 확인하고 다음에 할 일을 고르세요. <strong>이 테스트가 통과하면 이슈가 정말 해결된 것인지</strong>를 중심으로 보면 됩니다.</p>
+  <label for="ur-request">요청 내용</label>
+  <textarea id="ur-request" rows="5" maxlength="4000" placeholder="예: 하위 도메인이 2단계 이상일 때도 확인하는 테스트를 추가해 주세요"></textarea>
+  <p class="hint">해결 방법을 바꾸거나 위의 정할 것에 답하려면 <strong>이슈 분석 다시</strong>에 적어 주세요. 다시 만들 때는 꼭 적어야 하고, 구현할 때는 추가로 부탁할 것이 있을 때만 적으면 됩니다.</p>
+  <label for="ur-password">승인 비밀번호</label>
+  <input id="ur-password" type="password" autocomplete="off" maxlength="200">
+  <div class="actions">
+    <button type="button" data-action="reanalyze">이슈 분석 다시</button>
+    <button type="button" data-action="rewrite-tests">테스트 코드 다시 작성</button>
+    <button type="button" data-action="implement" class="primary">해결 방안 구현 및 테스트</button>
+  </div>
+  <p class="hint" id="ur-blocked" hidden></p>
+  <p class="result" role="status" aria-live="polite"></p>
+</div>
+<script type="application/json" id="user-review-config">{"sink_url": "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec", "issue": "KB-62", "revision": 1, "blocked": "", "actions_url": "https://github.com/kub938/kb-benchmark/actions"}</script>
+<script>
+(function () {
+  var config = JSON.parse(document.getElementById("user-review-config").textContent);
+  var panel = document.getElementById("user-review");
+  var request = document.getElementById("ur-request"), password = document.getElementById("ur-password");
+  var result = panel.querySelector(".result"), buttons = panel.querySelectorAll("button[data-action]");
+  var ERRORS = {
+    wrong_password: "승인 비밀번호가 맞지 않습니다.",
+    locked: "비밀번호를 여러 번 틀려 잠시 막혔습니다. 10분 뒤에 다시 시도해 주세요.",
+    request_required: "요청 내용을 적어 주세요.",
+    not_configured: "Apps Script 설정(GITHUB_DISPATCH_TOKEN, APPROVAL_PASSWORD)이 없습니다.",
+    unknown_type: "Apps Script가 예전 버전입니다. Code.gs를 새 버전으로 배포해 주세요."
+  };
+  var DONE = {
+    reanalyze: "이슈 분석을 다시 시작했습니다. 해결 방안까지 나오면 이슈에 새 댓글을 달아 드려요.",
+    "rewrite-tests": "테스트 코드를 다시 쓰기 시작했습니다. 끝나면 이 문서가 바뀝니다.",
+    implement: "구현과 테스트를 시작했습니다. 끝나면 이슈에 댓글로 알려 드려요."
+  };
+
+  function show(text, isError) { result.textContent = text; result.className = isError ? "result error" : "result"; }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].disabled = busy || (buttons[i].getAttribute("data-action") === "implement" && !!config.blocked);
+    }
+    request.disabled = password.disabled = busy;
+  }
+
+  function send(action) {
+    var text = request.value.trim();
+    if (action !== "implement" && !text) { show(ERRORS.request_required, true); request.focus(); return; }
+    if (!password.value) { show("승인 비밀번호를 입력해 주세요.", true); password.focus(); return; }
+    if (action === "implement" && !window.confirm("테스트를 승인하고 구현을 시작할까요? 승인한 테스트는 구현하는 동안 바뀌지 않습니다.")) return;
+    setBusy(true);
+    show("요청을 보내는 중...");
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(config.sink_url, { method: "POST", body: JSON.stringify({
+      type: "user_review", issue: config.issue, revision: config.revision, action: action, request: text, password: password.value }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        password.value = "";
+        if (!res.ok) { setBusy(false); show(ERRORS[res.error] || "요청 실패: " + res.error, true); return; }
+        show(DONE[action] + " ");
+        var link = document.createElement("a");
+        link.href = config.actions_url; link.target = "_blank"; link.rel = "noopener"; link.textContent = "진행 상황 보기";
+        result.appendChild(link);
+      })
+      // 응답만 받지 못했을 수 있으므로 바로 다시 누르지 않게 알린다
+      .catch(function () { setBusy(false); show("응답을 받지 못했습니다. 이미 시작됐을 수 있으니 Actions를 확인한 뒤 다시 눌러 주세요.", true); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { send(this.getAttribute("data-action")); };
+  }
+  if (config.blocked) {
+    var blocked = document.getElementById("ur-blocked");
+    blocked.hidden = false;
+    blocked.textContent = "지금은 구현을 시작할 수 없습니다. " + config.blocked;
+  }
+  setBusy(false);
+})();
+</script>
+
   <footer>이 문서는 이슈를 분석한 시점의 코드를 기준으로 한다.</footer>
 </main>
 </body>

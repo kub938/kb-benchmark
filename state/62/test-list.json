@@ -1,0 +1,51 @@
+{
+  "unsupported": "",
+  "tests": [
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/alerting/audience/OwnerRecipientResolverTest.java",
+      "names": [
+        "eventWithoutOwnersReachesTheStoredOwner",
+        "eventWithAnEmptyOwnerListReachesEveryStoredOwner"
+      ],
+      "criteria": ["AC-1"],
+      "before_fix": "fail",
+      "description": "이벤트의 테이블에 소유자가 없거나 빈 목록이면 저장된 테이블의 모든 소유자(사용자와 팀)가 알림을 받는다.",
+      "expected_failure": "수정 전에는 수신자가 0명이어서 기대한 주소 목록 대신 빈 집합이 나온다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/alerting/audience/OwnerRecipientResolverTest.java",
+      "names": ["eventOwnersWinOverTheStoredOwners"],
+      "criteria": ["AC-2"],
+      "before_fix": "pass",
+      "description": "이벤트에 소유자가 있으면 저장된 소유자가 달라도 이벤트의 소유자만 알림을 받는다.",
+      "expected_failure": ""
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/alerting/audience/OwnerRecipientResolverTest.java",
+      "names": ["eventAndStoredTableWithoutOwnersReachNobody"],
+      "criteria": ["AC-3"],
+      "before_fix": "pass",
+      "description": "이벤트와 저장된 테이블 모두에 소유자가 없으면 수신자도 조회 실패도 없다.",
+      "expected_failure": ""
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/alerting/audience/OwnerRecipientResolverTest.java",
+      "names": [
+        "eventAboutAnEntityThatIsGoneReachesNobody",
+        "eventAboutATypeWithoutOwnersReachesNobody"
+      ],
+      "criteria": ["AC-4"],
+      "before_fix": "pass",
+      "description": "저장된 자산이 없거나 소유자 필드를 지원하지 않으면 예외 없이 아무에게도 보내지 않는다.",
+      "expected_failure": ""
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/alerting/audience/OwnerRecipientResolverTest.java",
+      "names": ["failedReadOfTheStoredOwnersIsReported"],
+      "criteria": ["AC-5"],
+      "before_fix": "fail",
+      "description": "저장된 자산을 읽다가 오류가 나면 예외를 던지지 않고 조회 실패 사유를 남긴다.",
+      "expected_failure": "수정 전에는 저장소를 읽지 않아 조회 실패 목록이 비어 있다."
+    }
+  ]
+}

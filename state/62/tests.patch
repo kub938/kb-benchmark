@@ -1,0 +1,229 @@
+diff --git a/openmetadata-service/src/test/java/org/openmetadata/service/alerting/audience/OwnerRecipientResolverTest.java b/openmetadata-service/src/test/java/org/openmetadata/service/alerting/audience/OwnerRecipientResolverTest.java
+index c193494d..5aa9714d 100644
+--- a/openmetadata-service/src/test/java/org/openmetadata/service/alerting/audience/OwnerRecipientResolverTest.java
++++ b/openmetadata-service/src/test/java/org/openmetadata/service/alerting/audience/OwnerRecipientResolverTest.java
+@@ -13,10 +13,16 @@
+ 
+ package org.openmetadata.service.alerting.audience;
+ 
++import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+ import static org.junit.jupiter.api.Assertions.assertEquals;
++import static org.junit.jupiter.api.Assertions.assertFalse;
++import static org.junit.jupiter.api.Assertions.assertTrue;
+ import static org.mockito.ArgumentMatchers.any;
++import static org.mockito.ArgumentMatchers.anyString;
+ import static org.mockito.ArgumentMatchers.eq;
++import static org.mockito.Mockito.mock;
+ import static org.mockito.Mockito.mockStatic;
++import static org.mockito.Mockito.when;
+ 
+ import java.util.List;
+ import java.util.Set;
+@@ -24,11 +30,13 @@ import java.util.UUID;
+ import java.util.stream.Collectors;
+ import org.junit.jupiter.api.Test;
+ import org.mockito.MockedStatic;
++import org.mockito.stubbing.Answer;
+ import org.openmetadata.schema.entity.data.Table;
+ import org.openmetadata.schema.entity.events.SubscriptionDestination;
+ import org.openmetadata.schema.entity.events.SubscriptionDestination.SubscriptionType;
+ import org.openmetadata.schema.entity.feed.Conversation;
+ import org.openmetadata.schema.entity.tasks.Task;
++import org.openmetadata.schema.entity.teams.Team;
+ import org.openmetadata.schema.entity.teams.User;
+ import org.openmetadata.schema.type.ChangeEvent;
+ import org.openmetadata.schema.type.EntityReference;
+@@ -37,6 +45,7 @@ import org.openmetadata.schema.utils.JsonUtils;
+ import org.openmetadata.service.Entity;
+ import org.openmetadata.service.alerting.channel.Channels;
+ import org.openmetadata.service.exception.EntityNotFoundException;
++import org.openmetadata.service.jdbi3.EntityRepository;
+ 
+ /**
+  * A conversation or a task has no owners of its own. Its owners are its creator, unless a bot, and
+@@ -147,6 +156,185 @@ class OwnerRecipientResolverTest {
+     }
+   }
+ 
++  @Test
++  void eventWithoutOwnersReachesTheStoredOwner() {
++    EntityRepository<?> tables = tableRepository();
++    try (MockedStatic<Entity> entityMock = mockStatic(Entity.class)) {
++      stubTableEvents(entityMock, tables);
++      stubUsers(entityMock, STEWARD);
++      stubStoredTable(entityMock, invocation -> storedTable(ref(STEWARD)));
++
++      assertEquals(
++          Set.of(STEWARD.getEmail()),
++          emailsOf(owners.resolve(tableEvent(eventTable()), null, email(), directory())));
++    }
++  }
++
++  @Test
++  void eventWithAnEmptyOwnerListReachesEveryStoredOwner() {
++    EntityRepository<?> tables = tableRepository();
++    try (MockedStatic<Entity> entityMock = mockStatic(Entity.class)) {
++      stubTableEvents(entityMock, tables);
++      stubUsers(entityMock, CREATOR, STEWARD);
++      Team team =
++          new Team()
++              .withId(UUID.randomUUID())
++              .withName("data-team")
++              .withEmail("data-team@open-metadata.org");
++      entityMock
++          .when(
++              () ->
++                  Entity.getEntity(
++                      eq(Entity.TEAM), eq(team.getId()), any(), eq(Include.NON_DELETED)))
++          .thenReturn(team);
++      EntityReference teamRef = new EntityReference().withId(team.getId()).withType(Entity.TEAM);
++      stubStoredTable(
++          entityMock, invocation -> storedTable(ref(CREATOR), ref(STEWARD), teamRef));
++
++      assertEquals(
++          Set.of(CREATOR.getEmail(), STEWARD.getEmail(), team.getEmail()),
++          emailsOf(
++              owners.resolve(
++                  tableEvent(eventTable().withOwners(List.of())), null, email(), directory())));
++    }
++  }
++
++  @Test
++  void eventOwnersWinOverTheStoredOwners() {
++    EntityRepository<?> tables = tableRepository();
++    try (MockedStatic<Entity> entityMock = mockStatic(Entity.class)) {
++      stubTableEvents(entityMock, tables);
++      User former = user("former", false);
++      stubUsers(entityMock, CREATOR, STEWARD, former);
++      stubStoredTable(entityMock, invocation -> storedTable(ref(former)));
++      Table table = eventTable().withOwners(List.of(ref(CREATOR), ref(STEWARD)));
++
++      assertEquals(
++          Set.of(CREATOR.getEmail(), STEWARD.getEmail()),
++          emailsOf(owners.resolve(tableEvent(table), null, email(), directory())));
++    }
++  }
++
++  @Test
++  void eventAndStoredTableWithoutOwnersReachNobody() {
++    EntityRepository<?> tables = tableRepository();
++    try (MockedStatic<Entity> entityMock = mockStatic(Entity.class)) {
++      stubTableEvents(entityMock, tables);
++      stubStoredTable(entityMock, invocation -> storedTable());
++
++      assertEquals(
++          Recipients.none(),
++          owners.resolve(tableEvent(eventTable()), null, email(), directory()));
++    }
++  }
++
++  @Test
++  void eventAboutAnEntityThatIsGoneReachesNobody() {
++    EntityRepository<?> tables = tableRepository();
++    try (MockedStatic<Entity> entityMock = mockStatic(Entity.class)) {
++      stubTableEvents(entityMock, tables);
++      stubStoredTable(
++          entityMock,
++          invocation -> {
++            throw EntityNotFoundException.byMessage("table not found");
++          });
++
++      Recipients recipients =
++          assertDoesNotThrow(
++              () -> owners.resolve(tableEvent(eventTable()), null, email(), directory()));
++
++      assertEquals(Recipients.none(), recipients);
++    }
++  }
++
++  @Test
++  void eventAboutATypeWithoutOwnersReachesNobody() {
++    EntityRepository<?> tables = tableRepository();
++    try (MockedStatic<Entity> entityMock = mockStatic(Entity.class)) {
++      stubTableEvents(entityMock, tables);
++      stubStoredTable(
++          entityMock,
++          invocation -> {
++            throw new IllegalArgumentException("Invalid field name owners");
++          });
++
++      Recipients recipients =
++          assertDoesNotThrow(
++              () -> owners.resolve(tableEvent(eventTable()), null, email(), directory()));
++
++      assertEquals(Recipients.none(), recipients);
++    }
++  }
++
++  @Test
++  void failedReadOfTheStoredOwnersIsReported() {
++    EntityRepository<?> tables = tableRepository();
++    try (MockedStatic<Entity> entityMock = mockStatic(Entity.class)) {
++      stubTableEvents(entityMock, tables);
++      stubStoredTable(
++          entityMock,
++          invocation -> {
++            throw new IllegalStateException("database unavailable");
++          });
++
++      Recipients recipients =
++          assertDoesNotThrow(
++              () -> owners.resolve(tableEvent(eventTable()), null, email(), directory()));
++
++      assertTrue(recipients.found().isEmpty());
++      assertFalse(recipients.failures().isEmpty(), "the failed read must be recorded");
++    }
++  }
++
++  private static EntityRepository<?> tableRepository() {
++    EntityRepository<?> repository = mock(EntityRepository.class);
++    when(repository.isSupportsOwners()).thenReturn(true);
++    return repository;
++  }
++
++  private static void stubTableEvents(
++      MockedStatic<Entity> entityMock, EntityRepository<?> tables) {
++    entityMock.when(() -> Entity.getEntityClassFromType(Entity.TABLE)).thenReturn(Table.class);
++    entityMock.when(() -> Entity.getEntityRepository(Entity.TABLE)).thenReturn(tables);
++  }
++
++  private static void stubStoredTable(MockedStatic<Entity> entityMock, Answer<Table> read) {
++    entityMock
++        .when(
++            () ->
++                Entity.getEntity(
++                    eq(Entity.TABLE), eq(TABLE_ID), anyString(), any(Include.class)))
++        .thenAnswer(read);
++    entityMock
++        .when(
++            () ->
++                Entity.getEntityOrNull(
++                    eq(Entity.TABLE), eq(TABLE_ID), anyString(), any(Include.class)))
++        .thenAnswer(
++            invocation -> {
++              try {
++                return read.answer(invocation);
++              } catch (EntityNotFoundException gone) {
++                return null;
++              }
++            });
++  }
++
++  private static Table eventTable() {
++    return new Table().withId(TABLE_ID).withName("orders");
++  }
++
++  private static Table storedTable(EntityReference... tableOwners) {
++    return eventTable().withOwners(List.of(tableOwners));
++  }
++
++  private static ChangeEvent tableEvent(Table table) {
++    return new ChangeEvent()
++        .withId(UUID.randomUUID())
++        .withEntityType(Entity.TABLE)
++        .withEntity(JsonUtils.pojoToJson(table));
++  }
++
+   private static void stubUsers(MockedStatic<Entity> entityMock, User... users) {
+     for (User user : users) {
+       entityMock
