@@ -8,6 +8,7 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.argThat;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.ArgumentMatchers.isNull;
+import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.mockStatic;
@@ -19,6 +20,7 @@ import static org.mockito.Mockito.when;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.IntStream;
@@ -28,6 +30,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.mockito.MockedStatic;
+import org.openmetadata.search.IndexMapping;
 import org.openmetadata.service.Entity;
 import org.openmetadata.service.search.SearchIndexRetryQueue;
 import org.openmetadata.service.search.SearchRepository;
@@ -75,6 +78,50 @@ class OpenSearchEntityManagerUpdateByQueryRetryTest {
 
     verify(client, times(2)).updateByQuery(any(UpdateByQueryRequest.class));
     verify(indices).refresh(any(Function.class));
+  }
+
+  @Test
+  void renamingADataProductAlsoRenamesItInTestResults() throws Exception {
+    final SearchRepository search = Entity.getSearchRepository();
+    final IndexMapping results =
+        IndexMapping.builder()
+            .indexName("test_case_result_search_index")
+            .alias(Entity.TEST_CASE_RESULT)
+            .childAliases(List.of())
+            .build();
+    when(search.getIndexMapping(Entity.TEST_CASE_RESULT)).thenReturn(results);
+    when(search.getWriteIndexNames(results))
+        .thenReturn(List.of("test_case_result_search_index"));
+    indicesHoldingMatches("test_case_result_search_index");
+    final UpdateByQueryResponse clean = response(1, 0);
+    when(client.updateByQuery(any(UpdateByQueryRequest.class))).thenReturn(clean);
+
+    new OpenSearchEntityManager(client).updateDataProductReferences("dp.old", "dp.renamed");
+
+    final ArgumentCaptor<UpdateByQueryRequest> requests =
+        ArgumentCaptor.forClass(UpdateByQueryRequest.class);
+    verify(client, atLeastOnce()).updateByQuery(requests.capture());
+    final List<UpdateByQueryRequest> toResults =
+        requests.getAllValues().stream()
+            .filter(
+                request ->
+                    String.join(",", request.index())
+                        .replace("_", "")
+                        .toLowerCase(Locale.ROOT)
+                        .contains("testcaseresult"))
+            .toList();
+    assertTrue(!toResults.isEmpty(), "The rename never reaches the test result index");
+    assertTrue(
+        toResults.stream()
+            .anyMatch(
+                request ->
+                    request
+                            .query()
+                            .toJsonString()
+                            .contains("testCase.dataProducts.fullyQualifiedName")
+                        && request.script().toJsonString().contains("testCase")
+                        && request.script().toJsonString().contains("dp.renamed")),
+        "No update renames testCase.dataProducts in the test result index");
   }
 
   @Test

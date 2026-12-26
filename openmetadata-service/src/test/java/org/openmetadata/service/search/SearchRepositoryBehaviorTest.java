@@ -138,6 +138,7 @@ import org.openmetadata.schema.type.TagLabel;
 import org.openmetadata.schema.type.UsageDetails;
 import org.openmetadata.schema.type.lineage.NodeInformation;
 import org.openmetadata.schema.utils.JsonUtils;
+import org.openmetadata.schema.utils.ResultList;
 import org.openmetadata.search.IndexMapping;
 import org.openmetadata.search.IndexMappingLoader;
 import org.openmetadata.service.Entity;
@@ -8528,6 +8529,214 @@ class SearchRepositoryBehaviorTest {
     verify(spyRepository).updateIndex(DOMAIN_MAPPING);
     verify(spyRepository).updateIndex(DATA_PRODUCT_MAPPING);
     verify(spyRepository).initializeVectorSearchService();
+  }
+
+  @Test
+  void addingATableToADataProductRefreshesItsTestResults() throws Exception {
+    final EntityReference finance = scopeReference(Entity.DATA_PRODUCT, "dp_finance");
+    final EntityReference marketing = scopeReference(Entity.DATA_PRODUCT, "dp_marketing");
+    final Table table = tableWithTestResults().withDataProducts(List.of(finance, marketing));
+    table.setChangeDescription(
+        changeDescription(
+                List.of(
+                    new FieldChange()
+                        .withName(Entity.FIELD_DATA_PRODUCTS)
+                        .withNewValue(JsonUtils.pojoToJson(List.of(marketing)))),
+                List.of(),
+                List.of())
+            .withPreviousVersion(1.0));
+
+    final String requests = testResultRequestsAfterUpdating(table);
+
+    assertTrue(
+        requests.contains("dp_marketing"),
+        () -> "No test result update carries the added data product: " + requests);
+  }
+
+  @Test
+  void removingATableFromADataProductRefreshesItsTestResults() throws Exception {
+    final EntityReference finance = scopeReference(Entity.DATA_PRODUCT, "dp_finance");
+    final EntityReference marketing = scopeReference(Entity.DATA_PRODUCT, "dp_marketing");
+    final Table table = tableWithTestResults().withDataProducts(List.of(finance));
+    table.setChangeDescription(
+        changeDescription(
+                List.of(),
+                List.of(),
+                List.of(
+                    new FieldChange()
+                        .withName(Entity.FIELD_DATA_PRODUCTS)
+                        .withOldValue(JsonUtils.pojoToJson(List.of(marketing)))))
+            .withPreviousVersion(1.0));
+
+    final String requests = testResultRequestsAfterUpdating(table);
+
+    assertTrue(
+        requests.contains("dataProducts"),
+        () -> "No test result update touches testCase.dataProducts: " + requests);
+  }
+
+  @Test
+  void changingTableDomainsStillRefreshesDomainsAndParentsOfTestResults() throws Exception {
+    final EntityReference engineering = scopeReference(Entity.DOMAIN, "domain_engineering");
+    final EntityReference sales = scopeReference(Entity.DOMAIN, "domain_sales");
+    final Table table = tableWithTestResults().withDomains(List.of(engineering, sales));
+    table.setChangeDescription(
+        changeDescription(
+                List.of(),
+                List.of(
+                    new FieldChange()
+                        .withName(Entity.FIELD_DOMAINS)
+                        .withNewValue(JsonUtils.pojoToJson(List.of(engineering, sales)))),
+                List.of())
+            .withPreviousVersion(1.0));
+
+    final String requests = testResultRequestsAfterUpdating(table);
+
+    assertTrue(requests.contains("domain_engineering"), requests);
+    assertTrue(requests.contains("domain_sales"), requests);
+    assertTrue(requests.contains("parent_database"), requests);
+    assertTrue(requests.contains("parent_service"), requests);
+  }
+
+  @Test
+  void deletingADataProductRemovesItFromTestResults() throws Exception {
+    final SearchRepository resultRepository = repositoryWithTestResultIndex();
+    final EntityInterface<?> dataProduct =
+        mockEntity(Entity.DATA_PRODUCT, UUID.randomUUID(), "revenue");
+
+    resultRepository.deleteEntityIndex(dataProduct);
+
+    final String requests = requestsToTestResultIndex();
+    assertTrue(
+        requests.contains("testCase.dataProducts"),
+        () -> "No test result update removes testCase.dataProducts: " + requests);
+    assertTrue(
+        requests.contains(dataProduct.getId().toString())
+            || requests.contains(dataProduct.getFullyQualifiedName()),
+        requests);
+  }
+
+  private SearchRepository repositoryWithTestResultIndex() {
+    final IndexMapping resultMapping =
+        IndexMapping.builder()
+            .indexName("test_case_result_search_index")
+            .alias(Entity.TEST_CASE_RESULT)
+            .childAliases(List.of())
+            .indexMappingFile("/elasticsearch/%s/test_case_result_index_mapping.json")
+            .build();
+    final SearchRepository resultRepository =
+        newRepository(
+            Map.of(
+                Entity.TABLE, TABLE_MAPPING,
+                Entity.DATA_PRODUCT, DATA_PRODUCT_MAPPING,
+                Entity.TEST_CASE_RESULT, resultMapping),
+            CLUSTER);
+    Entity.setSearchRepository(resultRepository);
+    return resultRepository;
+  }
+
+  private Table tableWithTestResults() {
+    // Entity registration normally fills these names; without them a real entity has no type.
+    EntityInterface.CANONICAL_ENTITY_NAME_MAP.put("table", Entity.TABLE);
+    EntityInterface.CANONICAL_ENTITY_NAME_MAP.put("testcase", Entity.TEST_CASE);
+    return new Table()
+        .withId(UUID.randomUUID())
+        .withName("orders")
+        .withFullyQualifiedName("svc.db.schema.orders")
+        .withVersion(1.1)
+        .withDatabase(scopeReference(Entity.DATABASE, "parent_database"))
+        .withService(scopeReference(Entity.DATABASE_SERVICE, "parent_service"));
+  }
+
+  private static EntityReference scopeReference(final String type, final String fqn) {
+    return new EntityReference()
+        .withId(UUID.randomUUID())
+        .withType(type)
+        .withName(fqn)
+        .withFullyQualifiedName(fqn);
+  }
+
+  @SuppressWarnings("unchecked")
+  private String testResultRequestsAfterUpdating(final Table table) throws Exception {
+    final SearchRepository resultRepository = repositoryWithTestResultIndex();
+    final TestCase testCase =
+        new TestCase()
+            .withId(UUID.randomUUID())
+            .withName("not_null")
+            .withFullyQualifiedName(table.getFullyQualifiedName() + ".not_null")
+            .withEntityLink("<#E::table::" + table.getFullyQualifiedName() + ">")
+            .withDomains(table.getDomains())
+            .withDataProducts(table.getDataProducts());
+
+    final var cases = mock(org.openmetadata.service.jdbi3.TestCaseRepository.class);
+    when(cases.listAfterKeyset(any(), anyInt(), any(), anyInt(), anyBoolean(), any()))
+        .thenReturn(new ResultList<>(List.of(testCase), (String) null, (String) null, 1));
+    when(cases.get(any(), anyList(), any(), any(Include.class))).thenReturn(List.of(testCase));
+    when(cases.getLinkedTablesForResults(anyList(), anyBoolean()))
+        .thenReturn(Map.of(table.getFullyQualifiedName(), table));
+    final Field repositories = Entity.class.getDeclaredField("ENTITY_REPOSITORY_MAP");
+    repositories.setAccessible(true);
+    ((Map<String, Object>) repositories.get(null)).put(Entity.TEST_CASE, cases);
+
+    final var results =
+        mock(org.openmetadata.service.jdbi3.TimeSeriesDAOs.TestCaseResultTimeSeriesDAO.class);
+    when(results.listResultIds(anyList(), anyString(), anyString(), Mockito.anyLong(), anyInt()))
+        .thenReturn(
+            List.of(
+                new org.openmetadata.service.jdbi3.TimeSeriesDAOs.TestCaseResultTimeSeriesDAO
+                    .ResultId("result-1", "case-hash", 1L)));
+    final CollectionDAO dao = mock(CollectionDAO.class);
+    when(dao.testCaseResultTimeSeriesDao()).thenReturn(results);
+
+    final SearchIndex tableIndex = mock(SearchIndex.class);
+    when(tableIndex.buildSearchIndexDoc()).thenReturn(new HashMap<>());
+    when(searchIndexFactory.buildIndex(eq(Entity.TABLE), any())).thenReturn(tableIndex);
+
+    final CollectionDAO previousDao = Entity.getCollectionDAO();
+    Entity.setCollectionDAO(dao);
+    try (MockedStatic<SettingsCache> settingsCache = columnIndexing(false)) {
+      resultRepository.updateEntityIndex(table);
+    } finally {
+      Entity.setCollectionDAO(previousDao);
+    }
+    return requestsToTestResultIndex();
+  }
+
+  private String requestsToTestResultIndex() {
+    final StringBuilder requests = new StringBuilder();
+    Mockito.mockingDetails(searchClient).getInvocations().stream()
+        .map(invocation -> invocation.getArguments())
+        .filter(
+            arguments ->
+                arguments.length > 0
+                    && describe(arguments[0])
+                        .replace("_", "")
+                        .toLowerCase(java.util.Locale.ROOT)
+                        .contains("testcaseresult"))
+        .forEach(arguments -> requests.append(describe(arguments)).append('\n'));
+    return requests.toString();
+  }
+
+  private static String describe(final Object value) {
+    final String description;
+    if (value == null) {
+      description = "";
+    } else if (value instanceof String text) {
+      description = text;
+    } else if (value instanceof Map.Entry<?, ?> entry) {
+      description = describe(entry.getKey()) + " " + describe(entry.getValue());
+    } else if (value instanceof Map<?, ?> map) {
+      description = describe(map.entrySet());
+    } else if (value instanceof Object[] array) {
+      description = describe(java.util.Arrays.asList(array));
+    } else if (value instanceof Iterable<?> items) {
+      final StringBuilder joined = new StringBuilder();
+      items.forEach(item -> joined.append(describe(item)).append(' '));
+      description = joined.toString();
+    } else {
+      description = JsonUtils.pojoToJson(value);
+    }
+    return description;
   }
 
   private SearchRepository newRepository(

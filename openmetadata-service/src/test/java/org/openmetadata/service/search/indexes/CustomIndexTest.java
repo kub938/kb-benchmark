@@ -32,6 +32,7 @@ import org.openmetadata.schema.type.Column;
 import org.openmetadata.schema.type.ColumnDataType;
 import org.openmetadata.schema.type.EntityReference;
 import org.openmetadata.schema.type.TagLabel;
+import org.openmetadata.schema.utils.JsonUtils;
 import org.openmetadata.service.Entity;
 import org.openmetadata.service.exception.EntityNotFoundException;
 import org.openmetadata.service.jdbi3.CollectionDAO;
@@ -329,6 +330,120 @@ class CustomIndexTest {
     assertEquals(12345L, result.get("@timestamp"));
     assertNotNull(result.get("testCase"));
     assertEquals(List.of(domain), result.get("domains"));
+  }
+
+  @Test
+  void testTestCaseResultIndex_carriesDataProductsInheritedFromTable() {
+    TestCaseResult tcr =
+        new TestCaseResult().withTimestamp(12345L).withTestCaseFQN("svc.db.sc.t.myTest");
+    List<EntityReference> dataProducts =
+        List.of(reference("dataProduct", "finance"), reference("dataProduct", "marketing"));
+
+    // Like the repositories, the lookups only return data products when they are requested.
+    entityStaticMock
+        .when(() -> Entity.getEntityByName(eq(Entity.TEST_CASE), anyString(), anyString(), any()))
+        .thenAnswer(
+            call ->
+                new TestCase()
+                    .withId(UUID.randomUUID())
+                    .withName("myTest")
+                    .withFullyQualifiedName("svc.db.sc.t.myTest")
+                    .withEntityLink("<#E::table::svc.db.sc.t>")
+                    .withDataProducts(
+                        requestsDataProducts(call.getArgument(2)) ? dataProducts : null));
+    entityStaticMock
+        .when(() -> Entity.getEntityByName(eq(Entity.TABLE), anyString(), anyString(), any()))
+        .thenAnswer(
+            call ->
+                new Table()
+                    .withId(UUID.randomUUID())
+                    .withName("t")
+                    .withDataProducts(
+                        requestsDataProducts(call.getArgument(2)) ? dataProducts : null));
+
+    Map<String, Object> result =
+        new TestCaseResultIndex(tcr).buildSearchIndexDocInternal(new HashMap<>());
+
+    Map<String, Object> embeddedTestCase = (Map<String, Object>) result.get("testCase");
+    Object indexed = embeddedTestCase.get("dataProducts");
+    assertNotNull(indexed, "testCase.dataProducts is missing from the result document");
+    assertEquals(
+        List.of("finance", "marketing"),
+        JsonUtils.readOrConvertValues(indexed, EntityReference.class).stream()
+            .map(EntityReference::getFullyQualifiedName)
+            .sorted()
+            .toList());
+  }
+
+  @Test
+  void testTestCaseResultIndex_keepsDomainsAndParentsWithoutDataProducts() {
+    TestCaseResult tcr =
+        new TestCaseResult().withTimestamp(12345L).withTestCaseFQN("svc.db.sc.t.myTest");
+    List<EntityReference> domains =
+        List.of(reference("domain", "engineering"), reference("domain", "sales"));
+    EntityReference database = reference("database", "svc.db");
+    EntityReference schema = reference("databaseSchema", "svc.db.sc");
+    EntityReference service = reference("databaseService", "svc");
+    TestCase testCase =
+        new TestCase()
+            .withId(UUID.randomUUID())
+            .withName("myTest")
+            .withFullyQualifiedName("svc.db.sc.t.myTest")
+            .withEntityLink("<#E::table::svc.db.sc.t>")
+            .withDomains(domains);
+    Table table =
+        new Table()
+            .withId(UUID.randomUUID())
+            .withName("t")
+            .withFullyQualifiedName("svc.db.sc.t")
+            .withDomains(domains)
+            .withDatabase(database)
+            .withDatabaseSchema(schema)
+            .withService(service);
+    entityStaticMock
+        .when(() -> Entity.getEntityByName(eq(Entity.TEST_CASE), anyString(), anyString(), any()))
+        .thenReturn(testCase);
+    entityStaticMock
+        .when(() -> Entity.getEntityByName(eq(Entity.TABLE), anyString(), anyString(), any()))
+        .thenReturn(table);
+
+    Map<String, Object> result =
+        new TestCaseResultIndex(tcr).buildSearchIndexDocInternal(new HashMap<>());
+
+    Map<String, Object> embeddedTestCase = (Map<String, Object>) result.get("testCase");
+    assertEquals(identities(domains), identities(embeddedTestCase.get("domains")));
+    assertEquals(identities(domains), identities(result.get("domains")));
+    assertEquals(identity(database), identity(result.get("database")));
+    assertEquals(identity(schema), identity(result.get("databaseSchema")));
+    assertEquals(identity(service), identity(result.get("service")));
+    assertEquals(
+        table.getId(),
+        JsonUtils.convertValue(result.get("table"), EntityReference.class).getId());
+  }
+
+  private static List<String> identities(Object references) {
+    return JsonUtils.readOrConvertValues(references, EntityReference.class).stream()
+        .map(CustomIndexTest::identity)
+        .sorted()
+        .toList();
+  }
+
+  private static String identity(Object reference) {
+    EntityReference entityReference = JsonUtils.convertValue(reference, EntityReference.class);
+    return entityReference.getId() + " " + entityReference.getFullyQualifiedName();
+  }
+
+  private static EntityReference reference(String type, String fqn) {
+    return new EntityReference()
+        .withId(UUID.randomUUID())
+        .withType(type)
+        .withName(fqn)
+        .withFullyQualifiedName(fqn);
+  }
+
+  private static boolean requestsDataProducts(Object fields) {
+    String requested = String.valueOf(fields);
+    return requested.contains("dataProducts") || "*".equals(requested);
   }
 
   @Test
