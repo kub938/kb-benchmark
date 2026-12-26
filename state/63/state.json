@@ -1,14 +1,19 @@
 {
   "issue": 63,
   "revision": 1,
-  "status": "waiting_review",
+  "status": "approved",
   "code_repo": "open-metadata/OpenMetadata",
   "code_sha": "98652e9b5b12c87fcdf67e82eee490190160b5c0",
   "doc": "docs/issues/63-smtp-fernet-prefix-password.html",
   "doc_url": "https://kub938.github.io/kb-benchmark/issues/63-smtp-fernet-prefix-password.html",
   "solution_doc": "docs/solutions/63-smtp-fernet-prefix-password.html",
   "solution_url": "https://kub938.github.io/kb-benchmark/solutions/63-smtp-fernet-prefix-password.html",
-  "approved": null,
+  "approved": {
+    "at": "2026-12-26T09:44:54Z",
+    "revision": 1,
+    "request": "",
+    "test_hashes_sha256": "53bc2e317b1dc5d284853e388961115f9e3bfaae14f04044643f574c23c4d3a6"
+  },
   "comment_id": 8084835196,
   "blocked": ""
 }
