@@ -7365,6 +7365,7 @@
     "table-columns-list": "Colunas: {{columns}}",
     "table-rows-empty-removed-on-save": "Linhas: {{count}}. Linhas vazias são removidas ao salvar.",
     "tag-update-confirmation": "Você gostaria de continuar com a atualização das tags?",
+    "tags-changed-elsewhere": "As tags foram alteradas em outro lugar, por isso sua alteração não foi salva. O conteúdo mais recente foi carregado. Tente novamente.",
     "tailor-experience-for-persona": "Adapte a experiência especificamente para o persona {{persona}}, experimente!",
     "take-quick-product-tour": "Fazer um tour pelo produto",
     "target-value-formatted": "Meta {{value}}",

@@ -7365,6 +7365,7 @@
     "table-columns-list": "Kolommen: {{columns}}",
     "table-rows-empty-removed-on-save": "Rijen: {{count}}. Lege rijen worden bij opslaan verwijderd.",
     "tag-update-confirmation": "Wilt u doorgaan met het bijwerken van de tags?",
+    "tags-changed-elsewhere": "De tags zijn elders gewijzigd, dus uw wijziging is niet opgeslagen. De nieuwste inhoud is geladen. Probeer het opnieuw.",
     "tailor-experience-for-persona": "Pas de ervaring specifiek aan voor de {{persona}} persona, probeer het eens!",
     "take-quick-product-tour": "Productrondleiding volgen",
     "target-value-formatted": "Doel {{value}}",

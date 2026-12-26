@@ -7365,6 +7365,7 @@
     "table-columns-list": "ستون‌ها: {{columns}}",
     "table-rows-empty-removed-on-save": "ردیف‌ها: {{count}}. ردیف‌های خالی هنگام ذخیره حذف می‌شوند.",
     "tag-update-confirmation": "آیا می‌خواهید به‌روزرسانی برچسب‌ها را ادامه دهید؟",
+    "tags-changed-elsewhere": "برچسب‌ها در جای دیگری تغییر کرده‌اند، بنابراین تغییر شما ذخیره نشد. تازه‌ترین محتوا بارگذاری شد. لطفاً دوباره تلاش کنید.",
     "tailor-experience-for-persona": "تجربه را به‌طور خاص برای شخصیت {{persona}} تنظیم کنید، حتماً امتحانش کنید!",
     "take-quick-product-tour": "گشتی در محصول بزنید",
     "target-value-formatted": "هدف {{value}}",

@@ -7365,6 +7365,7 @@
     "table-columns-list": "欄位：{{columns}}",
     "table-rows-empty-removed-on-save": "資料列：{{count}}。儲存時將移除空白資料列。",
     "tag-update-confirmation": "您想繼續更新標籤嗎？",
+    "tags-changed-elsewhere": "標籤已在其他地方變更，因此您的變更未儲存。已載入最新內容，請再試一次。",
     "tailor-experience-for-persona": "專為 {{persona}} 角色量身打造體驗，試試看吧！",
     "take-quick-product-tour": "產品導覽",
     "target-value-formatted": "目標 {{value}}",

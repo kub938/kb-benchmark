@@ -7365,6 +7365,7 @@
     "table-columns-list": "カラム: {{columns}}",
     "table-rows-empty-removed-on-save": "行数: {{count}}。空の行は保存時に削除されます。",
     "tag-update-confirmation": "タグを更新しますか？",
+    "tags-changed-elsewhere": "別の場所でタグが変更されたため、変更は保存されませんでした。最新の内容を読み込みました。もう一度お試しください。",
     "tailor-experience-for-persona": "{{persona}}向けに最適化された体験をカスタマイズしてご利用ください！",
     "take-quick-product-tour": "製品ツアーを見る",
     "target-value-formatted": "目標{{value}}",

@@ -7365,6 +7365,7 @@
     "table-columns-list": "Colonne: {{columns}}",
     "table-rows-empty-removed-on-save": "Righe: {{count}}. Le righe vuote vengono rimosse al salvataggio.",
     "tag-update-confirmation": "Vuoi procedere con l'aggiornamento dei tag?",
+    "tags-changed-elsewhere": "I tag sono stati modificati altrove, quindi la tua modifica non è stata salvata. È stato caricato il contenuto più recente. Riprova.",
     "tailor-experience-for-persona": "Adatta l'esperienza su misura per la persona {{persona}}, provala subito!",
     "take-quick-product-tour": "Fai un tour del prodotto",
     "target-value-formatted": "Obiettivo {{value}}",

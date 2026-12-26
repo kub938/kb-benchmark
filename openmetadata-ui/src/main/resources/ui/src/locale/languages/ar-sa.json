@@ -7365,6 +7365,7 @@
     "table-columns-list": "الأعمدة: {{columns}}",
     "table-rows-empty-removed-on-save": "الصفوف: {{count}}. تتم إزالة الصفوف الفارغة عند الحفظ.",
     "tag-update-confirmation": "هل ترغب في المتابعة بتحديث العلامات؟",
+    "tags-changed-elsewhere": "تم تغيير العلامات من مكان آخر، لذلك لم يُحفظ تغييرك. تم تحميل أحدث محتوى. يرجى المحاولة مرة أخرى.",
     "tailor-experience-for-persona": "صمم التجربة خصيصًا لشخصية {{persona}}، فقط جربها!",
     "take-quick-product-tour": "القيام بجولة في المنتج",
     "target-value-formatted": "الهدف {{value}}",

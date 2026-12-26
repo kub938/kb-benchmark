@@ -7365,6 +7365,7 @@
     "table-columns-list": "Columnas: {{columns}}",
     "table-rows-empty-removed-on-save": "Filas: {{count}}. Las filas vacías se eliminan al guardar.",
     "tag-update-confirmation": "¿Le gustaría proceder con la actualización de etiquetas?",
+    "tags-changed-elsewhere": "Las etiquetas se cambiaron en otro lugar, por lo que su cambio no se guardó. Se ha cargado el contenido más reciente. Inténtelo de nuevo.",
     "tailor-experience-for-persona": "¡Adapte la experiencia específicamente para el persona {{persona}}, pruébelo!",
     "take-quick-product-tour": "Hacer un recorrido por el producto",
     "target-value-formatted": "Objetivo {{value}}",

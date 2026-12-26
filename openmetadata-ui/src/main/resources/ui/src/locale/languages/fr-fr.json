@@ -7365,6 +7365,7 @@
     "table-columns-list": "Colonnes : {{columns}}",
     "table-rows-empty-removed-on-save": "Lignes : {{count}}. Les lignes vides sont supprimées à l'enregistrement.",
     "tag-update-confirmation": "Souhaitez-vous procéder à la mise à jour des étiquettes ?",
+    "tags-changed-elsewhere": "Les étiquettes ont été modifiées ailleurs, votre modification n'a donc pas été enregistrée. Le contenu le plus récent a été chargé. Veuillez réessayer.",
     "tailor-experience-for-persona": "Adaptez l'expérience spécifiquement pour le persona {{persona}}, essayez-le !",
     "take-quick-product-tour": "Faire une visite du produit",
     "target-value-formatted": "Cible {{value}}",
