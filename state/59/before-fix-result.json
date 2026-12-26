@@ -1,0 +1,122 @@
+{
+ "mode": "before-fix",
+ "outcome": "accepted",
+ "tests": [
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/TableConstraintRelationshipTypeUpdateTest.java",
+   "name": "changingOnlyTheRelationshipTypeCreatesANewVersion",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-1"
+   ],
+   "description": "외래 키의 관계 종류만 바꿔 PUT 하면(두 번째 외래 키인 경우 포함) 새 버전이 생기고 tableConstraints 변경이 기록되며 새 값이 반영된다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "expected: <true> but was: <false>\norg.opentest4j.AssertionFailedError: expected: <true> but was: <false>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)\n\tat org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)\n\tat org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:31)\n\tat org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:183)\n\tat org.openmetadata.service.jdbi3.TableConstraintRelationshipTypeUpdateTest.changingOnlyTheRelationshipTypeCreatesANewVersion(TableConstraintRelationshipTypeUpdateTest.java:112)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "changingOnlyTheRelationshipTypeCreatesANewVersion",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/TableConstraintRelationshipTypeUpdateTest.java",
+   "name": "changingTheRelationshipTypeOfTheSecondForeignKeyCreatesANewVersion",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-1"
+   ],
+   "description": "외래 키의 관계 종류만 바꿔 PUT 하면(두 번째 외래 키인 경우 포함) 새 버전이 생기고 tableConstraints 변경이 기록되며 새 값이 반영된다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "expected: <true> but was: <false>\norg.opentest4j.AssertionFailedError: expected: <true> but was: <false>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)\n\tat org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)\n\tat org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:31)\n\tat org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:183)\n\tat org.openmetadata.service.jdbi3.TableConstraintRelationshipTypeUpdateTest.changingTheRelationshipTypeOfTheSecondForeignKeyCreatesANewVersion(TableConstraintRelationshipTypeUpdateTest.java:129)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "changingTheRelationshipTypeOfTheSecondForeignKeyCreatesANewVersion",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/TableConstraintRelationshipTypeUpdateTest.java",
+   "name": "puttingTheSameConstraintsKeepsTheVersion",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-2"
+   ],
+   "description": "관계 종류가 없는 제약을 포함해 저장된 것과 똑같은 제약을 PUT 하면 변경이 기록되지 않고 버전이 그대로다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "puttingTheSameConstraintsKeepsTheVersion",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/TableConstraintRelationshipTypeUpdateTest.java",
+   "name": "changingTheRelationshipTypeKeepsTheLinkToTheReferredTable",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-3"
+   ],
+   "description": "다른 테이블이나 자기 자신을 참조하는 외래 키의 관계 종류만 바꿔도 테이블 관계와 검색의 관계 정보를 지우지 않는다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "changingTheRelationshipTypeKeepsTheLinkToTheReferredTable",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/TableConstraintRelationshipTypeUpdateTest.java",
+   "name": "changingTheRelationshipTypeOfASelfReferenceKeepsTheLink",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-3"
+   ],
+   "description": "다른 테이블이나 자기 자신을 참조하는 외래 키의 관계 종류만 바꿔도 테이블 관계와 검색의 관계 정보를 지우지 않는다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "changingTheRelationshipTypeOfASelfReferenceKeepsTheLink",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/TableConstraintRelationshipTypeUpdateTest.java",
+   "name": "changingTheRelationshipTypeOfAKeyToAMissingTableIsStored",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-4"
+   ],
+   "description": "참조 테이블이 이미 없는 외래 키의 관계 종류만 바꿔 저장해도 오류 없이 새 버전으로 저장된다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "expected: <true> but was: <false>\norg.opentest4j.AssertionFailedError: expected: <true> but was: <false>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)\n\tat org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)\n\tat org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:31)\n\tat org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:183)\n\tat org.openmetadata.service.jdbi3.TableConstraintRelationshipTypeUpdateTest.changingTheRelationshipTypeOfAKeyToAMissingTableIsStored(TableConstraintRelationshipTypeUpdateTest.java:189)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "changingTheRelationshipTypeOfAKeyToAMissingTableIsStored",
+     "status": "failed"
+    }
+   ]
+  }
+ ],
+ "other_failures_in_test_files": [],
+ "related": {
+  "files": [],
+  "count": 0,
+  "new_failures": [],
+  "known_failures": []
+ },
+ "rejected_reasons": []
+}

@@ -61,7 +61,409 @@
 <div class="card"><h3>영향을 받는 곳</h3><ul><li>PATCH(화면의 제약 편집 포함)로 관계 종류만 바꾸는 경우도 같은 경로라서 함께 저장된다. 화면 코드는 바꿀 필요가 없다.</li><li>변경 이력에는 `tableConstraints` 의 삭제(옛 값)와 추가(새 값)가 한 쌍으로 남고, 버전이 오르면서 변경 이벤트와 검색 색인 갱신도 따라간다.</li><li>수집 커넥터는 `relationshipType` 을 컬럼의 유일성으로 계산해 보낸다(ingestion/src/metadata/utils/constraints.py:77). 사용자가 고친 값과 다르면 다음 수집에서 커넥터 값으로 덮이고 새 버전이 생긴다. 지금은 다른 변경이 없으면 저장된 값이 남는다.</li><li>`validateReferredColumns` 와 PATCH 중복 검사는 기존 matcher 를 그대로 쓰므로, 참조 컬럼이 사라진 저장된 제약이 있는 테이블의 쓰기가 새로 거절되지 않는다.</li><li>`RELATED_TO` 관계와 검색의 관계 정보는 같은 테이블을 계속 참조하면 `referredTables` 보호로 유지된다.</li></ul></div>
 <details class="code"><summary>고르지 않은 방법</summary><ul><li>`tableConstraintMatch` 자체에 `relationshipType` 비교를 넣는다 → `alreadyStored` 판단까지 바뀌어, 참조 컬럼이 사라진 저장된 제약의 관계 종류를 바꾸거나 생략해 보내면 요청이 거절된다.</li><li>`EntityRepository.recordListChange` 에 대상 matcher 와 내용 matcher 를 따로 받게 해 `fieldUpdated` 로 기록한다 → 모든 엔티티가 쓰는 공통 코드라 변경 범위가 크다.</li></ul></details>
 <h2>통과 기준</h2><div class="card"><div class="scroll"><table class="review-table"><tr><th>기준</th><th>내용</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>`relationshipType` 이 `MANY_TO_ONE` 인 외래 키가 있는 테이블에 컬럼은 그대로 두고 `ONE_TO_ONE` 으로 PUT 하면, 테이블 버전이 올라가고 저장되는 값이 `ONE_TO_ONE` 이며 변경 내역에 `tableConstraints` 변경이 기록되어야 한다.</td></tr><tr><td><span class="nowrap">AC-2</span></td><td>저장된 것과 똑같은 제약(`relationshipType` 이 없는 제약 포함)으로 PUT 하면, `tableConstraints` 변경이 기록되지 않고 버전이 그대로여야 한다.</td></tr><tr><td><span class="nowrap">AC-3</span></td><td>다른 테이블 또는 자기 자신을 참조하는 외래 키의 `relationshipType` 만 바꾸면, 참조 테이블과의 관계가 삭제되지 않고 검색에서도 그 관계를 지우지 않아야 한다.</td></tr><tr><td><span class="nowrap">AC-4</span></td><td>참조 테이블이 더 이상 없는 저장된 외래 키의 `relationshipType` 만 바꿔 저장하면, 오류 없이 새 값이 저장되어야 한다.</td></tr></table></div></div>
-<h2>테스트 코드</h2><div class="card">테스트를 쓰고 수정 전 코드에서 실패하는지 확인하고 있습니다. 끝나면 이 자리에 테스트 코드와 검토 버튼이 생깁니다. 이 화면은 저절로 바뀌지 않으므로 새로고침해 주세요.</div>
+<h2>테스트 코드</h2><div class="card"><h3>테스트가 확인하는 것</h3><div class="scroll"><table class="review-table"><tr><th>기준</th><th>확인하는 동작</th><th>수정 전 예상</th><th>수정 전 결과</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>외래 키의 관계 종류만 바꿔 PUT 하면(두 번째 외래 키인 경우 포함) 새 버전이 생기고 tableConstraints 변경이 기록되며 새 값이 반영된다.<br><code>changingOnlyTheRelationshipTypeCreatesANewVersion</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-1</span></td><td>외래 키의 관계 종류만 바꿔 PUT 하면(두 번째 외래 키인 경우 포함) 새 버전이 생기고 tableConstraints 변경이 기록되며 새 값이 반영된다.<br><code>changingTheRelationshipTypeOfTheSecondForeignKeyCreatesANewVersion</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-2</span></td><td>관계 종류가 없는 제약을 포함해 저장된 것과 똑같은 제약을 PUT 하면 변경이 기록되지 않고 버전이 그대로다.<br><code>puttingTheSameConstraintsKeepsTheVersion</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr><tr><td><span class="nowrap">AC-3</span></td><td>다른 테이블이나 자기 자신을 참조하는 외래 키의 관계 종류만 바꿔도 테이블 관계와 검색의 관계 정보를 지우지 않는다.<br><code>changingTheRelationshipTypeKeepsTheLinkToTheReferredTable</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr><tr><td><span class="nowrap">AC-3</span></td><td>다른 테이블이나 자기 자신을 참조하는 외래 키의 관계 종류만 바꿔도 테이블 관계와 검색의 관계 정보를 지우지 않는다.<br><code>changingTheRelationshipTypeOfASelfReferenceKeepsTheLink</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr><tr><td><span class="nowrap">AC-4</span></td><td>참조 테이블이 이미 없는 외래 키의 관계 종류만 바꿔 저장해도 오류 없이 새 버전으로 저장된다.<br><code>changingTheRelationshipTypeOfAKeyToAMissingTableIsStored</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr></table></div></div><details class="code"><summary>openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/TableConstraintRelationshipTypeUpdateTest.java</summary><pre><code>@@ -0,0 +1,307 @@
+<span class="diff-add">+/*</span>
+<span class="diff-add">+ *  Copyright 2026 Collate</span>
+<span class="diff-add">+ *  Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span>
+<span class="diff-add">+ *  you may not use this file except in compliance with the License.</span>
+<span class="diff-add">+ *  You may obtain a copy of the License at</span>
+<span class="diff-add">+ *  http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="diff-add">+ *</span>
+<span class="diff-add">+ *  Unless required by applicable law or agreed to in writing, software</span>
+<span class="diff-add">+ *  distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span>
+<span class="diff-add">+ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="diff-add">+ *  See the License for the specific language governing permissions and</span>
+<span class="diff-add">+ *  limitations under the License.</span>
+<span class="diff-add">+ */</span>
+<span class="diff-add">+package org.openmetadata.service.jdbi3;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;</span>
+<span class="diff-add">+import static org.junit.jupiter.api.Assertions.assertEquals;</span>
+<span class="diff-add">+import static org.junit.jupiter.api.Assertions.assertFalse;</span>
+<span class="diff-add">+import static org.junit.jupiter.api.Assertions.assertTrue;</span>
+<span class="diff-add">+import static org.mockito.ArgumentMatchers.any;</span>
+<span class="diff-add">+import static org.mockito.ArgumentMatchers.anyList;</span>
+<span class="diff-add">+import static org.mockito.ArgumentMatchers.eq;</span>
+<span class="diff-add">+import static org.mockito.Mockito.RETURNS_DEEP_STUBS;</span>
+<span class="diff-add">+import static org.mockito.Mockito.doAnswer;</span>
+<span class="diff-add">+import static org.mockito.Mockito.doReturn;</span>
+<span class="diff-add">+import static org.mockito.Mockito.doThrow;</span>
+<span class="diff-add">+import static org.mockito.Mockito.mock;</span>
+<span class="diff-add">+import static org.mockito.Mockito.never;</span>
+<span class="diff-add">+import static org.mockito.Mockito.spy;</span>
+<span class="diff-add">+import static org.mockito.Mockito.verify;</span>
+<span class="diff-add">+import static org.mockito.Mockito.when;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+import java.util.ArrayList;</span>
+<span class="diff-add">+import java.util.Arrays;</span>
+<span class="diff-add">+import java.util.List;</span>
+<span class="diff-add">+import java.util.UUID;</span>
+<span class="diff-add">+import java.util.stream.Stream;</span>
+<span class="diff-add">+import org.junit.jupiter.api.AfterEach;</span>
+<span class="diff-add">+import org.junit.jupiter.api.BeforeEach;</span>
+<span class="diff-add">+import org.junit.jupiter.api.Test;</span>
+<span class="diff-add">+import org.openmetadata.schema.entity.data.Table;</span>
+<span class="diff-add">+import org.openmetadata.schema.type.ChangeDescription;</span>
+<span class="diff-add">+import org.openmetadata.schema.type.Column;</span>
+<span class="diff-add">+import org.openmetadata.schema.type.ColumnDataType;</span>
+<span class="diff-add">+import org.openmetadata.schema.type.EntityReference;</span>
+<span class="diff-add">+import org.openmetadata.schema.type.FieldChange;</span>
+<span class="diff-add">+import org.openmetadata.schema.type.Include;</span>
+<span class="diff-add">+import org.openmetadata.schema.type.Relationship;</span>
+<span class="diff-add">+import org.openmetadata.schema.type.TableConstraint;</span>
+<span class="diff-add">+import org.openmetadata.schema.type.TableConstraint.ConstraintType;</span>
+<span class="diff-add">+import org.openmetadata.schema.type.TableConstraint.RelationshipType;</span>
+<span class="diff-add">+import org.openmetadata.service.Entity;</span>
+<span class="diff-add">+import org.openmetadata.service.exception.EntityNotFoundException;</span>
+<span class="diff-add">+import org.openmetadata.service.search.SearchRepository;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+class TableConstraintRelationshipTypeUpdateTest {</span>
+<span class="diff-add">+  private static final String ORDERS = &quot;svc.db.schema.orders&quot;;</span>
+<span class="diff-add">+  private static final String CUSTOMERS = &quot;svc.db.schema.customers&quot;;</span>
+<span class="diff-add">+  private static final String PRODUCTS = &quot;svc.db.schema.products&quot;;</span>
+<span class="diff-add">+  private static final String GHOSTS = &quot;svc.db.schema.ghosts&quot;;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private final UUID ordersId = UUID.randomUUID();</span>
+<span class="diff-add">+  private final UUID customersId = UUID.randomUUID();</span>
+<span class="diff-add">+  private final UUID productsId = UUID.randomUUID();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private CollectionDAO.EntityRelationshipDAO relationshipDao;</span>
+<span class="diff-add">+  private SearchRepository searchRepository;</span>
+<span class="diff-add">+  private TableRepository repository;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @BeforeEach</span>
+<span class="diff-add">+  void setUp() {</span>
+<span class="diff-add">+    CollectionDAO collectionDao = mock(CollectionDAO.class, RETURNS_DEEP_STUBS);</span>
+<span class="diff-add">+    CollectionDAO.TableDAO tableDao = mock(CollectionDAO.TableDAO.class);</span>
+<span class="diff-add">+    relationshipDao = mock(CollectionDAO.EntityRelationshipDAO.class);</span>
+<span class="diff-add">+    when(collectionDao.tableDAO()).thenReturn(tableDao);</span>
+<span class="diff-add">+    when(collectionDao.relationshipDAO()).thenReturn(relationshipDao);</span>
+<span class="diff-add">+    doAnswer(</span>
+<span class="diff-add">+            invocation -&gt; {</span>
+<span class="diff-add">+              List&lt;String&gt; fqns = invocation.getArgument(0);</span>
+<span class="diff-add">+              return fqns.stream().flatMap(this::reference).toList();</span>
+<span class="diff-add">+            })</span>
+<span class="diff-add">+        .when(tableDao)</span>
+<span class="diff-add">+        .findReferencesByFqns(anyList(), any());</span>
+<span class="diff-add">+    searchRepository = mock(SearchRepository.class);</span>
+<span class="diff-add">+    Entity.setCollectionDAO(collectionDao);</span>
+<span class="diff-add">+    Entity.setSearchRepository(searchRepository);</span>
+<span class="diff-add">+    repository = spy(new TableRepository());</span>
+<span class="diff-add">+    stored(table(ORDERS, ordersId, &quot;order_id&quot;, &quot;customer_id&quot;, &quot;product_id&quot;));</span>
+<span class="diff-add">+    stored(table(CUSTOMERS, customersId, &quot;id&quot;));</span>
+<span class="diff-add">+    stored(table(PRODUCTS, productsId, &quot;id&quot;));</span>
+<span class="diff-add">+    doThrow(EntityNotFoundException.byName(GHOSTS))</span>
+<span class="diff-add">+        .when(repository)</span>
+<span class="diff-add">+        .findByName(eq(GHOSTS), any(Include.class));</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @AfterEach</span>
+<span class="diff-add">+  void tearDown() {</span>
+<span class="diff-add">+    Entity.cleanup();</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void changingOnlyTheRelationshipTypeCreatesANewVersion() {</span>
+<span class="diff-add">+    TableRepository.TableUpdater updater =</span>
+<span class="diff-add">+        put(</span>
+<span class="diff-add">+            List.of(</span>
+<span class="diff-add">+                primaryKey(),</span>
+<span class="diff-add">+                foreignKey(&quot;customer_id&quot;, CUSTOMERS, RelationshipType.MANY_TO_ONE)),</span>
+<span class="diff-add">+            List.of(</span>
+<span class="diff-add">+                primaryKey(),</span>
+<span class="diff-add">+                foreignKey(&quot;customer_id&quot;, CUSTOMERS, RelationshipType.ONE_TO_ONE)));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertTrue(updater.isVersionChanged());</span>
+<span class="diff-add">+    assertTrue(changedFields(updater).contains(&quot;tableConstraints&quot;));</span>
+<span class="diff-add">+    assertEquals(</span>
+<span class="diff-add">+        RelationshipType.ONE_TO_ONE, relationshipTypeOf(updater.getUpdated(), &quot;customer_id&quot;));</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void changingTheRelationshipTypeOfTheSecondForeignKeyCreatesANewVersion() {</span>
+<span class="diff-add">+    TableRepository.TableUpdater updater =</span>
+<span class="diff-add">+        put(</span>
+<span class="diff-add">+            List.of(</span>
+<span class="diff-add">+                foreignKey(&quot;customer_id&quot;, CUSTOMERS, RelationshipType.MANY_TO_ONE),</span>
+<span class="diff-add">+                foreignKey(&quot;product_id&quot;, PRODUCTS, RelationshipType.MANY_TO_ONE)),</span>
+<span class="diff-add">+            List.of(</span>
+<span class="diff-add">+                foreignKey(&quot;customer_id&quot;, CUSTOMERS, RelationshipType.MANY_TO_ONE),</span>
+<span class="diff-add">+                foreignKey(&quot;product_id&quot;, PRODUCTS, RelationshipType.ONE_TO_ONE)));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertTrue(updater.isVersionChanged());</span>
+<span class="diff-add">+    assertTrue(changedFields(updater).contains(&quot;tableConstraints&quot;));</span>
+<span class="diff-add">+    assertEquals(</span>
+<span class="diff-add">+        RelationshipType.MANY_TO_ONE, relationshipTypeOf(updater.getUpdated(), &quot;customer_id&quot;));</span>
+<span class="diff-add">+    assertEquals(</span>
+<span class="diff-add">+        RelationshipType.ONE_TO_ONE, relationshipTypeOf(updater.getUpdated(), &quot;product_id&quot;));</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void puttingTheSameConstraintsKeepsTheVersion() {</span>
+<span class="diff-add">+    TableRepository.TableUpdater updater =</span>
+<span class="diff-add">+        put(</span>
+<span class="diff-add">+            List.of(</span>
+<span class="diff-add">+                primaryKey(),</span>
+<span class="diff-add">+                foreignKey(&quot;customer_id&quot;, CUSTOMERS, RelationshipType.MANY_TO_ONE),</span>
+<span class="diff-add">+                foreignKey(&quot;product_id&quot;, PRODUCTS, null)),</span>
+<span class="diff-add">+            List.of(</span>
+<span class="diff-add">+                primaryKey(),</span>
+<span class="diff-add">+                foreignKey(&quot;customer_id&quot;, CUSTOMERS, RelationshipType.MANY_TO_ONE),</span>
+<span class="diff-add">+                foreignKey(&quot;product_id&quot;, PRODUCTS, null)));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertFalse(updater.isVersionChanged());</span>
+<span class="diff-add">+    assertFalse(changedFields(updater).contains(&quot;tableConstraints&quot;));</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void changingTheRelationshipTypeKeepsTheLinkToTheReferredTable() {</span>
+<span class="diff-add">+    put(</span>
+<span class="diff-add">+        List.of(</span>
+<span class="diff-add">+            foreignKey(&quot;customer_id&quot;, CUSTOMERS, RelationshipType.MANY_TO_ONE),</span>
+<span class="diff-add">+            foreignKey(&quot;product_id&quot;, PRODUCTS, RelationshipType.MANY_TO_ONE)),</span>
+<span class="diff-add">+        List.of(</span>
+<span class="diff-add">+            foreignKey(&quot;customer_id&quot;, CUSTOMERS, RelationshipType.MANY_TO_ONE),</span>
+<span class="diff-add">+            foreignKey(&quot;product_id&quot;, PRODUCTS, RelationshipType.ONE_TO_ONE)));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertNoLinkRemoved();</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void changingTheRelationshipTypeOfASelfReferenceKeepsTheLink() {</span>
+<span class="diff-add">+    put(</span>
+<span class="diff-add">+        List.of(foreignKey(&quot;customer_id&quot;, ORDERS, &quot;order_id&quot;, RelationshipType.MANY_TO_ONE)),</span>
+<span class="diff-add">+        List.of(foreignKey(&quot;customer_id&quot;, ORDERS, &quot;order_id&quot;, RelationshipType.ONE_TO_ONE)));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertNoLinkRemoved();</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void changingTheRelationshipTypeOfAKeyToAMissingTableIsStored() {</span>
+<span class="diff-add">+    TableRepository.TableUpdater updater =</span>
+<span class="diff-add">+        assertDoesNotThrow(</span>
+<span class="diff-add">+            () -&gt;</span>
+<span class="diff-add">+                put(</span>
+<span class="diff-add">+                    List.of(</span>
+<span class="diff-add">+                        foreignKey(&quot;customer_id&quot;, CUSTOMERS, RelationshipType.MANY_TO_ONE),</span>
+<span class="diff-add">+                        foreignKey(&quot;product_id&quot;, GHOSTS, RelationshipType.MANY_TO_ONE)),</span>
+<span class="diff-add">+                    List.of(</span>
+<span class="diff-add">+                        foreignKey(&quot;customer_id&quot;, CUSTOMERS, RelationshipType.MANY_TO_ONE),</span>
+<span class="diff-add">+                        foreignKey(&quot;product_id&quot;, GHOSTS, RelationshipType.ONE_TO_ONE))));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertTrue(updater.isVersionChanged());</span>
+<span class="diff-add">+    assertEquals(</span>
+<span class="diff-add">+        RelationshipType.ONE_TO_ONE, relationshipTypeOf(updater.getUpdated(), &quot;product_id&quot;));</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private TableRepository.TableUpdater put(</span>
+<span class="diff-add">+      List&lt;TableConstraint&gt; storedConstraints, List&lt;TableConstraint&gt; requestedConstraints) {</span>
+<span class="diff-add">+    TableRepository.TableUpdater updater =</span>
+<span class="diff-add">+        repository</span>
+<span class="diff-add">+        .new TableUpdater(</span>
+<span class="diff-add">+            ordersWith(storedConstraints),</span>
+<span class="diff-add">+            ordersWith(requestedConstraints),</span>
+<span class="diff-add">+            EntityRepository.Operation.PUT,</span>
+<span class="diff-add">+            null);</span>
+<span class="diff-add">+    updater.updateWithDeferredStore();</span>
+<span class="diff-add">+    return updater;</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private Table ordersWith(List&lt;TableConstraint&gt; constraints) {</span>
+<span class="diff-add">+    return table(ORDERS, ordersId, &quot;order_id&quot;, &quot;customer_id&quot;, &quot;product_id&quot;)</span>
+<span class="diff-add">+        .withTableConstraints(new ArrayList&lt;&gt;(constraints));</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private void assertNoLinkRemoved() {</span>
+<span class="diff-add">+    verify(relationshipDao, never())</span>
+<span class="diff-add">+        .delete(</span>
+<span class="diff-add">+            eq(ordersId),</span>
+<span class="diff-add">+            eq(Entity.TABLE),</span>
+<span class="diff-add">+            any(UUID.class),</span>
+<span class="diff-add">+            eq(Entity.TABLE),</span>
+<span class="diff-add">+            eq(Relationship.RELATED_TO.ordinal()));</span>
+<span class="diff-add">+    verify(searchRepository, never()).deleteRelationshipFromSearch(any(), any());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private void stored(Table table) {</span>
+<span class="diff-add">+    doReturn(table)</span>
+<span class="diff-add">+        .when(repository)</span>
+<span class="diff-add">+        .findByName(eq(table.getFullyQualifiedName()), any(Include.class));</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private Stream&lt;EntityReference&gt; reference(String fqn) {</span>
+<span class="diff-add">+    UUID id = null;</span>
+<span class="diff-add">+    if (ORDERS.equals(fqn)) {</span>
+<span class="diff-add">+      id = ordersId;</span>
+<span class="diff-add">+    } else if (CUSTOMERS.equals(fqn)) {</span>
+<span class="diff-add">+      id = customersId;</span>
+<span class="diff-add">+    } else if (PRODUCTS.equals(fqn)) {</span>
+<span class="diff-add">+      id = productsId;</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+    return id == null</span>
+<span class="diff-add">+        ? Stream.empty()</span>
+<span class="diff-add">+        : Stream.of(</span>
+<span class="diff-add">+            new EntityReference().withId(id).withType(Entity.TABLE).withFullyQualifiedName(fqn));</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static Table table(String fqn, UUID id, String... columnNames) {</span>
+<span class="diff-add">+    List&lt;Column&gt; columns =</span>
+<span class="diff-add">+        new ArrayList&lt;&gt;(</span>
+<span class="diff-add">+            Arrays.stream(columnNames)</span>
+<span class="diff-add">+                .map(</span>
+<span class="diff-add">+                    name -&gt;</span>
+<span class="diff-add">+                        new Column()</span>
+<span class="diff-add">+                            .withName(name)</span>
+<span class="diff-add">+                            .withDataType(ColumnDataType.INT)</span>
+<span class="diff-add">+                            .withFullyQualifiedName(fqn + &quot;.&quot; + name))</span>
+<span class="diff-add">+                .toList());</span>
+<span class="diff-add">+    return new Table()</span>
+<span class="diff-add">+        .withId(id)</span>
+<span class="diff-add">+        .withName(fqn.substring(fqn.lastIndexOf(&#x27;.&#x27;) + 1))</span>
+<span class="diff-add">+        .withFullyQualifiedName(fqn)</span>
+<span class="diff-add">+        .withColumns(columns)</span>
+<span class="diff-add">+        .withVersion(0.1)</span>
+<span class="diff-add">+        .withUpdatedBy(&quot;admin&quot;)</span>
+<span class="diff-add">+        .withUpdatedAt(System.currentTimeMillis());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static TableConstraint primaryKey() {</span>
+<span class="diff-add">+    return new TableConstraint()</span>
+<span class="diff-add">+        .withConstraintType(ConstraintType.PRIMARY_KEY)</span>
+<span class="diff-add">+        .withColumns(new ArrayList&lt;&gt;(List.of(&quot;order_id&quot;)));</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static TableConstraint foreignKey(</span>
+<span class="diff-add">+      String column, String referredTable, RelationshipType relationshipType) {</span>
+<span class="diff-add">+    return foreignKey(column, referredTable, &quot;id&quot;, relationshipType);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static TableConstraint foreignKey(</span>
+<span class="diff-add">+      String column,</span>
+<span class="diff-add">+      String referredTable,</span>
+<span class="diff-add">+      String referredColumn,</span>
+<span class="diff-add">+      RelationshipType relationshipType) {</span>
+<span class="diff-add">+    return new TableConstraint()</span>
+<span class="diff-add">+        .withConstraintType(ConstraintType.FOREIGN_KEY)</span>
+<span class="diff-add">+        .withColumns(new ArrayList&lt;&gt;(List.of(column)))</span>
+<span class="diff-add">+        .withReferredColumns(new ArrayList&lt;&gt;(List.of(referredTable + &quot;.&quot; + referredColumn)))</span>
+<span class="diff-add">+        .withRelationshipType(relationshipType);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static RelationshipType relationshipTypeOf(Table table, String column) {</span>
+<span class="diff-add">+    return table.getTableConstraints().stream()</span>
+<span class="diff-add">+        .filter(constraint -&gt; constraint.getColumns().contains(column))</span>
+<span class="diff-add">+        .findFirst()</span>
+<span class="diff-add">+        .orElseThrow()</span>
+<span class="diff-add">+        .getRelationshipType();</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static List&lt;String&gt; changedFields(EntityRepository&lt;Table&gt;.EntityUpdater updater) {</span>
+<span class="diff-add">+    ChangeDescription change = updater.getUpdated().getChangeDescription();</span>
+<span class="diff-add">+    if (change == null) {</span>
+<span class="diff-add">+      return List.of();</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+    return Stream.of(</span>
+<span class="diff-add">+            change.getFieldsAdded(), change.getFieldsUpdated(), change.getFieldsDeleted())</span>
+<span class="diff-add">+        .flatMap(List::stream)</span>
+<span class="diff-add">+        .map(FieldChange::getName)</span>
+<span class="diff-add">+        .toList();</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+}</span></code></pre></details>
+<h2>사용자 검토</h2>
+<!-- 사용자 검토 패널 (render_solution_page.py 가 자동 삽입, 직접 수정하지 말 것) -->
+<style>
+  #user-review label { display: block; font-weight: 600; margin: 14px 0 4px; }
+  #user-review textarea, #user-review input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg); color: var(--text); font: inherit; }
+  #user-review textarea { resize: vertical; }
+  #user-review .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  #user-review button { padding: 9px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text);
+    font: inherit; font-weight: 600; cursor: pointer; }
+  #user-review button.primary { background: #1f5fd6; border-color: #1f5fd6; color: #fff; }
+  #user-review button:disabled { opacity: .5; cursor: default; }
+  #user-review .hint { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+  #user-review .result { margin: 14px 0 0; min-height: 1.6em; }
+  #user-review .result.error { color: var(--hot); }
+</style>
+<div class="card" id="user-review">
+  <p style="margin:0">해결 방안과 테스트 코드를 확인하고 다음에 할 일을 고르세요. <strong>이 테스트가 통과하면 이슈가 정말 해결된 것인지</strong>를 중심으로 보면 됩니다.</p>
+  <label for="ur-request">요청 내용</label>
+  <textarea id="ur-request" rows="5" maxlength="4000" placeholder="예: 하위 도메인이 2단계 이상일 때도 확인하는 테스트를 추가해 주세요"></textarea>
+  <p class="hint">해결 방법을 바꾸거나 위의 정할 것에 답하려면 <strong>이슈 분석 다시</strong>에 적어 주세요. 다시 만들 때는 꼭 적어야 하고, 구현할 때는 추가로 부탁할 것이 있을 때만 적으면 됩니다.</p>
+  <label for="ur-password">승인 비밀번호</label>
+  <input id="ur-password" type="password" autocomplete="off" maxlength="200">
+  <div class="actions">
+    <button type="button" data-action="reanalyze">이슈 분석 다시</button>
+    <button type="button" data-action="rewrite-tests">테스트 코드 다시 작성</button>
+    <button type="button" data-action="implement" class="primary">해결 방안 구현 및 테스트</button>
+  </div>
+  <p class="hint" id="ur-blocked" hidden></p>
+  <p class="result" role="status" aria-live="polite"></p>
+</div>
+<script type="application/json" id="user-review-config">{"sink_url": "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec", "issue": "KB-59", "revision": 1, "blocked": "", "actions_url": "https://github.com/kub938/kb-benchmark/actions"}</script>
+<script>
+(function () {
+  var config = JSON.parse(document.getElementById("user-review-config").textContent);
+  var panel = document.getElementById("user-review");
+  var request = document.getElementById("ur-request"), password = document.getElementById("ur-password");
+  var result = panel.querySelector(".result"), buttons = panel.querySelectorAll("button[data-action]");
+  var ERRORS = {
+    wrong_password: "승인 비밀번호가 맞지 않습니다.",
+    locked: "비밀번호를 여러 번 틀려 잠시 막혔습니다. 10분 뒤에 다시 시도해 주세요.",
+    request_required: "요청 내용을 적어 주세요.",
+    not_configured: "Apps Script 설정(GITHUB_DISPATCH_TOKEN, APPROVAL_PASSWORD)이 없습니다.",
+    unknown_type: "Apps Script가 예전 버전입니다. Code.gs를 새 버전으로 배포해 주세요."
+  };
+  var DONE = {
+    reanalyze: "이슈 분석을 다시 시작했습니다. 해결 방안까지 나오면 이슈에 새 댓글을 달아 드려요.",
+    "rewrite-tests": "테스트 코드를 다시 쓰기 시작했습니다. 끝나면 이 문서가 바뀝니다.",
+    implement: "구현과 테스트를 시작했습니다. 끝나면 이슈에 댓글로 알려 드려요."
+  };
+
+  function show(text, isError) { result.textContent = text; result.className = isError ? "result error" : "result"; }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].disabled = busy || (buttons[i].getAttribute("data-action") === "implement" && !!config.blocked);
+    }
+    request.disabled = password.disabled = busy;
+  }
+
+  function send(action) {
+    var text = request.value.trim();
+    if (action !== "implement" && !text) { show(ERRORS.request_required, true); request.focus(); return; }
+    if (!password.value) { show("승인 비밀번호를 입력해 주세요.", true); password.focus(); return; }
+    if (action === "implement" && !window.confirm("테스트를 승인하고 구현을 시작할까요? 승인한 테스트는 구현하는 동안 바뀌지 않습니다.")) return;
+    setBusy(true);
+    show("요청을 보내는 중...");
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(config.sink_url, { method: "POST", body: JSON.stringify({
+      type: "user_review", issue: config.issue, revision: config.revision, action: action, request: text, password: password.value }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        password.value = "";
+        if (!res.ok) { setBusy(false); show(ERRORS[res.error] || "요청 실패: " + res.error, true); return; }
+        show(DONE[action] + " ");
+        var link = document.createElement("a");
+        link.href = config.actions_url; link.target = "_blank"; link.rel = "noopener"; link.textContent = "진행 상황 보기";
+        result.appendChild(link);
+      })
+      // 응답만 받지 못했을 수 있으므로 바로 다시 누르지 않게 알린다
+      .catch(function () { setBusy(false); show("응답을 받지 못했습니다. 이미 시작됐을 수 있으니 Actions를 확인한 뒤 다시 눌러 주세요.", true); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { send(this.getAttribute("data-action")); };
+  }
+  if (config.blocked) {
+    var blocked = document.getElementById("ur-blocked");
+    blocked.hidden = false;
+    blocked.textContent = "지금은 구현을 시작할 수 없습니다. " + config.blocked;
+  }
+  setBusy(false);
+})();
+</script>
+
   <footer>이 문서는 이슈를 분석한 시점의 코드를 기준으로 한다.</footer>
 </main>
 </body>
