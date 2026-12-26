@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 1278" width="700" height="1278" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
-<title>이슈 해결 워크플로와 단계마다 쓰는 Claude 스킬과 지시문</title>
+<title>이슈 해결 워크플로와 단계마다 쓰는 Claude 스킬</title>
 <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#777" stroke-width="1.8"/></marker></defs>
 <rect x=".5" y=".5" width="699" height="1277" rx="12" fill="#fff" stroke="#ddd"/>
 <rect x="40" y="28" width="14" height="14" rx="3" fill="#FAECE7" stroke="#993C1D"/>
@@ -7,9 +7,7 @@
 <rect x="180" y="28" width="14" height="14" rx="3" fill="#EFEFEF" stroke="#5E5E5E"/>
 <text x="202" y="39" fill="#444" font-size="12" text-anchor="start">단계와 워크플로 파일</text>
 <rect x="410" y="28" width="14" height="14" rx="3" fill="#EEEDFE" stroke="#534AB7"/>
-<text x="432" y="39" fill="#444" font-size="12" text-anchor="start">Claude 스킬</text>
-<rect x="520" y="28" width="14" height="14" rx="3" fill="#E1F5EE" stroke="#0F6E56"/>
-<text x="542" y="39" fill="#444" font-size="12" text-anchor="start">스킬이 아닌 지시문</text>
+<text x="432" y="39" fill="#444" font-size="12" text-anchor="start">그때 쓰는 Claude 스킬</text>
 <rect x="40" y="64" width="310" height="56" rx="8" fill="#FAECE7" stroke="#993C1D"/>
 <text x="195.0" y="88" fill="#712B13" font-size="14" text-anchor="middle" font-weight="600">이슈 등록</text>
 <text x="195.0" y="108" fill="#993C1D" font-size="12" text-anchor="middle">issue-opened.yml</text>
@@ -21,8 +19,8 @@
 <text x="195.0" y="212" fill="#2C2C2C" font-size="14" text-anchor="middle" font-weight="600">원인 모듈 고르기</text>
 <text x="195.0" y="232" fill="#5E5E5E" font-size="12" text-anchor="middle">모듈맵을 보고 candidates.md 를 만듦</text>
 <path d="M350 215H410" stroke="#999" stroke-dasharray="4 4"/>
-<rect x="410" y="188" width="250" height="54" rx="8" fill="#E1F5EE" stroke="#0F6E56"/>
-<text x="535.0" y="220.0" fill="#085041" font-size="14" text-anchor="middle" font-weight="600">MODULE_PROMPT.md 2번</text>
+<rect x="410" y="188" width="250" height="54" rx="8" fill="#EEEDFE" stroke="#534AB7"/>
+<text x="535.0" y="220.0" fill="#3C3489" font-size="14" text-anchor="middle" font-weight="600">issue-module-picker</text>
 <path d="M195 242V262" fill="none" stroke="#777" stroke-width="1.5" marker-end="url(#a)"/>
 <rect x="40" y="266" width="310" height="54" rx="8" fill="#EFEFEF" stroke="#5E5E5E"/>
 <text x="195.0" y="290" fill="#2C2C2C" font-size="14" text-anchor="middle" font-weight="600">이슈 분석</text>
