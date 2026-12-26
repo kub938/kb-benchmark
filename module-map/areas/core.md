@@ -35,9 +35,8 @@ JSON 스키마에서 생성되는 Java 클래스에 Deprecated, ExposedField, Ma
 - 이어진 모듈: service:, service:jdbi3, service:lock
 
 ## service:jdbi3
-JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Table, Glossary, Metric, ContextMemory 등), CollectionDAO, ListFilter 가 엔터티 저장과 조회를 맡는다.
+JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Table, Glossary, DataContractRepository 등), CollectionDAO, ListFilter 가 엔터티 저장과 조회를 맡고 DataContractInheritedResultsCleanup 이 상속된 계약 결과를 정리한다.
 - 이 영역의 파일 42개 (폴더 전체 224개): AssetEditService.java, AssetLabelEdits.java, AssetRepository.java, AssetTagLabelService.java, BoundedListFilter.java, BulkEntityCreator.java, BulkExecutor.java, ChildFieldPageReader.java, CollectionDAO.java, CoreRelationshipDAOs.java, DaoListFilter.java, DeadlockRetry.java, DeletionLock.java, DeletionLockDAO.java, DeletionLockMapper.java, EntityCacheRepair.java, EntityDAO.java, EntityDataDAOs.java, EntityPatchBatch.java, EntityPermissionFilteredPage.java, EntityProfileRepository.java, EntityRelationshipRepository.java, EntityRepository.java, EntityTimeSeriesDAO.java, EntityTimeSeriesRepository.java, Filter.java, FqnKeyedRowCleanup.java, HikariCPDataSourceFactory.java, ListFilter.java, MemoryCountFetcher.java, QuartzConnectionProvider.java, ReadBundle.java, ReadBundleContext.java, ReadPlan.java, ReadPlanBuilder.java, ReadPlanner.java, ReadPrefetchKey.java, Repository.java, RepositoryTransactionContext.java, SharedRowMappers.java, TimeSeriesDAOs.java, TransactionRollbackTracker.java
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:util, schema:type, service:ontology, service:migration/utils/v210
 
 ## service:jdbi3/locator
@@ -67,9 +66,8 @@ JAX-RS ETag 필터. ETagRequestFilter 가 If-Match 헤더를 ThreadLocal 에 저
 - 이어진 모듈: service:util, service:, service:monitoring, openmetadata-spec/src/main/java/org/openmetadata/schema
 
 ## service:util
-서버 공용 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, DescriptionSanitizer, AsyncService, EmailUtil 외에 엔티티 관계 정리, 파티션 관리, CSV 내보내기와 가져오기 메시지 모델이 있다.
+서버 공용 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, DescriptionSanitizer, AsyncService, EmailUtil 외에 ODCSConverter, ODPSConverter 같은 데이터 계약 형식 변환기와 엔티티 관계 정리, 파티션 관리, CSV 메시지 모델이 있다.
 - 이 영역의 파일 14개 (폴더 전체 104개): ChildFieldResolver.java, DIContainer.java, EntityETag.java, EntityFieldPath.java, EntityFieldUtils.java, EntityHierarchyList.java, EntityRelationshipCleanup.java, EntityRelationshipCleanupUtil.java, EntityUrls.java, EntityUtil.java, EntityWithType.java, FullyQualifiedName.java, JsonPatchUtils.java, RestUtil.java
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:jdbi3, service:ontology, schema:type, service:resources/dqtests
 
 ## service:util/jdbi

@@ -10,9 +10,8 @@ Helpers with no area of their own. The ITs that name them, their callers' areas 
 - 이어진 모듈: service:resources/policies, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, schema:type
 
 ## service:util
-서버 공용 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, DescriptionSanitizer, AsyncService, EmailUtil 외에 엔티티 관계 정리, 파티션 관리, CSV 내보내기와 가져오기 메시지 모델이 있다.
+서버 공용 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, DescriptionSanitizer, AsyncService, EmailUtil 외에 ODCSConverter, ODPSConverter 같은 데이터 계약 형식 변환기와 엔티티 관계 정리, 파티션 관리, CSV 메시지 모델이 있다.
 - 파일 104개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:jdbi3, schema:type, service:, service:ontology
 
 ## service:util/branding

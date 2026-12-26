@@ -81,7 +81,6 @@ API 응답의 비밀값 마스킹. EntityMasker 와 PasswordEntityMasker 가 서
 - 이어진 모듈: service:jdbi3, service:secrets, service:util, openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools
 
 ## service:util
-서버 공용 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, DescriptionSanitizer, AsyncService, EmailUtil 외에 엔티티 관계 정리, 파티션 관리, CSV 내보내기와 가져오기 메시지 모델이 있다.
+서버 공용 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, DescriptionSanitizer, AsyncService, EmailUtil 외에 ODCSConverter, ODPSConverter 같은 데이터 계약 형식 변환기와 엔티티 관계 정리, 파티션 관리, CSV 메시지 모델이 있다.
 - 이 영역의 파일 1개 (폴더 전체 104개): AwsCredentialsUtil.java
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:llm, service:search/opensearch, service:search/vector/client, schema:security/credentials

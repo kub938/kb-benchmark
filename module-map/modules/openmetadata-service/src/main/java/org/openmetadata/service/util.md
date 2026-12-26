@@ -1,6 +1,6 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/util
 
-서버 공용 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, DescriptionSanitizer, AsyncService, EmailUtil 외에 엔티티 관계 정리, 파티션 관리, CSV 내보내기와 가져오기 메시지 모델이 있다.
+서버 공용 유틸리티. EntityUtil, FullyQualifiedName, EntityETag, DescriptionSanitizer, AsyncService, EmailUtil 외에 ODCSConverter, ODPSConverter 같은 데이터 계약 형식 변환기와 엔티티 관계 정리, 파티션 관리, CSV 메시지 모델이 있다.
 
 ## ActivityStreamPartitionManager.java
 - 이 파일이 씀 (3): service:/ Entity.java, OpenMetadataApplicationConfigHolder.java; service:jdbi3/locator/ ConnectionType.java

@@ -47,9 +47,8 @@ OpenSearchDataInsightsClient. OpenSearch 에 컴포넌트·인덱스 템플릿�
 - 이어진 모듈: service:search, service:events/lifecycle, schema:type, service:security/policyevaluator
 
 ## service:jdbi3
-JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Table, Glossary, Metric, ContextMemory 등), CollectionDAO, ListFilter 가 엔터티 저장과 조회를 맡는다.
+JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Table, Glossary, DataContractRepository 등), CollectionDAO, ListFilter 가 엔터티 저장과 조회를 맡고 DataContractInheritedResultsCleanup 이 상속된 계약 결과를 정리한다.
 - 이 영역의 파일 3개 (폴더 전체 224개): IndexMappingVersionDAO.java, IndexMappingVersionMapper.java, SearchReindexDAOs.java
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:apps/bundles/searchIndex/distributed, service:jdbi3/locator, service:apps/bundles/searchIndex, service:search
 
 ## service:llm

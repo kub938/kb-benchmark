@@ -123,9 +123,8 @@ Context 메모리 충돌 검토. MemoryConflictResolution 이 검토 작업의 �
 - 이어진 모듈: schema:type, schema:entity/context, service:exception, service:jdbi3
 
 ## service:jdbi3
-JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Table, Glossary, Metric, ContextMemory 등), CollectionDAO, ListFilter 가 엔터티 저장과 조회를 맡는다.
+JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Table, Glossary, DataContractRepository 등), CollectionDAO, ListFilter 가 엔터티 저장과 조회를 맡고 DataContractInheritedResultsCleanup 이 상속된 계약 결과를 정리한다.
 - 이 영역의 파일 21개 (폴더 전체 224개): AIApplicationConsumerRepository.java, AIApplicationRepository.java, AIAssetStatusSync.java, AIFrameworkControlRepository.java, AIGovernanceFrameworkRepository.java, AIGovernancePolicyRepository.java, AISkillRepository.java, AgentExecutionRepository.java, AiGovernanceDAOs.java, AuditReportRepository.java, ContextMemoryLifecycle.java, ContextMemoryRepository.java, LLMModelRepository.java, LLMServiceRepository.java, McpConnectionDAO.java, McpExecutionRepository.java, McpGrantTransaction.java, McpServerRepository.java, McpServiceRepository.java, PromptTemplateRepository.java, RegistryDefinition.java
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: schema:type, service:resources/ai, service:util, service:
 
 ## service:llm

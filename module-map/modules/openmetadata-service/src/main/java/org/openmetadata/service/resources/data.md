@@ -1,6 +1,6 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/resources/data
 
-데이터 계약 REST API. DataContractResource 가 계약 CRUD, 버전, YAML 생성을 제공하고 ODCSTestCaseWriteGuard 가 가져오기 시 테스트 케이스 쓰기 권한을 검사한다.
+데이터 계약 REST API. DataContractResource 가 계약 CRUD, 버전, YAML 생성, ODCS 가져오기와 내보내기를 제공하고 DataContractMapper 가 요청을 계약으로 바꾼다. ODCSTestCaseWriteGuard 가 가져오기 시 테스트 케이스 쓰기 권한을 검사한다.
 
 ## DataContractMapper.java
 - 이 파일을 씀 (1): service:resources/data/ DataContractResource.java

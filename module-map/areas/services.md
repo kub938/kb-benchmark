@@ -5,9 +5,8 @@ Service entities and their connection schemas.
 경로 앞의 service:, ui:, ui-core:, schema: 는 줄인 표시다. 고를 때 이대로 적으면 된다.
 
 ## service:jdbi3
-JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Table, Glossary, Metric, ContextMemory 등), CollectionDAO, ListFilter 가 엔터티 저장과 조회를 맡는다.
+JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Table, Glossary, DataContractRepository 등), CollectionDAO, ListFilter 가 엔터티 저장과 조회를 맡고 DataContractInheritedResultsCleanup 이 상속된 계약 결과를 정리한다.
 - 이 영역의 파일 20개 (폴더 전체 224개): APIServiceRepository.java, AssetEditService.java, AssetTagLabelService.java, DashboardServiceRepository.java, DataAssetServiceDAOs.java, DatabaseServiceRepository.java, DriveServiceRepository.java, LLMServiceRepository.java, McpServiceRepository.java, MessagingServiceRepository.java, MetadataServiceRepository.java, MlModelServiceRepository.java, PipelineServiceRepository.java, SearchServiceRepository.java, SecurityServiceRepository.java, ServiceEntityRepository.java, ServiceHealthProvider.java, ServicesOverviewRepository.java, ServicesOverviewRequest.java, StorageServiceRepository.java
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: schema:entity/services, schema:type, service:, service:util
 
 ## service:resources/services

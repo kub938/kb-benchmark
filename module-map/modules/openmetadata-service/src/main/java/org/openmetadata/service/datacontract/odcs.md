@@ -20,6 +20,7 @@ ODCS 데이터 계약 가져오기와 내보내기. ODCSImportService, ODCSExpor
 - 이 파일이 씀 (2): service:datacontract/odcs/ ODCSImportIssues.java, ODCSPaths.java
 
 ## ODCSFreshness.java
+- 설명: freshness 규칙을 RefreshFrequency 로 바꾸는 refreshFrequency, 두 빈도를 비교하는 isSameFrequency, 문자열로 만드는 describe 를 가진다. describe 는 getUnit().value() 를 바로 호출해 unit 이 null 이면 NPE 가 난다. ODCSQualityRuleImporter 가 호출한다.
 - 이 파일을 씀 (2): service:datacontract/odcs/ ODCSQualityRuleImporter.java, ODCSTestCaseBuilder.java
 - 이 파일이 씀 (2): service:datacontract/odcs/ ODCSRuleOperators.java, ODCSTimeUnits.java
 - 쓰는 스키마 (1): schema:entity/datacontract/odcs/ odcsDataContract.json
@@ -113,6 +114,7 @@ ODCS 데이터 계약 가져오기와 내보내기. ODCSImportService, ODCSExpor
 - 쓰는 스키마 (6): schema:api/tests/ createTestCase.json; schema:entity/data/ dataContract.json, table.json; schema:entity/datacontract/odcs/ odcsDataContract.json; schema:tests/ testCase.json; schema:type/ entityReference.json
 
 ## ODCSQualityRuleImporter.java
+- 설명: ODCS 품질 규칙을 테스트 케이스로 만들고 freshness 규칙은 계약 SLA 의 refreshFrequency 로 반영한다. applyToSla 가 SLA 와 규칙이 다르면 conflictWithTheSla 로 UnsupportedOutcome 을 만든다. DataContractResource 가 apply, ODCSImportAnalyzer 가 preview 를 호출하며 ODCSFreshness 를 쓴다.
 - 이 파일을 씀 (2): service:datacontract/odcs/ ODCSImportAnalyzer.java; service:resources/data/ DataContractResource.java
 - 이 파일이 씀 (8): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:datacontract/odcs/ ODCSFreshness.java, ODCSQualityRuleMapper.java, ODCSRuleOutcome.java, ODCSSlaColumn.java, ODCSTableTarget.java, ODCSTestCaseMaterializer.java
 - 쓰는 스키마 (4): schema:entity/data/ dataContract.json, table.json; schema:entity/datacontract/odcs/ odcsDataContract.json; schema:type/ entityReference.json
@@ -151,6 +153,7 @@ ODCS 데이터 계약 가져오기와 내보내기. ODCSImportService, ODCSExpor
 - 이 파일이 씀 (3): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:datacontract/odcs/ ODCSTableTarget.java; service:util/ FullyQualifiedName.java
 
 ## ODCSSlaMapper.java
+- 설명: ODCS slaProperties 와 ContractSLA 를 서로 변환한다. applyFreshness 는 unit 이 없으면 unit 이 null 인 RefreshFrequency 를 경고 없이 만든다. latency, retention 도 같은 방식이다. 지원하지 않는 값은 ODCSImportIssues 경고로 보고한다.
 - 이 파일을 씀 (2): service:datacontract/odcs/ ODCSV31Mapper.java; service:util/ ODCSConverter.java
 - 이 파일이 씀 (5): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:datacontract/odcs/ ODCSImportIssues.java, ODCSPaths.java, ODCSSlaColumn.java, ODCSTimeUnits.java
 - 쓰는 스키마 (2): schema:entity/datacontract/odcs/ odcsDataContract.json, odcsImportReport.json
