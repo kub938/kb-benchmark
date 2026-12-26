@@ -1,0 +1,14 @@
+[
+ {
+  "path": "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/members/MembersImportForm.test.tsx",
+  "name": "drains the buffered COMPLETED frame when no foreign frame interferes"
+ },
+ {
+  "path": "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/members/MembersImportForm.test.tsx",
+  "name": "drains the buffered COMPLETED frame even when a foreign job frame overwrites the pending buffer"
+ },
+ {
+  "path": "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/members/MembersImportForm.test.tsx",
+  "name": "drains the buffered FAILED frame even when a foreign job frame overwrites the pending buffer"
+ }
+]

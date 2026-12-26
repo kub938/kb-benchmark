@@ -1,0 +1,14 @@
+[
+ {
+  "path": "openmetadata-service/src/test/java/org/openmetadata/service/rdf/RelationshipTypeRdfWriterTest.java",
+  "name": "aReservedVocabularyDomainIsOmittedToStayOwl2Dl"
+ },
+ {
+  "path": "openmetadata-service/src/test/java/org/openmetadata/service/rdf/RelationshipTypeRdfWriterTest.java",
+  "name": "aNormalDomainAndRangeAreProjectedAsOwl2Dl"
+ },
+ {
+  "path": "openmetadata-service/src/test/java/org/openmetadata/service/rdf/RelationshipTypeRdfWriterTest.java",
+  "name": "mixesGoodAndReservedDomainReferencesProjectingOnlyTheGood"
+ }
+]

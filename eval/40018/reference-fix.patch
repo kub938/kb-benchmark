@@ -1,0 +1,13 @@
+diff --git a/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestCaseResultRepository.java b/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestCaseResultRepository.java
+index b8498fdc7fe8..8493f9129a45 100644
+--- a/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestCaseResultRepository.java
++++ b/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestCaseResultRepository.java
+@@ -364,6 +364,8 @@ void syncTestCaseStatus(TestCaseResult changed, OperationType operationType, boo
+     EntityRepository.EntityUpdater entityUpdater =
+         testCaseRepository.getUpdater(
+             original, updated, EntityRepository.Operation.PATCH, null, optimistic);
++    // Comparing every field would validate the inherited tags again and could reject the result.
++    entityUpdater.setPatchedFields(Set.of("testCaseResult", "testCaseStatus"));
+     if (optimistic) {
+       entityUpdater.updateWithOptimisticLocking();
+     } else {

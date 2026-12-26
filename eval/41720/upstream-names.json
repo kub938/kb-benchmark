@@ -1,0 +1,26 @@
+[
+ {
+  "path": "openmetadata-service/src/test/java/org/openmetadata/service/datacontract/odcs/ODCSFreshnessTest.java",
+  "name": "describeFormatsIntervalAndUnitWhenTheUnitIsPresent"
+ },
+ {
+  "path": "openmetadata-service/src/test/java/org/openmetadata/service/datacontract/odcs/ODCSFreshnessTest.java",
+  "name": "isSameFrequencyReturnsTrueForEqualIntervalAndUnit"
+ },
+ {
+  "path": "openmetadata-service/src/test/java/org/openmetadata/service/datacontract/odcs/ODCSFreshnessTest.java",
+  "name": "isSameFrequencyReturnsFalseForDifferentIntervals"
+ },
+ {
+  "path": "openmetadata-service/src/test/java/org/openmetadata/service/datacontract/odcs/ODCSFreshnessTest.java",
+  "name": "isSameFrequencyReturnsFalseForDifferentUnits"
+ },
+ {
+  "path": "openmetadata-service/src/test/java/org/openmetadata/service/datacontract/odcs/ODCSFreshnessTest.java",
+  "name": "isSameFrequencyIsFalseForNullUnitVersusNonNullUnit"
+ },
+ {
+  "path": "openmetadata-service/src/test/java/org/openmetadata/service/datacontract/odcs/ODCSFreshnessTest.java",
+  "name": "isSameFrequencyIsTrueForNullUnitOnBothSidesWithEqualInterval"
+ }
+]

@@ -1,0 +1,6 @@
+[
+ {
+  "path": "openmetadata-ui/src/main/resources/ui/src/rest/suggestionsAPI.test.ts",
+  "name": "paginates through all pages following paging.after until exhausted"
+ }
+]

@@ -1,0 +1,153 @@
+diff --git a/openmetadata-ui/src/main/resources/ui/src/components/observability/TestSuiteDetail/TestSuiteDetail.tsx b/openmetadata-ui/src/main/resources/ui/src/components/observability/TestSuiteDetail/TestSuiteDetail.tsx
+index 9c40b1b6c8f1..0607afb27356 100644
+--- a/openmetadata-ui/src/main/resources/ui/src/components/observability/TestSuiteDetail/TestSuiteDetail.tsx
++++ b/openmetadata-ui/src/main/resources/ui/src/components/observability/TestSuiteDetail/TestSuiteDetail.tsx
+@@ -218,6 +218,8 @@ const TestSuiteDetail = () => {
+     onDescriptionUpdate,
+     handleDisplayNameChange,
+     handleTestSuiteUpdate,
++    canRestore,
++    handleRestoreTestSuite,
+   } = useTestSuiteDetailsPage();
+ 
+   // Consumer via the hook's raw `testSuitePermissions: OperationPermission` field, mirroring
+@@ -448,8 +450,9 @@ const TestSuiteDetail = () => {
+                 <ManageButton
+                   isRecursiveDelete
+                   afterDeleteAction={afterDeleteAction}
+-                  allowSoftDelete={false}
++                  allowSoftDelete={!testSuite?.deleted}
+                   canDelete={permissions.hasDeletePermission}
++                  canRestore={canRestore}
+                   deleted={testSuite?.deleted}
+                   displayName={getEntityName(testSuite)}
+                   editDisplayNamePermission={flags.canEditDisplayName}
+@@ -458,6 +461,7 @@ const TestSuiteDetail = () => {
+                   entityType={EntityType.TEST_SUITE}
+                   extraDropdownContent={extraDropdownContent}
+                   onEditDisplayName={handleDisplayNameChange}
++                  onRestoreEntity={handleRestoreTestSuite}
+                 />
+               </Box>
+             </Box>
+diff --git a/openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/TestSuiteDetailsPage.component.tsx b/openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/TestSuiteDetailsPage.component.tsx
+index 948520a9dd7a..c66f4f4e99e7 100644
+--- a/openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/TestSuiteDetailsPage.component.tsx
++++ b/openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/TestSuiteDetailsPage.component.tsx
+@@ -230,6 +230,8 @@ const TestSuiteDetailsPage = () => {
+     onDescriptionUpdate,
+     handleDisplayNameChange,
+     handleTestSuiteUpdate,
++    canRestore,
++    handleRestoreTestSuite,
+   } = useTestSuiteDetailsPage();
+ 
+   // Consumer via the hook's raw `testSuitePermissions: OperationPermission` field (Task 8
+@@ -462,8 +464,9 @@ const TestSuiteDetailsPage = () => {
+               <ManageButton
+                 isRecursiveDelete
+                 afterDeleteAction={afterDeleteAction}
+-                allowSoftDelete={false}
++                allowSoftDelete={!testSuite?.deleted}
+                 canDelete={permissions.hasDeletePermission}
++                canRestore={canRestore}
+                 deleted={testSuite?.deleted}
+                 displayName={getEntityName(testSuite)}
+                 editDisplayNamePermission={flags.canEditDisplayName}
+@@ -472,6 +475,7 @@ const TestSuiteDetailsPage = () => {
+                 entityType={EntityType.TEST_SUITE}
+                 extraDropdownContent={extraDropdownContent}
+                 onEditDisplayName={handleDisplayNameChange}
++                onRestoreEntity={handleRestoreTestSuite}
+               />
+             </Box>
+           </Box>
+diff --git a/openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/TestSuiteDetailsPage.interface.ts b/openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/TestSuiteDetailsPage.interface.ts
+index 05e4b849d805..a699f652f497 100644
+--- a/openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/TestSuiteDetailsPage.interface.ts
++++ b/openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/TestSuiteDetailsPage.interface.ts
+@@ -68,4 +68,6 @@ export interface UseTestSuiteDetailsPageResult {
+   onDescriptionUpdate: (updatedHTML: string) => Promise<void>;
+   handleDisplayNameChange: (entityName?: EntityName) => Promise<void>;
+   handleTestSuiteUpdate: (testCase?: TestCase) => void;
++  canRestore: boolean;
++  handleRestoreTestSuite: () => Promise<boolean>;
+ }
+diff --git a/openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/hooks/useTestSuiteDetailsPage.tsx b/openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/hooks/useTestSuiteDetailsPage.tsx
+index a2446f2ca747..57491ef3a371 100644
+--- a/openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/hooks/useTestSuiteDetailsPage.tsx
++++ b/openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/hooks/useTestSuiteDetailsPage.tsx
+@@ -70,6 +70,7 @@ import {
+   addTestCasesToLogicalTestSuiteBulk,
+   getListTestCaseBySearch,
+   ListTestCaseParamsBySearch,
++  restoreTestSuite,
+   updateTestSuiteById,
+ } from '../../../rest/testAPI';
+ import { getTestCaseExportFilters } from '../../../utils/DataQuality/DataQualityPureUtils';
+@@ -77,7 +78,7 @@ import { getEntityName } from '../../../utils/EntityNameUtils';
+ import observabilityRouterClassBase from '../../../utils/ObservabilityRouterClassBase';
+ import { checkPermission } from '../../../utils/PermissionsUtils';
+ import { ExtraTestCaseDropdownOptions } from '../../../utils/TestCaseUtils';
+-import { showErrorToast } from '../../../utils/ToastUtils';
++import { showErrorToast, showSuccessToast } from '../../../utils/ToastUtils';
+ import { TEST_CASE_LIST_REFRESH_MAX_ATTEMPTS } from '../TestSuiteDetailsPage.constants';
+ import { UseTestSuiteDetailsPageResult } from '../TestSuiteDetailsPage.interface';
+ import {
+@@ -702,6 +703,28 @@ export const useTestSuiteDetailsPage = (): UseTestSuiteDetailsPageResult => {
+     [testSuite, saveAndUpdateTestSuiteData, queryClient, testSuiteQueryKey]
+   );
+ 
++  const handleRestoreTestSuite = useCallback(async () => {
++    if (!testSuite?.id) {
++      return false;
++    }
++
++    try {
++      const restoredTestSuite = await restoreTestSuite(testSuite.id);
++      queryClient.setQueryData(testSuiteQueryKey, restoredTestSuite);
++      showSuccessToast(
++        t('server.restore-entity-success', {
++          entity: getEntityName(testSuite),
++        })
++      );
++
++      return true;
++    } catch (error) {
++      showErrorToast(error as AxiosError);
++
++      return false;
++    }
++  }, [testSuite, queryClient, testSuiteQueryKey, t]);
++
+   const handleTestCasePaging = useCallback(
+     ({ currentPage }: PagingHandlerParams) => {
+       if (currentPage) {
+@@ -811,5 +834,7 @@ export const useTestSuiteDetailsPage = (): UseTestSuiteDetailsPageResult => {
+     onDescriptionUpdate,
+     handleDisplayNameChange,
+     handleTestSuiteUpdate,
++    canRestore: canEditAll,
++    handleRestoreTestSuite,
+   };
+ };
+diff --git a/openmetadata-ui/src/main/resources/ui/src/rest/testAPI.ts b/openmetadata-ui/src/main/resources/ui/src/rest/testAPI.ts
+index 2468d67fdb5b..d5af531c4015 100644
+--- a/openmetadata-ui/src/main/resources/ui/src/rest/testAPI.ts
++++ b/openmetadata-ui/src/main/resources/ui/src/rest/testAPI.ts
+@@ -242,6 +242,15 @@ export const restoreTestCase = async (id: string) => {
+   return response.data;
+ };
+ 
++export const restoreTestSuite = async (id: string) => {
++  const response = await APIClient.put<
++    RestoreRequestType,
++    AxiosResponse<TestSuite>
++  >(`${testSuiteUrl}/restore`, { id });
++
++  return response.data;
++};
++
+ export const createTestCase = async (data: CreateTestCase) => {
+   const response = await APIClient.post<
+     CreateTestCase,

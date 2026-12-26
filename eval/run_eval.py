@@ -25,6 +25,7 @@ from run_issue_tests import SERVICE, UI, BuildError, Runner  # noqa: E402
 
 ISSUES = json.loads((HERE / "issues.json").read_text(encoding="utf-8"))
 VARIANTS = json.loads((HERE / "variants.json").read_text(encoding="utf-8"))
+ONLY = json.loads((HERE / "states.json").read_text(encoding="utf-8"))  # 이번에 돌릴 상태
 TEST = re.compile(r"\.md$|/src/test/|\.test\.[jt]sx?$|/__mocks__/|/mocks/")
 
 
@@ -51,10 +52,10 @@ def pieces(root, issue) -> dict:
 def matrix(root, target):
     rows = []
     for upstream, issue in ISSUES.items():
-        kind = "ui" if upstream == "41052" else "java"
+        kind = "ui" if any(UI in str(p) for p in (HERE / upstream).rglob("*.test.tsx")) or any(UI in str(p) for p in (HERE / upstream).rglob("*.test.ts")) else "java"
         has_fix = subprocess.run(["git", "rev-parse", "-q", "--verify", f"origin/issue/{issue}/fix"], cwd=root, capture_output=True).returncode == 0
         states = ["before", "reference"] + (["fix", *pieces(root, issue), *(f"variant-{i}" for i, _ in enumerate(VARIANTS.get(str(issue), []), 1))] if has_fix else [])
-        rows += [{"issue": issue, "state": s, "kind": kind} for s in states]
+        rows += [{"issue": issue, "state": s, "kind": kind} for s in states if s in ONLY or re.sub(r"-\d+$", "", s) in ONLY]
     with open(target, "a", encoding="utf-8") as f:
         f.write(f"matrix={json.dumps({'include': rows})}\n")
     print(json.dumps(rows, indent=1))

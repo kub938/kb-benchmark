@@ -1,0 +1,151 @@
+diff --git a/openmetadata-ui/src/main/resources/ui/src/pages/TableDetailsPageV1/TableDetailsPageV1.tsx b/openmetadata-ui/src/main/resources/ui/src/pages/TableDetailsPageV1/TableDetailsPageV1.tsx
+index 8a8119c7cfa7..f8beba58cec2 100644
+--- a/openmetadata-ui/src/main/resources/ui/src/pages/TableDetailsPageV1/TableDetailsPageV1.tsx
++++ b/openmetadata-ui/src/main/resources/ui/src/pages/TableDetailsPageV1/TableDetailsPageV1.tsx
+@@ -15,7 +15,6 @@ import { Box, ButtonUtility, Tabs } from '@openmetadata/ui-core-components';
+ import { Collapse, Expand } from '@openmetadata/ui-core-components/icons';
+ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+ import { AxiosError } from 'axios';
+-import { compare } from 'fast-json-patch';
+ import { isEmpty } from 'lodash';
+ import { EntityTags } from 'Models';
+ import { useCallback, useEffect, useMemo, useState } from 'react';
+@@ -94,7 +93,10 @@ import {
+ } from '../../utils/CustomizePage/CustomizePageEntityTabUtils';
+ import { defaultFieldsWithColumns } from '../../utils/DatasetDetailsUtils';
+ import { getEntityName } from '../../utils/EntityNameUtils';
+-import { mergeEntityStateUpdate } from '../../utils/EntityUpdateUtils';
++import {
++  compareGuardingTags,
++  mergeEntityStateUpdate,
++} from '../../utils/EntityUpdateUtils';
+ import entityUtilClassBase from '../../utils/EntityUtilClassBase';
+ import { getPartialNameFromTableFQN } from '../../utils/FqnUtils';
+ import { getDerivedPermissionFlags } from '../../utils/PermissionDerivation';
+@@ -499,7 +501,7 @@ const TableDetailsPageV1: React.FC = () => {
+       if (!tableDetails) {
+         return updatedData;
+       }
+-      const jsonPatch = compare(tableDetails, updatedData);
++      const jsonPatch = compareGuardingTags(tableDetails, updatedData);
+ 
+       return patchTableDetails(tableId, jsonPatch);
+     },
+diff --git a/openmetadata-ui/src/main/resources/ui/src/utils/EntityUpdateUtils.ts b/openmetadata-ui/src/main/resources/ui/src/utils/EntityUpdateUtils.ts
+index 65810787b777..9cb7c37269ad 100644
+--- a/openmetadata-ui/src/main/resources/ui/src/utils/EntityUpdateUtils.ts
++++ b/openmetadata-ui/src/main/resources/ui/src/utils/EntityUpdateUtils.ts
+@@ -11,9 +11,10 @@
+  *  limitations under the License.
+  */
+ import { AxiosError } from 'axios';
+-import { compare } from 'fast-json-patch';
++import { compare, Operation } from 'fast-json-patch';
+ import { TFunction } from 'i18next';
+ import { EntityType } from '../enums/entity.enum';
++import { TagLabel } from '../generated/type/tagLabel';
+ import entityUtilClassBase from './EntityUtilClassBase';
+ import { validateEntityId } from './EntityValidationUtils';
+ import { showErrorToast, showSuccessToast } from './ToastUtils';
+@@ -34,6 +35,84 @@ interface UpdateEntityFieldResult<T> {
+   data?: T;
+ }
+ 
++// A JSON patch op on the entity's tag list or a column's, nested columns included: `/tags`,
++// `/columns/3/tags/2/style`, `/columns/1/children/0/tags/1`. Other members named `tags`, such as a
++// custom property, are not tag lists.
++const TAG_LIST = '(?:/columns/\\d+(?:/children/\\d+)*)?/tags';
++const TAG_LIST_PATH = new RegExp(`^(${TAG_LIST})(?:/(\\d+))?(?:/|$)`);
++const WHOLE_TAG_LIST_PATH = new RegExp(`^${TAG_LIST}$`);
++
++const valueAt = (document: unknown, pointer: string): unknown =>
++  pointer
++    .split('/')
++    .slice(1)
++    .reduce<unknown>(
++      (node, key) =>
++        (node as Record<string, unknown> | undefined)?.[
++          key.replace(/~1/g, '/').replace(/~0/g, '~')
++        ],
++      document
++    );
++
++const asTagList = (value: unknown): TagLabel[] | undefined =>
++  Array.isArray(value) ? (value as TagLabel[]) : undefined;
++
++/**
++ * The JSON patch from `original` to `updated`, led by a `test` op for every tag label the patch
++ * addresses by position, on the entity and on its columns. Tag ops name labels by index, so a
++ * patch built from a copy read before another writer (an ingestion bot, another user) changed the
++ * tags lands on the wrong labels: it fails, or worse, succeeds and drops the other writer's tags.
++ * The tests make the server refuse such a patch instead, and the refusal reads as "changed
++ * elsewhere, refresh and retry" (#40290).
++ */
++export const compareGuardingTags = <T extends object>(
++  original: T,
++  updated: T
++): Operation[] => {
++  // Removing a whole list would also drop labels another writer appended, which no test on the
++  // labels this copy holds can catch: remove the labels this copy holds, one by one, instead.
++  const patch = compare(original, updated).flatMap((operation): Operation[] => {
++    const list =
++      operation.op === 'remove' && WHOLE_TAG_LIST_PATH.test(operation.path)
++        ? asTagList(valueAt(original, operation.path))
++        : undefined;
++
++    return list
++      ? list
++          .map((_, index) => ({
++            op: 'remove' as const,
++            path: `${operation.path}/${index}`,
++          }))
++          .reverse()
++      : [operation];
++  });
++
++  // An add at the end of a list needs no test: it can't land on another label. Nor can an add of
++  // a whole list the copy lacks: the page reads `tags`, which the server always returns.
++  const tests = new Map<string, Operation>();
++  patch.forEach(({ path }) => {
++    const match = TAG_LIST_PATH.exec(path);
++    const label =
++      match?.[2] === undefined
++        ? undefined
++        : asTagList(valueAt(original, match[1]))?.[Number(match[2])];
++    if (match && typeof label?.tagFQN === 'string') {
++      const labelPath = `${match[1]}/${match[2]}/tagFQN`;
++      tests.set(labelPath, {
++        op: 'test',
++        path: labelPath,
++        value: label.tagFQN,
++      });
++    }
++  });
++
++  const ordered = [...tests.values()].sort((a, b) =>
++    a.path.localeCompare(b.path, undefined, { numeric: true })
++  );
++
++  return [...ordered, ...patch];
++};
++
+ export const mergeEntityStateUpdate = <T extends object>(
+   previous: T,
+   response: Partial<T>,
+diff --git a/openmetadata-ui/src/main/resources/ui/src/utils/ToastUtils.ts b/openmetadata-ui/src/main/resources/ui/src/utils/ToastUtils.ts
+index 092eaa473d52..764f857e4f23 100644
+--- a/openmetadata-ui/src/main/resources/ui/src/utils/ToastUtils.ts
++++ b/openmetadata-ui/src/main/resources/ui/src/utils/ToastUtils.ts
+@@ -18,9 +18,10 @@ import { ClientErrors, ErrorTypes } from '../enums/Axios.enum';
+ import i18n from './i18next/LocalUtil';
+ import { getErrorText } from './StringUtils';
+ 
+-// A JSON patch built from a stale copy targets a member the server no longer has.
++// A JSON patch built from a stale copy targets a member the server no longer has, or fails a
++// `test` op that checks the copy is still current.
+ const STALE_PATCH_ERROR =
+-  /^JSON Patch operation \d+ \(.+\) does not apply to the current version of the entity(: .+)?$/;
++  /^(JSON Patch operation \d+ \(.+\) does not apply to the current version of the entity(: .+)?|The JSON Patch operation 'test' failed for path '.+')$/;
+ 
+ interface AxiosErrorResolution {
+   errorMessage: string | JSX.Element;

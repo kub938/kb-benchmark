@@ -1,0 +1,10 @@
+[
+ {
+  "path": "openmetadata-service/src/test/java/org/openmetadata/service/clients/pipeline/k8s/K8sPipelineClientTest.java",
+  "name": "testRunPipelineWithOMJobOperatorSetsImagePullSecretsOnExitHandler"
+ },
+ {
+  "path": "openmetadata-service/src/test/java/org/openmetadata/service/clients/pipeline/k8s/K8sPipelineClientTest.java",
+  "name": "testRunApplicationFlowWithOMJobOperatorSetsImagePullSecretsOnExitHandler"
+ }
+]

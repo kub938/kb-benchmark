@@ -1,0 +1,6 @@
+[
+ {
+  "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/TestSuiteRepositoryUpdateTest.java",
+  "name": "putWithoutTestsDoesNotRecordThemAsRemoved"
+ }
+]

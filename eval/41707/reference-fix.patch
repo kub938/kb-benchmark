@@ -1,0 +1,143 @@
+diff --git a/openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/AssetHealthWidget.utils.ts b/openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/AssetHealthWidget.utils.ts
+index 8f4f82967ecf..162a090f51f6 100644
+--- a/openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/AssetHealthWidget.utils.ts
++++ b/openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/AssetHealthWidget.utils.ts
+@@ -139,6 +139,99 @@ export const getPipelineHealthRow = (
+   return row;
+ };
+ 
++// Tone severity for worst-state aggregation: lower = worse. A failing pipeline
++// must surface ahead of a healthy one when a service carries several of them.
++const PIPELINE_TONE_SEVERITY: Record<AssetHealthTone, number> = {
++  [AssetHealthTone.Error]: 0,
++  [AssetHealthTone.Warning]: 1,
++  [AssetHealthTone.Info]: 2,
++  [AssetHealthTone.Success]: 3,
++  [AssetHealthTone.Neutral]: 4,
++};
++
++// The tone a pipeline's latest run resolves to, or undefined when it has never
++// run (no statuses, or the latest status carries no pipelineState).
++const getPipelineStatusTone = (
++  pipeline: IngestionPipeline
++): AssetHealthTone | undefined => {
++  const state = getLatestPipelineStatus(pipeline)?.pipelineState;
++
++  if (isNil(state)) {
++    return undefined;
++  }
++
++  return (PIPELINE_STATE_PRESENTATION[state] ?? DEFAULT_PIPELINE_PRESENTATION)
++    .tone;
++};
++
++// Pick the pipeline whose latest run is in the worst state; break ties by most
++// recent run so the subtitle reflects the freshest relevant run.
++const pickWorstPipeline = (
++  pipelines: IngestionPipeline[]
++): IngestionPipeline | undefined => {
++  const ranked = pipelines
++    .map((pipeline) => ({
++      pipeline,
++      tone: getPipelineStatusTone(pipeline),
++    }))
++    .filter(
++      (
++        entry
++      ): entry is { pipeline: IngestionPipeline; tone: AssetHealthTone } =>
++        entry.tone !== undefined
++    );
++
++  if (ranked.length === 0) {
++    return undefined;
++  }
++
++  return ranked.sort((a, b) => {
++    const severityA = PIPELINE_TONE_SEVERITY[a.tone];
++    const severityB = PIPELINE_TONE_SEVERITY[b.tone];
++
++    if (severityA !== severityB) {
++      return severityA - severityB;
++    }
++
++    return (
++      (getLatestPipelineStatus(b.pipeline)?.startDate ?? 0) -
++      (getLatestPipelineStatus(a.pipeline)?.startDate ?? 0)
++    );
++  })[0].pipeline;
++};
++
++// Aggregates health across every metadata pipeline of the service. The backend
++// imposes no uniqueness constraint on (service, pipelineType) and the UI allows
++// several metadata pipelines, so a single-pipeline read can silently hide a
++// failing one. This picks the worst-state pipeline so a failure always surfaces.
++// "No pipelines exist" is a setup gap (Link pipeline CTA); "pipelines exist but
++// none has run" is not — it renders "Not run yet", mirroring an unrun contract.
++export const getPipelinesHealthRow = (
++  pipelines?: IngestionPipeline[]
++): AssetHealthRow => {
++  if (!pipelines || pipelines.length === 0) {
++    return buildSetupRow(
++      AssetHealthCategory.Pipeline,
++      AssetHealthCTAType.LinkPipeline,
++      'label.link-pipeline',
++      'message.no-pipeline-linked'
++    );
++  }
++
++  const worst = pickWorstPipeline(pipelines);
++
++  if (isNil(worst)) {
++    return buildStatusRow(
++      AssetHealthCategory.Pipeline,
++      AssetHealthTone.Neutral,
++      'label.not-run-yet',
++      ''
++    );
++  }
++
++  return getPipelineHealthRow(worst);
++};
++
+ const getDataQualityTone = (
+   success: number,
+   failed: number,
+diff --git a/openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.ts b/openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.ts
+index d310eea22bfa..f127f3de5f74 100644
+--- a/openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.ts
++++ b/openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.ts
+@@ -31,10 +31,15 @@ import {
+   getContractHealthRow,
+   getDataObservabilityHealthRow,
+   getDataQualityHealthRow,
+-  getPipelineHealthRow,
++  getPipelinesHealthRow,
+ } from './AssetHealthWidget.utils';
+ 
+ const INCIDENT_LIMIT = 50;
++// A service may carry several metadata pipelines — the backend has no
++// uniqueness constraint on (service, pipelineType) and the UI allows creating
++// more than one. Fetch a bounded page and aggregate worst-state across all of
++// them so a failing pipeline is never hidden behind a healthy first one.
++const PIPELINE_LOOKUP_LIMIT = 50;
+ const ASSET_HEALTH_QUERY_KEY = 'asset-health';
+ 
+ export const useAssetHealth = (table?: Table): UseAssetHealthResult => {
+@@ -72,7 +77,7 @@ export const useAssetHealth = (table?: Table): UseAssetHealthResult => {
+     queryFn: () =>
+       getIngestionPipelines({
+         arrQueryFields: ['pipelineStatuses'],
+-        limit: 1,
++        limit: PIPELINE_LOOKUP_LIMIT,
+         pipelineType: [PipelineType.Metadata],
+         serviceFilter: serviceFqn,
+       }),
+@@ -81,7 +86,7 @@ export const useAssetHealth = (table?: Table): UseAssetHealthResult => {
+ 
+   const rows = useMemo<AssetHealthRow[]>(
+     () => [
+-      getPipelineHealthRow(pipelineQuery.data?.data?.[0]),
++      getPipelinesHealthRow(pipelineQuery.data?.data),
+       getDataQualityHealthRow(Boolean(testSuiteId), summaryQuery.data),
+       getDataObservabilityHealthRow(
+         Boolean(testSuiteId),

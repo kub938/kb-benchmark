@@ -1,0 +1,29 @@
+diff --git a/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TableRepository.java b/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TableRepository.java
+index 7fb4e57ae3e2..6089d1243bff 100644
+--- a/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TableRepository.java
++++ b/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TableRepository.java
+@@ -2715,7 +2715,7 @@ && nullOrEmpty(updatedTable.getTableConstraints())
+           updatedConstraints,
+           added,
+           deleted,
+-          EntityUtil.tableConstraintMatch);
++          EntityUtil.tableConstraintStateMatch);
+ 
+       // manage table ER relationship based on table constraints
+       addConstraintRelationship(origTable, added);
+diff --git a/openmetadata-service/src/main/java/org/openmetadata/service/util/EntityUtil.java b/openmetadata-service/src/main/java/org/openmetadata/service/util/EntityUtil.java
+index 85187ee750e7..4bf7657ce838 100644
+--- a/openmetadata-service/src/main/java/org/openmetadata/service/util/EntityUtil.java
++++ b/openmetadata-service/src/main/java/org/openmetadata/service/util/EntityUtil.java
+@@ -165,6 +165,11 @@ public final class EntityUtil {
+               && constraint1.getColumns().equals(constraint2.getColumns())
+               && Objects.equals(constraint1.getReferredColumns(), constraint2.getReferredColumns());
+ 
++  public static final BiPredicate<TableConstraint, TableConstraint> tableConstraintStateMatch =
++      (constraint1, constraint2) ->
++          tableConstraintMatch.test(constraint1, constraint2)
++              && constraint1.getRelationshipType() == constraint2.getRelationshipType();
++
+   /**
+    * Sort a constraint's column and referredColumn lists together as pairs keyed by the local
+    * column name, so that the FK mapping {@code columns[i] → referredColumns[i]} is preserved

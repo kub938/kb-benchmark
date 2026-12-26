@@ -1,0 +1,6 @@
+[
+ {
+  "path": "openmetadata-service/src/test/java/org/openmetadata/service/migration/utils/v1104/MigrationUtilTest.java",
+  "name": "migrateEntityExtensionStatusDoesNotThrowWhenNothingNeedsMigration"
+ }
+]

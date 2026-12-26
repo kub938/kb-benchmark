@@ -1,0 +1,10 @@
+[
+ {
+  "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/ContextMemoryRepositoryTest.java",
+  "name": "theSystemWriterCreatesAMemoryWithoutOwnerWhenNoAdminUserExists"
+ },
+ {
+  "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/ContextMemoryRepositoryTest.java",
+  "name": "theSystemWriterAssignsAdminAsOwnerWhenAnAdminUserExists"
+ }
+]

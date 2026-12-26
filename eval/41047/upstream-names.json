@@ -1,0 +1,34 @@
+[
+ {
+  "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/SystemRepositoryEmailFernetTest.java",
+  "name": "encryptEmailSettingEncryptsNormalPassword"
+ },
+ {
+  "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/SystemRepositoryEmailFernetTest.java",
+  "name": "encryptAndDecryptEmailSettingRoundTrips"
+ },
+ {
+  "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/SystemRepositoryEmailFernetTest.java",
+  "name": "encryptEmailSettingPassesThroughWhenNoKeyDefined"
+ },
+ {
+  "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/SystemRepositoryEmailFernetTest.java",
+  "name": "createOrUpdateEncryptsAndPersistsNormalPassword"
+ },
+ {
+  "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/SystemRepositoryEmailFernetTest.java",
+  "name": "patchSettingPreservesMaskedPasswordAndRoundTrips"
+ },
+ {
+  "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/SystemRepositoryEmailFernetTest.java",
+  "name": "preserveEmailSettingsAllowsReplacingCorruptStoredPasswordWithNewPassword"
+ },
+ {
+  "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/SystemRepositoryEmailFernetTest.java",
+  "name": "getEmailConfigInternalReturnsNullWhenNoRowStored"
+ },
+ {
+  "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/SystemRepositoryEmailFernetTest.java",
+  "name": "getEmailConfigInternalDecryptsStoredEmailSetting"
+ }
+]

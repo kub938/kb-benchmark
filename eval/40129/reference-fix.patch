@@ -1,0 +1,22 @@
+diff --git a/openmetadata-service/src/main/java/org/openmetadata/service/clients/pipeline/k8s/K8sPipelineClient.java b/openmetadata-service/src/main/java/org/openmetadata/service/clients/pipeline/k8s/K8sPipelineClient.java
+index 967b0ad1e5bc..d60afa8b43eb 100644
+--- a/openmetadata-service/src/main/java/org/openmetadata/service/clients/pipeline/k8s/K8sPipelineClient.java
++++ b/openmetadata-service/src/main/java/org/openmetadata/service/clients/pipeline/k8s/K8sPipelineClient.java
+@@ -1607,6 +1607,8 @@ private OMJob.OMJobSpec buildIngestionOMJobSpec(
+         OMJob.OMJobPodSpec.builder()
+             .image(k8sConfig.getIngestionImage())
+             .imagePullPolicy(k8sConfig.getImagePullPolicy())
++            .imagePullSecrets(
++                k8sConfig.getImagePullSecrets().isEmpty() ? null : k8sConfig.getImagePullSecrets())
+             .command(List.of(PYTHON_MAIN_PY, EXIT_HANDLER_PY))
+             .env(exitEnv)
+             .resources(
+@@ -1975,6 +1977,8 @@ private OMJob buildApplicationOMJob(App application, String runId, String jobNam
+         OMJob.OMJobPodSpec.builder()
+             .image(k8sConfig.getIngestionImage())
+             .imagePullPolicy(k8sConfig.getImagePullPolicy())
++            .imagePullSecrets(
++                k8sConfig.getImagePullSecrets().isEmpty() ? null : k8sConfig.getImagePullSecrets())
+             .command(List.of("sh", "-c", "exit 0"))
+             .resources(
+                 new V1ResourceRequirements()

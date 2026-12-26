@@ -1,0 +1,15 @@
+diff --git a/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestSuiteRepository.java b/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestSuiteRepository.java
+index 3bb50c8342c4..d7eba4d6730a 100644
+--- a/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestSuiteRepository.java
++++ b/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestSuiteRepository.java
+@@ -1158,6 +1158,10 @@ public void entitySpecificUpdate(boolean consolidatingChanges) {
+       compareAndUpdate(
+           UPDATE_FIELDS,
+           () -> {
++            // CreateTestSuite has no tests, so a PUT leaves them null and the membership unchanged
++            if (operation.isPut() && updated.getTests() == null) {
++              return;
++            }
+             List<EntityReference> origTests = listOrEmpty(original.getTests());
+             List<EntityReference> updatedTests = listOrEmpty(updated.getTests());
+             recordChange(UPDATE_FIELDS, origTests, updatedTests);
