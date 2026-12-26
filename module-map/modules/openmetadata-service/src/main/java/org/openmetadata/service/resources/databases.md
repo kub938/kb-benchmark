@@ -1,6 +1,6 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/resources/databases
 
-데이터베이스, 스키마, 테이블, 저장 프로시저 REST API. TableResource 가 테이블·컬럼·프로파일을 다루고, DatabaseUtil 이 컬럼 제약과 데이터 타입을 검증한다.
+데이터베이스, 스키마, 테이블, 저장 프로시저 REST API. TableResource 가 테이블·컬럼·프로파일을 다루고, 호출자가 볼 수 있는 컬럼 필드를 걸러 내며(readableColumnFields), DatabaseUtil 이 컬럼 제약, 데이터 타입, 테이블 샤딩(validateTableSharding)을 검증한다.
 
 ## DatabaseMapper.java
 - 이 파일을 씀 (2): service:openlineage/ OpenLineageEntityCreator.java; service:resources/databases/ DatabaseResource.java
