@@ -1,7 +1,7 @@
 {
   "issue": 70,
   "revision": 1,
-  "status": "approved",
+  "status": "pr_opened",
   "code_repo": "open-metadata/OpenMetadata",
   "code_sha": "98652e9b5b12c87fcdf67e82eee490190160b5c0",
   "doc": "docs/issues/70-bulk-suggestion-accept-over-100.html",
@@ -15,5 +15,6 @@
     "test_hashes_sha256": "ed3e00588d6bf2259375b1aebfc9360229cdd24f709ad9a48bf4089665a8477f"
   },
   "comment_id": 8085076654,
-  "blocked": ""
+  "blocked": "",
+  "pr_number": 93
 }
