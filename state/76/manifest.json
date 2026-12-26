@@ -1,0 +1,14 @@
+{
+  "files": [
+    "openmetadata-ui/src/main/resources/ui/src/pages/TableDetailsPageV1/TableDetailsPageV1.tsx",
+    "openmetadata-ui/src/main/resources/ui/src/rest/tableAPI.ts",
+    "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/CommonWidgets/CommonWidgets.hooks.tsx",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java",
+    "openmetadata-ui/src/main/resources/ui/src/utils/EntityUpdateUtils.ts",
+    "openmetadata-ui/src/main/resources/ui/src/components/Tag/TagsContainerV2/TagsContainerV2.tsx",
+    "openmetadata-service/src/main/java/org/openmetadata/service/util/EntityETag.java",
+    "openmetadata-spec/src/main/java/org/openmetadata/schema/utils/JsonUtils.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/EntityResource.java",
+    "openmetadata-ui/src/main/resources/ui/src/rest/aiRegistryAPI.ts"
+  ]
+}

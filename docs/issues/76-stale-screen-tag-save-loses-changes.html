@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#76 오래 열어 둔 화면에서 태그를 저장하면 실패하거나 다른 사람의 변경이 사라짐</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; overflow-wrap: anywhere; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }
+  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; min-width: 0; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; overflow-wrap: normal; }
+  .ln { color: var(--muted); user-select: none; display: inline-block; width: 4ch; text-align: right; margin-right: 12px; }
+  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }
+  .diagram { overflow-x: auto; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .diagram svg text { fill: var(--text); font: 13px -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }
+  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .diagram svg text.edge-label { fill: var(--muted); font-size: 11px; }
+  .legend { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+  .legend .swatch { width: 14px; height: 14px; border-radius: 3px; background: var(--hot-soft); border: 1.5px solid var(--hot); }
+  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }
+  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  ol.flow li.hot { border-left-color: var(--hot); }
+  ol.flow li.hot::before { background: var(--hot); color: #fff; }
+  ul.files { padding-left: 18px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">
+    <span><a href="https://github.com/kub938/kb-benchmark/issues/76">이슈 #76</a></span>
+    <span>작성 기준 커밋 <code>98652e9b</code></span>
+    <span>2026-12-26</span>
+  </div>
+  <h1>오래 열어 둔 화면에서 태그를 저장하면 실패하거나 다른 사람의 변경이 사라짐</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card">
+    <dl>
+      <dt>문제</dt><dd>테이블 화면을 연 뒤 다른 사용자나 봇이 태그를 바꾸면, 그 오래된 화면의 태그·용어 저장이 200으로 성공하면서 다른 사람이 추가한 태그(<code>A.Public</code>)를 지웁니다. 스타일이 있는 용어가 섞여 있으면 <code>Non-existing name/value pair in the object for key style</code> 400 오류가 납니다. 그 사이 아무도 바꾸지 않았으면 정상 저장됩니다.</dd>
+      <dt>문제 원인</dt><dd>
+        <ol>
+          <li>화면이 오래된 <code>tableDetails</code>와 편집본을 비교해, 태그를 <strong>배열 인덱스</strong>로 가리키는 JSON Patch를 만듭니다. <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/pages/TableDetailsPageV1/TableDetailsPageV1.tsx#L500-L510">TableDetailsPageV1.tsx:500-510</a></li>
+          <li>서버는 이 패치를 최신 엔티티에 그대로 적용해, 인덱스가 어긋나면 다른 태그가 바뀌거나 예외가 납니다. <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java#L5872-L5910">EntityRepository.java:5872-5910</a></li>
+          <li>화면이 <code>If-Match</code>를 보내지 않아, 서버에 이미 있는 버전 충돌 검사가 건너뛰어집니다. <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/rest/tableAPI.ts#L89-L96">tableAPI.ts:89-96</a></li>
+        </ol>
+      </dd>
+      <dt>결과</dt><dd>다른 사용자나 봇이 추가한 태그가 경고 없이 삭제되고(데이터 손실, 변경 이력에도 사용자의 삭제로 기록), 또는 <code>style</code> 400 오류 토스트가 그대로 노출됩니다. 같은 <code>onUpdate</code> 경로를 쓰는 소유자, 보존 기간, 표시 이름, 인증, 티어 저장에도 같은 구조적 위험이 있습니다.</dd>
+    </dl>
+  </div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 760 830" role="img" aria-label="모듈 관계도">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+
+      <g class="node"><rect x="40" y="10" width="260" height="44" rx="8"/><text x="170" y="37" text-anchor="middle">TagsWidget / GlossaryWidget</text></g>
+      <g class="node"><rect x="460" y="10" width="220" height="44" rx="8"/><text x="570" y="37" text-anchor="middle">TagsContainerV2</text></g>
+      <path class="edge" d="M170,54 L300,110" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="222" y="90" text-anchor="end">useTagsUpdateHandler</text>
+      <path class="edge" d="M570,54 L440,110" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="518" y="90">onSelectionChange</text>
+
+      <g class="node hot"><rect x="240" y="110" width="260" height="44" rx="8"/><text x="370" y="137" text-anchor="middle">CommonWidgets.hooks</text></g>
+      <path class="edge" d="M370,154 L370,200" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="380" y="181">onUpdate({...data, tags})</text>
+
+      <g class="node"><rect x="240" y="200" width="260" height="44" rx="8"/><text x="370" y="227" text-anchor="middle">GenericProvider</text></g>
+      <path class="edge" d="M370,244 L370,290" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="380" y="271">onTableUpdate</text>
+
+      <g class="node hot"><rect x="240" y="290" width="260" height="44" rx="8"/><text x="370" y="317" text-anchor="middle">TableDetailsPageV1</text></g>
+      <path class="edge" d="M370,334 L370,380" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="380" y="361">compare() 패치</text>
+
+      <g class="node hot"><rect x="240" y="380" width="260" height="44" rx="8"/><text x="370" y="407" text-anchor="middle">tableAPI.patchTableDetails</text></g>
+      <path class="edge" d="M370,424 L370,480" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="380" y="456">PATCH (If-Match 없음)</text>
+
+      <g class="node"><rect x="240" y="480" width="260" height="44" rx="8"/><text x="370" y="507" text-anchor="middle">TableResource</text></g>
+      <path class="edge" d="M370,524 L370,570" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="380" y="551">patchInternal</text>
+
+      <g class="node"><rect x="560" y="480" width="180" height="44" rx="8"/><text x="650" y="507" text-anchor="middle">aiRegistryAPI</text></g>
+      <path class="edge" d="M650,524 L650,592 L500,592" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="650" y="612" text-anchor="middle">If-Match 사용 사례</text>
+
+      <g class="node"><rect x="240" y="570" width="260" height="44" rx="8"/><text x="370" y="597" text-anchor="middle">EntityResource</text></g>
+      <path class="edge" d="M370,614 L370,670" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="380" y="646">PatchRequest.ifMatch</text>
+
+      <g class="node hot"><rect x="200" y="670" width="340" height="44" rx="8"/><text x="370" y="697" text-anchor="middle">EntityRepository (applyPatch / updateTags)</text></g>
+      <path class="edge" d="M230,714 L95,770" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="140" y="738" text-anchor="end">validateETag(생략)</text>
+      <path class="edge" d="M310,714 L280,770" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="288" y="746" text-anchor="end">패치 적용</text>
+      <path class="edge" d="M430,714 L470,770" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="458" y="740">상호 배타 검사</text>
+      <path class="edge" d="M520,714 L660,770" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="608" y="738">삭제/추가 반영</text>
+
+      <g class="node"><rect x="10" y="770" width="170" height="44" rx="8"/><text x="95" y="797" text-anchor="middle">EntityETag</text></g>
+      <g class="node hot"><rect x="195" y="770" width="170" height="44" rx="8"/><text x="280" y="797" text-anchor="middle">JsonUtils</text></g>
+      <g class="node"><rect x="385" y="770" width="170" height="44" rx="8"/><text x="470" y="797" text-anchor="middle">TagLabelUtil</text></g>
+      <g class="node"><rect x="575" y="770" width="175" height="44" rx="8"/><text x="662" y="797" text-anchor="middle">tag_usage</text></g>
+    </svg>
+    <div class="legend"><span class="swatch"></span>빨간색 칸 = 이슈 발생 지점</div>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <ol class="flow">
+      <li>사용자 U가 테이블 화면을 엽니다. <code>tableDetails.tags = [A.Internal, A.PII, B.Country, B.Email]</code>가 상태에 저장됩니다.</li>
+      <li>다른 사용자나 봇이 API로 <code>A.Public</code>을 추가합니다. 서버 태그 목록의 인덱스가 달라지지만 화면은 알지 못합니다.</li>
+      <li>U가 <code>A.Internal</code>을 빼고 <code>B.Name</code>을 선택해 저장합니다. <code>TagsContainerV2.handleClassificationTagsChange</code>가 <code>onSelectionChange([...updatedTags, ...untouchedTags])</code>를 호출합니다.</li>
+      <li><code>useTagsUpdateHandler.onTagsChange</code>가 <code>createTagObject</code>로 태그를 만들고 <code>onUpdate({...data, tags: [tier, ...updatedTags]})</code>를 호출합니다. <code>data</code>는 2번 이전의 오래된 엔티티입니다.</li>
+      <li><code>onTableUpdate</code> → <code>saveUpdatedTableData</code>가 <code>compare(tableDetails, updatedData)</code>로 인덱스 기반 JSON Patch를 만듭니다.</li>
+      <li><code>patchTableDetails</code>가 <code>PATCH /tables/{id}</code>를 <code>If-Match</code> 없이 보냅니다.</li>
+      <li>서버 <code>EntityRepository.applyPatch</code>에서 <code>conditional()</code>이 거짓이라 버전 검증을 건너뜁니다.</li>
+      <li class="hot"><code>JsonUtils.applyPatch</code>가 <code>A.Public</code>이 포함된 최신 엔티티에 패치를 적용합니다. 인덱스가 어긋나 엉뚱한 요소가 삭제·수정되거나, 없는 <code>style</code> 경로에서 예외가 납니다. <span class="badge hot">증상 발생</span></li>
+      <li class="hot">예외가 없으면 <code>updateTags</code>가 패치 결과를 기준으로 <code>A.Public</code>을 삭제하고 200을 반환합니다. 예외면 400이 되어 <code>showErrorToast</code>로 노출됩니다. <span class="badge hot">증상 발생</span></li>
+      <li>200이면 화면이 응답으로 <code>tableDetails</code>를 갱신하고, 사용자는 <code>A.Public</code>이 사라진 것을 모른 채 지나갑니다.</li>
+    </ol>
+    <p>정확한 어긋남 양상은 연산 순서와 배열 정렬에 따라 다릅니다. <code>updateTags</code>는 <code>updatedTags.sort(compareTagLabel)</code>로 저장 후 정렬하지만, 읽을 때의 순서가 패치 연산의 인덱스와 일치한다는 보장은 코드에서 확인하지 못했습니다. <span class="badge guess">추정</span></p>
+  </div>
+
+  <h2>모듈별 상세 동작</h2>
+
+  <div class="card hot">
+    <h3><code>openmetadata-ui/src/main/resources/ui/src/pages/TableDetailsPageV1/TableDetailsPageV1.tsx</code> <span class="badge role">페이지 컴포넌트</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>테이블 상세 화면의 상태(<code>tableDetails</code>)를 소유하고, 모든 필드 저장(<code>onTableUpdate</code>)을 처리해 <code>GenericProvider</code>로 내려줍니다.</dd>
+      <dt>입력</dt><dd>위젯이 넘기는 수정된 <code>Table</code> 전체와 변경 키</dd>
+      <dt>동작</dt><dd><code>compare(tableDetails, updatedData)</code>로 패치를 만들어 <code>patchTableDetails</code>로 보냅니다. 성공하면 <code>mergeEntityStateUpdate</code>로 상태를 갱신합니다.</dd>
+      <dt>출력</dt><dd>갱신된 <code>tableDetails</code>, 실패 시 오류 토스트</dd>
+      <dt>이슈 관계</dt><dd><strong>고칠 곳.</strong> 오래된 스냅샷 기준 패치와 <code>If-Match</code> 부재가 여기서 결정됩니다. <code>tableDetails</code>는 저장 성공 시에만 갱신되며, 다른 사용자의 변경을 받는 경로(폴링, 웹소켓 등)는 없는 것으로 보입니다. <span class="badge guess">추정</span></dd>
+    </dl>
+    <pre><code><span class="ln">500</span>const saveUpdatedTableData = useCallback(
+<span class="ln">501</span>  (updatedData: Table) =&gt; {
+<span class="ln">502</span>    if (!tableDetails) {
+<span class="ln">503</span>      return updatedData;
+<span class="ln">504</span>    }
+<span class="hl"><span class="ln">505</span>    const jsonPatch = compare(tableDetails, updatedData);</span>
+<span class="ln">506</span>
+<span class="hl"><span class="ln">507</span>    return patchTableDetails(tableId, jsonPatch);</span>
+<span class="ln">508</span>  },
+<span class="ln">509</span>  [tableDetails, tableId]
+<span class="ln">510</span>);</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/pages/TableDetailsPageV1/TableDetailsPageV1.tsx#L500-L510">TableDetailsPageV1.tsx:500-510</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>openmetadata-ui/src/main/resources/ui/src/rest/tableAPI.ts</code> <span class="badge role">REST 클라이언트</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>테이블 API 호출</dd>
+      <dt>입력</dt><dd><code>id</code>, JSON Patch <code>Operation[]</code></dd>
+      <dt>동작</dt><dd><code>APIClient.patch</code>로 본문만 보냅니다. 헤더는 없습니다.</dd>
+      <dt>출력</dt><dd>서버가 돌려준 <code>Table</code></dd>
+      <dt>이슈 관계</dt><dd><strong>고칠 곳.</strong> <code>If-Match</code>를 실을 수 있는 인자가 없습니다.</dd>
+    </dl>
+    <pre><code><span class="ln">89</span>export const patchTableDetails = async (id: string, data: Operation[]) =&gt; {
+<span class="hl"><span class="ln">90</span>  const response = await APIClient.patch&lt;Operation[], AxiosResponse&lt;Table&gt;&gt;(</span>
+<span class="ln">91</span>    `${BASE_URL}/${id}`,
+<span class="ln">92</span>    data
+<span class="ln">93</span>  );</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/rest/tableAPI.ts#L89-L96">tableAPI.ts:89-96</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>openmetadata-ui/src/main/resources/ui/src/components/DataAssets/CommonWidgets/CommonWidgets.hooks.tsx</code> <span class="badge role">훅</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>태그·용어 위젯의 "태그 변경" 흐름. 용어집 용어 전파 확인 모달을 포함합니다.</dd>
+      <dt>입력</dt><dd><code>data</code>(화면의 엔티티), <code>tier</code>, 선택된 태그</dd>
+      <dt>동작</dt><dd><code>onUpdate({...data, tags: [tier, ...updatedTags]})</code>를 호출합니다.</dd>
+      <dt>출력</dt><dd><code>onTagsChange</code>, <code>confirmationModal</code></dd>
+      <dt>이슈 관계</dt><dd>전제가 되는 곳. 태그 전체 목록을 컨텍스트의 오래된 <code>data</code> 기반으로 구성해 넘깁니다.</dd>
+    </dl>
+    <pre><code><span class="ln">151</span>    if (updatedTags &amp;&amp; data) {
+<span class="ln">152</span>      await onUpdate({
+<span class="hl"><span class="ln">153</span>        ...data,</span>
+<span class="ln">154</span>        tags: [...(tier ? [tier] : []), ...updatedTags],
+<span class="ln">155</span>      });
+<span class="ln">156</span>    }</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/DataAssets/CommonWidgets/CommonWidgets.hooks.tsx#L126-L156">CommonWidgets.hooks.tsx:126-156</a>
+  </div>
+
+  <div class="card">
+    <h3><code>openmetadata-ui/src/main/resources/ui/src/components/Tag/TagsContainerV2/TagsContainerV2.tsx</code> <span class="badge role">컴포넌트</span></h3>
+    <dl>
+      <dt>역할</dt><dd>태그·용어를 보여주고 편집합니다.</dd>
+      <dt>입력</dt><dd>화면 상태의 태그, 사용자의 선택</dd>
+      <dt>동작</dt><dd>선택 결과에 <code>untouchedTags</code>를 합칩니다.</dd>
+      <dt>출력</dt><dd><code>onSelectionChange</code> 호출</dd>
+      <dt>이슈 관계</dt><dd>쓰는 쪽. 화면 상태의 태그를 기준으로 선택 결과를 만듭니다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/Tag/TagsContainerV2/TagsContainerV2.tsx#L193-L211">TagsContainerV2.tsx:193-211</a>
+  </div>
+
+  <div class="card">
+    <h3><code>openmetadata-ui/src/main/resources/ui/src/components/DataAssets/CommonWidgets/widgets/TagsWidget.tsx</code>, <code>GlossaryWidget.tsx</code> <span class="badge role">위젯 컴포넌트</span></h3>
+    <dl>
+      <dt>역할</dt><dd>태그·용어 위젯</dd>
+      <dt>입력</dt><dd><code>useGenericContext</code>의 <code>data</code></dd>
+      <dt>동작</dt><dd><code>useTagsUpdateHandler</code>를 호출합니다.</dd>
+      <dt>출력</dt><dd><code>TagsContainerV2</code>에 연결</dd>
+      <dt>이슈 관계</dt><dd>쓰는 쪽(고칠 모듈의 호출자)</dd>
+    </dl>
+  </div>
+
+  <div class="card hot">
+    <h3><code>openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java</code> <span class="badge role">저장소 기반 클래스</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>PATCH 적용, 태그 갱신, 충돌 검증</dd>
+      <dt>입력</dt><dd><code>PatchRequest(patch, ifMatch, ...)</code></dd>
+      <dt>동작</dt><dd><code>conditional()</code>이면 <code>validateETag</code>를 실행하고, <code>preparePatched</code>에서 패치를 최신 엔티티에 적용한 뒤, <code>updateTags</code>에서 삭제·추가를 계산합니다.</dd>
+      <dt>출력</dt><dd>갱신된 엔티티 또는 예외</dd>
+      <dt>이슈 관계</dt><dd><code>updateTags</code>는 패치 결과를 정답으로 보고, 원본에 있었지만 결과에 없는 태그를 <code>deletedTags</code>로 계산합니다. 그래서 어긋난 결과가 영구 삭제가 됩니다. 서버 측 방어가 필요하면 고칠 후보이며, 지금도 <code>If-Match</code>를 보내면 충돌을 막을 수 있습니다.</dd>
+    </dl>
+    <pre><code><span class="ln">5872</span>private PatchResponse&lt;T&gt; applyPatch(T original, PatchRequest request) {
+<span class="hl"><span class="ln">5873</span>  if (request.conditional()) {</span>
+<span class="ln">5874</span>    EntityETag.validateETag(request.ifMatch(), original, true);
+<span class="ln">5875</span>  }
+<span class="ln"></span>...
+<span class="hl"><span class="ln">6050</span>    updated = JsonUtils.applyPatch(original, patch, entityClass);</span></code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java#L5872-L5910">EntityRepository.java:5872-5910</a> ·
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java#L13255-L13347">updateTags: 13255-13347</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>openmetadata-spec/src/main/java/org/openmetadata/schema/utils/JsonUtils.java</code> <span class="badge role">유틸</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>JSON Patch 적용</dd>
+      <dt>입력</dt><dd>원본 엔티티, 패치, 엔티티 클래스</dd>
+      <dt>동작</dt><dd>연산을 하나씩 순서대로 적용합니다. 실패하면 라이브러리 메시지 대신 연산명과 사유만 담은 <code>JsonException</code>을 던집니다.</dd>
+      <dt>출력</dt><dd>패치된 엔티티 또는 <code>JsonException</code></dd>
+      <dt>이슈 관계</dt><dd><code>replace /tags/N/style/...</code>의 대상 요소에 <code>style</code>이 없으면 여기서 400 <code>Non-existing name/value pair ... key style</code> 메시지가 만들어집니다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-spec/src/main/java/org/openmetadata/schema/utils/JsonUtils.java#L422-L449">JsonUtils.java:422-449</a>
+  </div>
+
+  <div class="card">
+    <h3><code>openmetadata-service/src/main/java/org/openmetadata/service/util/EntityETag.java</code> <span class="badge role">유틸</span></h3>
+    <dl>
+      <dt>역할</dt><dd>약한 ETag <code>W/"&lt;version&gt;"</code> 생성과 <code>If-Match</code> 검증</dd>
+      <dt>입력</dt><dd><code>If-Match</code> 값, 원본 엔티티</dd>
+      <dt>동작</dt><dd>버전이 일치하는지 비교합니다.</dd>
+      <dt>출력</dt><dd>불일치 시 <code>PreconditionFailedException</code></dd>
+      <dt>이슈 관계</dt><dd>전제가 되는 곳. 클라이언트가 <code>W/"&lt;tableDetails.version&gt;"</code>을 보내면 버전 불일치 때 거절됩니다. 현재 테이블 화면에서는 쓰이지 않습니다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/util/EntityETag.java#L103-L157">EntityETag.java:103-157</a>
+  </div>
+
+  <div class="card">
+    <h3><code>openmetadata-service/src/main/java/org/openmetadata/service/resources/EntityResource.java</code> <span class="badge role">REST 리소스 기반 클래스</span></h3>
+    <dl>
+      <dt>역할</dt><dd>PATCH 요청 처리</dd>
+      <dt>입력</dt><dd>PATCH 본문과 <code>If-Match</code> 헤더</dd>
+      <dt>동작</dt><dd><code>If-Match</code>를 <code>ifMatchHeader</code>로 읽습니다.</dd>
+      <dt>출력</dt><dd><code>PatchRequest.ifMatch</code>로 저장소에 전달</dd>
+      <dt>이슈 관계</dt><dd>이미 지원하므로 변경 필요성은 낮습니다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/resources/EntityResource.java#L1695-L1714">EntityResource.java:1695-1714</a>
+  </div>
+
+  <div class="card">
+    <h3><code>openmetadata-ui/src/main/resources/ui/src/rest/aiRegistryAPI.ts</code> <span class="badge role">REST 클라이언트(참고)</span></h3>
+    <dl>
+      <dt>역할</dt><dd>레지스트리 자산 PATCH</dd>
+      <dt>입력</dt><dd>패치와 자산의 버전</dd>
+      <dt>동작</dt><dd><code>patchRegistryAsset</code>이 <code>If-Match: W/"&lt;version&gt;"</code>을 붙입니다.</dd>
+      <dt>출력</dt><dd>PATCH 요청</dd>
+      <dt>이슈 관계</dt><dd>같은 서버 기능을 이미 쓰는 참고 사례입니다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/rest/aiRegistryAPI.ts#L125-L148">aiRegistryAPI.ts:125-148</a>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li>412(<code>PreconditionFailed</code>) 응답을 화면이 어떻게 보여줄지(새로고침 안내 토스트 등), 기존 오류 처리(<code>showErrorToast</code>)와 <code>i18n</code> 키가 있는지.</li>
+    <li>서버 <code>generateWeakETag</code>의 형식은 <code>W/"&lt;version&gt;"</code>입니다. 화면의 <code>table.version</code>이 <code>0.1</code> 같은 소수라 <code>aiRegistryAPI.ts</code>의 <code>toFixed(1)</code> 변환과 같은 처리가 필요한지.</li>
+    <li>같은 <code>compare()</code> 패턴을 쓰는 다른 엔티티 페이지(토픽, 대시보드 등)에도 같은 문제가 있는지는 이번에 확인하지 않았습니다. 있을 것으로 보입니다. <span class="badge guess">추정</span></li>
+    <li>서버가 <code>Non-existing name/value pair</code> 400을 사용자 친화 메시지로 바꿔야 하는지, <code>If-Match</code>로 대체하면 충분한지.</li>
+    <li>어긋난 패치가 어떤 연산 순서로 <code>A.Public</code>을 지우는지는 실제 요청을 재현해 보지 않았습니다.</li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul class="files">
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/pages/TableDetailsPageV1/TableDetailsPageV1.tsx"><code>openmetadata-ui/src/main/resources/ui/src/pages/TableDetailsPageV1/TableDetailsPageV1.tsx</code></a> — 테이블 화면 상태와 <code>onTableUpdate</code>, <code>compare()</code> 패치 생성</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/rest/tableAPI.ts"><code>openmetadata-ui/src/main/resources/ui/src/rest/tableAPI.ts</code></a> — <code>patchTableDetails</code></li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/DataAssets/CommonWidgets/CommonWidgets.hooks.tsx"><code>openmetadata-ui/src/main/resources/ui/src/components/DataAssets/CommonWidgets/CommonWidgets.hooks.tsx</code></a> — <code>useTagsUpdateHandler</code></li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/DataAssets/CommonWidgets/widgets/TagsWidget.tsx"><code>openmetadata-ui/src/main/resources/ui/src/components/DataAssets/CommonWidgets/widgets/TagsWidget.tsx</code></a> — 태그 위젯</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/DataAssets/CommonWidgets/widgets/GlossaryWidget.tsx"><code>openmetadata-ui/src/main/resources/ui/src/components/DataAssets/CommonWidgets/widgets/GlossaryWidget.tsx</code></a> — 용어 위젯</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/Tag/TagsContainerV2/TagsContainerV2.tsx"><code>openmetadata-ui/src/main/resources/ui/src/components/Tag/TagsContainerV2/TagsContainerV2.tsx</code></a> — 태그 편집 컴포넌트</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/utils/EntityUpdateUtils.ts"><code>openmetadata-ui/src/main/resources/ui/src/utils/EntityUpdateUtils.ts</code></a> — <code>mergeEntityStateUpdate</code></li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/rest/aiRegistryAPI.ts"><code>openmetadata-ui/src/main/resources/ui/src/rest/aiRegistryAPI.ts</code></a> — <code>If-Match</code> 사용 사례</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java</code></a> — <code>applyPatch</code>, <code>preparePatched</code>, <code>updateTags</code></li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/resources/EntityResource.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/resources/EntityResource.java</code></a> — <code>If-Match</code> 전달</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/util/EntityETag.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/util/EntityETag.java</code></a> — ETag 검증</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-spec/src/main/java/org/openmetadata/schema/utils/JsonUtils.java"><code>openmetadata-spec/src/main/java/org/openmetadata/schema/utils/JsonUtils.java</code></a> — 패치 적용과 실패 메시지</li>
+  </ul>
+
+  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+<!-- codebase-map:start -->
+<!-- codebase-map: 측정용 블록 (inject_snippet.py가 자동 삽입, 직접 수정하지 말 것) -->
+<!-- 1) manifest: HTML이 "고칠 곳"이라고 판단한 파일 목록 (관련도 높은 순, 저장소 루트 기준 상대 경로) -->
+<script type="application/json" id="codebase-map-manifest">{"issue": "KB-76", "generated_at": "2026-12-26T05:16:27+00:00", "files": ["openmetadata-ui/src/main/resources/ui/src/pages/TableDetailsPageV1/TableDetailsPageV1.tsx", "openmetadata-ui/src/main/resources/ui/src/rest/tableAPI.ts", "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/CommonWidgets/CommonWidgets.hooks.tsx", "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java", "openmetadata-ui/src/main/resources/ui/src/utils/EntityUpdateUtils.ts", "openmetadata-ui/src/main/resources/ui/src/components/Tag/TagsContainerV2/TagsContainerV2.tsx", "openmetadata-service/src/main/java/org/openmetadata/service/util/EntityETag.java", "openmetadata-spec/src/main/java/org/openmetadata/schema/utils/JsonUtils.java", "openmetadata-service/src/main/java/org/openmetadata/service/resources/EntityResource.java", "openmetadata-ui/src/main/resources/ui/src/rest/aiRegistryAPI.ts"]}</script>
+
+<!-- 2) 피드백 패널 -->
+<style>
+  #cbm-feedback { position: fixed; right: 16px; bottom: 16px; z-index: 2147483647;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #fff; color: #1f2328; border: 1px solid #d0d7de; border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12); padding: 12px 14px; width: 260px; }
+  #cbm-feedback p { margin: 0 0 8px; font-weight: 600; }
+  #cbm-feedback .cbm-row { display: flex; gap: 6px; }
+  #cbm-feedback button { flex: 1; padding: 6px 4px; border: 1px solid #d0d7de; border-radius: 6px;
+    background: #f6f8fa; color: inherit; font: inherit; cursor: pointer; }
+  #cbm-feedback button:hover:not(:disabled) { background: #eaeef2; }
+  #cbm-feedback button:disabled { cursor: default; opacity: .55; }
+  #cbm-feedback button.cbm-picked { border-color: #0969da; background: #ddf4ff; }
+  #cbm-feedback textarea { box-sizing: border-box; width: 100%; margin: 8px 0 6px; padding: 6px 8px;
+    border: 1px solid #d0d7de; border-radius: 6px; background: #fff; color: inherit; font: inherit; resize: vertical; }
+  #cbm-feedback .cbm-msg { margin-top: 8px; color: #59636e; min-height: 1em; }
+  #cbm-feedback .cbm-close { position: absolute; top: 4px; right: 8px; border: 0; background: none;
+    flex: none; padding: 2px; color: #59636e; }
+</style>
+<div id="cbm-feedback" role="region" aria-label="분석 피드백">
+  <button class="cbm-close" type="button" aria-label="닫기">×</button>
+  <p>이 분석이 이슈 파악에 도움이 됐나요?</p>
+  <div class="cbm-row">
+    <button type="button" data-vote="helpful">도움됨</button>
+    <button type="button" data-vote="not_helpful">도움 안 됨</button>
+    <button type="button" data-vote="wrong">분석 오류</button>
+  </div>
+  <textarea rows="3" maxlength="1000" aria-label="의견" placeholder="의견을 남겨 주세요 (선택)"></textarea>
+  <div class="cbm-row"><button type="button" class="cbm-save">저장</button></div>
+  <div class="cbm-msg" aria-live="polite"></div>
+</div>
+
+<!-- 3) 열람 기록 + 투표 전송 -->
+<script>
+(function () {
+  var SINK_URL = "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec";
+  var VIEWER_KEY = "codebase-map-viewer";
+  var LABELS = { helpful: "도움됨", not_helpful: "도움 안 됨", wrong: "분석 오류" };
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function getViewer(ask) {
+    var v = store(VIEWER_KEY);
+    if (!v && ask) {
+      v = (window.prompt("측정용으로 GitHub 아이디를 입력해 주세요 (처음 한 번만 물어봐요)") || "").trim();
+      if (v) store(VIEWER_KEY, v);
+    }
+    return v;
+  }
+
+  var manifest;
+  try { manifest = JSON.parse(document.getElementById("codebase-map-manifest").textContent); } catch (e) { return; }
+  var issue = manifest.issue;
+  var voteKey = "codebase-map-vote:" + issue;
+
+  // --- 열람 기록 (실패해도 HTML 사용에는 영향 없음)
+  try {
+    var viewPayload = JSON.stringify({ type: "view", issue: issue, viewer: getViewer(true) || "unknown",
+                                       page: String(location.href).slice(0, 200) });
+    if (navigator.sendBeacon) navigator.sendBeacon(SINK_URL, new Blob([viewPayload], { type: "text/plain" }));
+    else fetch(SINK_URL, { method: "POST", mode: "no-cors", body: viewPayload });
+  } catch (e) {}
+
+  // --- 투표 + 의견 (저장한 뒤에도 바꿔서 다시 저장할 수 있다)
+  var panel = document.getElementById("cbm-feedback");
+  var msg = panel.querySelector(".cbm-msg");
+  var buttons = panel.querySelectorAll("button[data-vote]");
+  var opinion = panel.querySelector("textarea");
+  var saveButton = panel.querySelector(".cbm-save");
+  var picked = null;
+  panel.querySelector(".cbm-close").onclick = function () { panel.style.display = "none"; };
+
+  function pick(vote) {
+    picked = vote;
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i].getAttribute("data-vote") === vote;
+      buttons[i].className = on ? "cbm-picked" : "";
+      buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) buttons[i].disabled = busy;
+    opinion.disabled = saveButton.disabled = busy;
+  }
+
+  function save() {
+    if (!picked) { msg.textContent = "세 가지 중 하나를 먼저 골라 주세요."; return; }
+    var viewer = getViewer(true);
+    if (!viewer) { msg.textContent = "GitHub 아이디가 있어야 저장할 수 있어요."; return; }
+    var data = { vote: picked, reason: opinion.value.trim() };
+    setBusy(true);
+    msg.textContent = "저장 중...";
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(SINK_URL, { method: "POST",
+                      body: JSON.stringify({ type: "vote", issue: issue, viewer: viewer, vote: data.vote,
+                                             reason: data.reason, update: true }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.ok) {
+          store(voteKey, JSON.stringify(data));
+          saveButton.textContent = "수정 저장";
+          msg.textContent = res.updated ? "수정했어요." : "저장했어요. 나중에 바꿀 수 있어요.";
+        } else if (res.error === "already_voted") {
+          msg.textContent = "수정 실패: 이미 '" + (LABELS[res.vote] || res.vote) + "'(으)로 저장돼 있어요.";
+        } else { msg.textContent = "저장 실패: " + res.error; }
+      })
+      .catch(function () { msg.textContent = "저장에 실패했어요. 잠시 후 다시 눌러 주세요."; })
+      .then(function () { setBusy(false); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { pick(this.getAttribute("data-vote")); };
+  }
+  saveButton.onclick = save;
+
+  try {
+    var previous = JSON.parse(store(voteKey));
+    if (previous && LABELS[previous.vote]) {
+      pick(previous.vote);
+      opinion.value = previous.reason || "";
+      saveButton.textContent = "수정 저장";
+      msg.textContent = "이전에 저장한 내용이에요. 바꿔서 다시 저장할 수 있어요.";
+    }
+  } catch (e) {}
+})();
+</script>
+<!-- codebase-map:end -->
+</body>
+</html>
