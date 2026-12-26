@@ -1,14 +1,19 @@
 {
   "issue": 59,
   "revision": 1,
-  "status": "waiting_review",
+  "status": "approved",
   "code_repo": "open-metadata/OpenMetadata",
   "code_sha": "98652e9b5b12c87fcdf67e82eee490190160b5c0",
   "doc": "docs/issues/59-fk-relationship-type-not-saved.html",
   "doc_url": "https://kub938.github.io/kb-benchmark/issues/59-fk-relationship-type-not-saved.html",
   "solution_doc": "docs/solutions/59-fk-relationship-type-not-saved.html",
   "solution_url": "https://kub938.github.io/kb-benchmark/solutions/59-fk-relationship-type-not-saved.html",
-  "approved": null,
+  "approved": {
+    "at": "2026-12-26T09:44:05Z",
+    "revision": 1,
+    "request": "",
+    "test_hashes_sha256": "5159601f970c1be09367ed439cbfbde4db3f3fdf13ee491b90c5884aaba9e832"
+  },
   "comment_id": 8084542233,
   "blocked": ""
 }
