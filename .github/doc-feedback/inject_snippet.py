@@ -58,13 +58,19 @@ def strip_existing(html: str) -> str:
     return html
 
 
-def inject(html: str, manifest: dict, sink_url: str) -> str:
-    html = strip_existing(html)
+def feedback_block(manifest: dict, sink_url: str, question: str, wrong_label: str) -> str:
+    """열람 기록과 의견 버튼. 해결 방안 문서(render_solution_page.py)도 함께 쓴다."""
     snippet = (HERE / "snippet.html").read_text(encoding="utf-8")
     # </script> 가 JSON 안에 들어가 스크립트를 끊지 않도록 '/' 이스케이프
     manifest_json = json.dumps(manifest, ensure_ascii=False).replace("</", "<\\/")
-    snippet = snippet.replace("__MANIFEST_JSON__", manifest_json).replace("__SINK_URL__", sink_url)
-    snippet = MARK_START + "\n" + snippet.strip() + "\n" + MARK_END
+    for name, value in (("__SINK_URL__", sink_url), ("__QUESTION__", question), ("__WRONG_LABEL__", wrong_label), ("__MANIFEST_JSON__", manifest_json)):
+        snippet = snippet.replace(name, value)
+    return MARK_START + "\n" + snippet.strip() + "\n" + MARK_END
+
+
+def inject(html: str, manifest: dict, sink_url: str) -> str:
+    html = strip_existing(html)
+    snippet = feedback_block(manifest, sink_url, "이 분석이 이슈 파악에 도움이 됐나요?", "분석 오류")
     idx = html.lower().rfind("</body>")
     if idx == -1:
         return html + "\n" + snippet

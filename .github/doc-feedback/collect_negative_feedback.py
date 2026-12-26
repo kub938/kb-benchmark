@@ -14,8 +14,8 @@ from pathlib import Path
 
 from sink import load_config, sink_post
 
-TARGETS = {"issue-explainer": "이슈 분석", "issue-doc-writer": "문서 작성"}
-NEGATIVE = {"not_helpful": "도움 안 됨", "wrong": "분석 오류"}
+TARGETS = {"issue-explainer": "이슈 분석", "issue-doc-writer": "문서 작성", "issue-solution-planner": "해결 방안", "issue-test-writer": "테스트 작성"}
+NEGATIVE = {"not_helpful": "도움 안 됨", "wrong": "내용 오류"}
 
 
 def moment(text):
@@ -34,7 +34,9 @@ def collect(folder):
     since = datetime.now(timezone.utc) - timedelta(weeks=cfg["feedback_weeks"])
     votes = [v for v in res["rows"] if moment(v["received_at"]) >= since]
     picked = [v for v in votes if v["vote"] in NEGATIVE and v["reason"].strip()]
-    opinions = [{"id": f"o{n}", "issue": v["issue"], "vote": NEGATIVE[v["vote"]], "reason": v["reason"].strip().lstrip("'")} for n, v in enumerate(picked, 1)]
+    # 해결 방안 문서의 의견은 키가 다르다. 같은 이슈의 두 문서를 서로 다른 이슈로 세지 않게 맞춘다
+    solution, analysis = cfg["solution_key_prefix"], cfg["issue_key_prefix"]
+    opinions = [{"id": f"o{n}", "issue": v["issue"].replace(solution, analysis, 1), "document": "해결 방안" if v["issue"].startswith(solution) else "이슈 설명", "vote": NEGATIVE[v["vote"]], "reason": v["reason"].strip().lstrip("'")} for n, v in enumerate(picked, 1)]
     # 지금 적용 중인 개선안이 머지되기 전과 후를 비교한다
     applied = os.environ.get("APPLIED_AT")
     stats = {"weeks": cfg["feedback_weeks"], "all": rate(votes), "applied_at": applied or None}
@@ -121,7 +123,7 @@ def apply(negative, stats, proposal, folder, body):
         if min(stats["before"]["votes"], stats["after"]["votes"]) < 10:
             effect += "\n- 투표가 10건이 안 되는 구간이 있어 효과를 판단하기는 어렵습니다."
     gone = "### 지운 규칙\n\n" + "\n".join(f"- {r['rule']} (이유: {re.sub(r'[<>@]|https?:', '', reasons.get(r['id'], ''))[:200]})" for r in removed) if removed else ""
-    parts = ["이슈 설명 문서에 남은 부정 의견 가운데 여러 이슈에서 되풀이된 것을 프롬프트 개선안으로 정리했습니다. **머지하면 다음 이슈부터 적용됩니다.**",
+    parts = ["이슈 설명 문서와 해결 방안 문서에 남은 부정 의견 가운데 여러 이슈에서 되풀이된 것을 프롬프트 개선안으로 정리했습니다. **머지하면 다음 이슈부터 적용됩니다.**",
              table("더한 규칙", added), table("고친 규칙", edited), gone, "### 의견 현황\n\n" + effect,
              "의견은 누구나 남길 수 있으니 규칙이 맞는지 확인하고 머지해 주세요. 필요 없는 규칙은 `improvements.json`과 같은 이름의 `.md` 파일에서 함께 지우면 됩니다."]
     Path(body).write_text("\n\n".join(p for p in parts if p) + "\n", encoding="utf-8")

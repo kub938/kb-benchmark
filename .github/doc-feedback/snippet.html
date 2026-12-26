@@ -21,13 +21,13 @@
   #cbm-feedback .cbm-close { position: absolute; top: 4px; right: 8px; border: 0; background: none;
     flex: none; padding: 2px; color: #59636e; }
 </style>
-<div id="cbm-feedback" role="region" aria-label="분석 피드백">
+<div id="cbm-feedback" role="region" aria-label="문서 의견">
   <button class="cbm-close" type="button" aria-label="닫기">×</button>
-  <p>이 분석이 이슈 파악에 도움이 됐나요?</p>
+  <p>__QUESTION__</p>
   <div class="cbm-row">
     <button type="button" data-vote="helpful">도움됨</button>
     <button type="button" data-vote="not_helpful">도움 안 됨</button>
-    <button type="button" data-vote="wrong">분석 오류</button>
+    <button type="button" data-vote="wrong">__WRONG_LABEL__</button>
   </div>
   <textarea rows="3" maxlength="1000" aria-label="의견" placeholder="의견을 남겨 주세요 (선택)"></textarea>
   <div class="cbm-row"><button type="button" class="cbm-save">저장</button></div>
@@ -39,7 +39,7 @@
 (function () {
   var SINK_URL = "__SINK_URL__";
   var VIEWER_KEY = "codebase-map-viewer";
-  var LABELS = { helpful: "도움됨", not_helpful: "도움 안 됨", wrong: "분석 오류" };
+  var LABELS = { helpful: "도움됨", not_helpful: "도움 안 됨", wrong: "__WRONG_LABEL__" };
 
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
 

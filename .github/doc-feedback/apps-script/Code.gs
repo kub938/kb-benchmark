@@ -4,6 +4,7 @@
  * 시트 (없으면 자동 생성)
  *   view       : HTML 열람 기록                 (브라우저, 토큰 없음)
  *   vote       : 도움됨/도움 안 됨/분석 오류 투표 (브라우저, 토큰 없음, 1인 1이슈 1표, 수정 가능)
+ *                issue 가 KB-번호면 이슈 설명 문서, KBS-번호면 해결 방안 문서의 의견이다
  *                reason 열에 의견을 저장한다. 수정하면 같은 행을 덮어쓰므로 마지막 값만 남는다
  *   manifest   : HTML이 가리킨 파일 목록        (HTML 생성 파이프라인)
  *   result     : 해결된 이슈별 측정 결과        (GitHub Actions, PR 머지 시)
@@ -38,6 +39,7 @@ const PUBLIC_TYPES = ['view', 'vote', 'user_review']; // user_review 는 비밀�
 const REVIEW_ACTIONS = ['reanalyze', 'rewrite-tests', 'implement'];
 const REVIEW_REPOSITORY = 'kub938/kb-benchmark';
 const REVIEW_ISSUE_RE = /^KB-(\d+)$/;
+const VOTE_ISSUE_RE = /^KBS?-\d+$/; // 이 저장소의 이슈 설명 문서와 해결 방안 문서
 const MAX_WRONG_PASSWORDS = 5;
 const LOCK_SECONDS = 600;
 const VOTES = ['helpful', 'not_helpful', 'wrong'];
@@ -156,7 +158,7 @@ function userReview_(body) {
 function readVotes_(body) {
   if (!authorized_(body.token)) return { ok: false, error: 'unauthorized' };
   const rows = sheet_('vote').getDataRange().getValues().slice(1)
-    .filter(function (r) { return REVIEW_ISSUE_RE.test(String(r[1])); })
+    .filter(function (r) { return VOTE_ISSUE_RE.test(String(r[1])); })
     .map(function (r) {
       return { received_at: r[0] instanceof Date ? r[0].toISOString() : r[0], issue: r[1], vote: r[3], reason: String(r[4] || '') };
     });

@@ -73,6 +73,14 @@
   pre code { background: none; padding: 0; display: block; font-size: 13px; }
   .diff-add { background: rgba(46,160,67,.16); display: inline-block; min-width: 100%; }
   .diff-del { background: rgba(209,36,47,.14); display: inline-block; min-width: 100%; }
+  /* 의견 패널은 검토 버튼을 가리지 않게 문서 안에 둔다 */
+  #feedback #cbm-feedback { position: static; width: auto; box-shadow: none; padding: 18px 20px; font: inherit;
+    background: var(--surface); color: var(--text); border-color: var(--border); }
+  #feedback #cbm-feedback .cbm-close { display: none; }
+  #feedback #cbm-feedback button { flex: 0 1 auto; padding: 8px 14px; background: var(--bg); border-color: var(--border); }
+  #feedback #cbm-feedback button.cbm-picked { background: var(--accent-soft); border-color: var(--accent); }
+  #feedback #cbm-feedback textarea { background: var(--bg); border-color: var(--border); margin: 12px 0 8px; padding: 8px 10px; }
+  #feedback #cbm-feedback .cbm-msg { color: var(--muted); font-size: 14px; }
   footer { margin-top: 56px; color: var(--muted); font-size: 13px; }
   @media (max-width: 560px) { main { padding-top: 24px; } h1 { font-size: 24px; } .criteria li { grid-template-columns: 1fr; gap: 2px; } }
 </style>
