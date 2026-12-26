@@ -71,11 +71,13 @@
 - 쓰는 스키마 (8): schema:entity/feed/ announcement.json, conversation.json; schema:entity/tasks/ task.json; schema:entity/teams/ team.json, user.json; schema:events/ eventSubscription.json; schema:type/ changeEvent.json, include.json
 
 ## OwnerRecipientResolver.java
+- 설명: OWNERS 카테고리 수신자 결정 전략. ChangeEvent 경로는 AlertsRuleEvaluator.getEntity 로 이벤트에 실린 엔티티의 owners 만 읽고 저장소를 다시 읽지 않는다. ID 경로(resolve(UUID...))와 stored() 는 Entity.getEntity 로 owners 를 읽는다. RecipientResolver 와 LineageBasedDownstreamHandler 가 호출하고 Principals 로 사용자·팀 수신자를 만든다.
 - 이 파일을 씀 (1): service:alerting/audience/ RecipientResolver.java
 - 이 파일이 씀 (11): service:/ Entity.java; service:alerting/audience/ AddressDirectory.java, Lookup.java, Principals.java, RecipientResolutionStrategy.java, Recipients.java, TeamRecipientResolver.java, UserRecipientResolver.java; service:alerting/matching/ AlertsRuleEvaluator.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java, SubscriptionAction.java
 - 쓰는 스키마 (5): schema:entity/tasks/ task.json; schema:events/ eventSubscription.json; schema:type/ changeEvent.json, entityReference.json, include.json
 
 ## Principals.java
+- 설명: EntityReference 목록에서 user/team ID 를 골라 UserRecipientResolver, TeamRecipientResolver 로 수신자를 만든다. 목록이 null 이면 listOrEmpty 로 빈 결과가 된다. OwnerRecipientResolver 와 FollowerRecipientResolver 가 쓴다.
 - 이 파일을 씀 (3): service:alerting/audience/ AssigneeRecipientResolver.java, FollowerRecipientResolver.java, OwnerRecipientResolver.java
 - 이 파일이 씀 (6): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:alerting/audience/ AddressDirectory.java, Recipients.java, TeamRecipientResolver.java, UserRecipientResolver.java
 - 쓰는 스키마 (1): schema:type/ entityReference.json
