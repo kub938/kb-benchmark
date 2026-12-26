@@ -24,6 +24,8 @@ import { buildDomainFilter } from '../utils/elasticsearchQueryBuilder';
 import { getTermQuery } from '../utils/SearchPureUtils';
 import { searchQuery } from './searchAPI';
 
+import { getVersionETag } from '../utils/ETagUtils';
+
 import { isAxiosError } from 'axios';
 import type { Operation } from 'fast-json-patch';
 import type { AIApplication } from '../generated/entity/ai/aiApplication';
