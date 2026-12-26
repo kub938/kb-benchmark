@@ -25,6 +25,8 @@ import static org.openmetadata.service.Entity.FIELD_OWNERS;
 import static org.openmetadata.service.Entity.FIELD_TAGS;
 import static org.openmetadata.service.resources.tags.TagLabelUtil.addDerivedTags;
 import static org.openmetadata.service.resources.tags.TagLabelUtil.addDerivedTagsGracefully;
+import static org.openmetadata.service.resources.tags.TagLabelUtil.addDerivedTagsWithPreFetched;
+import static org.openmetadata.service.resources.tags.TagLabelUtil.batchFetchDerivedTagsGracefully;
 import static org.openmetadata.service.resources.tags.TagLabelUtil.checkMutuallyExclusiveForUserAppliedTags;
 import static org.openmetadata.service.util.EntityUtil.taskMatch;
 
@@ -170,7 +172,8 @@ public class PipelineRepository extends EntityRepository<Pipeline> {
       return;
     }
 
-    if (fields.contains(FIELD_TAGS) || fields.contains(FIELD_OWNERS)) {
+    // When tags are requested, the FIELD_TAGS field fetcher has already handled the tasks
+    if (fields.contains(FIELD_OWNERS) && !fields.contains(FIELD_TAGS)) {
       fetchAndSetTaskFieldsInBulk(pipelines, fields);
     }
 
@@ -201,15 +204,11 @@ public class PipelineRepository extends EntityRepository<Pipeline> {
 
     // Then, if tasks field is requested, also handle task-level tags and owners
     if (fields.contains("tasks")) {
-      // Use bulk tag and owner fetching for all pipeline tasks
-      for (Pipeline pipeline : pipelines) {
-        if (pipeline.getTasks() != null) {
-          // Still need individual calls here as tasks don't have bulk fetching pattern
-          // This is better than the original N+N pattern we had
-          getTaskTags(fields.contains(FIELD_TAGS), pipeline.getTasks());
-          getTaskOwners(fields.contains(FIELD_OWNERS), pipeline.getTasks());
-        }
-      }
+      // Tags of every task across all pipelines are looked up together; owners are read per task
+      List<Task> allTasks =
+          pipelines.stream().flatMap(pipeline -> listOrEmpty(pipeline.getTasks()).stream()).toList();
+      getTaskTags(fields.contains(FIELD_TAGS), allTasks);
+      getTaskOwners(fields.contains(FIELD_OWNERS), allTasks);
     }
   }
 
@@ -834,10 +833,23 @@ public class PipelineRepository extends EntityRepository<Pipeline> {
   }
 
   private void getTaskTags(boolean setTags, List<Task> tasks) {
-    for (Task t : listOrEmpty(tasks)) {
-      if (t.getTags() == null || t.getTags().isEmpty()) {
-        t.setTags(setTags ? getTags(t.getFullyQualifiedName()) : t.getTags());
-      }
+    if (!setTags) {
+      return;
+    }
+    List<Task> untaggedTasks =
+        listOrEmpty(tasks).stream().filter(task -> nullOrEmpty(task.getTags())).toList();
+    if (untaggedTasks.isEmpty()) {
+      return;
+    }
+
+    Map<String, List<TagLabel>> tagsByTask =
+        batchFetchTags(untaggedTasks.stream().map(Task::getFullyQualifiedName).toList());
+    Map<String, List<TagLabel>> derivedTags =
+        batchFetchDerivedTagsGracefully(tagsByTask.values().stream().flatMap(List::stream).toList());
+    for (Task task : untaggedTasks) {
+      task.setTags(
+          addDerivedTagsWithPreFetched(
+              tagsByTask.get(task.getFullyQualifiedName()), derivedTags));
     }
   }
 
