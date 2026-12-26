@@ -1,14 +1,19 @@
 {
   "issue": 58,
   "revision": 1,
-  "status": "waiting_review",
+  "status": "approved",
   "code_repo": "open-metadata/OpenMetadata",
   "code_sha": "98652e9b5b12c87fcdf67e82eee490190160b5c0",
   "doc": "docs/issues/58-v1104-migration-failure-marked-success.html",
   "doc_url": "https://kub938.github.io/kb-benchmark/issues/58-v1104-migration-failure-marked-success.html",
   "solution_doc": "docs/solutions/58-v1104-migration-failure-marked-success.html",
   "solution_url": "https://kub938.github.io/kb-benchmark/solutions/58-v1104-migration-failure-marked-success.html",
-  "approved": null,
+  "approved": {
+    "at": "2026-12-26T09:43:47Z",
+    "revision": 1,
+    "request": "",
+    "test_hashes_sha256": "15895b4f4111f1e36ffd490dd2243b633d14da57d5c0e5ff925c405f7592a841"
+  },
   "comment_id": 8084539963,
   "blocked": ""
 }
