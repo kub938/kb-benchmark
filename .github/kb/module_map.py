@@ -11,6 +11,7 @@
   refresh <코드> <관계도>                현재 코드로 관계를 계산하고 설명을 붙인다
   expand  <코드> <관계도> <선택> <출력>  고른 모듈과 직접 이어진 파일을 후보로 펼친다
   merge   <코드> <관계도> <이슈 폴더> <기록>...  읽은 파일의 설명만 골라 저장한다
+  check   <코드> <후보 파일> <기록>      분석한 Claude 가 후보 파일을 끝까지 읽었는지 확인한다
 
 refresh 와 expand 는 환경 변수 CALLS 에 적힌 파일(calls 의 출력)이 있으면 관계에 더한다. 변수의 타입으로만
 알 수 있는 호출(dao.relationshipDAO().find())은 이름이 코드에 나오지 않아 code_relations.py 로는 찾지 못한다.
@@ -666,5 +667,28 @@ def cmd_merge(args):
     print(json.dumps(dict(stats), ensure_ascii=False))
 
 
+def cmd_check(args):
+    """읽지 않았으면 경고만 남긴다. 결과의 줄 번호로 어디까지 읽었는지 센다."""
+    root, candidates = Path(args[0]).resolve(), Path(args[1])
+    asked, lines = set(), set()
+    for message in load(args[2], []) or []:
+        content = (message.get("message") or {}).get("content")
+        for block in content if isinstance(content, list) else ():
+            if not isinstance(block, dict):
+                continue
+            if block.get("type") == "tool_use" and block.get("name") == "Read":
+                if (root / str((block.get("input") or {}).get("file_path") or "")) == root / candidates:
+                    asked.add(block.get("id"))
+            elif block.get("type") == "tool_result" and block.get("tool_use_id") in asked and not block.get("is_error"):
+                text = block.get("content")
+                text = text if isinstance(text, str) else "\n".join(b.get("text", "") for b in text or [])
+                lines |= {int(n) for n in re.findall(r"^\s*(\d+)[\t→]", text, re.M)}
+    total = len((root / candidates).read_text(encoding="utf-8").splitlines())
+    read = len(lines & set(range(1, total + 1)))
+    if read < total:
+        print(f"::warning::이슈 분석이 모듈맵 후보 {total}줄 가운데 {read}줄만 읽음", file=sys.stderr)
+    print(f"모듈맵 후보 파일: {total}줄 가운데 {read}줄 읽음" + (" ⚠️" if read < total else "") + "\n")
+
+
 if __name__ == "__main__":
-    {"calls": cmd_calls, "plan": cmd_plan, "areas": cmd_areas, "collect": cmd_collect, "refresh": cmd_refresh, "expand": cmd_expand, "merge": cmd_merge}[sys.argv[1]](sys.argv[2:])
+    {"calls": cmd_calls, "plan": cmd_plan, "areas": cmd_areas, "collect": cmd_collect, "refresh": cmd_refresh, "expand": cmd_expand, "merge": cmd_merge, "check": cmd_check}[sys.argv[1]](sys.argv[2:])
