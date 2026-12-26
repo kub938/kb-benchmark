@@ -1919,6 +1919,103 @@ class K8sPipelineClientTest {
   }
 
   @Test
+  void testRunPipelineWithOMJobOperatorSetsImagePullSecretsOnExitHandler() throws Exception {
+    K8sPipelineClient configured = createClientWithImagePullSecrets();
+    stubOMJobCreation();
+
+    PipelineServiceClientResponse response =
+        configured.runPipeline(createTestPipeline("test-pipeline", null), testService);
+
+    assertEquals(200, response.getCode());
+    assertImagePullSecretsOnBothPods(captureCreatedOMJobs(1).get(0).path("spec"));
+  }
+
+  @Test
+  void testCronOMJobSetsImagePullSecretsOnExitHandler() throws Exception {
+    K8sPipelineClient configured = createClientWithImagePullSecrets();
+
+    CronOMJob cronOMJob =
+        configured.buildCronOMJob(createTestPipeline("test-pipeline", "0 * * * *"));
+
+    assertImagePullSecretsOnBothPods(toJson(cronOMJob.toMap()).at("/spec/omJobSpec"));
+  }
+
+  @Test
+  void testRunApplicationFlowWithOMJobOperatorSetsImagePullSecretsOnExitHandler() throws Exception {
+    K8sPipelineClient configured = createClientWithImagePullSecrets();
+    stubOMJobCreation();
+
+    PipelineServiceClientResponse response =
+        configured.runApplicationFlow(createTestApplication("Query Runner"));
+
+    assertEquals(200, response.getCode());
+    assertImagePullSecretsOnBothPods(captureCreatedOMJobs(1).get(0).path("spec"));
+  }
+
+  @Test
+  void testOMJobPodsHaveNoImagePullSecretsWhenNotConfigured() throws Exception {
+    K8sPipelineClient configured = createClientWithUseOMJobOperator(true);
+    stubOMJobCreation();
+
+    configured.runPipeline(createTestPipeline("test-pipeline", null), testService);
+    configured.runApplicationFlow(createTestApplication("Query Runner"));
+    CronOMJob cronOMJob =
+        configured.buildCronOMJob(createTestPipeline("test-pipeline", "0 * * * *"));
+
+    List<JsonNode> omJobs = captureCreatedOMJobs(2);
+    for (JsonNode spec :
+        List.of(
+            omJobs.get(0).path("spec"),
+            omJobs.get(1).path("spec"),
+            toJson(cronOMJob.toMap()).at("/spec/omJobSpec"))) {
+      for (String podSpec : List.of("mainPodSpec", "exitHandlerSpec")) {
+        assertTrue(spec.path(podSpec).has("command"));
+        assertFalse(spec.path(podSpec).has("imagePullSecrets"));
+      }
+    }
+  }
+
+  private K8sPipelineClient createClientWithImagePullSecrets() {
+    return createClientWithParams(
+        Map.of("useOMJobOperator", "true", "imagePullSecrets", "registry-a,registry-b"));
+  }
+
+  private void stubOMJobCreation() throws ApiException {
+    when(customObjectsApi.createNamespacedCustomObject(
+            eq("pipelines.openmetadata.org"), eq("v1"), eq(NAMESPACE), eq("omjobs"), any()))
+        .thenReturn(createCustomObjectRequest);
+    when(createCustomObjectRequest.execute()).thenReturn(Map.of("status", "created"));
+  }
+
+  private List<JsonNode> captureCreatedOMJobs(int count) throws IOException {
+    ArgumentCaptor<Object> captor = ArgumentCaptor.forClass(Object.class);
+    verify(customObjectsApi, times(count))
+        .createNamespacedCustomObject(
+            eq("pipelines.openmetadata.org"),
+            eq("v1"),
+            eq(NAMESPACE),
+            eq("omjobs"),
+            captor.capture());
+    List<JsonNode> omJobs = new java.util.ArrayList<>();
+    for (Object omJob : captor.getAllValues()) {
+      omJobs.add(toJson(omJob));
+    }
+    return omJobs;
+  }
+
+  private static JsonNode toJson(Object resource) throws IOException {
+    return new ObjectMapper().readTree(JSON.serialize(resource));
+  }
+
+  private static void assertImagePullSecretsOnBothPods(JsonNode omJobSpec) {
+    List<String> expected = List.of("registry-a", "registry-b");
+    assertEquals(
+        expected, omJobSpec.at("/mainPodSpec/imagePullSecrets").findValuesAsText("name"));
+    assertEquals(
+        expected, omJobSpec.at("/exitHandlerSpec/imagePullSecrets").findValuesAsText("name"));
+  }
+
+  @Test
   void testToggleIngestionWithOMJobOperatorKeepsAPausedCronOMJobPausedOnARepeatedPause()
       throws Exception {
     final K8sPipelineClient clientWithOMJob = createClientWithUseOMJobOperator(true);
