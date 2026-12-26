@@ -1,0 +1,12 @@
+{
+  "files": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/TestCaseResultIndex.java",
+    "openmetadata-spec/src/main/resources/elasticsearch/en/test_case_result_index_mapping.json",
+    "openmetadata-spec/src/main/resources/elasticsearch/ko/test_case_result_index_mapping.json",
+    "openmetadata-spec/src/main/resources/elasticsearch/jp/test_case_result_index_mapping.json",
+    "openmetadata-spec/src/main/resources/elasticsearch/ru/test_case_result_index_mapping.json",
+    "openmetadata-spec/src/main/resources/elasticsearch/zh/test_case_result_index_mapping.json",
+    "openmetadata-service/src/main/java/org/openmetadata/service/search/TestCaseResultDomains.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/search/SearchRepository.java"
+  ]
+}

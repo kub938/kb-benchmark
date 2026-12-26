@@ -1,0 +1,12 @@
+{
+  "issue": 103,
+  "revision": 0,
+  "status": "analyzed",
+  "code_repo": "open-metadata/OpenMetadata",
+  "code_sha": "fef58a01bf80d02c8e743522228e07424db074d2",
+  "doc": "docs/issues/103-data-product-filter-status-zero.html",
+  "doc_url": "https://kub938.github.io/kb-benchmark/issues/103-data-product-filter-status-zero.html",
+  "solution_doc": "docs/solutions/103-data-product-filter-status-zero.html",
+  "solution_url": "https://kub938.github.io/kb-benchmark/solutions/103-data-product-filter-status-zero.html",
+  "approved": null
+}

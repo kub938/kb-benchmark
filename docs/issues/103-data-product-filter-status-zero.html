@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#103 데이터 제품으로 필터를 걸면 "Test Case Status"가 항상 0으로 나옴</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }
+  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; }
+  .ln { color: var(--muted); user-select: none; display: inline-block; width: 3ch; text-align: right; margin-right: 12px; }
+  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }
+  .diagram { overflow-x: auto; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .diagram svg text { fill: var(--text); font: 13px -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }
+  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .diagram svg text.edge-label { fill: var(--muted); font-size: 11px; }
+  .legend { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+  .legend .swatch { width: 14px; height: 14px; border-radius: 3px; background: var(--hot-soft); border: 1.5px solid var(--hot); }
+  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }
+  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  ol.flow li.hot { border-left-color: var(--hot); }
+  ol.flow li.hot::before { background: var(--hot); color: #fff; }
+  ul.files { padding-left: 18px; overflow-wrap: anywhere; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">
+    <span><a href="https://github.com/kub938/kb-benchmark/issues/103">이슈 #103</a></span>
+    <span>작성 기준 커밋 <code>fef58a01</code></span>
+    <span>2026-12-26</span>
+  </div>
+  <h1>데이터 제품으로 필터를 걸면 "Test Case Status"가 항상 0으로 나옴</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card">
+    <dl>
+      <dt>문제</dt><dd>데이터 품질 대시보드에서 데이터 제품(Data Product)으로 필터를 걸면 "Test Case Status" 패널의 성공·중단·실패가 모두 0으로 나온다. "Test Case Results" 카드를 포함한 다른 패널은 값이 나오고, 필터를 지우면 정상 값이 나온다. 색인을 다시 만들어도 같다.</dd>
+      <dt>문제 원인</dt><dd>
+        <ol>
+          <li>영역 차트는 <code>testCaseResult</code> 인덱스를 <code>testCase.dataProducts.fullyQualifiedName</code> 조건으로 조회한다. <a href="https://github.com/open-metadata/OpenMetadata/blob/fef58a01bf80d02c8e743522228e07424db074d2/openmetadata-ui/src/main/resources/ui/src/rest/dataQualityDashboardAPI.ts#L257-L261">dataQualityDashboardAPI.ts:257-261</a></li>
+          <li>서버는 <code>testCaseResult</code> 문서를 만들 때 <code>dataProducts</code> 를 읽지 않아 조건에 맞는 문서가 없다. <a href="https://github.com/open-metadata/OpenMetadata/blob/fef58a01bf80d02c8e743522228e07424db074d2/openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/TestCaseResultIndex.java#L56-L61">TestCaseResultIndex.java:56-61</a></li>
+        </ol>
+      </dd>
+      <dt>결과</dt><dd>데이터 제품으로 필터를 건 대시보드에서 상태별 영역 차트가 항상 0(또는 빈 차트)이 되어, 같은 화면의 "Test Case Results" 카드 수치와 모순된다. 데이터 제품 단위의 품질 추이를 볼 수 없다. 도메인 필터는 <code>testCase.domains</code> 가 색인돼 있어 영향이 없다.</dd>
+    </dl>
+  </div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 880 680" role="img" aria-label="모듈 관계도">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+
+      <g class="node"><rect x="260" y="10" width="360" height="46" rx="8"/><text x="440" y="29" text-anchor="middle">DataQualityProvider /</text><text x="440" y="47" text-anchor="middle">useDataQualityDashboardFilters</text></g>
+      <path class="edge" d="M440,56 L440,96" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="450" y="80">dataProductFqns</text>
+      <g class="node"><rect x="300" y="96" width="280" height="40" rx="8"/><text x="440" y="121" text-anchor="middle">DqDashboardSectionContent</text></g>
+
+      <path class="edge" d="M380,136 L220,180" marker-end="url(#arrow)"/>
+      <path class="edge" d="M500,136 L660,180" marker-end="url(#arrow)"/>
+      <g class="node"><rect x="70" y="180" width="300" height="46" rx="8"/><text x="220" y="199" text-anchor="middle">TestCaseStatusPieChartWidget</text><text x="220" y="217" text-anchor="middle">"Test Case Results" (정상)</text></g>
+      <g class="node"><rect x="510" y="180" width="300" height="46" rx="8"/><text x="660" y="199" text-anchor="middle">TestCaseStatusAreaChartWidget</text><text x="660" y="217" text-anchor="middle">"Test Case Status" (증상)</text></g>
+
+      <path class="edge" d="M220,226 L220,270" marker-end="url(#arrow)"/>
+      <path class="edge" d="M660,226 L660,270" marker-end="url(#arrow)"/>
+      <g class="node"><rect x="70" y="270" width="300" height="46" rx="8"/><text x="220" y="289" text-anchor="middle">dataQualityDashboardAPI</text><text x="220" y="307" text-anchor="middle">fetchTestCaseSummary</text></g>
+      <g class="node"><rect x="510" y="270" width="300" height="46" rx="8"/><text x="660" y="289" text-anchor="middle">dataQualityDashboardAPI</text><text x="660" y="307" text-anchor="middle">fetchTestCaseStatusMetricsByDays</text></g>
+
+      <path class="edge" d="M330,316 L390,356" marker-end="url(#arrow)"/>
+      <path class="edge" d="M550,316 L490,356" marker-end="url(#arrow)"/>
+      <g class="node"><rect x="290" y="356" width="300" height="46" rx="8"/><text x="440" y="375" text-anchor="middle">DataQualityPureUtils</text><text x="440" y="393" text-anchor="middle">buildMustEsFilterForDataProducts</text></g>
+
+      <path class="edge" d="M160,316 L160,450" marker-end="url(#arrow)"/>
+      <path class="edge" d="M720,316 L720,450" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="152" y="424" text-anchor="end">집계 요청 (추정)</text>
+      <text class="edge-label" x="728" y="424">집계 요청 (추정)</text>
+      <g class="node"><rect x="70" y="450" width="300" height="40" rx="8"/><text x="220" y="475" text-anchor="middle">testCase 인덱스</text></g>
+      <g class="node"><rect x="510" y="450" width="300" height="40" rx="8"/><text x="660" y="475" text-anchor="middle">testCaseResult 인덱스</text></g>
+
+      <path class="edge" d="M220,534 L220,490" marker-end="url(#arrow)"/>
+      <path class="edge" d="M660,534 L660,490" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="230" y="516">dataProducts 포함</text>
+      <text class="edge-label" x="670" y="516">dataProducts 없음</text>
+      <g class="node"><rect x="70" y="534" width="300" height="40" rx="8"/><text x="220" y="559" text-anchor="middle">TestCaseIndex</text></g>
+      <g class="node hot"><rect x="510" y="534" width="300" height="40" rx="8"/><text x="660" y="559" text-anchor="middle">TestCaseResultIndex</text></g>
+
+      <path class="edge" d="M555,624 L600,574" marker-end="url(#arrow)"/>
+      <path class="edge" d="M765,624 L720,574" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="568" y="600" text-anchor="end">색인 쓰기</text>
+      <text class="edge-label" x="752" y="600">domains 재조정</text>
+      <g class="node"><rect x="470" y="624" width="180" height="40" rx="8"/><text x="560" y="649" text-anchor="middle">SearchRepository</text></g>
+      <g class="node"><rect x="670" y="624" width="200" height="40" rx="8"/><text x="770" y="649" text-anchor="middle">TestCaseResultDomains</text></g>
+    </svg>
+    <div class="legend"><span class="swatch"></span>빨간색 칸 = 이슈 발생 지점</div>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <ol class="flow">
+      <li>사용자가 대시보드에서 데이터 제품 필터를 건다. <code>DataQualityProvider</code>/<code>useDataQualityDashboardFilters</code> 가 <code>dataProductFqns: [fqn]</code> 을 만든다.</li>
+      <li><code>DqDashboardSectionContent</code> 가 각 위젯에 <code>chartFilter</code> 를 내려 보낸다.</li>
+      <li>"Test Case Results" 파이 카드: <code>fetchTestCaseSummary</code> 가 <code>testCase</code> 인덱스를 <code>dataProducts.fullyQualifiedName = fqn</code> 으로 조회한다. <code>TestCaseIndex</code> 가 넣어 둔 값과 맞아 결과가 나온다.</li>
+      <li>"Test Case Status" 영역 차트: <code>fetchTestCaseStatusMetricsByDays</code> 가 <code>testCaseResult</code> 인덱스 쿼리의 <code>must</code> 에 <code>testCase.dataProducts.fullyQualifiedName = fqn</code> 조건을 넣는다.</li>
+      <li class="hot"><code>testCaseResult</code> 문서에는 <code>testCase.dataProducts</code> 가 없다. 맞는 문서가 0건이라 <code>date_histogram</code> 버킷이 비고, 위젯이 <code>[]</code> 를 받아 최신 값 0 을 그린다. <span class="badge hot">증상 발생</span></li>
+      <li>필터를 지우면 4단계의 데이터 제품 조건이 빠져 전체 문서가 집계되므로 실제 값이 나온다.</li>
+    </ol>
+  </div>
+
+  <h2>모듈별 상세 동작</h2>
+
+  <div class="card hot">
+    <h3><code>TestCaseResultIndex.java</code> <span class="badge role">검색 문서 빌더</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>테스트 케이스 결과 한 건을 <code>testCaseResult</code> 인덱스 문서로 바꾼다. <code>testCase</code> 객체와 테이블의 <code>domains</code>, <code>database</code>, <code>service</code>, <code>certification</code> 등 부모 정보를 비정규화해 넣는다.</dd>
+      <dt>입력</dt><dd><code>TestCaseResult</code> (testCaseFQN, 타임스탬프, 상태)</dd>
+      <dt>동작</dt><dd><code>buildSearchIndexDocInternal</code> 이 고정된 필드 목록으로 테스트 케이스를 읽어 <code>testCase</code> 맵에 넣고, 부모 테이블을 읽어 <code>parentFields</code> 와 <code>domains</code> 를 붙인다.</dd>
+      <dt>출력</dt><dd>ES/OS 문서 맵</dd>
+      <dt>이슈 관계</dt><dd><strong>고칠 곳.</strong> 테스트 케이스와 테이블을 읽을 때 <code>dataProducts</code> 를 요청하지 않고, 복사하는 <code>parentFields</code> 에도 없다. 색인을 다시 만들어도 같은 메서드가 문서를 만들어 해결되지 않는다.</dd>
+    </dl>
+    <pre><code><span class="ln">56</span>TestCase testCase =
+<span class="ln">57</span>    Entity.getEntityByName(
+<span class="ln">58</span>        Entity.TEST_CASE,
+<span class="ln">59</span>        testCaseResult.getTestCaseFQN(),
+<span class="hl"><span class="ln">60</span>        "testSuites,testSuite,testDefinition,entityLink,owners,tags,domains",</span>
+<span class="ln">61</span>        Include.ALL);</code></pre>
+    <pre><code><span class="ln">118</span>return Entity.getEntityByName(
+<span class="ln">119</span>    Entity.TABLE,
+<span class="ln">120</span>    entityLink.getEntityFQN(),
+<span class="hl"><span class="ln">121</span>    "database,databaseSchema,service,certification,tags,domains",</span>
+<span class="ln">122</span>    Include.ALL);</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/fef58a01bf80d02c8e743522228e07424db074d2/openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/TestCaseResultIndex.java#L56-L61">TestCaseResultIndex.java:56-61</a> ·
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/fef58a01bf80d02c8e743522228e07424db074d2/openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/TestCaseResultIndex.java#L118-L122">:118-122</a> ·
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/fef58a01bf80d02c8e743522228e07424db074d2/openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/TestCaseResultIndex.java#L156-L167">:156-167</a>
+  </div>
+
+  <div class="card">
+    <h3><code>TestCaseIndex.java</code> <span class="badge role">검색 문서 빌더</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>testCase</code> 인덱스 문서를 만든다.</dd>
+      <dt>동작</dt><dd>테스트 케이스에 <code>dataProducts</code> 가 없고 연결 테이블에 있으면 테이블 것을 문서에 복사한다.</dd>
+      <dt>이슈 관계</dt><dd>정상 동작하는 비교 대상. 같은 방식이 <code>TestCaseResultIndex</code> 에는 없다.</dd>
+    </dl>
+    <pre><code><span class="ln">151</span>if (nullOrEmpty(testCase.getDataProducts())
+<span class="ln">152</span>    &amp;&amp; linkedTable != null
+<span class="ln">153</span>    &amp;&amp; !nullOrEmpty(linkedTable.getDataProducts())) {
+<span class="ln">154</span>  doc.put(
+<span class="ln">155</span>      Entity.FIELD_DATA_PRODUCTS, getEntitiesWithDisplayName(linkedTable.getDataProducts()));
+<span class="ln">156</span>}</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/fef58a01bf80d02c8e743522228e07424db074d2/openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/TestCaseIndex.java#L151-L156">TestCaseIndex.java:151-156</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>test_case_result_index_mapping.json</code> <span class="badge role">검색 인덱스 매핑</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>testCaseResult</code> 인덱스의 필드 타입을 정의한다 (en, ko, jp, ru, zh 동일 구조). <code>testCase</code> 객체 아래에 <code>owners</code>(nested), <code>domains</code>, <code>tags</code>(nested) 등이 있다.</dd>
+      <dt>이슈 관계</dt><dd><strong>고칠 곳.</strong> <code>testCase.dataProducts.fullyQualifiedName</code> 을 keyword 로 정의한 속성이 없다. 새 속성을 넣으면 기존 인덱스에는 매핑 버전 갱신과 재색인이 필요하다. <span class="badge guess">추정</span></dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/fef58a01bf80d02c8e743522228e07424db074d2/openmetadata-spec/src/main/resources/elasticsearch/en/test_case_result_index_mapping.json#L189">test_case_result_index_mapping.json:189</a>
+  </div>
+
+  <div class="card">
+    <h3><code>dataQualityDashboardAPI.ts</code> <span class="badge role">REST 클라이언트</span></h3>
+    <dl>
+      <dt>역할</dt><dd>대시보드 위젯별 집계 요청(<code>getDataQualityReport</code>)을 만든다.</dd>
+      <dt>동작</dt><dd><code>fetchTestCaseSummary</code> 는 <code>testCase</code> 인덱스를, <code>fetchTestCaseStatusMetricsByDays</code> 는 <code>testCaseResult</code> 인덱스를 <code>testCase.</code> 접두어를 붙인 데이터 제품 필터로 조회한다.</dd>
+      <dt>출력</dt><dd><code>/dataQuality/testSuites/dataQualityReport</code> 집계 요청 <span class="badge guess">추정</span></dd>
+      <dt>이슈 관계</dt><dd>UI 코드는 의도한 대로 동작한다. 인덱스에 필드가 없는 것이 원인이다.</dd>
+    </dl>
+    <pre><code><span class="ln">257</span>if (filters?.dataProductFqns &amp;&amp; filters.dataProductFqns.length &gt; 0) {
+<span class="ln">258</span>  mustFilter.push(
+<span class="hl"><span class="ln">259</span>    buildMustEsFilterForDataProducts(filters.dataProductFqns, 'testCase.')</span>
+<span class="ln">260</span>  );
+<span class="ln">261</span>}</code></pre>
+    <pre><code><span class="ln">291</span>index: 'testCaseResult',</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/fef58a01bf80d02c8e743522228e07424db074d2/openmetadata-ui/src/main/resources/ui/src/rest/dataQualityDashboardAPI.ts#L243-L296">dataQualityDashboardAPI.ts:243-296</a>
+  </div>
+
+  <div class="card">
+    <h3><code>DataQualityPureUtils.ts</code> <span class="badge role">유틸</span></h3>
+    <dl>
+      <dt>역할</dt><dd>ES 필터 절을 생성한다.</dd>
+      <dt>입력</dt><dd><code>dataProductFqns</code>, 필드 접두어(<code>''</code> 또는 <code>'testCase.'</code>)</dd>
+      <dt>출력</dt><dd><code>${prefix}dataProducts.fullyQualifiedName</code> 에 대한 <code>term</code> 필터</dd>
+      <dt>이슈 관계</dt><dd>쓰는 쪽. 서버 필드가 생기면 그대로 동작한다.</dd>
+    </dl>
+    <pre><code><span class="ln">466</span>export const buildMustEsFilterForDataProducts = (
+<span class="ln">467</span>  dataProductFqns: string[],
+<span class="ln">468</span>  testCaseFieldPrefix = ''
+<span class="ln">469</span>) =&gt; {
+<span class="hl"><span class="ln">470</span>  const field = `${testCaseFieldPrefix}dataProducts.fullyQualifiedName`;</span></code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/fef58a01bf80d02c8e743522228e07424db074d2/openmetadata-ui/src/main/resources/ui/src/utils/DataQuality/DataQualityPureUtils.ts#L466-L480">DataQualityPureUtils.ts:466-480</a>
+  </div>
+
+  <div class="card">
+    <h3><code>TestCaseResultDomains.java</code> <span class="badge role">검색 색인 동기화 서비스</span></h3>
+    <dl>
+      <dt>역할</dt><dd>결과 문서의 도메인과 부모 정보를 최신으로 유지한다.</dd>
+      <dt>입력</dt><dd>테이블·테스트 케이스·스키마·DB·서비스의 도메인 또는 위치 변경</dd>
+      <dt>동작</dt><dd>update-by-query(<code>REPLACE_SCOPE</code> 스크립트)로 다시 맞춘다.</dd>
+      <dt>출력</dt><dd>갱신된 <code>domains</code>, <code>testCase.domains</code>, <code>entityFQN</code>, 부모 필드</dd>
+      <dt>이슈 관계</dt><dd>함께 볼 곳. <code>testCase.dataProducts</code> 를 새로 넣는다면, 데이터 제품 할당이 바뀔 때 기존 결과 문서도 갱신되도록 <code>Scope</code> 에 포함해야 한다. <span class="badge guess">추정</span></dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/fef58a01bf80d02c8e743522228e07424db074d2/openmetadata-service/src/main/java/org/openmetadata/service/search/TestCaseResultDomains.java#L56-L90">TestCaseResultDomains.java:56-90</a>
+  </div>
+
+  <div class="card">
+    <h3><code>SearchRepository.java</code> <span class="badge role">검색 색인 저장소</span></h3>
+    <dl>
+      <dt>역할</dt><dd>검색 색인 쓰기를 담당하며 <code>testCaseResult</code> 문서 생성을 거친다.</dd>
+      <dt>이슈 관계</dt><dd>데이터 제품 삭제 시 <code>dataProducts.id</code> 로 최상위 필드만 정리한다. <code>testCase.dataProducts</code> 같은 중첩 경로는 대상이 아니다. <span class="badge guess">추정</span></dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/fef58a01bf80d02c8e743522228e07424db074d2/openmetadata-service/src/main/java/org/openmetadata/service/search/SearchRepository.java#L6343-L6348">SearchRepository.java:6343-6348</a>
+  </div>
+
+  <div class="card">
+    <h3><code>TestCaseStatusAreaChartWidget.component.tsx</code> <span class="badge role">컴포넌트</span></h3>
+    <dl>
+      <dt>역할</dt><dd>상태 하나(성공/실패/중단)의 일별 건수를 영역 차트와 최신 값으로 보여준다.</dd>
+      <dt>입력</dt><dd>집계 응답 <code>data</code></dd>
+      <dt>동작</dt><dd>응답을 <code>timestamp</code>, <code>count</code>(<code>testCase.fullyQualifiedName</code> cardinality)로 바꾼다.</dd>
+      <dt>출력</dt><dd>영역 차트와 최신 값. 결과가 비면 0.</dd>
+      <dt>이슈 관계</dt><dd>증상이 보이는 곳. 코드는 정상이다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/fef58a01bf80d02c8e743522228e07424db074d2/openmetadata-ui/src/main/resources/ui/src/components/DataQuality/ChartWidgets/TestCaseStatusAreaChartWidget/TestCaseStatusAreaChartWidget.component.tsx#L61-L76">TestCaseStatusAreaChartWidget.component.tsx:61-76</a>
+  </div>
+
+  <div class="card">
+    <h3><code>TestCaseStatusPieChartWidget.component.tsx</code> <span class="badge role">컴포넌트</span></h3>
+    <dl>
+      <dt>역할</dt><dd>상태별 비율 파이 차트("Test Case Results")를 보여준다.</dd>
+      <dt>동작</dt><dd><code>testCase</code> 인덱스 집계를 쓴다.</dd>
+      <dt>이슈 관계</dt><dd>비교 대상. 데이터 제품 필터에서도 정상이다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/fef58a01bf80d02c8e743522228e07424db074d2/openmetadata-ui/src/main/resources/ui/src/components/DataQuality/ChartWidgets/TestCaseStatusPieChartWidget/TestCaseStatusPieChartWidget.component.tsx">TestCaseStatusPieChartWidget.component.tsx</a>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li>라이브 인덱스에서 <code>testCaseResult</code> 문서의 <code>testCase.dataProducts</code> 가 실제로 비어 있는지, 매핑이 <code>dynamic</code> 인지 <code>strict</code> 인지는 코드만으로 확인하지 못했다. <span class="badge guess">추정</span></li>
+    <li>서버 집계 엔드포인트(<code>dataQualityReport</code>)가 <code>testCaseResult</code> 인덱스 집계에서 별도의 필드 변환을 하는지 읽지 않았다.</li>
+    <li>데이터 제품 할당·해제 이벤트가 <code>testCaseResult</code> 문서를 갱신하는 경로가 있는지, 정확한 호출 지점을 확인하지 못했다.</li>
+    <li>대안으로 UI 쿼리에 맞는 필드(예: 문서 최상위 필드)를 추가해 쓰는 방법도 있으나, 서버 문서에 필드가 없다는 점은 같다.</li>
+    <li><code>testCaseResolutionStatus</code> 인덱스를 쓰는 <code>fetchCountOfIncidentStatusTypeByDays</code>, <code>fetchIncidentTimeMetrics</code> 도 <code>testCase.dataProducts</code> 를 쓴다. <code>TestCaseResolutionStatusIndex</code> 가 <code>dataProducts</code> 를 넣는지는 읽지 않았다.</li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul class="files">
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/fef58a01bf80d02c8e743522228e07424db074d2/openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/TestCaseResultIndex.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/TestCaseResultIndex.java</code></a> — 결과 문서 생성, dataProducts 누락 지점</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/fef58a01bf80d02c8e743522228e07424db074d2/openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/TestCaseIndex.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/TestCaseIndex.java</code></a> — dataProducts 를 테이블에서 상속해 넣는 정상 예</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/fef58a01bf80d02c8e743522228e07424db074d2/openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/TestSuiteIndex.java#L88"><code>openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/TestSuiteIndex.java</code></a> — <code>addTestSuiteParentEntityRelations</code> 가 테이블을 dataProducts 포함해 읽음</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/fef58a01bf80d02c8e743522228e07424db074d2/openmetadata-service/src/main/java/org/openmetadata/service/search/TestCaseResultDomains.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/search/TestCaseResultDomains.java</code></a> — 결과 문서의 도메인·부모 필드 재조정</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/fef58a01bf80d02c8e743522228e07424db074d2/openmetadata-service/src/main/java/org/openmetadata/service/search/SearchRepository.java#L6343"><code>openmetadata-service/src/main/java/org/openmetadata/service/search/SearchRepository.java</code></a> — 데이터 제품 참조 정리</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/fef58a01bf80d02c8e743522228e07424db074d2/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestCaseRepository.java#L354-L365"><code>openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestCaseRepository.java</code></a> — 테이블을 <code>dataProducts</code> 포함 필드로 일괄 로드</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/fef58a01bf80d02c8e743522228e07424db074d2/openmetadata-spec/src/main/resources/elasticsearch/en/test_case_result_index_mapping.json"><code>openmetadata-spec/src/main/resources/elasticsearch/en/test_case_result_index_mapping.json</code></a> — <code>testCase.dataProducts</code> 매핑 없음</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/fef58a01bf80d02c8e743522228e07424db074d2/openmetadata-spec/src/main/resources/elasticsearch/en/test_case_index_mapping.json#L401-L448"><code>openmetadata-spec/src/main/resources/elasticsearch/en/test_case_index_mapping.json</code></a> — <code>dataProducts</code> 매핑 있음</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/fef58a01bf80d02c8e743522228e07424db074d2/openmetadata-ui/src/main/resources/ui/src/rest/dataQualityDashboardAPI.ts"><code>openmetadata-ui/src/main/resources/ui/src/rest/dataQualityDashboardAPI.ts</code></a> — 위젯별 집계 요청과 필터 구성</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/fef58a01bf80d02c8e743522228e07424db074d2/openmetadata-ui/src/main/resources/ui/src/utils/DataQuality/DataQualityPureUtils.ts"><code>openmetadata-ui/src/main/resources/ui/src/utils/DataQuality/DataQualityPureUtils.ts</code></a> — <code>buildMustEsFilterForDataProducts</code>, <code>buildDataQualityDashboardFilters</code></li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/fef58a01bf80d02c8e743522228e07424db074d2/openmetadata-ui/src/main/resources/ui/src/pages/DataQuality/DataQualityProvider.tsx#L128-L130"><code>openmetadata-ui/src/main/resources/ui/src/pages/DataQuality/DataQualityProvider.tsx</code></a> — URL 의 데이터 제품을 <code>dataProductFqns</code> 로 변환</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/fef58a01bf80d02c8e743522228e07424db074d2/openmetadata-ui/src/main/resources/ui/src/components/DataQuality/ChartWidgets/TestCaseStatusAreaChartWidget/TestCaseStatusAreaChartWidget.component.tsx"><code>openmetadata-ui/src/main/resources/ui/src/components/DataQuality/ChartWidgets/TestCaseStatusAreaChartWidget/TestCaseStatusAreaChartWidget.component.tsx</code></a> — 증상이 보이는 영역 차트</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/fef58a01bf80d02c8e743522228e07424db074d2/openmetadata-ui/src/main/resources/ui/src/components/DataQuality/ChartWidgets/TestCaseStatusPieChartWidget/TestCaseStatusPieChartWidget.component.tsx"><code>openmetadata-ui/src/main/resources/ui/src/components/DataQuality/ChartWidgets/TestCaseStatusPieChartWidget/TestCaseStatusPieChartWidget.component.tsx</code></a> — 정상 동작하는 파이 카드</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/fef58a01bf80d02c8e743522228e07424db074d2/openmetadata-ui/src/main/resources/ui/src/components/DataQuality/DataQualityDashboard/DqDashboardSectionContent.component.tsx"><code>openmetadata-ui/src/main/resources/ui/src/components/DataQuality/DataQualityDashboard/DqDashboardSectionContent.component.tsx</code></a> — 위젯을 섹션에 배치</li>
+  </ul>
+
+  <footer>issue-analyzer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+<!-- codebase-map:start -->
+<!-- codebase-map: 측정용 블록 (inject_snippet.py가 자동 삽입, 직접 수정하지 말 것) -->
+<!-- 1) manifest: HTML이 "고칠 곳"이라고 판단한 파일 목록 (관련도 높은 순, 저장소 루트 기준 상대 경로) -->
+<script type="application/json" id="codebase-map-manifest">{"issue": "KB-103", "generated_at": "2026-12-26T17:57:25+00:00", "files": ["openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/TestCaseResultIndex.java", "openmetadata-spec/src/main/resources/elasticsearch/en/test_case_result_index_mapping.json", "openmetadata-spec/src/main/resources/elasticsearch/ko/test_case_result_index_mapping.json", "openmetadata-spec/src/main/resources/elasticsearch/jp/test_case_result_index_mapping.json", "openmetadata-spec/src/main/resources/elasticsearch/ru/test_case_result_index_mapping.json", "openmetadata-spec/src/main/resources/elasticsearch/zh/test_case_result_index_mapping.json", "openmetadata-service/src/main/java/org/openmetadata/service/search/TestCaseResultDomains.java", "openmetadata-service/src/main/java/org/openmetadata/service/search/SearchRepository.java"]}</script>
+
+<!-- 2) 피드백 패널 -->
+<style>
+  #cbm-feedback { position: fixed; right: 16px; bottom: 16px; z-index: 2147483647;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #fff; color: #1f2328; border: 1px solid #d0d7de; border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12); padding: 12px 14px; width: 260px; }
+  #cbm-feedback p { margin: 0 0 8px; font-weight: 600; }
+  #cbm-feedback .cbm-row { display: flex; gap: 6px; }
+  #cbm-feedback button { flex: 1; padding: 6px 4px; border: 1px solid #d0d7de; border-radius: 6px;
+    background: #f6f8fa; color: inherit; font: inherit; cursor: pointer; }
+  #cbm-feedback button:hover:not(:disabled) { background: #eaeef2; }
+  #cbm-feedback button:disabled { cursor: default; opacity: .55; }
+  #cbm-feedback button.cbm-picked { border-color: #0969da; background: #ddf4ff; }
+  #cbm-feedback textarea { box-sizing: border-box; width: 100%; margin: 8px 0 6px; padding: 6px 8px;
+    border: 1px solid #d0d7de; border-radius: 6px; background: #fff; color: inherit; font: inherit; resize: vertical; }
+  #cbm-feedback .cbm-msg { margin-top: 8px; color: #59636e; min-height: 1em; }
+  #cbm-feedback .cbm-close { position: absolute; top: 4px; right: 8px; border: 0; background: none;
+    flex: none; padding: 2px; color: #59636e; }
+</style>
+<div id="cbm-feedback" role="region" aria-label="문서 의견">
+  <button class="cbm-close" type="button" aria-label="닫기">×</button>
+  <p>이 분석이 이슈 파악에 도움이 됐나요?</p>
+  <div class="cbm-row">
+    <button type="button" data-vote="helpful">도움됨</button>
+    <button type="button" data-vote="not_helpful">도움 안 됨</button>
+    <button type="button" data-vote="wrong">분석 오류</button>
+  </div>
+  <textarea rows="3" maxlength="1000" aria-label="의견" placeholder="의견을 남겨 주세요 (선택)"></textarea>
+  <div class="cbm-row"><button type="button" class="cbm-save">저장</button></div>
+  <div class="cbm-msg" aria-live="polite"></div>
+</div>
+
+<!-- 3) 열람 기록 + 투표 전송 -->
+<script>
+(function () {
+  var SINK_URL = "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec";
+  var VIEWER_KEY = "codebase-map-viewer";
+  var LABELS = { helpful: "도움됨", not_helpful: "도움 안 됨", wrong: "분석 오류" };
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function getViewer(ask) {
+    var v = store(VIEWER_KEY);
+    if (!v && ask) {
+      v = (window.prompt("측정용으로 GitHub 아이디를 입력해 주세요 (처음 한 번만 물어봐요)") || "").trim();
+      if (v) store(VIEWER_KEY, v);
+    }
+    return v;
+  }
+
+  var manifest;
+  try { manifest = JSON.parse(document.getElementById("codebase-map-manifest").textContent); } catch (e) { return; }
+  var issue = manifest.issue;
+  var voteKey = "codebase-map-vote:" + issue;
+
+  // --- 열람 기록 (실패해도 HTML 사용에는 영향 없음)
+  try {
+    var viewPayload = JSON.stringify({ type: "view", issue: issue, viewer: getViewer(true) || "unknown",
+                                       page: String(location.href).slice(0, 200) });
+    if (navigator.sendBeacon) navigator.sendBeacon(SINK_URL, new Blob([viewPayload], { type: "text/plain" }));
+    else fetch(SINK_URL, { method: "POST", mode: "no-cors", body: viewPayload });
+  } catch (e) {}
+
+  // --- 투표 + 의견 (저장한 뒤에도 바꿔서 다시 저장할 수 있다)
+  var panel = document.getElementById("cbm-feedback");
+  var msg = panel.querySelector(".cbm-msg");
+  var buttons = panel.querySelectorAll("button[data-vote]");
+  var opinion = panel.querySelector("textarea");
+  var saveButton = panel.querySelector(".cbm-save");
+  var picked = null;
+  panel.querySelector(".cbm-close").onclick = function () { panel.style.display = "none"; };
+
+  function pick(vote) {
+    picked = vote;
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i].getAttribute("data-vote") === vote;
+      buttons[i].className = on ? "cbm-picked" : "";
+      buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) buttons[i].disabled = busy;
+    opinion.disabled = saveButton.disabled = busy;
+  }
+
+  function save() {
+    if (!picked) { msg.textContent = "세 가지 중 하나를 먼저 골라 주세요."; return; }
+    var viewer = getViewer(true);
+    if (!viewer) { msg.textContent = "GitHub 아이디가 있어야 저장할 수 있어요."; return; }
+    var data = { vote: picked, reason: opinion.value.trim() };
+    setBusy(true);
+    msg.textContent = "저장 중...";
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(SINK_URL, { method: "POST",
+                      body: JSON.stringify({ type: "vote", issue: issue, viewer: viewer, vote: data.vote,
+                                             reason: data.reason, update: true }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.ok) {
+          store(voteKey, JSON.stringify(data));
+          saveButton.textContent = "수정 저장";
+          msg.textContent = res.updated ? "수정했어요." : "저장했어요. 나중에 바꿀 수 있어요.";
+        } else if (res.error === "already_voted") {
+          msg.textContent = "수정 실패: 이미 '" + (LABELS[res.vote] || res.vote) + "'(으)로 저장돼 있어요.";
+        } else { msg.textContent = "저장 실패: " + res.error; }
+      })
+      .catch(function () { msg.textContent = "저장에 실패했어요. 잠시 후 다시 눌러 주세요."; })
+      .then(function () { setBusy(false); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { pick(this.getAttribute("data-vote")); };
+  }
+  saveButton.onclick = save;
+
+  try {
+    var previous = JSON.parse(store(voteKey));
+    if (previous && LABELS[previous.vote]) {
+      pick(previous.vote);
+      opinion.value = previous.reason || "";
+      saveButton.textContent = "수정 저장";
+      msg.textContent = "이전에 저장한 내용이에요. 바꿔서 다시 저장할 수 있어요.";
+    }
+  } catch (e) {}
+})();
+</script>
+<!-- codebase-map:end -->
+</body>
+</html>
