@@ -1,14 +1,19 @@
 {
   "issue": 62,
   "revision": 1,
-  "status": "waiting_review",
+  "status": "approved",
   "code_repo": "open-metadata/OpenMetadata",
   "code_sha": "98652e9b5b12c87fcdf67e82eee490190160b5c0",
   "doc": "docs/issues/62-owner-alerts-missing-follow-vote-bulk.html",
   "doc_url": "https://kub938.github.io/kb-benchmark/issues/62-owner-alerts-missing-follow-vote-bulk.html",
   "solution_doc": "docs/solutions/62-owner-alerts-missing-follow-vote-bulk.html",
   "solution_url": "https://kub938.github.io/kb-benchmark/solutions/62-owner-alerts-missing-follow-vote-bulk.html",
-  "approved": null,
+  "approved": {
+    "at": "2026-12-26T09:44:34Z",
+    "revision": 1,
+    "request": "",
+    "test_hashes_sha256": "9e6d9f8a1157c9f42fbc0b85cc6a52703dfa6e3557473fb5caada4902f4dba8f"
+  },
   "comment_id": 8084833809,
   "blocked": ""
 }
