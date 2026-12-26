@@ -12,6 +12,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.google.common.annotations.VisibleForTesting;
+import com.macasaet.fernet.TokenValidationException;
 import com.unboundid.ldap.sdk.LDAPConnection;
 import com.unboundid.ldap.sdk.LDAPConnectionOptions;
 import com.unboundid.ldap.sdk.SearchResult;
@@ -192,6 +193,9 @@ public class SystemRepository implements DeploymentSettingPreparer {
       "Glossary term relation settings changed while the JSON Patch was being applied";
   private static final String INVALID_GLOSSARY_TERM_RELATION_SETTINGS_PATCH =
       "Invalid JSON Patch for glossary term relation settings";
+  private static final String UNDECRYPTABLE_EMAIL_PASSWORD =
+      "The SMTP password starts with 'fernet:' but was not encrypted by this server. Enter the"
+          + " actual password again.";
   public static final String INTERNAL_SERVER_ERROR_WITH_REASON = "Internal Server Error. Reason :";
   private static final String VECTOR_EMBEDDING_INDEX_KEY = "vectorEmbedding";
   private static final String REINDEX_STATUS_VALIDATION_KEY = "Search Reindex Status";
@@ -766,8 +770,13 @@ public class SystemRepository implements DeploymentSettingPreparer {
 
   private void preserveEmailSettings(Settings updated, Settings stored) {
     if (hasStoredEmailSettings(updated, stored)) {
+      // A stored password that cannot be decrypted is kept as is, so a save can replace it.
       SmtpSettings original =
-          decryptEmailSetting(JsonUtils.convertValue(stored.getConfigValue(), SmtpSettings.class));
+          JsonUtils.convertValue(
+              SettingsSecrets.decrypted(
+                  SettingsType.EMAIL_CONFIGURATION,
+                  JsonUtils.valueToTree(stored.getConfigValue())),
+              SmtpSettings.class);
       SmtpSettings replacement =
           JsonUtils.convertValue(updated.getConfigValue(), SmtpSettings.class);
       replacement.setTemplates(original.getTemplates());
@@ -936,6 +945,7 @@ public class SystemRepository implements DeploymentSettingPreparer {
       SmtpSettings emailConfig =
           JsonUtils.convertValue(setting.getConfigValue(), SmtpSettings.class);
       if (!nullOrEmpty(emailConfig.getPassword())) {
+        rejectUndecryptablePassword(emailConfig.getPassword());
         setting.setConfigValue(encryptEmailSetting(emailConfig));
       }
     } else if (setting.getConfigType() == SettingsType.OPEN_METADATA_BASE_URL_CONFIGURATION) {
@@ -1032,6 +1042,22 @@ public class SystemRepository implements DeploymentSettingPreparer {
           ex);
     }
     return json;
+  }
+
+  /**
+   * A password with the Fernet prefix is stored as sent, so one the server cannot decrypt would
+   * make the email settings unreadable.
+   */
+  private static void rejectUndecryptablePassword(final String password) {
+    Fernet fernet = Fernet.getInstance();
+    if (Fernet.isTokenized(password) && fernet.isKeyDefined()) {
+      try {
+        fernet.decrypt(password);
+      } catch (TokenValidationException | IllegalArgumentException undecryptable) {
+        // A web-application error, so every caller sees it as a 400.
+        throw new jakarta.ws.rs.BadRequestException(UNDECRYPTABLE_EMAIL_PASSWORD, undecryptable);
+      }
+    }
   }
 
   /** The stored value of a setting, with its secrets decrypted; null when it is not stored. */
