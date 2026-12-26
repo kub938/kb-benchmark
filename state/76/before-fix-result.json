@@ -1,0 +1,140 @@
+{
+ "mode": "before-fix",
+ "outcome": "accepted",
+ "tests": [
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/pages/TableDetailsPageV1/TableDetailsPageV1.staleTags.test.tsx",
+   "name": "does not save tags and shows the latest ones when another tag was added meanwhile",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-1"
+   ],
+   "description": "화면을 연 뒤 다른 곳에서 태그가 추가되었으면(버전이 그대로여도) 태그, 용어, 티어 저장을 보내지 않고 오래되었다고 알린 뒤 최신 태그를 보여 줍니다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(jest.fn()).not.toHaveBeenCalled()\n\nExpected number of calls: 0\nReceived number of calls: 1\n\n1: \"/tables/123\", [{\"op\": \"replace\", \"path\": \"/tags/3/name\", \"value\": \"Name\"}, {\"op\": \"replace\", \"path\": \"/tags/3/tagFQN\", \"value\": \"B.Name\"}, {\"op\": \"replace\", \"path\": \"/tags/2/name\", \"value\": \"Email\"}, {\"op\": \"replace\", \"path\": \"/tags/2/tagFQN\", \"value\": \"B.Email\"}, {\"op\": \"replace\", \"path\": \"/tags/1/name\", \"value\": \"Country\"}, {\"op\": \"replace\", \"path\": \"/tags/1/source\", \"value\": \"Glossary\"}, {\"op\": \"replace\", \"path\": \"/tags/1/tagFQN\", \"value\": \"B.Country\"}, {\"op\": \"replace\", \"path\": \"/tags/0/name\", \"value\": \"PII\"}, {\"op\": \"replace\", \"path\": \"/tags/0/tagFQN\", \"value\": \"A.PII\"}]\n    at Object.toHaveBeenCalled (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/src/pages/TableDetailsPageV1/TableDetailsPageV1.staleTags.test.tsx:282:29)",
+   "cases": [
+    {
+     "name": "does not save tags and shows the latest ones when another tag was added meanwhile",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/pages/TableDetailsPageV1/TableDetailsPageV1.staleTags.test.tsx",
+   "name": "does not save a tier change when another tag was added meanwhile",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-1"
+   ],
+   "description": "화면을 연 뒤 다른 곳에서 태그가 추가되었으면(버전이 그대로여도) 태그, 용어, 티어 저장을 보내지 않고 오래되었다고 알린 뒤 최신 태그를 보여 줍니다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(jest.fn()).not.toHaveBeenCalled()\n\nExpected number of calls: 0\nReceived number of calls: 1\n\n1: \"/tables/123\", [{\"op\": \"add\", \"path\": \"/tags/4\", \"value\": {\"description\": \"\", \"labelType\": \"Manual\", \"name\": \"Tier1\", \"state\": \"Confirmed\", \"tagFQN\": \"Tier.Tier1\"}}]\n    at Object.toHaveBeenCalled (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/src/pages/TableDetailsPageV1/TableDetailsPageV1.staleTags.test.tsx:305:29)",
+   "cases": [
+    {
+     "name": "does not save a tier change when another tag was added meanwhile",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/pages/TableDetailsPageV1/TableDetailsPageV1.staleTags.test.tsx",
+   "name": "saves exactly the selected tags when only the server tag order and style differ",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-2"
+   ],
+   "description": "서버의 태그 순서와 style 정보만 화면과 다르면 저장이 진행되고, 저장 결과는 선택한 태그와 같습니다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 1\n\n  Array [\n-   \"A.Internal\",\n    \"A.PII\",\n    \"B.Country\",\n+   \"B.Email\",\n    \"B.Name\",\n  ]\n    at Object.toEqual (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/src/pages/TableDetailsPageV1/TableDetailsPageV1.staleTags.test.tsx:328:36)",
+   "cases": [
+    {
+     "name": "saves exactly the selected tags when only the server tag order and style differ",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/pages/TableDetailsPageV1/TableDetailsPageV1.staleTags.test.tsx",
+   "name": "sends the latest version as If-Match when saving unchanged tags",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-3"
+   ],
+   "description": "그 사이 바뀐 것이 없으면 선택한 태그가 If-Match W/\"1.0\" 헤더와 함께 저장되고 화면에 반영됩니다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"W/\\\"1.0\\\"\"\nReceived: undefined\n    at Object.toBe (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/src/pages/TableDetailsPageV1/TableDetailsPageV1.staleTags.test.tsx:339:65)",
+   "cases": [
+    {
+     "name": "sends the latest version as If-Match when saving unchanged tags",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/pages/TableDetailsPageV1/TableDetailsPageV1.staleTags.test.tsx",
+   "name": "shows the stale screen message and reloads the table when the save returns 412",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-4"
+   ],
+   "description": "태그 저장이 412 로 거절되면 서버 오류 대신 화면이 오래되었다는 메시지를 띄우고 테이블을 다시 읽습니다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(received).not.toContain(expected) // indexOf\n\nExpected value: not {\"response\": {\"data\": {\"message\": \"Entity has been modified\"}, \"status\": 412}}\nReceived array:     [{\"response\": {\"data\": {\"message\": \"Entity has been modified\"}, \"status\": 412}}]\n    at Object.toContain (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/src/pages/TableDetailsPageV1/TableDetailsPageV1.staleTags.test.tsx:368:33)",
+   "cases": [
+    {
+     "name": "shows the stale screen message and reloads the table when the save returns 412",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/pages/TableDetailsPageV1/TableDetailsPageV1.staleTags.test.tsx",
+   "name": "saves an owner change without an extra read or If-Match",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-5"
+   ],
+   "description": "소유자나 표시 이름 저장은 지금처럼 추가 조회와 If-Match 없이 저장됩니다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "saves an owner change without an extra read or If-Match",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/pages/TableDetailsPageV1/TableDetailsPageV1.staleTags.test.tsx",
+   "name": "saves a display name change without an extra read or If-Match",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-5"
+   ],
+   "description": "소유자나 표시 이름 저장은 지금처럼 추가 조회와 If-Match 없이 저장됩니다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "saves a display name change without an extra read or If-Match",
+     "status": "passed"
+    }
+   ]
+  }
+ ],
+ "other_failures_in_test_files": [],
+ "related": {
+  "files": [],
+  "count": 0,
+  "new_failures": [],
+  "known_failures": []
+ },
+ "rejected_reasons": []
+}

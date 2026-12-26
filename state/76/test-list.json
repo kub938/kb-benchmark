@@ -1,0 +1,55 @@
+{
+  "unsupported": "",
+  "tests": [
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/pages/TableDetailsPageV1/TableDetailsPageV1.staleTags.test.tsx",
+      "names": [
+        "does not save tags and shows the latest ones when another tag was added meanwhile",
+        "does not save a tier change when another tag was added meanwhile"
+      ],
+      "criteria": ["AC-1"],
+      "before_fix": "fail",
+      "description": "화면을 연 뒤 다른 곳에서 태그가 추가되었으면(버전이 그대로여도) 태그, 용어, 티어 저장을 보내지 않고 오래되었다고 알린 뒤 최신 태그를 보여 줍니다.",
+      "expected_failure": "수정 전에는 오래된 태그 목록을 기준으로 만든 PATCH 가 그대로 전송되어 patch 가 호출됩니다."
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/pages/TableDetailsPageV1/TableDetailsPageV1.staleTags.test.tsx",
+      "names": [
+        "saves exactly the selected tags when only the server tag order and style differ"
+      ],
+      "criteria": ["AC-2"],
+      "before_fix": "fail",
+      "description": "서버의 태그 순서와 style 정보만 화면과 다르면 저장이 진행되고, 저장 결과는 선택한 태그와 같습니다.",
+      "expected_failure": "수정 전에는 위치 기반 PATCH 가 순서가 다른 배열에 적용되어 저장 결과의 태그 구성이 선택한 것과 다릅니다."
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/pages/TableDetailsPageV1/TableDetailsPageV1.staleTags.test.tsx",
+      "names": ["sends the latest version as If-Match when saving unchanged tags"],
+      "criteria": ["AC-3"],
+      "before_fix": "fail",
+      "description": "그 사이 바뀐 것이 없으면 선택한 태그가 If-Match W/\"1.0\" 헤더와 함께 저장되고 화면에 반영됩니다.",
+      "expected_failure": "수정 전에는 If-Match 헤더가 없어 값이 undefined 입니다."
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/pages/TableDetailsPageV1/TableDetailsPageV1.staleTags.test.tsx",
+      "names": [
+        "shows the stale screen message and reloads the table when the save returns 412"
+      ],
+      "criteria": ["AC-4"],
+      "before_fix": "fail",
+      "description": "태그 저장이 412 로 거절되면 서버 오류 대신 화면이 오래되었다는 메시지를 띄우고 테이블을 다시 읽습니다.",
+      "expected_failure": "수정 전에는 서버 오류 객체가 그대로 오류 토스트에 전달됩니다."
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/pages/TableDetailsPageV1/TableDetailsPageV1.staleTags.test.tsx",
+      "names": [
+        "saves an owner change without an extra read or If-Match",
+        "saves a display name change without an extra read or If-Match"
+      ],
+      "criteria": ["AC-5"],
+      "before_fix": "pass",
+      "description": "소유자나 표시 이름 저장은 지금처럼 추가 조회와 If-Match 없이 저장됩니다.",
+      "expected_failure": ""
+    }
+  ]
+}

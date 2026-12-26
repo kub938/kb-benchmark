@@ -61,7 +61,513 @@
 <div class="card"><h3>영향을 받는 곳</h3><ul><li>테이블 화면의 태그, 용어, 티어 저장은 GET 요청이 한 번 늘어난다.</li><li>`If-Match` 를 보낸 저장은 서버에서 변경 합치기를 하지 않으므로(EntityRepository.java:14567), 화면에서 태그를 연달아 저장하면 버전 기록이 이전보다 늘어날 수 있다.</li><li>읽기와 저장 사이의 아주 짧은 순간에 생긴 변경이 버전을 올리지 않는 경우(같은 사용자의 연속 PATCH)는 여전히 걸러지지 않는다.</li><li>탐색 화면의 요약 패널, 데이터베이스 스키마의 테이블 목록 등 `patchTableDetails` 를 쓰는 다른 곳은 바뀌지 않으며, 같은 문제가 남을 수 있다.</li><li>소유자, 보존 기간, 표시 이름, 인증, 사용자 정의 속성 저장은 지금과 같이 동작한다.</li></ul></div>
 <details class="code"><summary>고르지 않은 방법</summary><ul><li>화면이 들고 있는 버전으로 `If-Match` 만 보낸다 → 변경이 합쳐져 버전이 그대로인 경우에는 통과해, 재현 절차처럼 같은 계정으로 API 를 호출하면 태그가 계속 사라질 수 있다.</li><li>사용자의 추가·삭제만 골라 최신 태그에 합쳐서 저장한다 → 다시 시도하지 않아도 되지만, 상호 배타 태그 충돌, 티어 동시 변경, 용어 전파 확인 내용의 불일치를 따로 정해야 해 범위가 커진다.</li><li>서버에서 태그 PATCH 를 인덱스 대신 `tagFQN` 기준으로 해석한다 → JSON Patch 의 의미를 바꾸게 되어 모든 엔티티와 API 사용자에게 영향이 간다.</li></ul></details>
 <h2>통과 기준</h2><div class="card"><div class="scroll"><table class="review-table"><tr><th>기준</th><th>내용</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>테이블 화면을 연 뒤 서버에 태그 `A.Public` 이 추가된 상황에서(버전이 그대로여도) 화면에서 태그, 용어 또는 티어를 바꿔 저장하면, PATCH 요청은 보내지지 않고 화면이 오래되었다는 메시지가 뜨며 화면에 `A.Public` 이 포함된 최신 태그가 보여야 한다.</td></tr><tr><td><span class="nowrap">AC-2</span></td><td>그 사이 태그 구성은 그대로이고 서버의 태그 순서나 `style` 정보만 화면과 다른 상황에서 태그를 저장하면, 저장이 진행되고 PATCH 는 최신 태그 배열을 기준으로 만들어져 적용 결과가 사용자가 선택한 태그와 같아야 한다.</td></tr><tr><td><span class="nowrap">AC-3</span></td><td>그 사이 아무것도 바뀌지 않은 상황에서 태그를 저장하면, 선택한 태그로 PATCH 가 최신 버전의 `If-Match` (예: `W/&quot;1.0&quot;`)와 함께 보내지고 화면에 저장 결과가 보여야 한다.</td></tr><tr><td><span class="nowrap">AC-4</span></td><td>태그 저장 PATCH 가 412 로 거절되면, 서버 오류 원문이 아니라 화면이 오래되었다는 메시지가 뜨고 테이블을 다시 읽어야 한다.</td></tr><tr><td><span class="nowrap">AC-5</span></td><td>소유자나 표시 이름처럼 태그가 바뀌지 않는 값을 저장하면, 지금처럼 추가 조회와 `If-Match` 없이 저장되어야 한다.</td></tr></table></div></div>
-<h2>테스트 코드</h2><div class="card">테스트를 쓰고 수정 전 코드에서 실패하는지 확인하고 있습니다. 끝나면 이 자리에 테스트 코드와 검토 버튼이 생깁니다. 이 화면은 저절로 바뀌지 않으므로 새로고침해 주세요.</div>
+<h2>테스트 코드</h2><div class="card"><h3>테스트가 확인하는 것</h3><div class="scroll"><table class="review-table"><tr><th>기준</th><th>확인하는 동작</th><th>수정 전 예상</th><th>수정 전 결과</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>화면을 연 뒤 다른 곳에서 태그가 추가되었으면(버전이 그대로여도) 태그, 용어, 티어 저장을 보내지 않고 오래되었다고 알린 뒤 최신 태그를 보여 줍니다.<br><code>does not save tags and shows the latest ones when another tag was added meanwhile</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-1</span></td><td>화면을 연 뒤 다른 곳에서 태그가 추가되었으면(버전이 그대로여도) 태그, 용어, 티어 저장을 보내지 않고 오래되었다고 알린 뒤 최신 태그를 보여 줍니다.<br><code>does not save a tier change when another tag was added meanwhile</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-2</span></td><td>서버의 태그 순서와 style 정보만 화면과 다르면 저장이 진행되고, 저장 결과는 선택한 태그와 같습니다.<br><code>saves exactly the selected tags when only the server tag order and style differ</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-3</span></td><td>그 사이 바뀐 것이 없으면 선택한 태그가 If-Match W/&quot;1.0&quot; 헤더와 함께 저장되고 화면에 반영됩니다.<br><code>sends the latest version as If-Match when saving unchanged tags</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-4</span></td><td>태그 저장이 412 로 거절되면 서버 오류 대신 화면이 오래되었다는 메시지를 띄우고 테이블을 다시 읽습니다.<br><code>shows the stale screen message and reloads the table when the save returns 412</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-5</span></td><td>소유자나 표시 이름 저장은 지금처럼 추가 조회와 If-Match 없이 저장됩니다.<br><code>saves an owner change without an extra read or If-Match</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr><tr><td><span class="nowrap">AC-5</span></td><td>소유자나 표시 이름 저장은 지금처럼 추가 조회와 If-Match 없이 저장됩니다.<br><code>saves a display name change without an extra read or If-Match</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr></table></div></div><details class="code"><summary>openmetadata-ui/src/main/resources/ui/src/pages/TableDetailsPageV1/TableDetailsPageV1.staleTags.test.tsx</summary><pre><code>@@ -0,0 +1,411 @@
+<span class="diff-add">+/*</span>
+<span class="diff-add">+ *  Copyright 2026 Collate.</span>
+<span class="diff-add">+ *  Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span>
+<span class="diff-add">+ *  you may not use this file except in compliance with the License.</span>
+<span class="diff-add">+ *  You may obtain a copy of the License at</span>
+<span class="diff-add">+ *  http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="diff-add">+ *  Unless required by applicable law or agreed to in writing, software</span>
+<span class="diff-add">+ *  distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span>
+<span class="diff-add">+ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="diff-add">+ *  See the License for the specific language governing permissions and</span>
+<span class="diff-add">+ *  limitations under the License.</span>
+<span class="diff-add">+ */</span>
+<span class="diff-add">+import { act, waitFor } from &#x27;@testing-library/react&#x27;;</span>
+<span class="diff-add">+import { applyPatch, Operation } from &#x27;fast-json-patch&#x27;;</span>
+<span class="diff-add">+import { cloneDeep } from &#x27;lodash&#x27;;</span>
+<span class="diff-add">+import { MemoryRouter } from &#x27;react-router-dom&#x27;;</span>
+<span class="diff-add">+import { useGenericContext } from &#x27;../../components/Customization/GenericProvider/GenericContext&#x27;;</span>
+<span class="diff-add">+import { GenericTab } from &#x27;../../components/Customization/GenericTab/GenericTab&#x27;;</span>
+<span class="diff-add">+import { DataAssetsHeader } from &#x27;../../components/DataAssets/DataAssetsHeader/DataAssetsHeader.component&#x27;;</span>
+<span class="diff-add">+import { DataAssetsHeaderProps } from &#x27;../../components/DataAssets/DataAssetsHeader/DataAssetsHeader.interface&#x27;;</span>
+<span class="diff-add">+import { OperationPermission } from &#x27;../../context/PermissionProvider/PermissionProvider.interface&#x27;;</span>
+<span class="diff-add">+import { Tag } from &#x27;../../generated/entity/classification/tag&#x27;;</span>
+<span class="diff-add">+import { Table } from &#x27;../../generated/entity/data/table&#x27;;</span>
+<span class="diff-add">+import {</span>
+<span class="diff-add">+  LabelType,</span>
+<span class="diff-add">+  State,</span>
+<span class="diff-add">+  TagLabel,</span>
+<span class="diff-add">+  TagSource,</span>
+<span class="diff-add">+} from &#x27;../../generated/type/tagLabel&#x27;;</span>
+<span class="diff-add">+import APIClient from &#x27;../../rest/axiosClient&#x27;;</span>
+<span class="diff-add">+import { renderWithQueryClient } from &#x27;../../test/unit/test-utils&#x27;;</span>
+<span class="diff-add">+import {</span>
+<span class="diff-add">+  showErrorToast,</span>
+<span class="diff-add">+  showInfoToast,</span>
+<span class="diff-add">+  showWarningToast,</span>
+<span class="diff-add">+} from &#x27;../../utils/ToastUtils&#x27;;</span>
+<span class="diff-add">+import TableDetailsPageV1 from &#x27;./TableDetailsPageV1&#x27;;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(&#x27;../../rest/axiosClient&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  __esModule: true,</span>
+<span class="diff-add">+  default: {</span>
+<span class="diff-add">+    get: jest.fn(),</span>
+<span class="diff-add">+    patch: jest.fn(),</span>
+<span class="diff-add">+    put: jest.fn(),</span>
+<span class="diff-add">+    post: jest.fn(),</span>
+<span class="diff-add">+    delete: jest.fn(),</span>
+<span class="diff-add">+    interceptors: {</span>
+<span class="diff-add">+      request: { use: jest.fn(), eject: jest.fn() },</span>
+<span class="diff-add">+      response: { use: jest.fn(), eject: jest.fn() },</span>
+<span class="diff-add">+    },</span>
+<span class="diff-add">+  },</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(&#x27;../../utils/ToastUtils&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  showErrorToast: jest.fn(),</span>
+<span class="diff-add">+  showSuccessToast: jest.fn(),</span>
+<span class="diff-add">+  showWarningToast: jest.fn(),</span>
+<span class="diff-add">+  showInfoToast: jest.fn(),</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(&#x27;../../rest/permissionAPI&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  getResourcePermission: jest.fn(() =&gt; Promise.resolve({ permissions: [] })),</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(&#x27;../../hooks/useEntityPermissions/useEntityPermissions&#x27;, () =&gt; {</span>
+<span class="diff-add">+  const permissions = { ViewBasic: true } as OperationPermission;</span>
+<span class="diff-add">+  const result = {</span>
+<span class="diff-add">+    permissions,</span>
+<span class="diff-add">+    isLoading: false,</span>
+<span class="diff-add">+    error: null,</span>
+<span class="diff-add">+    refresh: jest.fn(),</span>
+<span class="diff-add">+    ...jest</span>
+<span class="diff-add">+      .requireActual(&#x27;../../utils/PermissionDerivation&#x27;)</span>
+<span class="diff-add">+      .getDerivedPermissionFlags(permissions, false),</span>
+<span class="diff-add">+  };</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  return { useEntityPermissions: () =&gt; result };</span>
+<span class="diff-add">+});</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(&#x27;../../rest/testAPI&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  ...jest.requireActual(&#x27;../../rest/testAPI&#x27;),</span>
+<span class="diff-add">+  getListTestCaseBySearch: jest</span>
+<span class="diff-add">+    .fn()</span>
+<span class="diff-add">+    .mockResolvedValue({ data: [], paging: { total: 0 } }),</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(&#x27;../../rest/lineageAPI&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  ...jest.requireActual(&#x27;../../rest/lineageAPI&#x27;),</span>
+<span class="diff-add">+  getDataQualityLineage: jest.fn().mockResolvedValue({ nodes: [], edges: [] }),</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(&#x27;../../rest/suggestionsAPI&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  getSuggestionsList: jest.fn().mockImplementation(() =&gt; Promise.resolve([])),</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(&#x27;../../utils/RecentActivityUtils&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  ...jest.requireActual(&#x27;../../utils/RecentActivityUtils&#x27;),</span>
+<span class="diff-add">+  addToRecentViewed: jest.fn(),</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(&#x27;../../hooks/useEntityFeedCounts&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  useEntityFeedCounts: jest.fn().mockReturnValue({</span>
+<span class="diff-add">+    feedCount: jest.requireActual(&#x27;../../constants/entity.constants&#x27;)</span>
+<span class="diff-add">+      .FEED_COUNT_INITIAL_DATA,</span>
+<span class="diff-add">+    getEntityFeedCount: jest.fn(),</span>
+<span class="diff-add">+    handleFeedCount: jest.fn(),</span>
+<span class="diff-add">+  }),</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(</span>
+<span class="diff-add">+  &#x27;../../components/ActivityFeed/ActivityFeedTab/ActivityFeedTab.component&#x27;,</span>
+<span class="diff-add">+  () =&gt; ({ ActivityFeedTab: jest.fn().mockReturnValue(null) })</span>
+<span class="diff-add">+);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(</span>
+<span class="diff-add">+  &#x27;../../components/ActivityFeed/ActivityThreadPanel/ActivityThreadPanel&#x27;,</span>
+<span class="diff-add">+  () =&gt; jest.fn().mockReturnValue(null)</span>
+<span class="diff-add">+);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(</span>
+<span class="diff-add">+  &#x27;../../components/ActivityFeed/ActivityFeedProvider/ActivityFeedProvider&#x27;,</span>
+<span class="diff-add">+  () =&gt; ({</span>
+<span class="diff-add">+    useActivityFeedProvider: jest.fn().mockReturnValue({}),</span>
+<span class="diff-add">+    __esModule: true,</span>
+<span class="diff-add">+    default: &#x27;ActivityFeedProvider&#x27;,</span>
+<span class="diff-add">+  })</span>
+<span class="diff-add">+);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(</span>
+<span class="diff-add">+  &#x27;../../components/Suggestions/SuggestionsProvider/SuggestionsProvider&#x27;,</span>
+<span class="diff-add">+  () =&gt; ({</span>
+<span class="diff-add">+    useSuggestionsContext: jest.fn().mockReturnValue({</span>
+<span class="diff-add">+      suggestions: [],</span>
+<span class="diff-add">+      suggestionsByUser: new Map(),</span>
+<span class="diff-add">+      selectedUserSuggestions: [],</span>
+<span class="diff-add">+    }),</span>
+<span class="diff-add">+    __esModule: true,</span>
+<span class="diff-add">+    default: &#x27;SuggestionsProvider&#x27;,</span>
+<span class="diff-add">+  })</span>
+<span class="diff-add">+);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(&#x27;../../components/PageLayoutV1/PageLayoutV1&#x27;, () =&gt;</span>
+<span class="diff-add">+  jest.fn().mockImplementation(({ children }) =&gt; &lt;div&gt;{children}&lt;/div&gt;)</span>
+<span class="diff-add">+);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(</span>
+<span class="diff-add">+  &#x27;../../components/DataAssets/DataAssetsHeader/DataAssetsHeader.component&#x27;,</span>
+<span class="diff-add">+  () =&gt; ({ DataAssetsHeader: jest.fn() })</span>
+<span class="diff-add">+);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(&#x27;../../components/Customization/GenericTab/GenericTab&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  GenericTab: jest.fn(),</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(&#x27;../../hoc/LimitWrapper&#x27;, () =&gt;</span>
+<span class="diff-add">+  jest.fn().mockImplementation(({ children }) =&gt; &lt;&gt;{children}&lt;/&gt;)</span>
+<span class="diff-add">+);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(</span>
+<span class="diff-add">+  &#x27;../../context/RuleEnforcementProvider/RuleEnforcementProvider&#x27;,</span>
+<span class="diff-add">+  () =&gt; ({</span>
+<span class="diff-add">+    useRuleEnforcementProvider: jest.fn().mockReturnValue({</span>
+<span class="diff-add">+      fetchRulesForEntity: jest.fn(),</span>
+<span class="diff-add">+      getRulesForEntity: jest.fn(),</span>
+<span class="diff-add">+      getEntityRuleValidation: jest.fn(),</span>
+<span class="diff-add">+    }),</span>
+<span class="diff-add">+  })</span>
+<span class="diff-add">+);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(&#x27;react-router-dom&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  ...jest.requireActual(&#x27;react-router-dom&#x27;),</span>
+<span class="diff-add">+  useParams: jest</span>
+<span class="diff-add">+    .fn()</span>
+<span class="diff-add">+    .mockImplementation(() =&gt; ({ fqn: &#x27;fqn&#x27;, tab: &#x27;schema&#x27; })),</span>
+<span class="diff-add">+  useNavigate: jest.fn().mockImplementation(() =&gt; jest.fn()),</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const tag = (tagFQN: string, source = TagSource.Classification): TagLabel =&gt; ({</span>
+<span class="diff-add">+  tagFQN,</span>
+<span class="diff-add">+  source,</span>
+<span class="diff-add">+  labelType: LabelType.Manual,</span>
+<span class="diff-add">+  state: State.Confirmed,</span>
+<span class="diff-add">+  name: tagFQN.split(&#x27;.&#x27;)[1],</span>
+<span class="diff-add">+});</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const INTERNAL = tag(&#x27;A.Internal&#x27;);</span>
+<span class="diff-add">+const PII = tag(&#x27;A.PII&#x27;);</span>
+<span class="diff-add">+const PUBLIC = tag(&#x27;A.Public&#x27;);</span>
+<span class="diff-add">+const COUNTRY = tag(&#x27;B.Country&#x27;, TagSource.Glossary);</span>
+<span class="diff-add">+const EMAIL = tag(&#x27;B.Email&#x27;, TagSource.Glossary);</span>
+<span class="diff-add">+const NAME = tag(&#x27;B.Name&#x27;, TagSource.Glossary);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const INITIAL_TAGS = [INTERNAL, PII, COUNTRY, EMAIL];</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+let serverTable: Table;</span>
+<span class="diff-add">+let context: ReturnType&lt;typeof useGenericContext&lt;Table&gt;&gt;;</span>
+<span class="diff-add">+let headerProps: DataAssetsHeaderProps;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const tableReadCount = () =&gt;</span>
+<span class="diff-add">+  (APIClient.get as jest.Mock).mock.calls.filter(([url]) =&gt;</span>
+<span class="diff-add">+    String(url).startsWith(&#x27;/tables/&#x27;)</span>
+<span class="diff-add">+  ).length;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const patchMock = () =&gt; APIClient.patch as jest.Mock;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const fqns = (tags: TagLabel[] = []) =&gt; tags.map((t) =&gt; t.tagFQN).sort();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const toastMessages = () =&gt;</span>
+<span class="diff-add">+  [showErrorToast, showWarningToast, showInfoToast].flatMap((toast) =&gt;</span>
+<span class="diff-add">+    (toast as jest.Mock).mock.calls.map(([message]) =&gt; message)</span>
+<span class="diff-add">+  );</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const expectStaleMessage = () =&gt;</span>
+<span class="diff-add">+  expect(toastMessages()).toContainEqual(expect.stringMatching(/^message\./));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const renderPage = async () =&gt; {</span>
+<span class="diff-add">+  renderWithQueryClient(</span>
+<span class="diff-add">+    &lt;MemoryRouter&gt;</span>
+<span class="diff-add">+      &lt;TableDetailsPageV1 /&gt;</span>
+<span class="diff-add">+    &lt;/MemoryRouter&gt;</span>
+<span class="diff-add">+  );</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  await waitFor(() =&gt; expect(context?.data?.tags).toHaveLength(4));</span>
+<span class="diff-add">+};</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const saveTags = async (tags: TagLabel[]) =&gt; {</span>
+<span class="diff-add">+  await act(async () =&gt; {</span>
+<span class="diff-add">+    await context.onUpdate({ ...context.data, tags });</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+};</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+describe(&#x27;TableDetailsPageV1 saving tags from a stale screen&#x27;, () =&gt; {</span>
+<span class="diff-add">+  beforeEach(() =&gt; {</span>
+<span class="diff-add">+    context = undefined as unknown as typeof context;</span>
+<span class="diff-add">+    serverTable = {</span>
+<span class="diff-add">+      id: &#x27;123&#x27;,</span>
+<span class="diff-add">+      name: &#x27;test&#x27;,</span>
+<span class="diff-add">+      fullyQualifiedName: &#x27;fqn&#x27;,</span>
+<span class="diff-add">+      version: 1.0,</span>
+<span class="diff-add">+      columns: [],</span>
+<span class="diff-add">+      tags: cloneDeep(INITIAL_TAGS),</span>
+<span class="diff-add">+    };</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    (APIClient.get as jest.Mock).mockImplementation((url: string) =&gt;</span>
+<span class="diff-add">+      Promise.resolve({</span>
+<span class="diff-add">+        data: url.startsWith(&#x27;/tables/&#x27;)</span>
+<span class="diff-add">+          ? cloneDeep(serverTable)</span>
+<span class="diff-add">+          : { data: [], paging: { total: 0 } },</span>
+<span class="diff-add">+      })</span>
+<span class="diff-add">+    );</span>
+<span class="diff-add">+    patchMock().mockImplementation(</span>
+<span class="diff-add">+      async (_url: string, operations: Operation[]) =&gt; {</span>
+<span class="diff-add">+        serverTable = applyPatch(</span>
+<span class="diff-add">+          cloneDeep(serverTable),</span>
+<span class="diff-add">+          cloneDeep(operations)</span>
+<span class="diff-add">+        ).newDocument;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+        return { data: cloneDeep(serverTable) };</span>
+<span class="diff-add">+      }</span>
+<span class="diff-add">+    );</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    (DataAssetsHeader as jest.Mock).mockImplementation(</span>
+<span class="diff-add">+      (props: DataAssetsHeaderProps) =&gt; {</span>
+<span class="diff-add">+        headerProps = props;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+        return null;</span>
+<span class="diff-add">+      }</span>
+<span class="diff-add">+    );</span>
+<span class="diff-add">+    (GenericTab as jest.Mock).mockImplementation(() =&gt; {</span>
+<span class="diff-add">+      context = useGenericContext&lt;Table&gt;();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      return null;</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  it(&#x27;does not save tags and shows the latest ones when another tag was added meanwhile&#x27;, async () =&gt; {</span>
+<span class="diff-add">+    await renderPage();</span>
+<span class="diff-add">+    serverTable.tags = [INTERNAL, PII, PUBLIC, COUNTRY, EMAIL];</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await saveTags([PII, COUNTRY, EMAIL, NAME]);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    expect(patchMock()).not.toHaveBeenCalled();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    expectStaleMessage();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await waitFor(() =&gt;</span>
+<span class="diff-add">+      expect(fqns(context.data.tags)).toEqual(</span>
+<span class="diff-add">+        fqns([INTERNAL, PII, PUBLIC, COUNTRY, EMAIL])</span>
+<span class="diff-add">+      )</span>
+<span class="diff-add">+    );</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  it(&#x27;does not save a tier change when another tag was added meanwhile&#x27;, async () =&gt; {</span>
+<span class="diff-add">+    await renderPage();</span>
+<span class="diff-add">+    serverTable.tags = [INTERNAL, PII, PUBLIC, COUNTRY, EMAIL];</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await act(async () =&gt; {</span>
+<span class="diff-add">+      await headerProps.onTierUpdate({</span>
+<span class="diff-add">+        name: &#x27;Tier1&#x27;,</span>
+<span class="diff-add">+        fullyQualifiedName: &#x27;Tier.Tier1&#x27;,</span>
+<span class="diff-add">+        description: &#x27;&#x27;,</span>
+<span class="diff-add">+      } as Tag);</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    expect(patchMock()).not.toHaveBeenCalled();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    expectStaleMessage();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await waitFor(() =&gt;</span>
+<span class="diff-add">+      expect(fqns(context.data.tags)).toEqual(</span>
+<span class="diff-add">+        fqns([INTERNAL, PII, PUBLIC, COUNTRY, EMAIL])</span>
+<span class="diff-add">+      )</span>
+<span class="diff-add">+    );</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  it(&#x27;saves exactly the selected tags when only the server tag order and style differ&#x27;, async () =&gt; {</span>
+<span class="diff-add">+    await renderPage();</span>
+<span class="diff-add">+    serverTable.tags = [</span>
+<span class="diff-add">+      { ...EMAIL, style: { color: &#x27;#ff0000&#x27; } },</span>
+<span class="diff-add">+      COUNTRY,</span>
+<span class="diff-add">+      PII,</span>
+<span class="diff-add">+      INTERNAL,</span>
+<span class="diff-add">+    ];</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await saveTags([INTERNAL, PII, COUNTRY, NAME]);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    expect(patchMock()).toHaveBeenCalledTimes(1);</span>
+<span class="diff-add">+    expect(fqns(serverTable.tags)).toEqual(</span>
+<span class="diff-add">+      fqns([INTERNAL, PII, COUNTRY, NAME])</span>
+<span class="diff-add">+    );</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  it(&#x27;sends the latest version as If-Match when saving unchanged tags&#x27;, async () =&gt; {</span>
+<span class="diff-add">+    await renderPage();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await saveTags([PII, COUNTRY, EMAIL, NAME]);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    expect(patchMock()).toHaveBeenCalledTimes(1);</span>
+<span class="diff-add">+    expect(patchMock().mock.calls[0][2]?.headers?.[&#x27;If-Match&#x27;]).toBe(&#x27;W/&quot;1.0&quot;&#x27;);</span>
+<span class="diff-add">+    expect(fqns(serverTable.tags)).toEqual(fqns([PII, COUNTRY, EMAIL, NAME]));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await waitFor(() =&gt;</span>
+<span class="diff-add">+      expect(fqns(context.data.tags)).toEqual(</span>
+<span class="diff-add">+        fqns([PII, COUNTRY, EMAIL, NAME])</span>
+<span class="diff-add">+      )</span>
+<span class="diff-add">+    );</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  it(&#x27;shows the stale screen message and reloads the table when the save returns 412&#x27;, async () =&gt; {</span>
+<span class="diff-add">+    await renderPage();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    const error = {</span>
+<span class="diff-add">+      response: {</span>
+<span class="diff-add">+        status: 412,</span>
+<span class="diff-add">+        data: { message: &#x27;Entity has been modified&#x27; },</span>
+<span class="diff-add">+      },</span>
+<span class="diff-add">+    };</span>
+<span class="diff-add">+    let readsAtPatch = 0;</span>
+<span class="diff-add">+    patchMock().mockImplementation(async () =&gt; {</span>
+<span class="diff-add">+      readsAtPatch = tableReadCount();</span>
+<span class="diff-add">+      serverTable.tags = [INTERNAL, PII, PUBLIC, COUNTRY, EMAIL];</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      throw error;</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await saveTags([PII, COUNTRY, EMAIL, NAME]);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    expect(toastMessages()).not.toContain(error);</span>
+<span class="diff-add">+    expect(toastMessages()).not.toContain(error.response.data.message);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    expectStaleMessage();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await waitFor(() =&gt;</span>
+<span class="diff-add">+      expect(tableReadCount()).toBeGreaterThan(readsAtPatch)</span>
+<span class="diff-add">+    );</span>
+<span class="diff-add">+    await waitFor(() =&gt;</span>
+<span class="diff-add">+      expect(fqns(context.data.tags)).toContain(PUBLIC.tagFQN)</span>
+<span class="diff-add">+    );</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  it(&#x27;saves an owner change without an extra read or If-Match&#x27;, async () =&gt; {</span>
+<span class="diff-add">+    await renderPage();</span>
+<span class="diff-add">+    const readsBeforeSave = tableReadCount();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await act(async () =&gt; {</span>
+<span class="diff-add">+      await headerProps.onOwnerUpdate?.([{ id: &#x27;owner-1&#x27;, type: &#x27;user&#x27; }]);</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    expect(patchMock()).toHaveBeenCalledTimes(1);</span>
+<span class="diff-add">+    expect(patchMock().mock.calls[0][2]?.headers?.[&#x27;If-Match&#x27;]).toBeUndefined();</span>
+<span class="diff-add">+    expect(tableReadCount()).toBe(readsBeforeSave);</span>
+<span class="diff-add">+    expect(serverTable.owners).toEqual([{ id: &#x27;owner-1&#x27;, type: &#x27;user&#x27; }]);</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  it(&#x27;saves a display name change without an extra read or If-Match&#x27;, async () =&gt; {</span>
+<span class="diff-add">+    await renderPage();</span>
+<span class="diff-add">+    const readsBeforeSave = tableReadCount();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await act(async () =&gt; {</span>
+<span class="diff-add">+      await headerProps.onDisplayNameUpdate?.({</span>
+<span class="diff-add">+        name: &#x27;test&#x27;,</span>
+<span class="diff-add">+        displayName: &#x27;New name&#x27;,</span>
+<span class="diff-add">+      });</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    expect(patchMock()).toHaveBeenCalledTimes(1);</span>
+<span class="diff-add">+    expect(patchMock().mock.calls[0][2]?.headers?.[&#x27;If-Match&#x27;]).toBeUndefined();</span>
+<span class="diff-add">+    expect(tableReadCount()).toBe(readsBeforeSave);</span>
+<span class="diff-add">+    expect(serverTable.displayName).toBe(&#x27;New name&#x27;);</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+});</span></code></pre></details>
+<h2>사용자 검토</h2>
+<!-- 사용자 검토 패널 (render_solution_page.py 가 자동 삽입, 직접 수정하지 말 것) -->
+<style>
+  #user-review label { display: block; font-weight: 600; margin: 14px 0 4px; }
+  #user-review textarea, #user-review input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg); color: var(--text); font: inherit; }
+  #user-review textarea { resize: vertical; }
+  #user-review .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  #user-review button { padding: 9px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text);
+    font: inherit; font-weight: 600; cursor: pointer; }
+  #user-review button.primary { background: #1f5fd6; border-color: #1f5fd6; color: #fff; }
+  #user-review button:disabled { opacity: .5; cursor: default; }
+  #user-review .hint { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+  #user-review .result { margin: 14px 0 0; min-height: 1.6em; }
+  #user-review .result.error { color: var(--hot); }
+</style>
+<div class="card" id="user-review">
+  <p style="margin:0">해결 방안과 테스트 코드를 확인하고 다음에 할 일을 고르세요. <strong>이 테스트가 통과하면 이슈가 정말 해결된 것인지</strong>를 중심으로 보면 됩니다.</p>
+  <label for="ur-request">요청 내용</label>
+  <textarea id="ur-request" rows="5" maxlength="4000" placeholder="예: 하위 도메인이 2단계 이상일 때도 확인하는 테스트를 추가해 주세요"></textarea>
+  <p class="hint">해결 방법을 바꾸거나 위의 정할 것에 답하려면 <strong>이슈 분석 다시</strong>에 적어 주세요. 다시 만들 때는 꼭 적어야 하고, 구현할 때는 추가로 부탁할 것이 있을 때만 적으면 됩니다.</p>
+  <label for="ur-password">승인 비밀번호</label>
+  <input id="ur-password" type="password" autocomplete="off" maxlength="200">
+  <div class="actions">
+    <button type="button" data-action="reanalyze">이슈 분석 다시</button>
+    <button type="button" data-action="rewrite-tests">테스트 코드 다시 작성</button>
+    <button type="button" data-action="implement" class="primary">해결 방안 구현 및 테스트</button>
+  </div>
+  <p class="hint" id="ur-blocked" hidden></p>
+  <p class="result" role="status" aria-live="polite"></p>
+</div>
+<script type="application/json" id="user-review-config">{"sink_url": "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec", "issue": "KB-76", "revision": 1, "blocked": "", "actions_url": "https://github.com/kub938/kb-benchmark/actions"}</script>
+<script>
+(function () {
+  var config = JSON.parse(document.getElementById("user-review-config").textContent);
+  var panel = document.getElementById("user-review");
+  var request = document.getElementById("ur-request"), password = document.getElementById("ur-password");
+  var result = panel.querySelector(".result"), buttons = panel.querySelectorAll("button[data-action]");
+  var ERRORS = {
+    wrong_password: "승인 비밀번호가 맞지 않습니다.",
+    locked: "비밀번호를 여러 번 틀려 잠시 막혔습니다. 10분 뒤에 다시 시도해 주세요.",
+    request_required: "요청 내용을 적어 주세요.",
+    not_configured: "Apps Script 설정(GITHUB_DISPATCH_TOKEN, APPROVAL_PASSWORD)이 없습니다.",
+    unknown_type: "Apps Script가 예전 버전입니다. Code.gs를 새 버전으로 배포해 주세요."
+  };
+  var DONE = {
+    reanalyze: "이슈 분석을 다시 시작했습니다. 해결 방안까지 나오면 이슈에 새 댓글을 달아 드려요.",
+    "rewrite-tests": "테스트 코드를 다시 쓰기 시작했습니다. 끝나면 이 문서가 바뀝니다.",
+    implement: "구현과 테스트를 시작했습니다. 끝나면 이슈에 댓글로 알려 드려요."
+  };
+
+  function show(text, isError) { result.textContent = text; result.className = isError ? "result error" : "result"; }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].disabled = busy || (buttons[i].getAttribute("data-action") === "implement" && !!config.blocked);
+    }
+    request.disabled = password.disabled = busy;
+  }
+
+  function send(action) {
+    var text = request.value.trim();
+    if (action !== "implement" && !text) { show(ERRORS.request_required, true); request.focus(); return; }
+    if (!password.value) { show("승인 비밀번호를 입력해 주세요.", true); password.focus(); return; }
+    if (action === "implement" && !window.confirm("테스트를 승인하고 구현을 시작할까요? 승인한 테스트는 구현하는 동안 바뀌지 않습니다.")) return;
+    setBusy(true);
+    show("요청을 보내는 중...");
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(config.sink_url, { method: "POST", body: JSON.stringify({
+      type: "user_review", issue: config.issue, revision: config.revision, action: action, request: text, password: password.value }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        password.value = "";
+        if (!res.ok) { setBusy(false); show(ERRORS[res.error] || "요청 실패: " + res.error, true); return; }
+        show(DONE[action] + " ");
+        var link = document.createElement("a");
+        link.href = config.actions_url; link.target = "_blank"; link.rel = "noopener"; link.textContent = "진행 상황 보기";
+        result.appendChild(link);
+      })
+      // 응답만 받지 못했을 수 있으므로 바로 다시 누르지 않게 알린다
+      .catch(function () { setBusy(false); show("응답을 받지 못했습니다. 이미 시작됐을 수 있으니 Actions를 확인한 뒤 다시 눌러 주세요.", true); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { send(this.getAttribute("data-action")); };
+  }
+  if (config.blocked) {
+    var blocked = document.getElementById("ur-blocked");
+    blocked.hidden = false;
+    blocked.textContent = "지금은 구현을 시작할 수 없습니다. " + config.blocked;
+  }
+  setBusy(false);
+})();
+</script>
+
   <footer>이 문서는 이슈를 분석한 시점의 코드를 기준으로 한다.</footer>
 </main>
 </body>
