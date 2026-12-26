@@ -743,16 +743,25 @@ public class ContextMemoryRepository extends EntityRepository<ContextMemory> {
 
   /**
    * The creator owns the memory only at creation time. On update/PUT the owners are managed by the
-   * standard framework path so omitting owners no longer silently replaces previously set owners.
+   * standard framework path so omitting owners no longer silently replaces previously set owners. A
+   * writer with no user leaves the memory without owners: an SSO server whose admin principals omit
+   * {@code admin} has no such user, yet extraction and memory copies write as it.
    */
   private void setCreatorAsDefaultOwner(ContextMemory entity, boolean update) {
     if (update || !nullOrEmpty(entity.getOwners())) {
       return;
     }
-    entity.setOwners(
-        List.of(
-            Entity.getEntityReferenceByName(
-                Entity.USER, entity.getUpdatedBy(), Include.NON_DELETED)));
+    try {
+      entity.setOwners(
+          List.of(
+              Entity.getEntityReferenceByName(
+                  Entity.USER, entity.getUpdatedBy(), Include.NON_DELETED)));
+    } catch (EntityNotFoundException missing) {
+      LOG.debug(
+          "No user '{}' to own context memory '{}'; creating it without owners",
+          entity.getUpdatedBy(),
+          entity.getName());
+    }
   }
 
   private static void prepareLifecycle(ContextMemory memory, boolean update) {
