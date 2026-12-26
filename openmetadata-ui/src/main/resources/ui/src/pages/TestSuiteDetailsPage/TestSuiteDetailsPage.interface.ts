@@ -68,4 +68,6 @@ export interface UseTestSuiteDetailsPageResult {
   onDescriptionUpdate: (updatedHTML: string) => Promise<void>;
   handleDisplayNameChange: (entityName?: EntityName) => Promise<void>;
   handleTestSuiteUpdate: (testCase?: TestCase) => void;
+  canRestorePermission: boolean;
+  handleRestore: () => Promise<boolean>;
 }
