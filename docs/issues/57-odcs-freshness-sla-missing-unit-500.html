@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#57 ODCS 문서의 freshness SLA에 단위가 없으면 가져오기가 500으로 실패함</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }
+  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; }
+  .ln { color: var(--muted); user-select: none; display: inline-block; width: 3ch; text-align: right; margin-right: 12px; }
+  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }
+  .diagram { overflow-x: auto; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .diagram svg text { fill: var(--text); font: 13px -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }
+  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .diagram svg .edge-label { fill: var(--muted); font-size: 11px; }
+  .legend { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+  .legend .swatch { width: 14px; height: 14px; border-radius: 3px; background: var(--hot-soft); border: 1.5px solid var(--hot); }
+  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }
+  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  ol.flow li.hot { border-left-color: var(--hot); }
+  ol.flow li.hot::before { background: var(--hot); color: #fff; }
+  ul.files { padding-left: 18px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">
+    <span><a href="https://github.com/kub938/kb-benchmark/issues/57">이슈 #57</a></span>
+    <span>작성 기준 커밋 <code>98652e9b</code></span>
+    <span>2026-12-26</span>
+  </div>
+  <h1>ODCS 문서의 freshness SLA에 단위가 없으면 가져오기가 500으로 실패함</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card">
+    <dl>
+      <dt>문제</dt><dd><code>slaProperties</code>에 <code>unit</code> 없는 <code>freshness</code> SLA가 있고 freshness 품질 규칙도 있는 ODCS 문서는 가져오기와 미리보기(검증)가 모두 HTTP 500으로 실패한다. 기대 동작은 SLA와 규칙의 충돌을 결과에 보고하고 문서의 나머지를 계속 처리하는 것이다.</dd>
+      <dt>문제 원인</dt><dd>
+        <ol>
+          <li><code>ODCSSlaMapper.applyFreshness</code>가 <code>unit == null</code>인 <code>RefreshFrequency</code>를 SLA에 그대로 저장한다. <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSSlaMapper.java#L132-L142">ODCSSlaMapper.java:132-142</a></li>
+          <li>unit이 다르다고 판정되어 <code>applyToSla</code>가 충돌 보고 경로로 들어간다. <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSQualityRuleImporter.java#L147-L169">ODCSQualityRuleImporter.java:147-169</a></li>
+          <li>충돌 메시지를 만드는 <code>describe</code>가 <code>getUnit().value()</code>를 호출해 NPE가 난다. <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSFreshness.java#L65-L67">ODCSFreshness.java:65-67</a></li>
+        </ol>
+      </dd>
+      <dt>결과</dt><dd>올바른 ODCS 문서인데도 가져오기와 미리보기가 500으로 끝나 계약이 만들어지지 않는다. 충돌 이유와 문서의 다른 문제가 보고되지 않아 사용자는 원인을 알 수 없다.</dd>
+    </dl>
+  </div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 930 350" width="930" role="img" aria-label="모듈 관계도">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+
+      <path class="edge" d="M210,83 L240,83 L240,118 L290,118" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="245" y="76" text-anchor="middle">apply</text>
+      <path class="edge" d="M210,173 L240,173 L240,138 L290,138" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="255" y="187" text-anchor="middle">preview</text>
+
+      <path class="edge" d="M390,105 L390,43 L580,43" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="485" y="36" text-anchor="middle">map(규칙)</text>
+      <path class="edge" d="M490,128 L580,128" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="535" y="121" text-anchor="middle">describe</text>
+      <text class="edge-label" x="535" y="144" text-anchor="middle">isSameFrequency</text>
+
+      <path class="edge" d="M680,151 L680,190" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="688" y="175">unit 정규화</text>
+      <path class="edge" d="M780,128 L815,128 L815,313 L780,313" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="821" y="217">getUnit().value()</text>
+      <text class="edge-label" x="821" y="232">null 역참조</text>
+
+      <path class="edge" d="M490,313 L580,313" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="535" y="306" text-anchor="middle">unit=null 생성</text>
+
+      <path class="edge" stroke-dasharray="5 4" d="M10,83 L4,83 L4,313 L290,313" marker-end="url(#arrow)"/>
+      <path class="edge" stroke-dasharray="5 4" d="M10,173 L4,173"/>
+      <text class="edge-label" x="145" y="306" text-anchor="middle">slaProperties 변환 (추정)</text>
+
+      <g class="node"><rect x="10" y="60" width="200" height="46" rx="8"/><text x="110" y="88" text-anchor="middle">DataContractResource</text></g>
+      <g class="node"><rect x="10" y="150" width="200" height="46" rx="8"/><text x="110" y="178" text-anchor="middle">ODCSImportAnalyzer</text></g>
+      <g class="node hot"><rect x="290" y="105" width="200" height="46" rx="8"/><text x="390" y="133" text-anchor="middle">ODCSQualityRuleImporter</text></g>
+      <g class="node"><rect x="580" y="20" width="200" height="46" rx="8"/><text x="680" y="48" text-anchor="middle">ODCSQualityRuleMapper</text></g>
+      <g class="node hot"><rect x="580" y="105" width="200" height="46" rx="8"/><text x="680" y="133" text-anchor="middle">ODCSFreshness</text></g>
+      <g class="node"><rect x="580" y="190" width="200" height="46" rx="8"/><text x="680" y="218" text-anchor="middle">ODCSTimeUnits</text></g>
+      <g class="node hot"><rect x="290" y="290" width="200" height="46" rx="8"/><text x="390" y="318" text-anchor="middle">ODCSSlaMapper</text></g>
+      <g class="node"><rect x="580" y="290" width="200" height="46" rx="8"/><text x="680" y="318" text-anchor="middle">RefreshFrequency</text></g>
+    </svg>
+    <div class="legend"><span class="swatch"></span>빨간색 칸 = 이슈 발생 지점</div>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <ol class="flow">
+      <li>사용자가 <code>unit</code> 없는 freshness SLA(<code>slaProperties: [{property: freshness, value: 24}]</code>)와 freshness 품질 규칙(예: 6 hour)이 있는 ODCS 문서로 가져오기 또는 미리보기를 요청한다.</li>
+      <li>문서가 <code>DataContract</code>로 변환되면서 <code>ODCSSlaMapper.toContractSla</code>가 <code>RefreshFrequency{interval=24, unit=null}</code>을 SLA에 넣는다. 경고는 나오지 않는다.</li>
+      <li><code>ODCSQualityRuleImporter.apply</code>/<code>preview</code>가 <code>isRunnable</code>(테이블이고 규칙이 있음)을 통과해 <code>mapRules</code>를 호출한다.</li>
+      <li><code>ODCSQualityRuleMapper.map</code>이 freshness 규칙을 <code>SlaOutcome(refreshFrequency = 6 hour)</code>로 만든다.</li>
+      <li><code>applyFreshness</code> → <code>applyToSla</code>에서 <code>declared != null</code>이고, <code>isSameFrequency</code>가 unit 불일치로 false를 돌려준다.</li>
+      <li class="hot"><code>conflictWithTheSla</code>가 <code>ODCSFreshness.describe(declared)</code>를 호출한다. <code>getUnit()</code>이 null이라 NPE가 난다. <span class="badge hot">증상 발생</span></li>
+      <li class="hot">예외가 처리되지 않고 HTTP 500으로 응답한다. <span class="badge guess">추정</span> 이후 규칙 처리와 문서의 다른 문제 보고는 일어나지 않는다.</li>
+    </ol>
+  </div>
+
+  <h2>모듈별 상세 동작</h2>
+
+  <div class="card hot">
+    <h3><code>ODCSFreshness.java</code> <span class="badge role">유틸리티 클래스</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>freshness 규칙을 <code>RefreshFrequency</code>로 바꾸고, 두 빈도를 비교하고, 사람이 읽는 문자열로 만든다.</dd>
+      <dt>입력</dt><dd><code>ODCSQualityRule</code>, <code>RefreshFrequency</code></dd>
+      <dt>동작</dt><dd><code>describe</code>는 <code>interval</code>과 <code>unit</code>이 항상 있다고 가정한다.</dd>
+      <dt>출력</dt><dd><code>"24 hour(s)"</code> 형태의 문자열</dd>
+      <dt>이슈 관계</dt><dd><strong>고칠 곳.</strong> unit이 null이면 66행에서 NPE가 난다. <code>interval</code>이 null인 경우는 <code>%d</code>가 "null"로 출력할 뿐 NPE가 아니다.</dd>
+    </dl>
+    <pre><code><span class="ln">65</span>static String describe(RefreshFrequency frequency) {
+<span class="hl"><span class="ln">66</span>  return String.format("%d %s(s)", frequency.getInterval(), frequency.getUnit().value());</span>
+<span class="ln">67</span>}</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSFreshness.java#L65-L67">ODCSFreshness.java:65-67</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>ODCSQualityRuleImporter.java</code> <span class="badge role">서비스</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>ODCS 품질 규칙을 테스트 케이스로 만들고, freshness 규칙은 계약 SLA의 refresh frequency로 반영한다.</dd>
+      <dt>입력</dt><dd><code>Request(contract, ownedTestCaseIds, guard, user)</code></dd>
+      <dt>동작</dt><dd><code>mapRules</code> 후 <code>applyFreshness</code>로 SLA와 규칙을 대조한다. SLA가 이미 다른 빈도를 가지면 <code>UnsupportedOutcome</code>으로 보고한다.</dd>
+      <dt>출력</dt><dd><code>List&lt;ODCSRuleOutcome&gt;</code>, 계약의 SLA 갱신</dd>
+      <dt>이슈 관계</dt><dd><strong>고칠 곳(또는 호출부).</strong> 충돌 메시지를 만들 때 null unit을 처리하지 않는다.</dd>
+    </dl>
+    <pre><code><span class="ln">142</span>private static ODCSRuleOutcome applyToSla(DataContract contract, SlaOutcome freshness) {
+<span class="ln">145</span>  RefreshFrequency declared = sla.getRefreshFrequency();
+<span class="ln">147</span>  if (declared != null
+<span class="ln">148</span>      &amp;&amp; !ODCSFreshness.isSameFrequency(declared, freshness.refreshFrequency())) {
+<span class="ln">149</span>    outcome = conflictWithTheSla(declared, freshness);
+<span class="ln">...</span>
+<span class="hl"><span class="ln">167</span>          ODCSFreshness.describe(declared),</span></code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSQualityRuleImporter.java#L142-L169">ODCSQualityRuleImporter.java:142-169</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>ODCSSlaMapper.java</code> <span class="badge role">변환기</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>ODCS <code>slaProperties</code>와 <code>ContractSLA</code> 사이를 변환하고, 표현할 수 없는 값은 경고로 보고한다.</dd>
+      <dt>입력</dt><dd><code>List&lt;ODCSSlaProperty&gt;</code>, <code>ODCSImportIssues</code></dd>
+      <dt>동작</dt><dd><code>unit</code>이 없으면 <code>usableUnit</code>이 null을 돌려주고, <code>isUnitUsable</code>은 원본 unit이 null이면 사용 가능으로 판단한다. 그 결과 null unit의 <code>RefreshFrequency</code>가 만들어진다.</dd>
+      <dt>출력</dt><dd><code>ContractSLA</code></dd>
+      <dt>이슈 관계</dt><dd><strong>전제가 되는 곳.</strong> null unit을 허용해 이슈의 입력을 만든다. 경고 없이 통과하는 것은 의도된 동작으로 보인다(latency/retention도 같은 패턴). <span class="badge guess">추정</span> 여기서 고칠지(경고 후 제외 또는 기본 단위) <code>describe</code>에서 방어할지는 설계 결정이다.</dd>
+    </dl>
+    <pre><code><span class="ln">132</span>private static void applyFreshness(ContractSLA sla, Entry entry) {
+<span class="ln">133</span>  Integer interval = wholeNumber(entry);
+<span class="ln">134</span>  String unit = usableUnit(entry, REFRESH_UNITS);
+<span class="ln">135</span>  if (interval != null &amp;&amp; isUnitUsable(entry, unit)) {
+<span class="ln">136</span>    sla.setRefreshFrequency(
+<span class="ln">137</span>        new RefreshFrequency()
+<span class="ln">138</span>            .withInterval(interval)
+<span class="hl"><span class="ln">139</span>            .withUnit(unit == null ? null : RefreshFrequency.Unit.fromValue(unit)));</span></code></pre>
+    <pre><code><span class="ln">236</span>private static boolean isUnitUsable(Entry entry, String normalizedUnit) {
+<span class="hl"><span class="ln">237</span>  return entry.property().getUnit() == null || normalizedUnit != null;</span>
+<span class="ln">238</span>}</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSSlaMapper.java#L132-L142">ODCSSlaMapper.java:132-142</a> ·
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSSlaMapper.java#L222-L238">ODCSSlaMapper.java:222-238</a>
+  </div>
+
+  <div class="card">
+    <h3><code>ODCSImportAnalyzer.java</code> <span class="badge role">서비스(미리보기/검증)</span></h3>
+    <dl>
+      <dt>역할</dt><dd>가져오기 전 검증 결과와 import report를 만든다.</dd>
+      <dt>입력</dt><dd>가져오기 전의 ODCS 문서</dd>
+      <dt>동작</dt><dd><code>qualityRules.preview(...)</code>를 호출한다.</dd>
+      <dt>출력</dt><dd>검증 결과, import report</dd>
+      <dt>이슈 관계</dt><dd>미리보기 경로의 호출부. 예외가 전파되면 미리보기가 실패한다. 수정 후 충돌이 report에 담기는지 확인할 곳이다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSImportAnalyzer.java#L160-L160">ODCSImportAnalyzer.java:160</a>
+  </div>
+
+  <div class="card">
+    <h3><code>DataContractResource.java</code> <span class="badge role">REST 리소스</span></h3>
+    <dl>
+      <dt>역할</dt><dd>가져오기 요청을 받는다.</dd>
+      <dt>입력</dt><dd>가져오기 요청</dd>
+      <dt>동작</dt><dd><code>qualityRuleImporter.apply(...)</code>를 호출한다.</dd>
+      <dt>출력</dt><dd>가져오기 응답</dd>
+      <dt>이슈 관계</dt><dd>500이 응답으로 나가는 지점. 직접 고칠 필요는 낮다. <span class="badge guess">추정</span></dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/resources/data/DataContractResource.java#L1862-L1862">DataContractResource.java:1862</a>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li><code>ODCSSlaMapper.toContractSla</code>의 호출 위치와, <code>ContractSLA</code> JSON 스키마에서 <code>unit</code>이 <code>required</code>인지는 확인하지 않았다.</li>
+    <li><code>ODCSImportAnalyzer</code>와 <code>DataContractResource</code>가 예외를 잡는지는 호출부 주변만 확인했다. 예외가 잡히지 않고 500이 된다는 것은 <span class="badge guess">추정</span>이다.</li>
+    <li><code>ODCSTestCaseBuilder.freshness</code>(<code>ODCSTestCaseBuilder.java:231</code>)가 같은 <code>describe</code>를 쓰는지는 확인하지 않았다.</li>
+    <li>latency/retention도 unit이 null인 객체를 만들 수 있다. 같은 패턴의 문제가 다른 곳에 있는지는 확인하지 않았다.</li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul class="files">
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSFreshness.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSFreshness.java</code></a> — freshness 빈도 변환·비교·설명</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSQualityRuleImporter.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSQualityRuleImporter.java</code></a> — 규칙을 SLA에 반영하고 충돌 보고</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSSlaMapper.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSSlaMapper.java</code></a> — ODCS SLA ↔ ContractSLA 변환</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSImportAnalyzer.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSImportAnalyzer.java</code></a> — 미리보기 호출부</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/resources/data/DataContractResource.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/resources/data/DataContractResource.java</code></a> — 가져오기 호출부</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/test/java/org/openmetadata/service/datacontract/odcs/ODCSQualityRuleImporterTest.java"><code>openmetadata-service/src/test/java/org/openmetadata/service/datacontract/odcs/ODCSQualityRuleImporterTest.java</code></a> — 기존 freshness 충돌 테스트</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/test/java/org/openmetadata/service/datacontract/odcs/ODCSSlaMapperTest.java"><code>openmetadata-service/src/test/java/org/openmetadata/service/datacontract/odcs/ODCSSlaMapperTest.java</code></a> — SLA 변환 테스트</li>
+  </ul>
+
+  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+<!-- codebase-map:start -->
+<!-- codebase-map: 측정용 블록 (inject_snippet.py가 자동 삽입, 직접 수정하지 말 것) -->
+<!-- 1) manifest: HTML이 "고칠 곳"이라고 판단한 파일 목록 (관련도 높은 순, 저장소 루트 기준 상대 경로) -->
+<script type="application/json" id="codebase-map-manifest">{"issue": "KB-57", "generated_at": "2026-12-26T04:26:01+00:00", "files": ["openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSFreshness.java", "openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSQualityRuleImporter.java", "openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSSlaMapper.java", "openmetadata-service/src/test/java/org/openmetadata/service/datacontract/odcs/ODCSQualityRuleImporterTest.java", "openmetadata-service/src/test/java/org/openmetadata/service/datacontract/odcs/ODCSImportAnalyzerTest.java"]}</script>
+
+<!-- 2) 피드백 패널 -->
+<style>
+  #cbm-feedback { position: fixed; right: 16px; bottom: 16px; z-index: 2147483647;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #fff; color: #1f2328; border: 1px solid #d0d7de; border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12); padding: 12px 14px; width: 260px; }
+  #cbm-feedback p { margin: 0 0 8px; font-weight: 600; }
+  #cbm-feedback .cbm-row { display: flex; gap: 6px; }
+  #cbm-feedback button { flex: 1; padding: 6px 4px; border: 1px solid #d0d7de; border-radius: 6px;
+    background: #f6f8fa; color: inherit; font: inherit; cursor: pointer; }
+  #cbm-feedback button:hover:not(:disabled) { background: #eaeef2; }
+  #cbm-feedback button:disabled { cursor: default; opacity: .55; }
+  #cbm-feedback button.cbm-picked { border-color: #0969da; background: #ddf4ff; }
+  #cbm-feedback textarea { box-sizing: border-box; width: 100%; margin: 8px 0 6px; padding: 6px 8px;
+    border: 1px solid #d0d7de; border-radius: 6px; background: #fff; color: inherit; font: inherit; resize: vertical; }
+  #cbm-feedback .cbm-msg { margin-top: 8px; color: #59636e; min-height: 1em; }
+  #cbm-feedback .cbm-close { position: absolute; top: 4px; right: 8px; border: 0; background: none;
+    flex: none; padding: 2px; color: #59636e; }
+</style>
+<div id="cbm-feedback" role="region" aria-label="분석 피드백">
+  <button class="cbm-close" type="button" aria-label="닫기">×</button>
+  <p>이 분석이 이슈 파악에 도움이 됐나요?</p>
+  <div class="cbm-row">
+    <button type="button" data-vote="helpful">도움됨</button>
+    <button type="button" data-vote="not_helpful">도움 안 됨</button>
+    <button type="button" data-vote="wrong">분석 오류</button>
+  </div>
+  <textarea rows="3" maxlength="1000" aria-label="의견" placeholder="의견을 남겨 주세요 (선택)"></textarea>
+  <div class="cbm-row"><button type="button" class="cbm-save">저장</button></div>
+  <div class="cbm-msg" aria-live="polite"></div>
+</div>
+
+<!-- 3) 열람 기록 + 투표 전송 -->
+<script>
+(function () {
+  var SINK_URL = "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec";
+  var VIEWER_KEY = "codebase-map-viewer";
+  var LABELS = { helpful: "도움됨", not_helpful: "도움 안 됨", wrong: "분석 오류" };
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function getViewer(ask) {
+    var v = store(VIEWER_KEY);
+    if (!v && ask) {
+      v = (window.prompt("측정용으로 GitHub 아이디를 입력해 주세요 (처음 한 번만 물어봐요)") || "").trim();
+      if (v) store(VIEWER_KEY, v);
+    }
+    return v;
+  }
+
+  var manifest;
+  try { manifest = JSON.parse(document.getElementById("codebase-map-manifest").textContent); } catch (e) { return; }
+  var issue = manifest.issue;
+  var voteKey = "codebase-map-vote:" + issue;
+
+  // --- 열람 기록 (실패해도 HTML 사용에는 영향 없음)
+  try {
+    var viewPayload = JSON.stringify({ type: "view", issue: issue, viewer: getViewer(true) || "unknown",
+                                       page: String(location.href).slice(0, 200) });
+    if (navigator.sendBeacon) navigator.sendBeacon(SINK_URL, new Blob([viewPayload], { type: "text/plain" }));
+    else fetch(SINK_URL, { method: "POST", mode: "no-cors", body: viewPayload });
+  } catch (e) {}
+
+  // --- 투표 + 의견 (저장한 뒤에도 바꿔서 다시 저장할 수 있다)
+  var panel = document.getElementById("cbm-feedback");
+  var msg = panel.querySelector(".cbm-msg");
+  var buttons = panel.querySelectorAll("button[data-vote]");
+  var opinion = panel.querySelector("textarea");
+  var saveButton = panel.querySelector(".cbm-save");
+  var picked = null;
+  panel.querySelector(".cbm-close").onclick = function () { panel.style.display = "none"; };
+
+  function pick(vote) {
+    picked = vote;
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i].getAttribute("data-vote") === vote;
+      buttons[i].className = on ? "cbm-picked" : "";
+      buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) buttons[i].disabled = busy;
+    opinion.disabled = saveButton.disabled = busy;
+  }
+
+  function save() {
+    if (!picked) { msg.textContent = "세 가지 중 하나를 먼저 골라 주세요."; return; }
+    var viewer = getViewer(true);
+    if (!viewer) { msg.textContent = "GitHub 아이디가 있어야 저장할 수 있어요."; return; }
+    var data = { vote: picked, reason: opinion.value.trim() };
+    setBusy(true);
+    msg.textContent = "저장 중...";
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(SINK_URL, { method: "POST",
+                      body: JSON.stringify({ type: "vote", issue: issue, viewer: viewer, vote: data.vote,
+                                             reason: data.reason, update: true }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.ok) {
+          store(voteKey, JSON.stringify(data));
+          saveButton.textContent = "수정 저장";
+          msg.textContent = res.updated ? "수정했어요." : "저장했어요. 나중에 바꿀 수 있어요.";
+        } else if (res.error === "already_voted") {
+          msg.textContent = "수정 실패: 이미 '" + (LABELS[res.vote] || res.vote) + "'(으)로 저장돼 있어요.";
+        } else { msg.textContent = "저장 실패: " + res.error; }
+      })
+      .catch(function () { msg.textContent = "저장에 실패했어요. 잠시 후 다시 눌러 주세요."; })
+      .then(function () { setBusy(false); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { pick(this.getAttribute("data-vote")); };
+  }
+  saveButton.onclick = save;
+
+  try {
+    var previous = JSON.parse(store(voteKey));
+    if (previous && LABELS[previous.vote]) {
+      pick(previous.vote);
+      opinion.value = previous.reason || "";
+      saveButton.textContent = "수정 저장";
+      msg.textContent = "이전에 저장한 내용이에요. 바꿔서 다시 저장할 수 있어요.";
+    }
+  } catch (e) {}
+})();
+</script>
+<!-- codebase-map:end -->
+</body>
+</html>

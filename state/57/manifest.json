@@ -1,0 +1,7 @@
+{ "files": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSFreshness.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSQualityRuleImporter.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSSlaMapper.java",
+  "openmetadata-service/src/test/java/org/openmetadata/service/datacontract/odcs/ODCSQualityRuleImporterTest.java",
+  "openmetadata-service/src/test/java/org/openmetadata/service/datacontract/odcs/ODCSImportAnalyzerTest.java"
+] }
