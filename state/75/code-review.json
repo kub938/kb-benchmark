@@ -1,0 +1,32 @@
+{
+  "verdict": "merge",
+  "summary": "머지해도 됩니다. PUT 에서 `tests` 비교를 건너뛰고 `testCaseResultSummary` 는 저장된 값을 이어받아 이슈의 거짓 변경 기록과 버전 증가가 사라지며, PATCH·삭제·복원 경로에서 깨지는 것은 찾지 못했습니다. 다만 테스트는 실행하지 않고 코드만 따라가 확인했습니다.",
+  "criteria": [
+    {
+      "id": "AC-1",
+      "met": true,
+      "reason": "`TestSuiteResource` 의 PUT 은 `createOrUpdate` 를 거쳐 `Operation.PUT` 으로 `TestSuiteUpdater` 를 만든다. `entitySpecificUpdate` 는 `operation.isPut()` 이면 `tests` 의 `recordChange` 를 부르지 않는다. 다른 변경이 없으면 `fieldsChanged()` 가 false 라 `updateVersion` 이 버전을 그대로 두고, `storeUpdate` 는 행과 이력을 쓰지 않는다."
+    },
+    {
+      "id": "AC-2",
+      "met": true,
+      "reason": "설명은 공통 코드의 `updateDescription` 이 기록한다. PUT 에서는 `tests` 를 기록하는 코드가 실행되지 않으므로 `description` 만 남는다. 테스트 케이스 관계는 `TestSuiteUpdater` 가 건드리지 않아 그대로 유지된다."
+    },
+    {
+      "id": "AC-3",
+      "met": true,
+      "reason": "비교 전에 `updated.setTestCaseResultSummary(original.getTestCaseResultSummary())` 를 실행하므로 뒤따르는 비교가 항상 같다고 나온다. `original` 은 저장된 JSON 에서 읽은 값이고 `setFields` 는 `summary` 필드를 요청하지 않으면 이 값을 바꾸지 않는다. 설명을 함께 바꿔 행을 다시 저장해도 요약이 지워지지 않는다."
+    },
+    {
+      "id": "AC-4",
+      "met": true,
+      "reason": "PATCH 는 `else` 쪽으로 가서 수정 전과 같은 `tests` 비교와 `recordChange` 를 실행한다. `consolidateChanges` 는 이 엔티티에서 항상 false 라 PATCH 와 PUT 의 비교가 섞이지 않는다."
+    }
+  ],
+  "findings": [],
+  "manual_checks": [
+    "실제 서버에서 테스트 케이스가 든 논리 스위트를 같은 내용으로 PUT 한 뒤 버전과 변경 기록이 그대로이고 테스트 케이스도 남아 있는지 확인한다. 추가된 테스트는 DB 를 mock 으로 대신하고 `updateWithDeferredStore` 로 비교만 하므로 REST 요청과 저장까지는 확인하지 않는다.",
+    "테스트 파이프라인을 한 번 실행한 스위트의 설명을 PUT 으로 바꾼 뒤, 저장된 실행 결과 요약과 테스트 스위트 목록의 마지막 실행 시각이 유지되는지 확인한다.",
+    "데이터 계약이 연결된 스위트를 `dataContract` 없이 PUT 하면 지금도 `dataContract` 삭제가 기록되고 버전이 올라간다. 계획에서 이번에 바꾸지 않기로 가정한 동작이므로, 그대로 두어도 되는지 결정이 필요하다."
+  ]
+}
