@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#65 메타데이터 수집 파이프라인이 여러 개면 실패한 것이 있어도 Asset Health가 정상으로 표시됨</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; overflow-wrap: anywhere; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }
+  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; overflow-wrap: normal; }
+  .ln { color: var(--muted); user-select: none; display: inline-block; width: 3ch; text-align: right; margin-right: 12px; }
+  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }
+  .diagram { overflow-x: auto; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .diagram svg text { fill: var(--text); font: 13px -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }
+  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .diagram svg text.edge-label { fill: var(--muted); font-size: 11px; }
+  .diagram svg text.sub { fill: var(--muted); font-size: 11px; }
+  .legend { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+  .legend .swatch { width: 14px; height: 14px; border-radius: 3px; background: var(--hot-soft); border: 1.5px solid var(--hot); }
+  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }
+  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  ol.flow li.hot { border-left-color: var(--hot); }
+  ol.flow li.hot::before { background: var(--hot); color: #fff; }
+  ul.files { padding-left: 18px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: minmax(0, 1fr); } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">
+    <span><a href="https://github.com/kub938/kb-benchmark/issues/65">이슈 #65</a></span>
+    <span>작성 기준 커밋 <code>98652e9b</code></span>
+    <span>2026-12-26</span>
+  </div>
+  <h1>메타데이터 수집 파이프라인이 여러 개면 실패한 것이 있어도 Asset Health가 정상으로 표시됨</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card">
+    <dl>
+      <dt>문제</dt>
+      <dd>테이블 상세 화면 Asset Health 위젯의 Pipeline 행은 서비스의 메타데이터 수집 상태를 보여 줘야 한다. 그런데 메타데이터 파이프라인이 둘 이상이면 첫 번째 것만 보므로, <code>a</code> 성공·<code>b</code> 실패여도 "Healthy"로 나온다. 첫 번째가 한 번도 돌지 않았으면 다른 파이프라인이 돌았어도 "파이프라인 연결" 안내가 나온다.</dd>
+      <dt>문제 원인</dt>
+      <dd>
+        <ul>
+          <li>조회가 <code>limit: 1</code>이라 응답에는 파이프라인이 최대 1개만 온다. <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.ts#L70-L80">useAssetHealth.ts:70-80</a></li>
+          <li>행 계산도 <code>data[0]</code> 하나만 <code>getPipelineHealthRow</code>에 넘긴다. <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.ts#L84-L84">useAssetHealth.ts:84</a></li>
+          <li>그 파이프라인에 실행 상태가 없으면 파이프라인이 없을 때와 같은 <code>LinkPipeline</code> 안내 행이 된다. <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/AssetHealthWidget.utils.ts#L118-L124">AssetHealthWidget.utils.ts:118-124</a></li>
+        </ul>
+      </dd>
+      <dt>결과</dt>
+      <dd>다른 메타데이터 파이프라인이 실패해도 그 서비스의 모든 테이블에서 위젯 헤더와 Pipeline 행이 정상으로 보여 수집 실패를 놓친다. 반대로 첫 파이프라인이 미실행이면 정상 동작하는 파이프라인이 있어도 "파이프라인 연결" CTA가 떠 잘못 안내한다.</dd>
+    </dl>
+  </div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 840 330" width="840" role="img" aria-label="모듈 관계도">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+
+      <g class="node"><rect x="10" y="20" width="230" height="54" rx="8"/><text x="125" y="52" text-anchor="middle">AssetHealthRowItem.component</text></g>
+      <g class="node"><rect x="320" y="20" width="230" height="54" rx="8"/><text x="435" y="52" text-anchor="middle">AssetHealthWidget.component</text></g>
+      <path class="edge" d="M320,47 L240,47" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="280" y="39" text-anchor="middle">행 렌더링</text>
+
+      <path class="edge" d="M435,74 L435,134" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="427" y="100" text-anchor="end">table 전달</text>
+      <text class="edge-label" x="427" y="116" text-anchor="end">rows, isLoading, isError 수신</text>
+
+      <g class="node hot"><rect x="320" y="134" width="230" height="54" rx="8"/><text x="435" y="166" text-anchor="middle">useAssetHealth.ts</text></g>
+      <g class="node"><rect x="10" y="134" width="230" height="54" rx="8"/><text x="125" y="157" text-anchor="middle">ingestionPipelineAPI.ts</text><text class="sub" x="125" y="176" text-anchor="middle">getIngestionPipelines</text></g>
+      <path class="edge" d="M320,161 L240,161" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="280" y="153" text-anchor="middle">limit=1</text>
+
+      <path class="edge" d="M435,188 L435,254" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="427" y="225" text-anchor="end">data[0]만 전달</text>
+
+      <g class="node hot"><rect x="320" y="254" width="230" height="54" rx="8"/><text x="435" y="277" text-anchor="middle">AssetHealthWidget.utils.ts</text><text class="sub" x="435" y="296" text-anchor="middle">getPipelineHealthRow</text></g>
+      <g class="node"><rect x="610" y="254" width="220" height="54" rx="8"/><text x="720" y="286" text-anchor="middle">AssetHealthWidget.constant.ts</text></g>
+      <path class="edge" d="M550,281 L610,281" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="580" y="273" text-anchor="middle">톤·배지</text>
+
+      <path class="edge" d="M550,47 L590,47 L590,240 L520,254" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="598" y="120">getAssetHealthHeader(rows)</text>
+      <text class="edge-label" x="598" y="136">헤더 톤 계산</text>
+    </svg>
+    <div class="legend"><span class="swatch"></span>빨간색 칸 = 이슈 발생 지점</div>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <ol class="flow">
+      <li>사용자가 메타데이터 파이프라인 <code>a</code>(성공), <code>b</code>(실패)를 가진 서비스의 테이블 화면을 연다.</li>
+      <li><code>AssetHealthWidget</code>이 <code>useGenericContext</code>에서 테이블을 읽어 <code>useAssetHealth(table)</code>를 호출한다.</li>
+      <li><code>table.service.fullyQualifiedName</code>이 있으면 <code>pipelineQuery</code>가 <code>getIngestionPipelines</code>를 <code>limit: 1</code>, Metadata 타입, <code>pipelineStatuses</code> 필드로 호출한다.</li>
+      <li class="hot">서버가 파이프라인 1개만 돌려준다. 이름순 첫 번째인 <code>a</code>가 온다고 본다 <span class="badge guess">추정</span>. <code>b</code>는 응답에 없다. <span class="badge hot">증상 발생</span></li>
+      <li><code>rows</code> useMemo가 <code>getPipelineHealthRow(pipelineQuery.data?.data?.[0])</code>로 <code>a</code>만 넘긴다.</li>
+      <li class="hot"><code>getLatestPipelineStatus(a)</code>가 고른 최신 상태가 <code>success</code>라서 Success 톤의 "Healthy" 행이 만들어진다. <span class="badge hot">증상 발생</span></li>
+      <li><code>getAssetHealthHeader</code>가 실패 행이 없다고 보고 헤더를 "All clear"로 만든다. <code>b</code>의 실패는 어디에도 나타나지 않는다.</li>
+      <li class="hot">변형: <code>a</code>가 한 번도 돌지 않았으면 <code>pipelineStatuses</code>가 비어 <code>state</code>가 nil이고 "파이프라인 연결" CTA 행이 나온다. <code>b</code>가 돌았어도 보이지 않는다. <span class="badge hot">증상 발생</span></li>
+    </ol>
+  </div>
+
+  <h2>모듈별 상세 동작</h2>
+  <div class="card hot">
+    <h3><code>useAssetHealth.ts</code> <span class="badge role">React 훅</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>위젯의 네 행(파이프라인, 데이터 품질, 관측성, 계약) 데이터를 React Query로 조회해 행으로 만든다.</dd>
+      <dt>입력</dt><dd><code>table?: Table</code> (<code>id</code>, <code>testSuite.id</code>, <code>service.fullyQualifiedName</code>, <code>fullyQualifiedName</code>)</dd>
+      <dt>동작</dt><dd>테스트 요약, 인시던트, 계약, 파이프라인 쿼리 4개를 실행한다. 파이프라인 쿼리의 queryKey는 <code>['asset-health', 'pipeline', serviceFqn]</code>이고 <code>serviceFqn</code>이 있을 때만 켜진다. 결과는 <code>useMemo</code>로 <code>AssetHealthRow[]</code>가 된다.</dd>
+      <dt>출력</dt><dd><code>{ rows, isLoading, isError }</code></dd>
+      <dt>이슈 관계</dt><dd><strong>고칠 곳.</strong> 조회가 <code>limit: 1</code>이고 행 계산이 <code>data[0]</code>만 쓴다. 두 가지는 서로 독립이라 하나만 고치면 증상이 남는다.</dd>
+    </dl>
+    <pre><code><span class="ln">70</span>  const pipelineQuery = useQuery({
+<span class="ln">71</span>    queryKey: [ASSET_HEALTH_QUERY_KEY, 'pipeline', serviceFqn],
+<span class="ln">72</span>    queryFn: () =&gt;
+<span class="ln">73</span>      getIngestionPipelines({
+<span class="ln">74</span>        arrQueryFields: ['pipelineStatuses'],
+<span class="hl"><span class="ln">75</span>        limit: 1,</span>
+<span class="ln">76</span>        pipelineType: [PipelineType.Metadata],
+<span class="ln">77</span>        serviceFilter: serviceFqn,
+<span class="ln">78</span>      }),
+<span class="ln">79</span>    enabled: Boolean(serviceFqn),
+<span class="ln">80</span>  });
+<span class="ln">⋮</span>
+<span class="hl"><span class="ln">84</span>      getPipelineHealthRow(pipelineQuery.data?.data?.[0]),</span></code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.ts#L70-L84">useAssetHealth.ts:70-84</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>AssetHealthWidget.utils.ts</code> <span class="badge role">순수 함수 유틸</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>파이프라인·데이터 품질·관측성·계약 상태를 <code>AssetHealthRow</code>로 바꾸고 헤더(<code>getAssetHealthHeader</code>)를 계산한다.</dd>
+      <dt>입력</dt><dd><code>getPipelineHealthRow(pipeline?: IngestionPipeline)</code>: 파이프라인 하나 또는 <code>undefined</code></dd>
+      <dt>동작</dt><dd><code>getLatestPipelineStatus</code>가 <code>pipelineStatuses</code>에서 <code>startDate</code>가 가장 큰 것을 고른다. 상태가 없으면 <code>LinkPipeline</code> CTA 설정 행을, 있으면 <code>PIPELINE_STATE_PRESENTATION[state]</code> 또는 기본값(Error)으로 상태 행을 만든다.</dd>
+      <dt>출력</dt><dd><code>AssetHealthRow</code> 하나</dd>
+      <dt>이슈 관계</dt><dd><strong>고칠 곳.</strong> 인자가 파이프라인 하나라 여러 개 중 가장 나쁜 상태를 고르는 로직이 없다. "파이프라인 없음"과 "있지만 미실행"이 같은 CTA 행이 되므로 둘을 어떻게 구분할지 정해야 한다.</dd>
+    </dl>
+    <pre><code><span class="ln">111</span>export const getPipelineHealthRow = (
+<span class="hl"><span class="ln">112</span>  pipeline?: IngestionPipeline</span>
+<span class="ln">113</span>): AssetHealthRow =&gt; {
+<span class="ln">114</span>  const latest = getLatestPipelineStatus(pipeline);
+<span class="ln">115</span>  const state = latest?.pipelineState;
+<span class="ln">⋮</span>
+<span class="hl"><span class="ln">118</span>  if (isNil(state)) {</span>
+<span class="ln">119</span>    row = buildSetupRow(
+<span class="ln">120</span>      AssetHealthCategory.Pipeline,
+<span class="ln">121</span>      AssetHealthCTAType.LinkPipeline,</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/AssetHealthWidget.utils.ts#L111-L124">AssetHealthWidget.utils.ts:111-124</a> ·
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/AssetHealthWidget.utils.ts#L95-L109">getLatestPipelineStatus :95-109</a>
+  </div>
+
+  <div class="card">
+    <h3><code>AssetHealthWidget.constant.ts</code> <span class="badge role">상수</span></h3>
+    <dl>
+      <dt>역할</dt><dd>파이프라인 상태(<code>PipelineState</code>)를 톤과 배지 문구 키로 대응시킨다.</dd>
+      <dt>입력</dt><dd><code>PipelineState</code> 값</dd>
+      <dt>동작</dt><dd>Success → Success, Running/Queued → Info, PartialSuccess/Stopped → Warning, 그 밖의 상태(예: failed)는 <code>DEFAULT_PIPELINE_PRESENTATION</code>(Error).</dd>
+      <dt>출력</dt><dd>톤과 배지 문구 키</dd>
+      <dt>이슈 관계</dt><dd><strong>전제가 되는 곳.</strong> "가장 나쁜 상태"를 정하려면 이 대응표의 톤을 Error &gt; Warning &gt; Info &gt; Success 순으로 비교해야 한다. 이 파일은 수정하지 않아도 될 가능성이 크다 <span class="badge guess">추정</span></dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/AssetHealthWidget.constant.ts#L59-L88">AssetHealthWidget.constant.ts:59-88</a>
+  </div>
+
+  <div class="card">
+    <h3><code>rest/ingestionPipelineAPI.ts</code> <span class="badge role">REST 클라이언트</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>GET /services/ingestionPipelines</code>를 호출한다.</dd>
+      <dt>입력</dt><dd><code>fields</code>, <code>service</code>, <code>pipelineType</code>, <code>limit</code>, <code>paging</code> 등</dd>
+      <dt>동작</dt><dd><code>getIngestionPipelines</code>는 <code>limit</code>을 <code>...rest</code>로 서버에 그대로 넘긴다. <code>getAllIngestionPipelines</code>는 <code>after</code> 커서를 따라 100개씩 전부 모으며, 이 훅은 아직 쓰지 않는다.</dd>
+      <dt>출력</dt><dd><code>{ data: IngestionPipeline[], paging }</code></dd>
+      <dt>이슈 관계</dt><dd><strong>전제가 되는 곳.</strong> <code>limit: 1</code>이 그대로 서버 쪽 제한이 된다. 전부 가져오려면 <code>getAllIngestionPipelines</code>를 쓰거나 충분히 큰 <code>limit</code>을 줄 수 있다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/rest/ingestionPipelineAPI.ts#L75-L83">ingestionPipelineAPI.ts:75-83</a> ·
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/rest/ingestionPipelineAPI.ts#L99-L116">ingestionPipelineAPI.ts:99-116</a>
+  </div>
+
+  <div class="card">
+    <h3><code>AssetHealthWidget.component.tsx</code> <span class="badge role">컴포넌트</span></h3>
+    <dl>
+      <dt>역할</dt><dd>훅이 준 <code>rows</code>로 헤더 배지와 행 목록을 그린다.</dd>
+      <dt>입력</dt><dd><code>useGenericContext&lt;Table&gt;</code>의 테이블, <code>useAssetHealth</code>의 결과</dd>
+      <dt>동작</dt><dd><code>getAssetHealthHeader</code>는 CTA가 있는 행을 "설정 안 됨"으로 보고 제외한다. 행은 <code>AssetHealthRowItem</code>이 렌더링한다.</dd>
+      <dt>출력</dt><dd>헤더 배지와 행 목록. <code>LinkPipeline</code> CTA는 서비스의 Agents → Metadata 탭으로 이동한다.</dd>
+      <dt>이슈 관계</dt><dd><strong>영향을 받는 곳.</strong> 행 계산이 바뀌면 헤더 톤과 CTA 노출이 함께 바뀐다. 컴포넌트 자체는 바꿀 필요가 없을 가능성이 높다 <span class="badge guess">추정</span></dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/AssetHealthWidget.component.tsx#L46-L61">AssetHealthWidget.component.tsx:46-61</a>
+  </div>
+
+  <div class="card">
+    <h3><code>useAssetHealth.test.tsx</code>, <code>AssetHealthWidget.utils.test.ts</code> <span class="badge role">단위 테스트</span></h3>
+    <dl>
+      <dt>역할</dt><dd>훅과 유틸의 동작을 검증한다.</dd>
+      <dt>입력</dt><dd><code>useAssetHealth.test.tsx</code>는 <code>getIngestionPipelines</code>를 목으로 둔다.</dd>
+      <dt>동작</dt><dd>훅 테스트는 파이프라인 응답 1개를 기준으로 검증한다. 테스트 파일의 세부 내용을 전부 읽지는 않았다.</dd>
+      <dt>출력</dt><dd>테스트 통과 여부</dd>
+      <dt>이슈 관계</dt><dd>다중 파이프라인 케이스(<code>a</code> 성공 + <code>b</code> 실패, 첫째 미실행 + 둘째 성공)를 추가해야 한다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.test.tsx#L42-L42">useAssetHealth.test.tsx:42</a>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li>서버 <code>GET /services/ingestionPipelines</code>의 기본 정렬이 이름순인지는 서버 코드를 읽지 않아 확인하지 못했다. 이슈 본문 기준이다. <span class="badge guess">추정</span></li>
+    <li>서비스당 파이프라인이 많을 수 있다. <code>getAllIngestionPipelines</code>로 전부 가져올지, 한 번에 큰 <code>limit</code>을 줄지 결정해야 한다.</li>
+    <li>이슈의 기대 결과는 미실행 파이프라인이 있어도 다른 파이프라인 결과가 보이는 것이다. 모두 미실행이면 지금처럼 <code>LinkPipeline</code> CTA를 유지할지, 파이프라인이 아예 없을 때만 CTA를 보일지 정해야 한다.</li>
+    <li>가장 나쁜 상태의 순서는 코드에 정의돼 있지 않다. <code>AssetHealthTone</code> enum 선언 순서가 우선순위(Error &gt; Warning &gt; Info &gt; Success)와 같은지는 확인하지 않았다.</li>
+    <li><code>MetadataAgentsWidget</code>, <code>AgentsStatusWidget</code>, <code>ServiceAgents</code>도 첫 번째 파이프라인만 쓰는지는 읽지 않았다. 이 이슈 범위 밖으로 본다.</li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul class="files">
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.ts"><code>openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.ts</code></a> — 파이프라인 조회(<code>limit: 1</code>)와 <code>rows</code> 계산(<code>data[0]</code>)</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/AssetHealthWidget.utils.ts"><code>openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/AssetHealthWidget.utils.ts</code></a> — <code>getPipelineHealthRow</code>, <code>getLatestPipelineStatus</code>, <code>getAssetHealthHeader</code></li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/AssetHealthWidget.constant.ts"><code>openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/AssetHealthWidget.constant.ts</code></a> — 파이프라인 상태별 톤과 배지 대응표</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/AssetHealthWidget.interface.ts"><code>openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/AssetHealthWidget.interface.ts</code></a> — <code>AssetHealthRow</code>, <code>AssetHealthTone</code>, <code>AssetHealthCTAType</code></li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/AssetHealthWidget.component.tsx"><code>openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/AssetHealthWidget.component.tsx</code></a> — 위젯 렌더링과 CTA 이동</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/rest/ingestionPipelineAPI.ts"><code>openmetadata-ui/src/main/resources/ui/src/rest/ingestionPipelineAPI.ts</code></a> — <code>getIngestionPipelines</code>, <code>getAllIngestionPipelines</code></li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.test.tsx"><code>openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.test.tsx</code></a> — 훅 테스트</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/AssetHealthWidget.utils.test.ts"><code>openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/AssetHealthWidget.utils.test.ts</code></a> — 유틸 테스트</li>
+  </ul>
+
+  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+<!-- codebase-map:start -->
+<!-- codebase-map: 측정용 블록 (inject_snippet.py가 자동 삽입, 직접 수정하지 말 것) -->
+<!-- 1) manifest: HTML이 "고칠 곳"이라고 판단한 파일 목록 (관련도 높은 순, 저장소 루트 기준 상대 경로) -->
+<script type="application/json" id="codebase-map-manifest">{"issue": "KB-65", "generated_at": "2026-12-26T04:43:11+00:00", "files": ["openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.ts", "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/AssetHealthWidget.utils.ts", "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.test.tsx", "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/AssetHealthWidget.utils.test.ts", "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/AssetHealthWidget.constant.ts", "openmetadata-ui/src/main/resources/ui/src/rest/ingestionPipelineAPI.ts"]}</script>
+
+<!-- 2) 피드백 패널 -->
+<style>
+  #cbm-feedback { position: fixed; right: 16px; bottom: 16px; z-index: 2147483647;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #fff; color: #1f2328; border: 1px solid #d0d7de; border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12); padding: 12px 14px; width: 260px; }
+  #cbm-feedback p { margin: 0 0 8px; font-weight: 600; }
+  #cbm-feedback .cbm-row { display: flex; gap: 6px; }
+  #cbm-feedback button { flex: 1; padding: 6px 4px; border: 1px solid #d0d7de; border-radius: 6px;
+    background: #f6f8fa; color: inherit; font: inherit; cursor: pointer; }
+  #cbm-feedback button:hover:not(:disabled) { background: #eaeef2; }
+  #cbm-feedback button:disabled { cursor: default; opacity: .55; }
+  #cbm-feedback button.cbm-picked { border-color: #0969da; background: #ddf4ff; }
+  #cbm-feedback textarea { box-sizing: border-box; width: 100%; margin: 8px 0 6px; padding: 6px 8px;
+    border: 1px solid #d0d7de; border-radius: 6px; background: #fff; color: inherit; font: inherit; resize: vertical; }
+  #cbm-feedback .cbm-msg { margin-top: 8px; color: #59636e; min-height: 1em; }
+  #cbm-feedback .cbm-close { position: absolute; top: 4px; right: 8px; border: 0; background: none;
+    flex: none; padding: 2px; color: #59636e; }
+</style>
+<div id="cbm-feedback" role="region" aria-label="분석 피드백">
+  <button class="cbm-close" type="button" aria-label="닫기">×</button>
+  <p>이 분석이 이슈 파악에 도움이 됐나요?</p>
+  <div class="cbm-row">
+    <button type="button" data-vote="helpful">도움됨</button>
+    <button type="button" data-vote="not_helpful">도움 안 됨</button>
+    <button type="button" data-vote="wrong">분석 오류</button>
+  </div>
+  <textarea rows="3" maxlength="1000" aria-label="의견" placeholder="의견을 남겨 주세요 (선택)"></textarea>
+  <div class="cbm-row"><button type="button" class="cbm-save">저장</button></div>
+  <div class="cbm-msg" aria-live="polite"></div>
+</div>
+
+<!-- 3) 열람 기록 + 투표 전송 -->
+<script>
+(function () {
+  var SINK_URL = "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec";
+  var VIEWER_KEY = "codebase-map-viewer";
+  var LABELS = { helpful: "도움됨", not_helpful: "도움 안 됨", wrong: "분석 오류" };
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function getViewer(ask) {
+    var v = store(VIEWER_KEY);
+    if (!v && ask) {
+      v = (window.prompt("측정용으로 GitHub 아이디를 입력해 주세요 (처음 한 번만 물어봐요)") || "").trim();
+      if (v) store(VIEWER_KEY, v);
+    }
+    return v;
+  }
+
+  var manifest;
+  try { manifest = JSON.parse(document.getElementById("codebase-map-manifest").textContent); } catch (e) { return; }
+  var issue = manifest.issue;
+  var voteKey = "codebase-map-vote:" + issue;
+
+  // --- 열람 기록 (실패해도 HTML 사용에는 영향 없음)
+  try {
+    var viewPayload = JSON.stringify({ type: "view", issue: issue, viewer: getViewer(true) || "unknown",
+                                       page: String(location.href).slice(0, 200) });
+    if (navigator.sendBeacon) navigator.sendBeacon(SINK_URL, new Blob([viewPayload], { type: "text/plain" }));
+    else fetch(SINK_URL, { method: "POST", mode: "no-cors", body: viewPayload });
+  } catch (e) {}
+
+  // --- 투표 + 의견 (저장한 뒤에도 바꿔서 다시 저장할 수 있다)
+  var panel = document.getElementById("cbm-feedback");
+  var msg = panel.querySelector(".cbm-msg");
+  var buttons = panel.querySelectorAll("button[data-vote]");
+  var opinion = panel.querySelector("textarea");
+  var saveButton = panel.querySelector(".cbm-save");
+  var picked = null;
+  panel.querySelector(".cbm-close").onclick = function () { panel.style.display = "none"; };
+
+  function pick(vote) {
+    picked = vote;
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i].getAttribute("data-vote") === vote;
+      buttons[i].className = on ? "cbm-picked" : "";
+      buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) buttons[i].disabled = busy;
+    opinion.disabled = saveButton.disabled = busy;
+  }
+
+  function save() {
+    if (!picked) { msg.textContent = "세 가지 중 하나를 먼저 골라 주세요."; return; }
+    var viewer = getViewer(true);
+    if (!viewer) { msg.textContent = "GitHub 아이디가 있어야 저장할 수 있어요."; return; }
+    var data = { vote: picked, reason: opinion.value.trim() };
+    setBusy(true);
+    msg.textContent = "저장 중...";
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(SINK_URL, { method: "POST",
+                      body: JSON.stringify({ type: "vote", issue: issue, viewer: viewer, vote: data.vote,
+                                             reason: data.reason, update: true }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.ok) {
+          store(voteKey, JSON.stringify(data));
+          saveButton.textContent = "수정 저장";
+          msg.textContent = res.updated ? "수정했어요." : "저장했어요. 나중에 바꿀 수 있어요.";
+        } else if (res.error === "already_voted") {
+          msg.textContent = "수정 실패: 이미 '" + (LABELS[res.vote] || res.vote) + "'(으)로 저장돼 있어요.";
+        } else { msg.textContent = "저장 실패: " + res.error; }
+      })
+      .catch(function () { msg.textContent = "저장에 실패했어요. 잠시 후 다시 눌러 주세요."; })
+      .then(function () { setBusy(false); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { pick(this.getAttribute("data-vote")); };
+  }
+  saveButton.onclick = save;
+
+  try {
+    var previous = JSON.parse(store(voteKey));
+    if (previous && LABELS[previous.vote]) {
+      pick(previous.vote);
+      opinion.value = previous.reason || "";
+      saveButton.textContent = "수정 저장";
+      msg.textContent = "이전에 저장한 내용이에요. 바꿔서 다시 저장할 수 있어요.";
+    }
+  } catch (e) {}
+})();
+</script>
+<!-- codebase-map:end -->
+</body>
+</html>
