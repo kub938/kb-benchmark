@@ -23,6 +23,7 @@ import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.Property;
 import org.apache.jena.rdf.model.RDFNode;
 import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.Statement;
 import org.apache.jena.vocabulary.DCTerms;
 import org.apache.jena.vocabulary.OWL2;
 import org.apache.jena.vocabulary.RDF;
@@ -74,6 +75,35 @@ final class RelationshipTypeRdfWriter {
     addInverse(model, property, type);
     addPropertyChain(model, property, type);
     addDeprecation(model, property, type);
+  }
+
+  /**
+   * Applies the built-in domain and range rule to preserved import triples, which are merged into an
+   * export without passing through {@link #write}. Only triples about a projected object property
+   * are removed, so a datatype property keeps its XSD range.
+   */
+  void omitBuiltInClassReferences(final Model annex) {
+    allTypes.stream()
+        .map(type -> type.getRdfPredicate().toString())
+        .filter(predicate -> !OwlEntityDeclarations.isReservedVocabulary(predicate))
+        .map(annex::createResource)
+        .forEach(
+            property -> {
+              omitBuiltInObjects(annex, property, RDFS.domain);
+              omitBuiltInObjects(annex, property, RDFS.range);
+            });
+  }
+
+  private static void omitBuiltInObjects(
+      final Model annex, final Resource property, final Property predicate) {
+    final List<Statement> builtIns =
+        annex.listStatements(property, predicate, (RDFNode) null).toList().stream()
+            .filter(statement -> statement.getObject().isURIResource())
+            .filter(
+                statement ->
+                    OwlEntityDeclarations.isBuiltIn(statement.getObject().asResource().getURI()))
+            .toList();
+    annex.remove(builtIns);
   }
 
   private static void addCharacteristics(

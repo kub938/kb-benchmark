@@ -30,6 +30,7 @@ import org.apache.jena.riot.Lang;
 import org.apache.jena.riot.RDFParser;
 import org.openmetadata.schema.entity.data.Glossary;
 import org.openmetadata.schema.entity.data.GlossaryTerm;
+import org.openmetadata.schema.entity.data.RelationshipType;
 import org.openmetadata.schema.type.Include;
 import org.openmetadata.schema.type.TermRelation;
 import org.openmetadata.service.Entity;
@@ -92,9 +93,11 @@ public final class GlossaryOntologyExporter {
     final List<GlossaryTerm> terms = terms(glossary);
     final Map<UUID, String> externalTermIris =
         includeRelations ? externalTermIris(terms) : Map.of();
-    final RelationshipTypeResolver resolver =
-        new RelationshipTypeResolver(Entity.getCollectionDAO().relationshipTypeDAO());
-    return new GlossaryOntologySource(glossary, terms, resolver.list(), externalTermIris);
+    return new GlossaryOntologySource(glossary, terms, relationshipTypes(), externalTermIris);
+  }
+
+  private static List<RelationshipType> relationshipTypes() {
+    return new RelationshipTypeResolver(Entity.getCollectionDAO().relationshipTypeDAO()).list();
   }
 
   private Glossary glossary(final UUID glossaryId) {
@@ -137,6 +140,7 @@ public final class GlossaryOntologyExporter {
     if (annex != null && !annex.canonicalNQuads().isBlank()) {
       final Model annexModel = parseAnnex(annex.canonicalNQuads());
       try {
+        new RelationshipTypeRdfWriter(relationshipTypes()).omitBuiltInClassReferences(annexModel);
         model.add(annexModel);
       } finally {
         annexModel.close();
