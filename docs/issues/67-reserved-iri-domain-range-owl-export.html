@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#67 관계 타입의 domain이나 range에 예약된 IRI를 쓰면 온톨로지 내보내기 전체가 잘못됨</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }
+  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  h3 code, li code, a code { overflow-wrap: anywhere; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; }
+  .ln { color: var(--muted); user-select: none; display: inline-block; width: 3ch; text-align: right; margin-right: 12px; }
+  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }
+  .diagram { overflow-x: auto; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .diagram svg text { fill: var(--text); font: 13px -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }
+  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .diagram svg text.edge-label { fill: var(--muted); font-size: 11px; }
+  .legend { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+  .legend .swatch { width: 14px; height: 14px; border-radius: 3px; background: var(--hot-soft); border: 1.5px solid var(--hot); }
+  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }
+  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  ol.flow li.hot { border-left-color: var(--hot); }
+  ol.flow li.hot::before { background: var(--hot); color: #fff; }
+  ul.files { padding-left: 18px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">
+    <span><a href="https://github.com/kub938/kb-benchmark/issues/67">이슈 #67</a></span>
+    <span>작성 기준 커밋 <code>98652e9b</code></span>
+    <span>2026-12-26</span>
+  </div>
+  <h1>관계 타입의 domain이나 range에 예약된 IRI를 쓰면 온톨로지 내보내기 전체가 잘못됨</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card">
+    <dl>
+      <dt>문제</dt><dd>관계 타입의 <code>domain</code>이나 <code>range</code>에 <code>xsd:string</code>처럼 RDF, RDFS, OWL, XSD가 예약한 IRI를 적고 용어집을 내보내면 결과가 OWL 2 DL 규격 검사를 통과하지 못한다. 예약 IRI는 domain/range에서 빠지고 클래스로도 선언되지 않아야 하며, 함께 적은 올바른 IRI와 나머지 내용은 그대로 내보내야 한다.</dd>
+      <dt>문제 원인</dt><dd><code>RelationshipTypeRdfWriter.addClassReferences</code>가 domain/range의 모든 참조를 검사 없이 <code>rdfs:domain</code> / <code>rdfs:range</code> 객체로 쓴다. 클래스 선언은 built-in IRI면 건너뛰지만, 바로 다음 줄의 <code>addProperty</code>는 조건 없이 실행된다. <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/rdf/RelationshipTypeRdfWriter.java#L85-L95">RelationshipTypeRdfWriter.java:85-95</a></dd>
+      <dt>결과</dt><dd>예약 IRI를 가진 관계 타입이 하나만 있어도 용어집 온톨로지 문서 전체가 OWL 2 DL이 아니게 된다. 그러면 OWL API 같은 규격 검사 도구가 문서 전체를 읽지 못해, 설정 실수 하나로 용어집 내보내기 전체를 쓸 수 없게 된다.</dd>
+    </dl>
+  </div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 720 450" role="img" aria-label="모듈 관계도">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+
+      <g class="node"><rect x="200" y="10" width="260" height="46" rx="8"/><text x="330" y="38" text-anchor="middle">GlossaryResource</text></g>
+      <path class="edge" d="M330,56 L330,104" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="340" y="84">export</text>
+
+      <g class="node"><rect x="200" y="104" width="260" height="46" rx="8"/><text x="330" y="132" text-anchor="middle">GlossaryOntologyExporter</text></g>
+      <path class="edge" d="M460,116 L530,78" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="488" y="88" text-anchor="end">list</text>
+      <g class="node"><rect x="530" y="55" width="180" height="46" rx="8"/><text x="620" y="83" text-anchor="middle">RelationshipTypeResolver</text></g>
+      <path class="edge" d="M460,138 L530,176" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="488" y="174" text-anchor="end">asString</text>
+      <g class="node"><rect x="530" y="153" width="180" height="46" rx="8"/><text x="620" y="181" text-anchor="middle">RdfGraphSerializer</text></g>
+
+      <path class="edge" d="M330,150 L330,198" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="340" y="178">build</text>
+
+      <g class="node"><rect x="200" y="198" width="260" height="46" rx="8"/><text x="330" y="226" text-anchor="middle">GlossaryOntologyModelBuilder</text></g>
+      <path class="edge" d="M330,244 L330,292" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="340" y="272">write (관련 있는 타입마다)</text>
+
+      <g class="node hot"><rect x="200" y="292" width="260" height="62" rx="8"/><text x="330" y="318" text-anchor="middle">RelationshipTypeRdfWriter</text><text x="330" y="339" text-anchor="middle">addClassReferences</text></g>
+      <path class="edge" d="M330,354 L330,398" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="340" y="380">declare / isReservedVocabulary / isBuiltIn</text>
+
+      <g class="node"><rect x="200" y="398" width="260" height="46" rx="8"/><text x="330" y="426" text-anchor="middle">OwlEntityDeclarations</text></g>
+    </svg>
+    <div class="legend"><span class="swatch"></span>빨간색 칸 = 이슈 발생 지점</div>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <ol class="flow">
+      <li>사용자가 domain에 <code>http://www.w3.org/2001/XMLSchema#string</code>과 용어 클래스 IRI를 함께 가진 관계 타입을 만든다. 이 값은 <code>RelationshipTypeMapper</code>가 <code>SemanticReference</code>로 저장한다.</li>
+      <li>클라이언트가 <code>GET /api/v1/glossaries/{id}/exportOntology</code>를 호출한다. <code>GlossaryResource.exportOntology</code>가 권한을 확인하고 <code>GlossaryOntologyExporter.export</code>를 부른다.</li>
+      <li><code>GlossaryOntologyExporter.load</code>가 용어집, 용어, 모든 관계 타입을 읽어 <code>GlossaryOntologySource</code>를 만든다.</li>
+      <li><code>GlossaryOntologyModelBuilder.addTermSemantics</code>가 용어 관계를 쓰며 사용된 타입 이름을 모은 뒤 <code>addRelationshipTypes</code>를 부른다. <code>isRelevant</code>는 domain/range의 용어 IRI로 이 타입을 포함시킨다.</li>
+      <li><code>RelationshipTypeRdfWriter.write</code>는 술어가 예약 어휘가 아니므로 <code>writeObjectProperty</code>로 간다.</li>
+      <li><code>addClassReferences(model, property, RDFS.domain, type.getDomain())</code>가 참조마다 <code>declare(... CLASS)</code>를 부른다. xsd IRI는 built-in이라 선언은 건너뛴다.</li>
+      <li class="hot">같은 반복에서 <code>property.addProperty(RDFS.domain, xsd:string)</code>이 무조건 실행되어 예약 IRI가 domain에 들어간다. range도 같다. <span class="badge hot">증상 발생</span></li>
+      <li><code>RdfGraphSerializer</code>가 모델을 문자열로 직렬화해 응답한다. OWL 2 DL 검사 도구는 이 문서를 거부한다.</li>
+    </ol>
+  </div>
+
+  <h2>모듈별 상세 동작</h2>
+
+  <div class="card hot">
+    <h3><code>RelationshipTypeRdfWriter</code> <span class="badge role">패키지 전용 변환기</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>관계 타입을 OWL object property로 투영한다. 예약 어휘 술어를 가진 타입은 object property로 만들지 않고 그 술어의 원래 의미를 유지한다.</dd>
+      <dt>입력</dt><dd><code>write(Model, RelationshipType)</code>, 생성자에 모든 관계 타입 목록</dd>
+      <dt>동작</dt><dd><code>write</code>가 술어가 예약 어휘인지 확인한 뒤, <code>writeObjectProperty</code>에서 선언, label, comment, characteristics, domain, range, disjoint, inverse, chain, deprecation을 차례로 쓴다. inverse/chain/disjoint는 예약 어휘를 걸러내고 <code>isProjectable</code>이 경고를 남긴다.</dd>
+      <dt>출력</dt><dd><code>Model</code>에 트리플 추가</dd>
+      <dt>이슈 관계</dt><dd><strong>고칠 곳.</strong> <code>addClassReferences</code>만 예약 IRI를 걸러내지 않는다. 걸러낼 때 기존 <code>isProjectable</code>처럼 경고를 남기는 패턴이 이미 있다.</dd>
+    </dl>
+    <pre><code><span class="ln">85</span>private static void addClassReferences(
+<span class="ln">86</span>    final Model model,
+<span class="ln">87</span>    final Resource property,
+<span class="ln">88</span>    final Property predicate,
+<span class="ln">89</span>    final Set&lt;SemanticReference&gt; references) {
+<span class="ln">90</span>  for (final SemanticReference reference : setOrEmpty(references)) {
+<span class="ln">91</span>    final Resource referencedClass = model.createResource(reference.getIri().toString());
+<span class="ln">92</span>    OwlEntityDeclarations.declare(model, referencedClass, EntityKind.CLASS);
+<span class="hl"><span class="ln">93</span>    property.addProperty(predicate, referencedClass);</span>
+<span class="ln">94</span>  }
+<span class="ln">95</span>}</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/rdf/RelationshipTypeRdfWriter.java#L85-L95">RelationshipTypeRdfWriter.java:85-95</a>
+  </div>
+
+  <div class="card">
+    <h3><code>OwlEntityDeclarations</code> <span class="badge role">유틸리티 (정적 메서드)</span></h3>
+    <dl>
+      <dt>역할</dt><dd>OWL 2 선언을 한 곳에서 만든다. RDF, RDFS, OWL, XSD는 선언하지 않는다. SKOS는 SKOS 참조 어휘가 정한 종류를 유지한다.</dd>
+      <dt>입력</dt><dd><code>Model</code>, IRI 또는 <code>Resource</code>, 요청한 <code>EntityKind</code></dd>
+      <dt>동작</dt><dd><code>isBuiltIn(iri)</code>는 네임스페이스 접두를 비교한다(<a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/rdf/OwlEntityDeclarations.java#L95-L97">:95-97</a>). <code>isReservedVocabulary</code>는 built-in에 SKOS를 더한다(<a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/rdf/OwlEntityDeclarations.java#L104-L106">:104-106</a>). <code>declare</code>는 built-in이면 아무것도 하지 않는다.</dd>
+      <dt>출력</dt><dd>선언 트리플</dd>
+      <dt>이슈 관계</dt><dd>전제가 되는 곳. 이슈가 말하는 예약 범위(RDF, RDFS, OWL, XSD)는 <code>isBuiltIn</code>과 같다. <code>isReservedVocabulary</code>는 SKOS까지 포함하므로 domain/range에 쓰면 <code>skos:Concept</code> 같은 정상 클래스까지 빠진다. 어느 쪽을 쓸지 결정해야 한다.</dd>
+    </dl>
+    <pre><code><span class="ln">78</span>public static void declare(final Model model, final String iri, final EntityKind requested) {
+<span class="ln">79</span>  if (!isBuiltIn(iri)) {
+<span class="ln">80</span>    final EntityKind kind = isSkos(iri) ? SKOS_KINDS.getOrDefault(iri, requested) : requested;
+<span class="ln">81</span>    final Resource entity = model.createResource(iri).addProperty(RDF.type, kind.declarationType);
+<span class="ln"></span>...
+<span class="ln">86</span>}</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/rdf/OwlEntityDeclarations.java#L78-L86">OwlEntityDeclarations.java:78-86</a>
+  </div>
+
+  <div class="card">
+    <h3><code>GlossaryOntologyModelBuilder</code> <span class="badge role">모델 빌더</span></h3>
+    <dl>
+      <dt>역할</dt><dd>용어집, 용어 계층, 매핑, 용어 관계, 관련 관계 타입을 Jena <code>Model</code>로 만든다.</dd>
+      <dt>입력</dt><dd><code>GlossaryOntologySource</code>, <code>includeRelations</code></dd>
+      <dt>동작</dt><dd><code>addRelationshipTypes</code>가 <code>isRelevant</code>를 통과한 관계 타입에 <code>RelationshipTypeRdfWriter.write</code>를 호출한다(<a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/rdf/GlossaryOntologyModelBuilder.java#L150-L161">:150-161</a>). <code>isRelevant</code>는 사용된 타입이거나 domain/range에 용어 IRI가 있는 타입을 고른다.</dd>
+      <dt>출력</dt><dd>완성된 <code>Model</code></dd>
+      <dt>이슈 관계</dt><dd>이 타입이 내보내기에 포함되는 경로. <code>isRelevant</code>는 <code>reference.getIri()</code>만 보므로 예약 IRI가 섞여 있어도 판단은 바뀌지 않는다. 직접 고칠 필요는 낮다.</dd>
+    </dl>
+    <pre><code><span class="ln">163</span>private static boolean isRelevant(
+<span class="ln">164</span>    final RelationshipType type, final Set&lt;String&gt; usedTypes, final Set&lt;String&gt; termIris) {
+<span class="ln">165</span>  return usedTypes.contains(type.getName())
+<span class="ln">166</span>      || type.getDomain().stream()
+<span class="ln">167</span>          .anyMatch(reference -&gt; termIris.contains(reference.getIri().toString()))</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/rdf/GlossaryOntologyModelBuilder.java#L163-L170">GlossaryOntologyModelBuilder.java:163-170</a>
+  </div>
+
+  <div class="card">
+    <h3><code>GlossaryOntologyExporter</code> <span class="badge role">서비스</span></h3>
+    <dl>
+      <dt>역할</dt><dd>용어집을 DB에서 읽어 온톨로지로 직렬화한다.</dd>
+      <dt>입력</dt><dd>용어집 id, 포맷, <code>includeRelations</code></dd>
+      <dt>동작</dt><dd><code>load</code> → <code>modelBuilder.build</code> → <code>mergeAnnex</code> → <code>RdfGraphSerializer.asString</code></dd>
+      <dt>출력</dt><dd>직렬화된 문자열</dd>
+      <dt>이슈 관계</dt><dd>진입점. 수정 대상 아님.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/rdf/GlossaryOntologyExporter.java#L95-L97">GlossaryOntologyExporter.java:95-97</a>
+  </div>
+
+  <div class="card">
+    <h3><code>GlossaryResource</code> <span class="badge role">REST 리소스</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>GET /{id}/exportOntology</code>를 제공한다.</dd>
+      <dt>동작</dt><dd>권한을 확인한 뒤 내보내기를 호출한다.</dd>
+      <dt>이슈 관계</dt><dd>이슈를 재현할 때의 호출 지점. 수정 대상 아님.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/resources/glossary/GlossaryResource.java#L820-L845">GlossaryResource.java:820-845</a>
+  </div>
+
+  <div class="card">
+    <h3><code>GlossaryOntologyModelBuilderTest</code> <span class="badge role">단위 테스트</span></h3>
+    <dl>
+      <dt>역할</dt><dd>예약 어휘가 속성 특성으로 선언되지 않는지(<a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/test/java/org/openmetadata/service/rdf/GlossaryOntologyModelBuilderTest.java#L100">:100</a>), 예약 어휘 술어의 축이 생략되는지(<a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/test/java/org/openmetadata/service/rdf/GlossaryOntologyModelBuilderTest.java#L187">:187</a>) 검사하고, OWL API 게이트로 OWL 2 DL을 확인한다(<a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/test/java/org/openmetadata/service/rdf/GlossaryOntologyModelBuilderTest.java#L205">:205</a>).</dd>
+      <dt>이슈 관계</dt><dd>domain/range 예약 IRI 테스트를 여기에 추가하는 것이 자연스럽다. <span class="badge guess">추정</span></dd>
+    </dl>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li><code>OntologyPropertyRdfWriter.write</code>의 <code>reference(...)</code> 경로가 예약 IRI를 어떻게 처리하는지 읽지 못했다. 같은 결함이 온톨로지 속성 내보내기에도 있는지 확인이 필요하다. <span class="badge guess">추정</span> 이슈 범위는 관계 타입 내보내기다. <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/rdf/OntologyPropertyRdfWriter.java#L32-L42">OntologyPropertyRdfWriter.java:32-42</a></li>
+    <li>이슈 본문은 예약 IRI가 "클래스로 선언된다"고 적었다. 코드상 선언은 <code>declare</code>가 막고 있고 실제로 깨지는 것은 domain/range 트리플이다. 이슈의 표현은 <code>declare</code> 호출 지점(<code>:92</code>)을 가리키는 것으로 보인다. <span class="badge guess">추정</span></li>
+    <li>예약 범위를 <code>isBuiltIn</code>(RDF/RDFS/OWL/XSD)으로 할지 <code>isReservedVocabulary</code>(SKOS 포함)로 할지는 이슈 문구상 전자로 읽히지만, 확정은 구현자의 판단이다.</li>
+    <li>저장 시점(<code>RelationshipTypeValidator</code>)에 예약 IRI를 막는지는 확인하지 못했다. domain/range 관련 검증 코드를 찾지 못했다.</li>
+    <li>실제 OWL 2 DL 검사 도구에서의 동작은 실행해 보지 않았다.</li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul class="files">
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/rdf/RelationshipTypeRdfWriter.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/rdf/RelationshipTypeRdfWriter.java</code></a> — 관계 타입을 OWL로 쓰는 곳, domain/range 처리 위치</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/rdf/OwlEntityDeclarations.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/rdf/OwlEntityDeclarations.java</code></a> — <code>isBuiltIn</code>, <code>isReservedVocabulary</code>, <code>declare</code></li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/rdf/GlossaryOntologyModelBuilder.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/rdf/GlossaryOntologyModelBuilder.java</code></a> — 관계 타입 선택(<code>isRelevant</code>)과 모델 조립</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/rdf/GlossaryOntologyExporter.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/rdf/GlossaryOntologyExporter.java</code></a> — 내보내기 진입 서비스</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/resources/glossary/GlossaryResource.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/resources/glossary/GlossaryResource.java</code></a> — <code>exportOntology</code> 엔드포인트</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/rdf/OntologyPropertyRdfWriter.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/rdf/OntologyPropertyRdfWriter.java</code></a> — 비슷한 domain/range 쓰기 경로(추가 확인 대상)</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/test/java/org/openmetadata/service/rdf/GlossaryOntologyModelBuilderTest.java"><code>openmetadata-service/src/test/java/org/openmetadata/service/rdf/GlossaryOntologyModelBuilderTest.java</code></a> — 예약 어휘 관련 기존 테스트</li>
+  </ul>
+
+  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+<!-- codebase-map:start -->
+<!-- codebase-map: 측정용 블록 (inject_snippet.py가 자동 삽입, 직접 수정하지 말 것) -->
+<!-- 1) manifest: HTML이 "고칠 곳"이라고 판단한 파일 목록 (관련도 높은 순, 저장소 루트 기준 상대 경로) -->
+<script type="application/json" id="codebase-map-manifest">{"issue": "KB-67", "generated_at": "2026-12-26T04:58:26+00:00", "files": ["openmetadata-service/src/main/java/org/openmetadata/service/rdf/RelationshipTypeRdfWriter.java", "openmetadata-service/src/main/java/org/openmetadata/service/rdf/OwlEntityDeclarations.java", "openmetadata-service/src/test/java/org/openmetadata/service/rdf/GlossaryOntologyModelBuilderTest.java", "openmetadata-service/src/main/java/org/openmetadata/service/rdf/GlossaryOntologyModelBuilder.java", "openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/GlossaryOntologyExportIT.java"]}</script>
+
+<!-- 2) 피드백 패널 -->
+<style>
+  #cbm-feedback { position: fixed; right: 16px; bottom: 16px; z-index: 2147483647;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #fff; color: #1f2328; border: 1px solid #d0d7de; border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12); padding: 12px 14px; width: 260px; }
+  #cbm-feedback p { margin: 0 0 8px; font-weight: 600; }
+  #cbm-feedback .cbm-row { display: flex; gap: 6px; }
+  #cbm-feedback button { flex: 1; padding: 6px 4px; border: 1px solid #d0d7de; border-radius: 6px;
+    background: #f6f8fa; color: inherit; font: inherit; cursor: pointer; }
+  #cbm-feedback button:hover:not(:disabled) { background: #eaeef2; }
+  #cbm-feedback button:disabled { cursor: default; opacity: .55; }
+  #cbm-feedback button.cbm-picked { border-color: #0969da; background: #ddf4ff; }
+  #cbm-feedback textarea { box-sizing: border-box; width: 100%; margin: 8px 0 6px; padding: 6px 8px;
+    border: 1px solid #d0d7de; border-radius: 6px; background: #fff; color: inherit; font: inherit; resize: vertical; }
+  #cbm-feedback .cbm-msg { margin-top: 8px; color: #59636e; min-height: 1em; }
+  #cbm-feedback .cbm-close { position: absolute; top: 4px; right: 8px; border: 0; background: none;
+    flex: none; padding: 2px; color: #59636e; }
+</style>
+<div id="cbm-feedback" role="region" aria-label="분석 피드백">
+  <button class="cbm-close" type="button" aria-label="닫기">×</button>
+  <p>이 분석이 이슈 파악에 도움이 됐나요?</p>
+  <div class="cbm-row">
+    <button type="button" data-vote="helpful">도움됨</button>
+    <button type="button" data-vote="not_helpful">도움 안 됨</button>
+    <button type="button" data-vote="wrong">분석 오류</button>
+  </div>
+  <textarea rows="3" maxlength="1000" aria-label="의견" placeholder="의견을 남겨 주세요 (선택)"></textarea>
+  <div class="cbm-row"><button type="button" class="cbm-save">저장</button></div>
+  <div class="cbm-msg" aria-live="polite"></div>
+</div>
+
+<!-- 3) 열람 기록 + 투표 전송 -->
+<script>
+(function () {
+  var SINK_URL = "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec";
+  var VIEWER_KEY = "codebase-map-viewer";
+  var LABELS = { helpful: "도움됨", not_helpful: "도움 안 됨", wrong: "분석 오류" };
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function getViewer(ask) {
+    var v = store(VIEWER_KEY);
+    if (!v && ask) {
+      v = (window.prompt("측정용으로 GitHub 아이디를 입력해 주세요 (처음 한 번만 물어봐요)") || "").trim();
+      if (v) store(VIEWER_KEY, v);
+    }
+    return v;
+  }
+
+  var manifest;
+  try { manifest = JSON.parse(document.getElementById("codebase-map-manifest").textContent); } catch (e) { return; }
+  var issue = manifest.issue;
+  var voteKey = "codebase-map-vote:" + issue;
+
+  // --- 열람 기록 (실패해도 HTML 사용에는 영향 없음)
+  try {
+    var viewPayload = JSON.stringify({ type: "view", issue: issue, viewer: getViewer(true) || "unknown",
+                                       page: String(location.href).slice(0, 200) });
+    if (navigator.sendBeacon) navigator.sendBeacon(SINK_URL, new Blob([viewPayload], { type: "text/plain" }));
+    else fetch(SINK_URL, { method: "POST", mode: "no-cors", body: viewPayload });
+  } catch (e) {}
+
+  // --- 투표 + 의견 (저장한 뒤에도 바꿔서 다시 저장할 수 있다)
+  var panel = document.getElementById("cbm-feedback");
+  var msg = panel.querySelector(".cbm-msg");
+  var buttons = panel.querySelectorAll("button[data-vote]");
+  var opinion = panel.querySelector("textarea");
+  var saveButton = panel.querySelector(".cbm-save");
+  var picked = null;
+  panel.querySelector(".cbm-close").onclick = function () { panel.style.display = "none"; };
+
+  function pick(vote) {
+    picked = vote;
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i].getAttribute("data-vote") === vote;
+      buttons[i].className = on ? "cbm-picked" : "";
+      buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) buttons[i].disabled = busy;
+    opinion.disabled = saveButton.disabled = busy;
+  }
+
+  function save() {
+    if (!picked) { msg.textContent = "세 가지 중 하나를 먼저 골라 주세요."; return; }
+    var viewer = getViewer(true);
+    if (!viewer) { msg.textContent = "GitHub 아이디가 있어야 저장할 수 있어요."; return; }
+    var data = { vote: picked, reason: opinion.value.trim() };
+    setBusy(true);
+    msg.textContent = "저장 중...";
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(SINK_URL, { method: "POST",
+                      body: JSON.stringify({ type: "vote", issue: issue, viewer: viewer, vote: data.vote,
+                                             reason: data.reason, update: true }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.ok) {
+          store(voteKey, JSON.stringify(data));
+          saveButton.textContent = "수정 저장";
+          msg.textContent = res.updated ? "수정했어요." : "저장했어요. 나중에 바꿀 수 있어요.";
+        } else if (res.error === "already_voted") {
+          msg.textContent = "수정 실패: 이미 '" + (LABELS[res.vote] || res.vote) + "'(으)로 저장돼 있어요.";
+        } else { msg.textContent = "저장 실패: " + res.error; }
+      })
+      .catch(function () { msg.textContent = "저장에 실패했어요. 잠시 후 다시 눌러 주세요."; })
+      .then(function () { setBusy(false); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { pick(this.getAttribute("data-vote")); };
+  }
+  saveButton.onclick = save;
+
+  try {
+    var previous = JSON.parse(store(voteKey));
+    if (previous && LABELS[previous.vote]) {
+      pick(previous.vote);
+      opinion.value = previous.reason || "";
+      saveButton.textContent = "수정 저장";
+      msg.textContent = "이전에 저장한 내용이에요. 바꿔서 다시 저장할 수 있어요.";
+    }
+  } catch (e) {}
+})();
+</script>
+<!-- codebase-map:end -->
+</body>
+</html>

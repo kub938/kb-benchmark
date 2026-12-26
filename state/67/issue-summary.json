@@ -1,0 +1,5 @@
+{
+  "problem": "관계 타입의 domain이나 range에 xsd:string 같은 예약 IRI를 적으면 용어집 온톨로지 내보내기 결과가 OWL 2 DL 검사를 통과하지 못한다.",
+  "causes": ["내보내기 코드가 domain과 range의 모든 IRI를 예약 여부를 검사하지 않고 그대로 쓴다."],
+  "result": "잘못 설정한 관계 타입 하나 때문에 용어집 온톨로지 문서 전체를 OWL 도구에서 읽을 수 없게 된다."
+}

@@ -1,0 +1,9 @@
+{
+  "files": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/rdf/RelationshipTypeRdfWriter.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/rdf/OwlEntityDeclarations.java",
+    "openmetadata-service/src/test/java/org/openmetadata/service/rdf/GlossaryOntologyModelBuilderTest.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/rdf/GlossaryOntologyModelBuilder.java",
+    "openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/GlossaryOntologyExportIT.java"
+  ]
+}
