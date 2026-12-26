@@ -187,5 +187,4 @@
 ## ui:pages/UserPage
 사용자 프로필 화면 UserPage.component. 사용자 정보, 역할, 팀, 활동 피드를 보여 주고 수정한다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: ui:utils, schema:entity/teams, ui:hooks, schema:type

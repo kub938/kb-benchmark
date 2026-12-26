@@ -27,13 +27,11 @@ OpenLineage 이벤트 수집. OpenLineageMapper 가 이벤트를 계보 간선�
 ## service:search
 검색 계층 공통 코드. SearchRepository, SearchGateway, ReadPolicyFactory 가 읽기 정책을 만들고, ColumnAggregator 와 QueryFilterParser, 인덱스 재생성과 매핑 버전 추적을 맡는다.
 - 이 영역의 파일 2개 (폴더 전체 89개): ColumnLineageReconciler.java, LineagePathPreserver.java
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:search/elasticsearch, service:search/opensearch, schema:api/lineage, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
 
 ## service:search/lineage
 검색 기반 리니지 그래프 생성. Small, Medium, Large, Streaming 전략과 LineageGraphCache, LineageDomainFilter, SearchLineagePermissionFilter 로 크기와 권한에 맞게 만든다.
 - 파일 29개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: schema:api/lineage, service:search, service:search/elasticsearch, service:search/opensearch
 
 ## service:util
@@ -99,7 +97,6 @@ OpenLineage 이벤트 수집. OpenLineageMapper 가 이벤트를 계보 간선�
 ## ui:components/Lineage/AddLineagePopover
 리니지에서 엣지를 추가하거나 컬럼 연결을 편집하는 팝오버. AddLineagePopover 와 getCanvasColumnAssets 가 연결할 수 있는 노드를 정한다.
 - 파일 4개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: ui:utils, ui:enums, ui:interface, schema:api/lineage
 
 ## ui:components/Lineage/Edges/CanvasLayerWrapper
@@ -120,7 +117,6 @@ OpenLineage 이벤트 수집. OpenLineageMapper 가 이벤트를 계보 간선�
 ## ui:components/Lineage/Lineage
 리니지 화면의 메인 컴포넌트 Lineage 와, 리니지 편집 핸들러를 하위로 전달하는 LineageHandlersContext, useLineageHandlers 훅을 둔다.
 - 파일 3개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: ui:utils, schema:api/lineage, ui:utils/Lineage, ui:constants
 
 ## ui:components/Lineage/LineageColumnMenu

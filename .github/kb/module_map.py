@@ -15,6 +15,9 @@
 refresh 와 expand 는 환경 변수 CALLS 에 적힌 파일(calls 의 출력)이 있으면 관계에 더한다. 변수의 타입으로만
 알 수 있는 호출(dao.relationshipDAO().find())은 이름이 코드에 나오지 않아 code_relations.py 로는 찾지 못한다.
 
+refresh 는 문서를 새로 덮어쓰며 설명과 코드가 어긋난 표시(⚠)는 남기지 않는다. MARK_CHANGED=1 이면 표시를 붙인다.
+분석하는 Claude 가 새로 쓸 설명을 고를 때 보는 임시 사본에만 쓴다.
+
 파이썬 표준 라이브러리만 쓴다.
 """
 import hashlib
@@ -499,7 +502,7 @@ def cmd_refresh(args):
     start = time.time()
     code, target = Code(args[0]).relate(), Path(args[1])
     target.mkdir(parents=True, exist_ok=True)
-    notes, areas = read_notes(target), Areas()
+    notes, areas, mark = read_notes(target), Areas(), os.environ.get("MARK_CHANGED") == "1"
     for name in ("areas", "modules"):
         for old in (target / name).rglob("*.md") if (target / name).is_dir() else ():
             old.unlink()
@@ -515,9 +518,9 @@ def cmd_refresh(args):
                 lines.append(f"- 이 영역의 파일 {len(files)}개 (폴더 전체 {total}개): " + ", ".join(os.path.basename(p) for p in files))
             else:
                 lines.append(f"- 파일 {total}개")
-            if status == "changed":
+            if mark and status == "changed":
                 lines.append(f"- ⚠ 설명을 쓴 뒤 코드가 바뀜: {module_diff(entry, code, module)}")
-            elif status == "stale":
+            elif mark and status == "stale":
                 lines.append("- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐")
             near = linked_modules(code, files, module)
             lines += [*(["- 이어진 모듈: " + ", ".join(map(short, near))] if near else []), ""]
@@ -525,7 +528,7 @@ def cmd_refresh(args):
         (target / "areas" / f"{area}.md").write_text("\n".join(lines), encoding="utf-8")
     for module in code.modules:
         state[module_note(notes, code, module)[1]] += 1
-        write_module(code, notes, module, target)
+        write_module(code, notes, module, target, mark)
     lines = ["# 기능 영역", "", "영역마다 `areas/<영역>.md` 에 모듈(폴더)별 설명이 있다.", LEGEND, ""]
     for area in sorted(members):
         # 공식 설명이 없는 영역은 어떤 폴더가 들었는지로 알린다
@@ -538,19 +541,19 @@ def cmd_refresh(args):
                       "seconds": round(time.time() - start, 1)}, ensure_ascii=False))
 
 
-def file_note(notes: dict, code: Code, path: str) -> str:
+def file_note(notes: dict, code: Code, path: str, mark: bool) -> str:
     note = notes["files"].get(path)
     if not note:
         return ""
-    return note["text"] + ("" if note["hash"] == code.hash.get(path) else " (⚠ 이 설명을 쓴 뒤 코드가 바뀜)")
+    return note["text"] + ("" if not mark or note["hash"] == code.hash.get(path) else " (⚠ 이 설명을 쓴 뒤 코드가 바뀜)")
 
 
-def write_module(code: Code, notes: dict, module: str, target: Path):
+def write_module(code: Code, notes: dict, module: str, target: Path, mark: bool):
     entry, _ = module_note(notes, code, module)
     lines = [f"# {module}", "", entry["text"] if entry else "(설명 없음)", ""]
     for p in code.modules[module]:
         lines.append(f"## {os.path.basename(p)}")
-        text = file_note(notes, code, p)
+        text = file_note(notes, code, p, mark)
         if text:
             lines.append(f"- 설명: {text}")
         groups = defaultdict(lambda: defaultdict(list))
@@ -591,7 +594,7 @@ def cmd_expand(args):
     lines = ["# 후보 파일", "", "1depth 에서 고른 모듈의 파일과, 그 파일에 직접 이어진 파일이다. 더 깊이 가려면 `.map/modules/<폴더>.md` 에서 그 파일을 찾는다.", ""]
 
     def item(p, extra=""):
-        text = file_note(notes, code, p)
+        text = file_note(notes, code, p, mark=True)  # 후보 문서는 저장하지 않는다
         return f"- {os.path.basename(p)}{extra}" + (f" — {text}" if text else "")
     for m, files in modules.items():
         entry, _ = module_note(notes, code, m)

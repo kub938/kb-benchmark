@@ -12,7 +12,6 @@ JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Tabl
 ## service:resources/types
 엔티티 타입과 사용자 정의 속성(Type)을 관리하는 REST API. TypeResource 가 타입 목록, 조회, 생성, 설명 수정, 삭제를 처리하고 TypeMapper 가 요청을 엔티티로 바꾼다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(TypeResource.java); 새 이름: getWorkflowTriggerFields, getApprovalEnforcedEntityTypes, getEntityLifecycleStages, lifecycleOf, getRequestableStages, authorizeTypeRead
 - 이어진 모듈: service:jdbi3, service:, service:util, schema:type
 
 ## service:util

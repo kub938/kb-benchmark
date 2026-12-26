@@ -12,5 +12,4 @@ JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Tabl
 ## service:resources/domains
 도메인과 데이터 제품 REST API. DomainResource 와 DataProductResource 가 목록·조회·생성·수정과 자산 일괄 추가·제거(bulkAddAssets)를 처리한다.
 - 파일 4개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(DataProductResource.java, DomainResource.java); 새 이름: buildBulkAssetsResponse, listStyles
 - 이어진 모듈: schema:type, service:jdbi3, service:security, service:util

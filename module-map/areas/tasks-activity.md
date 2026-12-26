@@ -67,7 +67,6 @@ UI 활동 피드 상태 제공자. ActivityFeedProvider 가 선택과 드로어 
 ## ui:components/ActivityFeed/ActivityFeedTab
 UI 활동 피드 탭. ActivityFeedTab 이 전체, 대화, 태스크 하위 탭과 태스크 수를 보여 주고, useActivityFeedTabLists 가 활동과 대화 목록을 합쳐 읽는다.
 - 파일 5개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: ui:utils, ui-core:icons, ui:hooks, ui:rest
 
 ## ui:components/ActivityFeed/ActivityThreadPanel

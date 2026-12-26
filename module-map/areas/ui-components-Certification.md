@@ -7,5 +7,4 @@
 ## ui:components/Certification
 엔티티의 인증(Certification) 배지를 보여 주고 고르는 Certification 컴포넌트.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(Certification.component.tsx, Certification.interface.ts); 이름은 그대로
 - 이어진 모듈: ui:utils, schema:entity/classification, ui-core:, ui-core:icon

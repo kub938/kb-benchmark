@@ -12,5 +12,4 @@
 ## ui:rest/queries
 React Query 용 엔티티 조회 모듈. 테이블, 대시보드, 도메인, 태그, 용어집 용어 등을 FQN 으로 가져오는 queryKey, queryFn, prefetch 함수와 기본 fields 상수를 정의한다.
 - 파일 27개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: ui:rest, ui:enums, schema:entity/data, schema:type

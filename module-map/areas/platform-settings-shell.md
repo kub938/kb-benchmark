@@ -17,7 +17,6 @@
 ## ui:components/AppModeSwitcher
 인터페이스 모드 전환기 AppModeSwitcher. 모드 옵션과 트리거 스타일을 정의하고 ClassicDeprecationNotice 가 Classic 모드 지원 중단 안내 카드를 보여 준다.
 - 파일 5개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: ui-core:icons, ui-core:components/base/badges, ui-core:components/foundations, ui:constants
 
 ## ui:components/AppSidebar
@@ -83,7 +82,6 @@ Learning 리소스의 카테고리(ResourceCategory), 유형, 난이도와 LEARN
 ## ui:components/MyData/CustomizableComponents/AddDetailsPageWidgetModal
 상세 페이지 위젯 추가 모달(AddDetailsPageWidgetModal). 위젯 크기를 고르고 미리 보는 패널과 커스텀 속성 위젯 탭을 둔다.
 - 파일 12개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: ui:constants, ui-core:components/foundations, ui:components/common/CustomPropertyTable/CustomPropertiesWidget, ui-core:components/base/box
 
 ## ui:components/MyData/CustomizableComponents/AddWidgetModal
@@ -529,7 +527,6 @@ MCP 애플리케이션 설정 화면. McpApplicationConfiguration 이 useMcpConf
 ## ui:components/Settings/Services/ServiceConfig
 서비스 연결 설정과 필터 설정 폼. ConnectionConfigForm 이 연결 정보를 받고 FiltersConfigForm 이 FilterCondition 으로 필터 패턴 정규식을 만든다.
 - 파일 13개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: ui-core:icons, ui:utils, ui:interface, ui:components/common/Form/JSONSchema/JSONSchemaTemplate
 
 ## ui:components/Settings/Services/ServiceConnectionDetails
@@ -670,7 +667,6 @@ AI 모드의 사용자 메뉴 AIUserMenu. 전환 가능한 페르소나(getUserP
 ## ui:components/discovery/personal-space/InboxPage/components
 Inbox 의 UI 조각들. ActivityFeedItem, ActivityToolbar, TaskDetailPanel, TaskActionCommentModal, InboxTaskListItem 등 활동 카드와 태스크 상세 화면을 그린다.
 - 파일 33개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: ui-core:icons, ui:components/discovery/personal-space/InboxPage, ui:utils, ui-core:components/base/box
 
 ## ui:components/discovery/personal-space/InboxPage/tabs
@@ -771,7 +767,6 @@ Permissions 탭의 섹션 컴포넌트. MembershipSection, DirectRolesSection, T
 ## ui:components/discovery/personal-space/Profile/tabs/platform-settings
 플랫폼 설정 페이지. 이메일, 로그인, 테마, 로고, 시간 형식, 프로파일러, 데이터 품질 차원, 리니지, 테이블 스키마, 학습 리소스, 헬스 체크 설정의 조회 화면과 편집 폼을 담는다.
 - 파일 49개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: ui-core:icons, ui-core:components/base/box, ui:utils, ui:rest
 
 ## ui:components/discovery/personal-space/Profile/tabs/platform-settings/search
@@ -817,7 +812,6 @@ AI 쉘 앱 모드의 최상위 라우트 컴포넌트 AppModeRoutes. resolveAppM
 ## ui:components/platform/ai-shell/GlobalSearch
 AI 모드 전역 검색 GlobalSearchModal. 입력, 탭·필터 바, 결과 목록, 자산 요약 패널과 useGlobalSearchResults, 최근 항목 훅을 둔다.
 - 파일 23개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: ui-core:icons, ui:utils, ui-core:components/base/box, ui-core:components/base/buttons
 
 ## ui:components/platform/ai-shell/KeepAliveRoutes
@@ -868,7 +862,6 @@ AI 모드 사이드바. Sidebar, Rail, MainPanel, SubPanel 과 navConfig 가 메
 ## ui:components/platform/settings/mcp/McpClientsTable
 플랫폼 설정의 MCP 클라이언트 목록 표 McpClientsTable.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: schema:api/mcp, schema:type, ui-core:, ui-core:components/application/modals
 
 ## ui:components/platform/settings/mcp/McpConnectionsTable

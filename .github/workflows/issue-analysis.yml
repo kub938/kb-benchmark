@@ -106,7 +106,8 @@ jobs:
           git clone -q --depth 1 --branch "$MAP_REF" "https://github.com/${GITHUB_REPOSITORY}.git" "$RUNNER_TEMP/map-repo"
           MAP="$RUNNER_TEMP/map-repo/module-map"
           # Claude 가 볼 관계도에는 원본 자료(graph.json, notes.json)를 넣지 않는다
-          CALLS="$RUNNER_TEMP/calls.json" python3 "$TOOL/kb/module_map.py" refresh . "$MAP" | tee "$RUNNER_TEMP/map.json"
+          # 새로 쓸 설명을 고를 수 있게 이 사본에만 바뀐 표시를 붙인다. 저장할 때는 표시 없이 덮어쓴다
+          MARK_CHANGED=1 CALLS="$RUNNER_TEMP/calls.json" python3 "$TOOL/kb/module_map.py" refresh . "$MAP" | tee "$RUNNER_TEMP/map.json"
           mkdir -p .map
           cp -R "$MAP/AREAS.md" "$MAP/areas" "$MAP/modules" .map/
           cp "$TOOL/kb/MODULE_PROMPT.md" .map/

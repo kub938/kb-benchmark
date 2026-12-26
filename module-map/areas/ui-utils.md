@@ -187,7 +187,6 @@ KPI 화면 유틸. KPIChartType 과 지표 옵션(KPIMetricTypeOptions), filterC
 ## ui:utils/MetricEntityUtils
 메트릭 화면 유틸리티. 상세 탭 구성, 유형·세분성 배지 표시, 계층 트리 행(MetricHierarchyUtils), 연결 자산 쿼리 필터를 만든다.
 - 파일 6개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: schema:entity/data, ui:enums, ui:components/Metric/AddMetric, ui:components/Metric/MetricDefinitionCard
 
 ## ui:utils/MlModel
@@ -273,7 +272,6 @@ SPARQL 유틸리티. SparqlInference.utils 가 RDF 상태의 추론 수준을 �
 ## ui:utils/governance/lifecycle
 거버넌스 수명 주기 상태 유틸리티. resolveLifecycleStatuses, fetchLifecycleStatuses, lifecycleStatusAutocomplete 로 수명 주기 상태 목록을 조회하고 자동완성에 쓴다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: ui:utils, schema:api/governance, schema:entity/data, ui:components/Entity/EntityStatusBadge
 
 ## ui:utils/governance/ontology
@@ -299,7 +297,6 @@ SPARQL 유틸리티. SparqlInference.utils 가 RDF 상태의 추론 수준을 �
 ## ui:utils/queryBuilder
 쿼리 빌더 유틸. 설정 생성, ElasticSearch·JsonLogic 변환, 태그·티어 변수 재작성, 트리 정리와 로드, 탐색 화면 URL 파라미터, 조건 결과 건수 조회를 맡는다.
 - 파일 10개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: ui:utils, ui:components/common/QueryBuilder, ui:enums, ui:components/Explore/AdvanceSearchProvider
 
 ## ui:utils/queryBuilderWidgets

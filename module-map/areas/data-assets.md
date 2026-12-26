@@ -122,7 +122,6 @@ UI 대시보드 데이터 모델 화면. DataModelDetails 와 DataModelsTable �
 ## ui:components/DataAssets/DataAssetsHeader
 데이터 자산 상세 페이지 상단의 DataAssetsHeader. 자산 이름, 소유자, 도메인, 팔로우(FollowStarIcon), 통계 항목(StatItem)을 보여 주고 자산 유형별 타입을 정의한다.
 - 파일 9개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: schema:entity/data, ui:utils, ui-core:icons, schema:entity/services
 
 ## ui:components/DataAssets/DataAssetsVersionHeader
@@ -508,13 +507,11 @@ UI 리니지 정보 드로어. EdgeInfoDrawer 가 리니지 엣지의 개요를 
 ## ui:components/Entity/EntityStatusBadge
 엔티티 상태 배지 EntityStatusBadge. 엔티티의 현재 상태를 표시하고 EntityStatusDecision 이 상태를 누가, 언제, 어떤 워크플로로 정했는지 툴팁으로 보여 준다.
 - 파일 10개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: ui-core:icons, schema:entity/data, ui:utils, schema:governance/workflows
 
 ## ui:components/Entity/EntityVersionTimeLine
 엔티티 버전 이력을 타임라인으로 나열하는 EntityVersionTimeLine 과 개별 버전 버튼 VersionButton. 버전 선택을 처리한다.
 - 파일 4개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: ui:utils, schema:type, ui-core:components/base/box, ui-core:components/base/buttons
 
 ## ui:components/Entity/EntityVersionTimeLine/BulkImportVersionSummary

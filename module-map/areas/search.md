@@ -17,13 +17,11 @@ OpenSearchDataInsightsClient. OpenSearch 에 컴포넌트·인덱스 템플릿�
 ## service:apps/bundles/searchIndex
 검색 인덱스 재색인 앱. SearchIndexApp 과 ReindexingOrchestrator 가 작업을 조정하고, ElasticSearchBulkSink 와 OpenSearchBulkSink 가 벌크 요청과 재시도, 서킷 브레이커, 임베딩을 처리한다.
 - 파일 45개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:apps/bundles/searchIndex/distributed, service:search, schema:system, service:jdbi3
 
 ## service:apps/bundles/searchIndex/distributed
 분산 검색 재색인. DistributedSearchIndexCoordinator 가 파티션과 락을 관리하고 Executor, PartitionWorker, JobRecoveryManager 가 처리와 복구를 맡는다.
 - 파일 23개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:apps/bundles/searchIndex, service:jdbi3, service:, service:search
 
 ## service:apps/bundles/searchIndex/listeners
@@ -74,7 +72,6 @@ Anthropic, OpenAI, Bedrock, Google Gemini 에 대한 LLM 채팅 완성 클라이
 ## service:search
 검색 계층 공통 코드. SearchRepository, SearchGateway, ReadPolicyFactory 가 읽기 정책을 만들고, ColumnAggregator 와 QueryFilterParser, 인덱스 재생성과 매핑 버전 추적을 맡는다.
 - 파일 89개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:jdbi3, service:search/indexes, service:search/elasticsearch, service:search/opensearch
 
 ## service:search/capability
@@ -85,7 +82,6 @@ Anthropic, OpenAI, Bedrock, Google Gemini 에 대한 LLM 채팅 완성 클라이
 ## service:search/elasticsearch
 Elasticsearch 구현. ElasticSearchClient 와 SearchManager, EntityManager, IndexManager, ColumnAggregator, ESLineageGraphBuilder 가 검색, 색인, 집계, 리니지 그래프를 처리한다.
 - 파일 23개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:search, service:search/opensearch, service:search/security, service:search/elasticsearch/dataInsightAggregators
 
 ## service:search/elasticsearch/aggregations
@@ -106,19 +102,16 @@ Elasticsearch 타입드 쿼리 빌더. ElasticQueryBuilder 와 ElasticQueryBuild
 ## service:search/fitness
 검색 클러스터 적합도 진단. SearchClusterFitnessAnalyzer 가 Elasticsearch/OpenSearch 의 노드와 인덱스 크기를 점검해 SearchClusterFitnessReport 와 용량 가이드(SizingGuidance)를 만든다.
 - 파일 11개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:search, service:util, openmetadata-spec/src/main/java/org/openmetadata/search, service:apps/bundles/searchIndex
 
 ## service:search/indexes
 엔티티를 검색 문서로 바꾸는 인덱스 클래스 모음. TableIndex, DashboardIndex, GlossaryTermIndex 등이 buildSearchIndexDocInternal 로 문서를 만들고 LineageIndex, DocBuildContext, AIContextIndex 가 공통 필드를 더한다.
 - 파일 83개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:search, service:, schema:type, schema:entity/data
 
 ## service:search/lineage
 검색 기반 리니지 그래프 생성. Small, Medium, Large, Streaming 전략과 LineageGraphCache, LineageDomainFilter, SearchLineagePermissionFilter 로 크기와 권한에 맞게 만든다.
 - 파일 29개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: schema:api/lineage, service:search, service:search/elasticsearch, service:search/opensearch
 
 ## service:search/models
@@ -134,7 +127,6 @@ Elasticsearch 타입드 쿼리 빌더. ElasticQueryBuilder 와 ElasticQueryBuild
 ## service:search/opensearch
 OpenSearch 구현. OpenSearchClient 와 SearchManager, EntityManager, IndexManager, ColumnAggregator, OSLineageGraphBuilder 가 검색, 색인, 집계, 리니지 그래프를 처리한다.
 - 파일 24개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:search, service:search/elasticsearch, service:search/security, service:search/opensearch/dataInsightAggregator
 
 ## service:search/opensearch/aggregations
@@ -165,7 +157,6 @@ OpenSearch 타입드 쿼리 빌더. OpenSearchQueryBuilder 와 OpenSearchQueryBu
 ## service:search/security
 검색 결과의 접근 제어 필터. RBACConditionEvaluator 와 SearchPolicyPushdown 이 정책을 쿼리로 바꾸고, FieldVisibility 와 ContextMemorySearchVisibility 가 필드와 메모리를 숨긴다.
 - 파일 13개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:search, service:search/elasticsearch, service:search/opensearch, service:security/listaccess
 
 ## service:search/validation
@@ -176,7 +167,6 @@ OpenSearch 타입드 쿼리 빌더. OpenSearchQueryBuilder 와 OpenSearchQueryBu
 ## service:search/vector
 벡터 검색 인덱스. 청크 문서의 저장·삭제·정리(ChunkSetStore, ChunkSetHeal), 엔티티별 본문 추출, OpenSearch/Elasticsearch kNN 검색과 RBAC·메모리 접근 필터를 맡는다.
 - 파일 30개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:search, schema:type, service:jdbi3, service:
 
 ## service:search/vector/client
