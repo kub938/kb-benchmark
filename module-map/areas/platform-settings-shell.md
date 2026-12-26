@@ -372,79 +372,66 @@ KPI 진행 위젯(KpiProgressWidget). 거버넌스 목표와 진행 속도, 기�
 ## ui:components/Settings/Applications/AppDetails
 애플리케이션 상세 화면. AppDetails 가 설정, 스케줄, 최근 실행, 라이브 인덱싱 탭을 그리고 ApplicationsClassBase 가 앱 로고와 스키마를 로드한다.
 - 파일 4개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(AppDetails.component.tsx, ApplicationsClassBase.assets.ts, ApplicationsClassBase.ts); 없어진 이름: appLogoLoaders
 - 이어진 모듈: ui-core:icons, ui:utils, ui:components/discovery/personal-space/Profile/tabs/applications, schema:entity/applications
 
 ## ui:components/Settings/Applications/AppInstallVerifyCard
 애플리케이션 설치 확인 카드. AppInstallVerifyCard 컴포넌트가 설치 전 앱 정보를 확인하는 단계를 보여 준다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AppInstallVerifyCard.component.tsx); 이름은 그대로
 - 이어진 모듈: ui-core:icons, ui:utils, schema:entity/applications/marketplace, ui-core:components/application/accordion
 
 ## ui:components/Settings/Applications/AppLiveIndexing
 애플리케이션의 실시간 인덱싱(Live Indexing) 상태를 보여 주는 AppLiveIndexing 컴포넌트.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AppLiveIndexing.component.tsx); 이름은 그대로
 - 이어진 모듈: ui:components/common/StatusBadge, ui:components/common/Table, ui:utils, schema:entity/applications
 
 ## ui:components/Settings/Applications/AppLogo
 애플리케이션 로고를 그리는 AppLogo 컴포넌트. 앱 카드와 상세 화면에서 쓰인다.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AppLogo.component.tsx); 이름은 그대로
 - 이어진 모듈: ui:components/Settings/Applications/AppDetails, ui-core:components/base/box, ui:components/Settings/Applications/AppInstallVerifyCard, ui:components/Settings/Applications/ApplicationCard
 
 ## ui:components/Settings/Applications/AppLogsViewer
 앱 실행 로그 뷰어. AppLogsViewer 가 작업 통계와 엔티티별 재색인 통계를 보여 주고 ReindexFailures 가 재색인 실패 목록을 표시한다.
 - 파일 4개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(AppLogsViewer.component.tsx, AppLogsViewer.interface.ts, ReindexFailures.component.tsx, ReindexFailures.interface.ts); 새 이름: ReindexFailureRecord
 - 이어진 모듈: ui:components/common/Table, ui:utils, schema:entity/applications, ui-core:components/base/badges
 
 ## ui:components/Settings/Applications/AppRunsHistory
 애플리케이션 실행 이력 표. AppRunsHistory 컴포넌트가 AppRunRecordWithId 목록을 조회해 상태와 실행 시간을 보여 준다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AppRunsHistory.component.tsx, AppRunsHistory.interface.ts); 이름은 그대로
 - 이어진 모듈: schema:entity/applications, ui:components/Settings/Applications/AppSchedule, ui:utils, ui-core:icons
 
 ## ui:components/Settings/Applications/AppSchedule
 애플리케이션 스케줄 선택 컴포넌트 AppSchedule. useAppScheduleOptions 가 제공할 실행 주기 옵션을 정한다.
 - 파일 3개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AppSchedule.component.tsx, AppScheduleProps.interface.ts); 이름은 그대로
 - 이어진 모듈: schema:entity/applications, ui:components/Settings/Applications/AppRunsHistory, ui:components/Settings/Applications/AppDetails, ui:components/discovery/personal-space/Profile/tabs/applications
 
 ## ui:components/Settings/Applications/ApplicationCard
 애플리케이션 목록에서 앱 하나를 카드로 보여 주는 ApplicationCard 컴포넌트. ApplicationCardProps 로 앱 정보를 받는다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ApplicationCard.component.tsx); 이름은 그대로
 - 이어진 모듈: ui-core:components/base/buttons, ui-core:components/base/card, ui-core:components/base/tooltip, ui-core:components/foundations
 
 ## ui:components/Settings/Applications/ApplicationConfiguration
 애플리케이션 설정 폼. ApplicationConfiguration 컴포넌트가 앱의 설정 스키마로 폼을 그리고 값을 저장한다.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ApplicationConfiguration.tsx); 이름은 그대로
 - 이어진 모듈: ui:components/Settings/Applications/AppDetails, schema:entity/applications, schema:entity/applications/marketplace, ui:components/common/FormBuilderV1
 
 ## ui:components/Settings/Applications/ApplicationsProvider
 설치된 애플리케이션 목록을 공유하는 컨텍스트. ApplicationsProvider 가 값을 제공하고 useApplicationsProvider 훅으로 읽는다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(ApplicationsProvider.interface.ts, ApplicationsProvider.tsx); 없어진 이름: ApplicationsContext, useApplicationsProvider
 - 이어진 모듈: ui:components/AppRouter, ui:components/discovery/personal-space/Profile/tabs/members, schema:entity, ui:components/Settings/Applications/AppDetails
 
 ## ui:components/Settings/Applications/MarketPlaceAppDetails
 애플리케이션 마켓플레이스 상세 화면(MarketPlaceAppDetails). 앱 정보 탭과 스크린샷(AppScreenshots)을 보여 준다.
 - 파일 3개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(MarketPlaceAppDetails.component.tsx, MarketPlaceAppDetails.interface.ts); 이름은 그대로
 - 이어진 모듈: ui:utils, ui-core:components/base/box, ui-core:components/base/buttons, ui-core:components/foundations
 
 ## ui:components/Settings/Applications/McpApplicationConfiguration
 MCP 애플리케이션 설정 화면. McpApplicationConfiguration 이 useMcpConfiguration 으로 기본 URL 과 허용 origin 을 읽고 저장한다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(McpApplicationConfiguration.tsx, useMcpConfiguration.ts); 이름은 그대로
 - 이어진 모듈: schema:configuration, ui:components/Settings/Applications/AppDetails, ui:utils, schema:settings
 
 ## ui:components/Settings/Applications/plugins
 애플리케이션 플러그인 인터페이스. AppPlugin 과 PluginRouteProps 가 플러그인 경로와 사이드바 항목이 붙을 위치(RoutePosition)를 정의한다.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AppPlugin.ts); 없어진 이름: LeftSidebarItemExample, RoutePosition, PluginRouteProps, AppPlugin
 - 이어진 모듈: ui:components/AppRouter, ui:components/Settings/Applications/ApplicationsProvider, ui:components/Settings/Applications/AppDetails, ui:components/discovery/context-center
 
 ## ui:components/Settings/ArchitectureLayersEditor
@@ -513,109 +500,91 @@ MCP 애플리케이션 설정 화면. McpApplicationConfiguration 이 useMcpConf
 ## ui:components/Settings/Services/AddIngestion
 인제스천 파이프라인 추가와 편집 화면. AddIngestion 컴포넌트가 단계별로 워크플로 설정을 받고 AddIngestionHandle 로 외부에서 제어된다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AddIngestion.component.tsx, IngestionWorkflow.interface.ts); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:enums, ui:hooks, schema:api/services/ingestionPipelines
 
 ## ui:components/Settings/Services/AddIngestion/IngestionNameCard
 인제스천 파이프라인 이름 입력 카드. IngestionNameCard 컴포넌트.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(IngestionNameCard.tsx); 이름은 그대로
 - 이어진 모듈: ui-core:components/base/input, ui:components/Settings/Services/AddIngestion
 
 ## ui:components/Settings/Services/AddIngestion/IngestionObjectFieldTemplate
 인제스천 워크플로 폼의 객체 필드 레이아웃. IngestionObjectFieldTemplate 이 RJSF 객체 속성을 접이식 영역으로 그린다.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(IngestionObjectFieldTemplate.tsx); 이름은 그대로
 - 이어진 모듈: ui-core:icons, ui:constants, ui-core:components/base/box, ui-core:components/base/buttons
 
 ## ui:components/Settings/Services/AddIngestion/IngestionOwnersField
 수집(Ingestion) 추가 단계에서 소유자를 고르는 IngestionOwnersField 컴포넌트.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(IngestionOwnersField.tsx); 이름은 그대로
 - 이어진 모듈: ui-core:components/base/input, ui-core:icons, schema:entity, ui-core:components/application/owner
 
 ## ui:components/Settings/Services/AddIngestion/Steps
 수집 스케줄 단계. ScheduleInterval 과 ScheduleSelectionCards 가 주기를 고르고 validateCronExpression 이 크론 표현식을 검증한다.
 - 파일 6개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 5개 바뀜(ScheduleInterval.tsx, ScheduleInterval.types.ts, ScheduleInterval.utils.ts, ScheduleIntervalStep.tsx, ScheduleSelectionCards.tsx); 이름은 그대로
 - 이어진 모듈: ui-core:icons, ui:components/DataQuality/AddDataQualityTest/components, ui:constants, ui:utils
 
 ## ui:components/Settings/Services/AddService/ServiceFlowStepper
 서비스 추가 단계 진행 표시. ServiceFlowStepper 컴포넌트가 서비스 생성 흐름의 현재 단계를 보여 준다.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ServiceFlowStepper.tsx); 이름은 그대로
 - 이어진 모듈: ui-core:icons, ui:components/Settings/Services/AddIngestion, ui:pages/AddServicePage, ui:pages/EditConnectionFormPage
 
 ## ui:components/Settings/Services/AddService/ServiceNameCard
 서비스 이름 입력 카드. ServiceNameCard 컴포넌트가 서비스 추가 단계에서 이름을 받는다.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ServiceNameCard.tsx); 이름은 그대로
 - 이어진 모듈: ui-core:components/base/buttons, ui-core:components/base/input, ui-core:icons, ui:components/common/RichTextEditor
 
 ## ui:components/Settings/Services/AddService/Steps
 서비스 추가의 서비스 유형 선택 단계. SelectServiceType 컴포넌트가 SelectServiceTypeProps 로 유형 목록에서 하나를 고르게 한다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(SelectServiceType.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, schema:entity/services, ui:constants, ui-core:components/base/select
 
 ## ui:components/Settings/Services/Ingestion
 서비스의 인제스천 탭. Ingestion 컴포넌트가 파이프라인 목록을 보여 주고 AddIngestionButton 이 파이프라인 유형별 추가 버튼을 제공한다.
 - 파일 4개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(AddIngestionButton.component.tsx, AddIngestionButton.interface.ts, Ingestion.component.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui-core:icons, schema:entity/services/ingestionPipelines, ui:components/ServiceAgents/components
 
 ## ui:components/Settings/Services/Ingestion/IngestionListTable
 인제스천 파이프라인 표. IngestionListTable 컴포넌트가 ModifiedIngestionPipeline 목록의 상태, 스케줄, 동작 열을 그린다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(IngestionListTable.interface.ts, IngestionListTable.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:enums, ui:components/common/Table, schema:entity/services/ingestionPipelines
 
 ## ui:components/Settings/Services/Ingestion/IngestionListTable/IngestionStatusCount
 인제스천 목록 표의 실행 상태 개수 셀(IngestionStatusCount). 상태별 배지 색(STATUS_BADGE_COLOR)으로 개수를 보여 준다.
 - 파일 3개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(IngestionStatusCount.constants.ts, IngestionStatusCount.tsx); 새 이름: STATUS_TILE_CLASS; 없어진 이름: STATUS_BADGE_COLOR
 - 이어진 모듈: schema:entity/services/ingestionPipelines, ui-core:components/base/box, ui:components/DataQuality/TestSuite/TestSuitePipelineTab, ui:components/Settings/Services/Ingestion/IngestionListTable
 
 ## ui:components/Settings/Services/Ingestion/IngestionListTable/PipelineActions
 인제스천 파이프라인 행의 동작 버튼. PipelineActions 와 PipelineActionsDropdown 이 실행, 편집, 삭제, 배포, 중지 동작을 제공한다.
 - 파일 4개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(PipelineActions.interface.ts, PipelineActions.tsx, PipelineActionsDropdown.interface.ts, PipelineActionsDropdown.tsx); 이름은 그대로
 - 이어진 모듈: ui-core:icons, schema:entity/services/ingestionPipelines, ui:utils, schema:entity/policies/accessControl
 
 ## ui:components/Settings/Services/Ingestion/IngestionPipelineList
 인제스천 파이프라인 목록 화면. IngestionPipelineList 컴포넌트가 이름 정렬, 검색, 페이지네이션으로 파이프라인을 조회한다.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(IngestionPipelineList.component.tsx); 이름은 그대로
 - 이어진 모듈: ui:enums, ui:utils, ui:constants, schema:entity/services/ingestionPipelines
 
 ## ui:components/Settings/Services/Ingestion/IngestionRecentRun
 인제스천 파이프라인의 최근 실행 결과를 보여 주는 IngestionRecentRuns 컴포넌트. 실행 상태 배지와 상세 정보를 표시한다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(IngestionRecentRuns.component.tsx); 이름은 그대로
 - 이어진 모듈: schema:entity/applications, schema:entity/services/ingestionPipelines, ui-core:components/application/hover-card, ui-core:components/base/badges
 
 ## ui:components/Settings/Services/Ingestion/IngestionStepper
 인제스천 추가 흐름의 단계 표시기. IngestionStepper 컴포넌트가 현재 단계를 보여 준다.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(IngestionStepper.component.tsx); 이름은 그대로
 - 이어진 모듈: ui-core:components/application/progress-steps, ui:components/common/EntityImport, ui:pages/AppInstall
 
 ## ui:components/Settings/Services/Ingestion/IngestionWorkflowForm
 인제스천 워크플로 설정 폼. IngestionWorkflowForm 이 파이프라인 스키마로 폼을 그리고 ProfileSampleConfigField 가 프로파일 샘플링 설정을 입력받는다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(IngestionWorkflowForm.tsx, ProfileSampleConfigField.tsx); 이름은 그대로
 - 이어진 모듈: ui:components/common/FormBuilderV1/widgets, ui:utils, ui:components/common/FormBuilderV1/templates, ui-core:components/base/buttons
 
 ## ui:components/Settings/Services/Ingestion/MetadataAgentsWidget
 서비스의 메타데이터 에이전트 목록 위젯. MetadataAgentsWidget 컴포넌트가 에이전트 파이프라인을 요약해 보여 준다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(MetadataAgentsWidget.tsx); 이름은 그대로
 - 이어진 모듈: ui:utils, schema:entity/services/ingestionPipelines, schema:type, ui-core:components/base/card
 
 ## ui:components/Settings/Services/ServiceAttributes
 서비스 상세의 속성 카드 ServiceAttributesCard. 편집 권한이 없으면 편집 버튼을 숨긴다.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ServiceAttributesCard.tsx); 이름은 그대로
 - 이어진 모듈: schema:entity/services, ui-core:, ui-core:components/base/buttons, ui-core:components/base/input
 
 ## ui:components/Settings/Services/ServiceConfig
@@ -627,13 +596,11 @@ MCP 애플리케이션 설정 화면. McpApplicationConfiguration 이 useMcpConf
 ## ui:components/Settings/Services/ServiceConnectionDetails
 서비스 연결 상세 화면. ServiceConnectionDetails 컴포넌트가 서비스의 연결 설정 값을 읽기 전용으로 보여 준다.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ServiceConnectionDetails.component.tsx); 이름은 그대로
 - 이어진 모듈: schema:entity/services, ui:utils, ui-core:components/base/box, ui-core:components/base/card
 
 ## ui:components/Settings/Services/ServiceSectionCard
 서비스 상세의 섹션 카드 ServiceSectionCard. 제목 옆 오른쪽 위에 액션 영역을 그린다.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(ServiceSectionCard.tsx); 이름은 그대로
 - 이어진 모듈: ui-core:icons, ui:components/Settings/Services/ServiceAttributes, ui:pages/ServiceDetailsPage
 
 ## ui:components/Settings/SettingItemCard
