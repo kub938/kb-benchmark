@@ -167,6 +167,16 @@ public final class EntityUtil {
               && Objects.equals(constraint1.getReferredColumns(), constraint2.getReferredColumns());
 
   /**
+   * Like {@link #tableConstraintMatch}, but a changed {@code relationshipType} is a mismatch too.
+   * Use it to detect changes; use {@link #tableConstraintMatch} to find the same constraint.
+   */
+  public static final BiPredicate<TableConstraint, TableConstraint> tableConstraintContentMatch =
+      (constraint1, constraint2) ->
+          tableConstraintMatch.test(constraint1, constraint2)
+              && Objects.equals(
+                  constraint1.getRelationshipType(), constraint2.getRelationshipType());
+
+  /**
    * Sort a constraint's column and referredColumn lists together as pairs keyed by the local
    * column name, so that the FK mapping {@code columns[i] → referredColumns[i]} is preserved
    * after normalization. When there is no column-for-column mapping ({@code referredColumns} is

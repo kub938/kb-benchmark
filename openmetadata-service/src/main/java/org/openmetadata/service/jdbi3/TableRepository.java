@@ -2798,10 +2798,21 @@ public class TableRepository extends EntityRepository<Table> {
           updatedConstraints,
           added,
           deleted,
-          EntityUtil.tableConstraintMatch);
+          EntityUtil.tableConstraintContentMatch);
 
       // manage table ER relationship based on table constraints
-      addConstraintRelationship(origTable, added);
+      // A constraint whose relationshipType alone changed is already linked, and its referred table
+      // may no longer exist, so only link the constraints that are new to the table.
+      List<TableConstraint> newlyReferring =
+          added.stream()
+              .filter(
+                  constraint ->
+                      origConstraints.stream()
+                          .noneMatch(
+                              stored ->
+                                  EntityUtil.tableConstraintMatch.test(stored, constraint)))
+              .toList();
+      addConstraintRelationship(origTable, newlyReferring);
       deleteConstraintRelationship(origTable, deleted, referredTables(updatedConstraints));
     }
 
