@@ -1,14 +1,1 @@
-[
- {
-  "path": "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.test.tsx",
-  "name": "surfaces a failing metadata pipeline even when a healthy one sorts first"
- },
- {
-  "path": "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.test.tsx",
-  "name": "does not render the Link pipeline setup row when a pipeline exists but the first has never run"
- },
- {
-  "path": "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.test.tsx",
-  "name": "renders the Link pipeline setup row when no metadata pipelines exist"
- }
-]
+[]

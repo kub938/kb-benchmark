@@ -308,6 +308,7 @@ jest.mock(
 jest.mock('utils/ObservabilityRouterClassBase', () => ({
   __esModule: true,
   default: {
+    getTestSuitePath: jest.fn().mockReturnValue('/suite'),
     getDataQualityPagePath: jest.fn().mockReturnValue('/dq-path'),
   },
 }));

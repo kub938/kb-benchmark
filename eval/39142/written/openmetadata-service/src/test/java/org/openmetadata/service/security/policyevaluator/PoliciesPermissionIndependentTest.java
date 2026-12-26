@@ -25,7 +25,10 @@ import org.openmetadata.schema.entity.teams.User;
 import org.openmetadata.schema.type.EntityReference;
 import org.openmetadata.schema.type.MetadataOperation;
 import org.openmetadata.service.Entity;
-import org.openmetadata.service.jdbi3.EntityRepository;
+import org.openmetadata.service.jdbi3.PolicyRepository;
+import org.openmetadata.service.jdbi3.RoleRepository;
+import org.openmetadata.service.jdbi3.TeamRepository;
+import org.openmetadata.service.jdbi3.UserRepository;
 import org.openmetadata.service.resources.permissions.PermissionsResource;
 import org.openmetadata.service.security.AuthorizationException;
 import org.openmetadata.service.security.DefaultAuthorizer;
@@ -66,9 +69,9 @@ class PoliciesPermissionIndependentTest {
   }
 
   private void request(Policy... policies) {
-    EntityRepository repository =
+    PolicyRepository repository =
         mock(
-            EntityRepository.class,
+            PolicyRepository.class,
             call -> {
               for (Object argument : call.getArguments()) {
                 for (Policy policy : policies) {
@@ -82,6 +85,9 @@ class PoliciesPermissionIndependentTest {
             });
     when(repository.getEntityType()).thenReturn(Entity.POLICY);
     when(repository.getFields(any(String.class))).thenReturn(EntityUtil.Fields.EMPTY_FIELDS);
+    UserRepository users = mock(UserRepository.class);
+    TeamRepository teams = mock(TeamRepository.class);
+    RoleRepository roles = mock(RoleRepository.class);
     SecurityContext caller = mock(SecurityContext.class);
     Principal principal = () -> "alice";
     when(caller.getUserPrincipal()).thenReturn(principal);
@@ -92,6 +98,9 @@ class PoliciesPermissionIndependentTest {
         MockedStatic<PolicyEvaluator> evaluator =
             mockStatic(PolicyEvaluator.class, CALLS_REAL_METHODS)) {
       entity.when(() -> Entity.getEntityRepository(Entity.POLICY)).thenReturn(repository);
+      entity.when(() -> Entity.getEntityRepository(Entity.USER)).thenReturn(users);
+      entity.when(() -> Entity.getEntityRepository(Entity.TEAM)).thenReturn(teams);
+      entity.when(() -> Entity.getEntityRepository(Entity.ROLE)).thenReturn(roles);
       subjects.when(() -> SubjectCache.getUserContext("alice")).thenReturn(ALICE);
       subjects.when(() -> SubjectCache.getPolicies("alice")).thenReturn(policies());
       subjects.when(() -> SubjectCache.getVisitedTeams("alice")).thenReturn(new ArrayList<>());

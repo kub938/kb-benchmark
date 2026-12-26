@@ -330,7 +330,6 @@ jest.mock('../../components/common/Loader/Loader', () => ({
     .mockImplementation(() => <div data-testid="loader">Loader</div>),
 }));
 
-jest.useFakeTimers();
 
 jest.mock('../../hoc/LimitWrapper', () => {
   return jest
@@ -339,7 +338,9 @@ jest.mock('../../hoc/LimitWrapper', () => {
 });
 
 // Stands for the tag panel: hands out what the page gives its widgets.
-let mockPage: { data: Table; onUpdate: (table: Table) => Promise<void> };
+let mockPage:
+  | { data: Table; onUpdate: (table: Table) => Promise<void> }
+  | undefined;
 jest.mock('../../components/Customization/GenericTab/GenericTab', () => {
   const { useGenericContext: useContext } = jest.requireActual(
     '../../components/Customization/GenericProvider/GenericContext'
@@ -415,12 +416,12 @@ describe('saving tags from a page that has been open for a while', () => {
       );
     });
 
-    expect(mockPage.data.tags).toHaveLength(tags.length);
+    await waitFor(() => expect(mockPage?.data?.tags).toHaveLength(tags.length));
   };
 
   const save = async (change: Partial<Table>) => {
     await act(async () => {
-      await mockPage.onUpdate({ ...mockPage.data, ...change });
+      await mockPage!.onUpdate({ ...mockPage!.data, ...change });
     });
   };
 
@@ -428,6 +429,7 @@ describe('saving tags from a page that has been open for a while', () => {
 
   beforeEach(() => {
     mockToast.mockClear();
+    mockPage = undefined;
     setMockPermissions({ ViewAll: true, EditAll: true });
     (getTableDetailsByFQN as jest.Mock).mockImplementation(async () =>
       deepClone(stored)

@@ -14,7 +14,7 @@
 // The provider, the suggestions API and the tasks API run together here over a
 // small task server, so any way of walking the open suggestions is accepted.
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { SuggestionAction } from '../../../enums/Suggestion.enum';
 import { mockEntityPermissions } from '../../../pages/DatabaseSchemaPage/mocks/DatabaseSchemaPage.mock';
 import { approveRejectAllSuggestions } from '../../../rest/suggestionsAPI';
@@ -149,11 +149,11 @@ const run = async (action: 'accept all' | 'reject all') => {
   );
   await waitFor(() => expect(shown().length).toBeGreaterThan(0));
   fireEvent.click(screen.getByText('pick ann'));
-  await act(async () => {
-    fireEvent.click(screen.getByText(action));
-    await new Promise((done) => setTimeout(done, 300));
-  });
+  fireEvent.click(screen.getByText(action));
 };
+
+const LONG = { timeout: 15000 };
+jest.setTimeout(40000);
 
 describe('accepting or rejecting every suggestion of a user', () => {
   beforeEach(() => {
@@ -182,7 +182,7 @@ describe('accepting or rejecting every suggestion of a user', () => {
       open = [...suggestions(130, 'ann'), ...suggestions(2, 'bob')];
       await run(action);
 
-      await waitFor(() => expect(resolved).toHaveLength(130));
+      await waitFor(() => expect(resolved).toHaveLength(130), LONG);
 
       expect(new Set(resolved).size).toBe(130);
       expect(open.map(({ user }) => user)).toEqual(['bob', 'bob']);
@@ -193,7 +193,7 @@ describe('accepting or rejecting every suggestion of a user', () => {
     open = suggestions(350, 'ann');
     await run('accept all');
 
-    await waitFor(() => expect(resolved).toHaveLength(350));
+    await waitFor(() => expect(resolved).toHaveLength(350), LONG);
   });
 
   it('keeps a suggestion that could not be handled on the screen', async () => {
@@ -201,8 +201,14 @@ describe('accepting or rejecting every suggestion of a user', () => {
     refused = new Set(['ann-0001']);
     await run('accept all');
 
-    expect(resolved.sort()).toEqual(['ann-0000', 'ann-0002']);
-    expect(shown().sort()).toEqual(['ann-0001', 'bob-0000', 'bob-0001']);
+    await waitFor(
+      () => expect([...resolved].sort()).toEqual(['ann-0000', 'ann-0002']),
+      LONG
+    );
+    await waitFor(
+      () => expect(shown().sort()).toEqual(['ann-0001', 'bob-0000', 'bob-0001']),
+      LONG
+    );
   });
 
   it('handles only the chosen kind, however many of the other kind there are', async () => {

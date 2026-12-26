@@ -36,7 +36,7 @@ def git(root, *args, data=None) -> str:
 def pieces(root, issue) -> dict:
     """워크플로가 고친 코드를 바뀐 부분과 파일로 나눈다. 테스트는 뺀다"""
     base, fix = f"origin/issue/{issue}/before-fix", f"origin/issue/{issue}/fix"
-    files = [p for p in git(root, "diff", "--no-renames", "--name-only", base, fix).splitlines() if not TEST.search(p)]
+    files = [p for p in git(root, "diff", "--no-renames", "--name-only", base, fix).splitlines() if not TEST.search(p) and "/locale/" not in p]  # 번역 문구는 되돌려도 버그가 살아나지 않는다
     found, n = {}, 0
     for i, path in enumerate(files, 1):
         patch = git(root, "diff", "--no-renames", base, fix, "--", path)
@@ -55,7 +55,7 @@ def matrix(root, target):
         kind = "ui" if any(UI in str(p) for p in (HERE / upstream).rglob("*.test.tsx")) or any(UI in str(p) for p in (HERE / upstream).rglob("*.test.ts")) else "java"
         has_fix = subprocess.run(["git", "rev-parse", "-q", "--verify", f"origin/issue/{issue}/fix"], cwd=root, capture_output=True).returncode == 0
         states = ["before", "reference"] + (["fix", *pieces(root, issue), *(f"variant-{i}" for i, _ in enumerate(VARIANTS.get(str(issue), []), 1))] if has_fix else [])
-        rows += [{"issue": issue, "state": s, "kind": kind} for s in states if s in ONLY or re.sub(r"-\d+$", "", s) in ONLY]
+        rows += [{"issue": issue, "state": s, "kind": kind} for s in states if re.sub(r"-\d+$", "", s) in ONLY.get(str(issue), [])]
     with open(target, "a", encoding="utf-8") as f:
         f.write(f"matrix={json.dumps({'include': rows})}\n")
     print(json.dumps(rows, indent=1))

@@ -16,7 +16,7 @@ import { renderHook, waitFor } from '@testing-library/react';
 import { ReactNode } from 'react';
 import { Table } from '../../../generated/entity/data/table';
 import { PipelineState } from '../../../generated/entity/services/ingestionPipelines/ingestionPipeline';
-import { getIngestionPipelines } from '../../../rest/ingestionPipelineAPI';
+import APIClient from '../../../rest/axiosClient';
 import {
   AssetHealthCategory,
   AssetHealthCTAType,
@@ -32,8 +32,15 @@ jest.mock('../../../rest/incidentManagerAPI', () => ({
     .fn()
     .mockResolvedValue({ data: [], paging: { total: 0 } }),
 }));
-jest.mock('../../../rest/ingestionPipelineAPI', () => ({
-  getIngestionPipelines: jest.fn(),
+jest.mock('../../../rest/axiosClient', () => ({
+  __esModule: true,
+  default: {
+    get: jest.fn(),
+    interceptors: {
+      request: { use: jest.fn(), eject: jest.fn() },
+      response: { use: jest.fn(), eject: jest.fn() },
+    },
+  },
 }));
 jest.mock('../../../rest/testAPI', () => ({
   getTestCaseExecutionSummary: jest.fn().mockResolvedValue({}),
@@ -57,22 +64,24 @@ const pipelineRow = async (...states: (PipelineState | undefined)[]) => {
       : [],
   }));
   // The server returns no more than it is asked for.
-  (getIngestionPipelines as jest.Mock).mockImplementation(
-    async ({
-      limit = 10,
-      paging,
-    }: {
-      limit?: number;
-      paging?: { after?: string };
-    }) => {
-      const from = Number(paging?.after ?? 0);
+  (APIClient.get as jest.Mock).mockImplementation(
+    async (
+      url: string,
+      { params = {} }: { params?: { limit?: number; after?: string } } = {}
+    ) => {
+      expect(url).toBe('/services/ingestionPipelines');
+
+      const { limit = 10, after } = params;
+      const from = Number(after ?? 0);
       const to = from + limit;
 
       return {
-        data: pipelines.slice(from, to),
-        paging: {
-          total: pipelines.length,
-          ...(to < pipelines.length ? { after: String(to) } : {}),
+        data: {
+          data: pipelines.slice(from, to),
+          paging: {
+            total: pipelines.length,
+            ...(to < pipelines.length ? { after: String(to) } : {}),
+          },
         },
       };
     }

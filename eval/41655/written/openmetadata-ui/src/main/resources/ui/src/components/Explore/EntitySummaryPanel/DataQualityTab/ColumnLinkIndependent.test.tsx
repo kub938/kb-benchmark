@@ -161,6 +161,7 @@ jest.mock('../../../../utils/date-time/DateTimeUtils', () => ({
 }));
 
 jest.mock('../../../../utils/EntityPureUtils', () => ({
+  ENTITY_LINK_SEPARATOR: '::',
   getColumnNameFromEntityLink: jest
     .fn()
     .mockImplementation((entityLink: string) => {
