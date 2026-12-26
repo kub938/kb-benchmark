@@ -7,7 +7,7 @@ AI agents and governance, the MCP server, context memory, prompts, LLM clients.
 ## openmetadata-mcp/src/main/java/org/openmetadata/mcp
 MCP 서버의 시작과 요청 처리를 맡는다. McpServer 가 도구와 프롬프트를 등록하고, McpAvailabilityFilter, OAuthWellKnownFilter, ToolCallLimiter 가 접근과 호출 횟수를 제어한다.
 - 파일 8개
-- 이어진 모듈: openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools, service:security, openmetadata-mcp/src/main/java/org/openmetadata/mcp/server/transport, service:
+- 이어진 모듈: openmetadata-mcp/src/main/java/org/openmetadata/mcp/server/transport, openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools, service:security, service:
 
 ## openmetadata-mcp/src/main/java/org/openmetadata/mcp/auth
 MCP OAuth 의 데이터 모델. AccessToken, RefreshToken, AuthorizationCode, OAuthClientMetadata, OAuthMetadata(RFC 8414), ProtectedResourceMetadata(RFC 9728) 등을 정의한다.

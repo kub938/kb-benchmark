@@ -12,7 +12,7 @@ MCP 서버의 시작과 요청 처리를 맡는다. McpServer 가 도구와 프�
 
 ## McpAvailabilityFilter.java
 - 이 파일을 씀 (2): openmetadata-mcp/src/main/java/org/openmetadata/mcp/ McpServer.java, OAuthWellKnownFilter.java
-- 이 파일이 씀 (3): service:/ Entity.java; service:apps/bundles/mcp/ McpAppConstants.java; service:security/auth/ SecurityConfigurationManager.java
+- 이 파일이 씀 (4): openmetadata-mcp/src/main/java/org/openmetadata/mcp/server/transport/ HttpServletStatelessServerTransport.java; service:/ Entity.java; service:apps/bundles/mcp/ McpAppConstants.java; service:security/auth/ SecurityConfigurationManager.java
 - 쓰는 스키마 (3): schema:configuration/ mcpConfiguration.json; schema:entity/applications/ app.json; schema:type/ include.json
 
 ## McpServer.java

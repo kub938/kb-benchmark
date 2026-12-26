@@ -3,7 +3,7 @@
 MCP HTTP 전송 계층. HttpServletStatelessServerTransport 가 JSON-RPC 요청을 받고, OAuthHttpStatelessServerTransportProvider 가 OAuth 경로, CORS, 인증을 처리한다.
 
 ## HttpServletStatelessServerTransport.java
-- 이 파일을 씀 (2): openmetadata-mcp/src/main/java/org/openmetadata/mcp/ OAuthWellKnownFilter.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/server/transport/ OAuthHttpStatelessServerTransportProvider.java
+- 이 파일을 씀 (3): openmetadata-mcp/src/main/java/org/openmetadata/mcp/ McpAvailabilityFilter.java, OAuthWellKnownFilter.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/server/transport/ OAuthHttpStatelessServerTransportProvider.java
 - 이 파일이 씀 (2): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; openmetadata-mcp/src/main/java/org/openmetadata/mcp/server/transport/ JsonRpcErrorBody.java
 
 ## JsonRpcErrorBody.java

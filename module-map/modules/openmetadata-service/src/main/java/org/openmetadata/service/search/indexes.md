@@ -366,6 +366,7 @@
 - 쓰는 스키마 (1): schema:entity/teams/ team.json
 
 ## TestCaseIndex.java
+- 설명: 테스트 케이스를 testCase 인덱스 문서로 만든다. setParentRelationships 가 연결된 테이블에서 domains, certification, dataProducts 를 테스트 케이스에 없을 때 상속해 문서에 넣고, indexDataQualityDimension 이 차원 이름을 키워드 필드로 둔다. TestSuiteIndex.addTestSuiteParentEntityRelations 를 써 테이블을 읽는다.
 - 이 파일을 씀 (4): service:apps/bundles/insights/workflows/dataAssets/processors/ DataInsightsEntityEnricherProcessor.java; service:search/ SearchIndexFactory.java; service:search/elasticsearch/ ElasticSearchSourceBuilderFactory.java; service:search/opensearch/ OpenSearchSourceBuilderFactory.java
 - 이 파일이 씀 (14): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ DataQualityDimensionRepository.java, TestCaseRepository.java, TestCaseResolutionStatusRepository.java; service:resources/feeds/ MessageParser.java; service:search/ EntityBuilderConstant.java, SearchIndexUtils.java; service:search/indexes/ DocBuildContext.java, SearchIndex.java, TaggableIndex.java, TestSuiteIndex.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java
 - 쓰는 스키마 (5): schema:tests/ testCase.json, testDefinition.json, testSuite.json; schema:type/ entityReference.json, include.json
@@ -376,6 +377,7 @@
 - 쓰는 스키마 (7): schema:entity/data/ table.json; schema:tests/ testCase.json, testCaseResolutionStatus.json, testSuite.json; schema:type/ entityReference.json, include.json, tagLabel.json
 
 ## TestCaseResultIndex.java
+- 설명: 테스트 케이스 결과 한 건을 testCaseResult 인덱스 문서로 만든다. buildSearchIndexDocInternal 이 테스트 케이스를 owners, tags, domains 등으로 읽어 testCase 맵으로 넣고 부모 테이블의 domains 와 parentFields(database, service, certification 등)를 붙이는데, dataProducts 는 읽지도 복사하지도 않는다. TestCaseResultDomains 가 같은 parentFields 로 기존 문서를 재조정한다.
 - 이 파일을 씀 (4): service:search/ SearchIndexFactory.java, TestCaseResultDomains.java; service:search/elasticsearch/ ElasticSearchSourceBuilderFactory.java; service:search/opensearch/ OpenSearchSourceBuilderFactory.java
 - 이 파일이 씀 (10): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ DataQualityDimensionRepository.java, EntityRepository.java, TestCaseRepository.java; service:resources/feeds/ MessageParser.java; service:search/ SearchIndexUtils.java; service:search/indexes/ SearchIndex.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (6): schema:entity/data/ table.json; schema:tests/ basic.json, testCase.json, testDefinition.json; schema:type/ include.json, tagLabel.json

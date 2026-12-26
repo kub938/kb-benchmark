@@ -356,6 +356,7 @@
 - 쓰는 스키마 (2): schema:search/ searchRequest.json; schema:type/ entityReference.json
 
 ## TestCaseResultDomains.java
+- 설명: 테이블, 테스트 케이스, 스키마, DB, 서비스의 도메인이나 위치가 바뀌면 testCaseResult 문서의 domains, testCase.domains, entityFQN, entityLink 와 부모 필드를 update-by-query(REPLACE_SCOPE)로 다시 맞춘다. currentScopes 가 TestCaseRepository 로 현재 값을 읽고 TestCaseResultIndex.parentFields 를 재사용한다. 데이터 제품은 다루지 않는다.
 - 이 파일을 씀 (3): service:search/ DefaultRecreateHandler.java, SearchRepository.java, TestCaseResultScopeRefreshJob.java
 - 이 파일이 씀 (16): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:exception/ EntityNotFoundException.java; service:jdbi3/ ListFilter.java, TestCaseRepository.java, TestCaseResultRepository.java, TimeSeriesDAOs.java, EntityRepository.java; service:resources/feeds/ MessageParser.java; service:search/ SearchIndexRetryQueue.java, SearchRepository.java, TestCaseResultScopeRefreshJob.java, IndexManagementClient.java; service:search/indexes/ TestCaseResultIndex.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java, ResultList.java
 - 쓰는 스키마 (5): schema:entity/data/ table.json; schema:tests/ testCase.json; schema:type/ entityHistory.json, entityReference.json, include.json
