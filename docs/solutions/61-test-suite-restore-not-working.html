@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>해결 방안: 삭제된 테스트 스위트의 복원 메뉴를 눌러도 아무 일도 일어나지 않음</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+  .review-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .review-table th, .review-table td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+  .review-table th { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .scroll { overflow-x: auto; }
+  details.code { margin: 12px 0; } details.code summary { cursor: pointer; font-weight: 600; overflow-wrap: anywhere; }
+  .diff-add { background: rgba(46,160,67,.16); display: inline-block; min-width: 100%; }
+  .diff-del { background: rgba(209,36,47,.14); display: inline-block; min-width: 100%; }
+  .nowrap { white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta"><span><a href="https://github.com/kub938/kb-benchmark/issues/61">이슈 #61</a></span><span><a href="https://kub938.github.io/kb-benchmark/issues/61-test-suite-restore-not-working.html">이슈 설명 문서</a></span><span>분석한 코드 <a href="https://github.com/open-metadata/OpenMetadata/tree/98652e9b5b12c87fcdf67e82eee490190160b5c0"><code>98652e9b5</code></a></span></div>
+  <h1>해결 방안: 삭제된 테스트 스위트의 복원 메뉴를 눌러도 아무 일도 일어나지 않음</h1>
+<h2>해결 방안</h2>
+<div class="card"><dl><dt>원인</dt><dd>테스트 스위트 상세 화면 두 곳이 관리 메뉴에 `canRestore` 와 `onRestoreEntity` 를 넘기지 않는다(openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/TestSuiteDetailsPage.component.tsx:462, openmetadata-ui/src/main/resources/ui/src/components/observability/TestSuiteDetail/TestSuiteDetail.tsx:448). 그래서 복원 클릭이 `canRestore` 검사에서 막히고(openmetadata-ui/src/main/resources/ui/src/components/common/EntityPageInfos/ManageButton/ManageButton.tsx:194) 권한 없음 안내가 보인다. 두 화면이 공유하는 훅에는 복원 핸들러가 없고(openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/hooks/useTestSuiteDetailsPage.tsx:779), 테스트 스위트 복원 REST 함수도 없다(openmetadata-ui/src/main/resources/ui/src/rest/testAPI.ts). 서버의 `PUT /dataQuality/testSuites/restore` 는 이미 있으며 `EDIT_ALL` 권한을 요구한다.</dd><dt>해결 방안</dt><dd>테스트 스위트 복원 REST 함수를 추가하고, 공용 훅에서 복원 권한(`canEditAll`, 서버의 `EDIT_ALL` 과 같은 기준)과 복원 핸들러를 만든다. 핸들러는 성공하면 화면의 스위트 캐시를 삭제되지 않은 상태로 갱신하고 파이프라인 개수를 다시 조회하며, 실패하면 오류를 알린다. 두 상세 화면은 이 값을 `ManageButton` 에 넘긴다. 서버는 바꾸지 않는다.</dd><dt>구현 순서</dt><dd><ol><li>`testAPI.ts` 에 `restoreTestCase` 와 같은 모양의 `restoreTestSuite(id)` 를 추가해 `PUT /dataQuality/testSuites/restore` 에 `{ id }` 를 보낸다.</li><li>`UseTestSuiteDetailsPageResult` 에 `canRestorePermission: boolean` 과 `handleRestore: () =&gt; Promise&lt;boolean&gt;` 을 추가한다.</li><li>`useTestSuiteDetailsPage` 에서 `canRestorePermission` 을 `canEditAll` 로 두고, `handleRestore` 는 `restoreTestSuite` 호출에 성공하면 기존 캐시 값에 응답을 덮어써(`{ ...cached, ...response }`) `testSuiteQueryKey` 에 저장한다.</li><li>같은 성공 경로에서 `testSuiteIngestionPipelinesQueryKey(testSuiteFQN)` 를 무효화하고 `server.restore-entity-success` 토스트를 띄운 뒤 `true` 를 돌려주며, 실패하면 `showErrorToast` 를 부르고 `false` 를 돌려준다.</li><li>두 상세 화면에서 `ManageButton` 에 `canRestore` 와 `onRestoreEntity` 를 넘긴다.</li><li>두 상세 화면의 `TestSuitePipelineTab` 에 삭제 상태에 따라 달라지는 `key` 를 주어, 파이프라인 탭을 연 채 복원해도 목록을 다시 불러오게 한다.</li></ol></dd></dl></div>
+<div class="card hot"><h3>승인하기 전에 정해 주세요</h3><ul><li>복원할 권한은 서버 검사(`EDIT_ALL`)에 맞춰 테스트 스위트의 EditAll 권한으로 가정했다. 삭제 권한만 있는 사용자는 복원할 수 없다.</li></ul></div>
+<div class="card"><h3>바꿀 파일</h3><div class="scroll"><table class="review-table"><tr><th>파일</th><th>바꿀 내용</th><th>이유</th></tr><tr><td><code>openmetadata-ui/src/main/resources/ui/src/rest/testAPI.ts</code></td><td>`restoreTestSuite(id)` 함수를 추가한다.</td><td>테스트 스위트 복원 엔드포인트를 호출하는 함수가 없다.</td></tr><tr><td><code>openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/TestSuiteDetailsPage.interface.ts</code></td><td>훅 반환 타입에 `canRestorePermission` 과 `handleRestore` 를 추가한다.</td><td>훅의 반환 타입이 이 파일에 선언되어 있어 새 값을 넣으려면 함께 바꿔야 한다.</td></tr><tr><td><code>openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/hooks/useTestSuiteDetailsPage.tsx</code></td><td>복원 권한과 복원 핸들러를 만들어 반환한다.</td><td>두 상세 화면이 공유하는 훅이라 복원 로직을 한곳에 둘 수 있다.</td></tr><tr><td><code>openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/TestSuiteDetailsPage.component.tsx</code></td><td>`ManageButton` 에 복원 props 를 넘기고 `TestSuitePipelineTab` 에 삭제 상태 기준 `key` 를 준다.</td><td>복원 메뉴가 동작하지 않는 호출부이며, 파이프라인 탭은 처음 열릴 때와 페이지 크기가 바뀔 때만 목록을 불러온다.</td></tr><tr><td><code>openmetadata-ui/src/main/resources/ui/src/components/observability/TestSuiteDetail/TestSuiteDetail.tsx</code></td><td>`ManageButton` 에 복원 props 를 넘기고 `TestSuitePipelineTab` 에 삭제 상태 기준 `key` 를 준다.</td><td>observability 화면에도 같은 누락이 있다.</td></tr></table></div></div>
+<div class="card"><h3>영향을 받는 곳</h3><ul><li>서버에서 번들 테스트 스위트를 복원하면, 스위트와 함께 삭제된 수집 파이프라인도 복원된다. 따로 삭제한 테스트 케이스는 삭제된 채로 남는다.</li><li>`UseTestSuiteDetailsPageResult` 와 `useTestSuiteDetailsPage` 는 AskCollate 화면도 함께 쓴다고 주석에 적혀 있다. 필드 추가만 하므로 기존 사용은 깨지지 않지만, 그 화면(이 저장소에 없음)의 복원 메뉴는 따로 연결해야 한다.</li><li>삭제된 스위트에서도 테스트 케이스 추가, 설명, 소유자 편집 컨트롤이 보이는 기존 동작은 이번에 바꾸지 않는다.</li></ul></div>
+<details class="code"><summary>고르지 않은 방법</summary><ul><li>`ManageButton` 이 `canRestore` 가 없으면 허용하도록 바꾼다. → 복원 함수가 없는 문제는 그대로이고, 같은 컴포넌트를 쓰는 다른 화면의 권한 동작까지 달라진다.</li><li>두 화면에 복원 로직을 각각 작성한다. → 두 화면이 이미 같은 훅을 쓰므로 중복이 생긴다.</li><li>복원 성공 뒤 캐시를 직접 갱신하지 않고 스위트를 다시 조회하기만 한다. → 다시 조회하는 데 실패하면 복원이 되었는데도 화면이 삭제 상태로 남는다.</li></ul></details>
+<h2>통과 기준</h2><div class="card"><div class="scroll"><table class="review-table"><tr><th>기준</th><th>내용</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>삭제된 테스트 스위트의 기본 상세 화면에서 EditAll 권한이 있는 사용자가 관리 메뉴의 복원을 누르고 확인하면, 그 스위트의 id 로 `PUT /dataQuality/testSuites/restore` 가 한 번 호출되어야 한다.</td></tr><tr><td><span class="nowrap">AC-2</span></td><td>삭제된 테스트 스위트의 observability 상세 화면에서도 EditAll 권한이 있는 사용자가 복원을 누르고 확인하면, 같은 복원 요청이 한 번 호출되어야 한다.</td></tr><tr><td><span class="nowrap">AC-3</span></td><td>복원 요청이 성공하면 성공 알림이 뜨고 확인 모달이 닫히며, 화면의 스위트는 삭제되지 않은 상태가 되어 복원 메뉴가 사라져야 한다. 복원 응답에 없는 기존 정보는 유지되어야 하고, 파이프라인 개수는 다시 조회되어야 한다.</td></tr><tr><td><span class="nowrap">AC-4</span></td><td>복원 요청이 실패하면 오류 알림이 뜨고, 스위트는 삭제 상태로 남으며 확인 모달은 열린 채여야 한다.</td></tr><tr><td><span class="nowrap">AC-5</span></td><td>EditAll 권한이 없는 사용자가 삭제된 테스트 스위트에서 복원을 누르면, 확인 모달이 열리지 않고 복원 요청도 나가지 않아야 한다.</td></tr></table></div></div>
+<h2>테스트 코드</h2><div class="card">테스트를 쓰고 수정 전 코드에서 실패하는지 확인하고 있습니다. 끝나면 이 자리에 테스트 코드와 검토 버튼이 생깁니다. 이 화면은 저절로 바뀌지 않으므로 새로고침해 주세요.</div>
+  <footer>이 문서는 이슈를 분석한 시점의 코드를 기준으로 한다.</footer>
+</main>
+</body>
+</html>
