@@ -1,0 +1,86 @@
+{
+ "mode": "before-fix",
+ "outcome": "accepted",
+ "tests": [
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/ContextMemoryRepositoryTest.java",
+   "name": "aMemoryWrittenAsAMissingAdminIsPreparedWithoutOwners",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-1"
+   ],
+   "description": "admin 사용자가 없는 서버에서 작성자가 admin 인 추출 메모리를 저장 준비하면 예외 없이 진행되고 소유자가 없습니다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "Unexpected exception thrown: org.openmetadata.service.exception.EntityNotFoundException: user instance for admin not found\norg.opentest4j.AssertionFailedError: Unexpected exception thrown: org.openmetadata.service.exception.EntityNotFoundException: user instance for admin not found\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)\n\tat org.junit.jupiter.api.AssertDoesNotThrow.createAssertionFailedError(AssertDoesNotThrow.java:84)\n\tat org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:53)\n\tat org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:36)\n\tat org.junit.jupiter.api.Assertions.assertDoesNotThrow(Assertions.java:3199)\n\tat org.openmetadata.service.jdbi3.ContextMemoryRepositoryTest.lambda$aMemoryWrittenAsAMissingAdminIsPreparedWithoutOwners$19(ContextMemoryRepositoryTest.java:359)\n\tat org.openmetadata.service.jdbi3.ContextMemoryRepositoryTest.withUserDirectory(ContextMemoryRepositoryTest.java:443)\n\tat org.openmetadata.service.jdbi3.ContextMemoryRepositoryTest.aMemoryWrittenAsAMissingAdminIsPreparedWithoutOwners(ContextMemoryRepositoryTest.java:352)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)\nCaused by: org.openmetadata.service.exception.EntityNotFoundException: user instance for admin not found\n\tat org.openmetadata.service.exception.EntityNotFoundException.byMessage(EntityNotFoundException.java:47)\n\tat org.openmetadata.service.jdbi3.ContextMemoryRepositoryTest.lambda$withUserDirectory$26(ContextMemoryRepositoryTest.java:420)\n\tat org.openmetadata.service.jdbi3.ContextMemoryRepositoryTest.lambda$withUserDirectory$30(ContextMemoryRepositoryTest.java:434)\n\tat org.mockito.internal.stubbing.StubbedInvocationMatcher.answer(StubbedInvocationMatcher.java:42)\n\tat org.mockito.internal.handler.MockHandlerImpl.handle(MockHandlerImpl.java:117)\n\tat org.mockito.internal.handler.NullResultGuardian.handle(NullResultGuardian.java:29)\n\tat org.mockito.internal.handler.InvocationNotifierHandler.handle(InvocationNotifierHandler.java:34)\n\tat org.mockito.internal.creation.bytebuddy.access.MockMethodInterceptor.doIntercept(MockMethodInterceptor.java:84)\n\tat org.mockito.internal.creation.bytebuddy.MockMethodAdvice.handleStatic(MockMethodAdvice.java:157)\n\tat org.openmetadata.service.Entity.getEntityReferenceByName(Entity.java:587)\n\tat org.openmetadata.service.jdbi3.ContextMemoryRepository.setCreatorAsDefaultOwner(ContextMemoryRepository.java:754)\n\tat org.openmetadata.service.jdbi3.ContextMemoryRepository.prepare(ContextMemoryRepository",
+   "cases": [
+    {
+     "name": "aMemoryWrittenAsAMissingAdminIsPreparedWithoutOwners",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/ContextMemoryRepositoryTest.java",
+   "name": "anExistingWriterOwnsTheMemoryTheyCreate",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-2"
+   ],
+   "description": "작성자 사용자(일반 사용자와 admin)가 있으면 그 사용자 한 명이 새 메모리의 소유자가 됩니다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "anExistingWriterOwnsTheMemoryTheyCreate",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/ContextMemoryRepositoryTest.java",
+   "name": "namedOwnersAreKeptWhenTheAdminUserIsMissing",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-3"
+   ],
+   "description": "admin 사용자가 없어도 직접 정한 소유자(팀과 사용자)는 그대로 유지됩니다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "namedOwnersAreKeptWhenTheAdminUserIsMissing",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/ContextMemoryRepositoryTest.java",
+   "name": "anUnknownNonPrivilegedWriterCannotCreateAMemory",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-4"
+   ],
+   "description": "관리자나 봇이 아니며 존재하지 않는 사용자가 작성자인 메모리는 지금처럼 저장 준비에 실패합니다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "anUnknownNonPrivilegedWriterCannotCreateAMemory",
+     "status": "passed"
+    }
+   ]
+  }
+ ],
+ "other_failures_in_test_files": [],
+ "related": {
+  "files": [],
+  "count": 0,
+  "new_failures": [],
+  "known_failures": []
+ },
+ "rejected_reasons": []
+}
