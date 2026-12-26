@@ -1184,13 +1184,18 @@ public class TestSuiteRepository extends EntityRepository<TestSuite> {
       updated
           .withBasic(original.getBasic())
           .withBasicEntityReference(original.getBasicEntityReference());
-      compareAndUpdate(
-          UPDATE_FIELDS,
-          () -> {
-            List<EntityReference> origTests = listOrEmpty(original.getTests());
-            List<EntityReference> updatedTests = listOrEmpty(updated.getTests());
-            recordChange(UPDATE_FIELDS, origTests, updatedTests);
-          });
+      // A PUT request carries neither the tests nor the server-computed result summary
+      if (operation.isPut()) {
+        updated.setTestCaseResultSummary(original.getTestCaseResultSummary());
+      } else {
+        compareAndUpdate(
+            UPDATE_FIELDS,
+            () -> {
+              List<EntityReference> origTests = listOrEmpty(original.getTests());
+              List<EntityReference> updatedTests = listOrEmpty(updated.getTests());
+              recordChange(UPDATE_FIELDS, origTests, updatedTests);
+            });
+      }
       compareAndUpdate(
           "testCaseResultSummary",
           () -> {
