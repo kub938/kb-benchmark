@@ -1,0 +1,11 @@
+{
+  "title": "이벤트에 소유자가 없어도 소유자 대상 알림이 저장된 소유자에게 전송되도록 수정",
+  "summary": "팔로우, 투표, 일괄 자산 변경 이벤트는 `owners` 없이 엔티티를 담아 소유자 대상 알림의 수신자가 0명이었습니다. 이제 이벤트의 소유자가 비어 있으면 저장된 엔티티의 소유자를 읽고, 이벤트에 소유자가 있으면 지금처럼 그 값을 씁니다. 저장된 소유자가 없거나 자산이 없거나 타입이 `owners` 를 지원하지 않으면 아무에게도 보내지 않으며, 그 밖의 조회 오류는 조회 실패로 기록됩니다.",
+  "changes": [
+    {
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/alerting/audience/OwnerRecipientResolver.java",
+      "change": "이벤트 경로의 기본 분기에 저장된 엔티티의 `owners` 를 읽는 폴백을 추가하고 클래스 주석을 갱신했습니다."
+    }
+  ],
+  "plan_differences": []
+}
