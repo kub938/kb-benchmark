@@ -1,0 +1,6 @@
+{ "files": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestSuiteRepository.java",
+  "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/TestSuiteRepositoryTest.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/resources/dqtests/TestSuiteResource.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java"
+] }
