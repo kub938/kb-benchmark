@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>해결 방안: v1104 데이터 마이그레이션이 실패해도 성공으로 기록되어 다시 실행되지 않음</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+  .review-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .review-table th, .review-table td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+  .review-table th { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .scroll { overflow-x: auto; }
+  details.code { margin: 12px 0; } details.code summary { cursor: pointer; font-weight: 600; overflow-wrap: anywhere; }
+  .diff-add { background: rgba(46,160,67,.16); display: inline-block; min-width: 100%; }
+  .diff-del { background: rgba(209,36,47,.14); display: inline-block; min-width: 100%; }
+  .nowrap { white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta"><span><a href="https://github.com/kub938/kb-benchmark/issues/58">이슈 #58</a></span><span><a href="https://kub938.github.io/kb-benchmark/issues/58-v1104-migration-failure-marked-success.html">이슈 설명 문서</a></span><span>분석한 코드 <a href="https://github.com/open-metadata/OpenMetadata/tree/98652e9b5b12c87fcdf67e82eee490190160b5c0"><code>98652e9b5</code></a></span></div>
+  <h1>해결 방안: v1104 데이터 마이그레이션이 실패해도 성공으로 기록되어 다시 실행되지 않음</h1>
+<h2>해결 방안</h2>
+<div class="card"><dl><dt>원인</dt><dd>v1104 마이그레이션이 DB 오류를 로그로만 남기고 삼킨다. 용어 처리(openmetadata-service/src/main/java/org/openmetadata/service/migration/utils/v1104/MigrationUtil.java:62)와 데이터 계약 처리(같은 파일:98)의 catch 가 예외를 다시 던지지 않고, 진입 메서드(같은 파일:25)도 한 번 더 삼킨다. 그래서 MigrationWorkflow(openmetadata-service/src/main/java/org/openmetadata/service/migration/api/MigrationWorkflow.java:462)는 성공으로 보고 데이터 마이그레이션 완료 기록을 남기며, 다음 시작 때 다시 실행하지 않는다.</dd><dt>해결 방안</dt><dd>v1104 마이그레이션 유틸에서 예외를 삼키지 않고 호출자에게 올립니다. 용어 처리가 실패해도 데이터 계약 처리는 지금처럼 이어서 실행한 뒤 실패로 끝냅니다. 워크플로는 예외를 받으면 이미 완료 기록을 건너뛰고 중단하므로 고치지 않습니다.</dd><dt>구현 순서</dt><dd><ol><li>용어 처리와 데이터 계약 처리의 catch 는 오류 로그를 남긴 뒤 같은 예외를 다시 던지게 하고, 필요한 throws InterruptedException 선언을 추가한다.</li><li>진입 메서드의 삼키는 catch 를 없애고, 용어 처리를 try 에, 데이터 계약 처리를 finally 에 두어 용어 쪽이 실패해도 데이터 계약 쪽이 실행되게 한다.</li><li>요약 로그와 MIGRATION COMPLETE 로그는 두 처리가 모두 성공했을 때만 남게 한다.</li><li>용어 처리 실패 시 예외가 없기를 기대하는 기존 테스트를 예외를 기대하도록 바꾸고, 데이터 계약 실패와 배치 UPDATE 실패 테스트를 추가한다.</li></ol></dd></dl></div>
+<div class="card hot"><h3>승인하기 전에 정해 주세요</h3><ul><li>이미 실패가 완료로 기록된 설치도 이번에 복구해야 하나요? 이 수정만으로는 최신 실행 버전이 v1104 보다 높은 설치에서 v1104 가 다시 실행되지 않아, 이전 버전 조회의 500 오류가 남습니다. 복구하려면 새 버전 마이그레이션이 필요하며, 이번에는 범위에서 제외한다고 가정했습니다.</li><li>v1100 마이그레이션 유틸에도 예외를 로그로만 남기는 catch 가 있습니다. 이슈는 v1104 만 다루므로 고치지 않는다고 가정했습니다.</li></ul></div>
+<div class="card"><h3>바꿀 파일</h3><div class="scroll"><table class="review-table"><tr><th>파일</th><th>바꿀 내용</th><th>이유</th></tr><tr><td><code>openmetadata-service/src/main/java/org/openmetadata/service/migration/utils/v1104/MigrationUtil.java</code></td><td>두 처리 메서드는 로그 후 예외를 다시 던지고, 진입 메서드는 예외를 삼키지 않으면서 두 처리를 모두 시도한다.</td><td>예외가 밖으로 나가야 워크플로가 완료 기록을 남기지 않는다.</td></tr></table></div></div>
+<div class="card"><h3>영향을 받는 곳</h3><ul><li>MySQL 과 Postgres 의 v1104 Migration.runDataMigration 은 @SneakyThrows 로 예외를 그대로 올리므로 고치지 않아도 두 DB 모두 동작이 바뀐다.</li><li>v1104 데이터 마이그레이션이 실패하면 이후 버전까지 마이그레이션 실행이 중단된다. 오류 원인이 계속 남아 있으면 해결할 때까지 업그레이드가 끝나지 않는다.</li><li>일부 배치만 반영된 뒤 실패해도 SQL 조건이 status 만 있고 entityStatus 가 없는 행만 고르므로, 다시 실행하면 남은 행만 옮긴다. 실제 DB 로 확인하지는 않았다.</li><li>migrate --force 에서는 실패해도 다음 단계로 진행한다. 데이터 마이그레이션 완료 기록은 남지 않지만 버전 기록은 남으므로, 이후 버전까지 실행되면 일반 실행에서 v1104 가 자동으로 재시도되지 않는다.</li><li>완료 기록의 식별값은 utils.v1104 패키지의 코드 지문이라 이 수정으로 바뀐다. DB 의 최신 실행 버전이 v1104(1.10.4)인 설치에서는 다음 마이그레이션 때 한 번 더 실행되며, 남은 대상이 없으면 아무것도 바꾸지 않는다.</li></ul></div>
+<details class="code"><summary>고르지 않은 방법</summary><ul><li>catch 를 모두 지우고 첫 실패에서 바로 중단한다 → 코드는 더 단순하지만 용어 쪽이 실패하면 데이터 계약 쪽이 실행되지 않는다. 특히 --force 실행에서는 지금 옮겨지던 데이터 계약 기록이 남게 된다.</li><li>MigrationWorkflow 에서 남은 status 기록을 검사해 완료 기록 여부를 정한다 → 워크플로는 이미 예외를 올바르게 처리하며, 원인은 유틸이 예외를 올리지 않는 데 있다.</li><li>새 버전의 마이그레이션을 추가해 남은 status 기록을 다시 옮긴다 → 이미 잘못 완료 처리된 설치까지 복구할 수 있지만 이슈의 기대 결과를 넘어선다.</li></ul></details>
+<h2>통과 기준</h2><div class="card"><div class="scroll"><table class="review-table"><tr><th>기준</th><th>내용</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>용어 이전 버전 기록의 건수 조회가 DB 오류를 내는 상황에서 v1104 마이그레이션을 실행하면 예외가 호출자에게 전달되어야 하고, 데이터 계약 처리는 그래도 시도되어야 한다.</td></tr><tr><td><span class="nowrap">AC-2</span></td><td>용어 처리는 성공하고 데이터 계약 처리가 DB 오류를 내는 상황에서 v1104 마이그레이션을 실행하면 예외가 호출자에게 전달되어야 한다.</td></tr><tr><td><span class="nowrap">AC-3</span></td><td>건수 조회는 성공하고 배치 UPDATE 가 DB 오류(예: 잠금 시간 초과)를 내는 상황에서 v1104 마이그레이션을 실행하면, MySQL 과 Postgres 모두 예외가 호출자에게 전달되어야 한다.</td></tr><tr><td><span class="nowrap">AC-4</span></td><td>DB 오류가 없는 상황에서 v1104 마이그레이션을 실행하면, 옮길 기록이 있든 없든 MySQL 과 Postgres 모두 예외 없이 끝나야 하고 옮길 기록은 지금과 같은 방식으로 모두 갱신되어야 한다.</td></tr></table></div></div>
+<h2>테스트 코드</h2><div class="card">테스트를 쓰고 수정 전 코드에서 실패하는지 확인하고 있습니다. 끝나면 이 자리에 테스트 코드와 검토 버튼이 생깁니다. 이 화면은 저절로 바뀌지 않으므로 새로고침해 주세요.</div>
+  <footer>이 문서는 이슈를 분석한 시점의 코드를 기준으로 한다.</footer>
+</main>
+</body>
+</html>
