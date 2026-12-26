@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#73 admin 사용자가 없는 서버에서 Context Center의 메모리 추출이 실패함</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; overflow-wrap: anywhere; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }
+  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; }
+  .ln { color: var(--muted); user-select: none; display: inline-block; width: 3ch; text-align: right; margin-right: 12px; }
+  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }
+  .diagram { overflow-x: auto; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .diagram svg text { fill: var(--text); font: 13px -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }
+  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .diagram svg text.edge-label { fill: var(--muted); font-size: 11px; }
+  .legend { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+  .legend .swatch { width: 14px; height: 14px; border-radius: 3px; background: var(--hot-soft); border: 1.5px solid var(--hot); }
+  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; overflow-wrap: anywhere; }
+  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  ol.flow li.hot { border-left-color: var(--hot); }
+  ol.flow li.hot::before { background: var(--hot); color: #fff; }
+  ul.files { padding-left: 18px; overflow-wrap: anywhere; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">
+    <span><a href="https://github.com/kub938/kb-benchmark/issues/73">이슈 #73</a></span>
+    <span>작성 기준 커밋 <code>98652e9b</code></span>
+    <span>2026-12-26</span>
+  </div>
+  <h1>admin 사용자가 없는 서버에서 Context Center의 메모리 추출이 실패함</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card">
+    <dl>
+      <dt>문제</dt><dd><code>adminPrincipals</code>에 <code>admin</code>이 없는 SSO 서버에서도 추출된 메모리는 저장되어야 합니다. 하지만 LLM 메모리 추출을 켜고 Knowledge Center 문서를 만들면 추출이 항상 실패하고, <code>processingError</code>에 <code>user instance for admin not found</code>가 남습니다.</dd>
+      <dt>문제 원인</dt><dd>
+        <ol>
+          <li>추출기가 사용자 존재 여부와 무관하게 메모리의 <code>updatedBy</code>를 <code>"admin"</code>으로 정하고 <code>owners</code>는 비워 둡니다. <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/context/center/ContextMemoryExtractor.java#L224-L224">ContextMemoryExtractor.java:224</a></li>
+          <li>저장 준비 단계에서 <code>owners</code>가 비어 있으면 <code>updatedBy</code> 이름의 사용자를 조회해 소유자로 지정합니다. <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ContextMemoryRepository.java#L748-L756">ContextMemoryRepository.java:748-756</a></li>
+          <li><code>admin</code> 사용자가 없어 <code>EntityNotFoundException</code>이 발생하는데, 이 메서드는 예외를 잡지 않아 저장이 중단됩니다.</li>
+        </ol>
+      </dd>
+      <dt>결과</dt><dd>Context Center의 파일·문서 메모리 추출이 항상 실패해 메모리가 만들어지지 않고 문서가 <code>Failed</code>로 남습니다. 재시도해도 같은 이유로 다시 실패합니다.</dd>
+    </dl>
+  </div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 880 500" width="880" role="img" aria-label="메모리 추출 모듈 관계도">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+
+      <g class="node"><rect x="20" y="20" width="240" height="50" rx="8"/><text x="140" y="50" text-anchor="middle">ContextFileProcessingService</text></g>
+      <g class="node"><rect x="620" y="20" width="240" height="50" rx="8"/><text x="740" y="50" text-anchor="middle">PageContextProcessingEngine</text></g>
+      <g class="node"><rect x="320" y="120" width="240" height="50" rx="8"/><text x="440" y="150" text-anchor="middle">ContextProcessingEngine</text></g>
+      <g class="node hot"><rect x="20" y="220" width="240" height="50" rx="8"/><text x="140" y="250" text-anchor="middle">ContextMemoryExtractor</text></g>
+      <g class="node"><rect x="620" y="220" width="240" height="50" rx="8"/><text x="740" y="250" text-anchor="middle">ContextMemoryReconciler</text></g>
+      <g class="node"><rect x="20" y="320" width="240" height="50" rx="8"/><text x="140" y="350" text-anchor="middle">ContextMemory</text></g>
+      <g class="node"><rect x="320" y="320" width="240" height="50" rx="8"/><text x="440" y="350" text-anchor="middle">ContextMemoryResource</text></g>
+      <g class="node hot"><rect x="620" y="320" width="240" height="50" rx="8"/><text x="740" y="350" text-anchor="middle">ContextMemoryRepository</text></g>
+      <g class="node"><rect x="320" y="430" width="240" height="50" rx="8"/><text x="440" y="460" text-anchor="middle">ContextMemoryWriteAccess</text></g>
+      <g class="node"><rect x="620" y="430" width="240" height="50" rx="8"/><text x="740" y="460" text-anchor="middle">Entity / UserRepository</text></g>
+
+      <path class="edge" d="M140,70 L370,120" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="265" y="88" text-anchor="middle">runExtraction</text>
+      <path class="edge" d="M740,70 L510,120" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="615" y="88" text-anchor="middle">runExtraction</text>
+      <path class="edge" d="M370,170 L140,220" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="235" y="188" text-anchor="middle">derive</text>
+      <path class="edge" d="M510,170 L740,220" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="645" y="188" text-anchor="middle">reconcile</text>
+      <path class="edge" d="M140,270 L140,320" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="148" y="299">toMemory (updatedBy=admin)</text>
+      <path class="edge" d="M740,270 L740,320" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="748" y="299">create</text>
+      <path class="edge" d="M560,345 L620,345" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="590" y="338" text-anchor="middle">prepare</text>
+      <path class="edge" d="M660,370 L500,430" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="570" y="393" text-anchor="end">requireWritableByWriter</text>
+      <path class="edge" d="M740,370 L740,430" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="732" y="412" text-anchor="end">USER "admin" 조회</text>
+    </svg>
+    <div class="legend"><span class="swatch"></span>빨간색 칸 = 이슈 발생 지점</div>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <ol class="flow">
+      <li><code>admin</code>이 없는 <code>AUTHORIZER_ADMIN_PRINCIPALS</code>로 서버가 시작됩니다. <code>admin</code> 사용자는 없습니다.</li>
+      <li>사용자가 Knowledge Center 문서를 만들면 추출 job이 큐에 들어갑니다(<code>PageContextProcessingEngine.scheduleAt</code>). job 소유 문자열 <code>"admin"</code>은 단순 문자열이라 문제가 없습니다.</li>
+      <li>job이 <code>runExtraction</code> → <code>extractAndReconcile</code>을 실행하고, <code>ContextMemoryExtractor.derive</code>가 LLM 결과(<code>KnowledgePill</code>)를 메모리로 바꿉니다. <code>toMemory</code>는 <code>updatedBy="admin"</code>, owners 없음으로 만듭니다.</li>
+      <li><code>ContextMemoryReconciler.reconcile</code>이 새 메모리마다 <code>memoryRepository.create(null, pill)</code>을 호출합니다.</li>
+      <li><code>prepare</code>의 <code>requireWritableByWriter</code>는 <code>admin</code>을 특권 작성자로 보고 통과시킵니다.</li>
+      <li class="hot"><code>setCreatorAsDefaultOwner</code>가 <code>getEntityReferenceByName(USER, "admin")</code>을 호출해 <code>EntityNotFoundException</code>이 발생합니다. <span class="badge hot">증상 발생</span></li>
+      <li class="hot">예외가 엔진 밖으로 전파되어 문서가 <code>processingStatus=Failed</code>, <code>processingError="user instance for admin not found"</code>로 기록됩니다. 메모리는 저장되지 않습니다.</li>
+    </ol>
+  </div>
+
+  <h2>모듈별 상세 동작</h2>
+
+  <div class="card hot">
+    <h3><code>ContextMemoryExtractor</code> <span class="badge role">서비스</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>문서 텍스트를 LLM으로 <code>KnowledgePill</code>로 바꿔 <code>ContextMemory</code> 후보를 만듭니다.</dd>
+      <dt>입력</dt><dd>원문 텍스트, 출처 참조, 출처 유형</dd>
+      <dt>동작</dt><dd><code>toMemory</code>가 후보를 만들며 <code>updatedBy</code>를 <code>Entity.ADMIN_USER_NAME</code>(<code>"admin"</code>, <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/Entity.java#L332-L332">Entity.java:332</a>)으로 정합니다.</dd>
+      <dt>출력</dt><dd>owners 없는 <code>ContextMemory</code> 목록</dd>
+      <dt>이슈 관계</dt><dd>작성자를 항상 <code>admin</code>으로 고정합니다. 고칠 곳 후보입니다.</dd>
+    </dl>
+    <pre><code><span class="ln">206</span>private ContextMemory toMemory(
+<span class="ln">207</span>    KnowledgePill pill, EntityReference sourceRef, ContextMemorySourceType sourceType) {
+<span class="ln"></span>...
+<span class="ln">223</span>    .withShareConfig(new MemoryShareConfig().withVisibility(MemoryVisibility.ENTITY))
+<span class="hl"><span class="ln">224</span>    .withUpdatedBy(Entity.ADMIN_USER_NAME)</span>
+<span class="ln">225</span>    .withUpdatedAt(System.currentTimeMillis());</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/context/center/ContextMemoryExtractor.java#L206-L225">ContextMemoryExtractor.java:206-225</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>ContextMemoryRepository</code> <span class="badge role">저장소</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>ContextMemory의 저장과 검증, 소유자·상태·도메인 준비를 맡는 <code>EntityRepository</code>입니다.</dd>
+      <dt>입력</dt><dd><code>ContextMemory entity</code>, <code>update</code> 플래그</dd>
+      <dt>동작</dt><dd><code>prepare</code>에서 작성자를 검증한 뒤 <code>setCreatorAsDefaultOwner</code>로 생성자를 소유자로 지정합니다(<a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ContextMemoryRepository.java#L625-L625">625행</a>). update이거나 owners가 이미 있으면 조회하지 않습니다.</dd>
+      <dt>출력</dt><dd>소유자가 채워진 엔티티 또는 예외</dd>
+      <dt>이슈 관계</dt><dd>실제로 예외가 나는 곳이며 고칠 곳입니다. 존재하는 사용자가 소유자가 되는 동작과 직접 지정한 소유자가 유지되는 동작(749행 가드)은 지금도 처리됩니다.</dd>
+    </dl>
+    <pre><code><span class="ln">748</span>private void setCreatorAsDefaultOwner(ContextMemory entity, boolean update) {
+<span class="ln">749</span>  if (update || !nullOrEmpty(entity.getOwners())) {
+<span class="ln">750</span>    return;
+<span class="ln">751</span>  }
+<span class="ln">752</span>  entity.setOwners(
+<span class="ln">753</span>      List.of(
+<span class="hl"><span class="ln">754</span>          Entity.getEntityReferenceByName(</span>
+<span class="hl"><span class="ln">755</span>              Entity.USER, entity.getUpdatedBy(), Include.NON_DELETED)));</span>
+<span class="ln">756</span>}</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ContextMemoryRepository.java#L748-L756">ContextMemoryRepository.java:748-756</a>
+  </div>
+
+  <div class="card">
+    <h3><code>ContextMemoryWriteAccess</code> <span class="badge role">접근 제어 유틸</span></h3>
+    <dl>
+      <dt>역할</dt><dd>메모리 작성자 권한(특권 작성자, 소유자 일치, 참조 열람)을 검사합니다.</dd>
+      <dt>입력</dt><dd>작성자 이름</dd>
+      <dt>동작</dt><dd><code>isPrivilegedWriter("admin")</code>은 이름 비교만으로 true가 되어 사용자 조회 없이 통과합니다. <code>requireOwnedByWriter</code>(<a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/resources/context/ContextMemoryWriteAccess.java#L111-L115">111-115행</a>)는 특권 작성자가 아닐 때만 호출됩니다.</dd>
+      <dt>출력</dt><dd>통과 여부</dd>
+      <dt>이슈 관계</dt><dd>작성 검사는 통과합니다. 같은 파일의 <code>isAdminOrBot</code>(<a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/resources/context/ContextMemoryWriteAccess.java#L99-L108">99-108행</a>)은 사용자 없음 예외를 삼키는 방어를 이미 쓰지만, 소유자 지정 단계에는 이런 방어가 없습니다.</dd>
+    </dl>
+    <pre><code><span class="ln">74</span>public static boolean isPrivilegedWriter(String writer) {
+<span class="ln">75</span>  return writer != null
+<span class="ln">76</span>      &amp;&amp; (SecurityUtil.sameIdentifier(Entity.ADMIN_USER_NAME, writer) || isAdminOrBot(writer));
+<span class="ln">77</span>}</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/resources/context/ContextMemoryWriteAccess.java#L74-L77">ContextMemoryWriteAccess.java:74-77</a>
+  </div>
+
+  <div class="card">
+    <h3><code>ContextMemoryReconciler</code> <span class="badge role">서비스</span></h3>
+    <dl>
+      <dt>역할</dt><dd>추출된 메모리를 기존 메모리와 맞춰 생성·갱신·보관 계획을 세우고 실행합니다.</dd>
+      <dt>입력</dt><dd>추출된 메모리 후보</dd>
+      <dt>동작</dt><dd><code>planCreate</code>가 <code>memoryRepository.create(null, pill)</code>을 호출합니다.</dd>
+      <dt>출력</dt><dd>메모리 생성·갱신·보관 실행</dd>
+      <dt>이슈 관계</dt><dd>예외 경로를 호출하는 쪽입니다. 직접 고칠 필요는 낮습니다. 다른 위치(350, 365행)에서도 작성자가 <code>admin</code>이지만 update/delete/restore 경로라 소유자를 조회하지 않아 이 증상과는 별개입니다. update 경로의 다른 사용자 조회는 확인하지 않았습니다. <span class="badge guess">추정</span></dd>
+    </dl>
+    <pre><code><span class="ln">207</span>plan.writes.add(
+<span class="ln">208</span>    () -&gt; memoryRepository.create(null, pill.withUpdatedAt(System.currentTimeMillis())));</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/context/center/ContextMemoryReconciler.java#L203-L210">ContextMemoryReconciler.java:203-210</a>
+  </div>
+
+  <div class="card">
+    <h3><code>ContextProcessingEngine</code> <span class="badge role">추상 엔진</span></h3>
+    <dl>
+      <dt>역할</dt><dd>출처 하나에 대해 해시 확인, LLM 추출, 조정까지의 파이프라인을 실행합니다. 파일과 페이지 추출이 함께 씁니다.</dd>
+      <dt>입력</dt><dd>출처 ID</dd>
+      <dt>동작</dt><dd><code>runExtraction</code>이 <code>extractor.derive</code>와 <code>reconciler.reconcile</code>을 호출합니다.</dd>
+      <dt>출력</dt><dd>추출·조정 결과. 예외는 호출자로 전파합니다.</dd>
+      <dt>이슈 관계</dt><dd><code>lastEditorOf</code>(<a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/context/center/ContextProcessingEngine.java#L138-L140">138-140행</a>)도 <code>admin</code>을 기본값으로 쓰지만 출처 엔티티 갱신용이라 직접 원인은 아닙니다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/context/center/ContextProcessingEngine.java#L76-L87">ContextProcessingEngine.java:76-87</a>
+  </div>
+
+  <div class="card">
+    <h3><code>ContextFileProcessingService</code> <span class="badge role">서비스</span></h3>
+    <dl>
+      <dt>역할</dt><dd>파일 처리와 메모리 추출 job의 큐잉·실행을 맡습니다.</dd>
+      <dt>입력</dt><dd>파일 ID</dd>
+      <dt>동작</dt><dd><code>runMemoryExtraction</code>이 <code>fileEngine().runExtraction(fileId)</code>를 호출합니다. <code>runMemoryExtractionInternal</code>은 예외를 <code>recordMemoryFailure</code>로 기록하고 다시 던집니다.</dd>
+      <dt>출력</dt><dd>문서의 실패 상태와 메시지</dd>
+      <dt>이슈 관계</dt><dd>증상이 전달되는 경로이며 고칠 곳은 아닙니다. 페이지 쪽도 같은 방식으로 실패를 기록하는 것으로 보입니다. <span class="badge guess">추정</span></dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/context/center/ContextFileProcessingService.java#L477-L497">ContextFileProcessingService.java:477-497</a>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li>페이지(Knowledge Center 문서) 쪽에서 실패 메시지를 <code>processingError</code>에 저장하는 정확한 위치(<code>PageContextProcessingEngine</code> 후반부)는 읽지 않았습니다. 파일 경로와 같은 방식으로 보입니다. <span class="badge guess">추정</span></li>
+    <li><code>MemoryCopy</code>, <code>MemorySourceLifecycle</code> 등 <code>ADMIN_USER_NAME</code>을 쓰는 곳에 생성 경로가 있는지 확인하지 않았습니다. <code>MemoryCopy</code>는 <code>updatedBy=admin</code>으로 복사본을 만들므로, 생성 경로라면 같은 문제가 생길 수 있습니다. <span class="badge guess">추정</span></li>
+    <li>소유자가 없는 메모리가 이후 가시성·권한 계산(<code>ContextMemoryVisibility</code>)에서 문제를 일으키는지는 확인하지 않았습니다.</li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul class="files">
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/context/center/ContextMemoryExtractor.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/context/center/ContextMemoryExtractor.java</code></a> — 메모리를 만들며 <code>updatedBy=admin</code> 고정</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ContextMemoryRepository.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ContextMemoryRepository.java</code></a> — <code>setCreatorAsDefaultOwner</code>에서 admin 사용자 조회 실패</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/resources/context/ContextMemoryWriteAccess.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/resources/context/ContextMemoryWriteAccess.java</code></a> — 특권 작성자 판단과 소유자 검사</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/context/center/ContextMemoryReconciler.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/context/center/ContextMemoryReconciler.java</code></a> — <code>create</code> 호출 지점</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/context/center/ContextProcessingEngine.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/context/center/ContextProcessingEngine.java</code></a> — 추출 파이프라인</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/context/center/ContextFileProcessingService.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/context/center/ContextFileProcessingService.java</code></a> — 파일 추출 job 실행과 실패 기록</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/context/center/MemoryCopy.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/context/center/MemoryCopy.java</code></a> — <code>updatedBy=admin</code>으로 메모리 복사</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/Entity.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/Entity.java</code></a> — <code>ADMIN_USER_NAME</code>, <code>getEntityReferenceByName</code></li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/ContextMemoryRepositoryTest.java"><code>openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/ContextMemoryRepositoryTest.java</code></a> — 저장소 단위 테스트</li>
+  </ul>
+
+  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+<!-- codebase-map:start -->
+<!-- codebase-map: 측정용 블록 (inject_snippet.py가 자동 삽입, 직접 수정하지 말 것) -->
+<!-- 1) manifest: HTML이 "고칠 곳"이라고 판단한 파일 목록 (관련도 높은 순, 저장소 루트 기준 상대 경로) -->
+<script type="application/json" id="codebase-map-manifest">{"issue": "KB-73", "generated_at": "2026-12-26T05:16:06+00:00", "files": ["openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ContextMemoryRepository.java", "openmetadata-service/src/main/java/org/openmetadata/service/context/center/ContextMemoryExtractor.java", "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/ContextMemoryRepositoryTest.java", "openmetadata-service/src/main/java/org/openmetadata/service/resources/context/ContextMemoryWriteAccess.java", "openmetadata-service/src/main/java/org/openmetadata/service/context/center/ContextMemoryReconciler.java", "openmetadata-service/src/main/java/org/openmetadata/service/context/center/MemoryCopy.java"]}</script>
+
+<!-- 2) 피드백 패널 -->
+<style>
+  #cbm-feedback { position: fixed; right: 16px; bottom: 16px; z-index: 2147483647;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #fff; color: #1f2328; border: 1px solid #d0d7de; border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12); padding: 12px 14px; width: 260px; }
+  #cbm-feedback p { margin: 0 0 8px; font-weight: 600; }
+  #cbm-feedback .cbm-row { display: flex; gap: 6px; }
+  #cbm-feedback button { flex: 1; padding: 6px 4px; border: 1px solid #d0d7de; border-radius: 6px;
+    background: #f6f8fa; color: inherit; font: inherit; cursor: pointer; }
+  #cbm-feedback button:hover:not(:disabled) { background: #eaeef2; }
+  #cbm-feedback button:disabled { cursor: default; opacity: .55; }
+  #cbm-feedback button.cbm-picked { border-color: #0969da; background: #ddf4ff; }
+  #cbm-feedback textarea { box-sizing: border-box; width: 100%; margin: 8px 0 6px; padding: 6px 8px;
+    border: 1px solid #d0d7de; border-radius: 6px; background: #fff; color: inherit; font: inherit; resize: vertical; }
+  #cbm-feedback .cbm-msg { margin-top: 8px; color: #59636e; min-height: 1em; }
+  #cbm-feedback .cbm-close { position: absolute; top: 4px; right: 8px; border: 0; background: none;
+    flex: none; padding: 2px; color: #59636e; }
+</style>
+<div id="cbm-feedback" role="region" aria-label="분석 피드백">
+  <button class="cbm-close" type="button" aria-label="닫기">×</button>
+  <p>이 분석이 이슈 파악에 도움이 됐나요?</p>
+  <div class="cbm-row">
+    <button type="button" data-vote="helpful">도움됨</button>
+    <button type="button" data-vote="not_helpful">도움 안 됨</button>
+    <button type="button" data-vote="wrong">분석 오류</button>
+  </div>
+  <textarea rows="3" maxlength="1000" aria-label="의견" placeholder="의견을 남겨 주세요 (선택)"></textarea>
+  <div class="cbm-row"><button type="button" class="cbm-save">저장</button></div>
+  <div class="cbm-msg" aria-live="polite"></div>
+</div>
+
+<!-- 3) 열람 기록 + 투표 전송 -->
+<script>
+(function () {
+  var SINK_URL = "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec";
+  var VIEWER_KEY = "codebase-map-viewer";
+  var LABELS = { helpful: "도움됨", not_helpful: "도움 안 됨", wrong: "분석 오류" };
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function getViewer(ask) {
+    var v = store(VIEWER_KEY);
+    if (!v && ask) {
+      v = (window.prompt("측정용으로 GitHub 아이디를 입력해 주세요 (처음 한 번만 물어봐요)") || "").trim();
+      if (v) store(VIEWER_KEY, v);
+    }
+    return v;
+  }
+
+  var manifest;
+  try { manifest = JSON.parse(document.getElementById("codebase-map-manifest").textContent); } catch (e) { return; }
+  var issue = manifest.issue;
+  var voteKey = "codebase-map-vote:" + issue;
+
+  // --- 열람 기록 (실패해도 HTML 사용에는 영향 없음)
+  try {
+    var viewPayload = JSON.stringify({ type: "view", issue: issue, viewer: getViewer(true) || "unknown",
+                                       page: String(location.href).slice(0, 200) });
+    if (navigator.sendBeacon) navigator.sendBeacon(SINK_URL, new Blob([viewPayload], { type: "text/plain" }));
+    else fetch(SINK_URL, { method: "POST", mode: "no-cors", body: viewPayload });
+  } catch (e) {}
+
+  // --- 투표 + 의견 (저장한 뒤에도 바꿔서 다시 저장할 수 있다)
+  var panel = document.getElementById("cbm-feedback");
+  var msg = panel.querySelector(".cbm-msg");
+  var buttons = panel.querySelectorAll("button[data-vote]");
+  var opinion = panel.querySelector("textarea");
+  var saveButton = panel.querySelector(".cbm-save");
+  var picked = null;
+  panel.querySelector(".cbm-close").onclick = function () { panel.style.display = "none"; };
+
+  function pick(vote) {
+    picked = vote;
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i].getAttribute("data-vote") === vote;
+      buttons[i].className = on ? "cbm-picked" : "";
+      buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) buttons[i].disabled = busy;
+    opinion.disabled = saveButton.disabled = busy;
+  }
+
+  function save() {
+    if (!picked) { msg.textContent = "세 가지 중 하나를 먼저 골라 주세요."; return; }
+    var viewer = getViewer(true);
+    if (!viewer) { msg.textContent = "GitHub 아이디가 있어야 저장할 수 있어요."; return; }
+    var data = { vote: picked, reason: opinion.value.trim() };
+    setBusy(true);
+    msg.textContent = "저장 중...";
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(SINK_URL, { method: "POST",
+                      body: JSON.stringify({ type: "vote", issue: issue, viewer: viewer, vote: data.vote,
+                                             reason: data.reason, update: true }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.ok) {
+          store(voteKey, JSON.stringify(data));
+          saveButton.textContent = "수정 저장";
+          msg.textContent = res.updated ? "수정했어요." : "저장했어요. 나중에 바꿀 수 있어요.";
+        } else if (res.error === "already_voted") {
+          msg.textContent = "수정 실패: 이미 '" + (LABELS[res.vote] || res.vote) + "'(으)로 저장돼 있어요.";
+        } else { msg.textContent = "저장 실패: " + res.error; }
+      })
+      .catch(function () { msg.textContent = "저장에 실패했어요. 잠시 후 다시 눌러 주세요."; })
+      .then(function () { setBusy(false); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { pick(this.getAttribute("data-vote")); };
+  }
+  saveButton.onclick = save;
+
+  try {
+    var previous = JSON.parse(store(voteKey));
+    if (previous && LABELS[previous.vote]) {
+      pick(previous.vote);
+      opinion.value = previous.reason || "";
+      saveButton.textContent = "수정 저장";
+      msg.textContent = "이전에 저장한 내용이에요. 바꿔서 다시 저장할 수 있어요.";
+    }
+  } catch (e) {}
+})();
+</script>
+<!-- codebase-map:end -->
+</body>
+</html>

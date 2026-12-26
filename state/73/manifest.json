@@ -1,0 +1,8 @@
+{ "files": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ContextMemoryRepository.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/context/center/ContextMemoryExtractor.java",
+  "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/ContextMemoryRepositoryTest.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/resources/context/ContextMemoryWriteAccess.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/context/center/ContextMemoryReconciler.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/context/center/MemoryCopy.java"
+] }
