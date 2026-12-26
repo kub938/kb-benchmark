@@ -962,7 +962,6 @@ v2.1.2 마이그레이션 유틸. DashboardChartLineageBackfill, DataProductLine
 ## service:migration/utils/v220
 v2.2.0 마이그레이션 유틸. RbacPreferencesMigration 이 검색 접근 제어 설정을 옮기고, PersonalDateRecognizerMigration, FileColumnSearchSettingsMigration 이 저장 설정을 갱신한다.
 - 파일 8개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:migration/mysql/v220, service:migration/postgres/v220, service:jdbi3/locator, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
 
 ## service:seeding

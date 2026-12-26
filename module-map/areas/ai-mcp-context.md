@@ -7,7 +7,6 @@ AI agents and governance, the MCP server, context memory, prompts, LLM clients.
 ## openmetadata-mcp/src/main/java/org/openmetadata/mcp
 MCP 서버의 시작과 요청 처리를 맡는다. McpServer 가 도구와 프롬프트를 등록하고, McpAvailabilityFilter, OAuthWellKnownFilter, ToolCallLimiter 가 접근과 호출 횟수를 제어한다.
 - 파일 8개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools, service:security, openmetadata-mcp/src/main/java/org/openmetadata/mcp/server/transport, service:
 
 ## openmetadata-mcp/src/main/java/org/openmetadata/mcp/auth
@@ -78,13 +77,11 @@ MCP HTTP 전송 계층. HttpServletStatelessServerTransport 가 JSON-RPC 요청�
 ## openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools
 MCP 도구 구현 모음. SearchMetadataTool, GetEntityTool, GetLineageTool, CreateEntityTool, PatchEntityTool 과 SPARQL, 온톨로지, 컨텍스트 조회 도구를 제공한다.
 - 파일 49개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:security, schema:type, openmetadata-mcp/src/main/java/org/openmetadata/mcp/util, service:security/policyevaluator
 
 ## openmetadata-mcp/src/main/java/org/openmetadata/mcp/usage
 MCP 도구 호출을 한 건씩 DB 에 기록하는 McpUsageRecorder. record 가 실패해도 도구 실행에는 영향을 주지 않는다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: openmetadata-mcp/src/main/java/org/openmetadata/mcp, schema:entity/applications, schema:entity/applications/mcp, service:
 
 ## openmetadata-mcp/src/main/java/org/openmetadata/mcp/util
@@ -135,7 +132,6 @@ Anthropic, OpenAI, Bedrock, Google Gemini 에 대한 LLM 채팅 완성 클라이
 ## service:resources/ai
 AI 거버넌스 REST 리소스. AIApplication, LLMModel, McpServer, 프롬프트 템플릿, 프레임워크 리소스와 DashboardRollup, FrameworkCoverageComputer, PolicyEvaluator, 감사 팩 생성기를 담는다.
 - 파일 39개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:jdbi3, schema:entity/ai, schema:type, schema:api/ai
 
 ## service:resources/context
@@ -146,5 +142,4 @@ Context Center 메모리 REST 와 접근 제어. ContextMemoryResource 가 메�
 ## service:resources/mcp
 MCP 연동용 REST API. McpOAuthClientResource 가 OAuth 클라이언트 목록, 토큰 폐기, 삭제를 맡고 McpUsageResource 가 도구 호출 사용량을 요약, 이력, 도구별, 사용자별로 읽기 전용 조회한다.
 - 파일 4개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:jdbi3, service:security, schema:api/mcp, schema:type

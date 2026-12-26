@@ -212,7 +212,6 @@ MCP 애플리케이션 설정 화면. McpApplicationConfiguration 이 useMcpConf
 ## ui:components/Settings/Services/ServiceConfig
 서비스 연결 설정과 필터 설정 폼. ConnectionConfigForm 이 연결 정보를 받고 FiltersConfigForm 이 FilterCondition 으로 필터 패턴 정규식을 만든다.
 - 파일 13개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: ui-core:icons, ui:utils, ui:interface, ui:components/common/Form/JSONSchema/JSONSchemaTemplate
 
 ## ui:components/Settings/Services/ServiceConnectionDetails

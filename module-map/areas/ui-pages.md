@@ -7,7 +7,6 @@
 ## ui:pages/data-contract/DataContractVersionPage
 데이터 계약 버전 페이지 DataContractVersionPage. 계약 버전 목록과 타임라인, 버전 간 차이를 보여준다.
 - 파일 2개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DataContractVersionPage.constants.ts); 이름은 그대로
 - 이어진 모듈: ui:utils, ui:components/common/EmptyPlaceholder, schema:type, ui:enums
 
 ## ui:pages/governance/ai-registry

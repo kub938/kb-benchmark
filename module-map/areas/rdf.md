@@ -81,7 +81,6 @@ SQL 을 SPARQL 로 바꾸는 모듈. SqlToSparqlTranslator 가 SQL 을 파싱하
 ## service:rdf/storage
 RDF 저장소 구현. JenaFusekiStorage 와 QLeverStorage 가 엔티티와 관계를 쓰고 SPARQL 을 실행하며, RdfEntityWritePlanner 가 차이만 쓸 계획을 세우고 FusekiCompaction 이 압축한다.
 - 파일 28개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:rdf, service:rdf/rebuild, openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools, service:security/listaccess
 
 ## service:rdf/translator

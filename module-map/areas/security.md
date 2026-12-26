@@ -87,13 +87,11 @@ SSO 설정 검증기. Auth0, Azure, Cognito, Okta, Google, 사용자 지정 OIDC
 ## service:security/jwt
 JWT 발급과 서명. JWTTokenGenerator 가 사용자와 봇, 세션 토큰을 만들고 BotTokenRegenerator 가 봇 토큰을 다시 발급하며 InternalActionTokenSigner 가 용도 한정 토큰에 서명한다. JWKS 응답 모델도 있다.
 - 파일 8개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:security, service:jdbi3, service:util, service:security/auth
 
 ## service:security/listaccess
 목록 조회의 행 단위 접근 제어. RowFilterCompiler 와 ListAccess 가 정책을 RowPredicate 로 바꾸고, SqlRowFilterRenderer 가 SQL WHERE 로, 다른 렌더러가 검색과 Fuseki 질의로 바꾼다.
 - 파일 24개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:search/security, service:security/policyevaluator, service:search, service:
 
 ## service:security/mask

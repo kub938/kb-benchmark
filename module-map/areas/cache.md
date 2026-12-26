@@ -7,7 +7,6 @@ The entity and search caches, Redis.
 ## service:cache
 Redis 기반 캐시 계층. CachedEntityDao, CachedReadBundle, CachedSearchLayer, CachedLineage 가 엔티티와 검색, 리니지 응답을 캐시하고 CacheInvalidationPubSub 가 다중 서버 무효화를 전파한다.
 - 파일 24개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 5개 바뀜(CacheBundle.java, CacheInvalidationPubSub.java, CacheKeys.java, ChildrenPageCache.java, ListCountCache.java); 새 이름: registerRedisInvalidatables, isSignal, setResubscribedHandler, subscribed, onRedisDisconnected, searchLineageGraphHash, searchLineageGraphVersion, searchLineageGraphPattern, PageRequest, getOrCompute, readPage, writePage 외 6개
 - 이어진 모듈: service:jdbi3, schema:type, service:search/lineage, service:util
 
 ## service:config
@@ -23,7 +22,6 @@ Fernet 키 교체 도구. FernetKeyRotation 이 SQL 테이블과 Redis 의 저�
 ## service:search/lineage
 검색 기반 리니지 그래프 생성. Small, Medium, Large, Streaming 전략과 LineageGraphCache, LineageDomainFilter, SearchLineagePermissionFilter 로 크기와 권한에 맞게 만든다.
 - 이 영역의 파일 1개 (폴더 전체 29개): RedisLineageGraphCache.java
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:cache, service:jdbi3, service:search/elasticsearch, service:search/opensearch
 
 ## service:security/session

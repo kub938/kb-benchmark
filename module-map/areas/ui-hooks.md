@@ -7,7 +7,6 @@ UI 에서 공용으로 쓰는 React 훅 모음 영역.
 ## ui:hooks
 앱 전반의 React 훅 모음. useAppMode, useApplicationStore, useCuratedAssets, useDomainOverview, useDataEstate, useFqn, useWorkflow* 등을 둔다.
 - 이 영역의 파일 110개 (폴더 전체 113개): useActiveAnnouncements.ts, useAlertCapabilities.ts, useAlertSelection.ts, useAppConfigurations.ts, useAppMode.ts, useApplicationConfig.ts, useApplicationStore.ts, useApprovalEnforcedEntityTypesStore.ts, useArticleDraftStore.ts, useAutosizeTextArea.ts, useCanvasEdgeRenderer.ts, useCanvasMouseEvents.ts, useChangeSummary.ts, useClipBoard.ts, useCloseOnNavigation.ts, useCodeMirrorEditor.ts, useColumnSearch.ts, useCommentFormatBar.ts, useCuratedAssets.ts, useCursorPagedList.ts, useCustomPages.ts, useDataEstate.ts, useDataProducts.ts, useDataQualityDimensions.ts, useDataQualitySummary.ts, useDomainOverview.ts, useDomainStore.ts, useDownloadProgressStore.ts, useEditableSection.ts, useElementInView.ts, useEntityApprovalTask.ts, useEntityFeedCounts.ts, useEntityFeedLink.ts, useEntityFields.ts, useEntityLogs.ts, useEntityRules.ts, useEntityTypeCustomProperties.ts, useExploreCache.ts, useFieldFocusManagement.ts, useFilePreviewContent.ts, useFirstLineEnd.ts, useFirstLoginWelcome.ts, useFormFieldDocs.ts, useFqn.ts, useFqnDeepLink.ts, useGridEditController.ts, useGridLayoutDirection.ts, useImage.assets.ts, useImage.ts, useIncidentHistory.ts, useIngestionLogSource.ts, useIsTextClamped.ts, useKpiProgress.ts, useLifecycleRequests.ts, useLineageEdgeColors.ts, useLineageStore.ts, useLinkedTaskSelection.ts, useLogStream.ts, useLogsModal.tsx, useMapBasedNodesEdges.ts, useMarketplaceRecentSearches.ts, useMarketplaceStore.ts, useMetricHierarchy.ts, useMetricLinkedAssets.ts, useMetricObservabilitySummaries.ts, useMyTasks.ts, useNameSort.ts, useNlqSearchToggle.ts, useOwnedAndFollowed.ts, usePageScrollPane.ts, usePaginatedLiveLog.ts, usePersonaUsersField.tsx, usePersonalSpaceStore.ts, usePipelineStatus.ts, usePollingEffect.ts, useProductTourStore.ts, usePubSub.ts, useQuickFilterLabels.ts, useRailPager.ts, useRoleSearch.ts, useRouterHref.ts, useRovingFocus.ts, useScheduleDescriptionTexts.ts, useScrollToElement.ts, useSearchPicker.ts, useSearchStore.ts, useSeedFirstFieldDoc.ts, useSettingsHash.ts, useSettingsLinkInterceptor.ts, useSettingsModalHost.ts, useSidebarItems.ts, useSparqlQueryLibrary.ts, useStagedPickerValue.ts, useSwitchActiveDomain.ts, useSyncedListData.ts, useTableFilters.ts, useThemeCssVariables.ts, useTotalDataAssets.ts, useTreeTagFilter.ts, useUnreadInboxActivity.ts, useVisitedTabs.ts, useWelcomeStore.ts, useWorkflowActions.ts, useWorkflowEdgeManagement.ts, useWorkflowHistory.ts, useWorkflowLogic.ts, useWorkflowMode.ts, useWorkflowNavigationBlock.ts, useWorkflowState.ts, useWorkflowStore.ts
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: ui:utils, ui:rest, ui:enums, ui:constants
 
 ## ui:hooks/AbortController
@@ -38,7 +37,6 @@ URL 의 쿼리 문자열(location.search)을 파싱해 돌려주는 useLocationS
 ## ui:hooks/governance
 용어집 용어를 옮길 수 있는지 서버에 묻는 useGlossaryTermMoveCheck 훅과 isGlossaryTermMoveBlocked.
 - 파일 3개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: ui:rest, ui:components/governance/ai-registry, ui:pages/governance/ai-registry, ui:utils
 
 ## ui:hooks/governance/dataContract
@@ -69,7 +67,6 @@ URL 의 쿼리 문자열(location.search)을 파싱해 돌려주는 useLocationS
 ## ui:hooks/lineage
 리니지 훅. useArchitectureLayers(아키텍처 레이어 설정), useFullScreenBounds, useUncontrolledNodeDrag 와 LineagePlatformView 타입.
 - 파일 5개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: ui:components/Entity/EntityLineage, ui:hooks, ui:components/Lineage/Lineage, ui:components/Entity/EntityLineage/LineageLayers
 
 ## ui:hooks/observability/alerts
@@ -105,7 +102,6 @@ react-router 의 location 을 감싸 현재 경로와 쿼리 상태를 돌려주
 ## ui:hooks/useEntityPermissions
 엔티티 권한 조회 훅. useEntityPermissions 와 useBulkEntityPermissions 가 권한을 React Query 로 캐시하고 permissionQueryKeys 로 무효화한다.
 - 파일 4개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: ui:utils, ui:context/PermissionProvider, ui:enums, ui:components/discovery/personal-space/InboxPage/components
 
 ## ui:hooks/user-profile

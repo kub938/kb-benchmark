@@ -107,7 +107,6 @@ Handlebars 헬퍼의 공통 인터페이스 HandlebarsHelper. 알림 템플릿 �
 ## service:alerting/matching
 알림 규칙 일치 판정. AlertMatching 이 이벤트가 알림 소스·조건·워터마크에 맞는지 정하고 AlertsRuleEvaluator 가 소유자, FQN, 이벤트 유형, 테스트 결과를 SpEL 로 비교한다.
 - 파일 3개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: schema:type, service:alerting/audience, schema:entity/feed, openmetadata-spec/src/main/java/org/openmetadata/schema/utils
 
 ## service:events
@@ -148,7 +147,6 @@ JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Tabl
 ## service:resources/events
 이벤트와 알림 템플릿 REST API. EventResource 가 변경 이벤트를 조회하고 NotificationTemplateResource 가 템플릿의 목록·생성·수정과 미리보기 권한을 처리한다.
 - 파일 4개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: schema:type, service:jdbi3, service:security, service:security/policyevaluator
 
 ## service:resources/events/subscription

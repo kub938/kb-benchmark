@@ -42,7 +42,6 @@ CreateReportDataProcessor. 데이터 인사이트 리포트 데이터를 생성�
 ## service:apps/bundles/insights/search
 데이터 인사이트 검색 설정. DataInsightsSearchInterface 가 인덱스 매핑과 템플릿을 읽어 만들고 EntityIndexMap, IndexTemplate 이 구성을 담는다.
 - 파일 7개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:apps/bundles/insights/search/opensearch, service:apps/bundles/insights/workflows/dataAssets, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, service:search
 
 ## service:apps/bundles/insights/search/elasticsearch
@@ -138,13 +137,11 @@ RDF 재색인용 단일 쓰기 싱크. RdfBulkSink 가 번역된 배치를 큐�
 ## service:apps/bundles/searchIndex
 검색 인덱스 재색인 앱. SearchIndexApp 과 ReindexingOrchestrator 가 작업을 조정하고, ElasticSearchBulkSink 와 OpenSearchBulkSink 가 벌크 요청과 재시도, 서킷 브레이커, 임베딩을 처리한다.
 - 파일 45개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:apps/bundles/searchIndex/distributed, service:search, schema:system, service:jdbi3
 
 ## service:apps/bundles/searchIndex/distributed
 분산 검색 재색인. DistributedSearchIndexCoordinator 가 파티션과 락을 관리하고 Executor, PartitionWorker, JobRecoveryManager 가 처리와 복구를 맡는다.
 - 파일 23개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:apps/bundles/searchIndex, service:jdbi3, service:, service:search
 
 ## service:apps/bundles/searchIndex/listeners

@@ -17,7 +17,6 @@ CreateReportDataProcessor. 데이터 인사이트 리포트 데이터를 생성�
 ## service:apps/bundles/insights/search
 데이터 인사이트 검색 설정. DataInsightsSearchInterface 가 인덱스 매핑과 템플릿을 읽어 만들고 EntityIndexMap, IndexTemplate 이 구성을 담는다.
 - 파일 7개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:apps/bundles/insights/search/opensearch, service:apps/bundles/insights/workflows/dataAssets, openmetadata-spec/src/main/java/org/openmetadata/schema/utils, service:search
 
 ## service:apps/bundles/insights/search/elasticsearch
@@ -128,25 +127,21 @@ KPI REST API. KpiResource 가 KPI 의 목록·조회·생성·수정·삭제와 
 ## service:search
 검색 계층 공통 코드. SearchRepository, SearchGateway, ReadPolicyFactory 가 읽기 정책을 만들고, ColumnAggregator 와 QueryFilterParser, 인덱스 재생성과 매핑 버전 추적을 맡는다.
 - 이 영역의 파일 2개 (폴더 전체 89개): DataInsightAggregatorClient.java, DataInsightMetricFilter.java
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:search/elasticsearch/dataInsightAggregators, service:search/opensearch/dataInsightAggregator, service:search/elasticsearch, service:search/opensearch
 
 ## service:search/elasticsearch
 Elasticsearch 구현. ElasticSearchClient 와 SearchManager, EntityManager, IndexManager, ColumnAggregator, ESLineageGraphBuilder 가 검색, 색인, 집계, 리니지 그래프를 처리한다.
 - 이 영역의 파일 1개 (폴더 전체 23개): ElasticSearchDataInsightAggregatorManager.java
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:search/elasticsearch/dataInsightAggregators, service:search, schema:dataInsight/custom, service:dataInsight
 
 ## service:search/opensearch
 OpenSearch 구현. OpenSearchClient 와 SearchManager, EntityManager, IndexManager, ColumnAggregator, OSLineageGraphBuilder 가 검색, 색인, 집계, 리니지 그래프를 처리한다.
 - 이 영역의 파일 1개 (폴더 전체 24개): OpenSearchDataInsightAggregatorManager.java
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:search/opensearch/dataInsightAggregator, service:search, schema:dataInsight/custom, service:dataInsight
 
 ## service:search/security
 검색 결과의 접근 제어 필터. RBACConditionEvaluator 와 SearchPolicyPushdown 이 정책을 쿼리로 바꾸고, FieldVisibility 와 ContextMemorySearchVisibility 가 필드와 메모리를 숨긴다.
 - 이 영역의 파일 3개 (폴더 전체 13개): DataInsightCopyIndexes.java, DataInsightSnapshotFields.java, DataInsightSnapshotPolicy.java
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:search, service:, service:security/listaccess
 
 ## service:util

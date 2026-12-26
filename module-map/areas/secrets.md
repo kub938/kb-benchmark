@@ -62,7 +62,6 @@ Fernet 키 교체 도구. FernetKeyRotation 이 SQL 테이블과 Redis 의 저�
 ## service:secrets
 시크릿 매니저. SecretsManager 와 AWS·Azure·GCP·Kubernetes·DB·InMemory 구현체가 서비스 연결 비밀번호를 암호화·복호화하고, OwnedSecrets 가 소유자별 키로 저장한다.
 - 파일 35개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:jdbi3, service:exception, service:util, openmetadata-spec/src/main/java/org/openmetadata/schema
 
 ## service:secrets/converter

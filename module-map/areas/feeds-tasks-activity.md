@@ -42,7 +42,6 @@ Server-Sent Events 연결을 관리하는 SseConnectionRegistry. 기능별로 �
 ## service:tasks
 태스크 도메인 로직. TaskWorkflowHandler 가 태스크 해결과 워크플로를 잇고, TaskFieldValidator 와 TaskFormSchemaValidator 가 검증하며, DerivedAssigneeRefresh 가 담당자를 갱신한다.
 - 파일 19개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:jdbi3, service:governance/workflows, schema:type, service:
 
 ## service:util
