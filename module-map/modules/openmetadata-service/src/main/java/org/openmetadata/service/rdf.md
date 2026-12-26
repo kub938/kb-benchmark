@@ -1,6 +1,6 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/rdf
 
-RDF 와 온톨로지 변환 및 SPARQL 계층. 용어집과 릴리스를 OWL, SKOS, SHACL 로 내보내거나 가져오고, RdfRepository 와 SparqlService 가 Fuseki 질의를 실행한다.
+RDF 와 온톨로지 변환 및 SPARQL 계층. GlossaryOntologyExporter, GlossaryOntologyModelBuilder, RelationshipTypeRdfWriter, OwlEntityDeclarations 가 용어집과 관계 타입을 OWL 로 내보내고, RdfRepository 와 RdfSparqlService 가 SPARQL 질의를 실행한다.
 
 ## AssertedGraphTrackingRdfStorage.java
 - 이 파일을 씀 (1): service:rdf/ RdfRepository.java
@@ -25,6 +25,7 @@ RDF 와 온톨로지 변환 및 SPARQL 계층. 용어집과 릴리스를 OWL, SK
 - 쓰는 스키마 (4): schema:entity/data/ glossary.json, glossaryTerm.json; schema:type/ include.json, termRelation.json
 
 ## GlossaryOntologyModelBuilder.java
+- 설명: 용어집 모델 빌더. 용어 계층, 매핑, 용어 관계를 쓰고 addRelationshipTypes 에서 isRelevant(사용된 타입이거나 domain/range 에 용어 IRI 가 있는 타입)를 통과한 관계 타입에 RelationshipTypeRdfWriter.write 를 호출한다. GlossaryOntologyExporter 가 build 를 부른다.
 - 이 파일을 씀 (2): service:rdf/ GlossaryOntologyExporter.java, GlossaryTermProjection.java
 - 이 파일이 씀 (6): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:rdf/ GlossaryOntologySource.java, GlossaryTermProjection.java, OntologyRdfVocabulary.java, OwlEntityDeclarations.java, RelationshipTypeRdfWriter.java
 - 쓰는 스키마 (6): schema:entity/data/ glossary.json, glossaryTerm.json, relationshipType.json; schema:type/ conceptMapping.json, entityReference.json, termRelation.json
@@ -164,6 +165,7 @@ RDF 와 온톨로지 변환 및 SPARQL 계층. 용어집과 릴리스를 OWL, SK
 - 쓰는 스키마 (2): schema:entity/docStore/ document.json; schema:type/ include.json
 
 ## OwlEntityDeclarations.java
+- 설명: OWL 2 선언 유틸리티. declare 는 RDF, RDFS, OWL, XSD(isBuiltIn)이면 선언을 건너뛰고 SKOS 는 SKOS 참조 종류를 따른다. isReservedVocabulary 는 isBuiltIn 에 SKOS 를 더한다. RelationshipTypeRdfWriter, GlossaryOntologyModelBuilder, OntologyPropertyRdfWriter 가 사용한다.
 - 이 파일을 씀 (15): service:jdbi3/ OntologyPropertyRepository.java; service:ontology/ NativeOntologyCsvReader.java, OntologyChangePreflight.java, OntologyClassHierarchy.java, OntologyDraftPreflight.java, OntologyStructureValidator.java, OwlProfileGuard.java; service:rdf/ GlossaryOntologyModelBuilder.java, NativeOntologyRdfImporter.java, NativeOntologyRdfReader.java, OntologyExpressionRdfWriter.java, OntologyPropertyRdfWriter.java, OntologyReleaseExporter.java, OntologyReleaseProjection.java, RelationshipTypeRdfWriter.java
 - 이 파일이 씀 (2): service:ontology/ OwlDatatypeSupport.java; service:rdf/ OntologyRdfVocabulary.java
 
@@ -337,6 +339,7 @@ RDF 와 온톨로지 변환 및 SPARQL 계층. 용어집과 릴리스를 OWL, SK
 - 이 파일을 씀 (9): service:apps/bundles/rdf/ RdfIndexingRunContext.java; service:rdf/ AssertedGraphTrackingRdfStorage.java, RdfRepository.java; service:rdf/rebuild/ RdfMutation.java, RebuildingRdfStorage.java; service:rdf/storage/ ForwardingRdfStorage.java, InferenceInvalidatingRdfStorage.java, JenaFusekiStorage.java, RdfStorageInterface.java
 
 ## RelationshipTypeRdfWriter.java
+- 설명: 관계 타입을 OWL object property 로 투영한다. write 가 예약 어휘 술어는 선언만 하고, writeObjectProperty 가 label, characteristics, domain, range, disjoint, inverse, chain 을 쓴다. inverse, chain, disjoint 는 isReservedVocabulary 로 거르지만 addClassReferences 는 domain/range 의 예약 IRI 를 거르지 않는다. GlossaryOntologyModelBuilder.addRelationshipTypes 가 호출하고 OwlEntityDeclarations 를 쓴다.
 - 이 파일을 씀 (1): service:rdf/ GlossaryOntologyModelBuilder.java
 - 이 파일이 씀 (3): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:rdf/ OntologyRdfVocabulary.java, OwlEntityDeclarations.java
 - 쓰는 스키마 (4): schema:entity/data/ relationshipType.json; schema:type/ entityReference.json, semanticReference.json, status.json

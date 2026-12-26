@@ -20,9 +20,8 @@ JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Tabl
 - 이어진 모듈: schema:entity/data, service:ontology, service:jdbi3/locator, service:apps/bundles/rdf
 
 ## service:rdf
-RDF 와 온톨로지 변환 및 SPARQL 계층. 용어집과 릴리스를 OWL, SKOS, SHACL 로 내보내거나 가져오고, RdfRepository 와 SparqlService 가 Fuseki 질의를 실행한다.
+RDF 와 온톨로지 변환 및 SPARQL 계층. GlossaryOntologyExporter, GlossaryOntologyModelBuilder, RelationshipTypeRdfWriter, OwlEntityDeclarations 가 용어집과 관계 타입을 OWL 로 내보내고, RdfRepository 와 RdfSparqlService 가 SPARQL 질의를 실행한다.
 - 파일 88개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: schema:type, service:ontology, schema:entity/data, service:jdbi3
 
 ## service:rdf/agent

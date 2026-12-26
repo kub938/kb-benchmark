@@ -17,7 +17,6 @@ JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Tabl
 ## service:ontology
 온톨로지 서비스 계층. 변경 세트, 대량 작성, CSV 읽기와 쓰기, 팩 설치, 릴리스 캡처, 바인딩, SHACL 모양 검사, AI 제안, 데이터 그래프 페이지 조회를 맡는다.
 - 파일 170개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 5개 바뀜(OntologyBulkJobManager.java, OntologyChangeApplicationService.java, OntologyCheckReconciler.java, OntologyPackInstallJobManager.java, OntologyReleaseActivation.java); 새 이름: Existing, loadExisting, recordClassFqn, filterClassesInOntology, fqnBelongsToOntology, isDecidingReviewer, requirePublisher, findReviewTask, defaultTaskLookup, isTaskDecidingReviewer, requireCurrentCandidate
 - 이어진 모듈: schema:type, schema:entity/data, service:jdbi3, schema:api/data
 
 ## service:ontology/sql
@@ -28,5 +27,4 @@ JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Tabl
 ## service:resources/ontology
 온톨로지 REST 리소스. Ontology, Concept, Property, Axiom, Shape, ChangeSet, Release, Pack, Pattern, RelationshipType 의 조회와 변경을 제공하고 권한을 확인한다.
 - 파일 25개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 3개 바뀜(OntologyResource.java, RelationshipTypeResource.java, RelationshipTypeSeedLoader.java); 새 이름: createOrIndex; 없어진 이름: createWhenMissing
 - 이어진 모듈: schema:api/data, service:ontology, service:jdbi3, schema:type
