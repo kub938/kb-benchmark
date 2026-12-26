@@ -1,0 +1,98 @@
+/*
+ *  Copyright 2026 Collate.
+ *  Licensed under the Apache License, Version 2.0 (the "License");
+ *  you may not use this file except in compliance with the License.
+ *  You may obtain a copy of the License at
+ *  http://www.apache.org/licenses/LICENSE-2.0
+ *  Unless required by applicable law or agreed to in writing, software
+ *  distributed under the License is distributed on an "AS IS" BASIS,
+ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *  See the License for the specific language governing permissions and
+ *  limitations under the License.
+ */
+
+@import '../../../../styles/variables.less';
+
+// Kept as LESS: the per-operation tints use the theme-customisable @primary-* colours and
+// legacy greens and reds. They need the same design decision as the core Badge colours.
+.bulk-edit-operation-summary-count {
+  &-create {
+    color: @primary-6;
+  }
+
+  &-update {
+    color: @green-10;
+  }
+
+  &-no_change {
+    color: @grey-600;
+  }
+
+  &-skip {
+    color: @red-10;
+  }
+}
+
+.bulk-edit-operation-badge {
+  background: @grey-36;
+  border-color: @grey-15;
+  color: @grey-600;
+
+  &-create {
+    background: @primary-50;
+    border-color: @primary-2;
+    color: @primary-7;
+  }
+
+  &-update {
+    background: @green-9;
+    border-color: @green-12;
+    color: @green-10;
+  }
+
+  &-skip {
+    background: @red-9;
+    border-color: @red-19;
+    color: @red-10;
+  }
+
+  &-no_change {
+    background: @grey-26;
+    border-color: @grey-15;
+    color: @grey-600;
+  }
+}
+
+.bulk-edit-operation-dot {
+  background: @grey-400;
+
+  .bulk-edit-operation-badge-create & {
+    background: @primary-5;
+  }
+
+  .bulk-edit-operation-badge-update & {
+    background: @green-500;
+  }
+
+  .bulk-edit-operation-badge-skip & {
+    background: @red-14;
+  }
+
+  .bulk-edit-operation-badge-no_change & {
+    background: @grey-400;
+  }
+}
+
+.bulk-edit-operation-rename-hint {
+  font-family: 'Geist Mono', 'JetBrains Mono', Menlo, monospace;
+}
+
+// Kept as LESS: the arrow is drawn with ::before content.
+.bulk-edit-operation-new-name {
+  color: @primary-6;
+
+  &::before {
+    content: '→';
+    margin-right: var(--om-space-4);
+  }
+}
