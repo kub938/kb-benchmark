@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>해결 방안: 외래 키의 관계 종류만 바꾸면 저장되지 않음</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+  .review-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .review-table th, .review-table td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+  .review-table th { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .scroll { overflow-x: auto; }
+  details.code { margin: 12px 0; } details.code summary { cursor: pointer; font-weight: 600; overflow-wrap: anywhere; }
+  .diff-add { background: rgba(46,160,67,.16); display: inline-block; min-width: 100%; }
+  .diff-del { background: rgba(209,36,47,.14); display: inline-block; min-width: 100%; }
+  .nowrap { white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta"><span><a href="https://github.com/kub938/kb-benchmark/issues/59">이슈 #59</a></span><span><a href="https://kub938.github.io/kb-benchmark/issues/59-fk-relationship-type-not-saved.html">이슈 설명 문서</a></span><span>분석한 코드 <a href="https://github.com/open-metadata/OpenMetadata/tree/98652e9b5b12c87fcdf67e82eee490190160b5c0"><code>98652e9b5</code></a></span></div>
+  <h1>해결 방안: 외래 키의 관계 종류만 바꾸면 저장되지 않음</h1>
+<h2>해결 방안</h2>
+<div class="card"><dl><dt>원인</dt><dd>openmetadata-service/src/main/java/org/openmetadata/service/util/EntityUtil.java:163 의 `tableConstraintMatch` 는 `constraintType`, `columns`, `referredColumns` 만 비교한다. openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TableRepository.java:2795 가 이 matcher 로 `recordListChange` 를 호출하므로 `relationshipType` 만 바뀌면 추가·삭제·수정이 하나도 기록되지 않는다(openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java:14009). 그래서 버전이 오르지 않고 새 값이 저장되지 않으며, PUT 응답에만 메모리의 새 값이 보인다. 같은 비교를 거치는 PATCH 도 코드상 마찬가지다.</dd><dt>해결 방안</dt><dd>제약이 &#x27;같은 대상인가&#x27;를 보는 기존 `tableConstraintMatch` 는 그대로 두고, `relationshipType` 까지 비교하는 matcher 를 새로 만들어 변경 기록을 계산하는 `recordListChange` 호출에만 씁니다. 이렇게 하면 관계 종류 변경은 옛 제약의 삭제와 새 제약의 추가로 기록되고 새 버전이 저장됩니다. 테이블 관계는 새로 생긴 대상의 제약에 대해서만 추가해, 관계 종류만 바꾼 저장이 이미 사라진 참조 테이블 때문에 실패하지 않게 합니다.</dd><dt>구현 순서</dt><dd><ol><li>`EntityUtil` 에 `tableConstraintMatch` 의 조건과 `Objects.equals(relationshipType)` 비교(null 허용)를 함께 확인하는 matcher 를 추가한다.</li><li>`TableRepository.TableUpdater.updateTableConstraints` 의 `recordListChange` 호출에 새 matcher 를 넘긴다.</li><li>같은 메서드에서 `addConstraintRelationship` 에는 `added` 중 기존 제약과 `tableConstraintMatch` 로 짝이 없는 것만 넘기고, 삭제 쪽의 `referredTables` 보호는 그대로 둔다.</li><li>`validateReferredColumns` 의 `alreadyStored` 판단과 PATCH 의 신규 제약 판별은 기존 `tableConstraintMatch` 를 계속 쓰는지 확인한다.</li></ol></dd></dl></div>
+<div class="card hot"><h3>승인하기 전에 정해 주세요</h3><ul><li>저장된 제약에는 `relationshipType` 이 있는데 PUT 에는 없으면, 값을 지우는 변경으로 볼까요, 기존 값을 유지할까요? PUT 은 보낸 내용으로 바꾼다고 보고 &#x27;지우는 변경&#x27;으로 가정했습니다.</li><li>수집 봇이 계산한 `relationshipType` 이 사용자가 고친 값을 덮어써도 될까요? 이슈가 PUT 변경의 저장을 요구하므로 봇도 예외 없이 저장한다고 가정했습니다.</li><li>변경 이력을 삭제와 추가 한 쌍으로 남겨도 될까요, `fieldUpdated` 로 남겨야 할까요? 컬럼이 바뀔 때와 같은 삭제·추가 방식으로 가정했습니다.</li></ul></div>
+<div class="card"><h3>바꿀 파일</h3><div class="scroll"><table class="review-table"><tr><th>파일</th><th>바꿀 내용</th><th>이유</th></tr><tr><td><code>openmetadata-service/src/main/java/org/openmetadata/service/util/EntityUtil.java</code></td><td>`relationshipType` 까지 비교하는 제약 matcher 를 추가하고 기존 `tableConstraintMatch` 는 유지한다.</td><td>변경 감지에는 내용 비교가 필요하지만, 저장된 제약인지 판단하는 곳은 기존의 대상 비교가 필요하다.</td></tr><tr><td><code>openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TableRepository.java</code></td><td>`updateTableConstraints` 의 `recordListChange` 에 새 matcher 를 쓰고, 테이블 관계 추가는 대상이 새로 생긴 제약으로 한정한다.</td><td>원인이 되는 호출부다. `added` 를 그대로 넘기면 참조 테이블이 이미 없는 저장된 제약의 관계 종류를 바꿀 때 `addConstraintRelationship` 이 `EntityNotFoundException` 을 던진다.</td></tr></table></div></div>
+<div class="card"><h3>영향을 받는 곳</h3><ul><li>PATCH(화면의 제약 편집 포함)로 관계 종류만 바꾸는 경우도 같은 경로라서 함께 저장된다. 화면 코드는 바꿀 필요가 없다.</li><li>변경 이력에는 `tableConstraints` 의 삭제(옛 값)와 추가(새 값)가 한 쌍으로 남고, 버전이 오르면서 변경 이벤트와 검색 색인 갱신도 따라간다.</li><li>수집 커넥터는 `relationshipType` 을 컬럼의 유일성으로 계산해 보낸다(ingestion/src/metadata/utils/constraints.py:77). 사용자가 고친 값과 다르면 다음 수집에서 커넥터 값으로 덮이고 새 버전이 생긴다. 지금은 다른 변경이 없으면 저장된 값이 남는다.</li><li>`validateReferredColumns` 와 PATCH 중복 검사는 기존 matcher 를 그대로 쓰므로, 참조 컬럼이 사라진 저장된 제약이 있는 테이블의 쓰기가 새로 거절되지 않는다.</li><li>`RELATED_TO` 관계와 검색의 관계 정보는 같은 테이블을 계속 참조하면 `referredTables` 보호로 유지된다.</li></ul></div>
+<details class="code"><summary>고르지 않은 방법</summary><ul><li>`tableConstraintMatch` 자체에 `relationshipType` 비교를 넣는다 → `alreadyStored` 판단까지 바뀌어, 참조 컬럼이 사라진 저장된 제약의 관계 종류를 바꾸거나 생략해 보내면 요청이 거절된다.</li><li>`EntityRepository.recordListChange` 에 대상 matcher 와 내용 matcher 를 따로 받게 해 `fieldUpdated` 로 기록한다 → 모든 엔티티가 쓰는 공통 코드라 변경 범위가 크다.</li></ul></details>
+<h2>통과 기준</h2><div class="card"><div class="scroll"><table class="review-table"><tr><th>기준</th><th>내용</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>`relationshipType` 이 `MANY_TO_ONE` 인 외래 키가 있는 테이블에 컬럼은 그대로 두고 `ONE_TO_ONE` 으로 PUT 하면, 테이블 버전이 올라가고 저장되는 값이 `ONE_TO_ONE` 이며 변경 내역에 `tableConstraints` 변경이 기록되어야 한다.</td></tr><tr><td><span class="nowrap">AC-2</span></td><td>저장된 것과 똑같은 제약(`relationshipType` 이 없는 제약 포함)으로 PUT 하면, `tableConstraints` 변경이 기록되지 않고 버전이 그대로여야 한다.</td></tr><tr><td><span class="nowrap">AC-3</span></td><td>다른 테이블 또는 자기 자신을 참조하는 외래 키의 `relationshipType` 만 바꾸면, 참조 테이블과의 관계가 삭제되지 않고 검색에서도 그 관계를 지우지 않아야 한다.</td></tr><tr><td><span class="nowrap">AC-4</span></td><td>참조 테이블이 더 이상 없는 저장된 외래 키의 `relationshipType` 만 바꿔 저장하면, 오류 없이 새 값이 저장되어야 한다.</td></tr></table></div></div>
+<h2>테스트 코드</h2><div class="card">테스트를 쓰고 수정 전 코드에서 실패하는지 확인하고 있습니다. 끝나면 이 자리에 테스트 코드와 검토 버튼이 생깁니다. 이 화면은 저절로 바뀌지 않으므로 새로고침해 주세요.</div>
+  <footer>이 문서는 이슈를 분석한 시점의 코드를 기준으로 한다.</footer>
+</main>
+</body>
+</html>
