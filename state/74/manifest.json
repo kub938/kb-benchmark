@@ -1,0 +1,8 @@
+{ "files": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/resources/permissions/PermissionsResource.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/security/DefaultAuthorizer.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/OperationContext.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/security/policyevaluator/PolicyEvaluator.java",
+  "openmetadata-integration-tests/src/test/java/org/openmetadata/it/tests/PermissionsResourceIT.java",
+  "openmetadata-service/src/test/java/org/openmetadata/service/security/policyevaluator/PolicyEvaluatorTest.java"
+] }
