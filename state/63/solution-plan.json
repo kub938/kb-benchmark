@@ -1,0 +1,66 @@
+{
+  "cause": "이메일 비밀번호를 저장할 때 `fernet:` 접두사만 있으면 이미 암호화된 값으로 보고 그대로 저장한다(openmetadata-service/src/main/java/org/openmetadata/service/fernet/Fernet.java:152-154, openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/SystemRepository.java:1221-1227). 이메일 저장 경로에는 그 값이 실제로 복호화되는지 확인하는 검사가 없다(SystemRepository.java:935-940). 이렇게 저장된 뒤에는 `preserveEmailSettings` 가 저장된 값을 예외 처리 없이 복호화해(SystemRepository.java:767-771) 다시 저장하는 것까지 실패한다.",
+  "summary": "서버의 키로 복호화할 수 없는 `fernet:` 비밀번호는 이유를 알리며 저장을 거절하고, 이미 잘못 저장된 서버에서도 올바른 비밀번호로 다시 저장할 수 있게 합니다.",
+  "solution": "모든 설정 쓰기가 거치는 `prepareSettingForUpdate` 의 이메일 분기에서, Fernet 키가 있고 비밀번호가 `fernet:` 으로 시작하는데 서버 키로 복호화되지 않으면 `BadRequestException`(400)을 던진다. `preserveEmailSettings` 는 저장된 비밀번호를 복호화할 수 없으면 예외를 내지 않고 값을 그대로 두어, 새 비밀번호를 보낸 저장은 성공하게 한다. 새 비밀번호를 보내지 않은 저장은 깨진 값이 복원된 뒤 같은 검사에 걸려, 비밀번호를 다시 입력하라는 400 이 된다. `Fernet` 의 공통 동작은 바꾸지 않는다.",
+  "steps": [
+    "`preserveEmailSettings` 에서 저장된 값을 `decryptEmailSetting` 대신 `SettingsSecrets.decrypted(EMAIL_CONFIGURATION, ...)`(복호화할 수 없는 비밀값은 그대로 두는 기존 도구)로 읽어 `SmtpSettings` 로 변환한다.",
+    "`SystemRepository` 에 비밀번호가 `Fernet.isTokenized` 이고 `isKeyDefined()` 일 때 `decrypt` 를 시도해, `TokenValidationException` 이나 `IllegalArgumentException` 이 나면 `BadRequestException` 을 던지는 private 메서드를 추가한다.",
+    "오류 메시지에는 비밀번호 값을 넣지 않고, 서버가 암호화하지 않은 `fernet:` 값은 쓸 수 없으니 실제 비밀번호를 다시 입력하라는 내용을 담는다.",
+    "`prepareSettingForUpdate` 의 이메일 분기에서 `encryptEmailSetting` 을 부르기 전에 이 검사를 호출한다."
+  ],
+  "files": [
+    {
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/SystemRepository.java",
+      "change": "이메일 비밀번호의 복호화 가능 여부 검사를 추가하고, `preserveEmailSettings` 가 복호화할 수 없는 저장값을 만나도 실패하지 않게 한다.",
+      "reason": "잘못된 값이 저장되는 지점과 재저장이 실패하는 지점이 모두 이 파일에 있고, API·CLI·배포 설정 병합·시드의 쓰기가 모두 `prepareSettingForUpdate` 를 거친다.",
+      "new": false
+    }
+  ],
+  "impact": [
+    "설정 저장 API(PUT, PATCH)와 이메일 설정 CLI 명령 모두 복호화할 수 없는 `fernet:` 비밀번호를 거절한다. CLI 는 오류를 로그에 남기고 종료 코드 1 을 돌려준다.",
+    "배포 설정(환경 변수)의 SMTP 비밀번호가 복호화할 수 없는 `fernet:` 값이면 병합과 시드에서도 거절된다. ENV 모드이거나 처음 시드하는 경우 서버 시작이 실패할 수 있고, AUTO·DB 모드의 병합은 저장된 값을 유지하고 오류를 남긴다.",
+    "이미 깨진 값이 저장된 서버는 올바른 비밀번호를 저장하기 전까지 이메일 설정이 계속 기본값(꺼짐)으로 읽힌다. 읽기 경로(`getEmailConfigInternal`, `SettingsCache`)는 바꾸지 않는다.",
+    "화면에서 기본값으로 보이는 설정을 그대로 저장하면 저장된 실제 설정을 덮어쓰게 되므로, 복구할 때는 SMTP 항목 전체를 다시 입력해야 할 수 있다.",
+    "Fernet 키가 없는 서버는 암호화와 복호화를 하지 않으므로 동작이 달라지지 않는다."
+  ],
+  "criteria": [
+    {
+      "id": "AC-1",
+      "text": "Fernet 키가 설정된 상태에서 SMTP 비밀번호를 `fernet:my-password` 로 이메일 설정을 저장하면(처음 저장과 기존 설정 갱신 모두), 이유를 담은 400(Bad Request) 오류가 나고 DB 에는 아무것도 쓰이지 않아야 한다. 오류 메시지에 보낸 비밀번호가 들어 있지 않아야 한다."
+    },
+    {
+      "id": "AC-2",
+      "text": "저장된 비밀번호가 평문 `fernet:my-password` 인 상태에서 새 일반 비밀번호로 이메일 설정을 다시 저장하면, 저장이 성공하고 저장된 값은 새 비밀번호를 암호화한 값이어야 한다."
+    },
+    {
+      "id": "AC-3",
+      "text": "저장된 비밀번호가 평문 `fernet:my-password` 인 상태에서 비밀번호를 마스크(`*********`)로 보내거나 생략하고 저장하면, 500 이나 복호화 예외가 아니라 비밀번호를 다시 입력하라는 400 오류가 나고 DB 는 바뀌지 않아야 한다."
+    },
+    {
+      "id": "AC-4",
+      "text": "Fernet 키가 설정된 상태에서 일반 비밀번호로 저장하면, 저장이 성공하고 DB 에는 복호화하면 원래 값이 되는 암호화 값이 쓰여야 한다."
+    },
+    {
+      "id": "AC-5",
+      "text": "비밀번호가 암호화되어 저장된 상태에서 비밀번호를 마스크로 보내거나 생략하고 다른 항목만 바꿔 저장(PUT, PATCH)하면, 저장이 성공하고 저장된 비밀번호를 복호화한 값이 그대로여야 한다."
+    }
+  ],
+  "alternatives": [
+    {
+      "option": "`Fernet.encryptIfApplies` 나 `isTokenized` 가 복호화 가능 여부까지 보게 바꾼다.",
+      "reason": "접두사 판정은 연결 시크릿 등 여러 곳에서 쓰여 영향 범위가 이메일을 훨씬 넘는다."
+    },
+    {
+      "option": "인증 설정처럼 `rejectForeignEncryptedSecrets` 를 써서 저장된 값과 다른 `fernet:` 값은 모두 거절한다.",
+      "reason": "서버 키로 만든 토큰을 배포 설정에 넣어 둔 경우까지 거절하고, 깨진 저장값이 복원되면 저장된 값과 같다는 이유로 다시 통과하므로 별도 처리가 필요하다."
+    },
+    {
+      "option": "`SystemResource` 의 저장 API 에서만 검사한다.",
+      "reason": "CLI, PATCH, 배포 설정 병합과 시드 경로가 빠진다."
+    }
+  ],
+  "policy_questions": [
+    "서버 키로 복호화되는 `fernet:` 값은 '서버가 암호화한 값'으로 보고 받아들인다고 가정했습니다. 이 경우 관리자가 다른 비밀값의 토큰을 SMTP 비밀번호로 넣고 SMTP 서버를 자기 것으로 지정하면 그 평문을 받아 볼 수 있습니다(지금도 가능한 동작입니다). 이를 막으려면 저장된 값과 다른 `fernet:` 값을 API 에서 모두 거절해야 하는데, 그렇게 할까요?",
+    "배포 설정(환경 변수)에 복호화할 수 없는 `fernet:` 비밀번호가 있으면 ENV 모드나 첫 설치에서 서버 시작이 실패할 수 있습니다. 조용히 깨지는 것보다 낫다고 보아 그대로 거절한다고 가정했습니다. 이 경로만 경고 로그로 넘어가야 하나요?"
+  ]
+}
