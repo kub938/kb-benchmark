@@ -1,14 +1,19 @@
 {
   "issue": 64,
   "revision": 1,
-  "status": "waiting_review",
+  "status": "approved",
   "code_repo": "open-metadata/OpenMetadata",
   "code_sha": "98652e9b5b12c87fcdf67e82eee490190160b5c0",
   "doc": "docs/issues/64-exit-pod-missing-image-pull-secrets.html",
   "doc_url": "https://kub938.github.io/kb-benchmark/issues/64-exit-pod-missing-image-pull-secrets.html",
   "solution_doc": "docs/solutions/64-exit-pod-missing-image-pull-secrets.html",
   "solution_url": "https://kub938.github.io/kb-benchmark/solutions/64-exit-pod-missing-image-pull-secrets.html",
-  "approved": null,
+  "approved": {
+    "at": "2026-12-26T09:44:56Z",
+    "revision": 1,
+    "request": "",
+    "test_hashes_sha256": "32991fee257b714d2d3586366d075c5fd2a12545c7d6b12eea16cd018ea9c167"
+  },
   "comment_id": 8084815890,
   "blocked": ""
 }
