@@ -61,7 +61,262 @@
 <div class="card"><h3>영향을 받는 곳</h3><ul><li>MySQL 과 Postgres 의 v1104 Migration.runDataMigration 은 @SneakyThrows 로 예외를 그대로 올리므로 고치지 않아도 두 DB 모두 동작이 바뀐다.</li><li>v1104 데이터 마이그레이션이 실패하면 이후 버전까지 마이그레이션 실행이 중단된다. 오류 원인이 계속 남아 있으면 해결할 때까지 업그레이드가 끝나지 않는다.</li><li>일부 배치만 반영된 뒤 실패해도 SQL 조건이 status 만 있고 entityStatus 가 없는 행만 고르므로, 다시 실행하면 남은 행만 옮긴다. 실제 DB 로 확인하지는 않았다.</li><li>migrate --force 에서는 실패해도 다음 단계로 진행한다. 데이터 마이그레이션 완료 기록은 남지 않지만 버전 기록은 남으므로, 이후 버전까지 실행되면 일반 실행에서 v1104 가 자동으로 재시도되지 않는다.</li><li>완료 기록의 식별값은 utils.v1104 패키지의 코드 지문이라 이 수정으로 바뀐다. DB 의 최신 실행 버전이 v1104(1.10.4)인 설치에서는 다음 마이그레이션 때 한 번 더 실행되며, 남은 대상이 없으면 아무것도 바꾸지 않는다.</li></ul></div>
 <details class="code"><summary>고르지 않은 방법</summary><ul><li>catch 를 모두 지우고 첫 실패에서 바로 중단한다 → 코드는 더 단순하지만 용어 쪽이 실패하면 데이터 계약 쪽이 실행되지 않는다. 특히 --force 실행에서는 지금 옮겨지던 데이터 계약 기록이 남게 된다.</li><li>MigrationWorkflow 에서 남은 status 기록을 검사해 완료 기록 여부를 정한다 → 워크플로는 이미 예외를 올바르게 처리하며, 원인은 유틸이 예외를 올리지 않는 데 있다.</li><li>새 버전의 마이그레이션을 추가해 남은 status 기록을 다시 옮긴다 → 이미 잘못 완료 처리된 설치까지 복구할 수 있지만 이슈의 기대 결과를 넘어선다.</li></ul></details>
 <h2>통과 기준</h2><div class="card"><div class="scroll"><table class="review-table"><tr><th>기준</th><th>내용</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>용어 이전 버전 기록의 건수 조회가 DB 오류를 내는 상황에서 v1104 마이그레이션을 실행하면 예외가 호출자에게 전달되어야 하고, 데이터 계약 처리는 그래도 시도되어야 한다.</td></tr><tr><td><span class="nowrap">AC-2</span></td><td>용어 처리는 성공하고 데이터 계약 처리가 DB 오류를 내는 상황에서 v1104 마이그레이션을 실행하면 예외가 호출자에게 전달되어야 한다.</td></tr><tr><td><span class="nowrap">AC-3</span></td><td>건수 조회는 성공하고 배치 UPDATE 가 DB 오류(예: 잠금 시간 초과)를 내는 상황에서 v1104 마이그레이션을 실행하면, MySQL 과 Postgres 모두 예외가 호출자에게 전달되어야 한다.</td></tr><tr><td><span class="nowrap">AC-4</span></td><td>DB 오류가 없는 상황에서 v1104 마이그레이션을 실행하면, 옮길 기록이 있든 없든 MySQL 과 Postgres 모두 예외 없이 끝나야 하고 옮길 기록은 지금과 같은 방식으로 모두 갱신되어야 한다.</td></tr></table></div></div>
-<h2>테스트 코드</h2><div class="card">테스트를 쓰고 수정 전 코드에서 실패하는지 확인하고 있습니다. 끝나면 이 자리에 테스트 코드와 검토 버튼이 생깁니다. 이 화면은 저절로 바뀌지 않으므로 새로고침해 주세요.</div>
+<h2>테스트 코드</h2><div class="card"><h3>테스트가 확인하는 것</h3><div class="scroll"><table class="review-table"><tr><th>기준</th><th>확인하는 동작</th><th>수정 전 예상</th><th>수정 전 결과</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>용어 건수 조회가 실패하면 데이터 계약 기록은 그대로 옮긴 뒤 마이그레이션이 실패로 끝납니다.<br><code>migrateEntityExtensionStatusFailsAfterStillMigratingDataContracts</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-2</span></td><td>용어 처리가 성공해도 데이터 계약 처리가 실패하면 마이그레이션이 실패로 끝납니다.<br><code>migrateEntityExtensionStatusFailsWhenDataContractCountFails</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-3</span></td><td>MySQL 과 Postgres 에서 용어나 데이터 계약의 배치 UPDATE 가 잠금 시간 초과로 실패하면 마이그레이션이 실패로 끝납니다.<br><code>migrateEntityExtensionStatusFailsWhenPostgresGlossaryBatchUpdateFails</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-3</span></td><td>MySQL 과 Postgres 에서 용어나 데이터 계약의 배치 UPDATE 가 잠금 시간 초과로 실패하면 마이그레이션이 실패로 끝납니다.<br><code>migrateEntityExtensionStatusFailsWhenPostgresDataContractBatchUpdateFails</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-3</span></td><td>MySQL 과 Postgres 에서 용어나 데이터 계약의 배치 UPDATE 가 잠금 시간 초과로 실패하면 마이그레이션이 실패로 끝납니다.<br><code>migrateEntityExtensionStatusFailsWhenLaterMysqlGlossaryBatchUpdateFails</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-3</span></td><td>MySQL 과 Postgres 에서 용어나 데이터 계약의 배치 UPDATE 가 잠금 시간 초과로 실패하면 마이그레이션이 실패로 끝납니다.<br><code>migrateEntityExtensionStatusFailsWhenMysqlDataContractBatchUpdateFails</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-4</span></td><td>DB 오류가 없으면 옮길 기록이 있든 없든 MySQL 과 Postgres 모두 예외 없이 끝나고, 옮길 기록은 모두 갱신됩니다.<br><code>migrateEntityExtensionStatusSucceedsOnPostgresWithNothingToMigrate</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr><tr><td><span class="nowrap">AC-4</span></td><td>DB 오류가 없으면 옮길 기록이 있든 없든 MySQL 과 Postgres 모두 예외 없이 끝나고, 옮길 기록은 모두 갱신됩니다.<br><code>migrateEntityExtensionStatusSucceedsOnMysqlWithNothingToMigrate</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr><tr><td><span class="nowrap">AC-4</span></td><td>DB 오류가 없으면 옮길 기록이 있든 없든 MySQL 과 Postgres 모두 예외 없이 끝나고, 옮길 기록은 모두 갱신됩니다.<br><code>migrateEntityExtensionStatusUpdatesPostgresDataContractsWithoutGlossaryRecords</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr><tr><td><span class="nowrap">AC-4</span></td><td>DB 오류가 없으면 옮길 기록이 있든 없든 MySQL 과 Postgres 모두 예외 없이 끝나고, 옮길 기록은 모두 갱신됩니다.<br><code>migrateEntityExtensionStatusUpdatesMysqlDataContractsWithoutGlossaryRecords</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr></table></div></div><details class="code"><summary>openmetadata-service/src/test/java/org/openmetadata/service/migration/utils/v1104/MigrationUtilTest.java</summary><pre><code>@@ -1,6 +1,7 @@
+ package org.openmetadata.service.migration.utils.v1104;
+ 
+ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+<span class="diff-add">+import static org.junit.jupiter.api.Assertions.assertThrows;</span>
+ import static org.junit.jupiter.api.Assertions.assertTrue;
+ import static org.mockito.ArgumentMatchers.anyString;
+ import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
+@@ -96,9 +97,100 @@ class MigrationUtilTest {
+   }
+ 
+   @Test
+<span class="diff-del">-  void migrateEntityExtensionStatusContinuesAfterGlossaryExtensionFailures() {</span>
+<span class="diff-add">+  void migrateEntityExtensionStatusFailsAfterStillMigratingDataContracts() {</span>
+     when(handle.createQuery(GLOSSARY_EXTENSION_COUNT_POSTGRES).mapTo(Integer.class).one())
+         .thenThrow(new IllegalStateException(&quot;glossary extension query failed&quot;));
+<span class="diff-add">+    when(handle.createQuery(DATA_CONTRACT_EXTENSION_COUNT_POSTGRES).mapTo(Integer.class).one())</span>
+<span class="diff-add">+        .thenReturn(1);</span>
+<span class="diff-add">+    when(update.execute()).thenReturn(1);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    MigrationUtil migrationUtil = new MigrationUtil(handle, ConnectionType.POSTGRES);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertThrows(Exception.class, migrationUtil::migrateEntityExtensionStatus);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    ArgumentCaptor&lt;String&gt; sqlCaptor = ArgumentCaptor.forClass(String.class);</span>
+<span class="diff-add">+    verify(handle).createUpdate(sqlCaptor.capture());</span>
+<span class="diff-add">+    assertTrue(sqlCaptor.getValue().contains(&quot;jsonSchema = &#x27;dataContract&#x27;&quot;));</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void migrateEntityExtensionStatusFailsWhenDataContractCountFails() {</span>
+<span class="diff-add">+    when(handle.createQuery(GLOSSARY_EXTENSION_COUNT_POSTGRES).mapTo(Integer.class).one())</span>
+<span class="diff-add">+        .thenReturn(1);</span>
+<span class="diff-add">+    when(handle.createQuery(DATA_CONTRACT_EXTENSION_COUNT_POSTGRES).mapTo(Integer.class).one())</span>
+<span class="diff-add">+        .thenThrow(new IllegalStateException(&quot;data contract extension query failed&quot;));</span>
+<span class="diff-add">+    when(update.execute()).thenReturn(1);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    MigrationUtil migrationUtil = new MigrationUtil(handle, ConnectionType.POSTGRES);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertThrows(Exception.class, migrationUtil::migrateEntityExtensionStatus);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void migrateEntityExtensionStatusFailsWhenPostgresGlossaryBatchUpdateFails() {</span>
+<span class="diff-add">+    when(handle.createQuery(GLOSSARY_EXTENSION_COUNT_POSTGRES).mapTo(Integer.class).one())</span>
+<span class="diff-add">+        .thenReturn(1);</span>
+<span class="diff-add">+    when(handle.createQuery(DATA_CONTRACT_EXTENSION_COUNT_POSTGRES).mapTo(Integer.class).one())</span>
+<span class="diff-add">+        .thenReturn(1);</span>
+<span class="diff-add">+    when(update.execute())</span>
+<span class="diff-add">+        .thenThrow(new IllegalStateException(&quot;lock wait timeout&quot;))</span>
+<span class="diff-add">+        .thenReturn(1);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    MigrationUtil migrationUtil = new MigrationUtil(handle, ConnectionType.POSTGRES);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertThrows(Exception.class, migrationUtil::migrateEntityExtensionStatus);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void migrateEntityExtensionStatusFailsWhenPostgresDataContractBatchUpdateFails() {</span>
+<span class="diff-add">+    when(handle.createQuery(GLOSSARY_EXTENSION_COUNT_POSTGRES).mapTo(Integer.class).one())</span>
+<span class="diff-add">+        .thenReturn(1);</span>
+<span class="diff-add">+    when(handle.createQuery(DATA_CONTRACT_EXTENSION_COUNT_POSTGRES).mapTo(Integer.class).one())</span>
+<span class="diff-add">+        .thenReturn(1);</span>
+<span class="diff-add">+    when(update.execute())</span>
+<span class="diff-add">+        .thenReturn(1)</span>
+<span class="diff-add">+        .thenThrow(new IllegalStateException(&quot;lock wait timeout&quot;));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    MigrationUtil migrationUtil = new MigrationUtil(handle, ConnectionType.POSTGRES);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertThrows(Exception.class, migrationUtil::migrateEntityExtensionStatus);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void migrateEntityExtensionStatusFailsWhenLaterMysqlGlossaryBatchUpdateFails() {</span>
+<span class="diff-add">+    when(handle.createQuery(GLOSSARY_EXTENSION_COUNT_MY_SQL).mapTo(Integer.class).one())</span>
+<span class="diff-add">+        .thenReturn(650);</span>
+<span class="diff-add">+    when(handle.createQuery(DATA_CONTRACT_EXTENSION_COUNT_MY_SQL).mapTo(Integer.class).one())</span>
+<span class="diff-add">+        .thenReturn(1);</span>
+<span class="diff-add">+    when(update.execute())</span>
+<span class="diff-add">+        .thenReturn(500)</span>
+<span class="diff-add">+        .thenThrow(new IllegalStateException(&quot;lock wait timeout&quot;))</span>
+<span class="diff-add">+        .thenReturn(1);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    MigrationUtil migrationUtil = new MigrationUtil(handle, ConnectionType.MYSQL);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertThrows(Exception.class, migrationUtil::migrateEntityExtensionStatus);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void migrateEntityExtensionStatusFailsWhenMysqlDataContractBatchUpdateFails() {</span>
+<span class="diff-add">+    when(handle.createQuery(GLOSSARY_EXTENSION_COUNT_MY_SQL).mapTo(Integer.class).one())</span>
+<span class="diff-add">+        .thenReturn(1);</span>
+<span class="diff-add">+    when(handle.createQuery(DATA_CONTRACT_EXTENSION_COUNT_MY_SQL).mapTo(Integer.class).one())</span>
+<span class="diff-add">+        .thenReturn(1);</span>
+<span class="diff-add">+    when(update.execute())</span>
+<span class="diff-add">+        .thenReturn(1)</span>
+<span class="diff-add">+        .thenThrow(new IllegalStateException(&quot;lock wait timeout&quot;));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    MigrationUtil migrationUtil = new MigrationUtil(handle, ConnectionType.MYSQL);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertThrows(Exception.class, migrationUtil::migrateEntityExtensionStatus);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void migrateEntityExtensionStatusSucceedsOnPostgresWithNothingToMigrate() {</span>
+<span class="diff-add">+    when(handle.createQuery(GLOSSARY_EXTENSION_COUNT_POSTGRES).mapTo(Integer.class).one())</span>
+<span class="diff-add">+        .thenReturn(0);</span>
+     when(handle.createQuery(DATA_CONTRACT_EXTENSION_COUNT_POSTGRES).mapTo(Integer.class).one())
+         .thenReturn(0);
+ 
+@@ -107,6 +199,49 @@ class MigrationUtilTest {
+     assertDoesNotThrow(migrationUtil::migrateEntityExtensionStatus);
+ 
+     verify(handle, never()).createUpdate(anyString());
+<span class="diff-del">-    verify(handle.createQuery(DATA_CONTRACT_EXTENSION_COUNT_POSTGRES).mapTo(Integer.class)).one();</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void migrateEntityExtensionStatusSucceedsOnMysqlWithNothingToMigrate() {</span>
+<span class="diff-add">+    when(handle.createQuery(GLOSSARY_EXTENSION_COUNT_MY_SQL).mapTo(Integer.class).one())</span>
+<span class="diff-add">+        .thenReturn(0);</span>
+<span class="diff-add">+    when(handle.createQuery(DATA_CONTRACT_EXTENSION_COUNT_MY_SQL).mapTo(Integer.class).one())</span>
+<span class="diff-add">+        .thenReturn(0);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    MigrationUtil migrationUtil = new MigrationUtil(handle, ConnectionType.MYSQL);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertDoesNotThrow(migrationUtil::migrateEntityExtensionStatus);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    verify(handle, never()).createUpdate(anyString());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void migrateEntityExtensionStatusUpdatesPostgresDataContractsWithoutGlossaryRecords() {</span>
+<span class="diff-add">+    when(handle.createQuery(GLOSSARY_EXTENSION_COUNT_POSTGRES).mapTo(Integer.class).one())</span>
+<span class="diff-add">+        .thenReturn(0);</span>
+<span class="diff-add">+    when(handle.createQuery(DATA_CONTRACT_EXTENSION_COUNT_POSTGRES).mapTo(Integer.class).one())</span>
+<span class="diff-add">+        .thenReturn(650);</span>
+<span class="diff-add">+    when(update.execute()).thenReturn(500, 150);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    MigrationUtil migrationUtil = new MigrationUtil(handle, ConnectionType.POSTGRES);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertDoesNotThrow(migrationUtil::migrateEntityExtensionStatus);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    verify(update, times(2)).execute();</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void migrateEntityExtensionStatusUpdatesMysqlDataContractsWithoutGlossaryRecords() {</span>
+<span class="diff-add">+    when(handle.createQuery(GLOSSARY_EXTENSION_COUNT_MY_SQL).mapTo(Integer.class).one())</span>
+<span class="diff-add">+        .thenReturn(0);</span>
+<span class="diff-add">+    when(handle.createQuery(DATA_CONTRACT_EXTENSION_COUNT_MY_SQL).mapTo(Integer.class).one())</span>
+<span class="diff-add">+        .thenReturn(650);</span>
+<span class="diff-add">+    when(update.execute()).thenReturn(500, 150);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    MigrationUtil migrationUtil = new MigrationUtil(handle, ConnectionType.MYSQL);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertDoesNotThrow(migrationUtil::migrateEntityExtensionStatus);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    verify(update, times(2)).execute();</span>
+   }
+ }</code></pre></details>
+<h2>사용자 검토</h2>
+<!-- 사용자 검토 패널 (render_solution_page.py 가 자동 삽입, 직접 수정하지 말 것) -->
+<style>
+  #user-review label { display: block; font-weight: 600; margin: 14px 0 4px; }
+  #user-review textarea, #user-review input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg); color: var(--text); font: inherit; }
+  #user-review textarea { resize: vertical; }
+  #user-review .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  #user-review button { padding: 9px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text);
+    font: inherit; font-weight: 600; cursor: pointer; }
+  #user-review button.primary { background: #1f5fd6; border-color: #1f5fd6; color: #fff; }
+  #user-review button:disabled { opacity: .5; cursor: default; }
+  #user-review .hint { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+  #user-review .result { margin: 14px 0 0; min-height: 1.6em; }
+  #user-review .result.error { color: var(--hot); }
+</style>
+<div class="card" id="user-review">
+  <p style="margin:0">해결 방안과 테스트 코드를 확인하고 다음에 할 일을 고르세요. <strong>이 테스트가 통과하면 이슈가 정말 해결된 것인지</strong>를 중심으로 보면 됩니다.</p>
+  <label for="ur-request">요청 내용</label>
+  <textarea id="ur-request" rows="5" maxlength="4000" placeholder="예: 하위 도메인이 2단계 이상일 때도 확인하는 테스트를 추가해 주세요"></textarea>
+  <p class="hint">해결 방법을 바꾸거나 위의 정할 것에 답하려면 <strong>이슈 분석 다시</strong>에 적어 주세요. 다시 만들 때는 꼭 적어야 하고, 구현할 때는 추가로 부탁할 것이 있을 때만 적으면 됩니다.</p>
+  <label for="ur-password">승인 비밀번호</label>
+  <input id="ur-password" type="password" autocomplete="off" maxlength="200">
+  <div class="actions">
+    <button type="button" data-action="reanalyze">이슈 분석 다시</button>
+    <button type="button" data-action="rewrite-tests">테스트 코드 다시 작성</button>
+    <button type="button" data-action="implement" class="primary">해결 방안 구현 및 테스트</button>
+  </div>
+  <p class="hint" id="ur-blocked" hidden></p>
+  <p class="result" role="status" aria-live="polite"></p>
+</div>
+<script type="application/json" id="user-review-config">{"sink_url": "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec", "issue": "KB-58", "revision": 1, "blocked": "", "actions_url": "https://github.com/kub938/kb-benchmark/actions"}</script>
+<script>
+(function () {
+  var config = JSON.parse(document.getElementById("user-review-config").textContent);
+  var panel = document.getElementById("user-review");
+  var request = document.getElementById("ur-request"), password = document.getElementById("ur-password");
+  var result = panel.querySelector(".result"), buttons = panel.querySelectorAll("button[data-action]");
+  var ERRORS = {
+    wrong_password: "승인 비밀번호가 맞지 않습니다.",
+    locked: "비밀번호를 여러 번 틀려 잠시 막혔습니다. 10분 뒤에 다시 시도해 주세요.",
+    request_required: "요청 내용을 적어 주세요.",
+    not_configured: "Apps Script 설정(GITHUB_DISPATCH_TOKEN, APPROVAL_PASSWORD)이 없습니다.",
+    unknown_type: "Apps Script가 예전 버전입니다. Code.gs를 새 버전으로 배포해 주세요."
+  };
+  var DONE = {
+    reanalyze: "이슈 분석을 다시 시작했습니다. 해결 방안까지 나오면 이슈에 새 댓글을 달아 드려요.",
+    "rewrite-tests": "테스트 코드를 다시 쓰기 시작했습니다. 끝나면 이 문서가 바뀝니다.",
+    implement: "구현과 테스트를 시작했습니다. 끝나면 이슈에 댓글로 알려 드려요."
+  };
+
+  function show(text, isError) { result.textContent = text; result.className = isError ? "result error" : "result"; }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].disabled = busy || (buttons[i].getAttribute("data-action") === "implement" && !!config.blocked);
+    }
+    request.disabled = password.disabled = busy;
+  }
+
+  function send(action) {
+    var text = request.value.trim();
+    if (action !== "implement" && !text) { show(ERRORS.request_required, true); request.focus(); return; }
+    if (!password.value) { show("승인 비밀번호를 입력해 주세요.", true); password.focus(); return; }
+    if (action === "implement" && !window.confirm("테스트를 승인하고 구현을 시작할까요? 승인한 테스트는 구현하는 동안 바뀌지 않습니다.")) return;
+    setBusy(true);
+    show("요청을 보내는 중...");
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(config.sink_url, { method: "POST", body: JSON.stringify({
+      type: "user_review", issue: config.issue, revision: config.revision, action: action, request: text, password: password.value }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        password.value = "";
+        if (!res.ok) { setBusy(false); show(ERRORS[res.error] || "요청 실패: " + res.error, true); return; }
+        show(DONE[action] + " ");
+        var link = document.createElement("a");
+        link.href = config.actions_url; link.target = "_blank"; link.rel = "noopener"; link.textContent = "진행 상황 보기";
+        result.appendChild(link);
+      })
+      // 응답만 받지 못했을 수 있으므로 바로 다시 누르지 않게 알린다
+      .catch(function () { setBusy(false); show("응답을 받지 못했습니다. 이미 시작됐을 수 있으니 Actions를 확인한 뒤 다시 눌러 주세요.", true); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { send(this.getAttribute("data-action")); };
+  }
+  if (config.blocked) {
+    var blocked = document.getElementById("ur-blocked");
+    blocked.hidden = false;
+    blocked.textContent = "지금은 구현을 시작할 수 없습니다. " + config.blocked;
+  }
+  setBusy(false);
+})();
+</script>
+
   <footer>이 문서는 이슈를 분석한 시점의 코드를 기준으로 한다.</footer>
 </main>
 </body>

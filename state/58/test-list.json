@@ -1,0 +1,47 @@
+{
+  "unsupported": "",
+  "tests": [
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/migration/utils/v1104/MigrationUtilTest.java",
+      "names": ["migrateEntityExtensionStatusFailsAfterStillMigratingDataContracts"],
+      "criteria": ["AC-1"],
+      "before_fix": "fail",
+      "description": "용어 건수 조회가 실패하면 데이터 계약 기록은 그대로 옮긴 뒤 마이그레이션이 실패로 끝납니다.",
+      "expected_failure": "예외가 로그로만 남아 호출자에게 아무 예외도 전달되지 않습니다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/migration/utils/v1104/MigrationUtilTest.java",
+      "names": ["migrateEntityExtensionStatusFailsWhenDataContractCountFails"],
+      "criteria": ["AC-2"],
+      "before_fix": "fail",
+      "description": "용어 처리가 성공해도 데이터 계약 처리가 실패하면 마이그레이션이 실패로 끝납니다.",
+      "expected_failure": "예외가 로그로만 남아 호출자에게 아무 예외도 전달되지 않습니다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/migration/utils/v1104/MigrationUtilTest.java",
+      "names": [
+        "migrateEntityExtensionStatusFailsWhenPostgresGlossaryBatchUpdateFails",
+        "migrateEntityExtensionStatusFailsWhenPostgresDataContractBatchUpdateFails",
+        "migrateEntityExtensionStatusFailsWhenLaterMysqlGlossaryBatchUpdateFails",
+        "migrateEntityExtensionStatusFailsWhenMysqlDataContractBatchUpdateFails"
+      ],
+      "criteria": ["AC-3"],
+      "before_fix": "fail",
+      "description": "MySQL 과 Postgres 에서 용어나 데이터 계약의 배치 UPDATE 가 잠금 시간 초과로 실패하면 마이그레이션이 실패로 끝납니다.",
+      "expected_failure": "예외가 로그로만 남아 호출자에게 아무 예외도 전달되지 않습니다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/migration/utils/v1104/MigrationUtilTest.java",
+      "names": [
+        "migrateEntityExtensionStatusSucceedsOnPostgresWithNothingToMigrate",
+        "migrateEntityExtensionStatusSucceedsOnMysqlWithNothingToMigrate",
+        "migrateEntityExtensionStatusUpdatesPostgresDataContractsWithoutGlossaryRecords",
+        "migrateEntityExtensionStatusUpdatesMysqlDataContractsWithoutGlossaryRecords"
+      ],
+      "criteria": ["AC-4"],
+      "before_fix": "pass",
+      "description": "DB 오류가 없으면 옮길 기록이 있든 없든 MySQL 과 Postgres 모두 예외 없이 끝나고, 옮길 기록은 모두 갱신됩니다.",
+      "expected_failure": ""
+    }
+  ]
+}

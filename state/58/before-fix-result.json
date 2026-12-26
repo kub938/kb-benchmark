@@ -1,0 +1,194 @@
+{
+ "mode": "before-fix",
+ "outcome": "accepted",
+ "tests": [
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/migration/utils/v1104/MigrationUtilTest.java",
+   "name": "migrateEntityExtensionStatusFailsAfterStillMigratingDataContracts",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-1"
+   ],
+   "description": "용어 건수 조회가 실패하면 데이터 계약 기록은 그대로 옮긴 뒤 마이그레이션이 실패로 끝납니다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "Expected java.lang.Exception to be thrown, but nothing was thrown.\norg.opentest4j.AssertionFailedError: Expected java.lang.Exception to be thrown, but nothing was thrown.\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)\n\tat org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)\n\tat org.openmetadata.service.migration.utils.v1104.MigrationUtilTest.migrateEntityExtensionStatusFailsAfterStillMigratingDataContracts(MigrationUtilTest.java:109)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "migrateEntityExtensionStatusFailsAfterStillMigratingDataContracts",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/migration/utils/v1104/MigrationUtilTest.java",
+   "name": "migrateEntityExtensionStatusFailsWhenDataContractCountFails",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-2"
+   ],
+   "description": "용어 처리가 성공해도 데이터 계약 처리가 실패하면 마이그레이션이 실패로 끝납니다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "Expected java.lang.Exception to be thrown, but nothing was thrown.\norg.opentest4j.AssertionFailedError: Expected java.lang.Exception to be thrown, but nothing was thrown.\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)\n\tat org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)\n\tat org.openmetadata.service.migration.utils.v1104.MigrationUtilTest.migrateEntityExtensionStatusFailsWhenDataContractCountFails(MigrationUtilTest.java:126)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "migrateEntityExtensionStatusFailsWhenDataContractCountFails",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/migration/utils/v1104/MigrationUtilTest.java",
+   "name": "migrateEntityExtensionStatusFailsWhenPostgresGlossaryBatchUpdateFails",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-3"
+   ],
+   "description": "MySQL 과 Postgres 에서 용어나 데이터 계약의 배치 UPDATE 가 잠금 시간 초과로 실패하면 마이그레이션이 실패로 끝납니다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "Expected java.lang.Exception to be thrown, but nothing was thrown.\norg.opentest4j.AssertionFailedError: Expected java.lang.Exception to be thrown, but nothing was thrown.\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)\n\tat org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)\n\tat org.openmetadata.service.migration.utils.v1104.MigrationUtilTest.migrateEntityExtensionStatusFailsWhenPostgresGlossaryBatchUpdateFails(MigrationUtilTest.java:141)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "migrateEntityExtensionStatusFailsWhenPostgresGlossaryBatchUpdateFails",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/migration/utils/v1104/MigrationUtilTest.java",
+   "name": "migrateEntityExtensionStatusFailsWhenPostgresDataContractBatchUpdateFails",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-3"
+   ],
+   "description": "MySQL 과 Postgres 에서 용어나 데이터 계약의 배치 UPDATE 가 잠금 시간 초과로 실패하면 마이그레이션이 실패로 끝납니다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "Expected java.lang.Exception to be thrown, but nothing was thrown.\norg.opentest4j.AssertionFailedError: Expected java.lang.Exception to be thrown, but nothing was thrown.\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)\n\tat org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)\n\tat org.openmetadata.service.migration.utils.v1104.MigrationUtilTest.migrateEntityExtensionStatusFailsWhenPostgresDataContractBatchUpdateFails(MigrationUtilTest.java:156)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "migrateEntityExtensionStatusFailsWhenPostgresDataContractBatchUpdateFails",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/migration/utils/v1104/MigrationUtilTest.java",
+   "name": "migrateEntityExtensionStatusFailsWhenLaterMysqlGlossaryBatchUpdateFails",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-3"
+   ],
+   "description": "MySQL 과 Postgres 에서 용어나 데이터 계약의 배치 UPDATE 가 잠금 시간 초과로 실패하면 마이그레이션이 실패로 끝납니다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "Expected java.lang.Exception to be thrown, but nothing was thrown.\norg.opentest4j.AssertionFailedError: Expected java.lang.Exception to be thrown, but nothing was thrown.\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)\n\tat org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)\n\tat org.openmetadata.service.migration.utils.v1104.MigrationUtilTest.migrateEntityExtensionStatusFailsWhenLaterMysqlGlossaryBatchUpdateFails(MigrationUtilTest.java:172)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "migrateEntityExtensionStatusFailsWhenLaterMysqlGlossaryBatchUpdateFails",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/migration/utils/v1104/MigrationUtilTest.java",
+   "name": "migrateEntityExtensionStatusFailsWhenMysqlDataContractBatchUpdateFails",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-3"
+   ],
+   "description": "MySQL 과 Postgres 에서 용어나 데이터 계약의 배치 UPDATE 가 잠금 시간 초과로 실패하면 마이그레이션이 실패로 끝납니다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "Expected java.lang.Exception to be thrown, but nothing was thrown.\norg.opentest4j.AssertionFailedError: Expected java.lang.Exception to be thrown, but nothing was thrown.\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)\n\tat org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)\n\tat org.openmetadata.service.migration.utils.v1104.MigrationUtilTest.migrateEntityExtensionStatusFailsWhenMysqlDataContractBatchUpdateFails(MigrationUtilTest.java:187)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "migrateEntityExtensionStatusFailsWhenMysqlDataContractBatchUpdateFails",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/migration/utils/v1104/MigrationUtilTest.java",
+   "name": "migrateEntityExtensionStatusSucceedsOnPostgresWithNothingToMigrate",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-4"
+   ],
+   "description": "DB 오류가 없으면 옮길 기록이 있든 없든 MySQL 과 Postgres 모두 예외 없이 끝나고, 옮길 기록은 모두 갱신됩니다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "migrateEntityExtensionStatusSucceedsOnPostgresWithNothingToMigrate",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/migration/utils/v1104/MigrationUtilTest.java",
+   "name": "migrateEntityExtensionStatusSucceedsOnMysqlWithNothingToMigrate",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-4"
+   ],
+   "description": "DB 오류가 없으면 옮길 기록이 있든 없든 MySQL 과 Postgres 모두 예외 없이 끝나고, 옮길 기록은 모두 갱신됩니다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "migrateEntityExtensionStatusSucceedsOnMysqlWithNothingToMigrate",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/migration/utils/v1104/MigrationUtilTest.java",
+   "name": "migrateEntityExtensionStatusUpdatesPostgresDataContractsWithoutGlossaryRecords",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-4"
+   ],
+   "description": "DB 오류가 없으면 옮길 기록이 있든 없든 MySQL 과 Postgres 모두 예외 없이 끝나고, 옮길 기록은 모두 갱신됩니다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "migrateEntityExtensionStatusUpdatesPostgresDataContractsWithoutGlossaryRecords",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/migration/utils/v1104/MigrationUtilTest.java",
+   "name": "migrateEntityExtensionStatusUpdatesMysqlDataContractsWithoutGlossaryRecords",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-4"
+   ],
+   "description": "DB 오류가 없으면 옮길 기록이 있든 없든 MySQL 과 Postgres 모두 예외 없이 끝나고, 옮길 기록은 모두 갱신됩니다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "migrateEntityExtensionStatusUpdatesMysqlDataContractsWithoutGlossaryRecords",
+     "status": "passed"
+    }
+   ]
+  }
+ ],
+ "other_failures_in_test_files": [],
+ "related": {
+  "files": [],
+  "count": 0,
+  "new_failures": [],
+  "known_failures": []
+ },
+ "rejected_reasons": []
+}
