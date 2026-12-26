@@ -1,0 +1,15 @@
+{
+  "title": "외래 키의 relationshipType 만 바꾼 변경이 저장되지 않는 문제 수정",
+  "summary": "테이블 제약의 변경을 감지할 때 relationshipType 까지 비교하도록 해, 관계 종류만 바꿔도 새 버전으로 저장됩니다. 변경 이력에는 옛 제약의 삭제와 새 제약의 추가로 남습니다. 저장된 제약인지 판단하는 기존 비교 기준은 그대로 두었고, 테이블 관계는 새로 생긴 제약에 대해서만 추가합니다.",
+  "changes": [
+    {
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/util/EntityUtil.java",
+      "change": "tableConstraintMatch 의 조건에 relationshipType 비교를 더한 tableConstraintContentMatch 를 추가했습니다."
+    },
+    {
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TableRepository.java",
+      "change": "제약의 변경 기록 계산에 새 matcher 를 쓰고, 테이블 관계 추가는 기존 제약과 짝이 없는 제약으로 한정했습니다."
+    }
+  ],
+  "plan_differences": []
+}
