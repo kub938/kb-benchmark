@@ -1,0 +1,9 @@
+{
+  "files": [
+    "openmetadata-ui/src/main/resources/ui/src/rest/suggestionsAPI.ts",
+    "openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.tsx",
+    "openmetadata-ui/src/main/resources/ui/src/rest/suggestionsAPI.test.ts",
+    "openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.test.tsx",
+    "openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.interface.ts"
+  ]
+}

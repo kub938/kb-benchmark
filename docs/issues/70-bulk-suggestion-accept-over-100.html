@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#70 제안이 100개가 넘으면 모두 수락/거절해도 일부가 처리되지 않은 채 화면에서 사라짐</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }
+  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; min-width: 0; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; overflow-wrap: normal; }
+  .ln { color: var(--muted); user-select: none; display: inline-block; width: 3ch; text-align: right; margin-right: 12px; }
+  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }
+  .diagram { overflow-x: auto; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .diagram svg text { fill: var(--text); font: 13px -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }
+  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .diagram svg text.edge-label { fill: var(--muted); font-size: 11px; }
+  .legend { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+  .legend .swatch { width: 14px; height: 14px; border-radius: 3px; background: var(--hot-soft); border: 1.5px solid var(--hot); }
+  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }
+  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  ol.flow li.hot { border-left-color: var(--hot); }
+  ol.flow li.hot::before { background: var(--hot); color: #fff; }
+  ul.files { padding-left: 18px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">
+    <span><a href="https://github.com/kub938/kb-benchmark/issues/70">이슈 #70</a></span>
+    <span>작성 기준 커밋 <code>98652e9b</code></span>
+    <span>2026-12-26</span>
+  </div>
+  <h1>제안이 100개가 넘으면 모두 수락/거절해도 일부가 처리되지 않은 채 화면에서 사라짐</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card">
+    <dl>
+      <dt>문제</dt><dd>자산 화면의 제안 패널에서 "모두 수락"/"모두 거절"을 누르면 고른 종류의 열린 제안이 개수와 상관없이 모두 처리되어야 합니다. 하지만 한 사용자의 열린 제안이 100개를 넘으면 최대 100개만 처리되는데, 화면에서는 전부 사라집니다. 새로고침하면 남은 제안이 다시 나타나며 오류 표시는 없습니다.</dd>
+      <dt>문제 원인</dt><dd>
+        <ol>
+          <li>서버에 요청하는 처리 범위가 잘못되어 있습니다.
+            <ul>
+              <li>열린 제안을 <code>limit: 100</code> 으로 한 번만 조회하고 <code>after</code> 커서를 따라가지 않습니다. <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/rest/suggestionsAPI.ts#L239-L248">suggestionsAPI.ts:239-248</a></li>
+              <li>제안 종류는 받아온 100개 안에서 클라이언트가 거릅니다. <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/rest/suggestionsAPI.ts#L255-L260">suggestionsAPI.ts:255-260</a></li>
+            </ul>
+          </li>
+          <li>화면은 처리 결과를 확인하지 않고, 로드된 그 사용자의 제안을 모두 지웁니다. <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.tsx#L227-L241">SuggestionsProvider.tsx:227-241</a></li>
+        </ol>
+      </dd>
+      <dt>결과</dt><dd>사용자는 모두 처리됐다고 믿지만 서버에는 열린 제안이 남습니다. 설명·태그 변경이 일부만 반영되고, 새로고침하기 전까지는 이를 알 수 없습니다.</dd>
+    </dl>
+  </div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 720 400" role="img" aria-label="모듈 관계도">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+
+      <g class="node"><rect x="60" y="20" width="180" height="44" rx="8"/><text x="150" y="47" text-anchor="middle">SuggestionsAlert</text></g>
+      <g class="node"><rect x="480" y="20" width="180" height="44" rx="8"/><text x="570" y="47" text-anchor="middle">SuggestionsSlider</text></g>
+      <path class="edge" d="M150,64 L310,126" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="165" y="100" text-anchor="middle">모두 수락/거절 (추정)</text>
+      <path class="edge" d="M570,64 L410,126" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="555" y="100" text-anchor="middle">컨텍스트 사용 (추정)</text>
+
+      <g class="node hot"><rect x="260" y="126" width="200" height="44" rx="8"/><text x="360" y="153" text-anchor="middle">SuggestionsProvider</text></g>
+      <path class="edge" d="M460,148 L540,148" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="500" y="140" text-anchor="middle">무조건 제거</text>
+      <g class="node"><rect x="540" y="126" width="160" height="44" rx="8"/><text x="620" y="153" text-anchor="middle">suggestions 상태</text></g>
+
+      <path class="edge" d="M360,170 L360,232" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="370" y="197">approveRejectAllSuggestions</text>
+      <text class="edge-label" x="370" y="213">getSuggestionsList</text>
+
+      <g class="node hot"><rect x="260" y="232" width="200" height="44" rx="8"/><text x="360" y="259" text-anchor="middle">suggestionsAPI</text></g>
+      <path class="edge" d="M260,254 L180,254" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="220" y="246" text-anchor="middle">resolveTask</text>
+      <g class="node"><rect x="20" y="232" width="160" height="44" rx="8"/><text x="100" y="259" text-anchor="middle">tasksAPI</text></g>
+
+      <path class="edge" d="M360,276 L360,338" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="370" y="311">GET /tasks</text>
+
+      <g class="node"><rect x="260" y="338" width="200" height="44" rx="8"/><text x="360" y="365" text-anchor="middle">TaskResource</text></g>
+      <path class="edge" d="M460,360 L540,360" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="500" y="352" text-anchor="middle">쿼리 전달</text>
+      <g class="node"><rect x="540" y="338" width="160" height="44" rx="8"/><text x="620" y="365" text-anchor="middle">ListFilter</text></g>
+    </svg>
+    <div class="legend"><span class="swatch"></span>빨간색 칸 = 이슈 발생 지점</div>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <ol class="flow">
+      <li>한 사용자가 같은 자산에 열린 제안(설명/태그)을 100개 넘게 만들어 둡니다.</li>
+      <li>자산 화면이 열리면 <code>SuggestionsProvider</code> 의 <code>useEffect</code> 가 <code>fetchSuggestions(PAGE_SIZE)</code> 를 호출해 <code>GET /tasks</code>(<code>suggestionType=Description,Tag</code>)로 한 페이지를 불러옵니다.</li>
+      <li>사용자가 패널에서 그 사용자를 고르고 "모두 수락"을 누르면 <code>acceptRejectAllSuggestions(Accept)</code> 가 실행됩니다.</li>
+      <li>설명, 태그 두 종류에 대해 <code>approveRejectAllSuggestions</code> 가 각각 <code>GET /tasks?limit=100</code> 을 한 번 호출합니다.</li>
+      <li class="hot">서버는 열린 제안 중 첫 100건만 돌려주고, 클라이언트는 그중 해당 종류만 골라 순차로 <code>resolveTask</code> 합니다. 101번째 이후처럼 100건 창 밖의 제안은 처리되지 않습니다. <span class="badge hot">증상 발생</span></li>
+      <li class="hot"><code>Promise.allSettled</code> 가 끝나면 화면 상태에서 해당 사용자의 로드된 제안을 모두 제거하고 패널을 닫습니다. 오류는 나지 않습니다. <span class="badge hot">증상 발생</span></li>
+      <li>화면을 새로고침하면 <code>fetchSuggestions</code> 가 서버에 남은 열린 제안을 다시 가져와 목록에 보여 줍니다.</li>
+    </ol>
+  </div>
+
+  <h2>모듈별 상세 동작</h2>
+
+  <div class="card hot">
+    <h3><code>suggestionsAPI.ts</code> <span class="badge role">REST 클라이언트</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>제안(Suggestion)을 태스크 API(<code>/tasks</code>)로 조회하고 해결합니다. 제안 UI 타입으로의 변환도 맡습니다.</dd>
+      <dt>입력</dt><dd><code>userId</code>, <code>entityFQN</code>, <code>suggestionType</code>, <code>action</code></dd>
+      <dt>동작</dt><dd><code>GET /tasks</code> 를 한 번 호출해 열린 제안을 가져오고, 클라이언트에서 종류를 거른 뒤 순차로 <code>resolveTask</code> 합니다. 개별 <code>resolveTask</code> 실패는 <code>.catch(() =&gt; undefined)</code> 로 삼킵니다 (<a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/rest/suggestionsAPI.ts#L274-L276">274-276</a>).</dd>
+      <dt>출력</dt><dd>항상 <code>{ data: {} }</code>. 몇 건을 처리했는지, 실패했는지 알리지 않습니다.</dd>
+      <dt>이슈 관계</dt><dd>
+        <ul>
+          <li>고칠 곳입니다. 한 페이지만 조회하는 것과 클라이언트 필터가 원인입니다.</li>
+          <li>다른 종류의 제안이 100건 안에 섞이면, 고른 종류가 100개 미만이어도 일부가 조회 창 밖으로 밀립니다.</li>
+          <li>서버 필터로 바꿀 때도 "고른 종류가 아닌 제안은 처리하지 않는다"는 조건은 유지되어야 합니다.</li>
+          <li>같은 파일의 <code>getSuggestionsList</code> 는 이미 <code>suggestionType: SHOWABLE_SUGGESTION_TYPES</code> 를 서버에 보냅니다 (<a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/rest/suggestionsAPI.ts#L175">175</a>).</li>
+          <li>서버 enum 값 <code>Description</code>/<code>Tag</code> 는 UI 의 <code>SuggestionType.SuggestDescription</code>/<code>SuggestTagLabel</code> 과 달라 변환이 필요합니다. enum 정의는 <code>SuggestionPayload.SuggestionType</code> 으로 보이나 파일은 읽지 않았습니다. <span class="badge guess">추정</span></li>
+        </ul>
+      </dd>
+    </dl>
+    <pre><code><span class="ln">239</span>  const response = await APIClient.get&lt;PagingResponse&lt;Task[]&gt;&gt;(TASKS_BASE_URL, {
+<span class="ln">240</span>    params: {
+<span class="ln">241</span>      aboutEntity: entityFQN,
+<span class="ln">242</span>      type: TaskEntityType.Suggestion,
+<span class="ln">243</span>      status: TaskEntityStatus.Open,
+<span class="ln">244</span>      createdById: userId,
+<span class="hl"><span class="ln">245</span>      limit: 100,</span>
+<span class="ln">246</span>      fields: SUGGESTION_FIELDS,
+<span class="ln">247</span>    },
+<span class="ln">248</span>  });
+<span class="ln">…</span>
+<span class="hl"><span class="ln">255</span>  const filteredTasks = response.data.data.filter(</span>
+<span class="ln">256</span>    (task) =&gt;
+<span class="ln">257</span>      mapSuggestionTypeFromPayload(
+<span class="ln">258</span>        task.payload as Record&lt;string, unknown&gt; | undefined
+<span class="ln">259</span>      ) === suggestionType
+<span class="ln">260</span>  );</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/rest/suggestionsAPI.ts#L239-L260">openmetadata-ui/src/main/resources/ui/src/rest/suggestionsAPI.ts:239-260</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>SuggestionsProvider.tsx</code> <span class="badge role">React Context Provider</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>제안 목록과 수락/거절 동작을 하위 컴포넌트에 공급합니다.</dd>
+      <dt>입력</dt><dd><code>entityType</code>, URL 의 FQN, <code>activeUser</code>, <code>suggestions</code> 상태</dd>
+      <dt>동작</dt><dd>설명/태그 종류별로 한 번씩 일괄 처리를 호출합니다. <code>Promise.allSettled</code> 로 기다리기만 하고 성공 여부는 보지 않은 채 (<a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.tsx#L213-L225">213-225</a>), 로컬 상태에서 해당 사용자의 제안을 제거합니다.</dd>
+      <dt>출력</dt><dd>갱신된 <code>suggestions</code>, <code>suggestionLimit</code>, 패널 닫힘(<code>setActiveUser(undefined)</code>, <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.tsx#L249">249</a>)</dd>
+      <dt>이슈 관계</dt><dd>고칠 곳입니다. 결과 확인 없이 목록을 지워, 처리되지 않은 제안이 있다는 사실이 사용자에게 가려집니다.</dd>
+    </dl>
+    <pre><code><span class="hl"><span class="ln">225</span>        await Promise.allSettled(promises);</span>
+<span class="ln">226</span>
+<span class="ln">227</span>        const userSuggestionsToRemove = selectedUserSuggestions.combinedData;
+<span class="ln">228</span>
+<span class="ln">229</span>        const updatedSuggestions = suggestions.filter(
+<span class="ln">230</span>          (s) =&gt;
+<span class="ln">231</span>            !userSuggestionsToRemove.some(
+<span class="ln">232</span>              (userSuggestion) =&gt; userSuggestion.id === s.id
+<span class="ln">233</span>            )
+<span class="ln">234</span>        );
+<span class="ln">…</span>
+<span class="hl"><span class="ln">239</span>          setSuggestions(updatedSuggestions);</span>
+<span class="ln">240</span>          setSuggestionLimit(suggestionLimit - userSuggestionsToRemove.length);</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.tsx#L225-L240">openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.tsx:225-240</a>
+  </div>
+
+  <div class="card">
+    <h3><code>TaskResource.java</code> <span class="badge role">REST 리소스 (Java)</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>/tasks</code> 목록 조회와 해결을 담당합니다.</dd>
+      <dt>입력</dt><dd><code>createdById</code>, <code>suggestionType</code>(쉼표 구분, 검증됨), <code>limit</code>(최대 1000000), <code>after</code></dd>
+      <dt>동작</dt><dd>쿼리 파라미터를 <code>ListFilter</code> 에 담아 페이지 단위로 조회합니다.</dd>
+      <dt>출력</dt><dd><code>data</code> 와 <code>paging</code>(<code>after</code> 커서 포함)</dd>
+      <dt>이슈 관계</dt><dd>서버는 이미 종류 필터와 페이징을 지원하므로 서버 변경은 필요 없을 가능성이 높습니다. 페이징 내부 구현은 읽지 않았습니다. <span class="badge guess">추정</span></dd>
+      <dt>핵심 코드</dt><dd>
+        <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/resources/tasks/TaskResource.java#L288-L293">TaskResource.java:288-293</a>,
+        <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/resources/tasks/TaskResource.java#L359-L360">359-360</a>,
+        <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/resources/tasks/TaskResource.java#L389-L392">389-392</a>
+      </dd>
+    </dl>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li>서버 <code>SuggestionPayload.SuggestionType</code> enum 값(<code>Description</code>, <code>Tag</code>)과 <code>after</code> 커서 동작은 파일을 직접 읽어 확인하지 않았습니다. <span class="badge guess">추정</span></li>
+    <li><code>SuggestionsAlert.tsx</code>, <code>SuggestionsSlider.tsx</code> 가 <code>acceptRejectAllSuggestions</code> 를 어떻게 호출하는지는 검색 결과로만 확인했고 코드는 읽지 않았습니다. <span class="badge guess">추정</span></li>
+    <li>오류를 사용자에게 어떻게 보일지(토스트 문구, 일부 실패 시 목록 유지 방식)는 코드로 정할 수 없습니다.</li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul class="files">
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/rest/suggestionsAPI.ts"><code>openmetadata-ui/src/main/resources/ui/src/rest/suggestionsAPI.ts</code></a> — 제안 REST 클라이언트, <code>approveRejectAllSuggestions</code> 위치</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.tsx"><code>openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.tsx</code></a> — 일괄 수락/거절 후 상태 갱신</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.interface.ts"><code>openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.interface.ts</code></a> — 컨텍스트 타입</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsAlert/SuggestionsAlert.tsx"><code>openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsAlert/SuggestionsAlert.tsx</code></a> — 일괄 버튼이 있는 UI (호출 쪽) <span class="badge guess">추정</span></li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsSlider/SuggestionsSlider.tsx"><code>openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsSlider/SuggestionsSlider.tsx</code></a> — 제안 슬라이더 UI (호출 쪽) <span class="badge guess">추정</span></li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/rest/suggestionsAPI.test.ts"><code>openmetadata-ui/src/main/resources/ui/src/rest/suggestionsAPI.test.ts</code></a> — 기존 테스트, 수정 필요</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.test.tsx"><code>openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.test.tsx</code></a> — 기존 테스트</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/resources/tasks/TaskResource.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/resources/tasks/TaskResource.java</code></a> — <code>/tasks</code> 목록 API</li>
+  </ul>
+
+  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+<!-- codebase-map:start -->
+<!-- codebase-map: 측정용 블록 (inject_snippet.py가 자동 삽입, 직접 수정하지 말 것) -->
+<!-- 1) manifest: HTML이 "고칠 곳"이라고 판단한 파일 목록 (관련도 높은 순, 저장소 루트 기준 상대 경로) -->
+<script type="application/json" id="codebase-map-manifest">{"issue": "KB-70", "generated_at": "2026-12-26T04:58:39+00:00", "files": ["openmetadata-ui/src/main/resources/ui/src/rest/suggestionsAPI.ts", "openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.tsx", "openmetadata-ui/src/main/resources/ui/src/rest/suggestionsAPI.test.ts", "openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.test.tsx", "openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.interface.ts"]}</script>
+
+<!-- 2) 피드백 패널 -->
+<style>
+  #cbm-feedback { position: fixed; right: 16px; bottom: 16px; z-index: 2147483647;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #fff; color: #1f2328; border: 1px solid #d0d7de; border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12); padding: 12px 14px; width: 260px; }
+  #cbm-feedback p { margin: 0 0 8px; font-weight: 600; }
+  #cbm-feedback .cbm-row { display: flex; gap: 6px; }
+  #cbm-feedback button { flex: 1; padding: 6px 4px; border: 1px solid #d0d7de; border-radius: 6px;
+    background: #f6f8fa; color: inherit; font: inherit; cursor: pointer; }
+  #cbm-feedback button:hover:not(:disabled) { background: #eaeef2; }
+  #cbm-feedback button:disabled { cursor: default; opacity: .55; }
+  #cbm-feedback button.cbm-picked { border-color: #0969da; background: #ddf4ff; }
+  #cbm-feedback textarea { box-sizing: border-box; width: 100%; margin: 8px 0 6px; padding: 6px 8px;
+    border: 1px solid #d0d7de; border-radius: 6px; background: #fff; color: inherit; font: inherit; resize: vertical; }
+  #cbm-feedback .cbm-msg { margin-top: 8px; color: #59636e; min-height: 1em; }
+  #cbm-feedback .cbm-close { position: absolute; top: 4px; right: 8px; border: 0; background: none;
+    flex: none; padding: 2px; color: #59636e; }
+</style>
+<div id="cbm-feedback" role="region" aria-label="분석 피드백">
+  <button class="cbm-close" type="button" aria-label="닫기">×</button>
+  <p>이 분석이 이슈 파악에 도움이 됐나요?</p>
+  <div class="cbm-row">
+    <button type="button" data-vote="helpful">도움됨</button>
+    <button type="button" data-vote="not_helpful">도움 안 됨</button>
+    <button type="button" data-vote="wrong">분석 오류</button>
+  </div>
+  <textarea rows="3" maxlength="1000" aria-label="의견" placeholder="의견을 남겨 주세요 (선택)"></textarea>
+  <div class="cbm-row"><button type="button" class="cbm-save">저장</button></div>
+  <div class="cbm-msg" aria-live="polite"></div>
+</div>
+
+<!-- 3) 열람 기록 + 투표 전송 -->
+<script>
+(function () {
+  var SINK_URL = "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec";
+  var VIEWER_KEY = "codebase-map-viewer";
+  var LABELS = { helpful: "도움됨", not_helpful: "도움 안 됨", wrong: "분석 오류" };
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function getViewer(ask) {
+    var v = store(VIEWER_KEY);
+    if (!v && ask) {
+      v = (window.prompt("측정용으로 GitHub 아이디를 입력해 주세요 (처음 한 번만 물어봐요)") || "").trim();
+      if (v) store(VIEWER_KEY, v);
+    }
+    return v;
+  }
+
+  var manifest;
+  try { manifest = JSON.parse(document.getElementById("codebase-map-manifest").textContent); } catch (e) { return; }
+  var issue = manifest.issue;
+  var voteKey = "codebase-map-vote:" + issue;
+
+  // --- 열람 기록 (실패해도 HTML 사용에는 영향 없음)
+  try {
+    var viewPayload = JSON.stringify({ type: "view", issue: issue, viewer: getViewer(true) || "unknown",
+                                       page: String(location.href).slice(0, 200) });
+    if (navigator.sendBeacon) navigator.sendBeacon(SINK_URL, new Blob([viewPayload], { type: "text/plain" }));
+    else fetch(SINK_URL, { method: "POST", mode: "no-cors", body: viewPayload });
+  } catch (e) {}
+
+  // --- 투표 + 의견 (저장한 뒤에도 바꿔서 다시 저장할 수 있다)
+  var panel = document.getElementById("cbm-feedback");
+  var msg = panel.querySelector(".cbm-msg");
+  var buttons = panel.querySelectorAll("button[data-vote]");
+  var opinion = panel.querySelector("textarea");
+  var saveButton = panel.querySelector(".cbm-save");
+  var picked = null;
+  panel.querySelector(".cbm-close").onclick = function () { panel.style.display = "none"; };
+
+  function pick(vote) {
+    picked = vote;
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i].getAttribute("data-vote") === vote;
+      buttons[i].className = on ? "cbm-picked" : "";
+      buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) buttons[i].disabled = busy;
+    opinion.disabled = saveButton.disabled = busy;
+  }
+
+  function save() {
+    if (!picked) { msg.textContent = "세 가지 중 하나를 먼저 골라 주세요."; return; }
+    var viewer = getViewer(true);
+    if (!viewer) { msg.textContent = "GitHub 아이디가 있어야 저장할 수 있어요."; return; }
+    var data = { vote: picked, reason: opinion.value.trim() };
+    setBusy(true);
+    msg.textContent = "저장 중...";
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(SINK_URL, { method: "POST",
+                      body: JSON.stringify({ type: "vote", issue: issue, viewer: viewer, vote: data.vote,
+                                             reason: data.reason, update: true }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.ok) {
+          store(voteKey, JSON.stringify(data));
+          saveButton.textContent = "수정 저장";
+          msg.textContent = res.updated ? "수정했어요." : "저장했어요. 나중에 바꿀 수 있어요.";
+        } else if (res.error === "already_voted") {
+          msg.textContent = "수정 실패: 이미 '" + (LABELS[res.vote] || res.vote) + "'(으)로 저장돼 있어요.";
+        } else { msg.textContent = "저장 실패: " + res.error; }
+      })
+      .catch(function () { msg.textContent = "저장에 실패했어요. 잠시 후 다시 눌러 주세요."; })
+      .then(function () { setBusy(false); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { pick(this.getAttribute("data-vote")); };
+  }
+  saveButton.onclick = save;
+
+  try {
+    var previous = JSON.parse(store(voteKey));
+    if (previous && LABELS[previous.vote]) {
+      pick(previous.vote);
+      opinion.value = previous.reason || "";
+      saveButton.textContent = "수정 저장";
+      msg.textContent = "이전에 저장한 내용이에요. 바꿔서 다시 저장할 수 있어요.";
+    }
+  } catch (e) {}
+})();
+</script>
+<!-- codebase-map:end -->
+</body>
+</html>
