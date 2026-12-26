@@ -334,7 +334,7 @@ const DataQualityTab: React.FC<DataQualityTabProps> = ({
 
     try {
       setIsLoading(true);
-      const entityLink = generateEntityLink(entityFQN);
+      const entityLink = generateEntityLink(entityFQN, isColumnDetailPanel);
 
       const response = await getListTestCaseBySearch({
         entityLink,
