@@ -20,7 +20,7 @@ import {
   useEntityDataContract,
 } from '../../../hooks/governance/dataContract/useEntityDataContract';
 import { getListTestCaseIncidentStatus } from '../../../rest/incidentManagerAPI';
-import { getIngestionPipelines } from '../../../rest/ingestionPipelineAPI';
+import { getAllIngestionPipelines } from '../../../rest/ingestionPipelineAPI';
 import { getTestCaseExecutionSummary } from '../../../rest/testAPI';
 import { OPEN_INCIDENT_STATUSES } from '../../DataQuality/DataQualityIndicator/DataQualityIndicator.utils';
 import {
@@ -32,6 +32,7 @@ import {
   getDataObservabilityHealthRow,
   getDataQualityHealthRow,
   getPipelineHealthRow,
+  getWorstPipeline,
 } from './AssetHealthWidget.utils';
 
 const INCIDENT_LIMIT = 50;
@@ -70,9 +71,8 @@ export const useAssetHealth = (table?: Table): UseAssetHealthResult => {
   const pipelineQuery = useQuery({
     queryKey: [ASSET_HEALTH_QUERY_KEY, 'pipeline', serviceFqn],
     queryFn: () =>
-      getIngestionPipelines({
+      getAllIngestionPipelines({
         arrQueryFields: ['pipelineStatuses'],
-        limit: 1,
         pipelineType: [PipelineType.Metadata],
         serviceFilter: serviceFqn,
       }),
@@ -81,7 +81,7 @@ export const useAssetHealth = (table?: Table): UseAssetHealthResult => {
 
   const rows = useMemo<AssetHealthRow[]>(
     () => [
-      getPipelineHealthRow(pipelineQuery.data?.data?.[0]),
+      getPipelineHealthRow(getWorstPipeline(pipelineQuery.data ?? [])),
       getDataQualityHealthRow(Boolean(testSuiteId), summaryQuery.data),
       getDataObservabilityHealthRow(
         Boolean(testSuiteId),

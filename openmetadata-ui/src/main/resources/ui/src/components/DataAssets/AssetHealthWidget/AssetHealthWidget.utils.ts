@@ -108,6 +108,50 @@ export const getLatestPipelineStatus = (
   return latest;
 };
 
+// Least to most severe, so a higher index is a worse pipeline.
+const PIPELINE_TONE_SEVERITY = [
+  AssetHealthTone.Success,
+  AssetHealthTone.Info,
+  AssetHealthTone.Warning,
+  AssetHealthTone.Error,
+];
+
+/**
+ * Picks the pipeline whose latest run is the most severe, the more recent run winning a tie.
+ * Pipelines that have never run are ignored.
+ */
+export const getWorstPipeline = (
+  pipelines: IngestionPipeline[]
+): IngestionPipeline | undefined => {
+  let worst: IngestionPipeline | undefined;
+  let worstSeverity = -1;
+  let worstStartDate = 0;
+
+  pipelines.forEach((pipeline) => {
+    const latest = getLatestPipelineStatus(pipeline);
+    const state = latest?.pipelineState;
+    if (isNil(state)) {
+      return;
+    }
+
+    const { tone } =
+      PIPELINE_STATE_PRESENTATION[state] ?? DEFAULT_PIPELINE_PRESENTATION;
+    const severity = PIPELINE_TONE_SEVERITY.indexOf(tone);
+    const startDate = latest?.startDate ?? 0;
+
+    if (
+      severity > worstSeverity ||
+      (severity === worstSeverity && startDate > worstStartDate)
+    ) {
+      worst = pipeline;
+      worstSeverity = severity;
+      worstStartDate = startDate;
+    }
+  });
+
+  return worst;
+};
+
 export const getPipelineHealthRow = (
   pipeline?: IngestionPipeline
 ): AssetHealthRow => {

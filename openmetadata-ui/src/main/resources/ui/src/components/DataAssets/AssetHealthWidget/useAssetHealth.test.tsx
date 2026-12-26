@@ -16,16 +16,24 @@ import { AxiosError } from 'axios';
 import { ReactNode } from 'react';
 import { Table } from '../../../generated/entity/data/table';
 import {
+  IngestionPipeline,
+  PipelineState,
+} from '../../../generated/entity/services/ingestionPipelines/ingestionPipeline';
+import {
   Severities,
   TestCaseResolutionStatusTypes,
 } from '../../../generated/tests/testCaseResolutionStatus';
+import APIClient from '../../../rest/axiosClient';
 import { getContractByEntityId } from '../../../rest/contractAPI';
 import { getListTestCaseIncidentStatus } from '../../../rest/incidentManagerAPI';
-import { getIngestionPipelines } from '../../../rest/ingestionPipelineAPI';
 import { getTestCaseExecutionSummary } from '../../../rest/testAPI';
 import { t } from '../../../utils/i18next/LocalUtil';
 import { OPEN_INCIDENT_STATUSES } from '../../DataQuality/DataQualityIndicator/DataQualityIndicator.utils';
-import { AssetHealthTone } from './AssetHealthWidget.interface';
+import {
+  AssetHealthCTAType,
+  AssetHealthTone,
+} from './AssetHealthWidget.interface';
+import { getAssetHealthHeader } from './AssetHealthWidget.utils';
 import { useAssetHealth } from './useAssetHealth';
 
 jest.mock('../../../rest/contractAPI', () => ({
@@ -38,8 +46,9 @@ jest.mock('../../../rest/incidentManagerAPI', () => ({
     .mockResolvedValue({ data: [], paging: { total: 0 } }),
 }));
 
-jest.mock('../../../rest/ingestionPipelineAPI', () => ({
-  getIngestionPipelines: jest.fn().mockResolvedValue({ data: [] }),
+jest.mock('../../../rest/axiosClient', () => ({
+  __esModule: true,
+  default: { get: jest.fn() },
 }));
 
 jest.mock('../../../rest/testAPI', () => ({
@@ -61,9 +70,50 @@ const TABLE = {
 const ASSET_HEALTH_APIS = [
   getContractByEntityId,
   getListTestCaseIncidentStatus,
-  getIngestionPipelines,
   getTestCaseExecutionSummary,
 ];
+
+// Answers like the list endpoint: honours `limit`, the `after` cursor and `fields`.
+const servePipelines = (pipelines: IngestionPipeline[]) => {
+  (APIClient.get as jest.Mock).mockImplementation(
+    async (
+      _url: string,
+      {
+        params,
+      }: { params: { limit?: number; after?: string; fields?: string } }
+    ) => {
+      const start = Number(params.after ?? 0);
+      const end = start + (params.limit ?? 10);
+      const withStatuses = params.fields?.includes('pipelineStatuses');
+
+      return {
+        data: {
+          data: pipelines
+            .slice(start, end)
+            .map((pipeline) =>
+              withStatuses
+                ? pipeline
+                : { ...pipeline, pipelineStatuses: undefined }
+            ),
+          paging: {
+            total: pipelines.length,
+            after: end < pipelines.length ? String(end) : undefined,
+          },
+        },
+      };
+    }
+  );
+};
+
+// Each run is given in the order it happened; a pipeline with none has never run.
+const buildPipeline = (name: string, ...states: PipelineState[]) =>
+  ({
+    name,
+    pipelineStatuses: states.map((pipelineState, index) => ({
+      pipelineState,
+      startDate: index + 1,
+    })),
+  } as IngestionPipeline);
 
 const createWrapper = () => {
   const queryClient = new QueryClient({
@@ -75,9 +125,21 @@ const createWrapper = () => {
   );
 };
 
+const renderAssetHealth = async (pipelines: IngestionPipeline[]) => {
+  servePipelines(pipelines);
+  const { result } = renderHook(() => useAssetHealth(TABLE), {
+    wrapper: createWrapper(),
+  });
+
+  await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+  return result.current;
+};
+
 describe('useAssetHealth', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    servePipelines([]);
   });
 
   it('fetches every health signal for a real table', async () => {
@@ -88,6 +150,125 @@ describe('useAssetHealth', () => {
     await waitFor(() => expect(result.current.isLoading).toBe(false));
 
     ASSET_HEALTH_APIS.forEach((api) => expect(api).toHaveBeenCalled());
+
+    expect(APIClient.get).toHaveBeenCalledWith(
+      '/services/ingestionPipelines',
+      expect.anything()
+    );
+  });
+
+  it('shows Failed when the second metadata pipeline failed and the first succeeded', async () => {
+    const { rows } = await renderAssetHealth([
+      buildPipeline('a', PipelineState.Success),
+      buildPipeline('b', PipelineState.Failed),
+    ]);
+
+    expect(rows[0].badgeLabel).toBe(t('label.failed'));
+    expect(rows[0].tone).toBe(AssetHealthTone.Error);
+    expect(getAssetHealthHeader(rows).labelKey).not.toBe('label.all-clear');
+  });
+
+  it('shows the result of another pipeline when the first one has never run', async () => {
+    const { rows } = await renderAssetHealth([
+      buildPipeline('a'),
+      buildPipeline('b', PipelineState.Success),
+    ]);
+
+    expect(rows[0].cta).toBeUndefined();
+    expect(rows[0].badgeLabel).toBe(t('label.healthy'));
+  });
+
+  it('ranks a failed pipeline above partial success and success', async () => {
+    const { rows } = await renderAssetHealth([
+      buildPipeline('a', PipelineState.Success),
+      buildPipeline('b', PipelineState.PartialSuccess),
+      buildPipeline('c', PipelineState.Failed),
+    ]);
+
+    expect(rows[0].badgeLabel).toBe(t('label.failed'));
+    expect(rows[0].tone).toBe(AssetHealthTone.Error);
+  });
+
+  it('ranks a partially successful pipeline above running and success', async () => {
+    const { rows } = await renderAssetHealth([
+      buildPipeline('a', PipelineState.Running),
+      buildPipeline('b', PipelineState.PartialSuccess),
+      buildPipeline('c', PipelineState.Success),
+    ]);
+
+    expect(rows[0].badgeLabel).toBe(t('label.partial-success'));
+    expect(rows[0].tone).toBe(AssetHealthTone.Warning);
+  });
+
+  it('ranks a stopped pipeline above queued and success', async () => {
+    const { rows } = await renderAssetHealth([
+      buildPipeline('a', PipelineState.Success),
+      buildPipeline('b', PipelineState.Queued),
+      buildPipeline('c', PipelineState.Stopped),
+    ]);
+
+    expect(rows[0].badgeLabel).toBe(t('label.paused'));
+    expect(rows[0].tone).toBe(AssetHealthTone.Warning);
+  });
+
+  it('ranks a running pipeline above a successful one', async () => {
+    const { rows } = await renderAssetHealth([
+      buildPipeline('a', PipelineState.Success),
+      buildPipeline('b', PipelineState.Running),
+    ]);
+
+    expect(rows[0].badgeLabel).toBe(t('label.running'));
+    expect(rows[0].tone).toBe(AssetHealthTone.Info);
+  });
+
+  it('judges each of several pipelines by its latest run only', async () => {
+    const { rows } = await renderAssetHealth([
+      buildPipeline('a', PipelineState.Success),
+      buildPipeline('b', PipelineState.Failed, PipelineState.Success),
+    ]);
+
+    expect(rows[0].badgeLabel).toBe(t('label.healthy'));
+    expect(rows[0].tone).toBe(AssetHealthTone.Success);
+  });
+
+  it('finds a failed pipeline beyond the first hundred', async () => {
+    const successful = Array.from({ length: 100 }, (_, index) =>
+      buildPipeline(`pipeline-${index}`, PipelineState.Success)
+    );
+
+    const { rows } = await renderAssetHealth([
+      ...successful,
+      buildPipeline('pipeline-100', PipelineState.Failed),
+    ]);
+
+    expect(rows[0].badgeLabel).toBe(t('label.failed'));
+    expect(rows[0].tone).toBe(AssetHealthTone.Error);
+  });
+
+  it('asks to link a pipeline when the service has none', async () => {
+    const { rows, isError } = await renderAssetHealth([]);
+
+    expect(isError).toBe(false);
+    expect(rows[0].cta?.type).toBe(AssetHealthCTAType.LinkPipeline);
+  });
+
+  it('asks to link a pipeline when none of several pipelines has run', async () => {
+    const { rows, isError } = await renderAssetHealth([
+      buildPipeline('a'),
+      buildPipeline('b'),
+    ]);
+
+    expect(isError).toBe(false);
+    expect(rows[0].cta?.type).toBe(AssetHealthCTAType.LinkPipeline);
+  });
+
+  it('shows the latest run of a single pipeline that failed before', async () => {
+    const { rows } = await renderAssetHealth([
+      buildPipeline('a', PipelineState.Failed, PipelineState.Success),
+    ]);
+
+    expect(rows[0].badgeLabel).toBe(t('label.healthy'));
+    expect(rows[0].tone).toBe(AssetHealthTone.Success);
   });
 
   it('filters the incident listing to open statuses so resolved history cannot fill the page', async () => {
