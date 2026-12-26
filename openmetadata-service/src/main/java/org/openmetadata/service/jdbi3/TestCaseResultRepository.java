@@ -66,6 +66,10 @@ public class TestCaseResultRepository extends EntityTimeSeriesRepository<TestCas
   public static final String TEST_CASE_INDEX_FIELDS =
       "testDefinition,testSuite,testSuites,owners,tags,followers";
   private static final int STATUS_UPDATE_ATTEMPTS = 3;
+  // The only fields a status sync changes. The others, such as tags merged in from the table for
+  // the search document, must not be validated or written back.
+  private static final Set<String> STATUS_SYNC_FIELDS =
+      Set.of("testCaseStatus", TEST_CASE_RESULT_FIELD);
   private final TestCaseRepository testCaseRepository;
   private final TestCaseDimensionResultRepository dimensionResultRepository;
   public static String INCLUDE_SEARCH_FIELDS =
@@ -364,6 +368,7 @@ public class TestCaseResultRepository extends EntityTimeSeriesRepository<TestCas
     EntityRepository.EntityUpdater entityUpdater =
         testCaseRepository.getUpdater(
             original, updated, EntityRepository.Operation.PATCH, null, optimistic);
+    entityUpdater.setPatchedFields(STATUS_SYNC_FIELDS);
     if (optimistic) {
       entityUpdater.updateWithOptimisticLocking();
     } else {
