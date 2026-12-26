@@ -1,7 +1,7 @@
 {
   "issue": 71,
   "revision": 1,
-  "status": "approved",
+  "status": "pr_opened",
   "code_repo": "open-metadata/OpenMetadata",
   "code_sha": "98652e9b5b12c87fcdf67e82eee490190160b5c0",
   "doc": "docs/issues/71-members-import-stuck-with-other-csv-job.html",
@@ -15,5 +15,6 @@
     "test_hashes_sha256": "954ae0203a513f43b7c81ee71660d1da5dcbe95e05fafa98e26828170bd5580a"
   },
   "comment_id": 8085087946,
-  "blocked": ""
+  "blocked": "",
+  "pr_number": 86
 }

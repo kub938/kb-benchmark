@@ -1,0 +1,11 @@
+{
+  "title": "멤버 CSV 가져오기에서 다른 작업의 메시지가 섞이면 진행 표시가 끝나지 않는 문제 수정",
+  "summary": "요청 응답보다 먼저 도착한 웹소켓 메시지를 한 칸짜리 버퍼 대신 jobId 별 Map 에 보관합니다. 응답으로 jobId 를 알게 되면 그 작업의 메시지만 처리하고 버퍼를 비우므로, 다른 CSV 작업의 메시지가 이 가져오기의 결과를 덮어쓰지 않습니다. 서버와 웹소켓 메시지 형식은 바꾸지 않았습니다.",
+  "changes": [
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/members/MembersImportForm.tsx",
+      "change": "응답 전 메시지 버퍼를 jobId 별 Map 으로 바꾸고, 작업 등록 시와 새 미리보기·가져오기 요청 전에 버퍼를 비우도록 했습니다."
+    }
+  ],
+  "plan_differences": []
+}
