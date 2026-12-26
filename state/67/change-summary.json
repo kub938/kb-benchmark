@@ -1,0 +1,11 @@
+{
+  "title": "온톨로지 내보내기에서 관계 타입 domain/range 의 예약 IRI 제외",
+  "summary": "관계 타입의 domain 과 range 에 적힌 RDF, RDFS, OWL, XSD 예약 IRI 는 클래스 선언과 domain/range 트리플을 모두 만들지 않고 경고 로그를 남깁니다. 함께 적은 일반 IRI 와 SKOS 클래스는 그대로 내보냅니다. 저장된 관계 타입 값과 API 응답은 바꾸지 않았습니다.",
+  "changes": [
+    {
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/rdf/RelationshipTypeRdfWriter.java",
+      "change": "addClassReferences 가 예약 IRI 를 건너뛰고 관계 타입 이름, IRI, 역할(domain/range)을 경고 로그로 남기도록 바꾸고 클래스 주석을 보완했습니다."
+    }
+  ],
+  "plan_differences": []
+}
