@@ -1,7 +1,7 @@
 {
   "issue": 64,
   "revision": 1,
-  "status": "approved",
+  "status": "pr_opened",
   "code_repo": "open-metadata/OpenMetadata",
   "code_sha": "98652e9b5b12c87fcdf67e82eee490190160b5c0",
   "doc": "docs/issues/64-exit-pod-missing-image-pull-secrets.html",
@@ -15,5 +15,6 @@
     "test_hashes_sha256": "32991fee257b714d2d3586366d075c5fd2a12545c7d6b12eea16cd018ea9c167"
   },
   "comment_id": 8084815890,
-  "blocked": ""
+  "blocked": "",
+  "pr_number": 81
 }

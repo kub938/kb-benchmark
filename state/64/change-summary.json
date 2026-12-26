@@ -1,0 +1,11 @@
+{
+  "title": "OMJob 종료 처리 Pod에 imagePullSecrets 설정",
+  "summary": "OMJob 의 `exitHandlerSpec` 에 `imagePullSecrets` 가 빠져 있어, 비공개 레지스트리를 쓰면 종료 처리 Pod 가 이미지를 받지 못할 수 있었습니다. 수집 파이프라인(즉시·예약)과 애플리케이션 실행 모두 `mainPodSpec` 과 같은 값을 넣도록 고쳤고, 설정이 비어 있으면 지금처럼 비워 둡니다. 이미 배포된 CronOMJob 은 서버 업그레이드 후 파이프라인을 다시 배포해야 반영됩니다.",
+  "changes": [
+    {
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/clients/pipeline/k8s/K8sPipelineClient.java",
+      "change": "`buildIngestionOMJobSpec` 과 `buildApplicationOMJob` 의 `exitHandlerSpec` 에 `imagePullSecrets` 를 설정했습니다."
+    }
+  ],
+  "plan_differences": []
+}
