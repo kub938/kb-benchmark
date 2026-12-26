@@ -1,7 +1,7 @@
 {
   "issue": 69,
   "revision": 1,
-  "status": "approved",
+  "status": "pr_opened",
   "code_repo": "open-metadata/OpenMetadata",
   "code_sha": "98652e9b5b12c87fcdf67e82eee490190160b5c0",
   "doc": "docs/issues/69-column-term-tag-blocks-test-result.html",
@@ -15,5 +15,6 @@
     "test_hashes_sha256": "f0bcd390fe1d9fb3d2b19d715bec685a5e8d99b2b592704e886c026ce46dbdbc"
   },
   "comment_id": 8085084735,
-  "blocked": ""
+  "blocked": "",
+  "pr_number": 92
 }

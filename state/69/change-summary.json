@@ -1,0 +1,11 @@
+{
+  "title": "상속 태그가 상호 배타여도 테스트 결과를 저장할 수 있도록 수정",
+  "summary": "테스트 결과 저장 뒤의 상태 동기화가 `testCaseStatus`, `testCaseResult` 두 필드만 비교하도록 제한했습니다. 테이블과 컬럼에서 상속된 태그는 검색 색인용으로 계속 읽지만, 동기화에서 검증하거나 바꾸지 않습니다. 결과 추가, 수정, 삭제가 모두 같은 동기화를 거칩니다.",
+  "changes": [
+    {
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestCaseResultRepository.java",
+      "change": "상태 동기화가 바꾸는 필드를 `STATUS_SYNC_FIELDS` 상수로 정의하고 `syncTestCaseStatus` 의 갱신기에 `setPatchedFields` 로 지정했습니다."
+    }
+  ],
+  "plan_differences": []
+}
