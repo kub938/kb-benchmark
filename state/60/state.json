@@ -1,14 +1,19 @@
 {
   "issue": 60,
   "revision": 1,
-  "status": "waiting_review",
+  "status": "approved",
   "code_repo": "open-metadata/OpenMetadata",
   "code_sha": "98652e9b5b12c87fcdf67e82eee490190160b5c0",
   "doc": "docs/issues/60-column-test-case-entity-link-404.html",
   "doc_url": "https://kub938.github.io/kb-benchmark/issues/60-column-test-case-entity-link-404.html",
   "solution_doc": "docs/solutions/60-column-test-case-entity-link-404.html",
   "solution_url": "https://kub938.github.io/kb-benchmark/solutions/60-column-test-case-entity-link-404.html",
-  "approved": null,
+  "approved": {
+    "at": "2026-12-26T09:44:17Z",
+    "revision": 1,
+    "request": "",
+    "test_hashes_sha256": "9d56d6d2c9993ce542cd5d2f4179ea137e31d96bde6735b930278f09e272f8c2"
+  },
   "comment_id": 8084545670,
   "blocked": ""
 }
