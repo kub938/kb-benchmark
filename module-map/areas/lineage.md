@@ -179,7 +179,6 @@ AI 사이드바에서 메인 Lineage 페이지로 들어가는 lineageModule.
 - 이어진 모듈: ui:utils, ui-core:icons, ui:components/common/EmptyPlaceholder, ui:enums
 
 ## ui:utils
-UI 공용 유틸리티. 엔티티·리니지·검색·피드·용어집·데이터 인사이트·인증 헬퍼와 각 페이지의 ClassBase 클래스를 둔다.
+UI 공용 유틸리티. EntityLink.ts·EntityLinkUtils.ts 의 엔티티 링크 처리, FqnUtils, TableUtils, TestCaseUtils, 권한·검색·피드·리니지 헬퍼와 각 페이지의 ClassBase 클래스를 둔다.
 - 이 영역의 파일 1개 (폴더 전체 344개): EntityLineageUtils.tsx
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: ui:components/Entity/EntityLineage, ui:components/Entity/EntityLineage/LoadMoreNode, ui:components/Lineage/EntityLineageCanvas

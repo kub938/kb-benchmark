@@ -1,6 +1,6 @@
 # openmetadata-ui/src/main/resources/ui/src/rest
 
-서버 REST API 클라이언트 모듈. KpiAPI, tasksAPI, activityAPI, glossaryAPI, tableAPI, lineageAPI, userAPI 등 엔티티별 호출 함수와 axios 인터셉터를 둔다.
+서버 REST API 클라이언트 모듈. 테스트 케이스, 테이블, KPI, 태스크, 용어집, 리니지, 사용자 등 엔티티별 호출 함수와 axios 인터셉터를 둔다.
 
 ## DataInsightAPI.interface.ts
 - 이 파일을 씀 (1): ui:rest/ DataInsightAPI.ts

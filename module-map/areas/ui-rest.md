@@ -5,9 +5,8 @@
 경로 앞의 service:, ui:, ui-core:, schema: 는 줄인 표시다. 고를 때 이대로 적으면 된다.
 
 ## ui:rest
-서버 REST API 클라이언트 모듈. KpiAPI, tasksAPI, activityAPI, glossaryAPI, tableAPI, lineageAPI, userAPI 등 엔티티별 호출 함수와 axios 인터셉터를 둔다.
+서버 REST API 클라이언트 모듈. 테스트 케이스, 테이블, KPI, 태스크, 용어집, 리니지, 사용자 등 엔티티별 호출 함수와 axios 인터셉터를 둔다.
 - 파일 97개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: ui:utils, schema:type, schema:api/data, ui:interface
 
 ## ui:rest/queries
