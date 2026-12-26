@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#61 삭제된 테스트 스위트의 복원 메뉴를 눌러도 아무 일도 일어나지 않음</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }
+  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; }
+  .ln { color: var(--muted); user-select: none; display: inline-block; width: 3ch; text-align: right; margin-right: 12px; }
+  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }
+  .diagram { overflow-x: auto; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .diagram svg text { fill: var(--text); font: 13px -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }
+  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .diagram svg text.edge-label { fill: var(--muted); font-size: 11px; }
+  .legend { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+  .legend .swatch { width: 14px; height: 14px; border-radius: 3px; background: var(--hot-soft); border: 1.5px solid var(--hot); }
+  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }
+  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  ol.flow li.hot { border-left-color: var(--hot); }
+  ol.flow li.hot::before { background: var(--hot); color: #fff; }
+  ul.files { padding-left: 18px; overflow-wrap: anywhere; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">
+    <span><a href="https://github.com/kub938/kb-benchmark/issues/61">이슈 #61</a></span>
+    <span>작성 기준 커밋 <code>98652e9b</code></span>
+    <span>2026-12-26</span>
+  </div>
+  <h1>삭제된 테스트 스위트의 복원 메뉴를 눌러도 아무 일도 일어나지 않음</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card">
+    <dl>
+      <dt>문제</dt><dd>소프트 삭제된 테스트 스위트의 상세 화면(기본 화면과 observability 화면)에는 관리 메뉴에 "복원"이 보입니다. 권한이 있으면 <code>PUT /api/v1/dataQuality/testSuites/restore</code> 가 호출되고 화면이 삭제 전 상태로 바뀌어야 하지만, 관리자가 눌러도 요청이 나가지 않고 "권한 없음" 툴팁만 보입니다.</dd>
+      <dt>문제 원인</dt><dd>
+        <ul>
+          <li>두 화면이 <code>ManageButton</code> 에 <code>canRestore</code> 를 넘기지 않아, 관리자여도 클릭이 막힙니다. <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/TestSuiteDetailsPage.component.tsx#L462-L475">TestSuiteDetailsPage.component.tsx:462-475</a>, <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/observability/TestSuiteDetail/TestSuiteDetail.tsx#L448-L461">TestSuiteDetail.tsx:448-461</a></li>
+          <li><code>onRestoreEntity</code> 도 넘기지 않으며, 공용 훅에 복원 핸들러가, <code>rest/testAPI.ts</code> 에 스위트 복원 함수가 없습니다. <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/hooks/useTestSuiteDetailsPage.tsx#L779-L814">useTestSuiteDetailsPage.tsx:779-814</a></li>
+        </ul>
+      </dd>
+      <dt>결과</dt><dd>삭제된 테스트 스위트를 화면에서 되살릴 방법이 없어, 관리자도 API 를 직접 불러야 합니다. 오류 알림도 나오지 않습니다.</dd>
+    </dl>
+  </div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 900 450" width="900" role="img" aria-label="모듈 관계도">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+
+      <path class="edge" d="M160,70 L160,160" marker-end="url(#arrow)"/>
+      <path class="edge" d="M470,70 L250,160" marker-end="url(#arrow)"/>
+      <path class="edge" d="M240,70 L480,160" marker-end="url(#arrow)"/>
+      <path class="edge" d="M550,70 L550,160" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="152" y="115" text-anchor="end">훅 사용</text>
+      <text class="edge-label" x="558" y="115">복원 props 누락</text>
+
+      <path class="edge" d="M680,185 L718,185" marker-end="url(#arrow)"/>
+
+      <path class="edge" d="M100,210 L100,290" marker-end="url(#arrow)"/>
+      <path class="edge" d="M190,210 L305,290" marker-end="url(#arrow)"/>
+      <path class="edge" d="M270,210 L480,290" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="92" y="255" text-anchor="end">권한</text>
+      <text class="edge-label" x="240" y="270" text-anchor="end">조회</text>
+      <text class="edge-label" x="400" y="245">API 호출</text>
+
+      <path class="edge" d="M600,315 L658,315" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="630" y="280" text-anchor="middle">PUT .../restore</text>
+
+      <path class="edge" d="M510,390 L510,342" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="518" y="370">restoreTestCase</text>
+
+      <g class="node hot"><rect x="30" y="20" width="260" height="50" rx="8"/><text x="160" y="50" text-anchor="middle">TestSuiteDetailsPage</text></g>
+      <g class="node hot"><rect x="420" y="20" width="260" height="50" rx="8"/><text x="550" y="50" text-anchor="middle">TestSuiteDetail (observability)</text></g>
+      <g class="node hot"><rect x="30" y="160" width="260" height="50" rx="8"/><text x="160" y="190" text-anchor="middle">useTestSuiteDetailsPage</text></g>
+      <g class="node"><rect x="420" y="160" width="260" height="50" rx="8"/><text x="550" y="190" text-anchor="middle">ManageButton</text></g>
+      <g class="node"><rect x="720" y="160" width="175" height="50" rx="8"/><text x="807" y="181" text-anchor="middle">ManageMenu</text><text x="807" y="199" text-anchor="middle">ManageButtonItemLabel</text></g>
+      <g class="node"><rect x="10" y="290" width="190" height="50" rx="8"/><text x="105" y="320" text-anchor="middle">useEntityPermissions</text></g>
+      <g class="node"><rect x="215" y="290" width="190" height="50" rx="8"/><text x="310" y="320" text-anchor="middle">testSuiteQuery.ts</text></g>
+      <g class="node hot"><rect x="420" y="290" width="180" height="50" rx="8"/><text x="510" y="320" text-anchor="middle">rest/testAPI.ts</text></g>
+      <g class="node"><rect x="660" y="290" width="235" height="50" rx="8"/><text x="777" y="320" text-anchor="middle">TestSuiteResource (서버)</text></g>
+      <g class="node"><rect x="405" y="390" width="210" height="50" rx="8"/><text x="510" y="420" text-anchor="middle">useTestCaseDetailPage (선례)</text></g>
+    </svg>
+    <div>점선은 서버에는 있지만 UI 에 스위트용 복원 함수가 없는 호출입니다.</div>
+    <div class="legend"><span class="swatch"></span>빨간색 칸 = 이슈 발생 지점</div>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <ol class="flow">
+      <li>테스트 스위트를 API 로 소프트 삭제합니다.</li>
+      <li>관리자가 상세 화면을 열면 <code>useTestSuiteDetailsPage</code> 가 <code>useEntityPermissions</code> 로 권한을, <code>testSuiteDetailsQueryFn</code> 으로 스위트를 <code>Include.All</code> 로 불러옵니다. <code>testSuite.deleted === true</code> 로 내려옵니다.</li>
+      <li>화면이 <code>ManageButton</code> 에 <code>deleted={testSuite?.deleted}</code> 를 넘기고 <code>canRestore</code>, <code>onRestoreEntity</code> 는 넘기지 않습니다.</li>
+      <li class="hot"><code>ManageButton</code> 이 "복원" 항목을 만듭니다. <code>canRestore</code> 가 <code>undefined</code> 라 툴팁이 활성화됩니다. <span class="badge hot">증상 발생</span></li>
+      <li class="hot">관리자가 "복원"을 눌러도 <code>if (canRestore)</code> 가 거짓이라 확인 모달이 열리지 않고 <code>PUT .../restore</code> 요청도 없습니다. <span class="badge hot">증상 발생</span></li>
+      <li class="hot">마우스를 올리면 관리자에게도 <code>NO_PERMISSION_FOR_ACTION</code> 안내가 보입니다. <span class="badge hot">증상 발생</span></li>
+    </ol>
+    <p>해결된 뒤의 기대 흐름: <code>canRestore</code> 가 참이면 모달이 열리고, 확인하면 <code>handleRestore</code> 가 <code>PUT /dataQuality/testSuites/restore</code> 를 호출합니다. 성공하면 <code>testSuiteDetailsQueryKey</code> 캐시가 복원된 스위트로 바뀌어 <code>deleted</code> 가 사라져야 합니다.</p>
+  </div>
+
+  <h2>모듈별 상세 동작</h2>
+
+  <div class="card">
+    <h3><code>ManageButton.tsx</code> <span class="badge role">공용 컴포넌트</span></h3>
+    <dl>
+      <dt>역할</dt><dd>엔티티 페이지의 관리 메뉴(복원, 이름 변경, 삭제 등)와 복원 확인 모달을 그립니다. 메뉴 항목은 <code>ManageMenu</code>, <code>ManageButtonItemLabel</code> 이 그립니다.</dd>
+      <dt>입력</dt><dd><code>deleted</code>, <code>canRestore</code>, <code>onRestoreEntity</code>, <code>canDelete</code>, <code>entityType</code>, <code>entityName</code> 등 (<a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/common/EntityPageInfos/ManageButton/ManageButton.interface.ts#L18-L50">ManageButton.interface.ts:18-50</a>)</dd>
+      <dt>동작</dt><dd><code>deleted</code> 이면 복원 항목을 만들고 <code>canRestore</code> 로 툴팁과 클릭을 제어합니다. 모달에서 확인하면 <code>onRestoreEntity</code> 를 부르고, <code>true</code> 를 받으면 모달을 닫습니다.</dd>
+      <dt>출력</dt><dd>메뉴 항목, 복원 모달</dd>
+      <dt>이슈 관계</dt><dd>컴포넌트 자체는 정상이며 호출부가 props 를 넘기지 않아 막힙니다. 다른 엔티티도 함께 쓰므로 여기를 고치면 영향이 큽니다.</dd>
+    </dl>
+    <pre><code><span class="ln">175</span>{
+<span class="ln">176</span>  label: (
+<span class="ln">177</span>    &lt;Tooltip
+<span class="ln">178</span>      excludeTriggerFromTabOrder
+<span class="ln">179</span>      isDisabled={canRestore}
+<span class="ln">180</span>      title={t(NO_PERMISSION_FOR_ACTION)}&gt;
+<span class="ln"></span>...
+<span class="ln">193</span>  onClick: () =&gt; {
+<span class="hl"><span class="ln">194</span>    if (canRestore) {</span>
+<span class="ln">195</span>      setShowReactiveModal(true);
+<span class="ln">196</span>    }
+<span class="ln">197</span>  },</code></pre>
+    <pre><code><span class="ln">132</span>const handleRestore = async () =&gt; {
+<span class="ln">133</span>  try {
+<span class="ln">134</span>    setIsEntityRestoring(true);
+<span class="hl"><span class="ln">135</span>    const isRestoreSuccessful = await onRestoreEntity?.();</span>
+<span class="ln">136</span>    if (isRestoreSuccessful === true) {
+<span class="ln">137</span>      setShowReactiveModal(false);</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/common/EntityPageInfos/ManageButton/ManageButton.tsx#L132-L197">ManageButton.tsx:132-197</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>TestSuiteDetailsPage.component.tsx</code> <span class="badge role">페이지 컴포넌트</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>기본 테스트 스위트 상세 화면. 헤더, 관리 버튼, 탭을 그립니다.</dd>
+      <dt>입력</dt><dd><code>useTestSuiteDetailsPage()</code> 반환값</dd>
+      <dt>동작</dt><dd><code>getDerivedPermissionFlags(testSuitePermissions)</code> 로 권한 플래그를 만듭니다(241-244행, <code>deleted</code> 인자 없음). <code>ManageButton</code> 에 <code>canDelete</code>, <code>deleted</code>, <code>editDisplayNamePermission</code> 등을 넘깁니다.</dd>
+      <dt>출력</dt><dd>상세 화면 렌더</dd>
+      <dt>이슈 관계</dt><dd>고칠 곳. 복원 관련 props(<code>canRestore</code>, <code>onRestoreEntity</code>)를 넘기지 않습니다.</dd>
+    </dl>
+    <pre><code><span class="ln">462</span>&lt;ManageButton
+<span class="ln">463</span>  isRecursiveDelete
+<span class="ln">464</span>  afterDeleteAction={afterDeleteAction}
+<span class="ln">465</span>  allowSoftDelete={false}
+<span class="ln">466</span>  canDelete={permissions.hasDeletePermission}
+<span class="hl"><span class="ln">467</span>  deleted={testSuite?.deleted}</span>
+<span class="ln"></span>...
+<span class="ln">474</span>  onEditDisplayName={handleDisplayNameChange}
+<span class="ln">475</span>/&gt;</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/TestSuiteDetailsPage.component.tsx#L462-L475">TestSuiteDetailsPage.component.tsx:462-475</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>TestSuiteDetail.tsx</code> <span class="badge role">페이지 컴포넌트</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>observability 의 번들 테스트 스위트 상세 화면</dd>
+      <dt>입력</dt><dd>기본 화면과 같은 <code>useTestSuiteDetailsPage</code> 훅의 값</dd>
+      <dt>동작</dt><dd>기본 화면과 같은 <code>ManageButton</code> 구성을 씁니다.</dd>
+      <dt>출력</dt><dd>상세 화면 렌더</dd>
+      <dt>이슈 관계</dt><dd>고칠 곳. 기본 화면과 같은 누락이 있습니다.</dd>
+    </dl>
+    <pre><code><span class="ln">448</span>&lt;ManageButton
+<span class="ln">449</span>  isRecursiveDelete
+<span class="ln">450</span>  afterDeleteAction={afterDeleteAction}
+<span class="ln">451</span>  allowSoftDelete={false}
+<span class="ln">452</span>  canDelete={permissions.hasDeletePermission}
+<span class="hl"><span class="ln">453</span>  deleted={testSuite?.deleted}</span>
+<span class="ln"></span>...
+<span class="ln">460</span>  onEditDisplayName={handleDisplayNameChange}
+<span class="ln">461</span>/&gt;</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/observability/TestSuiteDetail/TestSuiteDetail.tsx#L448-L461">TestSuiteDetail.tsx:448-461</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>useTestSuiteDetailsPage.tsx</code> <span class="badge role">공용 훅</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>두 화면에 스위트 조회, 권한, 테스트 케이스 목록, 편집 핸들러를 제공합니다.</dd>
+      <dt>입력</dt><dd>URL 의 스위트 FQN</dd>
+      <dt>동작</dt><dd><code>useEntityPermissions(ResourceEntity.TEST_SUITE, testSuiteFQN)</code> 로 <code>canEditAll</code> 등을 받아 <code>permissions</code> 를 만듭니다(140-167행). 스위트는 <code>useQuery</code> 로 조회하고(173-181행), 수정 핸들러는 <code>queryClient.setQueryData(testSuiteQueryKey, response)</code> 로 캐시를 갱신합니다(예: 603-613행).</dd>
+      <dt>출력</dt><dd>반환 객체(779-814행). <code>handleRestore</code> 와 복원 권한이 없습니다.</dd>
+      <dt>이슈 관계</dt><dd>고칠 곳. 복원 핸들러와 복원 권한을 여기에 추가하면 두 화면이 함께 고쳐집니다. 훅이 <code>canEditAll</code> 을 <code>deleted</code> 로 가리지 않으므로(145행) 삭제된 스위트의 복원 권한 판단에 쓸 수 있습니다. <span class="badge guess">추정</span> (<code>useEntityPermissions</code> 내부는 확인하지 않음)</dd>
+    </dl>
+    <pre><code><span class="ln">153</span>const permissions = useMemo(() =&gt; {
+<span class="ln">154</span>  return {
+<span class="ln">155</span>    hasViewPermission: hasViewAccess,
+<span class="ln">156</span>    hasEditPermission: canEditAll,
+<span class="ln"></span>...
+<span class="ln">159</span>    hasDeletePermission: testSuitePermissions?.Delete,
+<span class="ln">160</span>  };</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/hooks/useTestSuiteDetailsPage.tsx#L153-L160">useTestSuiteDetailsPage.tsx:153-160</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>rest/testAPI.ts</code> <span class="badge role">REST 클라이언트</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>테스트 케이스와 테스트 스위트 API 호출</dd>
+      <dt>입력</dt><dd>복원 함수 <code>restoreTestCase</code> 는 <code>id</code> 를 받습니다.</dd>
+      <dt>동작</dt><dd><code>testSuiteUrl = '/dataQuality/testSuites'</code>(178행). <code>getTestSuiteByName</code>, <code>updateTestSuiteById</code> 등이 있고, 복원은 테스트 케이스용만 있습니다.</dd>
+      <dt>출력</dt><dd>API 응답 데이터</dd>
+      <dt>이슈 관계</dt><dd>고칠 곳. 테스트 스위트용 복원 함수가 필요합니다.</dd>
+    </dl>
+    <pre><code><span class="ln">236</span>export const restoreTestCase = async (id: string) =&gt; {
+<span class="ln">237</span>  const response = await APIClient.put&lt;
+<span class="ln">238</span>    RestoreRequestType,
+<span class="ln">239</span>    AxiosResponse&lt;TestCase&gt;
+<span class="ln">240</span>  &gt;(`${testCaseUrl}/restore`, { id });
+<span class="ln">241</span>
+<span class="ln">242</span>  return response.data;
+<span class="ln">243</span>};</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/rest/testAPI.ts#L236-L243">testAPI.ts:236-243</a>
+  </div>
+
+  <div class="card">
+    <h3><code>useTestCaseDetailPage.tsx</code> <span class="badge role">훅 (선례)</span></h3>
+    <dl>
+      <dt>역할</dt><dd>테스트 케이스 상세의 복원 권한과 복원 핸들러를 제공합니다.</dd>
+      <dt>입력</dt><dd>복원할 <code>testCase.id</code></dd>
+      <dt>동작</dt><dd><code>canRestorePermission = canEditAll</code> 로 권한을 정하고, <code>handleRestore</code> 는 REST 호출 → 상태 갱신 → 성공 토스트(<code>server.restore-entity-success</code>) 순으로 처리합니다.</dd>
+      <dt>출력</dt><dd>성공하면 <code>true</code>, 실패하면 <code>showErrorToast</code> 뒤 <code>false</code>. <code>TestCaseDetail</code> 이 이 값들을 <code>ManageButton</code> 에 넘깁니다.</dd>
+      <dt>이슈 관계</dt><dd>수정 대상이 아닙니다. 같은 패턴을 따르면 됩니다.</dd>
+    </dl>
+    <pre><code><span class="ln">180</span>const canRestorePermission = canEditAll;
+<span class="ln"></span>...
+<span class="ln">343</span>const handleRestore = useCallback(async () =&gt; {
+<span class="ln"></span>...
+<span class="ln">349</span>  const restoredTestCase = await restoreTestCase(testCase.id);
+<span class="ln">350</span>  setEntityDetails((prev) =&gt; keepFetchedOnlyFields(prev, restoredTestCase));
+<span class="ln">351</span>  showSuccessToast(t('server.restore-entity-success', { entity: ... }));
+<span class="ln"></span>...
+<span class="ln">357</span>  return true;
+<span class="ln">358</span>} catch (error) { showErrorToast(error as AxiosError); return false; }</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/pages/IncidentManager/IncidentManagerDetailPage/useTestCaseDetailPage.tsx#L343-L358">useTestCaseDetailPage.tsx:343-358</a>
+  </div>
+
+  <div class="card">
+    <h3><code>rest/queries/testSuiteQuery.ts</code> <span class="badge role">React Query</span></h3>
+    <dl>
+      <dt>역할</dt><dd>스위트 조회 키와 fetcher</dd>
+      <dt>입력</dt><dd>스위트 <code>fqn</code></dd>
+      <dt>동작</dt><dd><code>fields: owners, domains, tests</code>, <code>include: Include.All</code> 로 조회합니다.</dd>
+      <dt>출력</dt><dd><code>testSuiteDetailsQueryKey(fqn)</code>, <code>testSuiteDetailsQueryFn(fqn)</code></dd>
+      <dt>이슈 관계</dt><dd>삭제된 스위트도 조회되어 화면이 <code>deleted</code> 상태로 열립니다. 복원 후에는 이 키의 캐시를 갱신하거나 무효화해야 화면이 바뀝니다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/rest/queries/testSuiteQuery.ts#L38-L51">testSuiteQuery.ts:38-51</a>
+  </div>
+
+  <div class="card">
+    <h3><code>TestSuiteResource.java</code> <span class="badge role">서버 REST 리소스</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>PUT /v1/dataQuality/testSuites/restore</code> 엔드포인트</dd>
+      <dt>입력</dt><dd>복원할 스위트의 ID (<code>restore.getId()</code>)</dd>
+      <dt>동작</dt><dd><code>restoreEntity(uriInfo, securityContext, restore.getId())</code> 를 호출합니다.</dd>
+      <dt>출력</dt><dd>복원된 <code>TestSuite</code></dd>
+      <dt>이슈 관계</dt><dd>서버 변경은 필요 없어 보입니다. <span class="badge guess">추정</span> (<code>restoreEntity</code> 안의 권한 검사는 확인하지 않음)</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/resources/dqtests/TestSuiteResource.java#L1068-L1088">TestSuiteResource.java:1068-1088</a>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li>복원 권한을 <code>canEditAll</code> 로 볼 때(<code>useTestCaseDetailPage</code> 선례) 서버 <code>restoreEntity</code> 가 요구하는 권한과 맞는지 확인하지 못했습니다.</li>
+    <li><code>useEntityPermissions</code> 가 <code>deleted</code> 와 상관없이 <code>canEditAll</code> 을 주는지 직접 읽지 않았습니다. 호출부(<code>useTestSuiteDetailsPage.tsx:140-148</code>)에는 <code>deleted</code> 옵션이 없습니다.</li>
+    <li>복원 뒤 테스트 케이스 목록은 검색 인덱스를 거치므로 목록 갱신(<code>refreshTestCasesUntilIndexed</code> 와 같은 처리)이 필요한지 확인해야 합니다. <span class="badge guess">추정</span></li>
+    <li>번들 스위트(<code>basic === false</code>)가 아닌 기본(실행형) 스위트의 상세 화면이 따로 있는지 확인하지 않았습니다.</li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul class="files">
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/common/EntityPageInfos/ManageButton/ManageButton.tsx"><code>openmetadata-ui/src/main/resources/ui/src/components/common/EntityPageInfos/ManageButton/ManageButton.tsx</code></a> — 복원 메뉴, <code>canRestore</code> 검사, 복원 확인 모달</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/common/EntityPageInfos/ManageButton/ManageButton.interface.ts"><code>openmetadata-ui/src/main/resources/ui/src/components/common/EntityPageInfos/ManageButton/ManageButton.interface.ts</code></a> — <code>canRestore</code>, <code>onRestoreEntity</code> props 정의</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/TestSuiteDetailsPage.component.tsx"><code>openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/TestSuiteDetailsPage.component.tsx</code></a> — 기본 상세 화면, <code>ManageButton</code> 호출부</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/observability/TestSuiteDetail/TestSuiteDetail.tsx"><code>openmetadata-ui/src/main/resources/ui/src/components/observability/TestSuiteDetail/TestSuiteDetail.tsx</code></a> — observability 상세 화면, <code>ManageButton</code> 호출부</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/hooks/useTestSuiteDetailsPage.tsx"><code>openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/hooks/useTestSuiteDetailsPage.tsx</code></a> — 두 화면의 공용 훅</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/rest/testAPI.ts"><code>openmetadata-ui/src/main/resources/ui/src/rest/testAPI.ts</code></a> — <code>restoreTestCase</code>, <code>testSuiteUrl</code>, 스위트 API</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/rest/queries/testSuiteQuery.ts"><code>openmetadata-ui/src/main/resources/ui/src/rest/queries/testSuiteQuery.ts</code></a> — 스위트 조회 키와 fetcher</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/pages/IncidentManager/IncidentManagerDetailPage/useTestCaseDetailPage.tsx"><code>openmetadata-ui/src/main/resources/ui/src/pages/IncidentManager/IncidentManagerDetailPage/useTestCaseDetailPage.tsx</code></a> — 복원 처리 선례</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/utils/PermissionDerivation.ts"><code>openmetadata-ui/src/main/resources/ui/src/utils/PermissionDerivation.ts</code></a> — <code>getDerivedPermissionFlags</code> (<code>canEditAll</code>)</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/resources/dqtests/TestSuiteResource.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/resources/dqtests/TestSuiteResource.java</code></a> — 서버 복원 엔드포인트</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/useTestSuiteDetailsPage.test.tsx"><code>openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/useTestSuiteDetailsPage.test.tsx</code></a> — 훅 테스트</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/TestSuiteDetailsPage.test.tsx"><code>openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/TestSuiteDetailsPage.test.tsx</code></a> — 기본 화면 테스트</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/observability/TestSuiteDetail/TestSuiteDetail.test.tsx"><code>openmetadata-ui/src/main/resources/ui/src/components/observability/TestSuiteDetail/TestSuiteDetail.test.tsx</code></a> — observability 화면 테스트</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/rest/testAPI.test.ts"><code>openmetadata-ui/src/main/resources/ui/src/rest/testAPI.test.ts</code></a> — REST 함수 테스트</li>
+  </ul>
+
+  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+<!-- codebase-map:start -->
+<!-- codebase-map: 측정용 블록 (inject_snippet.py가 자동 삽입, 직접 수정하지 말 것) -->
+<!-- 1) manifest: HTML이 "고칠 곳"이라고 판단한 파일 목록 (관련도 높은 순, 저장소 루트 기준 상대 경로) -->
+<script type="application/json" id="codebase-map-manifest">{"issue": "KB-61", "generated_at": "2026-12-26T04:26:59+00:00", "files": ["openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/hooks/useTestSuiteDetailsPage.tsx", "openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/TestSuiteDetailsPage.component.tsx", "openmetadata-ui/src/main/resources/ui/src/components/observability/TestSuiteDetail/TestSuiteDetail.tsx", "openmetadata-ui/src/main/resources/ui/src/rest/testAPI.ts", "openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/useTestSuiteDetailsPage.test.tsx", "openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/TestSuiteDetailsPage.test.tsx", "openmetadata-ui/src/main/resources/ui/src/components/observability/TestSuiteDetail/TestSuiteDetail.test.tsx", "openmetadata-ui/src/main/resources/ui/src/rest/testAPI.test.ts"]}</script>
+
+<!-- 2) 피드백 패널 -->
+<style>
+  #cbm-feedback { position: fixed; right: 16px; bottom: 16px; z-index: 2147483647;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #fff; color: #1f2328; border: 1px solid #d0d7de; border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12); padding: 12px 14px; width: 260px; }
+  #cbm-feedback p { margin: 0 0 8px; font-weight: 600; }
+  #cbm-feedback .cbm-row { display: flex; gap: 6px; }
+  #cbm-feedback button { flex: 1; padding: 6px 4px; border: 1px solid #d0d7de; border-radius: 6px;
+    background: #f6f8fa; color: inherit; font: inherit; cursor: pointer; }
+  #cbm-feedback button:hover:not(:disabled) { background: #eaeef2; }
+  #cbm-feedback button:disabled { cursor: default; opacity: .55; }
+  #cbm-feedback button.cbm-picked { border-color: #0969da; background: #ddf4ff; }
+  #cbm-feedback textarea { box-sizing: border-box; width: 100%; margin: 8px 0 6px; padding: 6px 8px;
+    border: 1px solid #d0d7de; border-radius: 6px; background: #fff; color: inherit; font: inherit; resize: vertical; }
+  #cbm-feedback .cbm-msg { margin-top: 8px; color: #59636e; min-height: 1em; }
+  #cbm-feedback .cbm-close { position: absolute; top: 4px; right: 8px; border: 0; background: none;
+    flex: none; padding: 2px; color: #59636e; }
+</style>
+<div id="cbm-feedback" role="region" aria-label="분석 피드백">
+  <button class="cbm-close" type="button" aria-label="닫기">×</button>
+  <p>이 분석이 이슈 파악에 도움이 됐나요?</p>
+  <div class="cbm-row">
+    <button type="button" data-vote="helpful">도움됨</button>
+    <button type="button" data-vote="not_helpful">도움 안 됨</button>
+    <button type="button" data-vote="wrong">분석 오류</button>
+  </div>
+  <textarea rows="3" maxlength="1000" aria-label="의견" placeholder="의견을 남겨 주세요 (선택)"></textarea>
+  <div class="cbm-row"><button type="button" class="cbm-save">저장</button></div>
+  <div class="cbm-msg" aria-live="polite"></div>
+</div>
+
+<!-- 3) 열람 기록 + 투표 전송 -->
+<script>
+(function () {
+  var SINK_URL = "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec";
+  var VIEWER_KEY = "codebase-map-viewer";
+  var LABELS = { helpful: "도움됨", not_helpful: "도움 안 됨", wrong: "분석 오류" };
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function getViewer(ask) {
+    var v = store(VIEWER_KEY);
+    if (!v && ask) {
+      v = (window.prompt("측정용으로 GitHub 아이디를 입력해 주세요 (처음 한 번만 물어봐요)") || "").trim();
+      if (v) store(VIEWER_KEY, v);
+    }
+    return v;
+  }
+
+  var manifest;
+  try { manifest = JSON.parse(document.getElementById("codebase-map-manifest").textContent); } catch (e) { return; }
+  var issue = manifest.issue;
+  var voteKey = "codebase-map-vote:" + issue;
+
+  // --- 열람 기록 (실패해도 HTML 사용에는 영향 없음)
+  try {
+    var viewPayload = JSON.stringify({ type: "view", issue: issue, viewer: getViewer(true) || "unknown",
+                                       page: String(location.href).slice(0, 200) });
+    if (navigator.sendBeacon) navigator.sendBeacon(SINK_URL, new Blob([viewPayload], { type: "text/plain" }));
+    else fetch(SINK_URL, { method: "POST", mode: "no-cors", body: viewPayload });
+  } catch (e) {}
+
+  // --- 투표 + 의견 (저장한 뒤에도 바꿔서 다시 저장할 수 있다)
+  var panel = document.getElementById("cbm-feedback");
+  var msg = panel.querySelector(".cbm-msg");
+  var buttons = panel.querySelectorAll("button[data-vote]");
+  var opinion = panel.querySelector("textarea");
+  var saveButton = panel.querySelector(".cbm-save");
+  var picked = null;
+  panel.querySelector(".cbm-close").onclick = function () { panel.style.display = "none"; };
+
+  function pick(vote) {
+    picked = vote;
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i].getAttribute("data-vote") === vote;
+      buttons[i].className = on ? "cbm-picked" : "";
+      buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) buttons[i].disabled = busy;
+    opinion.disabled = saveButton.disabled = busy;
+  }
+
+  function save() {
+    if (!picked) { msg.textContent = "세 가지 중 하나를 먼저 골라 주세요."; return; }
+    var viewer = getViewer(true);
+    if (!viewer) { msg.textContent = "GitHub 아이디가 있어야 저장할 수 있어요."; return; }
+    var data = { vote: picked, reason: opinion.value.trim() };
+    setBusy(true);
+    msg.textContent = "저장 중...";
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(SINK_URL, { method: "POST",
+                      body: JSON.stringify({ type: "vote", issue: issue, viewer: viewer, vote: data.vote,
+                                             reason: data.reason, update: true }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.ok) {
+          store(voteKey, JSON.stringify(data));
+          saveButton.textContent = "수정 저장";
+          msg.textContent = res.updated ? "수정했어요." : "저장했어요. 나중에 바꿀 수 있어요.";
+        } else if (res.error === "already_voted") {
+          msg.textContent = "수정 실패: 이미 '" + (LABELS[res.vote] || res.vote) + "'(으)로 저장돼 있어요.";
+        } else { msg.textContent = "저장 실패: " + res.error; }
+      })
+      .catch(function () { msg.textContent = "저장에 실패했어요. 잠시 후 다시 눌러 주세요."; })
+      .then(function () { setBusy(false); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { pick(this.getAttribute("data-vote")); };
+  }
+  saveButton.onclick = save;
+
+  try {
+    var previous = JSON.parse(store(voteKey));
+    if (previous && LABELS[previous.vote]) {
+      pick(previous.vote);
+      opinion.value = previous.reason || "";
+      saveButton.textContent = "수정 저장";
+      msg.textContent = "이전에 저장한 내용이에요. 바꿔서 다시 저장할 수 있어요.";
+    }
+  } catch (e) {}
+})();
+</script>
+<!-- codebase-map:end -->
+</body>
+</html>

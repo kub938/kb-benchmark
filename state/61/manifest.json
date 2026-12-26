@@ -1,0 +1,12 @@
+{
+  "files": [
+    "openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/hooks/useTestSuiteDetailsPage.tsx",
+    "openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/TestSuiteDetailsPage.component.tsx",
+    "openmetadata-ui/src/main/resources/ui/src/components/observability/TestSuiteDetail/TestSuiteDetail.tsx",
+    "openmetadata-ui/src/main/resources/ui/src/rest/testAPI.ts",
+    "openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/useTestSuiteDetailsPage.test.tsx",
+    "openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/TestSuiteDetailsPage.test.tsx",
+    "openmetadata-ui/src/main/resources/ui/src/components/observability/TestSuiteDetail/TestSuiteDetail.test.tsx",
+    "openmetadata-ui/src/main/resources/ui/src/rest/testAPI.test.ts"
+  ]
+}

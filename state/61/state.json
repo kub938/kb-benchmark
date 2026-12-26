@@ -1,0 +1,12 @@
+{
+  "issue": 61,
+  "revision": 0,
+  "status": "analyzed",
+  "code_repo": "open-metadata/OpenMetadata",
+  "code_sha": "98652e9b5b12c87fcdf67e82eee490190160b5c0",
+  "doc": "docs/issues/61-test-suite-restore-not-working.html",
+  "doc_url": "https://kub938.github.io/kb-benchmark/issues/61-test-suite-restore-not-working.html",
+  "solution_doc": "docs/solutions/61-test-suite-restore-not-working.html",
+  "solution_url": "https://kub938.github.io/kb-benchmark/solutions/61-test-suite-restore-not-working.html",
+  "approved": null
+}
