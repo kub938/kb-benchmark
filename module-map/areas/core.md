@@ -55,9 +55,8 @@ DB 종류(MySQL, PostgreSQL)에 맞는 SQL 을 고르는 JDBI 어노테이션. C
 - 이어진 모듈: service:resources/ai, service:resources/ontology, service:resources/dqtests, service:resources/databases
 
 ## service:resources
-REST 리소스의 공통 기반. CollectionRegistry 가 리소스를 등록하고, EntityResource 가 목록·조회·버전 처리를 맡으며 ChangeSummaryResource 가 변경 요약을 조회한다.
+REST 리소스의 공통 기반. CollectionRegistry 가 리소스를 등록하고, EntityResource 가 목록·조회·버전·PUT 처리를 맡으며 EntityTimeSeriesResource 와 ChangeSummaryResource 가 시계열과 변경 요약을 다룬다.
 - 이 영역의 파일 5개 (폴더 전체 6개): Collection.java, CollectionRegistry.java, EntityListSortParams.java, EntityResource.java, EntityTimeSeriesResource.java
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:resources/ai, service:resources/ontology, service:util, service:security
 
 ## service:resources/filters
@@ -101,9 +100,8 @@ JSON 파싱 실패를 나타내는 예외 클래스 JsonParsingException을 제�
 - 이어진 모듈: schema:governance/workflows/elements/nodes/automatedTask, service:governance/workflows, service:governance/workflows/elements, schema:governance/workflows/elements/triggers
 
 ## openmetadata-spec/src/main/java/org/openmetadata/schema/utils
-스키마 모듈의 공용 JSON 유틸리티. JsonUtils 가 JSON 과 POJO 변환을, JsonDiff 와 ArrayAlignment 가 JSON Patch 계산을 맡고 ResultList 는 목록 응답 형식이다. VersionUtils 가 서버 버전을 읽는다.
+스키마 모듈의 공용 JSON 유틸리티. JsonUtils 가 JSON 과 POJO 변환을, JsonDiff 와 ArrayAlignment 가 JSON Patch 계산을 맡고 ResultList 는 목록 응답 형식이다. EntityInterfaceUtil, VersionUtils 도 있다.
 - 파일 8개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:jdbi3, service:secrets/converter, service:ontology, service:util
 
 ## openmetadata-spec/src/main/java/org/openmetadata/sdk

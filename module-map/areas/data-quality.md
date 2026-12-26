@@ -10,9 +10,8 @@ JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Tabl
 - 이어진 모듈: schema:type, service:search, schema:tests, service:util
 
 ## service:resources/dqtests
-데이터 품질 REST 리소스. TestCaseResource, TestSuiteResource, TestDefinitionResource, TestCaseResultResource, TestCaseResolutionStatusResource 와 DataQualityDimensionResource 와 Mapper 를 담는다.
+데이터 품질 REST 리소스. TestCaseResource, TestSuiteResource, TestDefinitionResource, TestCaseResultResource, TestCaseResolutionStatusResource, DataQualityDimensionResource 와 각 Mapper, TestCaseRowAuthorization 이 있다.
 - 파일 16개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:jdbi3, service:security, service:security/policyevaluator, schema:tests
 
 ## service:resources/entityProfiles

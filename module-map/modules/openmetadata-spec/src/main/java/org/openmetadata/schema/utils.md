@@ -1,6 +1,6 @@
 # openmetadata-spec/src/main/java/org/openmetadata/schema/utils
 
-스키마 모듈의 공용 JSON 유틸리티. JsonUtils 가 JSON 과 POJO 변환을, JsonDiff 와 ArrayAlignment 가 JSON Patch 계산을 맡고 ResultList 는 목록 응답 형식이다. VersionUtils 가 서버 버전을 읽는다.
+스키마 모듈의 공용 JSON 유틸리티. JsonUtils 가 JSON 과 POJO 변환을, JsonDiff 와 ArrayAlignment 가 JSON Patch 계산을 맡고 ResultList 는 목록 응답 형식이다. EntityInterfaceUtil, VersionUtils 도 있다.
 
 ## ArrayAlignment.java
 - 이 파일을 씀 (1): openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonDiff.java

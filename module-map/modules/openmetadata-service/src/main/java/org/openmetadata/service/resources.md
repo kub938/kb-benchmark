@@ -1,6 +1,6 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/resources
 
-REST 리소스의 공통 기반. CollectionRegistry 가 리소스를 등록하고, EntityResource 가 목록·조회·버전 처리를 맡으며 ChangeSummaryResource 가 변경 요약을 조회한다.
+REST 리소스의 공통 기반. CollectionRegistry 가 리소스를 등록하고, EntityResource 가 목록·조회·버전·PUT 처리를 맡으며 EntityTimeSeriesResource 와 ChangeSummaryResource 가 시계열과 변경 요약을 다룬다.
 
 ## ChangeSummaryResource.java
 - 이 파일이 씀 (7): service:/ Entity.java; service:jdbi3/ EntityRepository.java; service:resources/ Collection.java; service:security/ Authorizer.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java

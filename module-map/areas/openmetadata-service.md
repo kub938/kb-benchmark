@@ -10,9 +10,8 @@ JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Tabl
 - 이어진 모듈: service:util, service:, service:security/session, schema:type
 
 ## service:resources
-REST 리소스의 공통 기반. CollectionRegistry 가 리소스를 등록하고, EntityResource 가 목록·조회·버전 처리를 맡으며 ChangeSummaryResource 가 변경 요약을 조회한다.
+REST 리소스의 공통 기반. CollectionRegistry 가 리소스를 등록하고, EntityResource 가 목록·조회·버전·PUT 처리를 맡으며 EntityTimeSeriesResource 와 ChangeSummaryResource 가 시계열과 변경 요약을 다룬다.
 - 이 영역의 파일 1개 (폴더 전체 6개): ChangeSummaryResource.java
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:security/policyevaluator, schema:type, service:, service:jdbi3
 
 ## service:resources/reports

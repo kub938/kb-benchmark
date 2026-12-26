@@ -1,6 +1,6 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/resources/dqtests
 
-데이터 품질 REST 리소스. TestCaseResource, TestSuiteResource, TestDefinitionResource, TestCaseResultResource, TestCaseResolutionStatusResource 와 DataQualityDimensionResource 와 Mapper 를 담는다.
+데이터 품질 REST 리소스. TestCaseResource, TestSuiteResource, TestDefinitionResource, TestCaseResultResource, TestCaseResolutionStatusResource, DataQualityDimensionResource 와 각 Mapper, TestCaseRowAuthorization 이 있다.
 
 ## DataQualityDimensionMapper.java
 - 이 파일을 씀 (1): service:resources/dqtests/ DataQualityDimensionResource.java
@@ -83,6 +83,7 @@
 - 쓰는 스키마 (4): schema:api/tests/ createTestSuite.json; schema:entity/data/ table.json; schema:tests/ testSuite.json; schema:type/ entityReference.json
 
 ## TestSuiteResource.java
+- 설명: 테스트 스위트 REST API. PUT 은 논리, /executable, /basic 세 갈래로 나뉘며 TestSuiteMapper 로 CreateTestSuite 를 TestSuite 로 바꾼 뒤 EntityRepository.createOrUpdate 를 부른다. 논리 스위트 PUT 은 basicEntityReference 를 null, basic 을 false 로 둔다.
 - 이 파일을 씀 (1): service:jdbi3/ TestSuiteRepository.java
 - 이 파일이 씀 (23): common/src/main/java/org/openmetadata/common/utils/ CommonUtil.java; service:/ Entity.java; service:jdbi3/ ListFilter.java, TestSuiteRepository.java; service:limits/ Limits.java; service:resources/ Collection.java, EntityResource.java; service:resources/dqtests/ TestSuiteMapper.java; service:search/ SearchListFilter.java, SearchSortFilter.java; service:security/ AuthRequest.java, AuthorizationLogic.java, Authorizer.java, DefaultAuthorizer.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java, ResourceContextInterface.java, SubjectContext.java; service:util/ EntityUtil.java, FullyQualifiedName.java, RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/ EntityInterface.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
 - 쓰는 스키마 (11): schema:api/data/ restoreEntity.json; schema:api/tests/ createTestSuite.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:tests/ basic.json, dataQualityReport.json, dataQualityReportBatchRequest.json, dataQualityReportBatchResponse.json, testSuite.json; schema:type/ entityHistory.json, entityReference.json, include.json
