@@ -1,0 +1,52 @@
+/*
+ *  Copyright 2026 Collate.
+ *  Licensed under the Apache License, Version 2.0 (the "License");
+ *  you may not use this file except in compliance with the License.
+ *  You may obtain a copy of the License at
+ *  http://www.apache.org/licenses/LICENSE-2.0
+ *  Unless required by applicable law or agreed to in writing, software
+ *  distributed under the License is distributed on an "AS IS" BASIS,
+ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *  See the License for the specific language governing permissions and
+ *  limitations under the License.
+ */
+
+@import '../../../../styles/variables.less';
+
+// Kept as LESS: getChipStyle sets only the text colour when the item colour is not a hex value, so these backgrounds still show.
+.csv-chip-tier {
+  background: @yellow-10;
+  color: @yellow-11;
+}
+
+.csv-chip-domain {
+  background: @primary-50;
+  color: @primary-7;
+}
+
+// Kept as LESS: two of the six avatar colours have no design token yet.
+.csv-owner-avatar {
+  &.avatar-0 {
+    background: var(--om-legacy-color-7f56d9);
+  }
+
+  &.avatar-1 {
+    background: var(--om-color-brand-600);
+  }
+
+  &.avatar-2 {
+    background: var(--om-color-green-500);
+  }
+
+  &.avatar-3 {
+    background: var(--om-legacy-color-ef6820);
+  }
+
+  &.avatar-4 {
+    background: var(--om-color-pink-500);
+  }
+
+  &.avatar-5 {
+    background: var(--om-color-blue-light-500);
+  }
+}
