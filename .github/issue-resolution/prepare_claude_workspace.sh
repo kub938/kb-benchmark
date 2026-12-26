@@ -11,10 +11,6 @@ cp -R .tool/.github/issue-resolution .tool/.github/doc-feedback "$TOOL/"
 find . \( -path ./.git -o -path ./.tool \) -prune -o \( -name .claude -o -name .mcp.json -o -name CLAUDE.md -o -name CLAUDE.local.md -o -name AGENTS.md \) -prune -exec rm -rf {} +
 mkdir -p .claude/skills .issue
 cp -R ".tool/.claude/skills/$SKILL" .claude/skills/
-# 부정 의견에서 뽑아 사용자가 승인한 개선안. 있을 때만 읽는다
-IMPROVEMENTS=".tool/.github/prompt-improvements/$SKILL.md"
 printf '/.tool/\n/.issue/\n/.claude/\n' >> .git/info/exclude
 bash "$TOOL/issue-resolution/issue_state.sh" load "$ISSUE" .issue
-rm -f .issue/improvements.md
-if [ -s "$IMPROVEMENTS" ]; then cp "$IMPROVEMENTS" .issue/improvements.md; fi
 if [ ! -s .issue/analysis.md ]; then echo "::error::이슈 #$ISSUE 의 분석 결과가 없음. 분석부터 실행해야 함"; exit 1; fi

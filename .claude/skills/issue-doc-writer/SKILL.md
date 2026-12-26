@@ -1,6 +1,6 @@
 ---
 name: issue-doc-writer
-description: 끝난 이슈 분석 결과(.issue/analysis.md)로 이슈 설명 HTML 문서와 이슈 댓글에 쓸 짧은 요약을 만든다. 코드는 분석하지 않는다. 이슈 설명 워크플로(.github/workflows/issue-analysis.yml)의 문서 작성 단계가 issue-explainer 스킬 다음에 사용한다.
+description: 끝난 이슈 분석 결과(.issue/analysis.md)로 이슈 설명 HTML 문서와 이슈 댓글에 쓸 짧은 요약을 만든다. 코드는 분석하지 않는다. 이슈 설명 워크플로(.github/workflows/issue-analysis.yml)의 문서 작성 단계가 issue-analyzer 스킬 다음에 사용한다.
 ---
 
 # Issue Doc Writer
@@ -11,7 +11,7 @@ description: 끝난 이슈 분석 결과(.issue/analysis.md)로 이슈 설명 HT
 
 - `.issue/analysis.md`: 분석 결과. 문서에 넣을 내용은 모두 여기서 가져온다.
 - `.issue/issue.json`: 이슈 번호, 제목, 주소
-- `.issue/run.json`: `code_link_base` 는 코드 링크 기준 주소이고 끝에 커밋 SHA 가 들어 있다. `writer_guides` 에 파일이 있으면 문서를 쓰기 전에 읽고 따른다. 이 스킬과 충돌하면 이 스킬을 우선한다.
+- `.issue/run.json`: `code_link_base` 는 코드 링크 기준 주소이고 끝에 커밋 SHA 가 들어 있다.
 - 같은 스킬 폴더의 `assets/template.html`: 문서 템플릿
 
 지킬 것:

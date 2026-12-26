@@ -7,5 +7,5 @@
   "actions_url": "https://github.com/kub938/kb-benchmark/actions",
   "feedback_weeks": 8,
   "feedback_minimum_issues": 2,
-  "feedback_maximum_rules": 10
+  "feedback_maximum_edits": 5
 }

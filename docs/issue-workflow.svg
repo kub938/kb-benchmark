@@ -36,7 +36,7 @@
 <text x="195.0" y="410" fill="#5E5E5E" font-size="12" text-anchor="middle">후보 파일부터 코드를 읽음</text>
 <path d="M350 393H410" stroke="#999" stroke-dasharray="4 4"/>
 <rect x="410" y="366" width="250" height="54" rx="8" fill="#EEEDFE" stroke="#534AB7"/>
-<text x="535.0" y="398.0" fill="#3C3489" font-size="14" text-anchor="middle" font-weight="600">issue-explainer</text>
+<text x="535.0" y="398.0" fill="#3C3489" font-size="14" text-anchor="middle" font-weight="600">issue-analyzer</text>
 <path d="M195 420V440" fill="none" stroke="#777" stroke-width="1.5" marker-end="url(#a)"/>
 <rect x="40" y="444" width="310" height="54" rx="8" fill="#EFEFEF" stroke="#5E5E5E"/>
 <text x="195.0" y="468" fill="#2C2C2C" font-size="14" text-anchor="middle" font-weight="600">설명 문서 작성</text>

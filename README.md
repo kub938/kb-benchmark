@@ -10,7 +10,7 @@
 | 단계 | 사용자가 하는 일 | 워크플로 | 스킬(프롬프트) |
 |---|---|---|---|
 | 원인 모듈 고르기 | 이슈 등록 | `issue-opened.yml` → `issue-analysis.yml` | `issue-module-picker` |
-| 이슈 분석 | | `issue-analysis.yml` | `issue-explainer` |
+| 이슈 분석 | | `issue-analysis.yml` | `issue-analyzer` |
 | 설명 문서 작성 | | `issue-analysis.yml` | `issue-doc-writer` |
 | 해결 방안 문서, 이슈 댓글 | | `solution-prepare.yml` | `issue-solution-planner` |
 | 테스트 작성, 수정 전 실패 확인 | | `test-prepare.yml` | `issue-test-writer` |
@@ -50,9 +50,10 @@
 
 ## 매주 프롬프트 개선
 
-매주 월요일 09:00(한국 시간)에 최근 8주의 이슈 설명 문서와 해결 방안 문서에 남은 "도움 안 됨", "분석 오류", "내용 오류" 의견을 모읍니다. **서로 다른 이슈 2건 이상**에서 되풀이된 문제만 규칙으로 바꿔 PR 을 만들고, 머지하면 `.github/prompt-improvements/` 에 저장돼 다음 이슈부터 적용됩니다. 되풀이된 것이 없으면 PR 을 만들지 않습니다.
+매주 월요일 09:00(한국 시간)에 최근 8주의 이슈 설명 문서와 해결 방안 문서에 남은 "도움 안 됨", "분석 오류", "내용 오류" 의견을 모읍니다. **서로 다른 이슈 2건 이상**에서 되풀이된 문제만 골라, 원인이 되는 스킬 문장을 직접 고치는 PR 을 만듭니다. 고치는 스킬은 `issue-analyzer`, `issue-doc-writer`, `issue-solution-planner`, `issue-test-writer` 네 개이고, 머지하면 다음 이슈부터 적용됩니다. 되풀이된 것이 없으면 PR 을 만들지 않습니다.
 
-- 기간, 최소 이슈 수, 규칙 수는 `.github/doc-feedback/config.json` 의 `feedback_*` 값으로 바꿉니다.
+- 보안 규칙, 입력과 출력 파일, 문서 순서가 적힌 줄은 바꾸지 못하게 스크립트가 막습니다.
+- 기간, 최소 이슈 수, 한 번에 고칠 곳의 수는 `.github/doc-feedback/config.json` 의 `feedback_*` 값으로 바꿉니다.
 - 공개 저장소는 60일 동안 활동이 없으면 GitHub 가 예약 실행을 끕니다. Actions → **Weekly Prompt Improvement** → Enable workflow 로 다시 켭니다.
 
 ## 설치 (관리자 1회)
