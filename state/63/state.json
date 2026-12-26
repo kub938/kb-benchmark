@@ -1,7 +1,7 @@
 {
   "issue": 63,
   "revision": 1,
-  "status": "approved",
+  "status": "pr_opened",
   "code_repo": "open-metadata/OpenMetadata",
   "code_sha": "98652e9b5b12c87fcdf67e82eee490190160b5c0",
   "doc": "docs/issues/63-smtp-fernet-prefix-password.html",
@@ -15,5 +15,6 @@
     "test_hashes_sha256": "53bc2e317b1dc5d284853e388961115f9e3bfaae14f04044643f574c23c4d3a6"
   },
   "comment_id": 8084835196,
-  "blocked": ""
+  "blocked": "",
+  "pr_number": 82
 }
