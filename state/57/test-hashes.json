@@ -1,0 +1,5 @@
+{
+ "openmetadata-service/src/test/java/org/openmetadata/service/datacontract/odcs/ODCSImportAnalyzerTest.java": "e65b03b5ccd6aa100b4f3625406fdd8b063bd464ca9524a28ed3f5dd0009dc15",
+ "openmetadata-service/src/test/java/org/openmetadata/service/datacontract/odcs/ODCSQualityRuleImporterTest.java": "30cc76ecc3dfc00bdc5bfb59443d7ba44a7a88630dcc26a225b66820baad7966",
+ "openmetadata-service/src/test/java/org/openmetadata/service/datacontract/sla/ContractSlaValidatorTest.java": "1b06e334f220d5a268b3daac3bf7ed7511bfe01379bdea18d98ce771a02e6f33"
+}

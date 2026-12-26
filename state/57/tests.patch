@@ -1,0 +1,227 @@
+diff --git a/openmetadata-service/src/test/java/org/openmetadata/service/datacontract/odcs/ODCSImportAnalyzerTest.java b/openmetadata-service/src/test/java/org/openmetadata/service/datacontract/odcs/ODCSImportAnalyzerTest.java
+index 3bf64034..f65a24be 100644
+--- a/openmetadata-service/src/test/java/org/openmetadata/service/datacontract/odcs/ODCSImportAnalyzerTest.java
++++ b/openmetadata-service/src/test/java/org/openmetadata/service/datacontract/odcs/ODCSImportAnalyzerTest.java
+@@ -13,6 +13,7 @@
+ 
+ package org.openmetadata.service.datacontract.odcs;
+ 
++import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+ import static org.junit.jupiter.api.Assertions.assertEquals;
+ import static org.junit.jupiter.api.Assertions.assertFalse;
+ import static org.junit.jupiter.api.Assertions.assertNull;
+@@ -28,6 +29,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
+ import com.fasterxml.jackson.databind.ObjectMapper;
+ import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
+ import java.util.List;
++import java.util.Locale;
+ import java.util.Optional;
+ import java.util.Set;
+ import java.util.UUID;
+@@ -328,6 +330,46 @@ class ODCSImportAnalyzerTest {
+     assertEquals("Sets the contract's refresh frequency to every 6 hours.", freshness.getReason());
+   }
+ 
++  @Test
++  void previewOfAUnitlessFreshnessSlaReportsTheConflictingRule() {
++    String withUnitlessSla =
++        DOCUMENT.replace(
++                "      - name: Not empty\n",
++                """
++                      - name: Fresh
++                        metric: freshness
++                        mustBeLessOrEqualTo: 6
++                        unit: hours
++                      - name: Not empty
++                """)
++            + """
++            slaProperties:
++              - property: freshness
++                value: 24
++            """;
++
++    ODCSImportReport report =
++        assertDoesNotThrow(() -> analyze(withUnitlessSla, options(true, true), passing()))
++            .getOdcsImportReport();
++
++    ODCSQualityRuleOutcome freshness =
++        report.getQualityRules().stream()
++            .filter(rule -> "Fresh".equals(rule.getName()))
++            .findFirst()
++            .orElseThrow();
++    assertEquals(ODCSQualityRuleOutcome.Outcome.NOT_EXECUTED, freshness.getOutcome());
++    String reason = freshness.getReason();
++    assertTrue(reason.contains("24"), reason);
++    assertTrue(reason.toLowerCase(Locale.ROOT).contains("unit"), reason);
++    assertTrue(reason.contains("6 hour(s)"), reason);
++    assertTrue(report.getCanImport());
++    assertEquals(
++        2,
++        report.getQualityRules().stream()
++            .filter(rule -> rule.getOutcome() == ODCSQualityRuleOutcome.Outcome.TEST_CASE)
++            .count());
++  }
++
+   @Test
+   void slaElementThatIsNotAColumnIsReported() throws JsonProcessingException {
+     String withSla =
+diff --git a/openmetadata-service/src/test/java/org/openmetadata/service/datacontract/odcs/ODCSQualityRuleImporterTest.java b/openmetadata-service/src/test/java/org/openmetadata/service/datacontract/odcs/ODCSQualityRuleImporterTest.java
+index 46aaf597..7f4db8bd 100644
+--- a/openmetadata-service/src/test/java/org/openmetadata/service/datacontract/odcs/ODCSQualityRuleImporterTest.java
++++ b/openmetadata-service/src/test/java/org/openmetadata/service/datacontract/odcs/ODCSQualityRuleImporterTest.java
+@@ -13,6 +13,7 @@
+ 
+ package org.openmetadata.service.datacontract.odcs;
+ 
++import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+ import static org.junit.jupiter.api.Assertions.assertEquals;
+ import static org.junit.jupiter.api.Assertions.assertFalse;
+ import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+@@ -36,6 +37,7 @@ import java.sql.SQLException;
+ import java.util.ArrayList;
+ import java.util.HashMap;
+ import java.util.List;
++import java.util.Locale;
+ import java.util.Map;
+ import java.util.Optional;
+ import java.util.Set;
+@@ -221,6 +223,78 @@ class ODCSQualityRuleImporterTest {
+     assertEquals(TABLE_FQN + ".updated_at", contract.getSla().getColumnName());
+   }
+ 
++  @Test
++  void freshnessRuleConflictsWithAnSlaFrequencyThatHasNoUnit() {
++    DataContract contract = contract(freshness("updated_at", 6.0));
++    contract.setSla(unitlessSla(24));
++
++    List<ODCSRuleOutcome> outcomes =
++        assertDoesNotThrow(() -> importer.apply(request(contract, Set.of())));
++
++    assertUnitlessConflict(outcomes.getFirst());
++  }
++
++  @Test
++  void previewReportsAConflictWithAnSlaFrequencyThatHasNoUnit() {
++    DataContract contract = contract(freshness("updated_at", 6.0));
++    contract.setSla(unitlessSla(24));
++
++    List<ODCSRuleOutcome> outcomes =
++        assertDoesNotThrow(() -> importer.preview(request(contract, Set.of())));
++
++    assertUnitlessConflict(outcomes.getFirst());
++  }
++
++  @Test
++  void rulesAfterAUnitlessFreshnessConflictAreStillImported() {
++    DataContract contract =
++        contract(freshness("updated_at", 6.0), nullValues("Status is set", "status"));
++    contract.setSla(unitlessSla(24));
++
++    List<ODCSRuleOutcome> outcomes =
++        assertDoesNotThrow(() -> importer.apply(request(contract, Set.of())));
++
++    assertInstanceOf(UnsupportedOutcome.class, outcomes.get(0));
++    assertInstanceOf(TestCaseOutcome.class, outcomes.get(1));
++    assertEquals(1, contract.getQualityExpectations().size());
++    assertTrue(stored.containsKey(TABLE_FQN + ".status.odcs_status_is_set"));
++    assertEquals(24, contract.getSla().getRefreshFrequency().getInterval());
++    assertNull(contract.getSla().getRefreshFrequency().getUnit());
++  }
++
++  @Test
++  void aUnitlessFreshnessConflictBetweenOtherRulesLeavesThemAllImported() {
++    DataContract contract =
++        contract(
++            nullValues("Status is set", "status"),
++            freshness("updated_at", 6.0),
++            nullValues("Id is set", "id"));
++    contract.setSla(unitlessSla(24));
++
++    List<ODCSRuleOutcome> outcomes =
++        assertDoesNotThrow(() -> importer.apply(request(contract, Set.of())));
++
++    assertInstanceOf(TestCaseOutcome.class, outcomes.get(0));
++    assertUnitlessConflict(outcomes.get(1));
++    assertInstanceOf(TestCaseOutcome.class, outcomes.get(2));
++    assertEquals(2, contract.getQualityExpectations().size());
++  }
++
++  @Test
++  void anHourlySlaThatDisagreesWithTheFreshnessRuleNamesBothFrequencies() {
++    DataContract contract = contract(freshness("updated_at", 6.0));
++    contract.setSla(
++        new ContractSLA()
++            .withRefreshFrequency(
++                new RefreshFrequency().withInterval(24).withUnit(RefreshFrequency.Unit.HOUR)));
++
++    List<ODCSRuleOutcome> outcomes = importer.apply(request(contract, Set.of()));
++
++    UnsupportedOutcome conflict = assertInstanceOf(UnsupportedOutcome.class, outcomes.getFirst());
++    assertTrue(conflict.reason().contains("24 hour(s)"), conflict.reason());
++    assertTrue(conflict.reason().contains("6 hour(s)"), conflict.reason());
++  }
++
+   @Test
+   void aDifferentTestCaseWithTheSameNameIsLeftAloneAndTheRuleSkipped() {
+     TestCase someoneElses = existingTest("status_check", "status", "columnValuesToBeUnique");
+@@ -471,6 +545,19 @@ class ODCSQualityRuleImporterTest {
+     assertNull(contract.getQualityExpectations());
+   }
+ 
++  private static ContractSLA unitlessSla(int interval) {
++    return new ContractSLA()
++        .withRefreshFrequency(new RefreshFrequency().withInterval(interval).withUnit(null));
++  }
++
++  private static void assertUnitlessConflict(ODCSRuleOutcome outcome) {
++    UnsupportedOutcome conflict = assertInstanceOf(UnsupportedOutcome.class, outcome);
++    String reason = conflict.reason();
++    assertTrue(reason.contains("24"), reason);
++    assertTrue(reason.toLowerCase(Locale.ROOT).contains("unit"), reason);
++    assertTrue(reason.contains("6 hour(s)"), reason);
++  }
++
+   private ODCSQualityRuleImporter.Request request(DataContract contract, Set<UUID> owned) {
+     return new ODCSQualityRuleImporter.Request(
+         contract, owned, (testCase, existing) -> guardedOverwrites.add(existing != null), USER);
+diff --git a/openmetadata-service/src/test/java/org/openmetadata/service/datacontract/sla/ContractSlaValidatorTest.java b/openmetadata-service/src/test/java/org/openmetadata/service/datacontract/sla/ContractSlaValidatorTest.java
+index 542ac1f4..905f322c 100644
+--- a/openmetadata-service/src/test/java/org/openmetadata/service/datacontract/sla/ContractSlaValidatorTest.java
++++ b/openmetadata-service/src/test/java/org/openmetadata/service/datacontract/sla/ContractSlaValidatorTest.java
+@@ -13,6 +13,7 @@
+ 
+ package org.openmetadata.service.datacontract.sla;
+ 
++import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+ import static org.junit.jupiter.api.Assertions.assertEquals;
+ import static org.junit.jupiter.api.Assertions.assertFalse;
+ import static org.junit.jupiter.api.Assertions.assertNull;
+@@ -24,6 +25,7 @@ import java.time.Instant;
+ import java.time.ZoneId;
+ import java.time.ZoneOffset;
+ import java.util.List;
++import java.util.Locale;
+ import java.util.Optional;
+ import java.util.UUID;
+ import org.junit.jupiter.api.Test;
+@@ -137,6 +139,20 @@ class ContractSlaValidatorTest {
+     assertEquals(ContractSlaValidator.NO_REFRESH_TIME, validation.getMessage());
+   }
+ 
++  @Test
++  void refreshFrequencyWithoutAUnitIsReportedAsNotEvaluated() {
++    history = systemWrites(NOW.minus(Duration.ofHours(30)));
++    ContractSLA unitless = sla(new RefreshFrequency().withInterval(24).withUnit(null));
++
++    SlaValidation validation = assertDoesNotThrow(() -> validator.validate(contract(unitless)));
++
++    assertNull(validation.getRefreshFrequencyMet());
++    String message = validation.getMessage();
++    assertTrue(
++        message != null && message.toLowerCase(Locale.ROOT).contains("unit"),
++        String.valueOf(message));
++  }
++
+   @Test
+   void refreshOlderThanTheIntervalMissesTheRefreshFrequency() {
+     history = systemWrites(NOW.minus(Duration.ofHours(30)));

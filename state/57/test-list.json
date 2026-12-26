@@ -1,0 +1,51 @@
+{
+  "unsupported": "",
+  "tests": [
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/datacontract/odcs/ODCSQualityRuleImporterTest.java",
+      "names": [
+        "freshnessRuleConflictsWithAnSlaFrequencyThatHasNoUnit",
+        "previewReportsAConflictWithAnSlaFrequencyThatHasNoUnit"
+      ],
+      "criteria": ["AC-1"],
+      "before_fix": "fail",
+      "description": "단위 없는 freshness SLA(24)와 6시간 품질 규칙이 있으면 가져오기와 미리보기가 오류 없이 끝나고, 24·단위 없음·6 hour(s)를 담은 충돌로 보고한다.",
+      "expected_failure": "충돌 메시지를 만들다가 NullPointerException 이 나서 assertDoesNotThrow 가 실패한다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/datacontract/odcs/ODCSImportAnalyzerTest.java",
+      "names": ["previewOfAUnitlessFreshnessSlaReportsTheConflictingRule"],
+      "criteria": ["AC-1", "AC-2"],
+      "before_fix": "fail",
+      "description": "ODCS 문서를 미리보기하면 단위 없는 SLA 와 다른 freshness 규칙은 실행되지 않음과 그 이유로 표시되고, 나머지 규칙은 테스트 케이스가 되며 가져오기가 막히지 않는다.",
+      "expected_failure": "미리보기 중 NullPointerException 이 나서 assertDoesNotThrow 가 실패한다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/datacontract/odcs/ODCSQualityRuleImporterTest.java",
+      "names": [
+        "rulesAfterAUnitlessFreshnessConflictAreStillImported",
+        "aUnitlessFreshnessConflictBetweenOtherRulesLeavesThemAllImported"
+      ],
+      "criteria": ["AC-2"],
+      "before_fix": "fail",
+      "description": "단위 없는 SLA 충돌이 있어도 앞뒤의 다른 품질 규칙은 테스트 케이스로 만들어지고, SLA 는 간격 24·단위 없음으로 남는다.",
+      "expected_failure": "충돌 처리에서 NullPointerException 이 나서 assertDoesNotThrow 가 실패한다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/datacontract/odcs/ODCSQualityRuleImporterTest.java",
+      "names": ["anHourlySlaThatDisagreesWithTheFreshnessRuleNamesBothFrequencies"],
+      "criteria": ["AC-3"],
+      "before_fix": "pass",
+      "description": "단위가 있는 SLA(24시간)와 규칙(6시간)이 다르면 지금처럼 24 hour(s)와 6 hour(s)를 담은 충돌로 보고한다.",
+      "expected_failure": ""
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/datacontract/sla/ContractSlaValidatorTest.java",
+      "names": ["refreshFrequencyWithoutAUnitIsReportedAsNotEvaluated"],
+      "criteria": ["AC-4"],
+      "before_fix": "fail",
+      "description": "단위 없는 refresh frequency 를 검증하면 오류 없이 충족 여부를 비워 두고, 단위 때문에 평가하지 않았다는 메시지를 남긴다.",
+      "expected_failure": "SlaCheck 에서 NullPointerException 이 나서 assertDoesNotThrow 가 실패한다."
+    }
+  ]
+}
