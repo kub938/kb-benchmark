@@ -69,6 +69,9 @@ interface LineageNodeLabelProps {
   toggleOnlyShowColumnsWithLineageFilterActive?: () => void;
   isOnlyShowColumnsWithLineageFilterActive?: boolean;
   actions?: ReactNode;
+  // For views that cannot expand or filter columns: the footer keeps the type
+  // badge and count but offers no controls.
+  isFooterReadOnly?: boolean;
 }
 
 const VIEW_TABLE_TYPES = new Set([
@@ -302,6 +305,7 @@ const EntityFooter = ({
   toggleColumnsList,
   toggleOnlyShowColumnsWithLineageFilterActive,
   isOnlyShowColumnsWithLineageFilterActive,
+  isFooterReadOnly = false,
 }: Omit<LineageNodeLabelProps, 'actions' | 'onEntityClick'>) => {
   const { t } = useTranslation();
   const { childHeading, childrenHeading } = useMemo(
@@ -364,32 +368,45 @@ const EntityFooter = ({
           type="color">
           {entityTypeLabel}
         </BadgeWithIcon>
-        <Button
-          className={classNames(
-            'children-info-dropdown-label',
-            isChildrenListExpanded ? 'expanded' : 'collapsed'
-          )}
-          color="tertiary"
-          data-testid="children-info-dropdown-btn"
-          size="sm"
-          onClick={handleClickColumnInfoDropdown}>
-          {childrenInfoDropdownLabel}
-        </Button>
+        {isFooterReadOnly ? (
+          <Typography
+            as="span"
+            className="tw:self-center"
+            data-testid="children-info-count"
+            size="text-xs"
+            weight="medium">
+            {childrenInfoDropdownLabel}
+          </Typography>
+        ) : (
+          <Button
+            className={classNames(
+              'children-info-dropdown-label',
+              isChildrenListExpanded ? 'expanded' : 'collapsed'
+            )}
+            color="tertiary"
+            data-testid="children-info-dropdown-btn"
+            size="sm"
+            onClick={handleClickColumnInfoDropdown}>
+            {childrenInfoDropdownLabel}
+          </Button>
+        )}
       </div>
       <div className="entity-footer__test-summary-and-filter">
         <TestSuiteSummaryContainer node={node} />
-        <ButtonUtility
-          className={classNames(
-            'only-show-columns-with-lineage-filter-button',
-            isOnlyShowColumnsWithLineageFilterActive && 'active'
-          )}
-          data-testid="lineage-filter-button"
-          icon={Dataflow01}
-          size="sm"
-          tooltip={t('message.only-show-columns-with-lineage')}
-          tooltipPlacement="right"
-          onClick={handleOnlyShowColumnsWithLineage}
-        />
+        {!isFooterReadOnly && (
+          <ButtonUtility
+            className={classNames(
+              'only-show-columns-with-lineage-filter-button',
+              isOnlyShowColumnsWithLineageFilterActive && 'active'
+            )}
+            data-testid="lineage-filter-button"
+            icon={Dataflow01}
+            size="sm"
+            tooltip={t('message.only-show-columns-with-lineage')}
+            tooltipPlacement="right"
+            onClick={handleOnlyShowColumnsWithLineage}
+          />
+        )}
       </div>
     </div>
   );
@@ -403,6 +420,7 @@ const LineageNodeLabelV1 = ({
   toggleColumnsList,
   toggleOnlyShowColumnsWithLineageFilterActive,
   isOnlyShowColumnsWithLineageFilterActive,
+  isFooterReadOnly,
 }: LineageNodeLabelProps) => {
   return (
     <div className="custom-node-label-container m-0">
@@ -413,6 +431,7 @@ const LineageNodeLabelV1 = ({
       />
       <EntityFooter
         isChildrenListExpanded={isChildrenListExpanded}
+        isFooterReadOnly={isFooterReadOnly}
         isOnlyShowColumnsWithLineageFilterActive={
           isOnlyShowColumnsWithLineageFilterActive
         }
