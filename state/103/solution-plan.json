@@ -1,0 +1,136 @@
+{
+  "cause": "\"Test Case Status\" 패널은 testCaseResult 인덱스를 testCase.dataProducts.fullyQualifiedName 조건으로 조회하는데, 결과 문서에는 이 값이 없다. openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/TestCaseResultIndex.java:56-61 이 테스트 케이스를 읽을 때 dataProducts 를 요청하지 않아 테이블에서 상속되는 값도 빠진다. openmetadata-spec/src/main/resources/elasticsearch/en/test_case_result_index_mapping.json:189 의 testCase 객체에는 dataProducts 매핑도 없다. 또한 기존 결과 문서를 다시 맞추는 조건(openmetadata-service/src/main/java/org/openmetadata/service/search/SearchRepository.java:5608-5613)이 도메인과 테스트 대상 변경만 보므로, 색인 코드만 고치면 데이터 제품에 나중에 넣은 테이블의 과거 결과는 계속 빠진다.",
+  "summary": "테스트 결과 검색 문서에도 테이블의 데이터 제품 정보를 넣고, 데이터 제품 구성·이름이 바뀌거나 삭제되면 기존 결과 문서까지 함께 갱신합니다.",
+  "solution": "결과 문서를 만들 때 테스트 케이스의 dataProducts(없으면 테이블에서 상속)를 함께 읽어 testCase.dataProducts 에 넣고, 다섯 개 언어의 매핑에 필드를 추가한다. 이미 색인된 결과는 기존의 도메인 재조정 흐름(TestCaseResultDomains)을 넓혀 데이터 제품 할당·해제 때도 갱신한다. 데이터 제품 이름 변경과 삭제는 현재 결과 인덱스에 닿지 않으므로 그 경로에 결과 인덱스를 추가한다. 화면의 쿼리는 그대로 둔다.",
+  "steps": [
+    "다섯 개 언어의 test_case_result 매핑에서 testCase 아래에 test_case 매핑의 dataProducts 와 같은 정의를 추가한다.",
+    "TestCaseResultIndex 가 테스트 케이스를 읽는 필드 목록에 dataProducts 를 추가한다.",
+    "TestCaseResultDomains 의 Scope, 갱신 스크립트, 일치 검사, 조회 필드에 testCase.dataProducts 를 포함하고, 테이블도 dataProducts 를 함께 읽게 한다.",
+    "테이블이나 테스트 케이스의 dataProducts 변경이 결과 문서 재조정을 일으키도록 SearchRepository 의 조건을 넓힌다.",
+    "도메인 변경으로 데이터 제품에서 자동 해제된 자산도 결과 문서 재조정 대상에 넣는다.",
+    "데이터 제품 이름 변경 시 Elasticsearch 와 OpenSearch 모두 결과 인덱스의 testCase.dataProducts FQN 까지 바꾸게 한다.",
+    "데이터 제품 삭제 시 결과 인덱스의 testCase.dataProducts 에서 해당 항목을 제거한다."
+  ],
+  "files": [
+    {
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/TestCaseResultIndex.java",
+      "change": "테스트 케이스를 읽는 필드 목록에 dataProducts 를 추가한다.",
+      "reason": "이 필드를 요청해야 테이블에서 상속한 데이터 제품이 testCase 객체에 담긴다.",
+      "new": false
+    },
+    {
+      "path": "openmetadata-spec/src/main/resources/elasticsearch/en/test_case_result_index_mapping.json",
+      "change": "testCase.dataProducts 매핑을 추가한다(fullyQualifiedName 과 id 는 keyword).",
+      "reason": "term 필터와 id 기준 삭제가 정확히 일치하려면 keyword 매핑이 필요하다.",
+      "new": false
+    },
+    {
+      "path": "openmetadata-spec/src/main/resources/elasticsearch/ko/test_case_result_index_mapping.json",
+      "change": "en 과 같은 testCase.dataProducts 매핑을 추가한다.",
+      "reason": "한국어 색인 설정에서도 같은 필터가 동작해야 한다.",
+      "new": false
+    },
+    {
+      "path": "openmetadata-spec/src/main/resources/elasticsearch/jp/test_case_result_index_mapping.json",
+      "change": "en 과 같은 testCase.dataProducts 매핑을 추가한다.",
+      "reason": "일본어 색인 설정에서도 같은 필터가 동작해야 한다.",
+      "new": false
+    },
+    {
+      "path": "openmetadata-spec/src/main/resources/elasticsearch/ru/test_case_result_index_mapping.json",
+      "change": "en 과 같은 testCase.dataProducts 매핑을 추가한다.",
+      "reason": "러시아어 색인 설정에서도 같은 필터가 동작해야 한다.",
+      "new": false
+    },
+    {
+      "path": "openmetadata-spec/src/main/resources/elasticsearch/zh/test_case_result_index_mapping.json",
+      "change": "en 과 같은 testCase.dataProducts 매핑을 추가한다.",
+      "reason": "중국어 색인 설정에서도 같은 필터가 동작해야 한다.",
+      "new": false
+    },
+    {
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/search/TestCaseResultDomains.java",
+      "change": "Scope 와 갱신 스크립트, 일치 검사에 testCase.dataProducts 를 추가하고 currentScopes 가 테스트 케이스의 dataProducts 를 읽게 한다.",
+      "reason": "이미 색인된 결과 문서는 이 경로로만 다시 맞춰진다.",
+      "new": false
+    },
+    {
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/search/SearchRepository.java",
+      "change": "테이블·테스트 케이스의 dataProducts 변경도 결과 재조정 조건에 넣고, 데이터 제품 삭제 시 결과 인덱스의 testCase.dataProducts 를 정리한다.",
+      "reason": "지금은 할당·해제가 testCase.dataProducts 를 갱신하지 않고, 삭제 정리는 all 별칭의 최상위 dataProducts 만 다룬다.",
+      "new": false
+    },
+    {
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/DataProductRepository.java",
+      "change": "deferReindex 에서 다시 색인하는 자산의 테스트 결과 재조정도 예약한다.",
+      "reason": "도메인 변경에 따른 자동 해제는 변경 내역 없이 자산 문서만 다시 만들어 결과 문서가 옛 데이터 제품을 유지한다.",
+      "new": false
+    },
+    {
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/search/SearchClient.java",
+      "change": "FQN 변경 스크립트가 testCase.dataProducts 도 바꾸게 하고, testCase.dataProducts 에서 항목을 제거하는 스크립트를 추가한다.",
+      "reason": "기존 스크립트는 최상위 dataProducts 만 다루며, 기존 삭제 스크립트는 최상위 값이 없는 결과 문서에 쓸 수 없다.",
+      "new": false
+    },
+    {
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchEntityManager.java",
+      "change": "updateDataProductReferences 의 대상에 결과 인덱스를, 조건에 testCase.dataProducts.fullyQualifiedName 을 추가한다.",
+      "reason": "결과 인덱스는 all 별칭에 속하지 않아 이름 변경이 반영되지 않는다.",
+      "new": false
+    },
+    {
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchEntityManager.java",
+      "change": "Elasticsearch 구현과 같은 대상과 조건을 적용한다.",
+      "reason": "OpenSearch 짝 구현도 같은 결함이 생긴다.",
+      "new": false
+    }
+  ],
+  "impact": [
+    "기존 testCaseResult 색인은 업그레이드 후 다시 만들어야 과거 결과에 데이터 제품이 채워지고 새 매핑이 적용된다.",
+    "\"Test Case Status\" 외에 testCaseResult 인덱스를 testCase.dataProducts 로 거르는 조회도 값이 나오기 시작한다.",
+    "테이블의 데이터 제품을 바꾸면 그 테이블의 결과 문서 전체를 갱신하는 작업이 추가되므로, 결과가 많은 테이블은 색인 쓰기 부하가 늘어난다.",
+    "결과 재조정 흐름이 도메인과 데이터 제품을 함께 다루므로 도메인 필터와 부모 정보 갱신이 그대로인지 확인해야 한다. 클래스 이름은 범위를 줄이기 위해 바꾸지 않는다.",
+    "도메인 자체를 삭제하면서 데이터 제품이 함께 지워지는 경로는 결과 문서 정리까지 이어지는지 확인하지 않았다.",
+    "testCaseResolutionStatus 인덱스를 쓰는 인시던트 패널의 데이터 제품 필터는 이번 범위가 아니며 동작을 확인하지 않았다."
+  ],
+  "criteria": [
+    {
+      "id": "AC-1",
+      "text": "테스트 케이스 자체에는 데이터 제품이 없고 대상 테이블이 데이터 제품 A 에 속한 상황에서 테스트 결과의 검색 문서를 만들면, testCase.dataProducts 에 A 의 fullyQualifiedName 이 있고 다른 데이터 제품은 없어야 한다."
+    },
+    {
+      "id": "AC-2",
+      "text": "지원하는 모든 언어의 테스트 결과 인덱스 매핑에서 testCase.dataProducts.fullyQualifiedName 과 testCase.dataProducts.id 는 keyword 타입이어야 한다."
+    },
+    {
+      "id": "AC-3",
+      "text": "결과가 이미 색인된 테이블을 데이터 제품에 넣으면 그 결과 문서의 testCase.dataProducts 에 해당 데이터 제품이 추가되고, 빼면 제거되도록 갱신 요청이 나가야 한다."
+    },
+    {
+      "id": "AC-4",
+      "text": "데이터 제품의 이름을 바꾸면 테스트 결과 인덱스의 testCase.dataProducts FQN 이 새 값으로 바뀌고, 삭제하면 해당 항목이 제거되도록 Elasticsearch 와 OpenSearch 에 갱신 요청이 나가야 한다."
+    },
+    {
+      "id": "AC-5",
+      "text": "데이터 제품이 없는 테이블의 결과 문서를 만들거나 도메인이 바뀌어 결과 문서를 갱신할 때, domains, testCase.domains, 테이블·데이터베이스·서비스 정보는 지금과 같아야 한다."
+    }
+  ],
+  "alternatives": [
+    {
+      "option": "결과 문서를 만들 때 값을 넣고 매핑만 추가한 뒤 과거 결과는 재색인에 맡긴다",
+      "reason": "테이블을 데이터 제품에 넣은 뒤에도 다음 재색인 전까지 과거 결과가 빠져, 이슈의 재현 절차가 해결되지 않는다."
+    },
+    {
+      "option": "화면에서 패널이 testCase 인덱스를 조회하도록 바꾼다",
+      "reason": "testCase 인덱스는 테스트 케이스별 문서라 일별 결과 추이를 집계하는 이 패널을 대신하기 어렵다."
+    },
+    {
+      "option": "서버가 조회 시점에 데이터 제품을 테스트 케이스 목록으로 바꿔 거른다",
+      "reason": "집계 요청마다 추가 조회와 긴 조건 목록이 필요하고, 기존에 도메인을 문서에 복사해 두는 방식과도 다르다."
+    }
+  ],
+  "policy_questions": [
+    "업그레이드 후 testCaseResult 색인을 다시 만들어야 과거 결과가 보입니다. 별도의 자동 마이그레이션 없이 운영자의 재색인으로 충분하다고 가정했습니다. 자동 처리가 필요합니까?",
+    "과거 테스트 결과는 실행 당시가 아니라 현재의 데이터 제품 소속을 기준으로 세도록 가정했습니다(도메인과 같은 방식). 실행 당시 소속을 남겨야 합니까?"
+  ]
+}
