@@ -1,0 +1,59 @@
+{
+  "unsupported": "",
+  "tests": [
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/openlineage/OpenLineageEntityResolverTest.java",
+      "names": ["resolveDataset_onlyOtherCatalogExists_createsTableInTheNamedCatalog"],
+      "criteria": ["AC-1"],
+      "before_fix": "fail",
+      "description": "catalog_a 테이블만 있을 때 catalog_b 출력은 catalog_b 아래에 새 테이블 생성을 요청해 그 테이블을 결과로 돌려준다.",
+      "expected_failure": "새로 만든 catalog_b 테이블 대신 기존 trino_svc.catalog_a.first_schema.table 이 반환된다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/openlineage/OpenLineageEntityResolverTest.java",
+      "names": ["resolveDataset_bothCatalogsMissing_outputDoesNotResolveToTheCreatedInput"],
+      "criteria": ["AC-1"],
+      "before_fix": "fail",
+      "description": "두 테이블이 모두 없으면 입력은 catalog_a, 출력은 catalog_b 테이블이 되어 자기 자신과 연결되지 않는다.",
+      "expected_failure": "출력이 방금 만든 trino_svc.catalog_a.first_schema.table 로 해석된다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/openlineage/OpenLineageEntityResolverTest.java",
+      "names": ["resolveDataset_onlyOtherCatalogExistsAndCreationOff_reportsCreationDisabled"],
+      "criteria": ["AC-2"],
+      "before_fix": "fail",
+      "description": "자동 생성이 꺼져 있으면 네임스페이스 매핑과 datasource facet 유무에 관계없이 다른 카탈로그의 테이블에 연결하지 않고 CREATION_DISABLED 로 보고한다.",
+      "expected_failure": "네 가지 경우 모두 catalog_a 테이블이 Resolved 로 반환된다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/openlineage/OpenLineageEntityResolverTest.java",
+      "names": ["resolveDataset_bothCatalogsExist_resolvesToTheNamedCatalog"],
+      "criteria": ["AC-3"],
+      "before_fix": "pass",
+      "description": "두 카탈로그에 같은 이름의 테이블이 있으면 두 번째에 있는 catalog_b 테이블에 연결한다.",
+      "expected_failure": ""
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/openlineage/OpenLineageEntityResolverTest.java",
+      "names": [
+        "resolveDataset_catalogNameIsOnlyTheTailOfAnother_doesNotMatchIt",
+        "resolveDataset_longerCatalogNameListedFirst_resolvesToTheExactCatalog"
+      ],
+      "criteria": ["AC-4"],
+      "before_fix": "fail",
+      "description": "카탈로그 b 는 이름이 b 로 끝나는 db_b 와 구분되어, 이름 전체가 같은 카탈로그의 테이블에만 연결한다.",
+      "expected_failure": "trino_svc.db_b.first_schema.table 이 반환된다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/openlineage/OpenLineageEntityResolverTest.java",
+      "names": [
+        "resolveDataset_twoPartName_stillMatchesAnExistingTableBySchemaAndTable",
+        "resolveDataset_mappedGlueSymlinkWithNamedDatabase_stillMatchesBySchemaAndTable"
+      ],
+      "criteria": ["AC-5"],
+      "before_fix": "pass",
+      "description": "2단 이름과, database 가 계정 ID 와 다른 Glue symlink 는 지금처럼 schema 와 table 이 같은 기존 테이블에 연결한다.",
+      "expected_failure": ""
+    }
+  ]
+}

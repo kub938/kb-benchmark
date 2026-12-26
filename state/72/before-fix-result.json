@@ -1,0 +1,158 @@
+{
+ "mode": "before-fix",
+ "outcome": "accepted",
+ "tests": [
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/openlineage/OpenLineageEntityResolverTest.java",
+   "name": "resolveDataset_onlyOtherCatalogExists_createsTableInTheNamedCatalog",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-1"
+   ],
+   "description": "catalog_a 테이블만 있을 때 catalog_b 출력은 catalog_b 아래에 새 테이블 생성을 요청해 그 테이블을 결과로 돌려준다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "expected: <org.openmetadata.schema.type.EntityReference@7677c84d[id=e12048d2-9791-432d-a258-d6077831f879,type=table,name=<null>,fullyQualifiedName=trino_svc.catalog_b.first_schema.table,description=<null>,displayName=<null>,deleted=<null>,inherited=<null>,href=<null>]> but was: <org.openmetadata.schema.type.EntityReference@61b3d58a[id=0fe5f056-f103-48eb-9f13-39f842e3b665,type=table,name=<null>,fullyQualifiedName=trino_svc.catalog_a.first_schema.table,description=<null>,displayName=<null>,deleted=<null>,inherited=<null>,href=<null>]>\norg.opentest4j.AssertionFailedError: expected: <org.openmetadata.schema.type.EntityReference@7677c84d[id=e12048d2-9791-432d-a258-d6077831f879,type=table,name=<null>,fullyQualifiedName=trino_svc.catalog_b.first_schema.table,description=<null>,displayName=<null>,deleted=<null>,inherited=<null>,href=<null>]> but was: <org.openmetadata.schema.type.EntityReference@61b3d58a[id=0fe5f056-f103-48eb-9f13-39f842e3b665,type=table,name=<null>,fullyQualifiedName=trino_svc.catalog_a.first_schema.table,description=<null>,displayName=<null>,deleted=<null>,inherited=<null>,href=<null>]>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)\n\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)\n\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)\n\tat org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)\n\tat org.openmetadata.service.openlineage.OpenLineageEntityResolverTest.resolveDataset_onlyOtherCatalogExists_createsTableInTheNamedCatalog(OpenLineageEntityResolverTest.java:2048)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "resolveDataset_onlyOtherCatalogExists_createsTableInTheNamedCatalog",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/openlineage/OpenLineageEntityResolverTest.java",
+   "name": "resolveDataset_bothCatalogsMissing_outputDoesNotResolveToTheCreatedInput",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-1"
+   ],
+   "description": "두 테이블이 모두 없으면 입력은 catalog_a, 출력은 catalog_b 테이블이 되어 자기 자신과 연결되지 않는다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "expected: <trino_svc.catalog_b.first_schema.table> but was: <trino_svc.catalog_a.first_schema.table>\norg.opentest4j.AssertionFailedError: expected: <trino_svc.catalog_b.first_schema.table> but was: <trino_svc.catalog_a.first_schema.table>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)\n\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)\n\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)\n\tat org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)\n\tat org.openmetadata.service.openlineage.OpenLineageEntityResolverTest.resolveDataset_bothCatalogsMissing_outputDoesNotResolveToTheCreatedInput(OpenLineageEntityResolverTest.java:2096)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "resolveDataset_bothCatalogsMissing_outputDoesNotResolveToTheCreatedInput",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/openlineage/OpenLineageEntityResolverTest.java",
+   "name": "resolveDataset_onlyOtherCatalogExistsAndCreationOff_reportsCreationDisabled",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-2"
+   ],
+   "description": "자동 생성이 꺼져 있으면 네임스페이스 매핑과 datasource facet 유무에 관계없이 다른 카탈로그의 테이블에 연결하지 않고 CREATION_DISABLED 로 보고한다.",
+   "status": "failed",
+   "type": "org.opentest4j.MultipleFailuresError",
+   "message": "Multiple Failures (4 failures)\n\torg.opentest4j.AssertionFailedError: Unexpected type, expected: <org.openmetadata.service.openlineage.OpenLineageResolution.Unresolved> but was: <org.openmetadata.service.openlineage.OpenLineageResolution.Resolved>\n\torg.opentest4j.AssertionFailedError: Unexpected type, expected: <org.openmetadata.service.openlineage.OpenLineageResolution.Unresolved> but was: <org.openmetadata.service.openlineage.OpenLineageResolution.Resolved>\n\torg.opentest4j.AssertionFailedError: Unexpected type, expected: <org.openmetadata.service.openlineage.OpenLineageResolution.Unresolved> but was: <org.openmetadata.service.openlineage.OpenLineageResolution.Resolved>\n\torg.opentest4j.AssertionFailedError: Unexpected type, expected: <org.openmetadata.service.openlineage.OpenLineageResolution.Unresolved> but was: <org.openmetadata.service.openlineage.OpenLineageResolution.Resolved>\norg.opentest4j.MultipleFailuresError: \nMultiple Failures (4 failures)\n\torg.opentest4j.AssertionFailedError: Unexpected type, expected: <org.openmetadata.service.openlineage.OpenLineageResolution.Unresolved> but was: <org.openmetadata.service.openlineage.OpenLineageResolution.Resolved>\n\torg.opentest4j.AssertionFailedError: Unexpected type, expected: <org.openmetadata.service.openlineage.OpenLineageResolution.Unresolved> but was: <org.openmetadata.service.openlineage.OpenLineageResolution.Resolved>\n\torg.opentest4j.AssertionFailedError: Unexpected type, expected: <org.openmetadata.service.openlineage.OpenLineageResolution.Unresolved> but was: <org.openmetadata.service.openlineage.OpenLineageResolution.Resolved>\n\torg.opentest4j.AssertionFailedError: Unexpected type, expected: <org.openmetadata.service.openlineage.OpenLineageResolution.Unresolved> but was: <org.openmetadata.service.openlineage.OpenLineageResolution.Resolved>\n\tat org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)\n\tat org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)\n\tat org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)\n\tat org.junit.jupiter.api.Assertions.assertAll(Assertions.java:2944)\n\tat org.openmetadata.service.openlineage.OpenLineageEntityResolverTest.resolveDataset_onlyOtherCatalogExistsAndCreationOff_reportsCreationDisabled(OpenLineageEntityResolverTest.java:2118)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)\n\tSuppressed: org.opentest4j.AssertionFailedError: Unexpected type, expected: <org.openmetadata.service.openlineage.OpenLineageResolution.Unresolved> but was: <org.openmetadata.service.openlineage.OpenLineageResolution.Resolved>\n\t\tat ",
+   "cases": [
+    {
+     "name": "resolveDataset_onlyOtherCatalogExistsAndCreationOff_reportsCreationDisabled",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/openlineage/OpenLineageEntityResolverTest.java",
+   "name": "resolveDataset_bothCatalogsExist_resolvesToTheNamedCatalog",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-3"
+   ],
+   "description": "두 카탈로그에 같은 이름의 테이블이 있으면 두 번째에 있는 catalog_b 테이블에 연결한다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "resolveDataset_bothCatalogsExist_resolvesToTheNamedCatalog",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/openlineage/OpenLineageEntityResolverTest.java",
+   "name": "resolveDataset_catalogNameIsOnlyTheTailOfAnother_doesNotMatchIt",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-4"
+   ],
+   "description": "카탈로그 b 는 이름이 b 로 끝나는 db_b 와 구분되어, 이름 전체가 같은 카탈로그의 테이블에만 연결한다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "Unexpected type, expected: <org.openmetadata.service.openlineage.OpenLineageResolution.Unresolved> but was: <org.openmetadata.service.openlineage.OpenLineageResolution.Resolved>\norg.opentest4j.AssertionFailedError: Unexpected type, expected: <org.openmetadata.service.openlineage.OpenLineageResolution.Unresolved> but was: <org.openmetadata.service.openlineage.OpenLineageResolution.Resolved>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:49)\n\tat org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:31)\n\tat org.junit.jupiter.api.Assertions.assertInstanceOf(Assertions.java:3614)\n\tat org.openmetadata.service.openlineage.OpenLineageEntityResolverTest.assertUnresolved(OpenLineageEntityResolverTest.java:2678)\n\tat org.openmetadata.service.openlineage.OpenLineageEntityResolverTest.resolveDataset_catalogNameIsOnlyTheTailOfAnother_doesNotMatchIt(OpenLineageEntityResolverTest.java:2160)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "resolveDataset_catalogNameIsOnlyTheTailOfAnother_doesNotMatchIt",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/openlineage/OpenLineageEntityResolverTest.java",
+   "name": "resolveDataset_longerCatalogNameListedFirst_resolvesToTheExactCatalog",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-4"
+   ],
+   "description": "카탈로그 b 는 이름이 b 로 끝나는 db_b 와 구분되어, 이름 전체가 같은 카탈로그의 테이블에만 연결한다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "expected: <trino_svc.b.first_schema.table> but was: <trino_svc.db_b.first_schema.table>\norg.opentest4j.AssertionFailedError: expected: <trino_svc.b.first_schema.table> but was: <trino_svc.db_b.first_schema.table>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)\n\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)\n\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)\n\tat org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)\n\tat org.openmetadata.service.openlineage.OpenLineageEntityResolverTest.resolveDataset_longerCatalogNameListedFirst_resolvesToTheExactCatalog(OpenLineageEntityResolverTest.java:2180)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "resolveDataset_longerCatalogNameListedFirst_resolvesToTheExactCatalog",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/openlineage/OpenLineageEntityResolverTest.java",
+   "name": "resolveDataset_twoPartName_stillMatchesAnExistingTableBySchemaAndTable",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-5"
+   ],
+   "description": "2단 이름과, database 가 계정 ID 와 다른 Glue symlink 는 지금처럼 schema 와 table 이 같은 기존 테이블에 연결한다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "resolveDataset_twoPartName_stillMatchesAnExistingTableBySchemaAndTable",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/openlineage/OpenLineageEntityResolverTest.java",
+   "name": "resolveDataset_mappedGlueSymlinkWithNamedDatabase_stillMatchesBySchemaAndTable",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-5"
+   ],
+   "description": "2단 이름과, database 가 계정 ID 와 다른 Glue symlink 는 지금처럼 schema 와 table 이 같은 기존 테이블에 연결한다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "resolveDataset_mappedGlueSymlinkWithNamedDatabase_stillMatchesBySchemaAndTable",
+     "status": "passed"
+    }
+   ]
+  }
+ ],
+ "other_failures_in_test_files": [],
+ "related": {
+  "files": [],
+  "count": 0,
+  "new_failures": [],
+  "known_failures": []
+ },
+ "rejected_reasons": []
+}
