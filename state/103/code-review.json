@@ -1,0 +1,48 @@
+{
+  "verdict": "merge",
+  "summary": "머지해도 됩니다. 패널이 조회하는 testCase.dataProducts.fullyQualifiedName 이 결과 문서와 다섯 개 언어의 매핑에 들어가고, 데이터 제품의 할당·해제·이름 변경·삭제도 기존 결과 문서에 반영됩니다. 다만 업그레이드 전에 색인된 결과는 testCaseResult 색인을 다시 만들어야 패널에 나오며, 이름 변경 경로에 드문 상황의 낮은 위험이 하나 있습니다.",
+  "criteria": [
+    {
+      "id": "AC-1",
+      "met": true,
+      "reason": "TestCaseResultIndex.buildSearchIndexDocInternal 이 테스트 케이스를 dataProducts 와 함께 읽고, TestCaseRepository.setInheritedFields 가 inheritDataProducts 로 테이블 값을 상속시킨다. 그 결과가 testCase 객체에 그대로 담기며 제거되는 키(testSuites, testSuite, testCaseResult, testDefinition)에는 포함되지 않는다."
+    },
+    {
+      "id": "AC-2",
+      "met": true,
+      "reason": "en, jp, ko, ru, zh 매핑 모두 testCase.properties 아래에 같은 dataProducts 정의가 추가되었고 id 와 fullyQualifiedName 이 keyword 이다. nested 가 아니므로 화면의 term 쿼리(dataQualityDashboardAPI.ts 의 fetchTestCaseStatusMetricsByDays)와 맞는다."
+    },
+    {
+      "id": "AC-3",
+      "met": true,
+      "reason": "자산 추가·제거는 자산별 PATCH 로 처리되어 dataProducts 변경 내역이 남는다. changesTestResultDomains 가 테이블과 테스트 케이스의 이 변경을 받아 TestCaseResultDomains.refresh 를 실행하고, REPLACE_SCOPE 가 현재 값으로 testCase.dataProducts 를 통째로 바꾸므로 추가와 제거가 모두 반영된다. 테이블은 상위 스키마·데이터베이스의 데이터 제품을 상속하지 않으므로 대상을 두 타입으로 한정한 것도 맞다."
+    },
+    {
+      "id": "AC-4",
+      "met": true,
+      "reason": "이름 변경은 Elasticsearch 와 OpenSearch 의 updateDataProductReferences 가 모두 결과 인덱스를 대상에 넣고, UPDATE_DATA_PRODUCT_FQN_SCRIPT 가 testCase.dataProducts 도 바꾼다. 삭제는 deleteOrUpdateChildren 이 testCase.dataProducts.id 로 찾아 해당 id 만 제거한다. 도메인 삭제로 함께 지워지는 데이터 제품도 descendantsCoveredByAncestorCascade 가 false 라 개별 deleteFromSearch 를 거쳐 같은 정리를 탄다."
+    },
+    {
+      "id": "AC-5",
+      "met": true,
+      "reason": "REPLACE_SCOPE 의 도메인·entityFQN·entityLink·상위 정보 처리 코드는 그대로이고 dataProducts 비교만 별도 블록으로 추가되었다. 데이터 제품이 없으면 null 과 빈 목록을 같게 취급해 불필요한 갱신이나 불일치 판정이 생기지 않는다."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "low",
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchEntityManager.java",
+      "line": 1381,
+      "problem": "이름 변경 요청이 전체 별칭과 결과 인덱스(재색인 중이면 준비 중인 인덱스 포함)를 한 요청의 대상으로 묶으면서 ignoreUnavailable 을 지정하지 않는다. 대상 중 하나라도 없으면 요청 전체가 실패한다. OpenSearchEntityManager.java:1445 도 같다.",
+      "scenario": "재색인이 실패해 준비 중이던 testCaseResult 인덱스가 삭제된 직후, 아직 그 이름을 기억하는 다른 서버(스냅샷 유효 시간 최대 30초)에서 데이터 제품 이름을 바꾸면 index_not_found 로 요청이 실패한다. 그러면 결과 문서뿐 아니라 이전에는 별칭만 대상으로 해 성공하던 테이블 등 자산 문서의 FQN 도 바뀌지 않고, 재시도 큐에는 새 FQN 만 들어간다.",
+      "suggestion": "buildUpdateChildrenRequest 처럼 두 구현의 UpdateByQueryRequest 에 ignoreUnavailable(true) 를 지정하고, runReconciled 의 refresh 도 없는 인덱스를 건너뛰는지 함께 확인한다. 또는 결과 인덱스 갱신을 별도 요청으로 나눠 자산 문서 갱신에 영향을 주지 않게 한다."
+    }
+  ],
+  "manual_checks": [
+    "업그레이드한 환경에서 testCaseResult 색인을 다시 만든 뒤, 데이터 제품 필터를 건 \"Test Case Status\" 패널에 과거 결과가 나오는지 확인한다. 재색인 전에는 과거 결과가 계속 빠진다. 대문자나 공백이 있는 이름의 데이터 제품으로도 확인한다.",
+    "단위 테스트는 요청 내용만 확인하고 Painless 스크립트를 실행하지 않는다. 실제 Elasticsearch 와 OpenSearch 에서 테이블을 데이터 제품에 넣기, 빼기, 데이터 제품 이름 변경, 삭제를 한 번씩 하고 패널 값이 따라 바뀌는지 확인한다.",
+    "다른 데이터 제품으로 필터를 걸었을 때 결과가 섞이지 않는지, 도메인 필터의 값이 변경 전과 같은지 확인한다.",
+    "인시던트 패널(testCaseResolutionStatus 인덱스)도 testCase.dataProducts 로 거르지만 이번 변경 범위가 아니다. 데이터 제품 필터에서 값이 맞는지 확인하고, 0으로 나오면 별도 이슈로 다룬다.",
+    "테스트 결과가 매우 많은 테이블을 데이터 제품에 넣을 때 결과 문서 전체 갱신에 걸리는 시간과 색인 부하를 확인한다."
+  ]
+}
