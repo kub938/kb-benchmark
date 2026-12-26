@@ -1,0 +1,230 @@
+{
+ "mode": "before-fix",
+ "outcome": "accepted",
+ "tests": [
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.test.tsx",
+   "name": "shows Failed when the second metadata pipeline failed and the first succeeded",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-1"
+   ],
+   "description": "첫 번째 파이프라인이 성공해도 두 번째가 실패했으면 Pipeline 행은 \"Failed\"이고 헤더는 \"All clear\"가 아닙니다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"label.failed\"\nReceived: \"label.healthy\"\n    at Object.toBe (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.test.tsx:166:32)",
+   "cases": [
+    {
+     "name": "shows Failed when the second metadata pipeline failed and the first succeeded",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.test.tsx",
+   "name": "shows the result of another pipeline when the first one has never run",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-2"
+   ],
+   "description": "첫 번째 파이프라인이 한 번도 돌지 않았어도 다른 파이프라인의 성공이 \"Healthy\"로 보입니다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(received).toBeUndefined()\n\nReceived: {\"labelKey\": \"label.link-pipeline\", \"type\": \"linkPipeline\"}\n    at Object.toBeUndefined (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.test.tsx:177:25)",
+   "cases": [
+    {
+     "name": "shows the result of another pipeline when the first one has never run",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.test.tsx",
+   "name": "ranks a failed pipeline above partial success and success",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-3"
+   ],
+   "description": "여러 파이프라인 가운데 실패, 부분 성공·중지, 실행 중·대기, 성공 순으로 가장 나쁜 상태가 목록 위치와 관계없이 표시됩니다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"label.failed\"\nReceived: \"label.healthy\"\n    at Object.toBe (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.test.tsx:188:32)",
+   "cases": [
+    {
+     "name": "ranks a failed pipeline above partial success and success",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.test.tsx",
+   "name": "ranks a partially successful pipeline above running and success",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-3"
+   ],
+   "description": "여러 파이프라인 가운데 실패, 부분 성공·중지, 실행 중·대기, 성공 순으로 가장 나쁜 상태가 목록 위치와 관계없이 표시됩니다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"label.partial-success\"\nReceived: \"label.running\"\n    at Object.toBe (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.test.tsx:199:32)",
+   "cases": [
+    {
+     "name": "ranks a partially successful pipeline above running and success",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.test.tsx",
+   "name": "ranks a stopped pipeline above queued and success",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-3"
+   ],
+   "description": "여러 파이프라인 가운데 실패, 부분 성공·중지, 실행 중·대기, 성공 순으로 가장 나쁜 상태가 목록 위치와 관계없이 표시됩니다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"label.paused\"\nReceived: \"label.healthy\"\n    at Object.toBe (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.test.tsx:210:32)",
+   "cases": [
+    {
+     "name": "ranks a stopped pipeline above queued and success",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.test.tsx",
+   "name": "ranks a running pipeline above a successful one",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-3"
+   ],
+   "description": "여러 파이프라인 가운데 실패, 부분 성공·중지, 실행 중·대기, 성공 순으로 가장 나쁜 상태가 목록 위치와 관계없이 표시됩니다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"label.running\"\nReceived: \"label.healthy\"\n    at Object.toBe (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.test.tsx:220:32)",
+   "cases": [
+    {
+     "name": "ranks a running pipeline above a successful one",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.test.tsx",
+   "name": "judges each of several pipelines by its latest run only",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-3"
+   ],
+   "description": "여러 파이프라인을 비교할 때 과거 실패가 아니라 각 파이프라인의 최신 실행만 봅니다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "judges each of several pipelines by its latest run only",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.test.tsx",
+   "name": "finds a failed pipeline beyond the first hundred",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-4"
+   ],
+   "description": "101번째 파이프라인만 실패해도 Pipeline 행은 \"Failed\"입니다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"label.failed\"\nReceived: \"label.healthy\"\n    at Object.toBe (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.test.tsx:244:32)",
+   "cases": [
+    {
+     "name": "finds a failed pipeline beyond the first hundred",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.test.tsx",
+   "name": "asks to link a pipeline when the service has none",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-5"
+   ],
+   "description": "파이프라인이 없거나 모두 미실행이면 연결 안내가 나오고, 하나이면 최신 실행 상태가 보이며, 위젯의 모든 상태를 조회합니다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "asks to link a pipeline when the service has none",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.test.tsx",
+   "name": "asks to link a pipeline when none of several pipelines has run",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-5"
+   ],
+   "description": "파이프라인이 없거나 모두 미실행이면 연결 안내가 나오고, 하나이면 최신 실행 상태가 보이며, 위젯의 모든 상태를 조회합니다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "asks to link a pipeline when none of several pipelines has run",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.test.tsx",
+   "name": "shows the latest run of a single pipeline that failed before",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-5"
+   ],
+   "description": "파이프라인이 없거나 모두 미실행이면 연결 안내가 나오고, 하나이면 최신 실행 상태가 보이며, 위젯의 모든 상태를 조회합니다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "shows the latest run of a single pipeline that failed before",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.test.tsx",
+   "name": "fetches every health signal for a real table",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-5"
+   ],
+   "description": "파이프라인이 없거나 모두 미실행이면 연결 안내가 나오고, 하나이면 최신 실행 상태가 보이며, 위젯의 모든 상태를 조회합니다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "fetches every health signal for a real table",
+     "status": "passed"
+    }
+   ]
+  }
+ ],
+ "other_failures_in_test_files": [],
+ "related": {
+  "files": [],
+  "count": 0,
+  "new_failures": [],
+  "known_failures": []
+ },
+ "rejected_reasons": []
+}

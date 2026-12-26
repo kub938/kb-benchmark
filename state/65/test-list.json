@@ -1,0 +1,67 @@
+{
+  "unsupported": "",
+  "tests": [
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.test.tsx",
+      "names": [
+        "shows Failed when the second metadata pipeline failed and the first succeeded"
+      ],
+      "criteria": ["AC-1"],
+      "before_fix": "fail",
+      "description": "첫 번째 파이프라인이 성공해도 두 번째가 실패했으면 Pipeline 행은 \"Failed\"이고 헤더는 \"All clear\"가 아닙니다.",
+      "expected_failure": "첫 번째 파이프라인만 보아 \"Healthy\"가 나옵니다."
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.test.tsx",
+      "names": [
+        "shows the result of another pipeline when the first one has never run"
+      ],
+      "criteria": ["AC-2"],
+      "before_fix": "fail",
+      "description": "첫 번째 파이프라인이 한 번도 돌지 않았어도 다른 파이프라인의 성공이 \"Healthy\"로 보입니다.",
+      "expected_failure": "\"Healthy\" 대신 파이프라인 연결 안내가 나옵니다."
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.test.tsx",
+      "names": [
+        "ranks a failed pipeline above partial success and success",
+        "ranks a partially successful pipeline above running and success",
+        "ranks a stopped pipeline above queued and success",
+        "ranks a running pipeline above a successful one"
+      ],
+      "criteria": ["AC-3"],
+      "before_fix": "fail",
+      "description": "여러 파이프라인 가운데 실패, 부분 성공·중지, 실행 중·대기, 성공 순으로 가장 나쁜 상태가 목록 위치와 관계없이 표시됩니다.",
+      "expected_failure": "첫 번째 파이프라인의 상태(\"Healthy\" 또는 \"Running\")가 나옵니다."
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.test.tsx",
+      "names": ["judges each of several pipelines by its latest run only"],
+      "criteria": ["AC-3"],
+      "before_fix": "pass",
+      "description": "여러 파이프라인을 비교할 때 과거 실패가 아니라 각 파이프라인의 최신 실행만 봅니다.",
+      "expected_failure": ""
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.test.tsx",
+      "names": ["finds a failed pipeline beyond the first hundred"],
+      "criteria": ["AC-4"],
+      "before_fix": "fail",
+      "description": "101번째 파이프라인만 실패해도 Pipeline 행은 \"Failed\"입니다.",
+      "expected_failure": "첫 번째 파이프라인만 가져와 \"Healthy\"가 나옵니다."
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.test.tsx",
+      "names": [
+        "asks to link a pipeline when the service has none",
+        "asks to link a pipeline when none of several pipelines has run",
+        "shows the latest run of a single pipeline that failed before",
+        "fetches every health signal for a real table"
+      ],
+      "criteria": ["AC-5"],
+      "before_fix": "pass",
+      "description": "파이프라인이 없거나 모두 미실행이면 연결 안내가 나오고, 하나이면 최신 실행 상태가 보이며, 위젯의 모든 상태를 조회합니다.",
+      "expected_failure": ""
+    }
+  ]
+}
