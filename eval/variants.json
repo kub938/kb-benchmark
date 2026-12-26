@@ -1,1 +1,146 @@
-{}
+{
+ "57": [
+  {
+   "title": "단위가 없으면 간격 숫자도 빠짐",
+   "path": "openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSFreshness.java",
+   "old": "String.format(\"%d (no unit)\", frequency.getInterval())",
+   "new": "\"no unit\""
+  }
+ ],
+ "58": [
+  {
+   "title": "용어 처리가 실패하면 데이터 계약 처리를 건너뜀",
+   "path": "openmetadata-service/src/main/java/org/openmetadata/service/migration/utils/v1104/MigrationUtil.java",
+   "old": "    } finally {\n      totalMigrated += migrateDataContractEntityExtensionStatus();\n    }",
+   "new": "      totalMigrated += migrateDataContractEntityExtensionStatus();\n    } finally {\n      LOG.info(\"done\");\n    }"
+  }
+ ],
+ "59": [
+  {
+   "title": "관계 종류만 바뀌어도 참조 테이블을 다시 연결함",
+   "path": "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TableRepository.java",
+   "old": "addConstraintRelationship(origTable, newlyReferring);",
+   "new": "addConstraintRelationship(origTable, added);"
+  }
+ ],
+ "60": [
+  {
+   "title": "테이블을 볼 때도 컬럼으로 조회함",
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/Explore/EntitySummaryPanel/DataQualityTab/DataQualityTab.tsx",
+   "old": "generateEntityLink(entityFQN, isColumnDetailPanel)",
+   "new": "generateEntityLink(entityFQN, true)"
+  }
+ ],
+ "61": [
+  {
+   "title": "복원한 뒤에도 화면에는 삭제됨으로 남음",
+   "path": "openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/hooks/useTestSuiteDetailsPage.tsx",
+   "old": "        ...cached,\n        ...response,\n",
+   "new": "        ...response,\n        ...cached,\n"
+  }
+ ],
+ "62": [
+  {
+   "title": "소유자가 빈 목록이면 저장된 소유자를 읽지 않음",
+   "path": "openmetadata-service/src/main/java/org/openmetadata/service/alerting/audience/OwnerRecipientResolver.java",
+   "old": "return nullOrEmpty(entity.getOwners())\n",
+   "new": "return entity.getOwners() == null\n"
+  }
+ ],
+ "63": [
+  {
+   "title": "서버가 암호화한 올바른 비밀번호도 거절함",
+   "path": "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/SystemRepository.java",
+   "old": "        fernet.decrypt(password);\n      } catch (TokenValidationException | IllegalArgumentException undecryptable)",
+   "new": "        fernet.decrypt(password);\n        throw new IllegalArgumentException(\"x\");\n      } catch (TokenValidationException | IllegalArgumentException undecryptable)"
+  }
+ ],
+ "64": [
+  {
+   "title": "secret이 여러 개면 첫 번째만 넣음",
+   "path": "openmetadata-service/src/main/java/org/openmetadata/service/clients/pipeline/k8s/K8sPipelineClient.java",
+   "old": "k8sConfig.getImagePullSecrets().isEmpty() ? null : k8sConfig.getImagePullSecrets())\n            .command",
+   "new": "k8sConfig.getImagePullSecrets().isEmpty() ? null : k8sConfig.getImagePullSecrets().subList(0, 1))\n            .command"
+  }
+ ],
+ "65": [
+  {
+   "title": "일부 성공을 실패보다 나쁘게 봄",
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/AssetHealthWidget.utils.ts",
+   "old": "  AssetHealthTone.Warning,\n  AssetHealthTone.Error,\n];",
+   "new": "  AssetHealthTone.Error,\n  AssetHealthTone.Warning,\n];"
+  }
+ ],
+ "66": [
+  {
+   "title": "출력 포트에서만 상위 경로가 빠짐",
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/PortsLineageView/PortNode.component.tsx",
+   "old": "node={{ ...port, id,",
+   "new": "node={{ ...port, entityType: isInputPort ? port.entityType : undefined, id,"
+  }
+ ],
+ "67": [
+  {
+   "title": "RDFS 말고 다른 예약 IRI는 그대로 내보냄",
+   "path": "openmetadata-service/src/main/java/org/openmetadata/service/rdf/RelationshipTypeRdfWriter.java",
+   "old": "if (OwlEntityDeclarations.isBuiltIn(iri)) {\n        LOG.warn(\n            \"Relationship type '{}' names",
+   "new": "if (iri.startsWith(RDFS.getURI())) {\n        LOG.warn(\n            \"Relationship type '{}' names"
+  }
+ ],
+ "68": [
+  {
+   "title": "첫 파이프라인의 태스크에만 태그를 넣음",
+   "path": "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/PipelineRepository.java",
+   "old": "pipelines.stream().flatMap(pipeline -> listOrEmpty(pipeline.getTasks()).stream()).toList();",
+   "new": "pipelines.stream().limit(1).flatMap(pipeline -> listOrEmpty(pipeline.getTasks()).stream()).toList();"
+  }
+ ],
+ "69": [
+  {
+   "title": "테스트 케이스의 상태가 바뀌지 않음",
+   "path": "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestCaseResultRepository.java",
+   "old": "Set.of(\"testCaseStatus\", TEST_CASE_RESULT_FIELD);",
+   "new": "Set.of(TEST_CASE_RESULT_FIELD);"
+  }
+ ],
+ "70": [
+  {
+   "title": "200개까지만 처리함",
+   "path": "openmetadata-ui/src/main/resources/ui/src/rest/suggestionsAPI.ts",
+   "old": "  } while (after);\n\n  return tasks;",
+   "new": "  } while (after && tasks.length < 200);\n\n  return tasks;"
+  }
+ ],
+ "71": [
+  {
+   "title": "먼저 온 다른 작업의 응답만 보관함",
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/members/MembersImportForm.tsx",
+   "old": "        pendingResponsesRef.current.set(response.jobId, response);",
+   "new": "        if (pendingResponsesRef.current.size === 0) {\n          pendingResponsesRef.current.set(response.jobId, response);\n        }"
+  }
+ ],
+ "72": [
+  {
+   "title": "이름공간을 서비스에 연결해 두면 다른 카탈로그에 연결됨",
+   "path": "openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageEntityResolver.java",
+   "old": "      if (result == null && !databaseNamed) {\n        result = searchTableByFqnPattern(mappedService",
+   "new": "      if (result == null) {\n        result = searchTableByFqnPattern(mappedService"
+  }
+ ],
+ "75": [
+  {
+   "title": "결과 요약은 여전히 삭제된 것으로 기록함",
+   "path": "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestSuiteRepository.java",
+   "old": "        updated.setTestCaseResultSummary(original.getTestCaseResultSummary());\n      } else {",
+   "new": "        LOG.debug(\"put\");\n      } else {"
+  }
+ ],
+ "76": [
+  {
+   "title": "다른 사람이 태그를 더한 것은 알아채지 못함",
+   "path": "openmetadata-ui/src/main/resources/ui/src/pages/TableDetailsPageV1/TableDetailsPageV1.tsx",
+   "old": "if (!isEqual(getTagKeys(latest.tags), getTagKeys(seenTags))) {",
+   "new": "if (!getTagKeys(seenTags).every((key) => getTagKeys(latest.tags).includes(key))) {"
+  }
+ ]
+}

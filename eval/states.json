@@ -1,88 +1,74 @@
 {
  "57": [
-  "hunk",
-  "file"
+  "variant"
  ],
  "58": [
-  "hunk",
-  "file"
+  "variant"
  ],
  "59": [
-  "hunk",
-  "file"
+  "variant"
  ],
  "60": [
-  "before",
-  "reference",
-  "fix"
+  "hunk",
+  "file",
+  "variant"
  ],
  "61": [
-  "before",
-  "reference",
-  "fix"
+  "hunk",
+  "file",
+  "variant"
  ],
  "62": [
-  "hunk",
-  "file"
+  "variant"
  ],
  "63": [
-  "hunk",
-  "file"
+  "variant"
  ],
  "64": [
-  "hunk",
-  "file"
+  "variant"
  ],
  "65": [
-  "before",
-  "reference",
-  "fix"
+  "hunk",
+  "file",
+  "variant"
  ],
  "66": [
-  "hunk",
-  "file"
+  "variant"
  ],
  "67": [
-  "hunk",
-  "file"
+  "variant"
  ],
  "68": [
-  "hunk",
-  "file"
+  "variant"
  ],
  "69": [
-  "hunk",
-  "file"
+  "variant"
  ],
  "70": [
-  "before",
-  "reference",
-  "fix"
+  "hunk",
+  "file",
+  "variant"
  ],
  "71": [
-  "hunk",
-  "file"
+  "variant"
  ],
  "72": [
-  "hunk",
-  "file"
+  "variant"
  ],
  "73": [
-  "hunk",
-  "file"
+  "variant"
  ],
  "74": [
-  "before",
-  "reference",
-  "fix"
+  "hunk",
+  "file",
+  "variant"
  ],
  "75": [
-  "hunk",
-  "file"
+  "variant"
  ],
  "76": [
-  "before",
-  "reference",
-  "fix"
+  "hunk",
+  "file",
+  "variant"
  ]
 }
