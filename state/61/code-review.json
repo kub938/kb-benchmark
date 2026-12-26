@@ -1,0 +1,46 @@
+{
+  "verdict": "merge",
+  "summary": "두 상세 화면에서 복원 요청, 권한 확인, 성공·실패 처리가 모두 연결되어 이슈가 해결되므로 머지해도 됩니다. 다만 소프트 삭제된 소유자가 있는 스위트는 복원 직후 그 소유자가 화면에 나타나고 소유자 편집이 실패할 수 있어, 복원 응답을 합치는 부분은 고치는 것이 좋습니다.",
+  "criteria": [
+    {
+      "id": "AC-1",
+      "met": true,
+      "reason": "`TestSuiteDetailsPage.component.tsx` 가 `ManageButton` 에 `canRestore={canRestorePermission}` 와 `onRestoreEntity={handleRestore}` 를 넘긴다. 확인을 누르면 `handleRestore` 가 `restoreTestSuite(testSuiteId)` 를 한 번 불러 `PUT /dataQuality/testSuites/restore` 에 `{ id }` 를 보내며, 서버의 `TestSuiteResource.restoreTestSuite` 와 경로와 본문이 맞는다."
+    },
+    {
+      "id": "AC-2",
+      "met": true,
+      "reason": "observability 화면 `TestSuiteDetail.tsx` 도 같은 훅의 `canRestorePermission` 과 `handleRestore` 를 `ManageButton` 에 넘긴다."
+    },
+    {
+      "id": "AC-3",
+      "met": true,
+      "reason": "성공하면 `testSuiteQueryKey` 캐시에 응답을 합친다. 서버의 `updateDeleted()` 가 응답의 `deleted` 를 `false` 로 바꾸므로 복원 메뉴가 사라진다. 응답에 없는 필드는 캐시 값이 유지되고, 파이프라인 쿼리가 무효화되어 개수를 다시 조회하며, `true` 를 돌려주어 모달이 닫힌다. 응답에 들어 있는 `owners` 가 캐시를 덮어쓰는 문제는 findings 에 적었다."
+    },
+    {
+      "id": "AC-4",
+      "met": true,
+      "reason": "실패하면 `showErrorToast` 를 부르고 `false` 를 돌려준다. 캐시는 바뀌지 않고, `ManageButton.handleRestore` 는 결과가 `true` 일 때만 모달을 닫으므로 모달이 열린 채 남는다."
+    },
+    {
+      "id": "AC-5",
+      "met": true,
+      "reason": "`canRestorePermission` 은 `canEditAll`(EditAll 권한)이고, 거짓이면 `ManageButton` 의 `onClick` 이 모달을 열지 않는다. 서버도 `EntityResource.restoreEntity` 에서 `EDIT_ALL` 을 검사한다. 훅이 `useEntityPermissions` 에 `deleted` 를 넘기지 않으므로 삭제된 스위트에서도 권한자의 값이 거짓이 되지 않는다."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "medium",
+      "path": "openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/hooks/useTestSuiteDetailsPage.tsx",
+      "line": 716,
+      "problem": "복원 응답 전체를 캐시에 덮어써 소프트 삭제된 소유자까지 화면 데이터에 들어온다. 주석은 응답에 `owners`, `domains`, `tests` 가 없다고 하지만, 서버의 `EntityRepository.restoreLoadedEntity` 는 `setFieldsInternal(original, putFields, ALL)` 로 이 필드들을 채워 돌려주며 소유자는 삭제된 것까지 포함한다. 반면 화면의 조회 함수 `getTestSuiteByName` 은 PATCH 위치 오류를 막으려고 `includeRelations=owners:non-deleted` 로 삭제된 소유자를 뺀다(#30117). 테스트의 가짜 응답에는 `owners` 가 없어 드러나지 않는다.",
+      "scenario": "소유자가 Alice 와 소프트 삭제된 Bob 인 스위트를 복원하면, 숨겨져 있던 Bob 이 소유자로 나타난다. 새로고침하지 않고 소유자를 바꾸면 `compare(testSuite, updatedData)` 가 `/owners/1` 을 가리키는 패치를 만들 수 있는데, 서버는 삭제되지 않은 소유자(Alice)만 있는 목록에 적용하므로 배열 범위 오류로 저장이 실패한다. 새로고침하면 정상으로 돌아온다.",
+      "suggestion": "다른 상세 화면의 `handleToggleDelete` 처럼 바뀐 값만 반영한다. 예: `cached ? { ...cached, deleted: response.deleted, version: response.version, updatedAt: response.updatedAt, updatedBy: response.updatedBy } : cached`. 주석도 실제 응답에 맞게 고치고, 테스트의 가짜 응답에 삭제된 소유자를 넣어 확인한다."
+    }
+  ],
+  "manual_checks": [
+    "실제 서버에서 파이프라인이 있는 번들 스위트를 API 로 소프트 삭제한 뒤, 두 상세 화면에서 각각 복원해 파이프라인 탭의 개수와 목록이 새로고침 없이 돌아오는지 확인한다. 테스트에서는 `TestSuitePipelineTab` 이 가짜 컴포넌트라 `key` 로 다시 불러오는 동작은 확인되지 않았다.",
+    "파이프라인 탭을 연 채로 복원했을 때도 목록이 다시 조회되는지 확인한다.",
+    "이 저장소에 없는 AskCollate 화면도 같은 훅을 쓴다고 주석에 적혀 있으므로, 그 화면의 복원 메뉴는 따로 연결해야 하는지 확인한다."
+  ]
+}
