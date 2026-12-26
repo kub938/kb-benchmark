@@ -1,7 +1,7 @@
 {
   "issue": 103,
-  "revision": 0,
-  "status": "solution_ready",
+  "revision": 1,
+  "status": "waiting_review",
   "code_repo": "open-metadata/OpenMetadata",
   "code_sha": "fef58a01bf80d02c8e743522228e07424db074d2",
   "doc": "docs/issues/103-data-product-filter-status-zero.html",
@@ -9,5 +9,6 @@
   "solution_doc": "docs/solutions/103-data-product-filter-status-zero.html",
   "solution_url": "https://kub938.github.io/kb-benchmark/solutions/103-data-product-filter-status-zero.html",
   "approved": null,
-  "comment_id": 8099644393
+  "comment_id": 8099644393,
+  "blocked": ""
 }

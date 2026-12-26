@@ -1,0 +1,538 @@
+diff --git a/openmetadata-service/src/test/java/org/openmetadata/service/search/SearchRepositoryBehaviorTest.java b/openmetadata-service/src/test/java/org/openmetadata/service/search/SearchRepositoryBehaviorTest.java
+index 46f09aa7..6d47b665 100644
+--- a/openmetadata-service/src/test/java/org/openmetadata/service/search/SearchRepositoryBehaviorTest.java
++++ b/openmetadata-service/src/test/java/org/openmetadata/service/search/SearchRepositoryBehaviorTest.java
+@@ -138,6 +138,7 @@ import org.openmetadata.schema.type.TagLabel;
+ import org.openmetadata.schema.type.UsageDetails;
+ import org.openmetadata.schema.type.lineage.NodeInformation;
+ import org.openmetadata.schema.utils.JsonUtils;
++import org.openmetadata.schema.utils.ResultList;
+ import org.openmetadata.search.IndexMapping;
+ import org.openmetadata.search.IndexMappingLoader;
+ import org.openmetadata.service.Entity;
+@@ -8530,6 +8531,214 @@ class SearchRepositoryBehaviorTest {
+     verify(spyRepository).initializeVectorSearchService();
+   }
+ 
++  @Test
++  void addingATableToADataProductRefreshesItsTestResults() throws Exception {
++    final EntityReference finance = scopeReference(Entity.DATA_PRODUCT, "dp_finance");
++    final EntityReference marketing = scopeReference(Entity.DATA_PRODUCT, "dp_marketing");
++    final Table table = tableWithTestResults().withDataProducts(List.of(finance, marketing));
++    table.setChangeDescription(
++        changeDescription(
++                List.of(
++                    new FieldChange()
++                        .withName(Entity.FIELD_DATA_PRODUCTS)
++                        .withNewValue(JsonUtils.pojoToJson(List.of(marketing)))),
++                List.of(),
++                List.of())
++            .withPreviousVersion(1.0));
++
++    final String requests = testResultRequestsAfterUpdating(table);
++
++    assertTrue(
++        requests.contains("dp_marketing"),
++        () -> "No test result update carries the added data product: " + requests);
++  }
++
++  @Test
++  void removingATableFromADataProductRefreshesItsTestResults() throws Exception {
++    final EntityReference finance = scopeReference(Entity.DATA_PRODUCT, "dp_finance");
++    final EntityReference marketing = scopeReference(Entity.DATA_PRODUCT, "dp_marketing");
++    final Table table = tableWithTestResults().withDataProducts(List.of(finance));
++    table.setChangeDescription(
++        changeDescription(
++                List.of(),
++                List.of(),
++                List.of(
++                    new FieldChange()
++                        .withName(Entity.FIELD_DATA_PRODUCTS)
++                        .withOldValue(JsonUtils.pojoToJson(List.of(marketing)))))
++            .withPreviousVersion(1.0));
++
++    final String requests = testResultRequestsAfterUpdating(table);
++
++    assertTrue(
++        requests.contains("dataProducts"),
++        () -> "No test result update touches testCase.dataProducts: " + requests);
++  }
++
++  @Test
++  void changingTableDomainsStillRefreshesDomainsAndParentsOfTestResults() throws Exception {
++    final EntityReference engineering = scopeReference(Entity.DOMAIN, "domain_engineering");
++    final EntityReference sales = scopeReference(Entity.DOMAIN, "domain_sales");
++    final Table table = tableWithTestResults().withDomains(List.of(engineering, sales));
++    table.setChangeDescription(
++        changeDescription(
++                List.of(),
++                List.of(
++                    new FieldChange()
++                        .withName(Entity.FIELD_DOMAINS)
++                        .withNewValue(JsonUtils.pojoToJson(List.of(engineering, sales)))),
++                List.of())
++            .withPreviousVersion(1.0));
++
++    final String requests = testResultRequestsAfterUpdating(table);
++
++    assertTrue(requests.contains("domain_engineering"), requests);
++    assertTrue(requests.contains("domain_sales"), requests);
++    assertTrue(requests.contains("parent_database"), requests);
++    assertTrue(requests.contains("parent_service"), requests);
++  }
++
++  @Test
++  void deletingADataProductRemovesItFromTestResults() throws Exception {
++    final SearchRepository resultRepository = repositoryWithTestResultIndex();
++    final EntityInterface<?> dataProduct =
++        mockEntity(Entity.DATA_PRODUCT, UUID.randomUUID(), "revenue");
++
++    resultRepository.deleteEntityIndex(dataProduct);
++
++    final String requests = requestsToTestResultIndex();
++    assertTrue(
++        requests.contains("testCase.dataProducts"),
++        () -> "No test result update removes testCase.dataProducts: " + requests);
++    assertTrue(
++        requests.contains(dataProduct.getId().toString())
++            || requests.contains(dataProduct.getFullyQualifiedName()),
++        requests);
++  }
++
++  private SearchRepository repositoryWithTestResultIndex() {
++    final IndexMapping resultMapping =
++        IndexMapping.builder()
++            .indexName("test_case_result_search_index")
++            .alias(Entity.TEST_CASE_RESULT)
++            .childAliases(List.of())
++            .indexMappingFile("/elasticsearch/%s/test_case_result_index_mapping.json")
++            .build();
++    final SearchRepository resultRepository =
++        newRepository(
++            Map.of(
++                Entity.TABLE, TABLE_MAPPING,
++                Entity.DATA_PRODUCT, DATA_PRODUCT_MAPPING,
++                Entity.TEST_CASE_RESULT, resultMapping),
++            CLUSTER);
++    Entity.setSearchRepository(resultRepository);
++    return resultRepository;
++  }
++
++  private Table tableWithTestResults() {
++    // Entity registration normally fills these names; without them a real entity has no type.
++    EntityInterface.CANONICAL_ENTITY_NAME_MAP.put("table", Entity.TABLE);
++    EntityInterface.CANONICAL_ENTITY_NAME_MAP.put("testcase", Entity.TEST_CASE);
++    return new Table()
++        .withId(UUID.randomUUID())
++        .withName("orders")
++        .withFullyQualifiedName("svc.db.schema.orders")
++        .withVersion(1.1)
++        .withDatabase(scopeReference(Entity.DATABASE, "parent_database"))
++        .withService(scopeReference(Entity.DATABASE_SERVICE, "parent_service"));
++  }
++
++  private static EntityReference scopeReference(final String type, final String fqn) {
++    return new EntityReference()
++        .withId(UUID.randomUUID())
++        .withType(type)
++        .withName(fqn)
++        .withFullyQualifiedName(fqn);
++  }
++
++  @SuppressWarnings("unchecked")
++  private String testResultRequestsAfterUpdating(final Table table) throws Exception {
++    final SearchRepository resultRepository = repositoryWithTestResultIndex();
++    final TestCase testCase =
++        new TestCase()
++            .withId(UUID.randomUUID())
++            .withName("not_null")
++            .withFullyQualifiedName(table.getFullyQualifiedName() + ".not_null")
++            .withEntityLink("<#E::table::" + table.getFullyQualifiedName() + ">")
++            .withDomains(table.getDomains())
++            .withDataProducts(table.getDataProducts());
++
++    final var cases = mock(org.openmetadata.service.jdbi3.TestCaseRepository.class);
++    when(cases.listAfterKeyset(any(), anyInt(), any(), anyInt(), anyBoolean(), any()))
++        .thenReturn(new ResultList<>(List.of(testCase), (String) null, (String) null, 1));
++    when(cases.get(any(), anyList(), any(), any(Include.class))).thenReturn(List.of(testCase));
++    when(cases.getLinkedTablesForResults(anyList(), anyBoolean()))
++        .thenReturn(Map.of(table.getFullyQualifiedName(), table));
++    final Field repositories = Entity.class.getDeclaredField("ENTITY_REPOSITORY_MAP");
++    repositories.setAccessible(true);
++    ((Map<String, Object>) repositories.get(null)).put(Entity.TEST_CASE, cases);
++
++    final var results =
++        mock(org.openmetadata.service.jdbi3.TimeSeriesDAOs.TestCaseResultTimeSeriesDAO.class);
++    when(results.listResultIds(anyList(), anyString(), anyString(), Mockito.anyLong(), anyInt()))
++        .thenReturn(
++            List.of(
++                new org.openmetadata.service.jdbi3.TimeSeriesDAOs.TestCaseResultTimeSeriesDAO
++                    .ResultId("result-1", "case-hash", 1L)));
++    final CollectionDAO dao = mock(CollectionDAO.class);
++    when(dao.testCaseResultTimeSeriesDao()).thenReturn(results);
++
++    final SearchIndex tableIndex = mock(SearchIndex.class);
++    when(tableIndex.buildSearchIndexDoc()).thenReturn(new HashMap<>());
++    when(searchIndexFactory.buildIndex(eq(Entity.TABLE), any())).thenReturn(tableIndex);
++
++    final CollectionDAO previousDao = Entity.getCollectionDAO();
++    Entity.setCollectionDAO(dao);
++    try (MockedStatic<SettingsCache> settingsCache = columnIndexing(false)) {
++      resultRepository.updateEntityIndex(table);
++    } finally {
++      Entity.setCollectionDAO(previousDao);
++    }
++    return requestsToTestResultIndex();
++  }
++
++  private String requestsToTestResultIndex() {
++    final StringBuilder requests = new StringBuilder();
++    Mockito.mockingDetails(searchClient).getInvocations().stream()
++        .map(invocation -> invocation.getArguments())
++        .filter(
++            arguments ->
++                arguments.length > 0
++                    && describe(arguments[0])
++                        .replace("_", "")
++                        .toLowerCase(java.util.Locale.ROOT)
++                        .contains("testcaseresult"))
++        .forEach(arguments -> requests.append(describe(arguments)).append('\n'));
++    return requests.toString();
++  }
++
++  private static String describe(final Object value) {
++    final String description;
++    if (value == null) {
++      description = "";
++    } else if (value instanceof String text) {
++      description = text;
++    } else if (value instanceof Map.Entry<?, ?> entry) {
++      description = describe(entry.getKey()) + " " + describe(entry.getValue());
++    } else if (value instanceof Map<?, ?> map) {
++      description = describe(map.entrySet());
++    } else if (value instanceof Object[] array) {
++      description = describe(java.util.Arrays.asList(array));
++    } else if (value instanceof Iterable<?> items) {
++      final StringBuilder joined = new StringBuilder();
++      items.forEach(item -> joined.append(describe(item)).append(' '));
++      description = joined.toString();
++    } else {
++      description = JsonUtils.pojoToJson(value);
++    }
++    return description;
++  }
++
+   private SearchRepository newRepository(
+       Map<String, IndexMapping> entityIndexMap, String clusterAlias) {
+     return newRepository(
+diff --git a/openmetadata-service/src/test/java/org/openmetadata/service/search/TestCaseResultIndexMappingTest.java b/openmetadata-service/src/test/java/org/openmetadata/service/search/TestCaseResultIndexMappingTest.java
+index a1d23798..411f50e4 100644
+--- a/openmetadata-service/src/test/java/org/openmetadata/service/search/TestCaseResultIndexMappingTest.java
++++ b/openmetadata-service/src/test/java/org/openmetadata/service/search/TestCaseResultIndexMappingTest.java
+@@ -32,6 +32,17 @@ class TestCaseResultIndexMappingTest {
+     assertEquals("keyword", result.at("/testCase/properties/id/type").asText());
+   }
+ 
++  @ParameterizedTest
++  @EnumSource(IndexMappingLanguage.class)
++  void resultDataProductFiltersUseKeywordFields(final IndexMappingLanguage language)
++      throws IOException {
++    final JsonNode result = properties(language, "test_case_result");
++    final String dataProducts = "/testCase/properties/dataProducts/properties";
++    assertEquals(
++        "keyword", result.at(dataProducts + "/fullyQualifiedName/type").asText(), language.value());
++    assertEquals("keyword", result.at(dataProducts + "/id/type").asText(), language.value());
++  }
++
+   private JsonNode properties(final IndexMappingLanguage language, final String index)
+       throws IOException {
+     final String path =
+diff --git a/openmetadata-service/src/test/java/org/openmetadata/service/search/elasticsearch/ElasticSearchEntityManagerUpdateByQueryRetryTest.java b/openmetadata-service/src/test/java/org/openmetadata/service/search/elasticsearch/ElasticSearchEntityManagerUpdateByQueryRetryTest.java
+index b7602dc9..a5ffe551 100644
+--- a/openmetadata-service/src/test/java/org/openmetadata/service/search/elasticsearch/ElasticSearchEntityManagerUpdateByQueryRetryTest.java
++++ b/openmetadata-service/src/test/java/org/openmetadata/service/search/elasticsearch/ElasticSearchEntityManagerUpdateByQueryRetryTest.java
+@@ -8,6 +8,7 @@ import static org.mockito.ArgumentMatchers.anyString;
+ import static org.mockito.ArgumentMatchers.argThat;
+ import static org.mockito.ArgumentMatchers.eq;
+ import static org.mockito.ArgumentMatchers.isNull;
++import static org.mockito.Mockito.atLeastOnce;
+ import static org.mockito.Mockito.doReturn;
+ import static org.mockito.Mockito.mock;
+ import static org.mockito.Mockito.mockStatic;
+@@ -28,6 +29,7 @@ import es.co.elastic.clients.json.JsonData;
+ import java.io.IOException;
+ import java.util.Arrays;
+ import java.util.List;
++import java.util.Locale;
+ import java.util.Map;
+ import java.util.function.Consumer;
+ import java.util.function.Function;
+@@ -38,6 +40,7 @@ import org.junit.jupiter.api.BeforeEach;
+ import org.junit.jupiter.api.Test;
+ import org.mockito.ArgumentCaptor;
+ import org.mockito.MockedStatic;
++import org.openmetadata.search.IndexMapping;
+ import org.openmetadata.service.Entity;
+ import org.openmetadata.service.search.SearchIndexRetryQueue;
+ import org.openmetadata.service.search.SearchRepository;
+@@ -77,6 +80,48 @@ class ElasticSearchEntityManagerUpdateByQueryRetryTest {
+     verify(indices).refresh(any(Function.class));
+   }
+ 
++  @Test
++  void renamingADataProductAlsoRenamesItInTestResults() throws Exception {
++    final SearchRepository search = Entity.getSearchRepository();
++    final IndexMapping results =
++        IndexMapping.builder()
++            .indexName("test_case_result_search_index")
++            .alias(Entity.TEST_CASE_RESULT)
++            .childAliases(List.of())
++            .build();
++    when(search.getIndexMapping(Entity.TEST_CASE_RESULT)).thenReturn(results);
++    when(search.getWriteIndexNames(results))
++        .thenReturn(List.of("test_case_result_search_index"));
++    indicesHoldingMatches("test_case_result_search_index");
++    final UpdateByQueryResponse clean = response(1, 0);
++    when(client.updateByQuery(any(UpdateByQueryRequest.class))).thenReturn(clean);
++
++    new ElasticSearchEntityManager(client).updateDataProductReferences("dp.old", "dp.renamed");
++
++    final ArgumentCaptor<UpdateByQueryRequest> requests =
++        ArgumentCaptor.forClass(UpdateByQueryRequest.class);
++    verify(client, atLeastOnce()).updateByQuery(requests.capture());
++    final List<UpdateByQueryRequest> toResults =
++        requests.getAllValues().stream()
++            .filter(
++                request ->
++                    String.join(",", request.index())
++                        .replace("_", "")
++                        .toLowerCase(Locale.ROOT)
++                        .contains("testcaseresult"))
++            .toList();
++    assertTrue(!toResults.isEmpty(), "The rename never reaches the test result index");
++    assertTrue(
++        toResults.stream()
++            .anyMatch(
++                request ->
++                    String.valueOf(request.query())
++                            .contains("testCase.dataProducts.fullyQualifiedName")
++                        && String.valueOf(request.script()).contains("testCase")
++                        && String.valueOf(request.script()).contains("dp.renamed")),
++        "No update renames testCase.dataProducts in the test result index");
++  }
++
+   @Test
+   void theHelpersThatAbortedOnAConflictNowProceed() throws Exception {
+     indicesHoldingMatches("table_search_index");
+diff --git a/openmetadata-service/src/test/java/org/openmetadata/service/search/indexes/CustomIndexTest.java b/openmetadata-service/src/test/java/org/openmetadata/service/search/indexes/CustomIndexTest.java
+index 6c4304c0..c3aeaa1c 100644
+--- a/openmetadata-service/src/test/java/org/openmetadata/service/search/indexes/CustomIndexTest.java
++++ b/openmetadata-service/src/test/java/org/openmetadata/service/search/indexes/CustomIndexTest.java
+@@ -32,6 +32,7 @@ import org.openmetadata.schema.type.Column;
+ import org.openmetadata.schema.type.ColumnDataType;
+ import org.openmetadata.schema.type.EntityReference;
+ import org.openmetadata.schema.type.TagLabel;
++import org.openmetadata.schema.utils.JsonUtils;
+ import org.openmetadata.service.Entity;
+ import org.openmetadata.service.exception.EntityNotFoundException;
+ import org.openmetadata.service.jdbi3.CollectionDAO;
+@@ -331,6 +332,120 @@ class CustomIndexTest {
+     assertEquals(List.of(domain), result.get("domains"));
+   }
+ 
++  @Test
++  void testTestCaseResultIndex_carriesDataProductsInheritedFromTable() {
++    TestCaseResult tcr =
++        new TestCaseResult().withTimestamp(12345L).withTestCaseFQN("svc.db.sc.t.myTest");
++    List<EntityReference> dataProducts =
++        List.of(reference("dataProduct", "finance"), reference("dataProduct", "marketing"));
++
++    // Like the repositories, the lookups only return data products when they are requested.
++    entityStaticMock
++        .when(() -> Entity.getEntityByName(eq(Entity.TEST_CASE), anyString(), anyString(), any()))
++        .thenAnswer(
++            call ->
++                new TestCase()
++                    .withId(UUID.randomUUID())
++                    .withName("myTest")
++                    .withFullyQualifiedName("svc.db.sc.t.myTest")
++                    .withEntityLink("<#E::table::svc.db.sc.t>")
++                    .withDataProducts(
++                        requestsDataProducts(call.getArgument(2)) ? dataProducts : null));
++    entityStaticMock
++        .when(() -> Entity.getEntityByName(eq(Entity.TABLE), anyString(), anyString(), any()))
++        .thenAnswer(
++            call ->
++                new Table()
++                    .withId(UUID.randomUUID())
++                    .withName("t")
++                    .withDataProducts(
++                        requestsDataProducts(call.getArgument(2)) ? dataProducts : null));
++
++    Map<String, Object> result =
++        new TestCaseResultIndex(tcr).buildSearchIndexDocInternal(new HashMap<>());
++
++    Map<String, Object> embeddedTestCase = (Map<String, Object>) result.get("testCase");
++    Object indexed = embeddedTestCase.get("dataProducts");
++    assertNotNull(indexed, "testCase.dataProducts is missing from the result document");
++    assertEquals(
++        List.of("finance", "marketing"),
++        JsonUtils.readOrConvertValues(indexed, EntityReference.class).stream()
++            .map(EntityReference::getFullyQualifiedName)
++            .sorted()
++            .toList());
++  }
++
++  @Test
++  void testTestCaseResultIndex_keepsDomainsAndParentsWithoutDataProducts() {
++    TestCaseResult tcr =
++        new TestCaseResult().withTimestamp(12345L).withTestCaseFQN("svc.db.sc.t.myTest");
++    List<EntityReference> domains =
++        List.of(reference("domain", "engineering"), reference("domain", "sales"));
++    EntityReference database = reference("database", "svc.db");
++    EntityReference schema = reference("databaseSchema", "svc.db.sc");
++    EntityReference service = reference("databaseService", "svc");
++    TestCase testCase =
++        new TestCase()
++            .withId(UUID.randomUUID())
++            .withName("myTest")
++            .withFullyQualifiedName("svc.db.sc.t.myTest")
++            .withEntityLink("<#E::table::svc.db.sc.t>")
++            .withDomains(domains);
++    Table table =
++        new Table()
++            .withId(UUID.randomUUID())
++            .withName("t")
++            .withFullyQualifiedName("svc.db.sc.t")
++            .withDomains(domains)
++            .withDatabase(database)
++            .withDatabaseSchema(schema)
++            .withService(service);
++    entityStaticMock
++        .when(() -> Entity.getEntityByName(eq(Entity.TEST_CASE), anyString(), anyString(), any()))
++        .thenReturn(testCase);
++    entityStaticMock
++        .when(() -> Entity.getEntityByName(eq(Entity.TABLE), anyString(), anyString(), any()))
++        .thenReturn(table);
++
++    Map<String, Object> result =
++        new TestCaseResultIndex(tcr).buildSearchIndexDocInternal(new HashMap<>());
++
++    Map<String, Object> embeddedTestCase = (Map<String, Object>) result.get("testCase");
++    assertEquals(identities(domains), identities(embeddedTestCase.get("domains")));
++    assertEquals(identities(domains), identities(result.get("domains")));
++    assertEquals(identity(database), identity(result.get("database")));
++    assertEquals(identity(schema), identity(result.get("databaseSchema")));
++    assertEquals(identity(service), identity(result.get("service")));
++    assertEquals(
++        table.getId(),
++        JsonUtils.convertValue(result.get("table"), EntityReference.class).getId());
++  }
++
++  private static List<String> identities(Object references) {
++    return JsonUtils.readOrConvertValues(references, EntityReference.class).stream()
++        .map(CustomIndexTest::identity)
++        .sorted()
++        .toList();
++  }
++
++  private static String identity(Object reference) {
++    EntityReference entityReference = JsonUtils.convertValue(reference, EntityReference.class);
++    return entityReference.getId() + " " + entityReference.getFullyQualifiedName();
++  }
++
++  private static EntityReference reference(String type, String fqn) {
++    return new EntityReference()
++        .withId(UUID.randomUUID())
++        .withType(type)
++        .withName(fqn)
++        .withFullyQualifiedName(fqn);
++  }
++
++  private static boolean requestsDataProducts(Object fields) {
++    String requested = String.valueOf(fields);
++    return requested.contains("dataProducts") || "*".equals(requested);
++  }
++
+   @Test
+   void testTestCaseResultIndex_getEntityTypeName() {
+     TestCaseResult tcr = new TestCaseResult();
+diff --git a/openmetadata-service/src/test/java/org/openmetadata/service/search/opensearch/OpenSearchEntityManagerUpdateByQueryRetryTest.java b/openmetadata-service/src/test/java/org/openmetadata/service/search/opensearch/OpenSearchEntityManagerUpdateByQueryRetryTest.java
+index 3bbba672..9bc67a11 100644
+--- a/openmetadata-service/src/test/java/org/openmetadata/service/search/opensearch/OpenSearchEntityManagerUpdateByQueryRetryTest.java
++++ b/openmetadata-service/src/test/java/org/openmetadata/service/search/opensearch/OpenSearchEntityManagerUpdateByQueryRetryTest.java
+@@ -8,6 +8,7 @@ import static org.mockito.ArgumentMatchers.anyString;
+ import static org.mockito.ArgumentMatchers.argThat;
+ import static org.mockito.ArgumentMatchers.eq;
+ import static org.mockito.ArgumentMatchers.isNull;
++import static org.mockito.Mockito.atLeastOnce;
+ import static org.mockito.Mockito.doReturn;
+ import static org.mockito.Mockito.mock;
+ import static org.mockito.Mockito.mockStatic;
+@@ -19,6 +20,7 @@ import static org.mockito.Mockito.when;
+ import java.io.IOException;
+ import java.util.Arrays;
+ import java.util.List;
++import java.util.Locale;
+ import java.util.Map;
+ import java.util.function.Function;
+ import java.util.stream.IntStream;
+@@ -28,6 +30,7 @@ import org.junit.jupiter.api.BeforeEach;
+ import org.junit.jupiter.api.Test;
+ import org.mockito.ArgumentCaptor;
+ import org.mockito.MockedStatic;
++import org.openmetadata.search.IndexMapping;
+ import org.openmetadata.service.Entity;
+ import org.openmetadata.service.search.SearchIndexRetryQueue;
+ import org.openmetadata.service.search.SearchRepository;
+@@ -77,6 +80,50 @@ class OpenSearchEntityManagerUpdateByQueryRetryTest {
+     verify(indices).refresh(any(Function.class));
+   }
+ 
++  @Test
++  void renamingADataProductAlsoRenamesItInTestResults() throws Exception {
++    final SearchRepository search = Entity.getSearchRepository();
++    final IndexMapping results =
++        IndexMapping.builder()
++            .indexName("test_case_result_search_index")
++            .alias(Entity.TEST_CASE_RESULT)
++            .childAliases(List.of())
++            .build();
++    when(search.getIndexMapping(Entity.TEST_CASE_RESULT)).thenReturn(results);
++    when(search.getWriteIndexNames(results))
++        .thenReturn(List.of("test_case_result_search_index"));
++    indicesHoldingMatches("test_case_result_search_index");
++    final UpdateByQueryResponse clean = response(1, 0);
++    when(client.updateByQuery(any(UpdateByQueryRequest.class))).thenReturn(clean);
++
++    new OpenSearchEntityManager(client).updateDataProductReferences("dp.old", "dp.renamed");
++
++    final ArgumentCaptor<UpdateByQueryRequest> requests =
++        ArgumentCaptor.forClass(UpdateByQueryRequest.class);
++    verify(client, atLeastOnce()).updateByQuery(requests.capture());
++    final List<UpdateByQueryRequest> toResults =
++        requests.getAllValues().stream()
++            .filter(
++                request ->
++                    String.join(",", request.index())
++                        .replace("_", "")
++                        .toLowerCase(Locale.ROOT)
++                        .contains("testcaseresult"))
++            .toList();
++    assertTrue(!toResults.isEmpty(), "The rename never reaches the test result index");
++    assertTrue(
++        toResults.stream()
++            .anyMatch(
++                request ->
++                    request
++                            .query()
++                            .toJsonString()
++                            .contains("testCase.dataProducts.fullyQualifiedName")
++                        && request.script().toJsonString().contains("testCase")
++                        && request.script().toJsonString().contains("dp.renamed")),
++        "No update renames testCase.dataProducts in the test result index");
++  }
++
+   @Test
+   void aPrefixRenameNestingUnderItselfIsNotReplayed() throws Exception {
+     indicesHoldingMatches("table_search_index");

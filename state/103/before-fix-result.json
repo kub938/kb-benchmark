@@ -1,0 +1,192 @@
+{
+ "mode": "before-fix",
+ "outcome": "accepted",
+ "tests": [
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/search/indexes/CustomIndexTest.java",
+   "name": "testTestCaseResultIndex_carriesDataProductsInheritedFromTable",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-1"
+   ],
+   "description": "테이블이 속한 데이터 제품(둘 이상 포함)이 테스트 결과 검색 문서의 testCase.dataProducts 에 그대로 담긴다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "testCase.dataProducts is missing from the result document ==> expected: not <null>\norg.opentest4j.AssertionFailedError: testCase.dataProducts is missing from the result document ==> expected: not <null>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertNotNull.failNull(AssertNotNull.java:49)\n\tat org.junit.jupiter.api.AssertNotNull.assertNotNull(AssertNotNull.java:35)\n\tat org.junit.jupiter.api.Assertions.assertNotNull(Assertions.java:312)\n\tat org.openmetadata.service.search.indexes.CustomIndexTest.testTestCaseResultIndex_carriesDataProductsInheritedFromTable(CustomIndexTest.java:369)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "testTestCaseResultIndex_carriesDataProductsInheritedFromTable",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/search/TestCaseResultIndexMappingTest.java",
+   "name": "resultDataProductFiltersUseKeywordFields",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-2"
+   ],
+   "description": "모든 언어의 테스트 결과 인덱스 매핑에서 testCase.dataProducts 의 fullyQualifiedName 과 id 가 keyword 이다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "EN ==> expected: <keyword> but was: <>\norg.opentest4j.AssertionFailedError: EN ==> expected: <keyword> but was: <>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)\n\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)\n\tat org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)\n\tat org.openmetadata.service.search.TestCaseResultIndexMappingTest.resultDataProductFiltersUseKeywordFields(TestCaseResultIndexMappingTest.java:41)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)\n\tat java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)\n\tat java.base/java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:179)\n\tat java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)\n\tat java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)\n\tat java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)\n\tat java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)\n\tat java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)\n\tat java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)\n\tat java.base/java.util.Iterator.forEachRemaining(Iterator.java:133)\n\tat java.base/java.util.Spliterators$IteratorSpliterator.forEachRemaining(Spliterators.java:1939)\n\tat java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)\n\tat java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)\n\tat java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)\n\tat java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)\n\tat java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)\n\tat java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)\n\tat java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)\n\tat java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)\n\tat java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)\n\tat java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)\n\tat java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)\n\tat java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)\n\tat java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)\n\tat java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)\n\tat java.base/java.util.stream.ReferencePipeline$7$1.accept(Refe",
+   "cases": [
+    {
+     "name": "resultDataProductFiltersUseKeywordFields(IndexMappingLanguage)[1]",
+     "status": "failed"
+    },
+    {
+     "name": "resultDataProductFiltersUseKeywordFields(IndexMappingLanguage)[2]",
+     "status": "failed"
+    },
+    {
+     "name": "resultDataProductFiltersUseKeywordFields(IndexMappingLanguage)[3]",
+     "status": "failed"
+    },
+    {
+     "name": "resultDataProductFiltersUseKeywordFields(IndexMappingLanguage)[4]",
+     "status": "failed"
+    },
+    {
+     "name": "resultDataProductFiltersUseKeywordFields(IndexMappingLanguage)[5]",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/search/SearchRepositoryBehaviorTest.java",
+   "name": "addingATableToADataProductRefreshesItsTestResults",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-3"
+   ],
+   "description": "테이블을 데이터 제품에 넣거나 빼면 이미 색인된 테스트 결과 문서를 갱신하는 요청이 나간다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "No test result update carries the added data product:  ==> expected: <true> but was: <false>\norg.opentest4j.AssertionFailedError: No test result update carries the added data product:  ==> expected: <true> but was: <false>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)\n\tat org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:42)\n\tat org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:191)\n\tat org.openmetadata.service.search.SearchRepositoryBehaviorTest.addingATableToADataProductRefreshesItsTestResults(SearchRepositoryBehaviorTest.java:8551)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "addingATableToADataProductRefreshesItsTestResults",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/search/SearchRepositoryBehaviorTest.java",
+   "name": "removingATableFromADataProductRefreshesItsTestResults",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-3"
+   ],
+   "description": "테이블을 데이터 제품에 넣거나 빼면 이미 색인된 테스트 결과 문서를 갱신하는 요청이 나간다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "No test result update touches testCase.dataProducts:  ==> expected: <true> but was: <false>\norg.opentest4j.AssertionFailedError: No test result update touches testCase.dataProducts:  ==> expected: <true> but was: <false>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)\n\tat org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:42)\n\tat org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:191)\n\tat org.openmetadata.service.search.SearchRepositoryBehaviorTest.removingATableFromADataProductRefreshesItsTestResults(SearchRepositoryBehaviorTest.java:8573)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "removingATableFromADataProductRefreshesItsTestResults",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/search/SearchRepositoryBehaviorTest.java",
+   "name": "deletingADataProductRemovesItFromTestResults",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-4"
+   ],
+   "description": "데이터 제품을 삭제하면 테스트 결과 인덱스의 testCase.dataProducts 에서 해당 항목을 제거하는 요청이 나간다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "No test result update removes testCase.dataProducts:  ==> expected: <true> but was: <false>\norg.opentest4j.AssertionFailedError: No test result update removes testCase.dataProducts:  ==> expected: <true> but was: <false>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)\n\tat org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:42)\n\tat org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:191)\n\tat org.openmetadata.service.search.SearchRepositoryBehaviorTest.deletingADataProductRemovesItFromTestResults(SearchRepositoryBehaviorTest.java:8610)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "deletingADataProductRemovesItFromTestResults",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/search/elasticsearch/ElasticSearchEntityManagerUpdateByQueryRetryTest.java",
+   "name": "renamingADataProductAlsoRenamesItInTestResults",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-4"
+   ],
+   "description": "Elasticsearch 에서 데이터 제품 이름을 바꾸면 테스트 결과 인덱스의 testCase.dataProducts FQN 도 바꾸는 요청이 나간다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "The rename never reaches the test result index ==> expected: <true> but was: <false>\norg.opentest4j.AssertionFailedError: The rename never reaches the test result index ==> expected: <true> but was: <false>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)\n\tat org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)\n\tat org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)\n\tat org.openmetadata.service.search.elasticsearch.ElasticSearchEntityManagerUpdateByQueryRetryTest.renamingADataProductAlsoRenamesItInTestResults(ElasticSearchEntityManagerUpdateByQueryRetryTest.java:113)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "renamingADataProductAlsoRenamesItInTestResults",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/search/opensearch/OpenSearchEntityManagerUpdateByQueryRetryTest.java",
+   "name": "renamingADataProductAlsoRenamesItInTestResults",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-4"
+   ],
+   "description": "OpenSearch 에서 데이터 제품 이름을 바꾸면 테스트 결과 인덱스의 testCase.dataProducts FQN 도 바꾸는 요청이 나간다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "The rename never reaches the test result index ==> expected: <true> but was: <false>\norg.opentest4j.AssertionFailedError: The rename never reaches the test result index ==> expected: <true> but was: <false>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)\n\tat org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)\n\tat org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)\n\tat org.openmetadata.service.search.opensearch.OpenSearchEntityManagerUpdateByQueryRetryTest.renamingADataProductAlsoRenamesItInTestResults(OpenSearchEntityManagerUpdateByQueryRetryTest.java:113)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "renamingADataProductAlsoRenamesItInTestResults",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/search/indexes/CustomIndexTest.java",
+   "name": "testTestCaseResultIndex_keepsDomainsAndParentsWithoutDataProducts",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-5"
+   ],
+   "description": "데이터 제품이 없는 테이블의 결과 문서는 도메인과 테이블·데이터베이스·서비스 정보를 지금처럼 담는다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "testTestCaseResultIndex_keepsDomainsAndParentsWithoutDataProducts",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/search/SearchRepositoryBehaviorTest.java",
+   "name": "changingTableDomainsStillRefreshesDomainsAndParentsOfTestResults",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-5"
+   ],
+   "description": "테이블의 도메인이 바뀌면 결과 문서의 도메인과 데이터베이스·서비스 정보를 갱신하는 요청이 지금처럼 나간다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "changingTableDomainsStillRefreshesDomainsAndParentsOfTestResults",
+     "status": "passed"
+    }
+   ]
+  }
+ ],
+ "other_failures_in_test_files": [],
+ "related": {
+  "files": [],
+  "count": 0,
+  "new_failures": [],
+  "known_failures": []
+ },
+ "rejected_reasons": []
+}

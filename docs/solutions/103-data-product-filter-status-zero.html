@@ -90,7 +90,7 @@
   <div class="meta"><span><a href="https://github.com/kub938/kb-benchmark/issues/103">이슈 #103</a></span><span><a href="https://kub938.github.io/kb-benchmark/issues/103-data-product-filter-status-zero.html">이슈 설명 문서</a></span><span>분석한 코드 <a href="https://github.com/open-metadata/OpenMetadata/tree/fef58a01bf80d02c8e743522228e07424db074d2"><code>fef58a01b</code></a></span></div>
   <p class="kind">해결 방안</p>
   <h1>데이터 제품으로 필터를 걸면 &quot;Test Case Status&quot;가 항상 0으로 나옴</h1>
-<p class="lead">테스트 결과 검색 문서에도 테이블의 데이터 제품 정보를 넣고, 데이터 제품 구성·이름이 바뀌거나 삭제되면 기존 결과 문서까지 함께 갱신합니다.</p><nav><a href="#solution">해결 방안</a><a href="#impact">영향을 받는 곳</a><a href="#criteria">통과 기준</a><a href="#tests">테스트 코드</a><a href="#questions">정할 것 2개</a><a href="#feedback">문서 의견</a></nav>
+<p class="lead">테스트 결과 검색 문서에도 테이블의 데이터 제품 정보를 넣고, 데이터 제품 구성·이름이 바뀌거나 삭제되면 기존 결과 문서까지 함께 갱신합니다.</p><nav><a href="#solution">해결 방안</a><a href="#impact">영향을 받는 곳</a><a href="#criteria">통과 기준</a><a href="#tests">테스트 코드</a><a href="#questions">정할 것 2개</a><a href="#review">사용자 검토</a><a href="#feedback">문서 의견</a></nav>
 <section id="solution"><h2>해결 방안</h2>
 <h3>원인</h3><p>&quot;Test Case Status&quot; 패널은 testCaseResult 인덱스를 testCase.dataProducts.fullyQualifiedName 조건으로 조회하는데, 결과 문서에는 이 값이 없다.</p><p><a class="loc" href="https://github.com/open-metadata/OpenMetadata/blob/fef58a01bf80d02c8e743522228e07424db074d2/openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/TestCaseResultIndex.java#L56-L61" title="openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/TestCaseResultIndex.java">TestCaseResultIndex.java:56-61</a> 이 테스트 케이스를 읽을 때 dataProducts 를 요청하지 않아 테이블에서 상속되는 값도 빠진다.</p><p><a class="loc" href="https://github.com/open-metadata/OpenMetadata/blob/fef58a01bf80d02c8e743522228e07424db074d2/openmetadata-spec/src/main/resources/elasticsearch/en/test_case_result_index_mapping.json#L189" title="openmetadata-spec/src/main/resources/elasticsearch/en/test_case_result_index_mapping.json">test_case_result_index_mapping.json:189</a> 의 testCase 객체에는 dataProducts 매핑도 없다.</p><p>또한 기존 결과 문서를 다시 맞추는 조건(<a class="loc" href="https://github.com/open-metadata/OpenMetadata/blob/fef58a01bf80d02c8e743522228e07424db074d2/openmetadata-service/src/main/java/org/openmetadata/service/search/SearchRepository.java#L5608-L5613" title="openmetadata-service/src/main/java/org/openmetadata/service/search/SearchRepository.java">SearchRepository.java:5608-5613</a>)이 도메인과 테스트 대상 변경만 보므로, 색인 코드만 고치면 데이터 제품에 나중에 넣은 테이블의 과거 결과는 계속 빠진다.</p>
 <h3>고치는 방법</h3><p>결과 문서를 만들 때 테스트 케이스의 dataProducts(없으면 테이블에서 상속)를 함께 읽어 testCase.dataProducts 에 넣고, 다섯 개 언어의 매핑에 필드를 추가한다.</p><p>이미 색인된 결과는 기존의 도메인 재조정 흐름(TestCaseResultDomains)을 넓혀 데이터 제품 할당·해제 때도 갱신한다.</p><p>데이터 제품 이름 변경과 삭제는 현재 결과 인덱스에 닿지 않으므로 그 경로에 결과 인덱스를 추가한다.</p><p>화면의 쿼리는 그대로 둔다.</p>
@@ -99,9 +99,619 @@
 <details><summary>바꿀 파일 <span class="count">12개</span></summary><ul class="rows"><li><strong class="file">TestCaseResultIndex.java</strong><span class="folder">openmetadata-service/src/main/java/org/openmetadata/service/search/indexes</span><p>테스트 케이스를 읽는 필드 목록에 dataProducts 를 추가한다.</p><div class="why"><b>이유</b><div><p>이 필드를 요청해야 테이블에서 상속한 데이터 제품이 testCase 객체에 담긴다.</p></div></div></li><li><strong class="file">test_case_result_index_mapping.json</strong><span class="folder">openmetadata-spec/src/main/resources/elasticsearch/en</span><p>testCase.dataProducts 매핑을 추가한다(fullyQualifiedName 과 id 는 keyword).</p><div class="why"><b>이유</b><div><p>term 필터와 id 기준 삭제가 정확히 일치하려면 keyword 매핑이 필요하다.</p></div></div></li><li><strong class="file">test_case_result_index_mapping.json</strong><span class="folder">openmetadata-spec/src/main/resources/elasticsearch/ko</span><p>en 과 같은 testCase.dataProducts 매핑을 추가한다.</p><div class="why"><b>이유</b><div><p>한국어 색인 설정에서도 같은 필터가 동작해야 한다.</p></div></div></li><li><strong class="file">test_case_result_index_mapping.json</strong><span class="folder">openmetadata-spec/src/main/resources/elasticsearch/jp</span><p>en 과 같은 testCase.dataProducts 매핑을 추가한다.</p><div class="why"><b>이유</b><div><p>일본어 색인 설정에서도 같은 필터가 동작해야 한다.</p></div></div></li><li><strong class="file">test_case_result_index_mapping.json</strong><span class="folder">openmetadata-spec/src/main/resources/elasticsearch/ru</span><p>en 과 같은 testCase.dataProducts 매핑을 추가한다.</p><div class="why"><b>이유</b><div><p>러시아어 색인 설정에서도 같은 필터가 동작해야 한다.</p></div></div></li><li><strong class="file">test_case_result_index_mapping.json</strong><span class="folder">openmetadata-spec/src/main/resources/elasticsearch/zh</span><p>en 과 같은 testCase.dataProducts 매핑을 추가한다.</p><div class="why"><b>이유</b><div><p>중국어 색인 설정에서도 같은 필터가 동작해야 한다.</p></div></div></li><li><strong class="file">TestCaseResultDomains.java</strong><span class="folder">openmetadata-service/src/main/java/org/openmetadata/service/search</span><p>Scope 와 갱신 스크립트, 일치 검사에 testCase.dataProducts 를 추가하고 currentScopes 가 테스트 케이스의 dataProducts 를 읽게 한다.</p><div class="why"><b>이유</b><div><p>이미 색인된 결과 문서는 이 경로로만 다시 맞춰진다.</p></div></div></li><li><strong class="file">SearchRepository.java</strong><span class="folder">openmetadata-service/src/main/java/org/openmetadata/service/search</span><p>테이블·테스트 케이스의 dataProducts 변경도 결과 재조정 조건에 넣고, 데이터 제품 삭제 시 결과 인덱스의 testCase.dataProducts 를 정리한다.</p><div class="why"><b>이유</b><div><p>지금은 할당·해제가 testCase.dataProducts 를 갱신하지 않고, 삭제 정리는 all 별칭의 최상위 dataProducts 만 다룬다.</p></div></div></li><li><strong class="file">DataProductRepository.java</strong><span class="folder">openmetadata-service/src/main/java/org/openmetadata/service/jdbi3</span><p>deferReindex 에서 다시 색인하는 자산의 테스트 결과 재조정도 예약한다.</p><div class="why"><b>이유</b><div><p>도메인 변경에 따른 자동 해제는 변경 내역 없이 자산 문서만 다시 만들어 결과 문서가 옛 데이터 제품을 유지한다.</p></div></div></li><li><strong class="file">SearchClient.java</strong><span class="folder">openmetadata-service/src/main/java/org/openmetadata/service/search</span><p>FQN 변경 스크립트가 testCase.dataProducts 도 바꾸게 하고, testCase.dataProducts 에서 항목을 제거하는 스크립트를 추가한다.</p><div class="why"><b>이유</b><div><p>기존 스크립트는 최상위 dataProducts 만 다루며, 기존 삭제 스크립트는 최상위 값이 없는 결과 문서에 쓸 수 없다.</p></div></div></li><li><strong class="file">ElasticSearchEntityManager.java</strong><span class="folder">openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch</span><p>updateDataProductReferences 의 대상에 결과 인덱스를, 조건에 testCase.dataProducts.fullyQualifiedName 을 추가한다.</p><div class="why"><b>이유</b><div><p>결과 인덱스는 all 별칭에 속하지 않아 이름 변경이 반영되지 않는다.</p></div></div></li><li><strong class="file">OpenSearchEntityManager.java</strong><span class="folder">openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch</span><p>Elasticsearch 구현과 같은 대상과 조건을 적용한다.</p><div class="why"><b>이유</b><div><p>OpenSearch 짝 구현도 같은 결함이 생긴다.</p></div></div></li></ul></details>
 <details><summary>고르지 않은 방법 <span class="count">3개</span></summary><ul class="rows"><li><strong>결과 문서를 만들 때 값을 넣고 매핑만 추가한 뒤 과거 결과는 재색인에 맡긴다</strong><p>테이블을 데이터 제품에 넣은 뒤에도 다음 재색인 전까지 과거 결과가 빠져, 이슈의 재현 절차가 해결되지 않는다.</p></li><li><strong>화면에서 패널이 testCase 인덱스를 조회하도록 바꾼다</strong><p>testCase 인덱스는 테스트 케이스별 문서라 일별 결과 추이를 집계하는 이 패널을 대신하기 어렵다.</p></li><li><strong>서버가 조회 시점에 데이터 제품을 테스트 케이스 목록으로 바꿔 거른다</strong><p>집계 요청마다 추가 조회와 긴 조건 목록이 필요하고, 기존에 도메인을 문서에 복사해 두는 방식과도 다르다.</p></li></ul></details></section>
 <section id="criteria"><h2>통과 기준</h2><ul class="criteria"><li><span class="badge id">AC-1</span><div><p>테스트 케이스 자체에는 데이터 제품이 없고 대상 테이블이 데이터 제품 A 에 속한 상황에서 테스트 결과의 검색 문서를 만들면, testCase.dataProducts 에 A 의 fullyQualifiedName 이 있고 다른 데이터 제품은 없어야 한다.</p></div></li><li><span class="badge id">AC-2</span><div><p>지원하는 모든 언어의 테스트 결과 인덱스 매핑에서 testCase.dataProducts.fullyQualifiedName 과 testCase.dataProducts.id 는 keyword 타입이어야 한다.</p></div></li><li><span class="badge id">AC-3</span><div><p>결과가 이미 색인된 테이블을 데이터 제품에 넣으면 그 결과 문서의 testCase.dataProducts 에 해당 데이터 제품이 추가되고, 빼면 제거되도록 갱신 요청이 나가야 한다.</p></div></li><li><span class="badge id">AC-4</span><div><p>데이터 제품의 이름을 바꾸면 테스트 결과 인덱스의 testCase.dataProducts FQN 이 새 값으로 바뀌고, 삭제하면 해당 항목이 제거되도록 Elasticsearch 와 OpenSearch 에 갱신 요청이 나가야 한다.</p></div></li><li><span class="badge id">AC-5</span><div><p>데이터 제품이 없는 테이블의 결과 문서를 만들거나 도메인이 바뀌어 결과 문서를 갱신할 때, domains, testCase.domains, 테이블·데이터베이스·서비스 정보는 지금과 같아야 한다.</p></div></li></ul></section>
-<section id="tests"><h2>테스트 코드</h2><div class="card">테스트를 쓰고 수정 전 코드에서 실패하는지 확인하고 있습니다. 끝나면 이 자리에 테스트 코드와 검토 버튼이 생깁니다. 이 화면은 저절로 바뀌지 않으므로 새로고침해 주세요.</div></section><section id="questions"><h2>승인하기 전에 정해 주세요</h2>
+<section id="tests"><h2>테스트 코드</h2><p class="note"><b>수정 전 실패 확인</b>은 이슈의 버그를 재현한 테스트이고, <b>원래 되던 동작</b>은 고친 뒤에도 그대로여야 하는 테스트입니다.</p><ul class="rows"><li><div class="tags"><span class="badge id">AC-1</span><span class="badge fail">수정 전 실패 확인</span></div><p>테이블이 속한 데이터 제품(둘 이상 포함)이 테스트 결과 검색 문서의 testCase.dataProducts 에 그대로 담긴다.</p><ul class="names"><li><code>testTestCaseResultIndex_carriesDataProductsInheritedFromTable</code></li></ul></li><li><div class="tags"><span class="badge id">AC-2</span><span class="badge fail">수정 전 실패 확인</span></div><p>모든 언어의 테스트 결과 인덱스 매핑에서 testCase.dataProducts 의 fullyQualifiedName 과 id 가 keyword 이다.</p><ul class="names"><li><code>resultDataProductFiltersUseKeywordFields</code></li></ul></li><li><div class="tags"><span class="badge id">AC-3</span><span class="badge fail">수정 전 실패 확인</span></div><p>테이블을 데이터 제품에 넣거나 빼면 이미 색인된 테스트 결과 문서를 갱신하는 요청이 나간다.</p><ul class="names"><li><code>addingATableToADataProductRefreshesItsTestResults</code></li><li><code>removingATableFromADataProductRefreshesItsTestResults</code></li></ul></li><li><div class="tags"><span class="badge id">AC-4</span><span class="badge fail">수정 전 실패 확인</span></div><p>데이터 제품을 삭제하면 테스트 결과 인덱스의 testCase.dataProducts 에서 해당 항목을 제거하는 요청이 나간다.</p><ul class="names"><li><code>deletingADataProductRemovesItFromTestResults</code></li></ul></li><li><div class="tags"><span class="badge id">AC-4</span><span class="badge fail">수정 전 실패 확인</span></div><p>Elasticsearch 에서 데이터 제품 이름을 바꾸면 테스트 결과 인덱스의 testCase.dataProducts FQN 도 바꾸는 요청이 나간다.</p><ul class="names"><li><code>renamingADataProductAlsoRenamesItInTestResults</code></li></ul></li><li><div class="tags"><span class="badge id">AC-4</span><span class="badge fail">수정 전 실패 확인</span></div><p>OpenSearch 에서 데이터 제품 이름을 바꾸면 테스트 결과 인덱스의 testCase.dataProducts FQN 도 바꾸는 요청이 나간다.</p><ul class="names"><li><code>renamingADataProductAlsoRenamesItInTestResults</code></li></ul></li><li><div class="tags"><span class="badge id">AC-5</span><span class="badge pass">원래 되던 동작</span></div><p>데이터 제품이 없는 테이블의 결과 문서는 도메인과 테이블·데이터베이스·서비스 정보를 지금처럼 담는다.</p><ul class="names"><li><code>testTestCaseResultIndex_keepsDomainsAndParentsWithoutDataProducts</code></li></ul></li><li><div class="tags"><span class="badge id">AC-5</span><span class="badge pass">원래 되던 동작</span></div><p>테이블의 도메인이 바뀌면 결과 문서의 도메인과 데이터베이스·서비스 정보를 갱신하는 요청이 지금처럼 나간다.</p><ul class="names"><li><code>changingTableDomainsStillRefreshesDomainsAndParentsOfTestResults</code></li></ul></li></ul><details><summary><strong class="file">SearchRepositoryBehaviorTest.java</strong><span class="folder">openmetadata-service/src/test/java/org/openmetadata/service/search</span></summary><pre><code>@@ -138,6 +138,7 @@ import org.openmetadata.schema.type.TagLabel;
+ import org.openmetadata.schema.type.UsageDetails;
+ import org.openmetadata.schema.type.lineage.NodeInformation;
+ import org.openmetadata.schema.utils.JsonUtils;
+<span class="diff-add">+import org.openmetadata.schema.utils.ResultList;</span>
+ import org.openmetadata.search.IndexMapping;
+ import org.openmetadata.search.IndexMappingLoader;
+ import org.openmetadata.service.Entity;
+@@ -8530,6 +8531,214 @@ class SearchRepositoryBehaviorTest {
+     verify(spyRepository).initializeVectorSearchService();
+   }
+ 
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void addingATableToADataProductRefreshesItsTestResults() throws Exception {</span>
+<span class="diff-add">+    final EntityReference finance = scopeReference(Entity.DATA_PRODUCT, &quot;dp_finance&quot;);</span>
+<span class="diff-add">+    final EntityReference marketing = scopeReference(Entity.DATA_PRODUCT, &quot;dp_marketing&quot;);</span>
+<span class="diff-add">+    final Table table = tableWithTestResults().withDataProducts(List.of(finance, marketing));</span>
+<span class="diff-add">+    table.setChangeDescription(</span>
+<span class="diff-add">+        changeDescription(</span>
+<span class="diff-add">+                List.of(</span>
+<span class="diff-add">+                    new FieldChange()</span>
+<span class="diff-add">+                        .withName(Entity.FIELD_DATA_PRODUCTS)</span>
+<span class="diff-add">+                        .withNewValue(JsonUtils.pojoToJson(List.of(marketing)))),</span>
+<span class="diff-add">+                List.of(),</span>
+<span class="diff-add">+                List.of())</span>
+<span class="diff-add">+            .withPreviousVersion(1.0));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    final String requests = testResultRequestsAfterUpdating(table);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertTrue(</span>
+<span class="diff-add">+        requests.contains(&quot;dp_marketing&quot;),</span>
+<span class="diff-add">+        () -&gt; &quot;No test result update carries the added data product: &quot; + requests);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void removingATableFromADataProductRefreshesItsTestResults() throws Exception {</span>
+<span class="diff-add">+    final EntityReference finance = scopeReference(Entity.DATA_PRODUCT, &quot;dp_finance&quot;);</span>
+<span class="diff-add">+    final EntityReference marketing = scopeReference(Entity.DATA_PRODUCT, &quot;dp_marketing&quot;);</span>
+<span class="diff-add">+    final Table table = tableWithTestResults().withDataProducts(List.of(finance));</span>
+<span class="diff-add">+    table.setChangeDescription(</span>
+<span class="diff-add">+        changeDescription(</span>
+<span class="diff-add">+                List.of(),</span>
+<span class="diff-add">+                List.of(),</span>
+<span class="diff-add">+                List.of(</span>
+<span class="diff-add">+                    new FieldChange()</span>
+<span class="diff-add">+                        .withName(Entity.FIELD_DATA_PRODUCTS)</span>
+<span class="diff-add">+                        .withOldValue(JsonUtils.pojoToJson(List.of(marketing)))))</span>
+<span class="diff-add">+            .withPreviousVersion(1.0));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    final String requests = testResultRequestsAfterUpdating(table);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertTrue(</span>
+<span class="diff-add">+        requests.contains(&quot;dataProducts&quot;),</span>
+<span class="diff-add">+        () -&gt; &quot;No test result update touches testCase.dataProducts: &quot; + requests);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void changingTableDomainsStillRefreshesDomainsAndParentsOfTestResults() throws Exception {</span>
+<span class="diff-add">+    final EntityReference engineering = scopeReference(Entity.DOMAIN, &quot;domain_engineering&quot;);</span>
+<span class="diff-add">+    final EntityReference sales = scopeReference(Entity.DOMAIN, &quot;domain_sales&quot;);</span>
+<span class="diff-add">+    final Table table = tableWithTestResults().withDomains(List.of(engineering, sales));</span>
+<span class="diff-add">+    table.setChangeDescription(</span>
+<span class="diff-add">+        changeDescription(</span>
+<span class="diff-add">+                List.of(),</span>
+<span class="diff-add">+                List.of(</span>
+<span class="diff-add">+                    new FieldChange()</span>
+<span class="diff-add">+                        .withName(Entity.FIELD_DOMAINS)</span>
+<span class="diff-add">+                        .withNewValue(JsonUtils.pojoToJson(List.of(engineering, sales)))),</span>
+<span class="diff-add">+                List.of())</span>
+<span class="diff-add">+            .withPreviousVersion(1.0));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    final String requests = testResultRequestsAfterUpdating(table);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertTrue(requests.contains(&quot;domain_engineering&quot;), requests);</span>
+<span class="diff-add">+    assertTrue(requests.contains(&quot;domain_sales&quot;), requests);</span>
+<span class="diff-add">+    assertTrue(requests.contains(&quot;parent_database&quot;), requests);</span>
+<span class="diff-add">+    assertTrue(requests.contains(&quot;parent_service&quot;), requests);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void deletingADataProductRemovesItFromTestResults() throws Exception {</span>
+<span class="diff-add">+    final SearchRepository resultRepository = repositoryWithTestResultIndex();</span>
+<span class="diff-add">+    final EntityInterface&lt;?&gt; dataProduct =</span>
+<span class="diff-add">+        mockEntity(Entity.DATA_PRODUCT, UUID.randomUUID(), &quot;revenue&quot;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    resultRepository.deleteEntityIndex(dataProduct);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    final String requests = requestsToTestResultIndex();</span>
+<span class="diff-add">+    assertTrue(</span>
+<span class="diff-add">+        requests.contains(&quot;testCase.dataProducts&quot;),</span>
+<span class="diff-add">+        () -&gt; &quot;No test result update removes testCase.dataProducts: &quot; + requests);</span>
+<span class="diff-add">+    assertTrue(</span>
+<span class="diff-add">+        requests.contains(dataProduct.getId().toString())</span>
+<span class="diff-add">+            || requests.contains(dataProduct.getFullyQualifiedName()),</span>
+<span class="diff-add">+        requests);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private SearchRepository repositoryWithTestResultIndex() {</span>
+<span class="diff-add">+    final IndexMapping resultMapping =</span>
+<span class="diff-add">+        IndexMapping.builder()</span>
+<span class="diff-add">+            .indexName(&quot;test_case_result_search_index&quot;)</span>
+<span class="diff-add">+            .alias(Entity.TEST_CASE_RESULT)</span>
+<span class="diff-add">+            .childAliases(List.of())</span>
+<span class="diff-add">+            .indexMappingFile(&quot;/elasticsearch/%s/test_case_result_index_mapping.json&quot;)</span>
+<span class="diff-add">+            .build();</span>
+<span class="diff-add">+    final SearchRepository resultRepository =</span>
+<span class="diff-add">+        newRepository(</span>
+<span class="diff-add">+            Map.of(</span>
+<span class="diff-add">+                Entity.TABLE, TABLE_MAPPING,</span>
+<span class="diff-add">+                Entity.DATA_PRODUCT, DATA_PRODUCT_MAPPING,</span>
+<span class="diff-add">+                Entity.TEST_CASE_RESULT, resultMapping),</span>
+<span class="diff-add">+            CLUSTER);</span>
+<span class="diff-add">+    Entity.setSearchRepository(resultRepository);</span>
+<span class="diff-add">+    return resultRepository;</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private Table tableWithTestResults() {</span>
+<span class="diff-add">+    // Entity registration normally fills these names; without them a real entity has no type.</span>
+<span class="diff-add">+    EntityInterface.CANONICAL_ENTITY_NAME_MAP.put(&quot;table&quot;, Entity.TABLE);</span>
+<span class="diff-add">+    EntityInterface.CANONICAL_ENTITY_NAME_MAP.put(&quot;testcase&quot;, Entity.TEST_CASE);</span>
+<span class="diff-add">+    return new Table()</span>
+<span class="diff-add">+        .withId(UUID.randomUUID())</span>
+<span class="diff-add">+        .withName(&quot;orders&quot;)</span>
+<span class="diff-add">+        .withFullyQualifiedName(&quot;svc.db.schema.orders&quot;)</span>
+<span class="diff-add">+        .withVersion(1.1)</span>
+<span class="diff-add">+        .withDatabase(scopeReference(Entity.DATABASE, &quot;parent_database&quot;))</span>
+<span class="diff-add">+        .withService(scopeReference(Entity.DATABASE_SERVICE, &quot;parent_service&quot;));</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static EntityReference scopeReference(final String type, final String fqn) {</span>
+<span class="diff-add">+    return new EntityReference()</span>
+<span class="diff-add">+        .withId(UUID.randomUUID())</span>
+<span class="diff-add">+        .withType(type)</span>
+<span class="diff-add">+        .withName(fqn)</span>
+<span class="diff-add">+        .withFullyQualifiedName(fqn);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @SuppressWarnings(&quot;unchecked&quot;)</span>
+<span class="diff-add">+  private String testResultRequestsAfterUpdating(final Table table) throws Exception {</span>
+<span class="diff-add">+    final SearchRepository resultRepository = repositoryWithTestResultIndex();</span>
+<span class="diff-add">+    final TestCase testCase =</span>
+<span class="diff-add">+        new TestCase()</span>
+<span class="diff-add">+            .withId(UUID.randomUUID())</span>
+<span class="diff-add">+            .withName(&quot;not_null&quot;)</span>
+<span class="diff-add">+            .withFullyQualifiedName(table.getFullyQualifiedName() + &quot;.not_null&quot;)</span>
+<span class="diff-add">+            .withEntityLink(&quot;&lt;#E::table::&quot; + table.getFullyQualifiedName() + &quot;&gt;&quot;)</span>
+<span class="diff-add">+            .withDomains(table.getDomains())</span>
+<span class="diff-add">+            .withDataProducts(table.getDataProducts());</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    final var cases = mock(org.openmetadata.service.jdbi3.TestCaseRepository.class);</span>
+<span class="diff-add">+    when(cases.listAfterKeyset(any(), anyInt(), any(), anyInt(), anyBoolean(), any()))</span>
+<span class="diff-add">+        .thenReturn(new ResultList&lt;&gt;(List.of(testCase), (String) null, (String) null, 1));</span>
+<span class="diff-add">+    when(cases.get(any(), anyList(), any(), any(Include.class))).thenReturn(List.of(testCase));</span>
+<span class="diff-add">+    when(cases.getLinkedTablesForResults(anyList(), anyBoolean()))</span>
+<span class="diff-add">+        .thenReturn(Map.of(table.getFullyQualifiedName(), table));</span>
+<span class="diff-add">+    final Field repositories = Entity.class.getDeclaredField(&quot;ENTITY_REPOSITORY_MAP&quot;);</span>
+<span class="diff-add">+    repositories.setAccessible(true);</span>
+<span class="diff-add">+    ((Map&lt;String, Object&gt;) repositories.get(null)).put(Entity.TEST_CASE, cases);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    final var results =</span>
+<span class="diff-add">+        mock(org.openmetadata.service.jdbi3.TimeSeriesDAOs.TestCaseResultTimeSeriesDAO.class);</span>
+<span class="diff-add">+    when(results.listResultIds(anyList(), anyString(), anyString(), Mockito.anyLong(), anyInt()))</span>
+<span class="diff-add">+        .thenReturn(</span>
+<span class="diff-add">+            List.of(</span>
+<span class="diff-add">+                new org.openmetadata.service.jdbi3.TimeSeriesDAOs.TestCaseResultTimeSeriesDAO</span>
+<span class="diff-add">+                    .ResultId(&quot;result-1&quot;, &quot;case-hash&quot;, 1L)));</span>
+<span class="diff-add">+    final CollectionDAO dao = mock(CollectionDAO.class);</span>
+<span class="diff-add">+    when(dao.testCaseResultTimeSeriesDao()).thenReturn(results);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    final SearchIndex tableIndex = mock(SearchIndex.class);</span>
+<span class="diff-add">+    when(tableIndex.buildSearchIndexDoc()).thenReturn(new HashMap&lt;&gt;());</span>
+<span class="diff-add">+    when(searchIndexFactory.buildIndex(eq(Entity.TABLE), any())).thenReturn(tableIndex);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    final CollectionDAO previousDao = Entity.getCollectionDAO();</span>
+<span class="diff-add">+    Entity.setCollectionDAO(dao);</span>
+<span class="diff-add">+    try (MockedStatic&lt;SettingsCache&gt; settingsCache = columnIndexing(false)) {</span>
+<span class="diff-add">+      resultRepository.updateEntityIndex(table);</span>
+<span class="diff-add">+    } finally {</span>
+<span class="diff-add">+      Entity.setCollectionDAO(previousDao);</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+    return requestsToTestResultIndex();</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private String requestsToTestResultIndex() {</span>
+<span class="diff-add">+    final StringBuilder requests = new StringBuilder();</span>
+<span class="diff-add">+    Mockito.mockingDetails(searchClient).getInvocations().stream()</span>
+<span class="diff-add">+        .map(invocation -&gt; invocation.getArguments())</span>
+<span class="diff-add">+        .filter(</span>
+<span class="diff-add">+            arguments -&gt;</span>
+<span class="diff-add">+                arguments.length &gt; 0</span>
+<span class="diff-add">+                    &amp;&amp; describe(arguments[0])</span>
+<span class="diff-add">+                        .replace(&quot;_&quot;, &quot;&quot;)</span>
+<span class="diff-add">+                        .toLowerCase(java.util.Locale.ROOT)</span>
+<span class="diff-add">+                        .contains(&quot;testcaseresult&quot;))</span>
+<span class="diff-add">+        .forEach(arguments -&gt; requests.append(describe(arguments)).append(&#x27;\n&#x27;));</span>
+<span class="diff-add">+    return requests.toString();</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static String describe(final Object value) {</span>
+<span class="diff-add">+    final String description;</span>
+<span class="diff-add">+    if (value == null) {</span>
+<span class="diff-add">+      description = &quot;&quot;;</span>
+<span class="diff-add">+    } else if (value instanceof String text) {</span>
+<span class="diff-add">+      description = text;</span>
+<span class="diff-add">+    } else if (value instanceof Map.Entry&lt;?, ?&gt; entry) {</span>
+<span class="diff-add">+      description = describe(entry.getKey()) + &quot; &quot; + describe(entry.getValue());</span>
+<span class="diff-add">+    } else if (value instanceof Map&lt;?, ?&gt; map) {</span>
+<span class="diff-add">+      description = describe(map.entrySet());</span>
+<span class="diff-add">+    } else if (value instanceof Object[] array) {</span>
+<span class="diff-add">+      description = describe(java.util.Arrays.asList(array));</span>
+<span class="diff-add">+    } else if (value instanceof Iterable&lt;?&gt; items) {</span>
+<span class="diff-add">+      final StringBuilder joined = new StringBuilder();</span>
+<span class="diff-add">+      items.forEach(item -&gt; joined.append(describe(item)).append(&#x27; &#x27;));</span>
+<span class="diff-add">+      description = joined.toString();</span>
+<span class="diff-add">+    } else {</span>
+<span class="diff-add">+      description = JsonUtils.pojoToJson(value);</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+    return description;</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+   private SearchRepository newRepository(
+       Map&lt;String, IndexMapping&gt; entityIndexMap, String clusterAlias) {
+     return newRepository(</code></pre></details><details><summary><strong class="file">TestCaseResultIndexMappingTest.java</strong><span class="folder">openmetadata-service/src/test/java/org/openmetadata/service/search</span></summary><pre><code>@@ -32,6 +32,17 @@ class TestCaseResultIndexMappingTest {
+     assertEquals(&quot;keyword&quot;, result.at(&quot;/testCase/properties/id/type&quot;).asText());
+   }
+ 
+<span class="diff-add">+  @ParameterizedTest</span>
+<span class="diff-add">+  @EnumSource(IndexMappingLanguage.class)</span>
+<span class="diff-add">+  void resultDataProductFiltersUseKeywordFields(final IndexMappingLanguage language)</span>
+<span class="diff-add">+      throws IOException {</span>
+<span class="diff-add">+    final JsonNode result = properties(language, &quot;test_case_result&quot;);</span>
+<span class="diff-add">+    final String dataProducts = &quot;/testCase/properties/dataProducts/properties&quot;;</span>
+<span class="diff-add">+    assertEquals(</span>
+<span class="diff-add">+        &quot;keyword&quot;, result.at(dataProducts + &quot;/fullyQualifiedName/type&quot;).asText(), language.value());</span>
+<span class="diff-add">+    assertEquals(&quot;keyword&quot;, result.at(dataProducts + &quot;/id/type&quot;).asText(), language.value());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+   private JsonNode properties(final IndexMappingLanguage language, final String index)
+       throws IOException {
+     final String path =</code></pre></details><details><summary><strong class="file">ElasticSearchEntityManagerUpdateByQueryRetryTest.java</strong><span class="folder">openmetadata-service/src/test/java/org/openmetadata/service/search/elasticsearch</span></summary><pre><code>@@ -8,6 +8,7 @@ import static org.mockito.ArgumentMatchers.anyString;
+ import static org.mockito.ArgumentMatchers.argThat;
+ import static org.mockito.ArgumentMatchers.eq;
+ import static org.mockito.ArgumentMatchers.isNull;
+<span class="diff-add">+import static org.mockito.Mockito.atLeastOnce;</span>
+ import static org.mockito.Mockito.doReturn;
+ import static org.mockito.Mockito.mock;
+ import static org.mockito.Mockito.mockStatic;
+@@ -28,6 +29,7 @@ import es.co.elastic.clients.json.JsonData;
+ import java.io.IOException;
+ import java.util.Arrays;
+ import java.util.List;
+<span class="diff-add">+import java.util.Locale;</span>
+ import java.util.Map;
+ import java.util.function.Consumer;
+ import java.util.function.Function;
+@@ -38,6 +40,7 @@ import org.junit.jupiter.api.BeforeEach;
+ import org.junit.jupiter.api.Test;
+ import org.mockito.ArgumentCaptor;
+ import org.mockito.MockedStatic;
+<span class="diff-add">+import org.openmetadata.search.IndexMapping;</span>
+ import org.openmetadata.service.Entity;
+ import org.openmetadata.service.search.SearchIndexRetryQueue;
+ import org.openmetadata.service.search.SearchRepository;
+@@ -77,6 +80,48 @@ class ElasticSearchEntityManagerUpdateByQueryRetryTest {
+     verify(indices).refresh(any(Function.class));
+   }
+ 
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void renamingADataProductAlsoRenamesItInTestResults() throws Exception {</span>
+<span class="diff-add">+    final SearchRepository search = Entity.getSearchRepository();</span>
+<span class="diff-add">+    final IndexMapping results =</span>
+<span class="diff-add">+        IndexMapping.builder()</span>
+<span class="diff-add">+            .indexName(&quot;test_case_result_search_index&quot;)</span>
+<span class="diff-add">+            .alias(Entity.TEST_CASE_RESULT)</span>
+<span class="diff-add">+            .childAliases(List.of())</span>
+<span class="diff-add">+            .build();</span>
+<span class="diff-add">+    when(search.getIndexMapping(Entity.TEST_CASE_RESULT)).thenReturn(results);</span>
+<span class="diff-add">+    when(search.getWriteIndexNames(results))</span>
+<span class="diff-add">+        .thenReturn(List.of(&quot;test_case_result_search_index&quot;));</span>
+<span class="diff-add">+    indicesHoldingMatches(&quot;test_case_result_search_index&quot;);</span>
+<span class="diff-add">+    final UpdateByQueryResponse clean = response(1, 0);</span>
+<span class="diff-add">+    when(client.updateByQuery(any(UpdateByQueryRequest.class))).thenReturn(clean);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    new ElasticSearchEntityManager(client).updateDataProductReferences(&quot;dp.old&quot;, &quot;dp.renamed&quot;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    final ArgumentCaptor&lt;UpdateByQueryRequest&gt; requests =</span>
+<span class="diff-add">+        ArgumentCaptor.forClass(UpdateByQueryRequest.class);</span>
+<span class="diff-add">+    verify(client, atLeastOnce()).updateByQuery(requests.capture());</span>
+<span class="diff-add">+    final List&lt;UpdateByQueryRequest&gt; toResults =</span>
+<span class="diff-add">+        requests.getAllValues().stream()</span>
+<span class="diff-add">+            .filter(</span>
+<span class="diff-add">+                request -&gt;</span>
+<span class="diff-add">+                    String.join(&quot;,&quot;, request.index())</span>
+<span class="diff-add">+                        .replace(&quot;_&quot;, &quot;&quot;)</span>
+<span class="diff-add">+                        .toLowerCase(Locale.ROOT)</span>
+<span class="diff-add">+                        .contains(&quot;testcaseresult&quot;))</span>
+<span class="diff-add">+            .toList();</span>
+<span class="diff-add">+    assertTrue(!toResults.isEmpty(), &quot;The rename never reaches the test result index&quot;);</span>
+<span class="diff-add">+    assertTrue(</span>
+<span class="diff-add">+        toResults.stream()</span>
+<span class="diff-add">+            .anyMatch(</span>
+<span class="diff-add">+                request -&gt;</span>
+<span class="diff-add">+                    String.valueOf(request.query())</span>
+<span class="diff-add">+                            .contains(&quot;testCase.dataProducts.fullyQualifiedName&quot;)</span>
+<span class="diff-add">+                        &amp;&amp; String.valueOf(request.script()).contains(&quot;testCase&quot;)</span>
+<span class="diff-add">+                        &amp;&amp; String.valueOf(request.script()).contains(&quot;dp.renamed&quot;)),</span>
+<span class="diff-add">+        &quot;No update renames testCase.dataProducts in the test result index&quot;);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+   @Test
+   void theHelpersThatAbortedOnAConflictNowProceed() throws Exception {
+     indicesHoldingMatches(&quot;table_search_index&quot;);</code></pre></details><details><summary><strong class="file">CustomIndexTest.java</strong><span class="folder">openmetadata-service/src/test/java/org/openmetadata/service/search/indexes</span></summary><pre><code>@@ -32,6 +32,7 @@ import org.openmetadata.schema.type.Column;
+ import org.openmetadata.schema.type.ColumnDataType;
+ import org.openmetadata.schema.type.EntityReference;
+ import org.openmetadata.schema.type.TagLabel;
+<span class="diff-add">+import org.openmetadata.schema.utils.JsonUtils;</span>
+ import org.openmetadata.service.Entity;
+ import org.openmetadata.service.exception.EntityNotFoundException;
+ import org.openmetadata.service.jdbi3.CollectionDAO;
+@@ -331,6 +332,120 @@ class CustomIndexTest {
+     assertEquals(List.of(domain), result.get(&quot;domains&quot;));
+   }
+ 
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void testTestCaseResultIndex_carriesDataProductsInheritedFromTable() {</span>
+<span class="diff-add">+    TestCaseResult tcr =</span>
+<span class="diff-add">+        new TestCaseResult().withTimestamp(12345L).withTestCaseFQN(&quot;svc.db.sc.t.myTest&quot;);</span>
+<span class="diff-add">+    List&lt;EntityReference&gt; dataProducts =</span>
+<span class="diff-add">+        List.of(reference(&quot;dataProduct&quot;, &quot;finance&quot;), reference(&quot;dataProduct&quot;, &quot;marketing&quot;));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    // Like the repositories, the lookups only return data products when they are requested.</span>
+<span class="diff-add">+    entityStaticMock</span>
+<span class="diff-add">+        .when(() -&gt; Entity.getEntityByName(eq(Entity.TEST_CASE), anyString(), anyString(), any()))</span>
+<span class="diff-add">+        .thenAnswer(</span>
+<span class="diff-add">+            call -&gt;</span>
+<span class="diff-add">+                new TestCase()</span>
+<span class="diff-add">+                    .withId(UUID.randomUUID())</span>
+<span class="diff-add">+                    .withName(&quot;myTest&quot;)</span>
+<span class="diff-add">+                    .withFullyQualifiedName(&quot;svc.db.sc.t.myTest&quot;)</span>
+<span class="diff-add">+                    .withEntityLink(&quot;&lt;#E::table::svc.db.sc.t&gt;&quot;)</span>
+<span class="diff-add">+                    .withDataProducts(</span>
+<span class="diff-add">+                        requestsDataProducts(call.getArgument(2)) ? dataProducts : null));</span>
+<span class="diff-add">+    entityStaticMock</span>
+<span class="diff-add">+        .when(() -&gt; Entity.getEntityByName(eq(Entity.TABLE), anyString(), anyString(), any()))</span>
+<span class="diff-add">+        .thenAnswer(</span>
+<span class="diff-add">+            call -&gt;</span>
+<span class="diff-add">+                new Table()</span>
+<span class="diff-add">+                    .withId(UUID.randomUUID())</span>
+<span class="diff-add">+                    .withName(&quot;t&quot;)</span>
+<span class="diff-add">+                    .withDataProducts(</span>
+<span class="diff-add">+                        requestsDataProducts(call.getArgument(2)) ? dataProducts : null));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    Map&lt;String, Object&gt; result =</span>
+<span class="diff-add">+        new TestCaseResultIndex(tcr).buildSearchIndexDocInternal(new HashMap&lt;&gt;());</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    Map&lt;String, Object&gt; embeddedTestCase = (Map&lt;String, Object&gt;) result.get(&quot;testCase&quot;);</span>
+<span class="diff-add">+    Object indexed = embeddedTestCase.get(&quot;dataProducts&quot;);</span>
+<span class="diff-add">+    assertNotNull(indexed, &quot;testCase.dataProducts is missing from the result document&quot;);</span>
+<span class="diff-add">+    assertEquals(</span>
+<span class="diff-add">+        List.of(&quot;finance&quot;, &quot;marketing&quot;),</span>
+<span class="diff-add">+        JsonUtils.readOrConvertValues(indexed, EntityReference.class).stream()</span>
+<span class="diff-add">+            .map(EntityReference::getFullyQualifiedName)</span>
+<span class="diff-add">+            .sorted()</span>
+<span class="diff-add">+            .toList());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void testTestCaseResultIndex_keepsDomainsAndParentsWithoutDataProducts() {</span>
+<span class="diff-add">+    TestCaseResult tcr =</span>
+<span class="diff-add">+        new TestCaseResult().withTimestamp(12345L).withTestCaseFQN(&quot;svc.db.sc.t.myTest&quot;);</span>
+<span class="diff-add">+    List&lt;EntityReference&gt; domains =</span>
+<span class="diff-add">+        List.of(reference(&quot;domain&quot;, &quot;engineering&quot;), reference(&quot;domain&quot;, &quot;sales&quot;));</span>
+<span class="diff-add">+    EntityReference database = reference(&quot;database&quot;, &quot;svc.db&quot;);</span>
+<span class="diff-add">+    EntityReference schema = reference(&quot;databaseSchema&quot;, &quot;svc.db.sc&quot;);</span>
+<span class="diff-add">+    EntityReference service = reference(&quot;databaseService&quot;, &quot;svc&quot;);</span>
+<span class="diff-add">+    TestCase testCase =</span>
+<span class="diff-add">+        new TestCase()</span>
+<span class="diff-add">+            .withId(UUID.randomUUID())</span>
+<span class="diff-add">+            .withName(&quot;myTest&quot;)</span>
+<span class="diff-add">+            .withFullyQualifiedName(&quot;svc.db.sc.t.myTest&quot;)</span>
+<span class="diff-add">+            .withEntityLink(&quot;&lt;#E::table::svc.db.sc.t&gt;&quot;)</span>
+<span class="diff-add">+            .withDomains(domains);</span>
+<span class="diff-add">+    Table table =</span>
+<span class="diff-add">+        new Table()</span>
+<span class="diff-add">+            .withId(UUID.randomUUID())</span>
+<span class="diff-add">+            .withName(&quot;t&quot;)</span>
+<span class="diff-add">+            .withFullyQualifiedName(&quot;svc.db.sc.t&quot;)</span>
+<span class="diff-add">+            .withDomains(domains)</span>
+<span class="diff-add">+            .withDatabase(database)</span>
+<span class="diff-add">+            .withDatabaseSchema(schema)</span>
+<span class="diff-add">+            .withService(service);</span>
+<span class="diff-add">+    entityStaticMock</span>
+<span class="diff-add">+        .when(() -&gt; Entity.getEntityByName(eq(Entity.TEST_CASE), anyString(), anyString(), any()))</span>
+<span class="diff-add">+        .thenReturn(testCase);</span>
+<span class="diff-add">+    entityStaticMock</span>
+<span class="diff-add">+        .when(() -&gt; Entity.getEntityByName(eq(Entity.TABLE), anyString(), anyString(), any()))</span>
+<span class="diff-add">+        .thenReturn(table);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    Map&lt;String, Object&gt; result =</span>
+<span class="diff-add">+        new TestCaseResultIndex(tcr).buildSearchIndexDocInternal(new HashMap&lt;&gt;());</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    Map&lt;String, Object&gt; embeddedTestCase = (Map&lt;String, Object&gt;) result.get(&quot;testCase&quot;);</span>
+<span class="diff-add">+    assertEquals(identities(domains), identities(embeddedTestCase.get(&quot;domains&quot;)));</span>
+<span class="diff-add">+    assertEquals(identities(domains), identities(result.get(&quot;domains&quot;)));</span>
+<span class="diff-add">+    assertEquals(identity(database), identity(result.get(&quot;database&quot;)));</span>
+<span class="diff-add">+    assertEquals(identity(schema), identity(result.get(&quot;databaseSchema&quot;)));</span>
+<span class="diff-add">+    assertEquals(identity(service), identity(result.get(&quot;service&quot;)));</span>
+<span class="diff-add">+    assertEquals(</span>
+<span class="diff-add">+        table.getId(),</span>
+<span class="diff-add">+        JsonUtils.convertValue(result.get(&quot;table&quot;), EntityReference.class).getId());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static List&lt;String&gt; identities(Object references) {</span>
+<span class="diff-add">+    return JsonUtils.readOrConvertValues(references, EntityReference.class).stream()</span>
+<span class="diff-add">+        .map(CustomIndexTest::identity)</span>
+<span class="diff-add">+        .sorted()</span>
+<span class="diff-add">+        .toList();</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static String identity(Object reference) {</span>
+<span class="diff-add">+    EntityReference entityReference = JsonUtils.convertValue(reference, EntityReference.class);</span>
+<span class="diff-add">+    return entityReference.getId() + &quot; &quot; + entityReference.getFullyQualifiedName();</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static EntityReference reference(String type, String fqn) {</span>
+<span class="diff-add">+    return new EntityReference()</span>
+<span class="diff-add">+        .withId(UUID.randomUUID())</span>
+<span class="diff-add">+        .withType(type)</span>
+<span class="diff-add">+        .withName(fqn)</span>
+<span class="diff-add">+        .withFullyQualifiedName(fqn);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static boolean requestsDataProducts(Object fields) {</span>
+<span class="diff-add">+    String requested = String.valueOf(fields);</span>
+<span class="diff-add">+    return requested.contains(&quot;dataProducts&quot;) || &quot;*&quot;.equals(requested);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+   @Test
+   void testTestCaseResultIndex_getEntityTypeName() {
+     TestCaseResult tcr = new TestCaseResult();</code></pre></details><details><summary><strong class="file">OpenSearchEntityManagerUpdateByQueryRetryTest.java</strong><span class="folder">openmetadata-service/src/test/java/org/openmetadata/service/search/opensearch</span></summary><pre><code>@@ -8,6 +8,7 @@ import static org.mockito.ArgumentMatchers.anyString;
+ import static org.mockito.ArgumentMatchers.argThat;
+ import static org.mockito.ArgumentMatchers.eq;
+ import static org.mockito.ArgumentMatchers.isNull;
+<span class="diff-add">+import static org.mockito.Mockito.atLeastOnce;</span>
+ import static org.mockito.Mockito.doReturn;
+ import static org.mockito.Mockito.mock;
+ import static org.mockito.Mockito.mockStatic;
+@@ -19,6 +20,7 @@ import static org.mockito.Mockito.when;
+ import java.io.IOException;
+ import java.util.Arrays;
+ import java.util.List;
+<span class="diff-add">+import java.util.Locale;</span>
+ import java.util.Map;
+ import java.util.function.Function;
+ import java.util.stream.IntStream;
+@@ -28,6 +30,7 @@ import org.junit.jupiter.api.BeforeEach;
+ import org.junit.jupiter.api.Test;
+ import org.mockito.ArgumentCaptor;
+ import org.mockito.MockedStatic;
+<span class="diff-add">+import org.openmetadata.search.IndexMapping;</span>
+ import org.openmetadata.service.Entity;
+ import org.openmetadata.service.search.SearchIndexRetryQueue;
+ import org.openmetadata.service.search.SearchRepository;
+@@ -77,6 +80,50 @@ class OpenSearchEntityManagerUpdateByQueryRetryTest {
+     verify(indices).refresh(any(Function.class));
+   }
+ 
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void renamingADataProductAlsoRenamesItInTestResults() throws Exception {</span>
+<span class="diff-add">+    final SearchRepository search = Entity.getSearchRepository();</span>
+<span class="diff-add">+    final IndexMapping results =</span>
+<span class="diff-add">+        IndexMapping.builder()</span>
+<span class="diff-add">+            .indexName(&quot;test_case_result_search_index&quot;)</span>
+<span class="diff-add">+            .alias(Entity.TEST_CASE_RESULT)</span>
+<span class="diff-add">+            .childAliases(List.of())</span>
+<span class="diff-add">+            .build();</span>
+<span class="diff-add">+    when(search.getIndexMapping(Entity.TEST_CASE_RESULT)).thenReturn(results);</span>
+<span class="diff-add">+    when(search.getWriteIndexNames(results))</span>
+<span class="diff-add">+        .thenReturn(List.of(&quot;test_case_result_search_index&quot;));</span>
+<span class="diff-add">+    indicesHoldingMatches(&quot;test_case_result_search_index&quot;);</span>
+<span class="diff-add">+    final UpdateByQueryResponse clean = response(1, 0);</span>
+<span class="diff-add">+    when(client.updateByQuery(any(UpdateByQueryRequest.class))).thenReturn(clean);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    new OpenSearchEntityManager(client).updateDataProductReferences(&quot;dp.old&quot;, &quot;dp.renamed&quot;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    final ArgumentCaptor&lt;UpdateByQueryRequest&gt; requests =</span>
+<span class="diff-add">+        ArgumentCaptor.forClass(UpdateByQueryRequest.class);</span>
+<span class="diff-add">+    verify(client, atLeastOnce()).updateByQuery(requests.capture());</span>
+<span class="diff-add">+    final List&lt;UpdateByQueryRequest&gt; toResults =</span>
+<span class="diff-add">+        requests.getAllValues().stream()</span>
+<span class="diff-add">+            .filter(</span>
+<span class="diff-add">+                request -&gt;</span>
+<span class="diff-add">+                    String.join(&quot;,&quot;, request.index())</span>
+<span class="diff-add">+                        .replace(&quot;_&quot;, &quot;&quot;)</span>
+<span class="diff-add">+                        .toLowerCase(Locale.ROOT)</span>
+<span class="diff-add">+                        .contains(&quot;testcaseresult&quot;))</span>
+<span class="diff-add">+            .toList();</span>
+<span class="diff-add">+    assertTrue(!toResults.isEmpty(), &quot;The rename never reaches the test result index&quot;);</span>
+<span class="diff-add">+    assertTrue(</span>
+<span class="diff-add">+        toResults.stream()</span>
+<span class="diff-add">+            .anyMatch(</span>
+<span class="diff-add">+                request -&gt;</span>
+<span class="diff-add">+                    request</span>
+<span class="diff-add">+                            .query()</span>
+<span class="diff-add">+                            .toJsonString()</span>
+<span class="diff-add">+                            .contains(&quot;testCase.dataProducts.fullyQualifiedName&quot;)</span>
+<span class="diff-add">+                        &amp;&amp; request.script().toJsonString().contains(&quot;testCase&quot;)</span>
+<span class="diff-add">+                        &amp;&amp; request.script().toJsonString().contains(&quot;dp.renamed&quot;)),</span>
+<span class="diff-add">+        &quot;No update renames testCase.dataProducts in the test result index&quot;);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+   @Test
+   void aPrefixRenameNestingUnderItselfIsNotReplayed() throws Exception {
+     indicesHoldingMatches(&quot;table_search_index&quot;);</code></pre></details></section>
+<section id="questions"><h2>승인하기 전에 정해 주세요</h2>
 <div class="card ask"><ol><li><p>업그레이드 후 testCaseResult 색인을 다시 만들어야 과거 결과가 보입니다.</p><p>별도의 자동 마이그레이션 없이 운영자의 재색인으로 충분하다고 가정했습니다.</p><p>자동 처리가 필요합니까?</p></li><li><p>과거 테스트 결과는 실행 당시가 아니라 현재의 데이터 제품 소속을 기준으로 세도록 가정했습니다(도메인과 같은 방식).</p><p>실행 당시 소속을 남겨야 합니까?</p></li></ol>
 <p class="note">이대로 괜찮으면 답하지 않아도 됩니다. 다르게 하려면 사용자 검토의 요청 내용에 적고 <strong>이슈 분석 다시</strong>를 눌러 주세요.</p></div></section>
+<section id="review"><h2>사용자 검토</h2>
+<!-- 사용자 검토 패널 (render_solution_page.py 가 자동 삽입, 직접 수정하지 말 것) -->
+<style>
+  #user-review label { display: block; font-weight: 600; margin: 14px 0 4px; }
+  #user-review textarea, #user-review input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg); color: var(--text); font: inherit; }
+  #user-review textarea { resize: vertical; }
+  #user-review .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  #user-review button { padding: 9px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text);
+    font: inherit; font-weight: 600; cursor: pointer; }
+  #user-review button.primary { background: #1f5fd6; border-color: #1f5fd6; color: #fff; }
+  #user-review button:disabled { opacity: .5; cursor: default; }
+  #user-review .hint { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+  #user-review .result { margin: 14px 0 0; min-height: 1.6em; }
+  #user-review .result.error { color: var(--hot); }
+</style>
+<div class="card" id="user-review">
+  <p style="margin:0">해결 방안과 테스트 코드를 확인하고 다음에 할 일을 고르세요. <strong>이 테스트가 통과하면 이슈가 정말 해결된 것인지</strong>를 중심으로 보면 됩니다.</p>
+  <label for="ur-request">요청 내용</label>
+  <textarea id="ur-request" rows="5" maxlength="4000" placeholder="예: 하위 도메인이 2단계 이상일 때도 확인하는 테스트를 추가해 주세요"></textarea>
+  <p class="hint">해결 방법을 바꾸거나 위의 정할 것에 답하려면 <strong>이슈 분석 다시</strong>에 적어 주세요. 다시 만들 때는 꼭 적어야 하고, 구현할 때는 추가로 부탁할 것이 있을 때만 적으면 됩니다.</p>
+  <label for="ur-password">승인 비밀번호</label>
+  <input id="ur-password" type="password" autocomplete="off" maxlength="200">
+  <div class="actions">
+    <button type="button" data-action="reanalyze">이슈 분석 다시</button>
+    <button type="button" data-action="rewrite-tests">테스트 코드 다시 작성</button>
+    <button type="button" data-action="implement" class="primary">해결 방안 구현 및 테스트</button>
+  </div>
+  <p class="hint" id="ur-blocked" hidden></p>
+  <p class="result" role="status" aria-live="polite"></p>
+</div>
+<script type="application/json" id="user-review-config">{"sink_url": "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec", "issue": "KB-103", "revision": 1, "blocked": "", "actions_url": "https://github.com/kub938/kb-benchmark/actions"}</script>
+<script>
+(function () {
+  var config = JSON.parse(document.getElementById("user-review-config").textContent);
+  var panel = document.getElementById("user-review");
+  var request = document.getElementById("ur-request"), password = document.getElementById("ur-password");
+  var result = panel.querySelector(".result"), buttons = panel.querySelectorAll("button[data-action]");
+  var ERRORS = {
+    wrong_password: "승인 비밀번호가 맞지 않습니다.",
+    locked: "비밀번호를 여러 번 틀려 잠시 막혔습니다. 10분 뒤에 다시 시도해 주세요.",
+    request_required: "요청 내용을 적어 주세요.",
+    not_configured: "Apps Script 설정(GITHUB_DISPATCH_TOKEN, APPROVAL_PASSWORD)이 없습니다.",
+    unknown_type: "Apps Script가 예전 버전입니다. Code.gs를 새 버전으로 배포해 주세요."
+  };
+  var DONE = {
+    reanalyze: "이슈 분석을 다시 시작했습니다. 해결 방안까지 나오면 이슈에 새 댓글을 달아 드려요.",
+    "rewrite-tests": "테스트 코드를 다시 쓰기 시작했습니다. 끝나면 이 문서가 바뀝니다.",
+    implement: "구현과 테스트를 시작했습니다. 끝나면 이슈에 댓글로 알려 드려요."
+  };
+
+  function show(text, isError) { result.textContent = text; result.className = isError ? "result error" : "result"; }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].disabled = busy || (buttons[i].getAttribute("data-action") === "implement" && !!config.blocked);
+    }
+    request.disabled = password.disabled = busy;
+  }
+
+  function send(action) {
+    var text = request.value.trim();
+    if (action !== "implement" && !text) { show(ERRORS.request_required, true); request.focus(); return; }
+    if (!password.value) { show("승인 비밀번호를 입력해 주세요.", true); password.focus(); return; }
+    if (action === "implement" && !window.confirm("테스트를 승인하고 구현을 시작할까요? 승인한 테스트는 구현하는 동안 바뀌지 않습니다.")) return;
+    setBusy(true);
+    show("요청을 보내는 중...");
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(config.sink_url, { method: "POST", body: JSON.stringify({
+      type: "user_review", issue: config.issue, revision: config.revision, action: action, request: text, password: password.value }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        password.value = "";
+        if (!res.ok) { setBusy(false); show(ERRORS[res.error] || "요청 실패: " + res.error, true); return; }
+        show(DONE[action] + " ");
+        var link = document.createElement("a");
+        link.href = config.actions_url; link.target = "_blank"; link.rel = "noopener"; link.textContent = "진행 상황 보기";
+        result.appendChild(link);
+      })
+      // 응답만 받지 못했을 수 있으므로 바로 다시 누르지 않게 알린다
+      .catch(function () { setBusy(false); show("응답을 받지 못했습니다. 이미 시작됐을 수 있으니 Actions를 확인한 뒤 다시 눌러 주세요.", true); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { send(this.getAttribute("data-action")); };
+  }
+  if (config.blocked) {
+    var blocked = document.getElementById("ur-blocked");
+    blocked.hidden = false;
+    blocked.textContent = "지금은 구현을 시작할 수 없습니다. " + config.blocked;
+  }
+  setBusy(false);
+})();
+</script>
+
+</section>
 <section id="feedback"><h2>문서 의견</h2>
 <p class="note">다음 이슈의 해결 방안과 테스트를 더 잘 만드는 데 씁니다. 이 이슈의 내용을 바꾸려면 여기가 아니라 <strong>사용자 검토</strong>에서 요청해 주세요.</p>
 <!-- codebase-map:start -->

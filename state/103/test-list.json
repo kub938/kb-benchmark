@@ -1,0 +1,72 @@
+{
+  "unsupported": "",
+  "tests": [
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/search/indexes/CustomIndexTest.java",
+      "names": ["testTestCaseResultIndex_carriesDataProductsInheritedFromTable"],
+      "criteria": ["AC-1"],
+      "before_fix": "fail",
+      "description": "테이블이 속한 데이터 제품(둘 이상 포함)이 테스트 결과 검색 문서의 testCase.dataProducts 에 그대로 담긴다.",
+      "expected_failure": "데이터 제품을 읽어 오지 않아 testCase.dataProducts 가 없다(null)."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/search/TestCaseResultIndexMappingTest.java",
+      "names": ["resultDataProductFiltersUseKeywordFields"],
+      "criteria": ["AC-2"],
+      "before_fix": "fail",
+      "description": "모든 언어의 테스트 결과 인덱스 매핑에서 testCase.dataProducts 의 fullyQualifiedName 과 id 가 keyword 이다.",
+      "expected_failure": "매핑에 필드가 없어 타입이 빈 문자열로 나온다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/search/SearchRepositoryBehaviorTest.java",
+      "names": [
+        "addingATableToADataProductRefreshesItsTestResults",
+        "removingATableFromADataProductRefreshesItsTestResults"
+      ],
+      "criteria": ["AC-3"],
+      "before_fix": "fail",
+      "description": "테이블을 데이터 제품에 넣거나 빼면 이미 색인된 테스트 결과 문서를 갱신하는 요청이 나간다.",
+      "expected_failure": "데이터 제품 변경은 결과 인덱스에 어떤 요청도 보내지 않아 요청 내용이 비어 있다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/search/SearchRepositoryBehaviorTest.java",
+      "names": ["deletingADataProductRemovesItFromTestResults"],
+      "criteria": ["AC-4"],
+      "before_fix": "fail",
+      "description": "데이터 제품을 삭제하면 테스트 결과 인덱스의 testCase.dataProducts 에서 해당 항목을 제거하는 요청이 나간다.",
+      "expected_failure": "삭제 정리가 전체 별칭의 최상위 dataProducts 만 다뤄 결과 인덱스 요청이 없다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/search/elasticsearch/ElasticSearchEntityManagerUpdateByQueryRetryTest.java",
+      "names": ["renamingADataProductAlsoRenamesItInTestResults"],
+      "criteria": ["AC-4"],
+      "before_fix": "fail",
+      "description": "Elasticsearch 에서 데이터 제품 이름을 바꾸면 테스트 결과 인덱스의 testCase.dataProducts FQN 도 바꾸는 요청이 나간다.",
+      "expected_failure": "요청이 전체 별칭에만 나가 결과 인덱스 대상 요청이 없다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/search/opensearch/OpenSearchEntityManagerUpdateByQueryRetryTest.java",
+      "names": ["renamingADataProductAlsoRenamesItInTestResults"],
+      "criteria": ["AC-4"],
+      "before_fix": "fail",
+      "description": "OpenSearch 에서 데이터 제품 이름을 바꾸면 테스트 결과 인덱스의 testCase.dataProducts FQN 도 바꾸는 요청이 나간다.",
+      "expected_failure": "요청이 전체 별칭에만 나가 결과 인덱스 대상 요청이 없다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/search/indexes/CustomIndexTest.java",
+      "names": ["testTestCaseResultIndex_keepsDomainsAndParentsWithoutDataProducts"],
+      "criteria": ["AC-5"],
+      "before_fix": "pass",
+      "description": "데이터 제품이 없는 테이블의 결과 문서는 도메인과 테이블·데이터베이스·서비스 정보를 지금처럼 담는다.",
+      "expected_failure": ""
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/search/SearchRepositoryBehaviorTest.java",
+      "names": ["changingTableDomainsStillRefreshesDomainsAndParentsOfTestResults"],
+      "criteria": ["AC-5"],
+      "before_fix": "pass",
+      "description": "테이블의 도메인이 바뀌면 결과 문서의 도메인과 데이터베이스·서비스 정보를 갱신하는 요청이 지금처럼 나간다.",
+      "expected_failure": ""
+    }
+  ]
+}
