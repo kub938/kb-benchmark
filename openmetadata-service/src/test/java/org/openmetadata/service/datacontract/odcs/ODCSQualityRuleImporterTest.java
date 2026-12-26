@@ -13,6 +13,7 @@
 
 package org.openmetadata.service.datacontract.odcs;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
@@ -36,6 +37,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -219,6 +221,78 @@ class ODCSQualityRuleImporterTest {
 
     assertInstanceOf(SlaOutcome.class, outcomes.getFirst());
     assertEquals(TABLE_FQN + ".updated_at", contract.getSla().getColumnName());
+  }
+
+  @Test
+  void freshnessRuleConflictsWithAnSlaFrequencyThatHasNoUnit() {
+    DataContract contract = contract(freshness("updated_at", 6.0));
+    contract.setSla(unitlessSla(24));
+
+    List<ODCSRuleOutcome> outcomes =
+        assertDoesNotThrow(() -> importer.apply(request(contract, Set.of())));
+
+    assertUnitlessConflict(outcomes.getFirst());
+  }
+
+  @Test
+  void previewReportsAConflictWithAnSlaFrequencyThatHasNoUnit() {
+    DataContract contract = contract(freshness("updated_at", 6.0));
+    contract.setSla(unitlessSla(24));
+
+    List<ODCSRuleOutcome> outcomes =
+        assertDoesNotThrow(() -> importer.preview(request(contract, Set.of())));
+
+    assertUnitlessConflict(outcomes.getFirst());
+  }
+
+  @Test
+  void rulesAfterAUnitlessFreshnessConflictAreStillImported() {
+    DataContract contract =
+        contract(freshness("updated_at", 6.0), nullValues("Status is set", "status"));
+    contract.setSla(unitlessSla(24));
+
+    List<ODCSRuleOutcome> outcomes =
+        assertDoesNotThrow(() -> importer.apply(request(contract, Set.of())));
+
+    assertInstanceOf(UnsupportedOutcome.class, outcomes.get(0));
+    assertInstanceOf(TestCaseOutcome.class, outcomes.get(1));
+    assertEquals(1, contract.getQualityExpectations().size());
+    assertTrue(stored.containsKey(TABLE_FQN + ".status.odcs_status_is_set"));
+    assertEquals(24, contract.getSla().getRefreshFrequency().getInterval());
+    assertNull(contract.getSla().getRefreshFrequency().getUnit());
+  }
+
+  @Test
+  void aUnitlessFreshnessConflictBetweenOtherRulesLeavesThemAllImported() {
+    DataContract contract =
+        contract(
+            nullValues("Status is set", "status"),
+            freshness("updated_at", 6.0),
+            nullValues("Id is set", "id"));
+    contract.setSla(unitlessSla(24));
+
+    List<ODCSRuleOutcome> outcomes =
+        assertDoesNotThrow(() -> importer.apply(request(contract, Set.of())));
+
+    assertInstanceOf(TestCaseOutcome.class, outcomes.get(0));
+    assertUnitlessConflict(outcomes.get(1));
+    assertInstanceOf(TestCaseOutcome.class, outcomes.get(2));
+    assertEquals(2, contract.getQualityExpectations().size());
+  }
+
+  @Test
+  void anHourlySlaThatDisagreesWithTheFreshnessRuleNamesBothFrequencies() {
+    DataContract contract = contract(freshness("updated_at", 6.0));
+    contract.setSla(
+        new ContractSLA()
+            .withRefreshFrequency(
+                new RefreshFrequency().withInterval(24).withUnit(RefreshFrequency.Unit.HOUR)));
+
+    List<ODCSRuleOutcome> outcomes = importer.apply(request(contract, Set.of()));
+
+    UnsupportedOutcome conflict = assertInstanceOf(UnsupportedOutcome.class, outcomes.getFirst());
+    assertTrue(conflict.reason().contains("24 hour(s)"), conflict.reason());
+    assertTrue(conflict.reason().contains("6 hour(s)"), conflict.reason());
   }
 
   @Test
@@ -469,6 +543,19 @@ class ODCSQualityRuleImporterTest {
 
     assertTrue(outcomes.isEmpty());
     assertNull(contract.getQualityExpectations());
+  }
+
+  private static ContractSLA unitlessSla(int interval) {
+    return new ContractSLA()
+        .withRefreshFrequency(new RefreshFrequency().withInterval(interval).withUnit(null));
+  }
+
+  private static void assertUnitlessConflict(ODCSRuleOutcome outcome) {
+    UnsupportedOutcome conflict = assertInstanceOf(UnsupportedOutcome.class, outcome);
+    String reason = conflict.reason();
+    assertTrue(reason.contains("24"), reason);
+    assertTrue(reason.toLowerCase(Locale.ROOT).contains("unit"), reason);
+    assertTrue(reason.contains("6 hour(s)"), reason);
   }
 
   private ODCSQualityRuleImporter.Request request(DataContract contract, Set<UUID> owned) {
