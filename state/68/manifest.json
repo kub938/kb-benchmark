@@ -1,0 +1,8 @@
+{
+  "files": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/PipelineRepository.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/Entity.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ClassificationTagDAOs.java"
+  ]
+}

@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#68 파이프라인을 읽을 때 태스크마다 태그 조회가 한 번씩 실행됨</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }
+  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; min-width: 0; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; overflow-wrap: normal; }
+  .ln { color: var(--muted); user-select: none; display: inline-block; width: 5ch; text-align: right; margin-right: 12px; }
+  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }
+  .diagram { overflow-x: auto; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .diagram svg text { fill: var(--text); font: 13px -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }
+  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .diagram svg text.edge-label { fill: var(--muted); font-size: 11px; }
+  .legend { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+  .legend .swatch { width: 14px; height: 14px; border-radius: 3px; background: var(--hot-soft); border: 1.5px solid var(--hot); }
+  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }
+  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  ol.flow li.hot { border-left-color: var(--hot); }
+  ol.flow li.hot::before { background: var(--hot); color: #fff; }
+  ul.files { padding-left: 18px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">
+    <span><a href="https://github.com/kub938/kb-benchmark/issues/68">이슈 #68</a></span>
+    <span>작성 기준 커밋 <code>98652e9b</code></span>
+    <span>2026-12-26</span>
+  </div>
+  <h1>파이프라인을 읽을 때 태스크마다 태그 조회가 한 번씩 실행됨</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card">
+    <dl>
+      <dt>문제</dt><dd>태그(<code>tags</code>)를 포함해 파이프라인을 읽으면 태스크 수만큼 <code>tag_usage</code> SELECT 가 따로 실행되어, 태스크가 아주 많은 파이프라인(예: 50,000개)은 읽기와 서비스 삭제가 매우 느립니다. 기대 동작은 테이블 컬럼처럼 모든 태스크의 태그를 한 번(또는 청크 단위)에 읽고, 태그를 요청하지 않으면 조회하지 않는 것입니다.</dd>
+      <dt>문제 원인</dt>
+      <dd>
+        <ol>
+          <li><code>getTaskTags</code> 가 태스크 반복문 안에서 <code>getTags(fqn)</code> 을 불러 태스크 1개당 SELECT 1회가 실행됩니다. <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/PipelineRepository.java#L836-L842">PipelineRepository.java:836-842</a></li>
+          <li>이 함수는 두 읽기 경로에서 모두 불립니다.
+            <ul>
+              <li>단건: <code>setFields</code> <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/PipelineRepository.java#L138-L152">PipelineRepository.java:138-152</a></li>
+              <li>목록·일괄: <code>fetchAndSetTaskFieldsInBulk</code> <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/PipelineRepository.java#L186-L214">PipelineRepository.java:186-214</a></li>
+            </ul>
+          </li>
+          <li>서비스 삭제도 이 읽기 경로를 타서 느린 것일 수 있으나, 정확한 호출 경로는 확인하지 못했습니다. <span class="badge guess">추정</span> <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java#L6747-L6777">EntityRepository.java:6747-6777</a></li>
+        </ol>
+      </dd>
+      <dt>결과</dt><dd>태스크가 N개이면 DB 왕복이 N회 늘어나며, N=50,000 일 때 MySQL 에서 서비스 삭제가 2분 넘게 끝나지 않습니다. 데이터는 틀리지 않고 성능만 나빠집니다.</dd>
+    </dl>
+  </div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 860 610" role="img" aria-label="모듈 관계도: 파이프라인 읽기 경로의 getTaskTags 가 태스크마다 tag_usage 를 조회하고, 테이블 컬럼은 접두사로 한 번에 조회한다">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker></defs>
+
+      <g class="node"><rect x="190" y="10" width="220" height="50" rx="8"/><text x="300" y="32" text-anchor="middle">PipelineResource</text><text class="edge-label" x="300" y="50" text-anchor="middle">호출 관계는 추정</text></g>
+      <path class="edge" d="M250,60 L150,110" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+      <path class="edge" d="M350,60 L450,110" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+
+      <g class="node"><rect x="40" y="110" width="220" height="50" rx="8"/><text x="150" y="140" text-anchor="middle">setFields (단건)</text></g>
+      <g class="node"><rect x="330" y="110" width="250" height="50" rx="8"/><text x="455" y="132" text-anchor="middle">setFieldsInBulk →</text><text x="455" y="150" text-anchor="middle">fetchAndSetTaskFieldsInBulk</text></g>
+
+      <path class="edge" d="M150,160 L260,200" marker-end="url(#arrow)"/>
+      <path class="edge" d="M420,160 L340,200" marker-end="url(#arrow)"/>
+      <path class="edge" d="M560,160 L710,200" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="675" y="174" text-anchor="middle">파이프라인 태그</text>
+
+      <g class="node"><rect x="10" y="200" width="130" height="50" rx="8"/><text x="75" y="230" text-anchor="middle">setTaskFQN</text></g>
+      <path class="edge" d="M140,225 L190,225" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="164" y="217" text-anchor="middle">FQN</text>
+      <g class="node hot"><rect x="190" y="200" width="220" height="50" rx="8"/><text x="300" y="230" text-anchor="middle">getTaskTags</text></g>
+      <g class="node"><rect x="600" y="200" width="240" height="50" rx="8"/><text x="720" y="230" text-anchor="middle">batchFetchTags</text></g>
+
+      <path class="edge" d="M300,250 L300,290" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="310" y="274">태스크마다 1회</text>
+      <g class="node"><rect x="170" y="290" width="260" height="50" rx="8"/><text x="300" y="320" text-anchor="middle">EntityRepository.getTags(String)</text></g>
+
+      <path class="edge" d="M300,340 L300,380" marker-end="url(#arrow)"/>
+      <path class="edge" d="M720,250 L720,380" marker-end="url(#arrow)"/>
+      <g class="node"><rect x="170" y="380" width="260" height="50" rx="8"/><text x="300" y="410" text-anchor="middle">TagUsageDAO.getTags(Internal)</text></g>
+      <g class="node"><rect x="600" y="380" width="240" height="50" rx="8"/><text x="720" y="410" text-anchor="middle">getTagsInternalBatch</text></g>
+
+      <path class="edge" d="M330,430 L420,470" marker-end="url(#arrow)"/>
+      <path class="edge" d="M690,430 L590,470" marker-end="url(#arrow)"/>
+      <g class="node"><rect x="405" y="470" width="200" height="50" rx="8"/><text x="505" y="500" text-anchor="middle">tag_usage 테이블</text></g>
+
+      <text class="edge-label" x="20" y="540">비교 기준: 테이블 컬럼 태그 (한 번에 읽기)</text>
+      <g class="node"><rect x="20" y="550" width="160" height="50" rx="8"/><text x="100" y="580" text-anchor="middle">TableRepository</text></g>
+      <path class="edge" d="M180,575 L230,575" marker-end="url(#arrow)"/>
+      <g class="node"><rect x="230" y="550" width="270" height="50" rx="8"/><text x="365" y="580" text-anchor="middle">Entity.populateEntityFieldTags</text></g>
+      <path class="edge" d="M500,575 L550,575" marker-end="url(#arrow)"/>
+      <g class="node"><rect x="550" y="550" width="290" height="50" rx="8"/><text x="695" y="580" text-anchor="middle">getTagsByPrefix (저장소 → DAO)</text></g>
+      <path class="edge" d="M640,550 L560,520" marker-end="url(#arrow)"/>
+    </svg>
+    <div class="legend"><span class="swatch"></span>빨간색 칸 = 이슈 발생 지점</div>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <ol class="flow">
+      <li>클라이언트가 <code>fields=tags,tasks</code> 로 파이프라인을 읽습니다. 서비스 삭제가 파이프라인을 읽는 경우도 있습니다(삭제 쪽 호출 경로는 <span class="badge guess">추정</span>).</li>
+      <li>저장소가 파이프라인 JSON 을 읽고, <code>setTaskFQN</code> 이 태스크 FQN 을 <code>파이프라인FQN.태스크이름</code> 으로 만듭니다. (<a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/PipelineRepository.java#L879-L888">PipelineRepository.java:879-888</a>)</li>
+      <li>단건이면 <code>setFields</code>, 일괄이면 <code>fetchAndSetTaskFieldsInBulk</code> 가 실행됩니다.</li>
+      <li>일괄 경로에서는 파이프라인 자체 태그를 <code>batchFetchTags</code> 로 1회 조회합니다.</li>
+      <li><code>getTaskTags(true, tasks)</code> 가 호출됩니다.</li>
+      <li class="hot">태그가 비어 있는 태스크마다 <code>getTags(fqn)</code> → <code>getTagsInternal</code> SELECT 를 1회씩 실행합니다. <span class="badge hot">증상 발생</span></li>
+      <li class="hot">태스크가 50,000개면 쿼리 50,000회가 직렬로 실행되어 읽기와 삭제가 매우 느려집니다. <span class="badge hot">증상 발생</span></li>
+      <li>단건 <code>setFields</code> 는 <code>tasks</code> 요청 여부를 확인하지 않고 항상 <code>getTaskTags</code> 를 부릅니다. 따라서 <code>clearFields</code> 가 나중에 태스크를 지우더라도, 태그를 요청했다면 6번 쿼리는 이미 실행된 뒤입니다. (<a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/PipelineRepository.java#L236-L241">PipelineRepository.java:236-241</a>)</li>
+    </ol>
+  </div>
+
+  <h2>모듈별 상세 동작</h2>
+
+  <div class="card hot">
+    <h3><code>PipelineRepository</code> <span class="badge role">저장소</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>파이프라인 엔티티의 저장·조회와 필드 채움. 태스크 태그·소유자 로딩이 여기에 있습니다.</dd>
+      <dt>입력</dt><dd><code>Pipeline</code>, <code>Fields</code>(요청 필드), 태스크 목록</dd>
+      <dt>동작</dt><dd>단건은 <code>setFields</code> 가 <code>getTaskTags</code> 를 부릅니다. 일괄은 파이프라인 태그를 한 번에 읽지만 태스크 태그는 태스크 단위로 읽습니다. <code>setTags</code> 가 false 이면 조회하지 않으므로 "태그를 요청하지 않으면 조회하지 않음"은 지금도 지켜집니다.</dd>
+      <dt>출력</dt><dd>태스크의 <code>tags</code> 가 채워진 <code>Pipeline</code></dd>
+      <dt>이슈 관계</dt><dd><strong>고칠 곳</strong>: <code>getTaskTags</code>, <code>fetchAndSetTaskFieldsInBulk</code>, <code>setFields</code>. 이미 태그가 채워진 태스크는 조회하지 않는 현재 동작은 일괄 조회로 바꿔도 유지해야 합니다.</dd>
+    </dl>
+    <pre><code><span class="ln">836</span>private void getTaskTags(boolean setTags, List&lt;Task&gt; tasks) {
+<span class="ln">837</span>  for (Task t : listOrEmpty(tasks)) {
+<span class="ln">838</span>    if (t.getTags() == null || t.getTags().isEmpty()) {
+<span class="hl"><span class="ln">839</span>      t.setTags(setTags ? getTags(t.getFullyQualifiedName()) : t.getTags());</span>
+<span class="ln">840</span>    }
+<span class="ln">841</span>  }
+<span class="ln">842</span>}</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/PipelineRepository.java#L836-L842">PipelineRepository.java:836-842</a>
+    <pre><code><span class="ln">203</span>if (fields.contains("tasks")) {
+<span class="ln">204</span>  // Use bulk tag and owner fetching for all pipeline tasks
+<span class="ln">205</span>  for (Pipeline pipeline : pipelines) {
+<span class="ln">206</span>    if (pipeline.getTasks() != null) {
+<span class="ln">207</span>      // Still need individual calls here as tasks don't have bulk fetching pattern
+<span class="ln">208</span>      // This is better than the original N+N pattern we had
+<span class="hl"><span class="ln">209</span>      getTaskTags(fields.contains(FIELD_TAGS), pipeline.getTasks());</span></code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/PipelineRepository.java#L203-L209">PipelineRepository.java:203-209</a>
+  </div>
+
+  <div class="card">
+    <h3><code>EntityRepository</code> <span class="badge role">저장소 기반 클래스</span></h3>
+    <dl>
+      <dt>역할</dt><dd>태그 조회 공통 로직</dd>
+      <dt>입력</dt><dd>FQN, FQN 목록, 또는 접두사</dd>
+      <dt>동작</dt><dd><code>getTags(String)</code> 은 DAO 단건 조회 후 파생 태그를 붙이고 인증(certification) 분류 태그를 제거합니다. <code>batchFetchTags</code> 는 한 번에 읽고 같은 인증 태그 제거를 합니다. <code>getTagsByPrefix</code> 는 접두사 일괄 조회입니다.</dd>
+      <dt>출력</dt><dd>태그 라벨 목록 또는 FQN→태그 맵</dd>
+      <dt>이슈 관계</dt><dd>새 일괄 조회에 재사용할 곳입니다. <code>batchFetchTags</code> 는 <code>protected</code> 라 <code>PipelineRepository</code> 에서 쓸 수 있습니다. 다만 <code>getTags(String)</code> 은 <code>addDerivedTagsGracefully</code> 를 거치는 반면 <code>batchFetchTags</code> 는 <strong>파생 태그를 붙이지 않으므로</strong>, 태그 결과를 지금과 같게 하려면 파생 태그 처리를 따로 맞춰야 합니다. 인증 태그 필터도 같아야 합니다.</dd>
+    </dl>
+    <pre><code><span class="ln">16030</span>Map&lt;String, List&lt;TagLabel&gt;&gt; targetHashToTagLabel =
+<span class="ln">16031</span>    populateTagLabel(listOrEmpty(daoCollection.tagUsageDAO().getTagsInternalBatch(entityFQNs)));</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java#L16030-L16031">EntityRepository.java:16030-16031</a> ·
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java#L9195-L9213">getTags(String) 9195-9213</a>
+  </div>
+
+  <div class="card">
+    <h3><code>ClassificationTagDAOs</code> <span class="badge role">DAO</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>tag_usage</code> 테이블 조회·갱신</dd>
+      <dt>입력</dt><dd><code>targetFQNHash</code> 하나, 목록, 또는 접두사</dd>
+      <dt>동작</dt><dd><code>getTags</code> 는 단건 SELECT 후 라벨을 보정합니다. <code>getTagsInternalBatch</code> 는 <code>IN (...)</code> 쿼리를 청크로 나눠 실행합니다(<code>EntityDAO.queryInChunks</code>). <code>getTagsByPrefix</code> 는 접두사로 읽어 해시별 맵을 만듭니다.</dd>
+      <dt>출력</dt><dd>태그 라벨</dd>
+      <dt>이슈 관계</dt><dd>일괄 조회 API 가 이미 있어 DAO 변경은 필요 없을 가능성이 높습니다. <span class="badge guess">추정</span></dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ClassificationTagDAOs.java#L303-L349">ClassificationTagDAOs.java:303-349</a>
+  </div>
+
+  <div class="card">
+    <h3><code>Entity</code> <span class="badge role">레지스트리·공용 유틸</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>populateEntityFieldTags</code> 가 테이블 컬럼 등 하위 필드의 태그를 한 번에 채웁니다.</dd>
+      <dt>입력</dt><dd>FQN 접두사와 하위 필드</dd>
+      <dt>동작</dt><dd>접두사로 모든 태그를 1회 읽고, 파생 태그를 1회 미리 읽은 뒤, 필드마다 메모리에서 합칩니다.</dd>
+      <dt>출력</dt><dd>태그가 채워진 하위 필드</dd>
+      <dt>이슈 관계</dt><dd>"테이블 컬럼처럼"의 참조 구현입니다. 부모 용어집 용어를 필드에 상속시키므로(<code>inheritedParentTerms</code>), 그대로 쓰면 태스크 태그가 지금과 달라질 수 있어 확인이 필요합니다. <span class="badge guess">추정</span></dd>
+    </dl>
+    <pre><code><span class="ln">1035</span>Map&lt;String, List&lt;TagLabel&gt;&gt; prefixTags = repository.getTagsByPrefix(fqnPrefix, "%");</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/Entity.java#L1026-L1054">Entity.java:1026-1054</a>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li>서비스 삭제 시 파이프라인이 <code>tags</code> 필드로 읽히는 정확한 호출 경로 (<code>deleteChildren</code> → <code>bulkHardDeleteSubtree</code> 쪽은 확인하지 않았습니다)</li>
+    <li><code>PipelineResource</code> 가 <code>setFields</code>/<code>setFieldsInBulk</code> 를 어떤 필드 조합으로 부르는지</li>
+    <li><code>batchFetchTags</code> 와 <code>getTags(String)</code> 의 결과 차이(파생 태그, 캐시)가 태스크 태그에서 실제로 문제인지, <code>Entity.populateEntityFieldTags</code> 를 쓰면 상속 용어가 추가되는지</li>
+    <li>기존 테스트(예: 파이프라인 리소스 테스트)의 위치와 태스크 태그 기대값</li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul class="files">
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/PipelineRepository.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/PipelineRepository.java</code></a> — 태스크마다 태그를 조회하는 <code>getTaskTags</code> 와 읽기 경로</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java</code></a> — <code>getTags</code>, <code>batchFetchTags</code>, <code>getTagsByPrefix</code> 공통 태그 조회</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ClassificationTagDAOs.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ClassificationTagDAOs.java</code></a> — <code>tag_usage</code> 단건·일괄·접두사 조회 DAO</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/Entity.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/Entity.java</code></a> — 컬럼 태그를 한 번에 채우는 <code>populateEntityFieldTags</code></li>
+  </ul>
+
+  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+<!-- codebase-map:start -->
+<!-- codebase-map: 측정용 블록 (inject_snippet.py가 자동 삽입, 직접 수정하지 말 것) -->
+<!-- 1) manifest: HTML이 "고칠 곳"이라고 판단한 파일 목록 (관련도 높은 순, 저장소 루트 기준 상대 경로) -->
+<script type="application/json" id="codebase-map-manifest">{"issue": "KB-68", "generated_at": "2026-12-26T04:58:56+00:00", "files": ["openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/PipelineRepository.java", "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java", "openmetadata-service/src/main/java/org/openmetadata/service/Entity.java", "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ClassificationTagDAOs.java"]}</script>
+
+<!-- 2) 피드백 패널 -->
+<style>
+  #cbm-feedback { position: fixed; right: 16px; bottom: 16px; z-index: 2147483647;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #fff; color: #1f2328; border: 1px solid #d0d7de; border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12); padding: 12px 14px; width: 260px; }
+  #cbm-feedback p { margin: 0 0 8px; font-weight: 600; }
+  #cbm-feedback .cbm-row { display: flex; gap: 6px; }
+  #cbm-feedback button { flex: 1; padding: 6px 4px; border: 1px solid #d0d7de; border-radius: 6px;
+    background: #f6f8fa; color: inherit; font: inherit; cursor: pointer; }
+  #cbm-feedback button:hover:not(:disabled) { background: #eaeef2; }
+  #cbm-feedback button:disabled { cursor: default; opacity: .55; }
+  #cbm-feedback button.cbm-picked { border-color: #0969da; background: #ddf4ff; }
+  #cbm-feedback textarea { box-sizing: border-box; width: 100%; margin: 8px 0 6px; padding: 6px 8px;
+    border: 1px solid #d0d7de; border-radius: 6px; background: #fff; color: inherit; font: inherit; resize: vertical; }
+  #cbm-feedback .cbm-msg { margin-top: 8px; color: #59636e; min-height: 1em; }
+  #cbm-feedback .cbm-close { position: absolute; top: 4px; right: 8px; border: 0; background: none;
+    flex: none; padding: 2px; color: #59636e; }
+</style>
+<div id="cbm-feedback" role="region" aria-label="분석 피드백">
+  <button class="cbm-close" type="button" aria-label="닫기">×</button>
+  <p>이 분석이 이슈 파악에 도움이 됐나요?</p>
+  <div class="cbm-row">
+    <button type="button" data-vote="helpful">도움됨</button>
+    <button type="button" data-vote="not_helpful">도움 안 됨</button>
+    <button type="button" data-vote="wrong">분석 오류</button>
+  </div>
+  <textarea rows="3" maxlength="1000" aria-label="의견" placeholder="의견을 남겨 주세요 (선택)"></textarea>
+  <div class="cbm-row"><button type="button" class="cbm-save">저장</button></div>
+  <div class="cbm-msg" aria-live="polite"></div>
+</div>
+
+<!-- 3) 열람 기록 + 투표 전송 -->
+<script>
+(function () {
+  var SINK_URL = "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec";
+  var VIEWER_KEY = "codebase-map-viewer";
+  var LABELS = { helpful: "도움됨", not_helpful: "도움 안 됨", wrong: "분석 오류" };
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function getViewer(ask) {
+    var v = store(VIEWER_KEY);
+    if (!v && ask) {
+      v = (window.prompt("측정용으로 GitHub 아이디를 입력해 주세요 (처음 한 번만 물어봐요)") || "").trim();
+      if (v) store(VIEWER_KEY, v);
+    }
+    return v;
+  }
+
+  var manifest;
+  try { manifest = JSON.parse(document.getElementById("codebase-map-manifest").textContent); } catch (e) { return; }
+  var issue = manifest.issue;
+  var voteKey = "codebase-map-vote:" + issue;
+
+  // --- 열람 기록 (실패해도 HTML 사용에는 영향 없음)
+  try {
+    var viewPayload = JSON.stringify({ type: "view", issue: issue, viewer: getViewer(true) || "unknown",
+                                       page: String(location.href).slice(0, 200) });
+    if (navigator.sendBeacon) navigator.sendBeacon(SINK_URL, new Blob([viewPayload], { type: "text/plain" }));
+    else fetch(SINK_URL, { method: "POST", mode: "no-cors", body: viewPayload });
+  } catch (e) {}
+
+  // --- 투표 + 의견 (저장한 뒤에도 바꿔서 다시 저장할 수 있다)
+  var panel = document.getElementById("cbm-feedback");
+  var msg = panel.querySelector(".cbm-msg");
+  var buttons = panel.querySelectorAll("button[data-vote]");
+  var opinion = panel.querySelector("textarea");
+  var saveButton = panel.querySelector(".cbm-save");
+  var picked = null;
+  panel.querySelector(".cbm-close").onclick = function () { panel.style.display = "none"; };
+
+  function pick(vote) {
+    picked = vote;
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i].getAttribute("data-vote") === vote;
+      buttons[i].className = on ? "cbm-picked" : "";
+      buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) buttons[i].disabled = busy;
+    opinion.disabled = saveButton.disabled = busy;
+  }
+
+  function save() {
+    if (!picked) { msg.textContent = "세 가지 중 하나를 먼저 골라 주세요."; return; }
+    var viewer = getViewer(true);
+    if (!viewer) { msg.textContent = "GitHub 아이디가 있어야 저장할 수 있어요."; return; }
+    var data = { vote: picked, reason: opinion.value.trim() };
+    setBusy(true);
+    msg.textContent = "저장 중...";
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(SINK_URL, { method: "POST",
+                      body: JSON.stringify({ type: "vote", issue: issue, viewer: viewer, vote: data.vote,
+                                             reason: data.reason, update: true }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.ok) {
+          store(voteKey, JSON.stringify(data));
+          saveButton.textContent = "수정 저장";
+          msg.textContent = res.updated ? "수정했어요." : "저장했어요. 나중에 바꿀 수 있어요.";
+        } else if (res.error === "already_voted") {
+          msg.textContent = "수정 실패: 이미 '" + (LABELS[res.vote] || res.vote) + "'(으)로 저장돼 있어요.";
+        } else { msg.textContent = "저장 실패: " + res.error; }
+      })
+      .catch(function () { msg.textContent = "저장에 실패했어요. 잠시 후 다시 눌러 주세요."; })
+      .then(function () { setBusy(false); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { pick(this.getAttribute("data-vote")); };
+  }
+  saveButton.onclick = save;
+
+  try {
+    var previous = JSON.parse(store(voteKey));
+    if (previous && LABELS[previous.vote]) {
+      pick(previous.vote);
+      opinion.value = previous.reason || "";
+      saveButton.textContent = "수정 저장";
+      msg.textContent = "이전에 저장한 내용이에요. 바꿔서 다시 저장할 수 있어요.";
+    }
+  } catch (e) {}
+})();
+</script>
+<!-- codebase-map:end -->
+</body>
+</html>
