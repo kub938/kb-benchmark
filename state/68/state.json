@@ -1,14 +1,19 @@
 {
   "issue": 68,
   "revision": 1,
-  "status": "waiting_review",
+  "status": "approved",
   "code_repo": "open-metadata/OpenMetadata",
   "code_sha": "98652e9b5b12c87fcdf67e82eee490190160b5c0",
   "doc": "docs/issues/68-pipeline-task-tag-query-per-task.html",
   "doc_url": "https://kub938.github.io/kb-benchmark/issues/68-pipeline-task-tag-query-per-task.html",
   "solution_doc": "docs/solutions/68-pipeline-task-tag-query-per-task.html",
   "solution_url": "https://kub938.github.io/kb-benchmark/solutions/68-pipeline-task-tag-query-per-task.html",
-  "approved": null,
+  "approved": {
+    "at": "2026-12-26T10:23:03Z",
+    "revision": 1,
+    "request": "",
+    "test_hashes_sha256": "f76aa3155a19c0efaaf6e235eee8311e3a9ef88c72b0a9e60cb7008ea493559a"
+  },
   "comment_id": 8085085317,
   "blocked": ""
 }
