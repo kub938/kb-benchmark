@@ -1662,6 +1662,8 @@ public class DataProductRepository extends EntityRepository<DataProduct> {
           null,
           null,
           DATA_PRODUCT);
+      // The reindex carries no change description, so it does not reach the test results.
+      searchRepository.refreshTestResultScopesAfterDomainChange(reindexQueue);
     }
   }
 

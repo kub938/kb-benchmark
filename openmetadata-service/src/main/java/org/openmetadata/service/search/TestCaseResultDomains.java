@@ -2,6 +2,7 @@ package org.openmetadata.service.search;
 
 import static org.openmetadata.common.utils.CommonUtil.listOrEmpty;
 import static org.openmetadata.common.utils.CommonUtil.nullOrEmpty;
+import static org.openmetadata.service.Entity.FIELD_DATA_PRODUCTS;
 import static org.openmetadata.service.Entity.FIELD_DOMAINS;
 import static org.openmetadata.service.Entity.TEST_CASE;
 import static org.openmetadata.service.Entity.TEST_CASE_RESULT;
@@ -38,12 +39,13 @@ import org.openmetadata.service.resources.feeds.MessageParser.EntityLink;
 import org.openmetadata.service.search.indexes.TestCaseResultIndex;
 
 /**
- * Reconciles the domains copied onto results when the tested table or test case changes.
+ * Reconciles the domains and data products copied onto results when the tested table or test case
+ * changes.
  */
 @Slf4j
 final class TestCaseResultDomains {
   private static final String OPERATION = "refreshTestCaseResultDomains";
-  private static final TypeReference<List<EntityReference>> DOMAIN_REFS = new TypeReference<>() {};
+  private static final TypeReference<List<EntityReference>> REFERENCES = new TypeReference<>() {};
   private static final int CASES_PER_BATCH = 250;
   private static final int RESULTS_PER_BATCH = 500;
   private static final Set<String> SOURCES =
@@ -71,6 +73,11 @@ final class TestCaseResultDomains {
           testCase.entityLink = scope.entityLink;
           changed = true;
         }
+        def products = testCase.dataProducts == null ? [] : testCase.dataProducts;
+        if (!scope.dataProducts.equals(products)) {
+          testCase.dataProducts = scope.dataProducts;
+          changed = true;
+        }
         for (def key : params.parentFields) {
           def value = scope.parents[key];
           def previous = ctx._source[key];
@@ -94,19 +101,21 @@ final class TestCaseResultDomains {
   private record Scope(
       List<EntityReference> table,
       List<EntityReference> testCase,
+      List<EntityReference> dataProducts,
       String testCaseFqn,
       String entityFQN,
       String entityLink,
       Map<String, Object> parents) {
     boolean matches(Map<String, Object> document, Map<String, Object> embeddedCase) {
-      return sameDomainScope(table, document.get(FIELD_DOMAINS))
-          && sameDomainScope(testCase, embeddedCase.get(FIELD_DOMAINS))
+      return sameReferences(table, document.get(FIELD_DOMAINS))
+          && sameReferences(testCase, embeddedCase.get(FIELD_DOMAINS))
+          && sameReferences(dataProducts, embeddedCase.get(FIELD_DATA_PRODUCTS))
           && entityFQN.equals(embeddedCase.get("entityFQN"))
           && entityLink.equals(embeddedCase.get("entityLink"));
     }
 
-    private static boolean sameDomainScope(List<EntityReference> current, Object indexed) {
-      final List<EntityReference> written = sorted(JsonUtils.convertValue(indexed, DOMAIN_REFS));
+    private static boolean sameReferences(List<EntityReference> current, Object indexed) {
+      final List<EntityReference> written = sorted(JsonUtils.convertValue(indexed, REFERENCES));
       return current.size() == written.size()
           && IntStream.range(0, current.size())
               .allMatch(
@@ -308,7 +317,8 @@ final class TestCaseResultDomains {
 
   private static Map<String, Scope> currentScopes(
       final TestCaseRepository cases, final List<UUID> ids, final boolean includeParents) {
-    final String fields = includeParents ? FIELD_DOMAINS + ",testSuite,testSuites" : FIELD_DOMAINS;
+    final String scopeFields = FIELD_DOMAINS + "," + FIELD_DATA_PRODUCTS;
+    final String fields = includeParents ? scopeFields + ",testSuite,testSuites" : scopeFields;
     final List<TestCase> loaded = cases.get(null, ids, cases.getFields(fields), Include.ALL);
     final Map<String, Table> tables = cases.getLinkedTablesForResults(loaded, includeParents);
     final Map<String, Scope> byCase = new LinkedHashMap<>();
@@ -321,6 +331,7 @@ final class TestCaseResultDomains {
             new Scope(
                 sorted(table.getDomains()),
                 sorted(testCase.getDomains()),
+                sorted(testCase.getDataProducts()),
                 testCase.getFullyQualifiedName(),
                 link.getFullyQualifiedFieldValue(),
                 testCase.getEntityLink(),
@@ -330,8 +341,8 @@ final class TestCaseResultDomains {
     return byCase;
   }
 
-  private static List<EntityReference> sorted(final List<EntityReference> domains) {
-    return listOrEmpty(domains).stream()
+  private static List<EntityReference> sorted(final List<EntityReference> references) {
+    return listOrEmpty(references).stream()
         .sorted(Comparator.comparing(EntityReference::getId))
         .toList();
   }

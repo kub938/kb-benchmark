@@ -35,6 +35,7 @@ import static org.openmetadata.service.search.SearchClient.PROPAGATE_NESTED_FIEL
 import static org.openmetadata.service.search.SearchClient.RELABEL_REFERENCE_COPIES_SCRIPT;
 import static org.openmetadata.service.search.SearchClient.REMOVE_CUSTOM_PROPERTY_REFERENCES_SCRIPT;
 import static org.openmetadata.service.search.SearchClient.REMOVE_DATA_PRODUCTS_CHILDREN_SCRIPT;
+import static org.openmetadata.service.search.SearchClient.REMOVE_TEST_CASE_DATA_PRODUCTS_SCRIPT;
 import static org.openmetadata.service.search.SearchClient.REMOVE_DOMAINS_CHILDREN_SCRIPT;
 import static org.openmetadata.service.search.SearchClient.REMOVE_ENTITY_RELATIONSHIP;
 import static org.openmetadata.service.search.SearchClient.REMOVE_FOLLOWERS_SCRIPT;
@@ -5608,6 +5609,8 @@ public class SearchRepository {
   private boolean changesTestResultDomains(String entityType, ChangeDescription change) {
     return TestCaseResultDomains.isSource(entityType)
         && (hasFieldChange(change, FIELD_DOMAINS)
+            || ((Entity.TABLE.equals(entityType) || Entity.TEST_CASE.equals(entityType))
+                && hasFieldChange(change, FIELD_DATA_PRODUCTS))
             || (Entity.TEST_CASE.equals(entityType)
                 && (hasFieldChange(change, "entity")
                     || hasFieldChange(change, TestCaseRepository.FIELD_ENTITY_LINK))));
@@ -6320,6 +6323,19 @@ public class SearchRepository {
     return values;
   }
 
+  // Results are outside the global alias and hold their data products under the test case.
+  private void removeDataProductFromTestResults(String dataProductId) {
+    final List<String> targets = getWriteIndexNames(getIndexMapping(Entity.TEST_CASE_RESULT));
+    if (!targets.isEmpty()) {
+      updateChildrenOrRetryLater(
+          targets,
+          new ImmutablePair<>("testCase.dataProducts.id", dataProductId),
+          new ImmutablePair<>(
+              REMOVE_TEST_CASE_DATA_PRODUCTS_SCRIPT,
+              Collections.singletonMap("id", dataProductId)));
+    }
+  }
+
   public void deleteOrUpdateChildren(EntityInterface<?> entity, IndexMapping indexMapping)
       throws IOException {
     String docId = entity.getId().toString();
@@ -6340,12 +6356,15 @@ public class SearchRepository {
             childWriteTargets(childAliasesOf(indexMapping)),
             List.of(new ImmutablePair<>(entityType + ".id", docId)));
       }
-      case Entity.DATA_PRODUCT -> updateChildrenOrRetryLater(
-          globalAliasAndStagedIndexes(),
-          new ImmutablePair<>("dataProducts.id", docId),
-          new ImmutablePair<>(
-              REMOVE_DATA_PRODUCTS_CHILDREN_SCRIPT,
-              Collections.singletonMap("fqn", entity.getFullyQualifiedName())));
+      case Entity.DATA_PRODUCT -> {
+        updateChildrenOrRetryLater(
+            globalAliasAndStagedIndexes(),
+            new ImmutablePair<>("dataProducts.id", docId),
+            new ImmutablePair<>(
+                REMOVE_DATA_PRODUCTS_CHILDREN_SCRIPT,
+                Collections.singletonMap("fqn", entity.getFullyQualifiedName())));
+        removeDataProductFromTestResults(docId);
+      }
 
       case Entity.TAG, Entity.GLOSSARY_TERM -> updateChildrenOrRetryLater(
           globalAliasAndStagedIndexes(),

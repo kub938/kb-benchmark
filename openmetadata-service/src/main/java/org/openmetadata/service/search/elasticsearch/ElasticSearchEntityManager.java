@@ -82,6 +82,7 @@ import org.openmetadata.service.search.EntityManagementClient.ChildUpdateStatus;
 import org.openmetadata.service.search.SearchClient;
 import org.openmetadata.service.search.SearchEngineErrors;
 import org.openmetadata.service.search.SearchIndexRetryQueue;
+import org.openmetadata.service.search.SearchRepository;
 import org.openmetadata.service.search.SearchIndexUtils;
 import org.openmetadata.service.search.SearchPropagationLimits;
 import org.openmetadata.service.search.SearchRetryUtil;
@@ -1343,19 +1344,41 @@ public class ElasticSearchEntityManager implements EntityManagementClient {
 
     try {
       // Query for all documents that have this data product in their dataProducts array
-      // Note: dataProducts is not mapped as nested, so we use a simple term query
+      // Note: dataProducts is not mapped as nested, so we use a simple term query.
+      // Test results are outside the global alias and hold the array under the test case.
       Query termQuery =
-          Query.of(q -> q.term(t -> t.field("dataProducts.fullyQualifiedName").value(oldFqn)));
+          Query.of(
+              q ->
+                  q.bool(
+                      b ->
+                          b.should(
+                                  s ->
+                                      s.term(
+                                          t ->
+                                              t.field("dataProducts.fullyQualifiedName")
+                                                  .value(oldFqn)))
+                              .should(
+                                  s ->
+                                      s.term(
+                                          t ->
+                                              t.field("testCase.dataProducts.fullyQualifiedName")
+                                                  .value(oldFqn)))
+                              .minimumShouldMatch("1")));
 
       Map<String, JsonData> params =
           Map.of(
               "oldFqn", JsonData.of(oldFqn),
               "newFqn", JsonData.of(newFqn));
 
+      final SearchRepository search = Entity.getSearchRepository();
+      final List<String> targets = new ArrayList<>();
+      targets.add(search.getIndexOrAliasName(GLOBAL_SEARCH_ALIAS));
+      targets.addAll(search.getWriteIndexNames(search.getIndexMapping(Entity.TEST_CASE_RESULT)));
+
       UpdateByQueryRequest request =
           UpdateByQueryRequest.of(
               req ->
-                  req.index(Entity.getSearchRepository().getIndexOrAliasName(GLOBAL_SEARCH_ALIAS))
+                  req.index(targets)
                       .query(termQuery)
                       .conflicts(Conflicts.Proceed)
                       .script(

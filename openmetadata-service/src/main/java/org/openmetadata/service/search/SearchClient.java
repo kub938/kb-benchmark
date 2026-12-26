@@ -273,13 +273,19 @@ public interface SearchClient
   String REMOVE_DATA_PRODUCTS_CHILDREN_SCRIPT =
       "ctx._source.dataProducts.removeIf(product -> product.fullyQualifiedName == params.fqn)";
 
+  String REMOVE_TEST_CASE_DATA_PRODUCTS_SCRIPT =
+      "ctx._source.testCase.dataProducts.removeIf(product -> product.id == params.id)";
+
   String UPDATE_DATA_PRODUCT_FQN_SCRIPT =
       """
-      if (ctx._source.containsKey('dataProducts') && ctx._source.dataProducts != null) {
-        for (int i = 0; i < ctx._source.dataProducts.size(); i++) {
-          if (ctx._source.dataProducts[i].containsKey('fullyQualifiedName') &&
-              ctx._source.dataProducts[i].fullyQualifiedName == params.oldFqn) {
-            ctx._source.dataProducts[i].fullyQualifiedName = params.newFqn;
+      def testCase = ctx._source.testCase;
+      def nested = testCase instanceof Map ? testCase.dataProducts : null;
+      for (def products : [ctx._source.dataProducts, nested]) {
+        if (products != null) {
+          for (def product : products) {
+            if (product.fullyQualifiedName == params.oldFqn) {
+              product.fullyQualifiedName = params.newFqn;
+            }
           }
         }
       }
