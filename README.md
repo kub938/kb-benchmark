@@ -5,11 +5,13 @@
 
 ## 진행 순서
 
-![이슈 등록부터 머지까지의 단계, 워크플로 파일, 단계마다 쓰는 Claude 스킬](docs/issue-workflow.svg)
+![이슈 등록부터 머지까지의 단계, 워크플로 파일, 단계마다 쓰는 Claude 스킬과 지시문](docs/issue-workflow.svg)
 
 | 단계 | 사용자가 하는 일 | 워크플로 | 스킬(프롬프트) |
 |---|---|---|---|
-| 이슈 분석, 설명 문서 | 이슈 등록 | `issue-opened.yml` → `issue-analysis.yml` | `issue-explainer`, `issue-doc-writer` |
+| 원인 모듈 고르기 | 이슈 등록 | `issue-opened.yml` → `issue-analysis.yml` | `.github/kb/MODULE_PROMPT.md` 2번 |
+| 이슈 분석 | | `issue-analysis.yml` | `issue-explainer` |
+| 설명 문서 작성 | | `issue-analysis.yml` | `issue-doc-writer` |
 | 해결 방안 문서, 이슈 댓글 | | `solution-prepare.yml` | `issue-solution-planner` |
 | 테스트 작성, 수정 전 실패 확인 | | `test-prepare.yml` | `issue-test-writer` |
 | 사용자 검토 ① | 해결 방안 문서의 버튼 3개 중 하나 | `user-review.yml` | |
@@ -19,9 +21,9 @@
 | 코드 리뷰 | | `code-review.yml` | `issue-code-reviewer` |
 | 사용자 검토 ② | PR 에 `/fix 요청 내용` 댓글 또는 머지 | `pr-change-request.yml` | `issue-change-request-fixer` |
 | 매주 프롬프트 개선 | 개선안 PR 확인 후 머지 | `weekly-prompt-improvement.yml` | `feedback-prompt-improver` |
-| 모듈 관계도 설명 만들기 | 필요할 때 직접 실행 | `module-map-build.yml` | `.github/kb/MODULE_PROMPT.md` |
+| 모듈 관계도 설명 만들기 | 필요할 때 직접 실행 | `module-map-build.yml` | `.github/kb/MODULE_PROMPT.md` 1번 |
 
-순서, 조건, 반복은 워크플로(`.github/workflows/`)가 정하고 Claude 가 할 일은 스킬(`.claude/skills/<이름>/SKILL.md`)에만 적습니다.
+순서, 조건, 반복은 워크플로(`.github/workflows/`)가 정하고 Claude 가 할 일은 스킬(`.claude/skills/<이름>/SKILL.md`)과 모듈 관계도 지시문(`.github/kb/MODULE_PROMPT.md`)에만 적습니다.
 
 ### 알아 둘 것
 
