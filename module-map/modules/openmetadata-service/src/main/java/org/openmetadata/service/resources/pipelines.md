@@ -1,6 +1,6 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/resources/pipelines
 
-파이프라인 REST API. PipelineResource 가 파이프라인의 목록·조회·일괄 생성과 갱신, 실행 상태(PipelineStatus)와 요약 조회를 처리하고 PipelineMapper 가 변환한다.
+파이프라인 REST API. PipelineResource 가 파이프라인의 목록·조회·일괄 생성과 갱신, 실행 상태(PipelineStatus)와 요약 조회, 태스크 목록 페이지 조회(PipelineTaskList, getTasksPaginatedByFQN)를 처리하고 PipelineMapper 가 변환한다.
 
 ## PipelineMapper.java
 - 이 파일을 씀 (1): service:resources/pipelines/ PipelineResource.java
