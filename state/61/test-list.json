@@ -1,0 +1,56 @@
+{
+  "unsupported": "",
+  "tests": [
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/TestSuiteRestore.test.tsx",
+      "names": ["should send the restore request from the default details page"],
+      "criteria": ["AC-1"],
+      "before_fix": "fail",
+      "description": "삭제된 테스트 스위트의 기본 상세 화면에서 EditAll 권한자가 복원을 확인하면 그 id로 복원 요청이 한 번 나간다.",
+      "expected_failure": "복원을 눌러도 확인 모달이 없어(null) 단언이 실패한다."
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/TestSuiteRestore.test.tsx",
+      "names": [
+        "should send the restore request from the observability details page"
+      ],
+      "criteria": ["AC-2"],
+      "before_fix": "fail",
+      "description": "observability 상세 화면에서도 복원을 확인하면 같은 복원 요청이 한 번 나간다.",
+      "expected_failure": "복원을 눌러도 확인 모달이 없어(null) 단언이 실패한다."
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/TestSuiteRestore.test.tsx",
+      "names": [
+        "should show the default details page as not deleted after a successful restore",
+        "should show the observability details page as not deleted after a successful restore"
+      ],
+      "criteria": ["AC-3"],
+      "before_fix": "fail",
+      "description": "두 화면에서 복원에 성공하면 성공 알림이 뜨고 모달이 닫히며, 소유자와 도메인 등 기존 정보는 남은 채 삭제되지 않은 상태가 되고 파이프라인 개수를 다시 조회한다.",
+      "expected_failure": "복원을 눌러도 확인 모달이 없어(null) 단언이 실패한다."
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/TestSuiteRestore.test.tsx",
+      "names": [
+        "should report a failed restore on the default details page and keep the suite deleted",
+        "should report a failed restore on the observability details page and keep the suite deleted"
+      ],
+      "criteria": ["AC-4"],
+      "before_fix": "fail",
+      "description": "두 화면에서 복원 요청이 실패하면 오류 알림이 뜨고 스위트는 삭제 상태로 남으며 확인 모달은 열려 있다.",
+      "expected_failure": "복원을 눌러도 확인 모달이 없어(null) 단언이 실패한다."
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/TestSuiteRestore.test.tsx",
+      "names": [
+        "should not let a user without EditAll restore from the default details page",
+        "should not let a user without EditAll restore from the observability details page"
+      ],
+      "criteria": ["AC-5"],
+      "before_fix": "pass",
+      "description": "EditAll 권한이 없으면 삭제 권한이 있어도 복원 확인 모달이 열리지 않고 복원 요청이 나가지 않는다.",
+      "expected_failure": ""
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+ "mode": "before-fix",
+ "outcome": "accepted",
+ "tests": [
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/TestSuiteRestore.test.tsx",
+   "name": "should send the restore request from the default details page",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-1"
+   ],
+   "description": "삭제된 테스트 스위트의 기본 상세 화면에서 EditAll 권한자가 복원을 확인하면 그 id로 복원 요청이 한 번 나간다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(received).toBeInTheDocument()\n\nreceived value must be an HTMLElement or an SVGElement.\nReceived has value: null\n\nIgnored nodes: comments, script, style\n<html\n  style=\"padding-right: 1024px;\"\n>\n  <head />\n  <body>\n    <div>\n      <div>\n        <div\n          class=\"tw:flex tw:flex-col tw:gap-5\"\n          data-testid=\"test-suite-details-page-container\"\n        >\n          <div\n            class=\"tw:flex tw:flex-col tw:gap-5 tw:relative tw:rounded-xl tw:border tw:border-border-secondary tw:bg-surface tw:p-5 data-assets-header-container\"\n            data-testid=\"test-suite-header-container\"\n          >\n            <div\n              class=\"tw:flex tw:items-center tw:justify-between tw:flex-wrap tw:gap-4\"\n            >\n              <div\n                class=\"tw:min-w-0 tw:flex-1\"\n              />\n            </div>\n            <div\n              class=\"tw:flex tw:items-center tw:flex-wrap tw:gap-4\"\n              data-testid=\"entity-page-header\"\n            >\n              <div\n                class=\"tw:flex tw:items-center tw:gap-3 tw:min-w-0 tw:flex-1\"\n              >\n                <div\n                  class=\"tw:relative tw:flex tw:shrink-0 tw:items-center tw:justify-center tw:*:data-icon:size-5 tw:overflow-hidden tw:rounded-full tw:border tw:border-border-secondary tw:bg-surface tw:shadow-xs-skeumorphic tw:size-9 tw:text-fg-secondary\"\n                  data-featured-icon=\"true\"\n                >\n                  <svg\n                    aria-hidden=\"true\"\n                    class=\"tw:z-1\"\n                    color=\"currentColor\"\n                    data-icon=\"true\"\n                    fill=\"none\"\n                    height=\"20\"\n                    stroke-linecap=\"round\"\n                    stroke-linejoin=\"round\"\n                    viewBox=\"0 0 20 20\"\n                    width=\"20\"\n                  >\n                    <path\n                      d=\"M3.778 2.5h12.444c.982 0 1.778.84 1.778 1.875v11.25c0 1.035-.796 1.875-1.778 1.875H3.778C2.796 17.5 2 16.66 2 15.625V4.375C2 3.339 2.796 2.5 3.778 2.5\"\n                      stroke=\"currentColor\"\n                      stroke-width=\"1.3\"\n                    />\n                    <path\n                      d=\"m4.8 7.002 1.4 1.4 2.8-2.8m-4.2 7.4 1.4 1.4 2.8-2.8m3-4.6h3.2m-3.2 6h3.2\"\n                      stroke=\"currentColor\"\n                      stroke-width=\"1.3\"\n                    />\n                  </svg>\n                </div>\n                <div\n                  class=\"tw:flex tw:items-center tw:gap-3 tw:min-w-0\"\n                  data-testid=\"entity-header-title\"\n                >\n                  <div\n                    class=\"tw:flex tw:flex-col tw:min-w-0\"\n                  >\n                    <button\n                      class=\"tw:h-max tw:outline-hidden tw:min-w-0 tw:cursor-[inherit] tw:[text-align:inherit] tw:block tw:w-full\"\n                      data-rac=\"\"\n                      data-react-aria-pressable=\"true\"\n                      id=\"react-aria-:r1:\"\n ",
+   "cases": [
+    {
+     "name": "should send the restore request from the default details page",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/TestSuiteRestore.test.tsx",
+   "name": "should send the restore request from the observability details page",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-2"
+   ],
+   "description": "observability 상세 화면에서도 복원을 확인하면 같은 복원 요청이 한 번 나간다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(received).toBeInTheDocument()\n\nreceived value must be an HTMLElement or an SVGElement.\nReceived has value: null\n\nIgnored nodes: comments, script, style\n<html\n  style=\"padding-right: 1024px;\"\n>\n  <head />\n  <body>\n    <div>\n      <div\n        class=\"tw:grid tw:w-full tw:p-2 tw:overflow-hidden tw:h-full tw:isolate\"\n        data-scroll=\"content\"\n        data-testid=\"test-suite-detail-page\"\n        style=\"grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr); grid-template-areas: \\\"header header header\\\" \\\"left content right\\\";\"\n      >\n        <header\n          class=\"tw:w-full tw:min-w-0\"\n          style=\"grid-area: header;\"\n        >\n          <div\n            class=\"tw:flex tw:flex-col tw:gap-4 tw:relative tw:rounded-xl tw:border tw:border-border-secondary tw:bg-surface tw:px-5 tw:py-4 data-assets-header-container\"\n            data-testid=\"test-suite-header-container\"\n          >\n            <div\n              class=\"tw:flex tw:items-center tw:justify-between tw:flex-wrap tw:gap-4\"\n            >\n              <div\n                class=\"tw:min-w-0 tw:flex-1\"\n              />\n            </div>\n            <div\n              class=\"tw:flex tw:flex-col tw:gap-2\"\n            >\n              <div\n                class=\"tw:flex tw:items-center tw:flex-wrap tw:gap-4\"\n                data-testid=\"entity-page-header\"\n              >\n                <div\n                  class=\"tw:flex tw:items-center tw:gap-3 tw:min-w-0 tw:flex-1\"\n                >\n                  <div\n                    class=\"tw:relative tw:flex tw:shrink-0 tw:items-center tw:justify-center tw:*:data-icon:size-5 tw:overflow-hidden tw:rounded-full tw:border tw:border-border-secondary tw:bg-surface tw:shadow-xs-skeumorphic tw:size-9 tw:text-fg-secondary\"\n                    data-featured-icon=\"true\"\n                  >\n                    <svg\n                      aria-hidden=\"true\"\n                      class=\"tw:z-1\"\n                      color=\"currentColor\"\n                      data-icon=\"true\"\n                      fill=\"none\"\n                      height=\"20\"\n                      stroke-linecap=\"round\"\n                      stroke-linejoin=\"round\"\n                      viewBox=\"0 0 20 20\"\n                      width=\"20\"\n                    >\n                      <path\n                        d=\"M3.778 2.5h12.444c.982 0 1.778.84 1.778 1.875v11.25c0 1.035-.796 1.875-1.778 1.875H3.778C2.796 17.5 2 16.66 2 15.625V4.375C2 3.339 2.796 2.5 3.778 2.5\"\n                        stroke=\"currentColor\"\n                        stroke-width=\"1.3\"\n                      />\n                      <path\n                        d=\"m4.8 7.002 1.4 1.4 2.8-2.8m-4.2 7.4 1.4 1.4 2.8-2.8m3-4.6h3.2m-3.2 6h3.2\"\n                        stroke=\"currentColor\"\n                        stroke-width=\"1.3\"\n                      />\n                    </svg>\n                  </div>\n                  <div\n                    class=\"tw:flex tw:items-center tw:gap-",
+   "cases": [
+    {
+     "name": "should send the restore request from the observability details page",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/TestSuiteRestore.test.tsx",
+   "name": "should show the default details page as not deleted after a successful restore",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-3"
+   ],
+   "description": "두 화면에서 복원에 성공하면 성공 알림이 뜨고 모달이 닫히며, 소유자와 도메인 등 기존 정보는 남은 채 삭제되지 않은 상태가 되고 파이프라인 개수를 다시 조회한다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(received).toBeInTheDocument()\n\nreceived value must be an HTMLElement or an SVGElement.\nReceived has value: null\n\nIgnored nodes: comments, script, style\n<html\n  style=\"padding-right: 1024px;\"\n>\n  <head />\n  <body>\n    <div>\n      <div>\n        <div\n          class=\"tw:flex tw:flex-col tw:gap-5\"\n          data-testid=\"test-suite-details-page-container\"\n        >\n          <div\n            class=\"tw:flex tw:flex-col tw:gap-5 tw:relative tw:rounded-xl tw:border tw:border-border-secondary tw:bg-surface tw:p-5 data-assets-header-container\"\n            data-testid=\"test-suite-header-container\"\n          >\n            <div\n              class=\"tw:flex tw:items-center tw:justify-between tw:flex-wrap tw:gap-4\"\n            >\n              <div\n                class=\"tw:min-w-0 tw:flex-1\"\n              />\n            </div>\n            <div\n              class=\"tw:flex tw:items-center tw:flex-wrap tw:gap-4\"\n              data-testid=\"entity-page-header\"\n            >\n              <div\n                class=\"tw:flex tw:items-center tw:gap-3 tw:min-w-0 tw:flex-1\"\n              >\n                <div\n                  class=\"tw:relative tw:flex tw:shrink-0 tw:items-center tw:justify-center tw:*:data-icon:size-5 tw:overflow-hidden tw:rounded-full tw:border tw:border-border-secondary tw:bg-surface tw:shadow-xs-skeumorphic tw:size-9 tw:text-fg-secondary\"\n                  data-featured-icon=\"true\"\n                >\n                  <svg\n                    aria-hidden=\"true\"\n                    class=\"tw:z-1\"\n                    color=\"currentColor\"\n                    data-icon=\"true\"\n                    fill=\"none\"\n                    height=\"20\"\n                    stroke-linecap=\"round\"\n                    stroke-linejoin=\"round\"\n                    viewBox=\"0 0 20 20\"\n                    width=\"20\"\n                  >\n                    <path\n                      d=\"M3.778 2.5h12.444c.982 0 1.778.84 1.778 1.875v11.25c0 1.035-.796 1.875-1.778 1.875H3.778C2.796 17.5 2 16.66 2 15.625V4.375C2 3.339 2.796 2.5 3.778 2.5\"\n                      stroke=\"currentColor\"\n                      stroke-width=\"1.3\"\n                    />\n                    <path\n                      d=\"m4.8 7.002 1.4 1.4 2.8-2.8m-4.2 7.4 1.4 1.4 2.8-2.8m3-4.6h3.2m-3.2 6h3.2\"\n                      stroke=\"currentColor\"\n                      stroke-width=\"1.3\"\n                    />\n                  </svg>\n                </div>\n                <div\n                  class=\"tw:flex tw:items-center tw:gap-3 tw:min-w-0\"\n                  data-testid=\"entity-header-title\"\n                >\n                  <div\n                    class=\"tw:flex tw:flex-col tw:min-w-0\"\n                  >\n                    <button\n                      class=\"tw:h-max tw:outline-hidden tw:min-w-0 tw:cursor-[inherit] tw:[text-align:inherit] tw:block tw:w-full\"\n                      data-rac=\"\"\n                      data-react-aria-pressable=\"true\"\n                      id=\"react-aria-:r22:\"\n",
+   "cases": [
+    {
+     "name": "should show the default details page as not deleted after a successful restore",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/TestSuiteRestore.test.tsx",
+   "name": "should show the observability details page as not deleted after a successful restore",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-3"
+   ],
+   "description": "두 화면에서 복원에 성공하면 성공 알림이 뜨고 모달이 닫히며, 소유자와 도메인 등 기존 정보는 남은 채 삭제되지 않은 상태가 되고 파이프라인 개수를 다시 조회한다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(received).toBeInTheDocument()\n\nreceived value must be an HTMLElement or an SVGElement.\nReceived has value: null\n\nIgnored nodes: comments, script, style\n<html\n  style=\"padding-right: 1024px;\"\n>\n  <head />\n  <body>\n    <div>\n      <div\n        class=\"tw:grid tw:w-full tw:p-2 tw:overflow-hidden tw:h-full tw:isolate\"\n        data-scroll=\"content\"\n        data-testid=\"test-suite-detail-page\"\n        style=\"grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr); grid-template-areas: \\\"header header header\\\" \\\"left content right\\\";\"\n      >\n        <header\n          class=\"tw:w-full tw:min-w-0\"\n          style=\"grid-area: header;\"\n        >\n          <div\n            class=\"tw:flex tw:flex-col tw:gap-4 tw:relative tw:rounded-xl tw:border tw:border-border-secondary tw:bg-surface tw:px-5 tw:py-4 data-assets-header-container\"\n            data-testid=\"test-suite-header-container\"\n          >\n            <div\n              class=\"tw:flex tw:items-center tw:justify-between tw:flex-wrap tw:gap-4\"\n            >\n              <div\n                class=\"tw:min-w-0 tw:flex-1\"\n              />\n            </div>\n            <div\n              class=\"tw:flex tw:flex-col tw:gap-2\"\n            >\n              <div\n                class=\"tw:flex tw:items-center tw:flex-wrap tw:gap-4\"\n                data-testid=\"entity-page-header\"\n              >\n                <div\n                  class=\"tw:flex tw:items-center tw:gap-3 tw:min-w-0 tw:flex-1\"\n                >\n                  <div\n                    class=\"tw:relative tw:flex tw:shrink-0 tw:items-center tw:justify-center tw:*:data-icon:size-5 tw:overflow-hidden tw:rounded-full tw:border tw:border-border-secondary tw:bg-surface tw:shadow-xs-skeumorphic tw:size-9 tw:text-fg-secondary\"\n                    data-featured-icon=\"true\"\n                  >\n                    <svg\n                      aria-hidden=\"true\"\n                      class=\"tw:z-1\"\n                      color=\"currentColor\"\n                      data-icon=\"true\"\n                      fill=\"none\"\n                      height=\"20\"\n                      stroke-linecap=\"round\"\n                      stroke-linejoin=\"round\"\n                      viewBox=\"0 0 20 20\"\n                      width=\"20\"\n                    >\n                      <path\n                        d=\"M3.778 2.5h12.444c.982 0 1.778.84 1.778 1.875v11.25c0 1.035-.796 1.875-1.778 1.875H3.778C2.796 17.5 2 16.66 2 15.625V4.375C2 3.339 2.796 2.5 3.778 2.5\"\n                        stroke=\"currentColor\"\n                        stroke-width=\"1.3\"\n                      />\n                      <path\n                        d=\"m4.8 7.002 1.4 1.4 2.8-2.8m-4.2 7.4 1.4 1.4 2.8-2.8m3-4.6h3.2m-3.2 6h3.2\"\n                        stroke=\"currentColor\"\n                        stroke-width=\"1.3\"\n                      />\n                    </svg>\n                  </div>\n                  <div\n                    class=\"tw:flex tw:items-center tw:gap-",
+   "cases": [
+    {
+     "name": "should show the observability details page as not deleted after a successful restore",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/TestSuiteRestore.test.tsx",
+   "name": "should report a failed restore on the default details page and keep the suite deleted",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-4"
+   ],
+   "description": "두 화면에서 복원 요청이 실패하면 오류 알림이 뜨고 스위트는 삭제 상태로 남으며 확인 모달은 열려 있다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(received).toBeInTheDocument()\n\nreceived value must be an HTMLElement or an SVGElement.\nReceived has value: null\n\nIgnored nodes: comments, script, style\n<html\n  style=\"padding-right: 1024px;\"\n>\n  <head />\n  <body>\n    <div>\n      <div>\n        <div\n          class=\"tw:flex tw:flex-col tw:gap-5\"\n          data-testid=\"test-suite-details-page-container\"\n        >\n          <div\n            class=\"tw:flex tw:flex-col tw:gap-5 tw:relative tw:rounded-xl tw:border tw:border-border-secondary tw:bg-surface tw:p-5 data-assets-header-container\"\n            data-testid=\"test-suite-header-container\"\n          >\n            <div\n              class=\"tw:flex tw:items-center tw:justify-between tw:flex-wrap tw:gap-4\"\n            >\n              <div\n                class=\"tw:min-w-0 tw:flex-1\"\n              />\n            </div>\n            <div\n              class=\"tw:flex tw:items-center tw:flex-wrap tw:gap-4\"\n              data-testid=\"entity-page-header\"\n            >\n              <div\n                class=\"tw:flex tw:items-center tw:gap-3 tw:min-w-0 tw:flex-1\"\n              >\n                <div\n                  class=\"tw:relative tw:flex tw:shrink-0 tw:items-center tw:justify-center tw:*:data-icon:size-5 tw:overflow-hidden tw:rounded-full tw:border tw:border-border-secondary tw:bg-surface tw:shadow-xs-skeumorphic tw:size-9 tw:text-fg-secondary\"\n                  data-featured-icon=\"true\"\n                >\n                  <svg\n                    aria-hidden=\"true\"\n                    class=\"tw:z-1\"\n                    color=\"currentColor\"\n                    data-icon=\"true\"\n                    fill=\"none\"\n                    height=\"20\"\n                    stroke-linecap=\"round\"\n                    stroke-linejoin=\"round\"\n                    viewBox=\"0 0 20 20\"\n                    width=\"20\"\n                  >\n                    <path\n                      d=\"M3.778 2.5h12.444c.982 0 1.778.84 1.778 1.875v11.25c0 1.035-.796 1.875-1.778 1.875H3.778C2.796 17.5 2 16.66 2 15.625V4.375C2 3.339 2.796 2.5 3.778 2.5\"\n                      stroke=\"currentColor\"\n                      stroke-width=\"1.3\"\n                    />\n                    <path\n                      d=\"m4.8 7.002 1.4 1.4 2.8-2.8m-4.2 7.4 1.4 1.4 2.8-2.8m3-4.6h3.2m-3.2 6h3.2\"\n                      stroke=\"currentColor\"\n                      stroke-width=\"1.3\"\n                    />\n                  </svg>\n                </div>\n                <div\n                  class=\"tw:flex tw:items-center tw:gap-3 tw:min-w-0\"\n                  data-testid=\"entity-header-title\"\n                >\n                  <div\n                    class=\"tw:flex tw:flex-col tw:min-w-0\"\n                  >\n                    <button\n                      class=\"tw:h-max tw:outline-hidden tw:min-w-0 tw:cursor-[inherit] tw:[text-align:inherit] tw:block tw:w-full\"\n                      data-rac=\"\"\n                      data-react-aria-pressable=\"true\"\n                      id=\"react-aria-:r43:\"\n",
+   "cases": [
+    {
+     "name": "should report a failed restore on the default details page and keep the suite deleted",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/TestSuiteRestore.test.tsx",
+   "name": "should report a failed restore on the observability details page and keep the suite deleted",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-4"
+   ],
+   "description": "두 화면에서 복원 요청이 실패하면 오류 알림이 뜨고 스위트는 삭제 상태로 남으며 확인 모달은 열려 있다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(received).toBeInTheDocument()\n\nreceived value must be an HTMLElement or an SVGElement.\nReceived has value: null\n\nIgnored nodes: comments, script, style\n<html\n  style=\"padding-right: 1024px;\"\n>\n  <head />\n  <body>\n    <div>\n      <div\n        class=\"tw:grid tw:w-full tw:p-2 tw:overflow-hidden tw:h-full tw:isolate\"\n        data-scroll=\"content\"\n        data-testid=\"test-suite-detail-page\"\n        style=\"grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr); grid-template-areas: \\\"header header header\\\" \\\"left content right\\\";\"\n      >\n        <header\n          class=\"tw:w-full tw:min-w-0\"\n          style=\"grid-area: header;\"\n        >\n          <div\n            class=\"tw:flex tw:flex-col tw:gap-4 tw:relative tw:rounded-xl tw:border tw:border-border-secondary tw:bg-surface tw:px-5 tw:py-4 data-assets-header-container\"\n            data-testid=\"test-suite-header-container\"\n          >\n            <div\n              class=\"tw:flex tw:items-center tw:justify-between tw:flex-wrap tw:gap-4\"\n            >\n              <div\n                class=\"tw:min-w-0 tw:flex-1\"\n              />\n            </div>\n            <div\n              class=\"tw:flex tw:flex-col tw:gap-2\"\n            >\n              <div\n                class=\"tw:flex tw:items-center tw:flex-wrap tw:gap-4\"\n                data-testid=\"entity-page-header\"\n              >\n                <div\n                  class=\"tw:flex tw:items-center tw:gap-3 tw:min-w-0 tw:flex-1\"\n                >\n                  <div\n                    class=\"tw:relative tw:flex tw:shrink-0 tw:items-center tw:justify-center tw:*:data-icon:size-5 tw:overflow-hidden tw:rounded-full tw:border tw:border-border-secondary tw:bg-surface tw:shadow-xs-skeumorphic tw:size-9 tw:text-fg-secondary\"\n                    data-featured-icon=\"true\"\n                  >\n                    <svg\n                      aria-hidden=\"true\"\n                      class=\"tw:z-1\"\n                      color=\"currentColor\"\n                      data-icon=\"true\"\n                      fill=\"none\"\n                      height=\"20\"\n                      stroke-linecap=\"round\"\n                      stroke-linejoin=\"round\"\n                      viewBox=\"0 0 20 20\"\n                      width=\"20\"\n                    >\n                      <path\n                        d=\"M3.778 2.5h12.444c.982 0 1.778.84 1.778 1.875v11.25c0 1.035-.796 1.875-1.778 1.875H3.778C2.796 17.5 2 16.66 2 15.625V4.375C2 3.339 2.796 2.5 3.778 2.5\"\n                        stroke=\"currentColor\"\n                        stroke-width=\"1.3\"\n                      />\n                      <path\n                        d=\"m4.8 7.002 1.4 1.4 2.8-2.8m-4.2 7.4 1.4 1.4 2.8-2.8m3-4.6h3.2m-3.2 6h3.2\"\n                        stroke=\"currentColor\"\n                        stroke-width=\"1.3\"\n                      />\n                    </svg>\n                  </div>\n                  <div\n                    class=\"tw:flex tw:items-center tw:gap-",
+   "cases": [
+    {
+     "name": "should report a failed restore on the observability details page and keep the suite deleted",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/TestSuiteRestore.test.tsx",
+   "name": "should not let a user without EditAll restore from the default details page",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-5"
+   ],
+   "description": "EditAll 권한이 없으면 삭제 권한이 있어도 복원 확인 모달이 열리지 않고 복원 요청이 나가지 않는다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "should not let a user without EditAll restore from the default details page",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/TestSuiteRestore.test.tsx",
+   "name": "should not let a user without EditAll restore from the observability details page",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-5"
+   ],
+   "description": "EditAll 권한이 없으면 삭제 권한이 있어도 복원 확인 모달이 열리지 않고 복원 요청이 나가지 않는다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "should not let a user without EditAll restore from the observability details page",
+     "status": "passed"
+    }
+   ]
+  }
+ ],
+ "other_failures_in_test_files": [],
+ "related": {
+  "files": [],
+  "count": 0,
+  "new_failures": [],
+  "known_failures": []
+ },
+ "rejected_reasons": []
+}

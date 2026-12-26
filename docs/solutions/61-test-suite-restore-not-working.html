@@ -61,7 +61,493 @@
 <div class="card"><h3>영향을 받는 곳</h3><ul><li>서버에서 번들 테스트 스위트를 복원하면, 스위트와 함께 삭제된 수집 파이프라인도 복원된다. 따로 삭제한 테스트 케이스는 삭제된 채로 남는다.</li><li>`UseTestSuiteDetailsPageResult` 와 `useTestSuiteDetailsPage` 는 AskCollate 화면도 함께 쓴다고 주석에 적혀 있다. 필드 추가만 하므로 기존 사용은 깨지지 않지만, 그 화면(이 저장소에 없음)의 복원 메뉴는 따로 연결해야 한다.</li><li>삭제된 스위트에서도 테스트 케이스 추가, 설명, 소유자 편집 컨트롤이 보이는 기존 동작은 이번에 바꾸지 않는다.</li></ul></div>
 <details class="code"><summary>고르지 않은 방법</summary><ul><li>`ManageButton` 이 `canRestore` 가 없으면 허용하도록 바꾼다. → 복원 함수가 없는 문제는 그대로이고, 같은 컴포넌트를 쓰는 다른 화면의 권한 동작까지 달라진다.</li><li>두 화면에 복원 로직을 각각 작성한다. → 두 화면이 이미 같은 훅을 쓰므로 중복이 생긴다.</li><li>복원 성공 뒤 캐시를 직접 갱신하지 않고 스위트를 다시 조회하기만 한다. → 다시 조회하는 데 실패하면 복원이 되었는데도 화면이 삭제 상태로 남는다.</li></ul></details>
 <h2>통과 기준</h2><div class="card"><div class="scroll"><table class="review-table"><tr><th>기준</th><th>내용</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>삭제된 테스트 스위트의 기본 상세 화면에서 EditAll 권한이 있는 사용자가 관리 메뉴의 복원을 누르고 확인하면, 그 스위트의 id 로 `PUT /dataQuality/testSuites/restore` 가 한 번 호출되어야 한다.</td></tr><tr><td><span class="nowrap">AC-2</span></td><td>삭제된 테스트 스위트의 observability 상세 화면에서도 EditAll 권한이 있는 사용자가 복원을 누르고 확인하면, 같은 복원 요청이 한 번 호출되어야 한다.</td></tr><tr><td><span class="nowrap">AC-3</span></td><td>복원 요청이 성공하면 성공 알림이 뜨고 확인 모달이 닫히며, 화면의 스위트는 삭제되지 않은 상태가 되어 복원 메뉴가 사라져야 한다. 복원 응답에 없는 기존 정보는 유지되어야 하고, 파이프라인 개수는 다시 조회되어야 한다.</td></tr><tr><td><span class="nowrap">AC-4</span></td><td>복원 요청이 실패하면 오류 알림이 뜨고, 스위트는 삭제 상태로 남으며 확인 모달은 열린 채여야 한다.</td></tr><tr><td><span class="nowrap">AC-5</span></td><td>EditAll 권한이 없는 사용자가 삭제된 테스트 스위트에서 복원을 누르면, 확인 모달이 열리지 않고 복원 요청도 나가지 않아야 한다.</td></tr></table></div></div>
-<h2>테스트 코드</h2><div class="card">테스트를 쓰고 수정 전 코드에서 실패하는지 확인하고 있습니다. 끝나면 이 자리에 테스트 코드와 검토 버튼이 생깁니다. 이 화면은 저절로 바뀌지 않으므로 새로고침해 주세요.</div>
+<h2>테스트 코드</h2><div class="card"><h3>테스트가 확인하는 것</h3><div class="scroll"><table class="review-table"><tr><th>기준</th><th>확인하는 동작</th><th>수정 전 예상</th><th>수정 전 결과</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>삭제된 테스트 스위트의 기본 상세 화면에서 EditAll 권한자가 복원을 확인하면 그 id로 복원 요청이 한 번 나간다.<br><code>should send the restore request from the default details page</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-2</span></td><td>observability 상세 화면에서도 복원을 확인하면 같은 복원 요청이 한 번 나간다.<br><code>should send the restore request from the observability details page</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-3</span></td><td>두 화면에서 복원에 성공하면 성공 알림이 뜨고 모달이 닫히며, 소유자와 도메인 등 기존 정보는 남은 채 삭제되지 않은 상태가 되고 파이프라인 개수를 다시 조회한다.<br><code>should show the default details page as not deleted after a successful restore</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-3</span></td><td>두 화면에서 복원에 성공하면 성공 알림이 뜨고 모달이 닫히며, 소유자와 도메인 등 기존 정보는 남은 채 삭제되지 않은 상태가 되고 파이프라인 개수를 다시 조회한다.<br><code>should show the observability details page as not deleted after a successful restore</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-4</span></td><td>두 화면에서 복원 요청이 실패하면 오류 알림이 뜨고 스위트는 삭제 상태로 남으며 확인 모달은 열려 있다.<br><code>should report a failed restore on the default details page and keep the suite deleted</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-4</span></td><td>두 화면에서 복원 요청이 실패하면 오류 알림이 뜨고 스위트는 삭제 상태로 남으며 확인 모달은 열려 있다.<br><code>should report a failed restore on the observability details page and keep the suite deleted</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-5</span></td><td>EditAll 권한이 없으면 삭제 권한이 있어도 복원 확인 모달이 열리지 않고 복원 요청이 나가지 않는다.<br><code>should not let a user without EditAll restore from the default details page</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr><tr><td><span class="nowrap">AC-5</span></td><td>EditAll 권한이 없으면 삭제 권한이 있어도 복원 확인 모달이 열리지 않고 복원 요청이 나가지 않는다.<br><code>should not let a user without EditAll restore from the observability details page</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr></table></div></div><details class="code"><summary>openmetadata-ui/src/main/resources/ui/src/pages/TestSuiteDetailsPage/TestSuiteRestore.test.tsx</summary><pre><code>@@ -0,0 +1,391 @@
+<span class="diff-add">+/*</span>
+<span class="diff-add">+ *  Copyright 2026 Collate.</span>
+<span class="diff-add">+ *  Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span>
+<span class="diff-add">+ *  you may not use this file except in compliance with the License.</span>
+<span class="diff-add">+ *  You may obtain a copy of the License at</span>
+<span class="diff-add">+ *  http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="diff-add">+ *  Unless required by applicable law or agreed to in writing, software</span>
+<span class="diff-add">+ *  distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span>
+<span class="diff-add">+ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="diff-add">+ *  See the License for the specific language governing permissions and</span>
+<span class="diff-add">+ *  limitations under the License.</span>
+<span class="diff-add">+ */</span>
+<span class="diff-add">+import { fireEvent, screen, waitFor } from &#x27;@testing-library/react&#x27;;</span>
+<span class="diff-add">+import { ReactNode } from &#x27;react&#x27;;</span>
+<span class="diff-add">+import TestSuiteDetail from &#x27;../../components/observability/TestSuiteDetail/TestSuiteDetail&#x27;;</span>
+<span class="diff-add">+import { OperationPermission } from &#x27;../../context/PermissionProvider/PermissionProvider.interface&#x27;;</span>
+<span class="diff-add">+import APIClient from &#x27;../../rest/axiosClient&#x27;;</span>
+<span class="diff-add">+import { renderWithQueryClient } from &#x27;../../test/unit/test-utils&#x27;;</span>
+<span class="diff-add">+import { getDerivedPermissionFlags } from &#x27;../../utils/PermissionDerivation&#x27;;</span>
+<span class="diff-add">+import { showErrorToast, showSuccessToast } from &#x27;../../utils/ToastUtils&#x27;;</span>
+<span class="diff-add">+import TestSuiteDetailsPage from &#x27;./TestSuiteDetailsPage.component&#x27;;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const mockUseEntityPermissions = jest.fn();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(&#x27;../../hooks/useEntityPermissions/useEntityPermissions&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  useEntityPermissions: (...args: unknown[]) =&gt;</span>
+<span class="diff-add">+    mockUseEntityPermissions(...args),</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(&#x27;../../rest/axiosClient&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  __esModule: true,</span>
+<span class="diff-add">+  default: {</span>
+<span class="diff-add">+    get: jest.fn(),</span>
+<span class="diff-add">+    put: jest.fn(),</span>
+<span class="diff-add">+    post: jest.fn(),</span>
+<span class="diff-add">+    patch: jest.fn(),</span>
+<span class="diff-add">+    delete: jest.fn(),</span>
+<span class="diff-add">+  },</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(&#x27;../../utils/ToastUtils&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  showErrorToast: jest.fn(),</span>
+<span class="diff-add">+  showSuccessToast: jest.fn(),</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(&#x27;@openmetadata/ui-core-components&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  ...jest.requireActual(&#x27;@openmetadata/ui-core-components&#x27;),</span>
+<span class="diff-add">+  Owner: ({ owners }: { owners?: { name: string }[] }) =&gt; (</span>
+<span class="diff-add">+    &lt;div data-testid=&quot;owner-names&quot;&gt;</span>
+<span class="diff-add">+      {owners?.map((owner) =&gt; owner.name).join(&#x27;,&#x27;)}</span>
+<span class="diff-add">+    &lt;/div&gt;</span>
+<span class="diff-add">+  ),</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(&#x27;../../components/common/DomainLabel/DomainLabel.component&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  DomainLabel: ({ domains }: { domains?: { name: string }[] }) =&gt; (</span>
+<span class="diff-add">+    &lt;div data-testid=&quot;domain-names&quot;&gt;</span>
+<span class="diff-add">+      {domains?.map((domain) =&gt; domain.name).join(&#x27;,&#x27;)}</span>
+<span class="diff-add">+    &lt;/div&gt;</span>
+<span class="diff-add">+  ),</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(</span>
+<span class="diff-add">+  &#x27;../../components/Database/Profiler/DataQualityTab/DataQualityTab&#x27;,</span>
+<span class="diff-add">+  () =&gt; ({</span>
+<span class="diff-add">+    __esModule: true,</span>
+<span class="diff-add">+    default: ({</span>
+<span class="diff-add">+      removeFromTestSuite,</span>
+<span class="diff-add">+    }: {</span>
+<span class="diff-add">+      removeFromTestSuite?: { testSuite?: { deleted?: boolean } };</span>
+<span class="diff-add">+    }) =&gt; (</span>
+<span class="diff-add">+      &lt;div</span>
+<span class="diff-add">+        data-deleted={String(removeFromTestSuite?.testSuite?.deleted)}</span>
+<span class="diff-add">+        data-testid=&quot;data-quality-tab&quot;</span>
+<span class="diff-add">+      /&gt;</span>
+<span class="diff-add">+    ),</span>
+<span class="diff-add">+  })</span>
+<span class="diff-add">+);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+jest.mock(</span>
+<span class="diff-add">+  &#x27;../../components/DataQuality/TestSuite/TestSuitePipelineTab/TestSuitePipelineTab.component&#x27;,</span>
+<span class="diff-add">+  () =&gt; ({ __esModule: true, default: () =&gt; null })</span>
+<span class="diff-add">+);</span>
+<span class="diff-add">+jest.mock(</span>
+<span class="diff-add">+  &#x27;../../components/DataQuality/AddTestCaseList/AddTestCaseList.component&#x27;,</span>
+<span class="diff-add">+  () =&gt; ({ AddTestCaseList: () =&gt; null })</span>
+<span class="diff-add">+);</span>
+<span class="diff-add">+jest.mock(&#x27;../../components/common/EntityDescription/Description&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  __esModule: true,</span>
+<span class="diff-add">+  default: () =&gt; null,</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+jest.mock(</span>
+<span class="diff-add">+  &#x27;../../components/common/UserTeamSelectableList/UserTeamSelectableList.component&#x27;,</span>
+<span class="diff-add">+  () =&gt; ({ UserTeamSelectableList: () =&gt; null })</span>
+<span class="diff-add">+);</span>
+<span class="diff-add">+jest.mock(&#x27;../../components/common/CopyButton/CopyButton&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  __esModule: true,</span>
+<span class="diff-add">+  default: () =&gt; null,</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+jest.mock(</span>
+<span class="diff-add">+  &#x27;../../components/Learning/LearningIcon/LearningIcon.component&#x27;,</span>
+<span class="diff-add">+  () =&gt; ({ LearningIcon: () =&gt; null })</span>
+<span class="diff-add">+);</span>
+<span class="diff-add">+jest.mock(</span>
+<span class="diff-add">+  &#x27;../../components/common/HeaderBreadcrumb/HeaderBreadcrumb.component&#x27;,</span>
+<span class="diff-add">+  () =&gt; ({ __esModule: true, default: () =&gt; null })</span>
+<span class="diff-add">+);</span>
+<span class="diff-add">+jest.mock(&#x27;../../components/common/DocumentTitle/DocumentTitle&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  __esModule: true,</span>
+<span class="diff-add">+  default: () =&gt; null,</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+jest.mock(&#x27;../../components/PageLayoutV1/PageLayoutV1&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  __esModule: true,</span>
+<span class="diff-add">+  default: ({ children }: { children?: ReactNode }) =&gt; &lt;div&gt;{children}&lt;/div&gt;,</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+jest.mock(&#x27;../../components/common/Loader/Loader&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  __esModule: true,</span>
+<span class="diff-add">+  default: () =&gt; &lt;div data-testid=&quot;loader&quot; /&gt;,</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+jest.mock(&#x27;../../components/common/DeleteWidget/DeleteEntityModal&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  __esModule: true,</span>
+<span class="diff-add">+  default: () =&gt; null,</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+jest.mock(&#x27;../../components/common/DeleteModal/DeleteModal&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  __esModule: true,</span>
+<span class="diff-add">+  default: () =&gt; null,</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+jest.mock(&#x27;../../context/AsyncDeleteProvider/AsyncDeleteProvider&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  useAsyncDeleteProvider: () =&gt; ({</span>
+<span class="diff-add">+    handleOnAsyncEntityDeleteConfirm: jest.fn(),</span>
+<span class="diff-add">+  }),</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+jest.mock(&#x27;../../context/PermissionProvider/PermissionProvider&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  usePermissionProvider: () =&gt; ({ permissions: {} }),</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+jest.mock(&#x27;../../hooks/useChangeSummary&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  useChangeSummary: () =&gt; ({ changeSummary: {}, refetch: jest.fn() }),</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+jest.mock(&#x27;../../hooks/useFqn&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  useFqn: () =&gt; ({ fqn: &#x27;testSuiteFQN&#x27; }),</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+jest.mock(&#x27;../../hooks/useEntityRules&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  useEntityRules: () =&gt; ({</span>
+<span class="diff-add">+    entityRules: {</span>
+<span class="diff-add">+      canAddMultipleDomains: true,</span>
+<span class="diff-add">+      canAddMultipleUserOwners: true,</span>
+<span class="diff-add">+      canAddMultipleTeamOwner: true,</span>
+<span class="diff-add">+    },</span>
+<span class="diff-add">+  }),</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+jest.mock(&#x27;../../hooks/useCustomLocation/useCustomLocation&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  __esModule: true,</span>
+<span class="diff-add">+  default: () =&gt; ({ pathname: &#x27;/test-suites/testSuiteFQN&#x27;, search: &#x27;&#x27; }),</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+jest.mock(&#x27;react-router-dom&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  useNavigate: () =&gt; jest.fn(),</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+jest.mock(</span>
+<span class="diff-add">+  &#x27;../../components/Entity/EntityExportModalProvider/EntityExportModalProvider.component&#x27;,</span>
+<span class="diff-add">+  () =&gt; ({</span>
+<span class="diff-add">+    useEntityExportModalProvider: () =&gt; ({ showModal: jest.fn() }),</span>
+<span class="diff-add">+  })</span>
+<span class="diff-add">+);</span>
+<span class="diff-add">+jest.mock(&#x27;../../utils/TestCaseUtils&#x27;, () =&gt; ({</span>
+<span class="diff-add">+  ExtraTestCaseDropdownOptions: () =&gt; [],</span>
+<span class="diff-add">+}));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const RESTORE_URL = &#x27;/dataQuality/testSuites/restore&#x27;;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const deletedSuite = {</span>
+<span class="diff-add">+  id: &#x27;test-suite-id&#x27;,</span>
+<span class="diff-add">+  name: &#x27;test-suite&#x27;,</span>
+<span class="diff-add">+  displayName: &#x27;Test Suite&#x27;,</span>
+<span class="diff-add">+  fullyQualifiedName: &#x27;testSuiteFQN&#x27;,</span>
+<span class="diff-add">+  description: &#x27;Test suite description&#x27;,</span>
+<span class="diff-add">+  owners: [</span>
+<span class="diff-add">+    { id: &#x27;owner-1&#x27;, type: &#x27;user&#x27;, name: &#x27;Alice&#x27; },</span>
+<span class="diff-add">+    { id: &#x27;owner-2&#x27;, type: &#x27;team&#x27;, name: &#x27;Data Team&#x27; },</span>
+<span class="diff-add">+  ],</span>
+<span class="diff-add">+  domains: [</span>
+<span class="diff-add">+    { id: &#x27;domain-1&#x27;, type: &#x27;domain&#x27;, name: &#x27;Engineering&#x27; },</span>
+<span class="diff-add">+    { id: &#x27;domain-2&#x27;, type: &#x27;domain&#x27;, name: &#x27;Finance&#x27; },</span>
+<span class="diff-add">+  ],</span>
+<span class="diff-add">+  tests: [],</span>
+<span class="diff-add">+  deleted: true,</span>
+<span class="diff-add">+};</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const mockGet = APIClient.get as jest.Mock;</span>
+<span class="diff-add">+const mockPut = APIClient.put as jest.Mock;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+let isSuiteDeleted = true;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const setPermissions = (overrides: Partial&lt;OperationPermission&gt;) =&gt; {</span>
+<span class="diff-add">+  const permissions = overrides as OperationPermission;</span>
+<span class="diff-add">+  mockUseEntityPermissions.mockReturnValue({</span>
+<span class="diff-add">+    permissions,</span>
+<span class="diff-add">+    isLoading: false,</span>
+<span class="diff-add">+    error: null,</span>
+<span class="diff-add">+    refresh: jest.fn(),</span>
+<span class="diff-add">+    ...getDerivedPermissionFlags(permissions, false),</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+};</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const pipelineCountRequests = () =&gt;</span>
+<span class="diff-add">+  mockGet.mock.calls.filter(([url]) =&gt; url === &#x27;/services/ingestionPipelines&#x27;)</span>
+<span class="diff-add">+    .length;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const openRestoreMenuItem = async () =&gt; {</span>
+<span class="diff-add">+  fireEvent.click(await screen.findByTestId(&#x27;manage-button&#x27;));</span>
+<span class="diff-add">+  fireEvent.click(await screen.findByTestId(&#x27;restore-button&#x27;));</span>
+<span class="diff-add">+};</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const confirmRestore = async () =&gt; {</span>
+<span class="diff-add">+  await openRestoreMenuItem();</span>
+<span class="diff-add">+  await waitFor(() =&gt;</span>
+<span class="diff-add">+    expect(screen.queryByTestId(&#x27;restore-modal-body&#x27;)).toBeInTheDocument()</span>
+<span class="diff-add">+  );</span>
+<span class="diff-add">+  fireEvent.click(screen.getByRole(&#x27;button&#x27;, { name: &#x27;label.restore&#x27; }));</span>
+<span class="diff-add">+};</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const expectSingleRestoreRequest = async () =&gt; {</span>
+<span class="diff-add">+  await waitFor(() =&gt; expect(mockPut).toHaveBeenCalledTimes(1));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  expect(mockPut.mock.calls[0].slice(0, 2)).toEqual([</span>
+<span class="diff-add">+    RESTORE_URL,</span>
+<span class="diff-add">+    { id: &#x27;test-suite-id&#x27; },</span>
+<span class="diff-add">+  ]);</span>
+<span class="diff-add">+};</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const expectRestoredScreen = async () =&gt; {</span>
+<span class="diff-add">+  await waitFor(() =&gt; expect(showSuccessToast).toHaveBeenCalled());</span>
+<span class="diff-add">+  await waitFor(() =&gt;</span>
+<span class="diff-add">+    expect(</span>
+<span class="diff-add">+      screen.queryByTestId(&#x27;restore-modal-body&#x27;)</span>
+<span class="diff-add">+    ).not.toBeInTheDocument()</span>
+<span class="diff-add">+  );</span>
+<span class="diff-add">+  await waitFor(() =&gt;</span>
+<span class="diff-add">+    expect(screen.getByTestId(&#x27;data-quality-tab&#x27;)).toHaveAttribute(</span>
+<span class="diff-add">+      &#x27;data-deleted&#x27;,</span>
+<span class="diff-add">+      &#x27;false&#x27;</span>
+<span class="diff-add">+    )</span>
+<span class="diff-add">+  );</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  expect(screen.getByTestId(&#x27;entity-header-display-name&#x27;)).toHaveTextContent(</span>
+<span class="diff-add">+    &#x27;Test Suite&#x27;</span>
+<span class="diff-add">+  );</span>
+<span class="diff-add">+  expect(screen.getByTestId(&#x27;owner-names&#x27;)).toHaveTextContent(</span>
+<span class="diff-add">+    &#x27;Alice,Data Team&#x27;</span>
+<span class="diff-add">+  );</span>
+<span class="diff-add">+  expect(screen.getByTestId(&#x27;domain-names&#x27;)).toHaveTextContent(</span>
+<span class="diff-add">+    &#x27;Engineering,Finance&#x27;</span>
+<span class="diff-add">+  );</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  fireEvent.click(screen.getByTestId(&#x27;manage-button&#x27;));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  expect(await screen.findByTestId(&#x27;delete-button&#x27;)).toBeInTheDocument();</span>
+<span class="diff-add">+  expect(screen.queryByTestId(&#x27;restore-button&#x27;)).not.toBeInTheDocument();</span>
+<span class="diff-add">+};</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const expectFailedRestoreScreen = async () =&gt; {</span>
+<span class="diff-add">+  await waitFor(() =&gt; expect(showErrorToast).toHaveBeenCalled());</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  expect(screen.getByTestId(&#x27;restore-modal-body&#x27;)).toBeInTheDocument();</span>
+<span class="diff-add">+  expect(screen.getByTestId(&#x27;data-quality-tab&#x27;)).toHaveAttribute(</span>
+<span class="diff-add">+    &#x27;data-deleted&#x27;,</span>
+<span class="diff-add">+    &#x27;true&#x27;</span>
+<span class="diff-add">+  );</span>
+<span class="diff-add">+  expect(showSuccessToast).not.toHaveBeenCalled();</span>
+<span class="diff-add">+};</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+describe(&#x27;Restoring a soft-deleted test suite&#x27;, () =&gt; {</span>
+<span class="diff-add">+  beforeEach(() =&gt; {</span>
+<span class="diff-add">+    jest.clearAllMocks();</span>
+<span class="diff-add">+    isSuiteDeleted = true;</span>
+<span class="diff-add">+    setPermissions({</span>
+<span class="diff-add">+      ViewAll: true,</span>
+<span class="diff-add">+      ViewBasic: true,</span>
+<span class="diff-add">+      EditAll: true,</span>
+<span class="diff-add">+      Delete: true,</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+    mockGet.mockImplementation(async (url: string) =&gt; {</span>
+<span class="diff-add">+      if (url.startsWith(&#x27;/dataQuality/testSuites/name/&#x27;)) {</span>
+<span class="diff-add">+        return { data: { ...deletedSuite, deleted: isSuiteDeleted } };</span>
+<span class="diff-add">+      }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      return { data: { data: [], paging: { total: 0 } } };</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+    mockPut.mockImplementation(async () =&gt; {</span>
+<span class="diff-add">+      isSuiteDeleted = false;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+      return {</span>
+<span class="diff-add">+        data: {</span>
+<span class="diff-add">+          id: &#x27;test-suite-id&#x27;,</span>
+<span class="diff-add">+          name: &#x27;test-suite&#x27;,</span>
+<span class="diff-add">+          fullyQualifiedName: &#x27;testSuiteFQN&#x27;,</span>
+<span class="diff-add">+          deleted: false,</span>
+<span class="diff-add">+        },</span>
+<span class="diff-add">+      };</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  it(&#x27;should send the restore request from the default details page&#x27;, async () =&gt; {</span>
+<span class="diff-add">+    renderWithQueryClient(&lt;TestSuiteDetailsPage /&gt;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await confirmRestore();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await expectSingleRestoreRequest();</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  it(&#x27;should send the restore request from the observability details page&#x27;, async () =&gt; {</span>
+<span class="diff-add">+    renderWithQueryClient(&lt;TestSuiteDetail /&gt;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await confirmRestore();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await expectSingleRestoreRequest();</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  it(&#x27;should show the default details page as not deleted after a successful restore&#x27;, async () =&gt; {</span>
+<span class="diff-add">+    renderWithQueryClient(&lt;TestSuiteDetailsPage /&gt;);</span>
+<span class="diff-add">+    await waitFor(() =&gt; expect(pipelineCountRequests()).toBe(1));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await confirmRestore();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await expectRestoredScreen();</span>
+<span class="diff-add">+    await waitFor(() =&gt; expect(pipelineCountRequests()).toBeGreaterThan(1));</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  it(&#x27;should show the observability details page as not deleted after a successful restore&#x27;, async () =&gt; {</span>
+<span class="diff-add">+    renderWithQueryClient(&lt;TestSuiteDetail /&gt;);</span>
+<span class="diff-add">+    await waitFor(() =&gt; expect(pipelineCountRequests()).toBe(1));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await confirmRestore();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await expectRestoredScreen();</span>
+<span class="diff-add">+    await waitFor(() =&gt; expect(pipelineCountRequests()).toBeGreaterThan(1));</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  it(&#x27;should report a failed restore on the default details page and keep the suite deleted&#x27;, async () =&gt; {</span>
+<span class="diff-add">+    mockPut.mockRejectedValue(new Error(&#x27;restore failed&#x27;));</span>
+<span class="diff-add">+    renderWithQueryClient(&lt;TestSuiteDetailsPage /&gt;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await confirmRestore();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await expectFailedRestoreScreen();</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  it(&#x27;should report a failed restore on the observability details page and keep the suite deleted&#x27;, async () =&gt; {</span>
+<span class="diff-add">+    mockPut.mockRejectedValue(new Error(&#x27;restore failed&#x27;));</span>
+<span class="diff-add">+    renderWithQueryClient(&lt;TestSuiteDetail /&gt;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await confirmRestore();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await expectFailedRestoreScreen();</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  it(&#x27;should not let a user without EditAll restore from the default details page&#x27;, async () =&gt; {</span>
+<span class="diff-add">+    setPermissions({</span>
+<span class="diff-add">+      ViewAll: true,</span>
+<span class="diff-add">+      ViewBasic: true,</span>
+<span class="diff-add">+      EditAll: false,</span>
+<span class="diff-add">+      EditDisplayName: true,</span>
+<span class="diff-add">+      Delete: true,</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+    renderWithQueryClient(&lt;TestSuiteDetailsPage /&gt;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await openRestoreMenuItem();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    expect(</span>
+<span class="diff-add">+      screen.queryByTestId(&#x27;restore-modal-body&#x27;)</span>
+<span class="diff-add">+    ).not.toBeInTheDocument();</span>
+<span class="diff-add">+    expect(mockPut).not.toHaveBeenCalled();</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  it(&#x27;should not let a user without EditAll restore from the observability details page&#x27;, async () =&gt; {</span>
+<span class="diff-add">+    setPermissions({</span>
+<span class="diff-add">+      ViewAll: true,</span>
+<span class="diff-add">+      ViewBasic: true,</span>
+<span class="diff-add">+      EditAll: false,</span>
+<span class="diff-add">+      EditDisplayName: true,</span>
+<span class="diff-add">+      Delete: true,</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+    renderWithQueryClient(&lt;TestSuiteDetail /&gt;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await openRestoreMenuItem();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    expect(</span>
+<span class="diff-add">+      screen.queryByTestId(&#x27;restore-modal-body&#x27;)</span>
+<span class="diff-add">+    ).not.toBeInTheDocument();</span>
+<span class="diff-add">+    expect(mockPut).not.toHaveBeenCalled();</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+});</span></code></pre></details>
+<h2>사용자 검토</h2>
+<!-- 사용자 검토 패널 (render_solution_page.py 가 자동 삽입, 직접 수정하지 말 것) -->
+<style>
+  #user-review label { display: block; font-weight: 600; margin: 14px 0 4px; }
+  #user-review textarea, #user-review input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg); color: var(--text); font: inherit; }
+  #user-review textarea { resize: vertical; }
+  #user-review .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  #user-review button { padding: 9px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text);
+    font: inherit; font-weight: 600; cursor: pointer; }
+  #user-review button.primary { background: #1f5fd6; border-color: #1f5fd6; color: #fff; }
+  #user-review button:disabled { opacity: .5; cursor: default; }
+  #user-review .hint { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+  #user-review .result { margin: 14px 0 0; min-height: 1.6em; }
+  #user-review .result.error { color: var(--hot); }
+</style>
+<div class="card" id="user-review">
+  <p style="margin:0">해결 방안과 테스트 코드를 확인하고 다음에 할 일을 고르세요. <strong>이 테스트가 통과하면 이슈가 정말 해결된 것인지</strong>를 중심으로 보면 됩니다.</p>
+  <label for="ur-request">요청 내용</label>
+  <textarea id="ur-request" rows="5" maxlength="4000" placeholder="예: 하위 도메인이 2단계 이상일 때도 확인하는 테스트를 추가해 주세요"></textarea>
+  <p class="hint">해결 방법을 바꾸거나 위의 정할 것에 답하려면 <strong>이슈 분석 다시</strong>에 적어 주세요. 다시 만들 때는 꼭 적어야 하고, 구현할 때는 추가로 부탁할 것이 있을 때만 적으면 됩니다.</p>
+  <label for="ur-password">승인 비밀번호</label>
+  <input id="ur-password" type="password" autocomplete="off" maxlength="200">
+  <div class="actions">
+    <button type="button" data-action="reanalyze">이슈 분석 다시</button>
+    <button type="button" data-action="rewrite-tests">테스트 코드 다시 작성</button>
+    <button type="button" data-action="implement" class="primary">해결 방안 구현 및 테스트</button>
+  </div>
+  <p class="hint" id="ur-blocked" hidden></p>
+  <p class="result" role="status" aria-live="polite"></p>
+</div>
+<script type="application/json" id="user-review-config">{"sink_url": "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec", "issue": "KB-61", "revision": 1, "blocked": "", "actions_url": "https://github.com/kub938/kb-benchmark/actions"}</script>
+<script>
+(function () {
+  var config = JSON.parse(document.getElementById("user-review-config").textContent);
+  var panel = document.getElementById("user-review");
+  var request = document.getElementById("ur-request"), password = document.getElementById("ur-password");
+  var result = panel.querySelector(".result"), buttons = panel.querySelectorAll("button[data-action]");
+  var ERRORS = {
+    wrong_password: "승인 비밀번호가 맞지 않습니다.",
+    locked: "비밀번호를 여러 번 틀려 잠시 막혔습니다. 10분 뒤에 다시 시도해 주세요.",
+    request_required: "요청 내용을 적어 주세요.",
+    not_configured: "Apps Script 설정(GITHUB_DISPATCH_TOKEN, APPROVAL_PASSWORD)이 없습니다.",
+    unknown_type: "Apps Script가 예전 버전입니다. Code.gs를 새 버전으로 배포해 주세요."
+  };
+  var DONE = {
+    reanalyze: "이슈 분석을 다시 시작했습니다. 해결 방안까지 나오면 이슈에 새 댓글을 달아 드려요.",
+    "rewrite-tests": "테스트 코드를 다시 쓰기 시작했습니다. 끝나면 이 문서가 바뀝니다.",
+    implement: "구현과 테스트를 시작했습니다. 끝나면 이슈에 댓글로 알려 드려요."
+  };
+
+  function show(text, isError) { result.textContent = text; result.className = isError ? "result error" : "result"; }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].disabled = busy || (buttons[i].getAttribute("data-action") === "implement" && !!config.blocked);
+    }
+    request.disabled = password.disabled = busy;
+  }
+
+  function send(action) {
+    var text = request.value.trim();
+    if (action !== "implement" && !text) { show(ERRORS.request_required, true); request.focus(); return; }
+    if (!password.value) { show("승인 비밀번호를 입력해 주세요.", true); password.focus(); return; }
+    if (action === "implement" && !window.confirm("테스트를 승인하고 구현을 시작할까요? 승인한 테스트는 구현하는 동안 바뀌지 않습니다.")) return;
+    setBusy(true);
+    show("요청을 보내는 중...");
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(config.sink_url, { method: "POST", body: JSON.stringify({
+      type: "user_review", issue: config.issue, revision: config.revision, action: action, request: text, password: password.value }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        password.value = "";
+        if (!res.ok) { setBusy(false); show(ERRORS[res.error] || "요청 실패: " + res.error, true); return; }
+        show(DONE[action] + " ");
+        var link = document.createElement("a");
+        link.href = config.actions_url; link.target = "_blank"; link.rel = "noopener"; link.textContent = "진행 상황 보기";
+        result.appendChild(link);
+      })
+      // 응답만 받지 못했을 수 있으므로 바로 다시 누르지 않게 알린다
+      .catch(function () { setBusy(false); show("응답을 받지 못했습니다. 이미 시작됐을 수 있으니 Actions를 확인한 뒤 다시 눌러 주세요.", true); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { send(this.getAttribute("data-action")); };
+  }
+  if (config.blocked) {
+    var blocked = document.getElementById("ur-blocked");
+    blocked.hidden = false;
+    blocked.textContent = "지금은 구현을 시작할 수 없습니다. " + config.blocked;
+  }
+  setBusy(false);
+})();
+</script>
+
   <footer>이 문서는 이슈를 분석한 시점의 코드를 기준으로 한다.</footer>
 </main>
 </body>
