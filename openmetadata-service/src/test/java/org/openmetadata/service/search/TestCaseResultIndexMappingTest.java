@@ -32,6 +32,17 @@ class TestCaseResultIndexMappingTest {
     assertEquals("keyword", result.at("/testCase/properties/id/type").asText());
   }
 
+  @ParameterizedTest
+  @EnumSource(IndexMappingLanguage.class)
+  void resultDataProductFiltersUseKeywordFields(final IndexMappingLanguage language)
+      throws IOException {
+    final JsonNode result = properties(language, "test_case_result");
+    final String dataProducts = "/testCase/properties/dataProducts/properties";
+    assertEquals(
+        "keyword", result.at(dataProducts + "/fullyQualifiedName/type").asText(), language.value());
+    assertEquals("keyword", result.at(dataProducts + "/id/type").asText(), language.value());
+  }
+
   private JsonNode properties(final IndexMappingLanguage language, final String index)
       throws IOException {
     final String path =

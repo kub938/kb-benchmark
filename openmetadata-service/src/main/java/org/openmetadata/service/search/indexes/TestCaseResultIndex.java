@@ -57,7 +57,7 @@ public record TestCaseResultIndex(TestCaseResult testCaseResult) implements Sear
         Entity.getEntityByName(
             Entity.TEST_CASE,
             testCaseResult.getTestCaseFQN(),
-            "testSuites,testSuite,testDefinition,entityLink,owners,tags,domains",
+            "testSuites,testSuite,testDefinition,entityLink,owners,tags,domains,dataProducts",
             Include.ALL);
 
     TestDefinition testDefinition = null;
