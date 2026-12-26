@@ -1,14 +1,19 @@
 {
   "issue": 74,
   "revision": 1,
-  "status": "waiting_review",
+  "status": "approved",
   "code_repo": "open-metadata/OpenMetadata",
   "code_sha": "98652e9b5b12c87fcdf67e82eee490190160b5c0",
   "doc": "docs/issues/74-multi-policy-lookup-skips-deny-rules.html",
   "doc_url": "https://kub938.github.io/kb-benchmark/issues/74-multi-policy-lookup-skips-deny-rules.html",
   "solution_doc": "docs/solutions/74-multi-policy-lookup-skips-deny-rules.html",
   "solution_url": "https://kub938.github.io/kb-benchmark/solutions/74-multi-policy-lookup-skips-deny-rules.html",
-  "approved": null,
+  "approved": {
+    "at": "2026-12-26T11:20:06Z",
+    "revision": 1,
+    "request": "",
+    "test_hashes_sha256": "b9cc38051532a6ec9ecbf802150ec797c089063909c48921c45fca2c66a21bbb"
+  },
   "comment_id": 8085352466,
   "blocked": ""
 }
