@@ -1,0 +1,37 @@
+{
+  "verdict": "merge",
+  "summary": "머지해도 됩니다. 서비스의 모든 메타데이터 파이프라인을 끝까지 조회해 최신 실행 상태가 가장 나쁜 것을 표시하므로, 이슈의 재현 상황에서 \"Failed\"가 나옵니다. 코드를 따라가 확인한 범위에서 고쳐야 할 문제는 찾지 못했습니다.",
+  "criteria": [
+    {
+      "id": "AC-1",
+      "met": true,
+      "reason": "`useAssetHealth`가 `getAllIngestionPipelines`로 `a`와 `b`를 모두 받고, `getWorstPipeline`이 Error 톤인 `b`를 고른다. `getPipelineHealthRow`는 `b`를 \"Failed\"로 표시하고, `getAssetHealthHeader`는 오류가 1개면 \"Attention\", 2개 이상이면 \"Critical\"을 돌려주므로 \"All clear\"가 되지 않는다."
+    },
+    {
+      "id": "AC-2",
+      "met": true,
+      "reason": "실행 기록이 없는 파이프라인은 `getLatestPipelineStatus`가 `undefined`를 돌려주어 `getWorstPipeline`의 비교에서 빠진다. 성공한 두 번째 파이프라인이 선택되어 \"Healthy\"가 나오고 `cta`는 없다."
+    },
+    {
+      "id": "AC-3",
+      "met": true,
+      "reason": "`PIPELINE_TONE_SEVERITY`의 순서가 Success < Info < Warning < Error이고, `PIPELINE_STATE_PRESENTATION`에서 부분 성공·중지는 Warning, 실행 중·대기는 Info이다. 실패는 표에 없어 `DEFAULT_PIPELINE_PRESENTATION`의 Error가 된다. 전체를 돌며 심각도를 비교하므로 목록 순서의 영향을 받지 않는다."
+    },
+    {
+      "id": "AC-4",
+      "met": true,
+      "reason": "`getAllIngestionPipelines`가 100개씩 `paging.after`가 없을 때까지 조회해 합친다. 두 번째 페이지 요청에도 같은 `fields`, `service`, `pipelineType`이 전달되고, 서버의 목록 조회는 `setFieldsInBulk`에서 각 파이프라인의 `pipelineStatuses`를 채운다."
+    },
+    {
+      "id": "AC-5",
+      "met": true,
+      "reason": "파이프라인이 없거나 모두 미실행이면 `getWorstPipeline`이 `undefined`를 돌려주어 기존 `getPipelineHealthRow`가 연결 안내를 만든다. 하나이면 그 파이프라인이 그대로 넘어가고 `startDate`가 가장 늦은 실행의 상태가 표시된다."
+    }
+  ],
+  "findings": [],
+  "manual_checks": [
+    "실제 서버에서 메타데이터 파이프라인 두 개를 만들어 하나는 성공, 하나는 실패하게 한 뒤, 테이블 화면의 Pipeline 행이 \"Failed\"이고 헤더가 \"All clear\"가 아닌지 확인한다. 테스트는 `APIClient.get`을 목으로 바꿔 실제 서버 응답은 확인하지 않는다.",
+    "일시 중지한(`enabled: false`) 파이프라인도 비교에 포함되어, 마지막 실행이 실패면 계속 \"Failed\"로 보인다. 계획의 정책 질문에 적힌 가정이므로 이 동작이 맞는지 확인한다.",
+    "위젯은 어느 파이프라인이 실패했는지 보여 주지 않는다. 계획에서 가정한 동작이며, 사용자가 서비스의 Agents 탭에서 직접 찾아야 해도 괜찮은지 확인한다."
+  ]
+}
