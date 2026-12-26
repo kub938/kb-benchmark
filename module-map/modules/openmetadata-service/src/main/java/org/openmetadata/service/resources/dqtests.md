@@ -51,6 +51,7 @@
 - 쓰는 스키마 (4): schema:api/tests/ createTestCaseResult.json; schema:tests/ basic.json, testCase.json; schema:type/ include.json
 
 ## TestCaseResultResource.java
+- 설명: 테스트 케이스 결과 REST 리소스. addTestCaseResult 가 테이블 EDIT_TESTS 또는 테스트 케이스 EDIT_ALL 권한을 확인하고 TestCaseResultRepository.addTestCaseResult 에 위임한다.
 - 이 파일을 씀 (1): service:jdbi3/ TestCaseResultRepository.java
 - 이 파일이 씀 (22): service:/ Entity.java; service:jdbi3/ TestCaseResultRepository.java; service:resources/ Collection.java, EntityTimeSeriesResource.java; service:resources/dqtests/ TestCaseResultMapper.java, TestCaseRowAuthorization.java; service:resources/feeds/ MessageParser.java; service:search/ EntityBuilderConstant.java, SearchListFilter.java, SearchSortFilter.java; service:security/ AuthRequest.java, AuthorizationLogic.java, Authorizer.java, DefaultAuthorizer.java; service:security/mask/ PIIMasker.java; service:security/policyevaluator/ OperationContext.java, ResourceContext.java, ResourceContextInterface.java, TestCaseResourceContext.java; service:util/ EntityUtil.java, RestUtil.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ ResultList.java
 - 쓰는 스키마 (5): schema:api/tests/ createTestCaseResult.json; schema:entity/policies/accessControl/ resourceDescriptor.json; schema:tests/ basic.json, testCase.json; schema:type/ include.json
