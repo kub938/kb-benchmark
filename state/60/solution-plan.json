@@ -1,0 +1,59 @@
+{
+  "cause": "컬럼 상세 패널의 두 조회가 컬럼 FQN 을 `generateEntityLink` 에 `includeColumn` 없이 넘긴다(openmetadata-ui/src/main/resources/ui/src/components/Database/ColumnDetailPanel/ColumnDetailPanel.component.tsx:270, openmetadata-ui/src/main/resources/ui/src/components/Explore/EntitySummaryPanel/DataQualityTab/DataQualityTab.tsx:337). 기본값이 `false` 라서 컬럼 FQN 전체가 테이블 이름 자리에 들어간 `<#E::table::...table.column>` 이 만들어진다(openmetadata-ui/src/main/resources/ui/src/utils/TablePureUtils.ts:139-148).",
+  "summary": "컬럼 상세 패널과 그 안의 Data Quality 탭에서 테스트 케이스를 조회할 때 `entityLink` 를 `테이블::columns::컬럼` 형식으로 보내도록 고칩니다.",
+  "solution": "이미 컬럼을 지원하는 `generateEntityLink` 를 두 호출부에서 컬럼 모드로 부른다. 컬럼 상세 패널은 항상 `true` 를 넘기고, Data Quality 탭은 `isColumnDetailPanel` 값을 넘겨 테이블을 조회할 때의 동작을 그대로 둔다. 서버와 `generateEntityLink` 자체는 고치지 않는다.",
+  "steps": [
+    "컬럼 상세 패널의 `fetchTestCases` 에서 `generateEntityLink(column.fullyQualifiedName, true)` 를 호출한다.",
+    "Data Quality 탭의 `fetchTestCases` 에서 `generateEntityLink(entityFQN, isColumnDetailPanel)` 를 호출한다."
+  ],
+  "files": [
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/Database/ColumnDetailPanel/ColumnDetailPanel.component.tsx",
+      "change": "`fetchTestCases` 의 `generateEntityLink` 호출에 `includeColumn = true` 를 넘긴다.",
+      "reason": "Overview 탭의 테스트 상태 개수 요청이 컬럼을 테이블로 취급해 404 가 난다.",
+      "new": false
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/Explore/EntitySummaryPanel/DataQualityTab/DataQualityTab.tsx",
+      "change": "`fetchTestCases` 의 `generateEntityLink` 호출에 `isColumnDetailPanel` 을 두 번째 인자로 넘긴다.",
+      "reason": "패널 안 Data Quality 탭의 목록 요청이 같은 잘못된 링크를 보낸다.",
+      "new": false
+    }
+  ],
+  "impact": [
+    "관리자에게도 빈 목록 대신 컬럼에 걸린 테스트 케이스와 상태 개수가 보이게 된다.",
+    "Data Quality 탭의 인시던트 목록은 조회된 테스트 케이스가 있을 때만 요청한다. 지금까지 실패하던 목록 조회가 성공하면 컬럼의 인시던트도 표시된다. 인시던트 요청은 이미 테이블 FQN 을 쓰므로 고치지 않는다.",
+    "`generateEntityLink` 를 쓰는 다른 화면(테이블 상세, 프로파일러, 요약 패널, 데이터 계약, 데이터 품질 목록)은 테이블 FQN 을 넘기므로 바꾸지 않는다.",
+    "점이 든 컬럼 이름은 FQN 분리 때 따옴표가 유지되고, 중첩 컬럼은 `parent.child` 로 이어져 서버가 만드는 `테이블FQN.컬럼` 값과 맞는다(코드 읽기로 확인했고 실행해 보지는 않았다).",
+    "기존 `ColumnDetailPanel.test.tsx` 는 `generateEntityLink` 를 `(fqn) => fqn` 으로, `DataQualityTab.test.tsx` 는 고정 문자열로 mock 한다. 새 테스트는 실제 함수를 써야 링크 형식을 확인할 수 있다."
+  ],
+  "criteria": [
+    {
+      "id": "AC-1",
+      "text": "테스트 조회 권한이 있는 사용자가 테이블 `my_service.my_db.my_schema.my_table` 의 컬럼 `my_column` 상세 패널을 열면, 테스트 상태 개수를 위한 테스트 케이스 조회 요청의 `entityLink` 가 `<#E::table::my_service.my_db.my_schema.my_table::columns::my_column>` 이어야 한다."
+    },
+    {
+      "id": "AC-2",
+      "text": "컬럼 상세 패널의 Data Quality 탭을 열면, 테스트 케이스 검색 요청의 `entityLink` 가 `<#E::table::my_service.my_db.my_schema.my_table::columns::my_column>` 이어야 한다."
+    },
+    {
+      "id": "AC-3",
+      "text": "Data Quality 탭을 컬럼 패널이 아닌 테이블 `my_service.my_db.my_schema.my_table` 에 대해 렌더하면, 테스트 케이스 검색 요청의 `entityLink` 가 지금처럼 `<#E::table::my_service.my_db.my_schema.my_table>` 이어야 한다."
+    },
+    {
+      "id": "AC-4",
+      "text": "중첩 컬럼 `my_service.my_db.my_schema.my_table.parent.child` 의 상세 패널을 열거나 Data Quality 탭을 열면, 요청의 `entityLink` 가 `<#E::table::my_service.my_db.my_schema.my_table::columns::parent.child>` 이어야 한다."
+    }
+  ],
+  "alternatives": [
+    {
+      "option": "`generateEntityLink` 가 FQN 의 부분 개수를 보고 컬럼인지 스스로 판단한다.",
+      "reason": "모든 호출부의 동작에 영향을 주고, 호출부가 이미 컬럼인지 알고 있어 필요하지 않다."
+    },
+    {
+      "option": "서버가 컬럼 FQN 이 테이블 자리에 온 링크를 테이블과 컬럼으로 다시 해석한다.",
+      "reason": "원인은 화면이 잘못된 링크를 만드는 것이고, 권한 확인 경로까지 바꾸게 되어 범위가 커진다."
+    }
+  ],
+  "policy_questions": []
+}
