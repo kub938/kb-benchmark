@@ -1,0 +1,5 @@
+{ "files": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/clients/pipeline/k8s/K8sPipelineClient.java",
+  "openmetadata-service/src/test/java/org/openmetadata/service/clients/pipeline/k8s/K8sPipelineClientTest.java",
+  "openmetadata-service/src/test/java/org/openmetadata/service/clients/pipeline/k8s/OMJobSerializationTest.java"
+] }
