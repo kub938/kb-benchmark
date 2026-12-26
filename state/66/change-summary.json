@@ -1,0 +1,15 @@
+{
+  "title": "포트 lineage 노드에 전체 상위 경로와 자산 종류별 표시가 보이도록 수정",
+  "summary": "`PortNode` 가 `entityType` 을 지우지 않고 공유 라벨에 넘기게 해, 테이블 포트에 서비스·데이터베이스·스키마 경로와 dbt 아이콘이 보이게 했다. 그에 따라 생기는 푸터는 포트 화면에 컬럼 펼치기·필터 기능이 없으므로 종류 배지와 개수만 읽기 전용으로 보여 준다. 일반 lineage 의 동작은 바꾸지 않았다. 컬럼이 있는 포트는 노드가 높아지므로 고정 배치 간격에서 겹치지 않는지 화면 확인이 필요하다.",
+  "changes": [
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/PortsLineageView/PortNode.component.tsx",
+      "change": "`entityType` 을 제거하던 구조 분해를 없애고 `isFooterReadOnly` 를 지정했다."
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityLineage/LineageNodeLabelV1.tsx",
+      "change": "선택 속성 `isFooterReadOnly`(기본값 `false`)를 추가해, 지정되면 개수를 텍스트로 그리고 컬럼 필터 버튼은 그리지 않게 했다."
+    }
+  ],
+  "plan_differences": []
+}

@@ -1,7 +1,7 @@
 {
   "issue": 66,
   "revision": 1,
-  "status": "approved",
+  "status": "pr_opened",
   "code_repo": "open-metadata/OpenMetadata",
   "code_sha": "98652e9b5b12c87fcdf67e82eee490190160b5c0",
   "doc": "docs/issues/66-port-lineage-missing-parent-path.html",
@@ -15,5 +15,6 @@
     "test_hashes_sha256": "6ea37d7ceaa48336cf135f73f8da92e41af65787718cc8a8fc3c4fe345d19c07"
   },
   "comment_id": 8084816827,
-  "blocked": ""
+  "blocked": "",
+  "pr_number": 83
 }
