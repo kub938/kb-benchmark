@@ -1,0 +1,6 @@
+{ "files": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/util/EntityUtil.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TableRepository.java",
+  "openmetadata-service/src/test/java/org/openmetadata/service/util/EntityUtilTest.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java"
+] }
