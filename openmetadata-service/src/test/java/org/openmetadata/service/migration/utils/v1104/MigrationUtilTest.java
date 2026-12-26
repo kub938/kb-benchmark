@@ -1,6 +1,7 @@
 package org.openmetadata.service.migration.utils.v1104;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
@@ -96,9 +97,100 @@ class MigrationUtilTest {
   }
 
   @Test
-  void migrateEntityExtensionStatusContinuesAfterGlossaryExtensionFailures() {
+  void migrateEntityExtensionStatusFailsAfterStillMigratingDataContracts() {
     when(handle.createQuery(GLOSSARY_EXTENSION_COUNT_POSTGRES).mapTo(Integer.class).one())
         .thenThrow(new IllegalStateException("glossary extension query failed"));
+    when(handle.createQuery(DATA_CONTRACT_EXTENSION_COUNT_POSTGRES).mapTo(Integer.class).one())
+        .thenReturn(1);
+    when(update.execute()).thenReturn(1);
+
+    MigrationUtil migrationUtil = new MigrationUtil(handle, ConnectionType.POSTGRES);
+
+    assertThrows(Exception.class, migrationUtil::migrateEntityExtensionStatus);
+
+    ArgumentCaptor<String> sqlCaptor = ArgumentCaptor.forClass(String.class);
+    verify(handle).createUpdate(sqlCaptor.capture());
+    assertTrue(sqlCaptor.getValue().contains("jsonSchema = 'dataContract'"));
+  }
+
+  @Test
+  void migrateEntityExtensionStatusFailsWhenDataContractCountFails() {
+    when(handle.createQuery(GLOSSARY_EXTENSION_COUNT_POSTGRES).mapTo(Integer.class).one())
+        .thenReturn(1);
+    when(handle.createQuery(DATA_CONTRACT_EXTENSION_COUNT_POSTGRES).mapTo(Integer.class).one())
+        .thenThrow(new IllegalStateException("data contract extension query failed"));
+    when(update.execute()).thenReturn(1);
+
+    MigrationUtil migrationUtil = new MigrationUtil(handle, ConnectionType.POSTGRES);
+
+    assertThrows(Exception.class, migrationUtil::migrateEntityExtensionStatus);
+  }
+
+  @Test
+  void migrateEntityExtensionStatusFailsWhenPostgresGlossaryBatchUpdateFails() {
+    when(handle.createQuery(GLOSSARY_EXTENSION_COUNT_POSTGRES).mapTo(Integer.class).one())
+        .thenReturn(1);
+    when(handle.createQuery(DATA_CONTRACT_EXTENSION_COUNT_POSTGRES).mapTo(Integer.class).one())
+        .thenReturn(1);
+    when(update.execute())
+        .thenThrow(new IllegalStateException("lock wait timeout"))
+        .thenReturn(1);
+
+    MigrationUtil migrationUtil = new MigrationUtil(handle, ConnectionType.POSTGRES);
+
+    assertThrows(Exception.class, migrationUtil::migrateEntityExtensionStatus);
+  }
+
+  @Test
+  void migrateEntityExtensionStatusFailsWhenPostgresDataContractBatchUpdateFails() {
+    when(handle.createQuery(GLOSSARY_EXTENSION_COUNT_POSTGRES).mapTo(Integer.class).one())
+        .thenReturn(1);
+    when(handle.createQuery(DATA_CONTRACT_EXTENSION_COUNT_POSTGRES).mapTo(Integer.class).one())
+        .thenReturn(1);
+    when(update.execute())
+        .thenReturn(1)
+        .thenThrow(new IllegalStateException("lock wait timeout"));
+
+    MigrationUtil migrationUtil = new MigrationUtil(handle, ConnectionType.POSTGRES);
+
+    assertThrows(Exception.class, migrationUtil::migrateEntityExtensionStatus);
+  }
+
+  @Test
+  void migrateEntityExtensionStatusFailsWhenLaterMysqlGlossaryBatchUpdateFails() {
+    when(handle.createQuery(GLOSSARY_EXTENSION_COUNT_MY_SQL).mapTo(Integer.class).one())
+        .thenReturn(650);
+    when(handle.createQuery(DATA_CONTRACT_EXTENSION_COUNT_MY_SQL).mapTo(Integer.class).one())
+        .thenReturn(1);
+    when(update.execute())
+        .thenReturn(500)
+        .thenThrow(new IllegalStateException("lock wait timeout"))
+        .thenReturn(1);
+
+    MigrationUtil migrationUtil = new MigrationUtil(handle, ConnectionType.MYSQL);
+
+    assertThrows(Exception.class, migrationUtil::migrateEntityExtensionStatus);
+  }
+
+  @Test
+  void migrateEntityExtensionStatusFailsWhenMysqlDataContractBatchUpdateFails() {
+    when(handle.createQuery(GLOSSARY_EXTENSION_COUNT_MY_SQL).mapTo(Integer.class).one())
+        .thenReturn(1);
+    when(handle.createQuery(DATA_CONTRACT_EXTENSION_COUNT_MY_SQL).mapTo(Integer.class).one())
+        .thenReturn(1);
+    when(update.execute())
+        .thenReturn(1)
+        .thenThrow(new IllegalStateException("lock wait timeout"));
+
+    MigrationUtil migrationUtil = new MigrationUtil(handle, ConnectionType.MYSQL);
+
+    assertThrows(Exception.class, migrationUtil::migrateEntityExtensionStatus);
+  }
+
+  @Test
+  void migrateEntityExtensionStatusSucceedsOnPostgresWithNothingToMigrate() {
+    when(handle.createQuery(GLOSSARY_EXTENSION_COUNT_POSTGRES).mapTo(Integer.class).one())
+        .thenReturn(0);
     when(handle.createQuery(DATA_CONTRACT_EXTENSION_COUNT_POSTGRES).mapTo(Integer.class).one())
         .thenReturn(0);
 
@@ -107,6 +199,49 @@ class MigrationUtilTest {
     assertDoesNotThrow(migrationUtil::migrateEntityExtensionStatus);
 
     verify(handle, never()).createUpdate(anyString());
-    verify(handle.createQuery(DATA_CONTRACT_EXTENSION_COUNT_POSTGRES).mapTo(Integer.class)).one();
+  }
+
+  @Test
+  void migrateEntityExtensionStatusSucceedsOnMysqlWithNothingToMigrate() {
+    when(handle.createQuery(GLOSSARY_EXTENSION_COUNT_MY_SQL).mapTo(Integer.class).one())
+        .thenReturn(0);
+    when(handle.createQuery(DATA_CONTRACT_EXTENSION_COUNT_MY_SQL).mapTo(Integer.class).one())
+        .thenReturn(0);
+
+    MigrationUtil migrationUtil = new MigrationUtil(handle, ConnectionType.MYSQL);
+
+    assertDoesNotThrow(migrationUtil::migrateEntityExtensionStatus);
+
+    verify(handle, never()).createUpdate(anyString());
+  }
+
+  @Test
+  void migrateEntityExtensionStatusUpdatesPostgresDataContractsWithoutGlossaryRecords() {
+    when(handle.createQuery(GLOSSARY_EXTENSION_COUNT_POSTGRES).mapTo(Integer.class).one())
+        .thenReturn(0);
+    when(handle.createQuery(DATA_CONTRACT_EXTENSION_COUNT_POSTGRES).mapTo(Integer.class).one())
+        .thenReturn(650);
+    when(update.execute()).thenReturn(500, 150);
+
+    MigrationUtil migrationUtil = new MigrationUtil(handle, ConnectionType.POSTGRES);
+
+    assertDoesNotThrow(migrationUtil::migrateEntityExtensionStatus);
+
+    verify(update, times(2)).execute();
+  }
+
+  @Test
+  void migrateEntityExtensionStatusUpdatesMysqlDataContractsWithoutGlossaryRecords() {
+    when(handle.createQuery(GLOSSARY_EXTENSION_COUNT_MY_SQL).mapTo(Integer.class).one())
+        .thenReturn(0);
+    when(handle.createQuery(DATA_CONTRACT_EXTENSION_COUNT_MY_SQL).mapTo(Integer.class).one())
+        .thenReturn(650);
+    when(update.execute()).thenReturn(500, 150);
+
+    MigrationUtil migrationUtil = new MigrationUtil(handle, ConnectionType.MYSQL);
+
+    assertDoesNotThrow(migrationUtil::migrateEntityExtensionStatus);
+
+    verify(update, times(2)).execute();
   }
 }

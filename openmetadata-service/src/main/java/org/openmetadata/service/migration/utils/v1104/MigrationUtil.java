@@ -15,15 +15,14 @@ public class MigrationUtil {
     this.connectionType = connectionType;
   }
 
-  public void migrateEntityExtensionStatus() {
+  public void migrateEntityExtensionStatus() throws InterruptedException {
     LOG.info("Processing entity_extension: migrating 'status' to 'entityStatus'");
     int totalMigrated = 0;
 
     try {
       totalMigrated += migrateGlossaryTermEntityExtensionStatus();
+    } finally {
       totalMigrated += migrateDataContractEntityExtensionStatus();
-    } catch (Exception e) {
-      LOG.error("✗ FAILED migrating entity_extension status: {}", e.getMessage(), e);
     }
 
     LOG.info("===== MIGRATION SUMMARY =====");
@@ -31,7 +30,7 @@ public class MigrationUtil {
     LOG.info("===== MIGRATION COMPLETE =====");
   }
 
-  private int migrateGlossaryTermEntityExtensionStatus() {
+  private int migrateGlossaryTermEntityExtensionStatus() throws InterruptedException {
     LOG.info("Processing entity_extension for glossaryTerm: migrating 'status' to 'entityStatus'");
     int totalMigrated = 0;
 
@@ -62,12 +61,13 @@ public class MigrationUtil {
     } catch (Exception e) {
       LOG.error(
           "✗ FAILED migrating entity_extension for glossaryTerm status: {}", e.getMessage(), e);
+      throw e;
     }
 
     return totalMigrated;
   }
 
-  private int migrateDataContractEntityExtensionStatus() {
+  private int migrateDataContractEntityExtensionStatus() throws InterruptedException {
     LOG.info("Processing entity_extension for dataContract: migrating 'status' to 'entityStatus'");
     int totalMigrated = 0;
 
@@ -98,6 +98,7 @@ public class MigrationUtil {
     } catch (Exception e) {
       LOG.error(
           "✗ FAILED migrating entity_extension for dataContract status: {}", e.getMessage(), e);
+      throw e;
     }
 
     return totalMigrated;
