@@ -13,6 +13,8 @@
 
 package org.openmetadata.service.alerting.audience;
 
+import static org.openmetadata.common.utils.CommonUtil.nullOrEmpty;
+
 import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
@@ -28,9 +30,10 @@ import org.openmetadata.service.alerting.matching.AlertsRuleEvaluator;
 
 /**
  * Resolves the owners of an entity, users and teams, as recipients. Fetching an entity with the
- * "owners" field resolves inherited ownership, which test cases rely on. A conversation or a task
- * has no owners of its own: its owners are its creator, unless a bot, and the owners of the entity
- * it is about.
+ * "owners" field resolves inherited ownership, which test cases rely on. An event may carry its
+ * entity without owners, as follow, vote and bulk asset events do, so the stored entity's owners are
+ * read then. A conversation or a task has no owners of its own: its owners are its creator, unless a
+ * bot, and the owners of the entity it is about.
  */
 public class OwnerRecipientResolver implements RecipientResolutionStrategy {
   private static final String TASK_FIELDS = "about,createdBy";
@@ -60,7 +63,7 @@ public class OwnerRecipientResolver implements RecipientResolutionStrategy {
           task -> ofActivity(task.getCreatedBy(), task.getAbout(), directory));
       default -> Recipients.from(
           Lookup.of(what, () -> AlertsRuleEvaluator.getEntity(event)),
-          entity -> of(entity, directory));
+          entity -> ofEventEntity(event.getEntityType(), entity, directory));
     };
   }
 
@@ -99,6 +102,13 @@ public class OwnerRecipientResolver implements RecipientResolutionStrategy {
             : Recipients.from(
                 stored(subject.getType(), subject.getId()), entity -> of(entity, directory));
     return ofCreator.and(ofSubject);
+  }
+
+  private Recipients ofEventEntity(
+      String entityType, EntityInterface<?> entity, AddressDirectory directory) {
+    return nullOrEmpty(entity.getOwners())
+        ? Recipients.from(stored(entityType, entity.getId()), found -> of(found, directory))
+        : of(entity, directory);
   }
 
   private Recipients of(EntityInterface<?> entity, AddressDirectory directory) {
