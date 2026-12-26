@@ -1,14 +1,19 @@
 {
   "issue": 73,
   "revision": 1,
-  "status": "waiting_review",
+  "status": "approved",
   "code_repo": "open-metadata/OpenMetadata",
   "code_sha": "98652e9b5b12c87fcdf67e82eee490190160b5c0",
   "doc": "docs/issues/73-memory-extraction-fails-without-admin.html",
   "doc_url": "https://kub938.github.io/kb-benchmark/issues/73-memory-extraction-fails-without-admin.html",
   "solution_doc": "docs/solutions/73-memory-extraction-fails-without-admin.html",
   "solution_url": "https://kub938.github.io/kb-benchmark/solutions/73-memory-extraction-fails-without-admin.html",
-  "approved": null,
+  "approved": {
+    "at": "2026-12-26T10:24:17Z",
+    "revision": 1,
+    "request": "",
+    "test_hashes_sha256": "cd49f27c3123f5d758259f7ae09f067f2f8b72a1efdabc18bd84df514d589212"
+  },
   "comment_id": 8085372651,
   "blocked": ""
 }
