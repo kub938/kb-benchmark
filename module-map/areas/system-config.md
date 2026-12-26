@@ -7,7 +7,6 @@ Configuration, settings, system and health endpoints, limits, monitoring, loggin
 ## openmetadata-service/src/main/java/org/openmetadata
 서버 기본 운영 설정을 읽는 DefaultOperationalConfigProvider. 기본 SMTP 설정과 서버 URL을 리소스에서 파싱해 돌려준다.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DefaultOperationalConfigProvider.java); 이름은 그대로
 - 이어진 모듈: schema:configuration, service:config/source, service:, service:exception
 
 ## service:
@@ -18,13 +17,11 @@ Configuration, settings, system and health endpoints, limits, monitoring, loggin
 ## service:config
 서버 설정 클래스 모음. AlertingConfiguration, BulkOperationConfiguration, CacheConfiguration, S3Configuration, AzureConfiguration 과 웹 보안 헤더 설정 OMWebBundle 이 있다.
 - 파일 14개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AzureConfiguration.java, ObjectStorageConfiguration.java); 새 이름: getActiveS3Configuration, getActiveAzureConfiguration, isProvider; 없어진 이름: isValidAzureCredentials
 - 이어진 모듈: service:, service:config/web, service:attachments, service:jdbi3
 
 ## service:config/source
-배포 설정과 DB 에 모두 있는 설정의 출처 조정. DeploymentConfigReconciler, SettingsMerge 가 서버 시작 때 병합하고 SettingsChangeWatcher 가 다른 서버의 변경을 감지한다.
+배포 설정과 DB 설정의 출처 조정. DeploymentConfigReconciler, SettingsMerge, SettingsSourceService, SettingsWriteGuard 가 병합과 쓰기 검증을 하고 SettingsSecrets 가 설정의 비밀값 필드를 다룬다.
 - 파일 44개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: service:jdbi3, schema:settings, schema:configuration, service:
 
 ## service:config/web
@@ -40,7 +37,6 @@ JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Tabl
 ## service:limits
 엔티티 생성 수와 기능 사용량 제한을 확인하는 모듈. Limits 인터페이스를 AppLimits 와 DefaultLimits 가 구현하며 enforceLimits, enforceBulkSizeLimit 으로 한도를 검사한다.
 - 파일 3개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DefaultLimits.java); 이름은 그대로
 - 이어진 모듈: openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools, service:resources/ai, service:resources/ontology, service:security/policyevaluator
 
 ## service:logging
@@ -59,9 +55,8 @@ LimitsResource 가 기능별 사용 제한을 조회하는 API(getLimitsForaFeat
 - 이어진 모듈: service:, service:limits, service:resources, schema:system
 
 ## service:resources/settings
-시스템 설정 캐시. SettingsCache가 설정을 초기화·조회하고 기본값을 만들며, SettingsSnapshotTransactionHandler가 트랜잭션 시작을 캐시에 알려 일관된 스냅샷을 유지한다.
+시스템 설정 캐시. SettingsCache 가 smtpSettings 등 설정을 초기화·조회하고 기본값을 만들며, SettingsHooks 가 설정 변경 훅을, SettingsSnapshotTransactionHandler 가 일관된 스냅샷을 맡는다.
 - 파일 4개
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: schema:configuration, service:jdbi3, service:config/source, service:resources/system
 
 ## service:resources/system

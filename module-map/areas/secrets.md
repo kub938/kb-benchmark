@@ -12,13 +12,11 @@ Secrets managers and the encrypted connection fields they protect.
 ## service:alerting/channel/webhook
 웹훅 알림 채널. WebhookChannel, GenericPublisher 가 변경 이벤트를 JSON 으로 HTTP 엔드포인트에 보내며 WebhookRequests 가 헤더·서명·OAuth2 토큰을, WebhookConfigRules 가 설정 검증을 맡는다.
 - 이 영역의 파일 1개 (폴더 전체 7개): SecretWebhookConfigRules.java
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(SecretWebhookConfigRules.java, WebhookAddresses.java, WebhookConfigRules.java, WebhookRequests.java); 새 이름: secretFields, ofProfile, withoutReceivers, literally; 없어진 이름: encryptSecrets, encryptedBearer, encryptedOAuth2, store, encrypted, decryptWebhookSecretKey
 - 이어진 모듈: service:alerting/channel, service:alerting/channel/gchat, service:alerting/channel/slack, service:alerting/channel/teams
 
 ## service:config/source
-배포 설정과 DB 에 모두 있는 설정의 출처 조정. DeploymentConfigReconciler, SettingsMerge 가 서버 시작 때 병합하고 SettingsChangeWatcher 가 다른 서버의 변경을 감지한다.
+배포 설정과 DB 설정의 출처 조정. DeploymentConfigReconciler, SettingsMerge, SettingsSourceService, SettingsWriteGuard 가 병합과 쓰기 검증을 하고 SettingsSecrets 가 설정의 비밀값 필드를 다룬다.
 - 이 영역의 파일 1개 (폴더 전체 44개): SettingsSecrets.java
-- ⚠ 설명을 쓴 뒤 파일 구성이 달라짐
 - 이어진 모듈: common/src/main/java/org/openmetadata/annotations, service:fernet, service:jdbi3, service:migration/utils/v210
 
 ## service:exception
@@ -54,7 +52,6 @@ Fernet 키 교체 도구. FernetKeyRotation 이 SQL 테이블과 Redis 의 저�
 ## service:resources/events/subscription
 알림 구독(EventSubscription) REST 리소스. EventSubscriptionResource 가 알림 조회, 생성, 수정과 테스트 전송을 맡고 DestinationTestSecrets 가 테스트 목적지의 비밀값을 처리한다.
 - 이 영역의 파일 1개 (폴더 전체 3개): DestinationTestSecrets.java
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(EventSubscriptionResource.java); 새 이름: eventView, shownEvent, shownChangeEvents, shownFailures, shownDiagnostics
 - 이어진 모듈: service:alerting/channel, service:security/policyevaluator, service:, service:jdbi3
 
 ## service:resources/services/ingestionpipelines
@@ -76,7 +73,6 @@ Fernet 키 교체 도구. FernetKeyRotation 이 SQL 테이블과 Redis 의 저�
 ## service:secrets/masker
 API 응답의 비밀값 마스킹. EntityMasker 와 PasswordEntityMasker 가 서비스 연결, 인증 방식, 수집 파이프라인, 워크플로의 비밀을 가리고 복원하며 WorkflowDefinitionMasker, McpServerMasker, ConnectionSecretsGuard 가 보조한다.
 - 파일 8개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(McpServerMasker.java); 이름은 그대로
 - 이어진 모듈: service:jdbi3, service:secrets, service:util, openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools
 
 ## service:util

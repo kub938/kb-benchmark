@@ -1,6 +1,6 @@
 # openmetadata-service/src/main/java/org/openmetadata/service/config/source
 
-배포 설정과 DB 에 모두 있는 설정의 출처 조정. DeploymentConfigReconciler, SettingsMerge 가 서버 시작 때 병합하고 SettingsChangeWatcher 가 다른 서버의 변경을 감지한다.
+배포 설정과 DB 설정의 출처 조정. DeploymentConfigReconciler, SettingsMerge, SettingsSourceService, SettingsWriteGuard 가 병합과 쓰기 검증을 하고 SettingsSecrets 가 설정의 비밀값 필드를 다룬다.
 
 ## BeanPath.java
 - 이 파일을 씀 (1): service:config/source/ SettingsSecrets.java
@@ -161,6 +161,7 @@
 - 쓰는 스키마 (1): schema:settings/ settings.json
 
 ## SettingsSecrets.java
+- 설명: DualSourceSetting 에 든 설정(인증, 인가, 이메일)의 비밀 필드를 찾아 마스킹, 복원, 암호화, 복호화한다. rejectForeignEncryptedSecrets 는 저장된 값과 다른 fernet 토큰을 BadRequestException 으로 거절하며 SystemResource.preserveMaskedSecuritySecrets 가 인증 설정에만 호출한다. decrypted 는 복호화 실패한 비밀을 그대로 둔다.
 - 이 파일을 씀 (7): service:config/source/ DeploymentConfigReconciler.java, ReconcileLog.java, SettingsFieldPolicies.java, SettingsSourceService.java; service:jdbi3/ SystemRepository.java; service:migration/utils/v210/ AuthenticationSecretsEncryptionMigration.java; service:resources/system/ SystemResource.java
 - 이 파일이 씀 (7): common/src/main/java/org/openmetadata/annotations/ PasswordField.java; service:config/source/ BeanPath.java, DualSourceSetting.java, JsonPointers.java; service:fernet/ Fernet.java; service:secrets/masker/ PasswordEntityMasker.java; openmetadata-spec/src/main/java/org/openmetadata/schema/utils/ JsonUtils.java
 - 쓰는 스키마 (1): schema:settings/ settings.json

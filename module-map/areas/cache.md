@@ -13,7 +13,6 @@ Redis 기반 캐시 계층. CachedEntityDao, CachedReadBundle, CachedSearchLayer
 ## service:config
 서버 설정 클래스 모음. AlertingConfiguration, BulkOperationConfiguration, CacheConfiguration, S3Configuration, AzureConfiguration 과 웹 보안 헤더 설정 OMWebBundle 이 있다.
 - 이 영역의 파일 1개 (폴더 전체 14개): CacheConfiguration.java
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AzureConfiguration.java, ObjectStorageConfiguration.java); 새 이름: getActiveS3Configuration, getActiveAzureConfiguration, isProvider; 없어진 이름: isValidAzureCredentials
 - 이어진 모듈: service:, service:jdbi3, service:security/listaccess
 
 ## service:fernet/rotation
