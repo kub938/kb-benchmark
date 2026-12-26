@@ -1,0 +1,27 @@
+{
+  "unsupported": "",
+  "tests": [
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/resources/permissions/PermissionsResourceTest.java",
+      "names": [
+        "deniedPolicyAfterAllowedPolicyIsRefused",
+        "policyWithoutAllowRuleAfterAllowedPolicyIsRefused"
+      ],
+      "criteria": ["AC-1", "AC-3"],
+      "before_fix": "fail",
+      "description": "볼 수 있는 정책 뒤에 거부 규칙에 걸리거나 허용 규칙이 없는 정책을 함께 조회하면 인가가 거부된다.",
+      "expected_failure": "수정 전에는 두 번째 정책을 평가하지 않아 예외 없이 권한 목록이 반환되므로 assertThrows 가 실패한다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/resources/permissions/PermissionsResourceTest.java",
+      "names": [
+        "deniedPolicyBeforeAllowedPolicyIsRefused",
+        "permissionsOfAllViewablePoliciesAreReturned"
+      ],
+      "criteria": ["AC-2", "AC-4"],
+      "before_fix": "pass",
+      "description": "거부되는 정책이 앞에 있어도 인가가 거부되고, 모두 볼 수 있으면 두 정책의 권한이 모두 반환된다.",
+      "expected_failure": "원래 되던 동작이므로 수정 전에도 통과한다."
+    }
+  ]
+}
