@@ -13,6 +13,7 @@
 
 package org.openmetadata.service.datacontract.sla;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -24,6 +25,7 @@ import java.time.Instant;
 import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
@@ -135,6 +137,20 @@ class ContractSlaValidatorTest {
 
     assertNull(validation.getRefreshFrequencyMet());
     assertEquals(ContractSlaValidator.NO_REFRESH_TIME, validation.getMessage());
+  }
+
+  @Test
+  void refreshFrequencyWithoutAUnitIsReportedAsNotEvaluated() {
+    history = systemWrites(NOW.minus(Duration.ofHours(30)));
+    ContractSLA unitless = sla(new RefreshFrequency().withInterval(24).withUnit(null));
+
+    SlaValidation validation = assertDoesNotThrow(() -> validator.validate(contract(unitless)));
+
+    assertNull(validation.getRefreshFrequencyMet());
+    String message = validation.getMessage();
+    assertTrue(
+        message != null && message.toLowerCase(Locale.ROOT).contains("unit"),
+        String.valueOf(message));
   }
 
   @Test

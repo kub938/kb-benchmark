@@ -44,6 +44,7 @@ public final class ODCSImportAnalyzer {
   private static final String QUALITY = "quality";
   private static final String SLA_ELEMENT = "element";
   private static final String SLA_PROPERTIES = "slaProperties";
+  private static final String MISSING_REFRESH_UNIT = "sla.refreshFrequency.unit ";
   private static final String TEST_CASES_OFF = "Test case creation is turned off for this import.";
   private static final String TABLES_ONLY = "Quality rules run as test cases only on tables.";
   private static final String NO_PERMISSION =
@@ -99,6 +100,7 @@ public final class ODCSImportAnalyzer {
       try {
         resolveSlaColumn(contract.get(), issues);
         validation = contractValidator.apply(contract.get());
+        allowUnitlessRefreshFrequency(validation, issues);
         outcomes = qualityRuleOutcomes(contract.get(), request, issues);
       } catch (EntityNotFoundException e) {
         issues.blocking(ODCSImportIssueCategory.DOCUMENT, null, "", e.getMessage());
@@ -143,6 +145,25 @@ public final class ODCSImportAnalyzer {
           SLA_PROPERTIES,
           String.format(
               "SLA element `%s` is not a column of this table, so it is not imported.", column));
+    }
+  }
+
+  /**
+   * The contract schema requires a refresh frequency unit, but the import stores a freshness SLA
+   * without one, so the preview warns about it instead of blocking. The error is also removed from
+   * the validation, because any entity error there stops the import in the UI.
+   */
+  private static void allowUnitlessRefreshFrequency(
+      ContractValidation validation, ODCSImportIssues issues) {
+    List<String> errors = new ArrayList<>(listOrEmpty(validation.getEntityErrors()));
+    if (errors.removeIf(error -> error.startsWith(MISSING_REFRESH_UNIT))) {
+      validation.setEntityErrors(errors.isEmpty() ? null : errors);
+      issues.warning(
+          ODCSImportIssueCategory.SLA,
+          "unit",
+          SLA_PROPERTIES,
+          "The freshness SLA has no unit. It is imported as written, and its refresh frequency"
+              + " is not evaluated.");
     }
   }
 

@@ -13,6 +13,7 @@
 
 package org.openmetadata.service.datacontract.odcs;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -28,6 +29,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
@@ -326,6 +328,46 @@ class ODCSImportAnalyzerTest {
 
     assertEquals(ODCSQualityRuleOutcome.Outcome.SLA, freshness.getOutcome());
     assertEquals("Sets the contract's refresh frequency to every 6 hours.", freshness.getReason());
+  }
+
+  @Test
+  void previewOfAUnitlessFreshnessSlaReportsTheConflictingRule() {
+    String withUnitlessSla =
+        DOCUMENT.replace(
+                "      - name: Not empty\n",
+                """
+                      - name: Fresh
+                        metric: freshness
+                        mustBeLessOrEqualTo: 6
+                        unit: hours
+                      - name: Not empty
+                """)
+            + """
+            slaProperties:
+              - property: freshness
+                value: 24
+            """;
+
+    ODCSImportReport report =
+        assertDoesNotThrow(() -> analyze(withUnitlessSla, options(true, true), passing()))
+            .getOdcsImportReport();
+
+    ODCSQualityRuleOutcome freshness =
+        report.getQualityRules().stream()
+            .filter(rule -> "Fresh".equals(rule.getName()))
+            .findFirst()
+            .orElseThrow();
+    assertEquals(ODCSQualityRuleOutcome.Outcome.NOT_EXECUTED, freshness.getOutcome());
+    String reason = freshness.getReason();
+    assertTrue(reason.contains("24"), reason);
+    assertTrue(reason.toLowerCase(Locale.ROOT).contains("unit"), reason);
+    assertTrue(reason.contains("6 hour(s)"), reason);
+    assertTrue(report.getCanImport());
+    assertEquals(
+        2,
+        report.getQualityRules().stream()
+            .filter(rule -> rule.getOutcome() == ODCSQualityRuleOutcome.Outcome.TEST_CASE)
+            .count());
   }
 
   @Test
