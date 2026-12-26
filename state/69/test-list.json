@@ -1,0 +1,48 @@
+{
+  "unsupported": "",
+  "tests": [
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/TestCaseResultStatusSyncTest.java",
+      "names": ["savingAResultUpdatesStatusDespiteConflictingInheritedTags"],
+      "criteria": ["AC-1"],
+      "before_fix": "fail",
+      "description": "테이블 태그와 컬럼 용어의 태그가 상호 배타여도 테스트 결과를 저장하면 테스트 케이스의 상태와 최신 결과가 갱신된다.",
+      "expected_failure": "assertDoesNotThrow 가 'Data Security.Internal 과 Data Security.Confidential 은 상호 배타' IllegalArgumentException 으로 실패한다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/TestCaseResultStatusSyncTest.java",
+      "names": ["savingAResultLeavesTestCaseTagsAlone"],
+      "criteria": ["AC-2"],
+      "before_fix": "fail",
+      "description": "테스트 결과를 저장할 때 테스트 케이스의 태그는 검사되거나 추가·삭제되지 않고 변경 기록에도 남지 않는다.",
+      "expected_failure": "상속 태그가 검사되어 상호 배타 IllegalArgumentException 이 나 assertDoesNotThrow 가 실패한다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/TestCaseResultStatusSyncTest.java",
+      "names": [
+        "editingAResultResyncsStatusDespiteConflictingInheritedTags",
+        "deletingTheNewestResultFallsBackToTheRemainingOne"
+      ],
+      "criteria": ["AC-3"],
+      "before_fix": "fail",
+      "description": "같은 태그 상황에서 결과를 수정하거나 삭제해도 오류 없이 테스트 케이스 상태가 남은 최신 결과를 따른다.",
+      "expected_failure": "상태를 다시 맞추는 중 상호 배타 IllegalArgumentException 이 나 assertDoesNotThrow 가 실패한다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/TestCaseResultStatusSyncTest.java",
+      "names": ["reindexedTestCaseKeepsItsInheritedTags"],
+      "criteria": ["AC-4"],
+      "before_fix": "fail",
+      "description": "결과를 저장한 뒤 검색 색인에 넘어가는 테스트 케이스에는 상속 태그가 모두 남아 있다.",
+      "expected_failure": "색인 전에 상호 배타 IllegalArgumentException 이 나 assertDoesNotThrow 가 실패한다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/TestCaseResultStatusSyncTest.java",
+      "names": ["anOlderResultDoesNotReplaceTheNewestStatus"],
+      "criteria": ["AC-5"],
+      "before_fix": "pass",
+      "description": "더 새로운 결과가 있을 때 오래된 결과를 저장해도 테스트 케이스의 상태는 바뀌지 않는다.",
+      "expected_failure": "수정 전에도 통과한다."
+    }
+  ]
+}

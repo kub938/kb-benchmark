@@ -61,7 +61,420 @@
 <div class="card"><h3>영향을 받는 곳</h3><ul><li>결과 추가뿐 아니라 결과 수정(PATCH)과 삭제도 같은 상태 동기화를 타므로 함께 고쳐진다. 낙관적 잠금 재시도가 끝난 뒤의 `update()` 경로에도 같은 제한이 적용된다.</li><li>갱신기의 `tags` 외 다른 필드 비교도 건너뛴다. 동기화는 두 필드만 바꾸므로 저장되는 값과 변경 기록은 같아야 한다. 지금은 매번 실행되는 `dataQualityDimension` 관계의 삭제 후 재등록도 건너뛴다.</li><li>갱신 뒤 검색 색인에 넘기는 테스트 케이스 객체에는 상속 태그가 그대로 남는다. 색인 문서의 태그가 유지되는지 확인한다.</li><li>`EntityRepository` 와 `TagLabelUtil` 은 바꾸지 않으므로 다른 엔티티의 태그 검증은 그대로다.</li></ul></div>
 <details class="code"><summary>고르지 않은 방법</summary><ul><li>상태 동기화에서 테스트 케이스를 읽을 때 `tags` 를 빼기 → 갱신 뒤 색인에 쓰는 객체에서 태그가 빠지거나 다시 채우는 과정에 의존하게 되어 검색 문서가 달라질 위험이 있다.</li><li>`inheritTags` 의 충돌 필터가 용어가 가진 태그까지 풀어 걸러내기 → 읽기 결과에 보이는 태그가 달라지고, 결과 저장이 태그를 검사하지 않아야 한다는 기대를 만족하지 못한다.</li><li>`updateTags` 에서 태그가 바뀌지 않았으면 배타 검증을 건너뛰기 → 모든 엔티티의 태그 검증 동작이 바뀌어 영향 범위가 너무 크다.</li></ul></details>
 <h2>통과 기준</h2><div class="card"><div class="scroll"><table class="review-table"><tr><th>기준</th><th>내용</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>테이블에 배타적 분류의 태그(`Data Security.Internal`)가 있고 테스트 대상 컬럼에 같은 분류의 다른 태그(`Data Security.Confidential`)를 가진 용어가 붙은 상황에서 테스트 결과를 저장하면, 상호 배타 오류 없이 테스트 케이스의 상태와 최신 결과가 그 결과 값으로 갱신되어야 한다.</td></tr><tr><td><span class="nowrap">AC-2</span></td><td>상속된 태그가 있는 테스트 케이스의 결과를 저장하면, 테스트 케이스의 태그는 검사되지 않고 추가되거나 삭제되지도 않아야 하며 변경 기록에 `tags` 가 없어야 한다.</td></tr><tr><td><span class="nowrap">AC-3</span></td><td>AC-1 과 같은 태그 상황에서 저장된 결과를 수정하거나 삭제해 상태를 다시 맞추면, 오류 없이 테스트 케이스 상태가 남아 있는 최신 결과를 따라야 한다.</td></tr><tr><td><span class="nowrap">AC-4</span></td><td>상속 태그가 있는 테스트 케이스의 결과를 저장한 뒤, 검색 색인 갱신에 넘어가는 테스트 케이스에는 상속 태그가 그대로 있어야 한다.</td></tr><tr><td><span class="nowrap">AC-5</span></td><td>이미 더 새로운 결과가 저장된 테스트 케이스에 더 오래된 결과를 저장하면, 테스트 케이스의 상태와 최신 결과는 바뀌지 않아야 한다.</td></tr></table></div></div>
-<h2>테스트 코드</h2><div class="card">테스트를 쓰고 수정 전 코드에서 실패하는지 확인하고 있습니다. 끝나면 이 자리에 테스트 코드와 검토 버튼이 생깁니다. 이 화면은 저절로 바뀌지 않으므로 새로고침해 주세요.</div>
+<h2>테스트 코드</h2><div class="card"><h3>테스트가 확인하는 것</h3><div class="scroll"><table class="review-table"><tr><th>기준</th><th>확인하는 동작</th><th>수정 전 예상</th><th>수정 전 결과</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>테이블 태그와 컬럼 용어의 태그가 상호 배타여도 테스트 결과를 저장하면 테스트 케이스의 상태와 최신 결과가 갱신된다.<br><code>savingAResultUpdatesStatusDespiteConflictingInheritedTags</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-2</span></td><td>테스트 결과를 저장할 때 테스트 케이스의 태그는 검사되거나 추가·삭제되지 않고 변경 기록에도 남지 않는다.<br><code>savingAResultLeavesTestCaseTagsAlone</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-3</span></td><td>같은 태그 상황에서 결과를 수정하거나 삭제해도 오류 없이 테스트 케이스 상태가 남은 최신 결과를 따른다.<br><code>editingAResultResyncsStatusDespiteConflictingInheritedTags</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-3</span></td><td>같은 태그 상황에서 결과를 수정하거나 삭제해도 오류 없이 테스트 케이스 상태가 남은 최신 결과를 따른다.<br><code>deletingTheNewestResultFallsBackToTheRemainingOne</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-4</span></td><td>결과를 저장한 뒤 검색 색인에 넘어가는 테스트 케이스에는 상속 태그가 모두 남아 있다.<br><code>reindexedTestCaseKeepsItsInheritedTags</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-5</span></td><td>더 새로운 결과가 있을 때 오래된 결과를 저장해도 테스트 케이스의 상태는 바뀌지 않는다.<br><code>anOlderResultDoesNotReplaceTheNewestStatus</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr></table></div></div><details class="code"><summary>openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/TestCaseResultStatusSyncTest.java</summary><pre><code>@@ -0,0 +1,318 @@
+<span class="diff-add">+/*</span>
+<span class="diff-add">+ *  Copyright 2021 Collate</span>
+<span class="diff-add">+ *  Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span>
+<span class="diff-add">+ *  you may not use this file except in compliance with the License.</span>
+<span class="diff-add">+ *  You may obtain a copy of the License at</span>
+<span class="diff-add">+ *  http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="diff-add">+ *  Unless required by applicable law or agreed to in writing, software</span>
+<span class="diff-add">+ *  distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span>
+<span class="diff-add">+ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="diff-add">+ *  See the License for the specific language governing permissions and</span>
+<span class="diff-add">+ *  limitations under the License.</span>
+<span class="diff-add">+ */</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+package org.openmetadata.service.jdbi3;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;</span>
+<span class="diff-add">+import static org.junit.jupiter.api.Assertions.assertEquals;</span>
+<span class="diff-add">+import static org.junit.jupiter.api.Assertions.assertNotNull;</span>
+<span class="diff-add">+import static org.junit.jupiter.api.Assertions.assertNull;</span>
+<span class="diff-add">+import static org.junit.jupiter.api.Assertions.assertTrue;</span>
+<span class="diff-add">+import static org.mockito.ArgumentMatchers.any;</span>
+<span class="diff-add">+import static org.mockito.ArgumentMatchers.anyList;</span>
+<span class="diff-add">+import static org.mockito.ArgumentMatchers.anyString;</span>
+<span class="diff-add">+import static org.mockito.ArgumentMatchers.eq;</span>
+<span class="diff-add">+import static org.mockito.Mockito.doAnswer;</span>
+<span class="diff-add">+import static org.mockito.Mockito.mock;</span>
+<span class="diff-add">+import static org.mockito.Mockito.when;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+import jakarta.ws.rs.core.UriInfo;</span>
+<span class="diff-add">+import java.lang.reflect.Field;</span>
+<span class="diff-add">+import java.net.URI;</span>
+<span class="diff-add">+import java.util.ArrayList;</span>
+<span class="diff-add">+import java.util.List;</span>
+<span class="diff-add">+import java.util.Map;</span>
+<span class="diff-add">+import java.util.UUID;</span>
+<span class="diff-add">+import java.util.stream.Stream;</span>
+<span class="diff-add">+import org.junit.jupiter.api.AfterEach;</span>
+<span class="diff-add">+import org.junit.jupiter.api.BeforeEach;</span>
+<span class="diff-add">+import org.junit.jupiter.api.Test;</span>
+<span class="diff-add">+import org.mockito.MockedStatic;</span>
+<span class="diff-add">+import org.mockito.Mockito;</span>
+<span class="diff-add">+import org.openmetadata.schema.entity.classification.Classification;</span>
+<span class="diff-add">+import org.openmetadata.schema.entity.data.Glossary;</span>
+<span class="diff-add">+import org.openmetadata.schema.tests.TestCase;</span>
+<span class="diff-add">+import org.openmetadata.schema.tests.type.TestCaseDimensionResult;</span>
+<span class="diff-add">+import org.openmetadata.schema.tests.type.TestCaseResult;</span>
+<span class="diff-add">+import org.openmetadata.schema.tests.type.TestCaseStatus;</span>
+<span class="diff-add">+import org.openmetadata.schema.type.ChangeDescription;</span>
+<span class="diff-add">+import org.openmetadata.schema.type.EntityReference;</span>
+<span class="diff-add">+import org.openmetadata.schema.type.FieldChange;</span>
+<span class="diff-add">+import org.openmetadata.schema.type.Include;</span>
+<span class="diff-add">+import org.openmetadata.schema.type.TagLabel;</span>
+<span class="diff-add">+import org.openmetadata.schema.utils.JsonUtils;</span>
+<span class="diff-add">+import org.openmetadata.service.Entity;</span>
+<span class="diff-add">+import org.openmetadata.service.search.SearchRepository;</span>
+<span class="diff-add">+import org.openmetadata.service.util.EntityUtil.Fields;</span>
+<span class="diff-add">+import org.openmetadata.service.util.FullyQualifiedName;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+/**</span>
+<span class="diff-add">+ * Saving a result of a column test case whose table tag and column term tag belong to the same</span>
+<span class="diff-add">+ * mutually exclusive classification. The real test case updater runs; only storage is replaced.</span>
+<span class="diff-add">+ */</span>
+<span class="diff-add">+class TestCaseResultStatusSyncTest {</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static final String TABLE_FQN = &quot;service.database.schema.table&quot;;</span>
+<span class="diff-add">+  private static final String FQN = TABLE_FQN + &quot;.amount.not_null&quot;;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static final List&lt;TagLabel&gt; INHERITED_TAGS =</span>
+<span class="diff-add">+      List.of(</span>
+<span class="diff-add">+          label(&quot;PII.None&quot;, TagLabel.TagSource.CLASSIFICATION),</span>
+<span class="diff-add">+          label(&quot;Data Security.Internal&quot;, TagLabel.TagSource.CLASSIFICATION),</span>
+<span class="diff-add">+          label(&quot;Business.Plain&quot;, TagLabel.TagSource.GLOSSARY),</span>
+<span class="diff-add">+          label(&quot;Business.Secret&quot;, TagLabel.TagSource.GLOSSARY));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private MockedStatic&lt;Entity&gt; entity;</span>
+<span class="diff-add">+  private CollectionDAO.TagUsageDAO tagUsageDAO;</span>
+<span class="diff-add">+  private CollectionDAO.TestCaseResultTimeSeriesDAO resultDAO;</span>
+<span class="diff-add">+  private TestCaseResultRepository repository;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private TestCase row;</span>
+<span class="diff-add">+  private TestCase written;</span>
+<span class="diff-add">+  private TestCase indexed;</span>
+<span class="diff-add">+  private TestCaseResult newestResult;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @BeforeEach</span>
+<span class="diff-add">+  void setUp() throws ReflectiveOperationException {</span>
+<span class="diff-add">+    CollectionDAO dao = mock(CollectionDAO.class, Mockito.RETURNS_DEEP_STUBS);</span>
+<span class="diff-add">+    tagUsageDAO = mock(CollectionDAO.TagUsageDAO.class);</span>
+<span class="diff-add">+    resultDAO = mock(CollectionDAO.TestCaseResultTimeSeriesDAO.class);</span>
+<span class="diff-add">+    when(dao.tagUsageDAO()).thenReturn(tagUsageDAO);</span>
+<span class="diff-add">+    when(dao.testCaseResultTimeSeriesDao()).thenReturn(resultDAO);</span>
+<span class="diff-add">+    when(tagUsageDAO.getDerivedTagsBatch(anyList()))</span>
+<span class="diff-add">+        .thenReturn(</span>
+<span class="diff-add">+            Map.of(</span>
+<span class="diff-add">+                FullyQualifiedName.buildHash(&quot;Business.Secret&quot;),</span>
+<span class="diff-add">+                List.of(</span>
+<span class="diff-add">+                    label(&quot;Data Security.Confidential&quot;, TagLabel.TagSource.CLASSIFICATION)</span>
+<span class="diff-add">+                        .withLabelType(TagLabel.LabelType.DERIVED))));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    row = storedTestCase();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    entity = Mockito.mockStatic(Entity.class);</span>
+<span class="diff-add">+    entity.when(Entity::getCollectionDAO).thenReturn(dao);</span>
+<span class="diff-add">+    entity.when(Entity::getSearchRepository).thenReturn(mock(SearchRepository.class));</span>
+<span class="diff-add">+    entity.when(() -&gt; Entity.getEntityFields(TestCase.class)).thenCallRealMethod();</span>
+<span class="diff-add">+    entity.when(() -&gt; Entity.getEntityFields(TestCaseResult.class)).thenCallRealMethod();</span>
+<span class="diff-add">+    entity.when(() -&gt; Entity.getEntityFields(TestCaseDimensionResult.class)).thenCallRealMethod();</span>
+<span class="diff-add">+    entity</span>
+<span class="diff-add">+        .when(() -&gt; Entity.getEntityByName(eq(Entity.TEST_CASE), eq(FQN), anyString(), any()))</span>
+<span class="diff-add">+        .thenAnswer(invocation -&gt; read(invocation.getArgument(2)));</span>
+<span class="diff-add">+    entity</span>
+<span class="diff-add">+        .when(</span>
+<span class="diff-add">+            () -&gt;</span>
+<span class="diff-add">+                Entity.getEntityByName(</span>
+<span class="diff-add">+                    eq(Entity.CLASSIFICATION), eq(&quot;Data Security&quot;), anyString(), any()))</span>
+<span class="diff-add">+        .thenReturn(new Classification().withMutuallyExclusive(true));</span>
+<span class="diff-add">+    entity</span>
+<span class="diff-add">+        .when(() -&gt; Entity.getEntityByName(eq(Entity.GLOSSARY), eq(&quot;Business&quot;), anyString(), any()))</span>
+<span class="diff-add">+        .thenReturn(new Glossary().withMutuallyExclusive(false));</span>
+<span class="diff-add">+    entity</span>
+<span class="diff-add">+        .when(</span>
+<span class="diff-add">+            () -&gt;</span>
+<span class="diff-add">+                Entity.getEntityReferenceByName(eq(Entity.TABLE), eq(TABLE_FQN), any(Include.class)))</span>
+<span class="diff-add">+        .thenReturn(reference(Entity.TABLE, TABLE_FQN));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    TestCaseRepository testCaseRepository = new InMemoryTestCaseRepository();</span>
+<span class="diff-add">+    repository = Mockito.spy(new TestCaseResultRepository());</span>
+<span class="diff-add">+    Field field = TestCaseResultRepository.class.getDeclaredField(&quot;testCaseRepository&quot;);</span>
+<span class="diff-add">+    field.setAccessible(true);</span>
+<span class="diff-add">+    field.set(repository, testCaseRepository);</span>
+<span class="diff-add">+    doAnswer(invocation -&gt; newestResult).when(repository).getLatestRecord(FQN);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @AfterEach</span>
+<span class="diff-add">+  void tearDown() {</span>
+<span class="diff-add">+    entity.close();</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void savingAResultUpdatesStatusDespiteConflictingInheritedTags() {</span>
+<span class="diff-add">+    newestResult = result(20, TestCaseStatus.Success);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertDoesNotThrow(() -&gt; addResult(newestResult));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertNotNull(written, &quot;the test case was not updated&quot;);</span>
+<span class="diff-add">+    assertEquals(TestCaseStatus.Success, written.getTestCaseStatus());</span>
+<span class="diff-add">+    assertNotNull(indexed, &quot;the test case was not reindexed&quot;);</span>
+<span class="diff-add">+    assertEquals(TestCaseStatus.Success, indexed.getTestCaseStatus());</span>
+<span class="diff-add">+    assertEquals(20L, indexed.getTestCaseResult().getTimestamp());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void savingAResultLeavesTestCaseTagsAlone() {</span>
+<span class="diff-add">+    newestResult = result(20, TestCaseStatus.Success);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertDoesNotThrow(() -&gt; addResult(newestResult));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertTrue(</span>
+<span class="diff-add">+        Mockito.mockingDetails(tagUsageDAO).getInvocations().stream()</span>
+<span class="diff-add">+            .allMatch(call -&gt; call.getMethod().getName().startsWith(&quot;get&quot;)),</span>
+<span class="diff-add">+        &quot;no tag may be added or removed&quot;);</span>
+<span class="diff-add">+    assertNotNull(written, &quot;the test case was not updated&quot;);</span>
+<span class="diff-add">+    ChangeDescription change = written.getChangeDescription();</span>
+<span class="diff-add">+    if (change != null) {</span>
+<span class="diff-add">+      assertTrue(</span>
+<span class="diff-add">+          Stream.of(change.getFieldsAdded(), change.getFieldsUpdated(), change.getFieldsDeleted())</span>
+<span class="diff-add">+              .flatMap(List::stream)</span>
+<span class="diff-add">+              .map(FieldChange::getName)</span>
+<span class="diff-add">+              .noneMatch(Entity.FIELD_TAGS::equals),</span>
+<span class="diff-add">+          &quot;tags must not appear in the change description&quot;);</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void editingAResultResyncsStatusDespiteConflictingInheritedTags() {</span>
+<span class="diff-add">+    row.setTestCaseStatus(TestCaseStatus.Success);</span>
+<span class="diff-add">+    newestResult = result(20, TestCaseStatus.Aborted);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertDoesNotThrow(() -&gt; repository.postUpdate(newestResult));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertNotNull(written, &quot;the test case was not updated&quot;);</span>
+<span class="diff-add">+    assertEquals(TestCaseStatus.Aborted, written.getTestCaseStatus());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void deletingTheNewestResultFallsBackToTheRemainingOne() {</span>
+<span class="diff-add">+    row.setTestCaseStatus(TestCaseStatus.Aborted);</span>
+<span class="diff-add">+    TestCaseResult deleted = result(20, TestCaseStatus.Aborted);</span>
+<span class="diff-add">+    newestResult = result(10, TestCaseStatus.Success);</span>
+<span class="diff-add">+    when(resultDAO.getExtensionAtTimestamp(</span>
+<span class="diff-add">+            FQN, TestCaseResultRepository.TESTCASE_RESULT_EXTENSION, 20L))</span>
+<span class="diff-add">+        .thenReturn(JsonUtils.pojoToJson(deleted));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertDoesNotThrow(() -&gt; repository.deleteTestCaseResult(FQN, 20L));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertNotNull(written, &quot;the test case was not updated&quot;);</span>
+<span class="diff-add">+    assertEquals(TestCaseStatus.Success, written.getTestCaseStatus());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void reindexedTestCaseKeepsItsInheritedTags() {</span>
+<span class="diff-add">+    newestResult = result(20, TestCaseStatus.Success);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertDoesNotThrow(() -&gt; addResult(newestResult));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertNotNull(indexed, &quot;the test case was not reindexed&quot;);</span>
+<span class="diff-add">+    assertEquals(</span>
+<span class="diff-add">+        INHERITED_TAGS.stream().map(TagLabel::getTagFQN).sorted().toList(),</span>
+<span class="diff-add">+        indexed.getTags().stream().map(TagLabel::getTagFQN).sorted().toList());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  @Test</span>
+<span class="diff-add">+  void anOlderResultDoesNotReplaceTheNewestStatus() {</span>
+<span class="diff-add">+    row.setTestCaseStatus(TestCaseStatus.Success);</span>
+<span class="diff-add">+    newestResult = result(20, TestCaseStatus.Success);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertDoesNotThrow(() -&gt; addResult(result(10, TestCaseStatus.Failed)));</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    assertNull(written);</span>
+<span class="diff-add">+    assertNull(indexed);</span>
+<span class="diff-add">+    assertEquals(TestCaseStatus.Success, row.getTestCaseStatus());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private void addResult(TestCaseResult testCaseResult) {</span>
+<span class="diff-add">+    UriInfo uriInfo = mock(UriInfo.class);</span>
+<span class="diff-add">+    when(uriInfo.getRequestUri()).thenReturn(URI.create(&quot;http://localhost/testCaseResults&quot;));</span>
+<span class="diff-add">+    repository.addTestCaseResult(&quot;admin&quot;, uriInfo, FQN, testCaseResult);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  /** Tags are on the returned test case only when asked for, as on the real read path. */</span>
+<span class="diff-add">+  private TestCase read(String fields) {</span>
+<span class="diff-add">+    TestCase testCase = JsonUtils.deepCopy(row, TestCase.class);</span>
+<span class="diff-add">+    if (fields.contains(Entity.FIELD_TAGS) || &quot;*&quot;.equals(fields)) {</span>
+<span class="diff-add">+      testCase.setTags(inheritedTags());</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+    return testCase;</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private void saveRow(TestCase testCase) {</span>
+<span class="diff-add">+    written = JsonUtils.deepCopy(testCase, TestCase.class);</span>
+<span class="diff-add">+    row = JsonUtils.deepCopy(testCase, TestCase.class);</span>
+<span class="diff-add">+    row.setTestCaseResult(null);</span>
+<span class="diff-add">+    row.setTags(null);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static List&lt;TagLabel&gt; inheritedTags() {</span>
+<span class="diff-add">+    return new ArrayList&lt;&gt;(</span>
+<span class="diff-add">+        INHERITED_TAGS.stream().map(tag -&gt; JsonUtils.deepCopy(tag, TagLabel.class)).toList());</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static TestCase storedTestCase() {</span>
+<span class="diff-add">+    return new TestCase()</span>
+<span class="diff-add">+        .withId(UUID.randomUUID())</span>
+<span class="diff-add">+        .withName(&quot;not_null&quot;)</span>
+<span class="diff-add">+        .withFullyQualifiedName(FQN)</span>
+<span class="diff-add">+        .withEntityLink(&quot;&lt;#E::table::&quot; + TABLE_FQN + &quot;::columns::amount&gt;&quot;)</span>
+<span class="diff-add">+        .withTestSuite(reference(Entity.TEST_SUITE, TABLE_FQN + &quot;.testSuite&quot;))</span>
+<span class="diff-add">+        .withTestDefinition(reference(Entity.TEST_DEFINITION, &quot;columnValuesToBeNotNull&quot;))</span>
+<span class="diff-add">+        .withTestCaseStatus(TestCaseStatus.Failed)</span>
+<span class="diff-add">+        .withVersion(0.1)</span>
+<span class="diff-add">+        .withUpdatedBy(&quot;admin&quot;)</span>
+<span class="diff-add">+        .withUpdatedAt(1L);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static TestCaseResult result(long timestamp, TestCaseStatus status) {</span>
+<span class="diff-add">+    return new TestCaseResult()</span>
+<span class="diff-add">+        .withId(UUID.randomUUID())</span>
+<span class="diff-add">+        .withTestCaseFQN(FQN)</span>
+<span class="diff-add">+        .withTimestamp(timestamp)</span>
+<span class="diff-add">+        .withTestCaseStatus(status);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static TagLabel label(String fqn, TagLabel.TagSource source) {</span>
+<span class="diff-add">+    return new TagLabel()</span>
+<span class="diff-add">+        .withTagFQN(fqn)</span>
+<span class="diff-add">+        .withSource(source)</span>
+<span class="diff-add">+        .withLabelType(TagLabel.LabelType.MANUAL)</span>
+<span class="diff-add">+        .withState(TagLabel.State.CONFIRMED);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private static EntityReference reference(String type, String fqn) {</span>
+<span class="diff-add">+    return new EntityReference()</span>
+<span class="diff-add">+        .withId(UUID.nameUUIDFromBytes(fqn.getBytes()))</span>
+<span class="diff-add">+        .withType(type)</span>
+<span class="diff-add">+        .withName(fqn)</span>
+<span class="diff-add">+        .withFullyQualifiedName(fqn);</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  private class InMemoryTestCaseRepository extends TestCaseRepository {</span>
+<span class="diff-add">+    @Override</span>
+<span class="diff-add">+    protected void flushInOneTransaction(List&lt;TestCase&gt; entities, Runnable work) {</span>
+<span class="diff-add">+      work.run();</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    @Override</span>
+<span class="diff-add">+    public void storeEntity(TestCase test, boolean update) {</span>
+<span class="diff-add">+      saveRow(test);</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    @Override</span>
+<span class="diff-add">+    protected void storeEntityWithVersion(</span>
+<span class="diff-add">+        TestCase test, boolean update, Double expectedVersion, Long expectedUpdatedAt) {</span>
+<span class="diff-add">+      saveRow(test);</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    @Override</span>
+<span class="diff-add">+    public void setInheritedFields(TestCase test, Fields fields) {</span>
+<span class="diff-add">+      if (fields.contains(Entity.FIELD_TAGS)) {</span>
+<span class="diff-add">+        test.setTags(inheritedTags());</span>
+<span class="diff-add">+      }</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    @Override</span>
+<span class="diff-add">+    public void postUpdate(TestCase original, TestCase updated) {</span>
+<span class="diff-add">+      indexed = JsonUtils.deepCopy(updated, TestCase.class);</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+}</span></code></pre></details>
+<h2>사용자 검토</h2>
+<!-- 사용자 검토 패널 (render_solution_page.py 가 자동 삽입, 직접 수정하지 말 것) -->
+<style>
+  #user-review label { display: block; font-weight: 600; margin: 14px 0 4px; }
+  #user-review textarea, #user-review input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg); color: var(--text); font: inherit; }
+  #user-review textarea { resize: vertical; }
+  #user-review .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  #user-review button { padding: 9px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text);
+    font: inherit; font-weight: 600; cursor: pointer; }
+  #user-review button.primary { background: #1f5fd6; border-color: #1f5fd6; color: #fff; }
+  #user-review button:disabled { opacity: .5; cursor: default; }
+  #user-review .hint { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+  #user-review .result { margin: 14px 0 0; min-height: 1.6em; }
+  #user-review .result.error { color: var(--hot); }
+</style>
+<div class="card" id="user-review">
+  <p style="margin:0">해결 방안과 테스트 코드를 확인하고 다음에 할 일을 고르세요. <strong>이 테스트가 통과하면 이슈가 정말 해결된 것인지</strong>를 중심으로 보면 됩니다.</p>
+  <label for="ur-request">요청 내용</label>
+  <textarea id="ur-request" rows="5" maxlength="4000" placeholder="예: 하위 도메인이 2단계 이상일 때도 확인하는 테스트를 추가해 주세요"></textarea>
+  <p class="hint">해결 방법을 바꾸거나 위의 정할 것에 답하려면 <strong>이슈 분석 다시</strong>에 적어 주세요. 다시 만들 때는 꼭 적어야 하고, 구현할 때는 추가로 부탁할 것이 있을 때만 적으면 됩니다.</p>
+  <label for="ur-password">승인 비밀번호</label>
+  <input id="ur-password" type="password" autocomplete="off" maxlength="200">
+  <div class="actions">
+    <button type="button" data-action="reanalyze">이슈 분석 다시</button>
+    <button type="button" data-action="rewrite-tests">테스트 코드 다시 작성</button>
+    <button type="button" data-action="implement" class="primary">해결 방안 구현 및 테스트</button>
+  </div>
+  <p class="hint" id="ur-blocked" hidden></p>
+  <p class="result" role="status" aria-live="polite"></p>
+</div>
+<script type="application/json" id="user-review-config">{"sink_url": "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec", "issue": "KB-69", "revision": 1, "blocked": "", "actions_url": "https://github.com/kub938/kb-benchmark/actions"}</script>
+<script>
+(function () {
+  var config = JSON.parse(document.getElementById("user-review-config").textContent);
+  var panel = document.getElementById("user-review");
+  var request = document.getElementById("ur-request"), password = document.getElementById("ur-password");
+  var result = panel.querySelector(".result"), buttons = panel.querySelectorAll("button[data-action]");
+  var ERRORS = {
+    wrong_password: "승인 비밀번호가 맞지 않습니다.",
+    locked: "비밀번호를 여러 번 틀려 잠시 막혔습니다. 10분 뒤에 다시 시도해 주세요.",
+    request_required: "요청 내용을 적어 주세요.",
+    not_configured: "Apps Script 설정(GITHUB_DISPATCH_TOKEN, APPROVAL_PASSWORD)이 없습니다.",
+    unknown_type: "Apps Script가 예전 버전입니다. Code.gs를 새 버전으로 배포해 주세요."
+  };
+  var DONE = {
+    reanalyze: "이슈 분석을 다시 시작했습니다. 해결 방안까지 나오면 이슈에 새 댓글을 달아 드려요.",
+    "rewrite-tests": "테스트 코드를 다시 쓰기 시작했습니다. 끝나면 이 문서가 바뀝니다.",
+    implement: "구현과 테스트를 시작했습니다. 끝나면 이슈에 댓글로 알려 드려요."
+  };
+
+  function show(text, isError) { result.textContent = text; result.className = isError ? "result error" : "result"; }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].disabled = busy || (buttons[i].getAttribute("data-action") === "implement" && !!config.blocked);
+    }
+    request.disabled = password.disabled = busy;
+  }
+
+  function send(action) {
+    var text = request.value.trim();
+    if (action !== "implement" && !text) { show(ERRORS.request_required, true); request.focus(); return; }
+    if (!password.value) { show("승인 비밀번호를 입력해 주세요.", true); password.focus(); return; }
+    if (action === "implement" && !window.confirm("테스트를 승인하고 구현을 시작할까요? 승인한 테스트는 구현하는 동안 바뀌지 않습니다.")) return;
+    setBusy(true);
+    show("요청을 보내는 중...");
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(config.sink_url, { method: "POST", body: JSON.stringify({
+      type: "user_review", issue: config.issue, revision: config.revision, action: action, request: text, password: password.value }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        password.value = "";
+        if (!res.ok) { setBusy(false); show(ERRORS[res.error] || "요청 실패: " + res.error, true); return; }
+        show(DONE[action] + " ");
+        var link = document.createElement("a");
+        link.href = config.actions_url; link.target = "_blank"; link.rel = "noopener"; link.textContent = "진행 상황 보기";
+        result.appendChild(link);
+      })
+      // 응답만 받지 못했을 수 있으므로 바로 다시 누르지 않게 알린다
+      .catch(function () { setBusy(false); show("응답을 받지 못했습니다. 이미 시작됐을 수 있으니 Actions를 확인한 뒤 다시 눌러 주세요.", true); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { send(this.getAttribute("data-action")); };
+  }
+  if (config.blocked) {
+    var blocked = document.getElementById("ur-blocked");
+    blocked.hidden = false;
+    blocked.textContent = "지금은 구현을 시작할 수 없습니다. " + config.blocked;
+  }
+  setBusy(false);
+})();
+</script>
+
   <footer>이 문서는 이슈를 분석한 시점의 코드를 기준으로 한다.</footer>
 </main>
 </body>

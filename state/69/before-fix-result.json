@@ -1,0 +1,122 @@
+{
+ "mode": "before-fix",
+ "outcome": "accepted",
+ "tests": [
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/TestCaseResultStatusSyncTest.java",
+   "name": "savingAResultUpdatesStatusDespiteConflictingInheritedTags",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-1"
+   ],
+   "description": "테이블 태그와 컬럼 용어의 태그가 상호 배타여도 테스트 결과를 저장하면 테스트 케이스의 상태와 최신 결과가 갱신된다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "Unexpected exception thrown: java.lang.IllegalArgumentException: Tag labels Data Security.Internal and Data Security.Confidential are mutually exclusive and can't be assigned together\norg.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.IllegalArgumentException: Tag labels Data Security.Internal and Data Security.Confidential are mutually exclusive and can't be assigned together\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)\n\tat org.junit.jupiter.api.AssertDoesNotThrow.createAssertionFailedError(AssertDoesNotThrow.java:84)\n\tat org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:53)\n\tat org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:36)\n\tat org.junit.jupiter.api.Assertions.assertDoesNotThrow(Assertions.java:3199)\n\tat org.openmetadata.service.jdbi3.TestCaseResultStatusSyncTest.savingAResultUpdatesStatusDespiteConflictingInheritedTags(TestCaseResultStatusSyncTest.java:143)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)\nCaused by: java.lang.IllegalArgumentException: Tag labels Data Security.Internal and Data Security.Confidential are mutually exclusive and can't be assigned together\n\tat org.openmetadata.service.resources.tags.TagLabelUtil.checkMutuallyExclusive(TagLabelUtil.java:526)\n\tat org.openmetadata.service.resources.tags.TagLabelUtil.checkMutuallyExclusiveForUserAppliedTags(TagLabelUtil.java:514)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.updateTags(EntityRepository.java:13310)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.lambda$updateInternal$9(EntityRepository.java:13013)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.compareAndUpdate(EntityRepository.java:12378)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.updateInternal(EntityRepository.java:13009)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.updateInternal(EntityRepository.java:12984)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.flushUpdateBody(EntityRepository.java:12734)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.lambda$flushUpdate$0(EntityRepository.java:12524)\n\tat org.openmetadata.service.jdbi3.TestCaseResultStatusSyncTest$InMemoryTestCaseRepository.flushInOneTransaction(TestCaseResultStatusSyncTest.java:292)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.flushUpdate(EntityRepository.java:12511)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdat",
+   "cases": [
+    {
+     "name": "savingAResultUpdatesStatusDespiteConflictingInheritedTags",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/TestCaseResultStatusSyncTest.java",
+   "name": "savingAResultLeavesTestCaseTagsAlone",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-2"
+   ],
+   "description": "테스트 결과를 저장할 때 테스트 케이스의 태그는 검사되거나 추가·삭제되지 않고 변경 기록에도 남지 않는다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "Unexpected exception thrown: java.lang.IllegalArgumentException: Tag labels Data Security.Internal and Data Security.Confidential are mutually exclusive and can't be assigned together\norg.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.IllegalArgumentException: Tag labels Data Security.Internal and Data Security.Confidential are mutually exclusive and can't be assigned together\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)\n\tat org.junit.jupiter.api.AssertDoesNotThrow.createAssertionFailedError(AssertDoesNotThrow.java:84)\n\tat org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:53)\n\tat org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:36)\n\tat org.junit.jupiter.api.Assertions.assertDoesNotThrow(Assertions.java:3199)\n\tat org.openmetadata.service.jdbi3.TestCaseResultStatusSyncTest.savingAResultLeavesTestCaseTagsAlone(TestCaseResultStatusSyncTest.java:156)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)\nCaused by: java.lang.IllegalArgumentException: Tag labels Data Security.Internal and Data Security.Confidential are mutually exclusive and can't be assigned together\n\tat org.openmetadata.service.resources.tags.TagLabelUtil.checkMutuallyExclusive(TagLabelUtil.java:526)\n\tat org.openmetadata.service.resources.tags.TagLabelUtil.checkMutuallyExclusiveForUserAppliedTags(TagLabelUtil.java:514)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.updateTags(EntityRepository.java:13310)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.lambda$updateInternal$9(EntityRepository.java:13013)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.compareAndUpdate(EntityRepository.java:12378)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.updateInternal(EntityRepository.java:13009)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.updateInternal(EntityRepository.java:12984)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.flushUpdateBody(EntityRepository.java:12734)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.lambda$flushUpdate$0(EntityRepository.java:12524)\n\tat org.openmetadata.service.jdbi3.TestCaseResultStatusSyncTest$InMemoryTestCaseRepository.flushInOneTransaction(TestCaseResultStatusSyncTest.java:292)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.flushUpdate(EntityRepository.java:12511)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.updateWithOptimist",
+   "cases": [
+    {
+     "name": "savingAResultLeavesTestCaseTagsAlone",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/TestCaseResultStatusSyncTest.java",
+   "name": "editingAResultResyncsStatusDespiteConflictingInheritedTags",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-3"
+   ],
+   "description": "같은 태그 상황에서 결과를 수정하거나 삭제해도 오류 없이 테스트 케이스 상태가 남은 최신 결과를 따른다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "Unexpected exception thrown: java.lang.IllegalArgumentException: Tag labels Data Security.Internal and Data Security.Confidential are mutually exclusive and can't be assigned together\norg.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.IllegalArgumentException: Tag labels Data Security.Internal and Data Security.Confidential are mutually exclusive and can't be assigned together\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)\n\tat org.junit.jupiter.api.AssertDoesNotThrow.createAssertionFailedError(AssertDoesNotThrow.java:84)\n\tat org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:53)\n\tat org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:36)\n\tat org.junit.jupiter.api.Assertions.assertDoesNotThrow(Assertions.java:3199)\n\tat org.openmetadata.service.jdbi3.TestCaseResultStatusSyncTest.editingAResultResyncsStatusDespiteConflictingInheritedTags(TestCaseResultStatusSyncTest.java:179)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)\nCaused by: java.lang.IllegalArgumentException: Tag labels Data Security.Internal and Data Security.Confidential are mutually exclusive and can't be assigned together\n\tat org.openmetadata.service.resources.tags.TagLabelUtil.checkMutuallyExclusive(TagLabelUtil.java:526)\n\tat org.openmetadata.service.resources.tags.TagLabelUtil.checkMutuallyExclusiveForUserAppliedTags(TagLabelUtil.java:514)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.updateTags(EntityRepository.java:13310)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.lambda$updateInternal$9(EntityRepository.java:13013)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.compareAndUpdate(EntityRepository.java:12378)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.updateInternal(EntityRepository.java:13009)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.updateInternal(EntityRepository.java:12984)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.flushUpdateBody(EntityRepository.java:12734)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.lambda$flushUpdate$0(EntityRepository.java:12524)\n\tat org.openmetadata.service.jdbi3.TestCaseResultStatusSyncTest$InMemoryTestCaseRepository.flushInOneTransaction(TestCaseResultStatusSyncTest.java:292)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.flushUpdate(EntityRepository.java:12511)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpda",
+   "cases": [
+    {
+     "name": "editingAResultResyncsStatusDespiteConflictingInheritedTags",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/TestCaseResultStatusSyncTest.java",
+   "name": "deletingTheNewestResultFallsBackToTheRemainingOne",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-3"
+   ],
+   "description": "같은 태그 상황에서 결과를 수정하거나 삭제해도 오류 없이 테스트 케이스 상태가 남은 최신 결과를 따른다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "Unexpected exception thrown: java.lang.IllegalArgumentException: Tag labels Data Security.Internal and Data Security.Confidential are mutually exclusive and can't be assigned together\norg.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.IllegalArgumentException: Tag labels Data Security.Internal and Data Security.Confidential are mutually exclusive and can't be assigned together\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)\n\tat org.junit.jupiter.api.AssertDoesNotThrow.createAssertionFailedError(AssertDoesNotThrow.java:84)\n\tat org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:75)\n\tat org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:58)\n\tat org.junit.jupiter.api.Assertions.assertDoesNotThrow(Assertions.java:3259)\n\tat org.openmetadata.service.jdbi3.TestCaseResultStatusSyncTest.deletingTheNewestResultFallsBackToTheRemainingOne(TestCaseResultStatusSyncTest.java:194)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)\nCaused by: java.lang.IllegalArgumentException: Tag labels Data Security.Internal and Data Security.Confidential are mutually exclusive and can't be assigned together\n\tat org.openmetadata.service.resources.tags.TagLabelUtil.checkMutuallyExclusive(TagLabelUtil.java:526)\n\tat org.openmetadata.service.resources.tags.TagLabelUtil.checkMutuallyExclusiveForUserAppliedTags(TagLabelUtil.java:514)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.updateTags(EntityRepository.java:13310)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.lambda$updateInternal$9(EntityRepository.java:13013)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.compareAndUpdate(EntityRepository.java:12378)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.updateInternal(EntityRepository.java:13009)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.updateInternal(EntityRepository.java:12984)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.flushUpdateBody(EntityRepository.java:12734)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.lambda$flushUpdate$0(EntityRepository.java:12524)\n\tat org.openmetadata.service.jdbi3.TestCaseResultStatusSyncTest$InMemoryTestCaseRepository.flushInOneTransaction(TestCaseResultStatusSyncTest.java:292)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.flushUpdate(EntityRepository.java:12511)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.updat",
+   "cases": [
+    {
+     "name": "deletingTheNewestResultFallsBackToTheRemainingOne",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/TestCaseResultStatusSyncTest.java",
+   "name": "reindexedTestCaseKeepsItsInheritedTags",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-4"
+   ],
+   "description": "결과를 저장한 뒤 검색 색인에 넘어가는 테스트 케이스에는 상속 태그가 모두 남아 있다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "Unexpected exception thrown: java.lang.IllegalArgumentException: Tag labels Data Security.Internal and Data Security.Confidential are mutually exclusive and can't be assigned together\norg.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.IllegalArgumentException: Tag labels Data Security.Internal and Data Security.Confidential are mutually exclusive and can't be assigned together\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)\n\tat org.junit.jupiter.api.AssertDoesNotThrow.createAssertionFailedError(AssertDoesNotThrow.java:84)\n\tat org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:53)\n\tat org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:36)\n\tat org.junit.jupiter.api.Assertions.assertDoesNotThrow(Assertions.java:3199)\n\tat org.openmetadata.service.jdbi3.TestCaseResultStatusSyncTest.reindexedTestCaseKeepsItsInheritedTags(TestCaseResultStatusSyncTest.java:204)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)\nCaused by: java.lang.IllegalArgumentException: Tag labels Data Security.Internal and Data Security.Confidential are mutually exclusive and can't be assigned together\n\tat org.openmetadata.service.resources.tags.TagLabelUtil.checkMutuallyExclusive(TagLabelUtil.java:526)\n\tat org.openmetadata.service.resources.tags.TagLabelUtil.checkMutuallyExclusiveForUserAppliedTags(TagLabelUtil.java:514)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.updateTags(EntityRepository.java:13310)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.lambda$updateInternal$9(EntityRepository.java:13013)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.compareAndUpdate(EntityRepository.java:12378)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.updateInternal(EntityRepository.java:13009)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.updateInternal(EntityRepository.java:12984)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.flushUpdateBody(EntityRepository.java:12734)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.lambda$flushUpdate$0(EntityRepository.java:12524)\n\tat org.openmetadata.service.jdbi3.TestCaseResultStatusSyncTest$InMemoryTestCaseRepository.flushInOneTransaction(TestCaseResultStatusSyncTest.java:292)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.flushUpdate(EntityRepository.java:12511)\n\tat org.openmetadata.service.jdbi3.EntityRepository$EntityUpdater.updateWithOptimi",
+   "cases": [
+    {
+     "name": "reindexedTestCaseKeepsItsInheritedTags",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/TestCaseResultStatusSyncTest.java",
+   "name": "anOlderResultDoesNotReplaceTheNewestStatus",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-5"
+   ],
+   "description": "더 새로운 결과가 있을 때 오래된 결과를 저장해도 테스트 케이스의 상태는 바뀌지 않는다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "anOlderResultDoesNotReplaceTheNewestStatus",
+     "status": "passed"
+    }
+   ]
+  }
+ ],
+ "other_failures_in_test_files": [],
+ "related": {
+  "files": [],
+  "count": 0,
+  "new_failures": [],
+  "known_failures": []
+ },
+ "rejected_reasons": []
+}
