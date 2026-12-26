@@ -1,0 +1,11 @@
+{
+  "files": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/SystemRepository.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/config/source/SettingsSecrets.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/fernet/Fernet.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/system/SystemResource.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/resources/settings/SettingsCache.java",
+    "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/SystemRepositorySecuritySettingsTest.java",
+    "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/SystemRepositoryPatchSettingTest.java"
+  ]
+}
