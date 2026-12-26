@@ -1,7 +1,7 @@
 {
   "issue": 60,
   "revision": 1,
-  "status": "approved",
+  "status": "pr_opened",
   "code_repo": "open-metadata/OpenMetadata",
   "code_sha": "98652e9b5b12c87fcdf67e82eee490190160b5c0",
   "doc": "docs/issues/60-column-test-case-entity-link-404.html",
@@ -15,5 +15,6 @@
     "test_hashes_sha256": "9d56d6d2c9993ce542cd5d2f4179ea137e31d96bde6735b930278f09e272f8c2"
   },
   "comment_id": 8084545670,
-  "blocked": ""
+  "blocked": "",
+  "pr_number": 85
 }
