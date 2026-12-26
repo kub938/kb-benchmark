@@ -1,45 +1,55 @@
 {
-  "verdict": "fix_first",
-  "summary": "API 로 만든 관계 타입은 이슈대로 고쳐졌습니다. 그러나 RDF 가져오기로 만든 관계 타입은 걸러낸 예약 IRI 가 annex 에 저장됐다가 내보낼 때 다시 합쳐져, exportOntology 결과에 그대로 남습니다. 이 경로까지 막은 뒤 머지하는 것이 좋습니다.",
+  "verdict": "merge",
+  "summary": "머지해도 됩니다. 이슈의 재현 경로(관계 타입의 domain/range 에 예약 IRI 를 적고 내보내기)는 원인 위치에서 해결됐고, 함께 적은 일반 IRI 와 SKOS IRI 는 그대로 남습니다. 다만 RDF 가져오기로 보존된 원본 트리플(annex)에는 예약 IRI 의 클래스 선언 등이 남을 수 있는 좁은 경우가 있어 후속 수정을 권합니다.",
   "criteria": [
     {
       "id": "AC-1",
-      "met": false,
-      "reason": "RelationshipTypeRdfWriter.addClassReferences 가 isBuiltIn IRI 의 선언과 트리플을 모두 건너뛰므로 GlossaryOntologyModelBuilder 의 결과에서는 만족한다. 그러나 RDF 로 가져온 관계 타입은 GlossaryOntologyExporter.mergeAnnex 가 같은 domain/range 트리플을 다시 넣어 최종 내보내기에서는 만족하지 못한다."
+      "met": true,
+      "reason": "RelationshipTypeRdfWriter.addClassReferences 가 OwlEntityDeclarations.isBuiltIn(RDF, RDFS, OWL, XSD 네임스페이스)인 IRI 는 경고 로그만 남기고 클래스 선언과 domain/range 추가를 모두 건너뛴다. domain 과 range 가 같은 메서드를 쓴다. 단, 가져온 RDF 원본이 예약 IRI 를 직접 owl:Class 로 선언한 경우는 findings 첫 항목을 참고한다."
     },
     {
       "id": "AC-2",
       "met": true,
-      "reason": "참조를 하나씩 검사해 예약 IRI 만 건너뛰고, 일반 IRI 는 전과 같이 owl:Class 로 선언한 뒤 domain/range 에 추가한다."
+      "reason": "참조를 하나씩 검사하므로 예약 IRI 만 빠지고, 나머지 IRI 는 else 분기에서 이전과 똑같이 owl:Class 로 선언되고 domain/range 에 추가된다."
     },
     {
       "id": "AC-3",
-      "met": false,
-      "reason": "API 로 만든 관계 타입에서는 위반 원인이던 트리플이 사라진다. RDF 로 가져온 관계 타입에서는 annex 를 통해 `rdfs:domain xsd:string` 같은 트리플이 남아 수정 전과 같은 위반이 생긴다. 테스트는 annex 를 합치지 않는 GlossaryOntologyModelBuilder 만 검사한다."
+      "met": true,
+      "reason": "위반의 원인이던 예약 IRI 의 rdfs:domain / rdfs:range 트리플이 모델에 만들어지지 않는다. staysOwl2DlWhenDomainAndRangeNameBuiltInIris 가 OWL API 로 위반 목록이 비었는지 검사한다. 이 리뷰에서 테스트를 직접 실행하지는 않았고, 검사 범위에 annex 병합은 들어 있지 않다."
     },
     {
       "id": "AC-4",
-      "met": false,
-      "reason": "writeObjectProperty 의 나머지 부분은 그대로여서 ObjectProperty 선언, label, 특성, 용어 관계는 유지된다. 다만 AC-1 과 같은 이유로, RDF 로 가져온 관계 타입은 최종 내보내기에 예약 IRI 의 domain/range 가 남는다."
+      "met": true,
+      "reason": "GlossaryOntologyModelBuilder.isRelevant 는 바뀌지 않아 사용된 타입은 계속 포함된다. writeObjectProperty 의 ObjectProperty 선언, label, characteristics 와 RelationContext.addRelations 의 용어 관계 트리플은 domain/range 필터와 무관하게 기록된다."
     },
     {
       "id": "AC-5",
       "met": true,
-      "reason": "SKOS 를 포함하는 isReservedVocabulary 가 아니라 RDF, RDFS, OWL, XSD 만 보는 isBuiltIn 으로 거르므로 skos:Concept 등은 그대로 남는다."
+      "reason": "SKOS 를 포함하는 isReservedVocabulary 가 아니라 isBuiltIn 으로 거르므로 skos:Concept 등은 이전처럼 domain/range 에 남는다. annex 필터도 같은 isBuiltIn 을 쓴다."
     }
   ],
   "findings": [
     {
       "severity": "medium",
       "path": "openmetadata-service/src/main/java/org/openmetadata/service/rdf/RelationshipTypeRdfWriter.java",
-      "line": 94,
-      "problem": "여기서 뺀 예약 IRI 트리플이 RDF 가져오기에서는 annex 로 옮겨 가 내보내기에 다시 들어온다. GlossaryRdfImporter.preserveAnnex 는 `원본 모델 - GlossaryOntologyExporter.buildModel 결과` 를 annex 로 저장하고, GlossaryOntologyExporter.mergeAnnex 는 그 annex 를 검사 없이 내보내기 모델에 합친다. 수정 전에는 이 트리플이 buildModel 결과에 있어 annex 에 들어가지 않았지만, 이제는 차집합에 남아 저장된다.",
-      "scenario": "관리자가 `ex:supplies a owl:ObjectProperty ; rdfs:domain xsd:string` 과 이 속성을 쓰는 용어 관계가 담긴 RDF 를 importRdf(dryRun=false) 로 가져온 뒤 `GET /api/v1/glossaries/{id}/exportOntology` 를 부르면, 결과에 `ex:supplies rdfs:domain xsd:string` 이 그대로 나와 OWL 2 DL 검사에서 떨어진다. 또 수정 전에는 관계 타입의 domain 을 고치면 다음 내보내기에서 사라졌지만, 이제는 annex 에 남아 있어 domain 을 고쳐도 계속 나온다.",
-      "suggestion": "GlossaryOntologyExporter.mergeAnnex 에서 annex 를 합칠 때, 주어가 등록된 관계 타입의 rdfPredicate 이고 술어가 rdfs:domain 또는 rdfs:range 이며 목적어가 OwlEntityDeclarations.isBuiltIn 인 트리플을 제외한다. `rdfs:range xsd:string` 이 정상인 owl:DatatypeProperty 의 트리플은 남겨야 한다. 가져온 뒤 내보내는 경로의 테스트도 추가하고, 원본 트리플 보존을 검사하는 RdfRoundTripFidelityIT 가 계속 통과하는지 확인한다."
+      "line": 85,
+      "problem": "omitBuiltInClassReferences 는 annex 에서 관계 타입 속성의 domain/range 트리플만 지우고, 예약 IRI 자체를 owl:Class 로 선언한 트리플은 지우지 않는다.",
+      "scenario": "`ex:supplies a owl:ObjectProperty ; rdfs:domain xsd:string . xsd:string a owl:Class .` 이 들어 있고 용어 사이에 ex:supplies 를 쓰는 RDF 를 관리자가 importRdf 로 가져온다. 내보내기 모델은 예약 IRI 를 선언하지 않으므로 `xsd:string a owl:Class` 는 OntologyAnnexService.preserve 의 차집합에 남아 annex 로 저장된다. 이후 exportOntology 에서 domain 은 빠지지만 이 선언은 model.add(annexModel) 로 다시 들어가, 이슈가 말한 '클래스로 선언되지도 않아야 한다'를 어기고 OWL 2 DL 위반이 남는다. 원본 파일이 예약 IRI 를 직접 클래스로 선언한 경우에만 생긴다.",
+      "suggestion": "annex 를 합치기 전에 주어가 isBuiltIn IRI 이고 `rdf:type owl:Class` 인 트리플도 함께 제거한다. owl:Thing 의 클래스 선언처럼 허용할 것이 있으면 예외로 둔다."
+    },
+    {
+      "severity": "low",
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/rdf/GlossaryOntologyExporter.java",
+      "line": 143,
+      "problem": "annex 필터의 대상이 RelationshipTypeResolver.list() 가 돌려주는 활성 관계 타입의 predicate 로 한정된다. 등록되지 않았거나 삭제된 타입의 속성은 거르지 않는다.",
+      "scenario": "관리자가 아닌 사용자가 `ex:supplies a owl:ObjectProperty ; rdfs:domain xsd:string` 이 든 RDF 를 가져오면 관계 타입이 등록되지 않고(applyRelationTypes) 원본 트리플은 annex 에 남는다. 가져온 뒤 관계 타입을 삭제한 경우도 listActive() 에서 빠진다. 두 경우 모두 내보낸 문서에 `rdfs:domain xsd:string` 이 그대로 나온다. 이때 ex:supplies 는 활성 관계 타입이 아니므로 이슈의 직접 범위는 아니다.",
+      "suggestion": "등록된 타입의 predicate 에 더해, annex 에서 owl:ObjectProperty 로 선언된 속성도 필터 대상에 넣는다. DatatypeProperty 의 XSD range 는 지금처럼 남긴다."
     }
   ],
   "manual_checks": [
-    "예약 IRI 를 domain 에 적은 owl:ObjectProperty 가 담긴 RDF 를 importRdf 로 가져온 뒤 exportOntology 결과에 그 트리플이 남는지 실제 서버에서 확인한다. 이 리뷰는 코드만 따라가 확인했고 실행하지는 않았다.",
-    "owl:Thing 은 OWL 2 DL 에서 클래스로 쓸 수 있지만 이슈 문구에 따라 함께 빠진다. 의도한 동작인지 확인한다."
+    "GlossaryOntologyExporter.mergeAnnex 의 새 필터를 검증하는 자동 테스트가 없다. domain 에 xsd:string 이 있는 object property 를 쓰는 RDF 를 관리자로 importRdf 한 뒤 exportOntology 결과에서 그 트리플이 빠지고, 함께 든 DatatypeProperty 의 `rdfs:range xsd:string` 은 남는지 확인한다.",
+    "GlossaryOntologyExporter 수정은 승인된 계획(RelationshipTypeRdfWriter 한 파일)에 없던 변경이다. 가져온 온톨로지에서 이슈가 재발하는 것을 막는 데 필요한 변경으로 보이지만, 가져온 원본의 예약 IRI domain/range 가 내보내기에서 빠지는 것을 받아들일지 확인한다. DB 의 annex 원본은 바뀌지 않는다.",
+    "owl:Thing 은 OWL 2 DL 에서 유효한 클래스지만 이슈 문구대로 domain/range 에서 함께 빠진다. 이 정책이 맞는지 확인한다.",
+    "통합 테스트 RdfRoundTripFidelityIT, GlossaryRdfImportIT, OntologyGovernanceIT 는 annex 병합 경로를 지나므로 CI 에서 실행됐고 통과했는지 확인한다."
   ]
 }
