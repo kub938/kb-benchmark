@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#71 다른 CSV 가져오기가 함께 돌면 멤버 가져오기 화면이 끝나지 않음</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; overflow-wrap: anywhere; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }
+  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; }
+  .ln { color: var(--muted); user-select: none; display: inline-block; width: 3ch; text-align: right; margin-right: 12px; }
+  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }
+  .diagram { overflow-x: auto; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .diagram svg text { fill: var(--text); font: 13px -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }
+  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .diagram svg text.edge-label { fill: var(--muted); font-size: 11px; }
+  .legend { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+  .legend .swatch { width: 14px; height: 14px; border-radius: 3px; background: var(--hot-soft); border: 1.5px solid var(--hot); }
+  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }
+  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  ol.flow li.hot { border-left-color: var(--hot); }
+  ol.flow li.hot::before { background: var(--hot); color: #fff; }
+  ul.files { padding-left: 18px; overflow-wrap: anywhere; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">
+    <span><a href="https://github.com/kub938/kb-benchmark/issues/71">이슈 #71</a></span>
+    <span>작성 기준 커밋 <code>98652e9b</code></span>
+    <span>2026-12-26</span>
+  </div>
+  <h1>다른 CSV 가져오기가 함께 돌면 멤버 가져오기 화면이 끝나지 않음</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card">
+    <dl>
+      <dt>문제</dt><dd>멤버 화면의 CSV 가져오기는 다른 작업의 메시지가 섞여도 자기 결과(미리보기, 성공, 실패)를 보여 줘야 하고, 다른 작업의 결과를 자기 것으로 보여 주면 안 됩니다. 그러나 완료 메시지가 요청 응답(<code>jobId</code>)보다 먼저 오고 그 뒤 응답 전에 다른 작업의 메시지가 오면 화면이 끝나지 않습니다.</dd>
+      <dt>문제 원인</dt><dd>
+        <ol>
+          <li>서버가 웹소켓 메시지를 작업이 아닌 사용자 단위 채널 <code>csvImportChannel</code>로 보냅니다. <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/csv/CsvImportExportJobHandler.java#L495-L508">CsvImportExportJobHandler.java:495-508</a></li>
+          <li>응답 전에는 <code>activeJobRef</code>가 비어 있어, 메시지를 한 칸짜리 버퍼 <code>pendingResponseRef</code>에 담습니다.</li>
+          <li>버퍼는 <code>jobId</code> 비교 없이 덮어써져, 이 작업의 COMPLETED가 다른 작업의 메시지로 바뀝니다. <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/members/MembersImportForm.tsx#L664-L670">MembersImportForm.tsx:664-670</a></li>
+          <li><code>registerJob</code>은 <code>jobId</code>가 같을 때만 처리하므로 <code>processImportResponse</code>가 호출되지 않습니다. <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/members/MembersImportForm.tsx#L595-L599">MembersImportForm.tsx:595-599</a></li>
+        </ol>
+      </dd>
+      <dt>결과</dt><dd>진행 표시가 계속 돌고 취소·확인 버튼이 사라져, 새로고침하거나 폼을 닫기 전에는 벗어날 수 없습니다. 서버에서는 가져오기(dry run이 아니면 데이터 변경)가 끝났는데도 사용자는 결과를 모릅니다.</dd>
+    </dl>
+  </div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 880 420" role="img" aria-label="모듈 관계도">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+
+      <g class="node"><rect x="330" y="15" width="220" height="50" rx="8"/><text x="440" y="45" text-anchor="middle">멤버 화면 (MembersUsersTab 등)</text></g>
+      <path class="edge" d="M440,65 L440,140" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="448" y="106">렌더 (추정)</text>
+
+      <g class="node hot"><rect x="330" y="140" width="220" height="60" rx="8"/><text x="440" y="175" text-anchor="middle">MembersImportForm</text></g>
+
+      <g class="node"><rect x="20" y="80" width="200" height="50" rx="8"/><text x="120" y="110" text-anchor="middle">rest/teamsAPI.ts</text></g>
+      <path class="edge" d="M330,155 L220,110" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="285" y="122" text-anchor="middle">PUT → jobId</text>
+
+      <g class="node"><rect x="20" y="210" width="200" height="50" rx="8"/><text x="120" y="240" text-anchor="middle">rest/csvAPI.ts</text></g>
+      <path class="edge" d="M330,185 L220,230" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="285" y="228" text-anchor="middle">결과 조회</text>
+
+      <g class="node"><rect x="660" y="80" width="200" height="50" rx="8"/><text x="760" y="110" text-anchor="middle">WebSocketProvider</text></g>
+      <path class="edge" d="M550,155 L660,110" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="595" y="122" text-anchor="middle">socket 받기</text>
+
+      <g class="node"><rect x="20" y="310" width="230" height="50" rx="8"/><text x="135" y="340" text-anchor="middle">CsvImportExportJobHandler</text></g>
+      <path class="edge" d="M250,335 L350,335" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="300" y="327" text-anchor="middle">sendToOne</text>
+
+      <g class="node"><rect x="350" y="310" width="180" height="50" rx="8"/><text x="440" y="340" text-anchor="middle">csvImportChannel</text></g>
+      <path class="edge" d="M440,310 L440,200" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="448" y="260">모든 작업의 메시지</text>
+
+      <g class="node"><rect x="660" y="260" width="200" height="50" rx="8"/><text x="760" y="290" text-anchor="middle">CsvJobsTray</text></g>
+      <path class="edge" d="M530,325 L660,285" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="592" y="295" text-anchor="middle">구독</text>
+
+      <g class="node"><rect x="660" y="350" width="200" height="55" rx="8"/><text x="760" y="373" text-anchor="middle">BulkEntityImportPage</text><text x="760" y="392" text-anchor="middle">EntityImport</text></g>
+      <path class="edge" d="M660,375 L530,345" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="590" y="378" text-anchor="middle">같은 채널 사용</text>
+    </svg>
+    <div class="legend"><span class="swatch"></span>빨간색 칸 = 이슈 발생 지점</div>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <ol class="flow">
+      <li>사용자가 다른 화면(<code>BulkEntityImportPage</code> 등)에서 CSV 가져오기를 시작해 <code>csvImportChannel</code>로 진행 메시지가 계속 옵니다.</li>
+      <li>멤버 화면에서 CSV를 고르고 Next(미리보기)를 누릅니다. <code>handleStartPreview</code>가 <code>setProcessingType('preview')</code>, <code>setActiveJob({})</code>를 호출하고 <code>runImport</code>를 기다립니다. 이때 <code>activeJobRef.current</code>는 비어 있습니다.</li>
+      <li>작은 CSV라 서버가 먼저 끝내고 이 작업의 <code>COMPLETED</code>를 보냅니다. 핸들러는 이를 <code>pendingResponseRef.current</code>에 저장합니다.</li>
+      <li>응답 전에 다른 작업의 메시지(예: <code>IN_PROGRESS</code>)가 도착해 버퍼를 덮어씁니다. 이 작업의 COMPLETED가 사라집니다.</li>
+      <li>요청 응답이 도착해 <code>registerJob</code>이 <code>activeJobRef.current</code>를 설정하고 <code>setActiveJob({ jobId })</code>를 호출합니다.</li>
+      <li>버퍼의 <code>jobId</code>가 다른 작업의 것이라 아무것도 처리하지 않고, 버퍼도 비우지 않습니다.</li>
+      <li class="hot">이 작업의 메시지는 더 오지 않고, 이후의 다른 메시지는 <code>jobId</code>가 달라 무시됩니다. <code>processingType</code>이 <code>'preview'</code>로 남아 <code>ProcessingBanner</code>가 계속 보이고 footer가 숨겨집니다. <span class="badge hot">증상 발생</span></li>
+    </ol>
+  </div>
+
+  <h2>모듈별 상세 동작</h2>
+
+  <div class="card hot">
+    <h3><code>MembersImportForm.tsx</code> <span class="badge role">React 컴포넌트</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>멤버 화면의 사용자·팀 CSV 가져오기 3단계(업로드 → 미리보기 → 가져오기)와 진행 표시를 그립니다.</dd>
+      <dt>입력</dt><dd>props <code>fqn</code>, <code>importType</code>, <code>onClose</code>, 선택한 CSV(<code>selectedFile</code>), <code>importAsync</code> 응답 <code>{ jobId }</code>, 웹소켓 메시지 <code>CSVImportAsyncWebsocketResponse</code></dd>
+      <dt>동작</dt><dd>시작할 때 <code>processingType</code>을 설정하고 요청을 보냅니다. 응답이 오면 <code>registerJob</code>이 <code>jobId</code>를 기록합니다. 핸들러는 같은 <code>jobId</code>의 메시지만 <code>processImportResponse</code>로 보냅니다. COMPLETED면 <code>resolveCsvImportResult</code>로 결과를 얻어 <code>setCsvImportResult</code>, <code>setProcessingType(undefined)</code>, 단계 이동을 합니다.</dd>
+      <dt>출력</dt><dd><code>ProcessingBanner</code>, <code>PreviewContent</code>, <code>SuccessContent</code>, <code>AbortCard</code>, <code>ImportFooter</code>. footer는 <code>!isProcessing</code>일 때만 렌더됩니다(<code>:818</code>).</dd>
+      <dt>이슈 관계</dt><dd><strong>고칠 곳.</strong> 한 칸 버퍼가 다른 작업의 메시지로 덮어써집니다. 코드 주석의 "only one import runs at a time" 가정은 같은 사용자의 다른 화면 가져오기 때문에 깨집니다.</dd>
+      <dt>고칠 때 주의</dt><dd><code>jobId</code> 비교를 없애면 다른 작업의 결과를 보여 주게 됩니다. 버퍼를 <code>jobId</code>별로 두는 방식(예: <code>Map&lt;jobId, response&gt;</code>에서 <code>registerJob</code>이 자기 항목만 꺼냄)이 필요해 보입니다. <span class="badge guess">추정</span></dd>
+    </dl>
+    <pre><code><span class="ln">477</span>// A fast CSV can emit COMPLETED on the socket before `runImport` resolves and
+<span class="ln">478</span>// registers activeJobRef. Buffer that early response (single slot — only one
+<span class="ln">479</span>// import runs at a time) so the start handler can drain it once the id is known.
+<span class="ln">480</span>const pendingResponseRef = useRef&lt;CSVImportAsyncWebsocketResponse&gt;();
+<span class="ln"></span>...
+<span class="ln">591</span>const registerJob = useCallback(
+<span class="ln">592</span>  (job: CSVImportJobType) =&gt; {
+<span class="ln">593</span>    activeJobRef.current = job;
+<span class="ln">594</span>    setActiveJob({ jobId: job.jobId });
+<span class="ln">595</span>    const buffered = pendingResponseRef.current;
+<span class="hl"><span class="ln">596</span>    if (buffered &amp;&amp; buffered.jobId === job.jobId) {</span>
+<span class="ln">597</span>      pendingResponseRef.current = undefined;
+<span class="ln">598</span>      void processImportResponse(buffered, job);
+<span class="ln">599</span>    }
+<span class="ln"></span>...
+<span class="ln">664</span>    const job = activeJobRef.current;
+<span class="ln">665</span>    if (!job) {
+<span class="ln"></span>...
+<span class="hl"><span class="ln">668</span>      pendingResponseRef.current = response;</span>
+<span class="ln">669</span>
+<span class="ln">670</span>      return;
+<span class="ln">671</span>    }
+<span class="ln">672</span>    if (response.jobId !== job.jobId) {
+<span class="ln">673</span>      return;</code></pre>
+    <div>코드:
+      <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/members/MembersImportForm.tsx#L477-L480">:477-480</a> ·
+      <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/members/MembersImportForm.tsx#L591-L599">:591-599</a> ·
+      <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/members/MembersImportForm.tsx#L664-L673">:664-673</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><code>MembersImportForm.test.tsx</code> <span class="badge role">Jest 테스트</span></h3>
+    <dl>
+      <dt>역할</dt><dd>폼의 단위 테스트입니다.</dd>
+      <dt>동작</dt><dd><code>mockSocket.on/off</code>로 핸들러를 잡아 <code>emitCsvImportChannel</code>로 메시지를 넣고, FAILED·완료·다른 <code>jobId</code> 무시(<code>:269</code>) 등을 검증합니다.</dd>
+      <dt>이슈 관계</dt><dd>"응답 전 COMPLETED 뒤에 다른 <code>jobId</code> 메시지" 경우를 여기에 추가해야 합니다. <code>importUserInTeam</code> mock이 즉시 resolve되므로(<code>:42-43</code>) 지연되는 promise로 바꿔야 이 순서를 만들 수 있습니다.</dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h3><code>Members.types.ts</code> <span class="badge role">타입 정의</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>ActiveJob { jobId?, status? }</code>(<code>:141-144</code>), <code>MembersImportFormProps</code> 등을 정의합니다.</dd>
+      <dt>이슈 관계</dt><dd><code>pendingResponseRef</code>는 컴포넌트 안 ref라서, 버퍼 타입을 바꿔도 이 파일은 보통 건드리지 않습니다.</dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h3><code>csv.interface.ts</code> <span class="badge role">타입 정의</span></h3>
+    <dl>
+      <dt>역할</dt><dd>웹소켓 메시지 <code>CSVImportAsyncWebsocketResponse</code>(<code>:26-34</code>)와 작업 <code>CSVImportJobType</code>(<code>:39-44</code>)을 정의합니다.</dd>
+      <dt>출력</dt><dd><code>jobId</code>, <code>status</code>(<code>COMPLETED</code>·<code>FAILED</code>·<code>STARTED</code>·<code>IN_PROGRESS</code>), <code>result?</code>, <code>error?</code> 등의 메시지 형태</dd>
+      <dt>이슈 관계</dt><dd>전제가 되는 계약입니다. 메시지에 <code>jobId</code>가 항상 있으므로 <code>jobId</code>별 버퍼가 가능합니다.</dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h3><code>rest/csvAPI.ts</code> <span class="badge role">REST 클라이언트</span></h3>
+    <dl>
+      <dt>입력</dt><dd><code>resolveCsvImportResult(jobId, inlineResult)</code>(<code>:154-163</code>)</dd>
+      <dt>동작</dt><dd>COMPLETED 프레임에 결과가 없으면 <code>/csvAsyncJobs/{jobId}/import-result</code>를 조회합니다.</dd>
+      <dt>이슈 관계</dt><dd>버퍼에서 꺼낸 메시지를 처리할 때 호출됩니다. 이번 증상의 원인은 아닙니다.</dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h3><code>rest/teamsAPI.ts</code> <span class="badge role">REST 클라이언트</span></h3>
+    <dl>
+      <dt>동작</dt><dd><code>importTeam</code>(<code>:129-146</code>), <code>importUserInTeam</code>(<code>:148-166</code>)이 <code>PUT /teams/name/{fqn}/importAsync</code>, <code>PUT /users/importAsync</code>를 호출합니다.</dd>
+      <dt>출력</dt><dd><code>{ jobId, message }</code></dd>
+      <dt>이슈 관계</dt><dd>이 응답이 웹소켓 메시지보다 늦게 올 수 있다는 점이 경쟁 조건의 전제입니다.</dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h3><code>CsvImportExportJobHandler.java</code> <span class="badge role">서버 작업 핸들러</span></h3>
+    <dl>
+      <dt>역할</dt><dd>CSV 가져오기·내보내기를 백그라운드에서 실행합니다.</dd>
+      <dt>출력</dt><dd><code>WebSocketManager.sendToOne(userId, "csvImportChannel", ...)</code>로 <code>CSVImportMessage</code>를 보냅니다(<code>:495-508</code>, 실패 <code>:472-482</code>).</dd>
+      <dt>이슈 관계</dt><dd>전제 조건입니다. 채널이 사용자 단위라 다른 작업의 메시지가 섞입니다. 서버 변경은 필요하지 않다고 봅니다. <span class="badge guess">추정</span></dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h3><code>CsvJobsTray.component.tsx</code> <span class="badge role">컴포넌트</span></h3>
+    <dl>
+      <dt>입력</dt><dd><code>csvImportChannel</code> 메시지</dd>
+      <dt>동작</dt><dd>앱 전체에서 채널을 구독해 <code>fetchJobs</code>로 작업 목록을 갱신합니다(<code>:289-293</code>).</dd>
+      <dt>이슈 관계</dt><dd>직접 고칠 곳은 아닙니다. <code>MembersImportForm</code>이 <code>socket.off</code>를 인자 없이 부르지 않고 자기 핸들러만 해제하는 이유입니다.</dd>
+    </dl>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li><code>BulkEntityImportPage.tsx:1368-1380</code>, <code>EntityImport.component.tsx:218-230</code>은 <code>socket.off(CSV_IMPORT_CHANNEL)</code>를 인자 없이 호출합니다. 이 화면들에 같은 문제가 있는지, 이번 이슈 범위인지는 확인하지 않았습니다.</li>
+    <li>폼을 연속으로 쓸 때 <code>activeJobRef</code>가 <code>undefined</code>가 되면(<code>:543</code>, <code>:570</code>, <code>:584</code>) 이전 작업의 늦은 메시지가 다시 버퍼에 남습니다. 버퍼를 <code>jobId</code>별로 두면 영향이 없지만 정리(상한, 비우기)는 필요할 수 있습니다.</li>
+    <li><code>WebSocketProvider</code>와 <code>MembersImportForm</code>의 호출 지점(<code>MembersUsersTab</code>, <code>MembersTeamDetail</code> 등)은 직접 읽지 않았습니다.</li>
+    <li>실제 앱에서 이 경쟁 조건을 재현하지 않았고, 코드 흐름과 테스트 구조로만 확인했습니다.</li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul class="files">
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/members/MembersImportForm.tsx"><code>openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/members/MembersImportForm.tsx</code></a> — 가져오기 폼과 웹소켓 버퍼(이슈 지점)</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/members/MembersImportForm.test.tsx"><code>openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/members/MembersImportForm.test.tsx</code></a> — 폼 단위 테스트</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/members/Members.types.ts"><code>openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/members/Members.types.ts</code></a> — <code>ActiveJob</code>, 폼 props 타입</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/interface/entity/csv.interface.ts"><code>openmetadata-ui/src/main/resources/ui/src/interface/entity/csv.interface.ts</code></a> — 웹소켓 메시지와 작업 타입</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/rest/csvAPI.ts"><code>openmetadata-ui/src/main/resources/ui/src/rest/csvAPI.ts</code></a> — <code>resolveCsvImportResult</code></li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/rest/teamsAPI.ts"><code>openmetadata-ui/src/main/resources/ui/src/rest/teamsAPI.ts</code></a> — <code>importTeam</code>, <code>importUserInTeam</code></li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/csv/CsvImportExportJobHandler.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/csv/CsvImportExportJobHandler.java</code></a> — 서버가 <code>csvImportChannel</code>로 메시지를 보내는 곳</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/components/common/EntityImport/CsvJobsTray/CsvJobsTray.component.tsx"><code>openmetadata-ui/src/main/resources/ui/src/components/common/EntityImport/CsvJobsTray/CsvJobsTray.component.tsx</code></a> — 같은 채널의 다른 구독자</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-ui/src/main/resources/ui/src/pages/EntityImport/BulkEntityImportPage/BulkEntityImportPage.tsx"><code>openmetadata-ui/src/main/resources/ui/src/pages/EntityImport/BulkEntityImportPage/BulkEntityImportPage.tsx</code></a> — 같은 채널을 쓰는 다른 가져오기 화면</li>
+  </ul>
+
+  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+<!-- codebase-map:start -->
+<!-- codebase-map: 측정용 블록 (inject_snippet.py가 자동 삽입, 직접 수정하지 말 것) -->
+<!-- 1) manifest: HTML이 "고칠 곳"이라고 판단한 파일 목록 (관련도 높은 순, 저장소 루트 기준 상대 경로) -->
+<script type="application/json" id="codebase-map-manifest">{"issue": "KB-71", "generated_at": "2026-12-26T04:59:41+00:00", "files": ["openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/members/MembersImportForm.tsx", "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/members/MembersImportForm.test.tsx"]}</script>
+
+<!-- 2) 피드백 패널 -->
+<style>
+  #cbm-feedback { position: fixed; right: 16px; bottom: 16px; z-index: 2147483647;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #fff; color: #1f2328; border: 1px solid #d0d7de; border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12); padding: 12px 14px; width: 260px; }
+  #cbm-feedback p { margin: 0 0 8px; font-weight: 600; }
+  #cbm-feedback .cbm-row { display: flex; gap: 6px; }
+  #cbm-feedback button { flex: 1; padding: 6px 4px; border: 1px solid #d0d7de; border-radius: 6px;
+    background: #f6f8fa; color: inherit; font: inherit; cursor: pointer; }
+  #cbm-feedback button:hover:not(:disabled) { background: #eaeef2; }
+  #cbm-feedback button:disabled { cursor: default; opacity: .55; }
+  #cbm-feedback button.cbm-picked { border-color: #0969da; background: #ddf4ff; }
+  #cbm-feedback textarea { box-sizing: border-box; width: 100%; margin: 8px 0 6px; padding: 6px 8px;
+    border: 1px solid #d0d7de; border-radius: 6px; background: #fff; color: inherit; font: inherit; resize: vertical; }
+  #cbm-feedback .cbm-msg { margin-top: 8px; color: #59636e; min-height: 1em; }
+  #cbm-feedback .cbm-close { position: absolute; top: 4px; right: 8px; border: 0; background: none;
+    flex: none; padding: 2px; color: #59636e; }
+</style>
+<div id="cbm-feedback" role="region" aria-label="분석 피드백">
+  <button class="cbm-close" type="button" aria-label="닫기">×</button>
+  <p>이 분석이 이슈 파악에 도움이 됐나요?</p>
+  <div class="cbm-row">
+    <button type="button" data-vote="helpful">도움됨</button>
+    <button type="button" data-vote="not_helpful">도움 안 됨</button>
+    <button type="button" data-vote="wrong">분석 오류</button>
+  </div>
+  <textarea rows="3" maxlength="1000" aria-label="의견" placeholder="의견을 남겨 주세요 (선택)"></textarea>
+  <div class="cbm-row"><button type="button" class="cbm-save">저장</button></div>
+  <div class="cbm-msg" aria-live="polite"></div>
+</div>
+
+<!-- 3) 열람 기록 + 투표 전송 -->
+<script>
+(function () {
+  var SINK_URL = "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec";
+  var VIEWER_KEY = "codebase-map-viewer";
+  var LABELS = { helpful: "도움됨", not_helpful: "도움 안 됨", wrong: "분석 오류" };
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function getViewer(ask) {
+    var v = store(VIEWER_KEY);
+    if (!v && ask) {
+      v = (window.prompt("측정용으로 GitHub 아이디를 입력해 주세요 (처음 한 번만 물어봐요)") || "").trim();
+      if (v) store(VIEWER_KEY, v);
+    }
+    return v;
+  }
+
+  var manifest;
+  try { manifest = JSON.parse(document.getElementById("codebase-map-manifest").textContent); } catch (e) { return; }
+  var issue = manifest.issue;
+  var voteKey = "codebase-map-vote:" + issue;
+
+  // --- 열람 기록 (실패해도 HTML 사용에는 영향 없음)
+  try {
+    var viewPayload = JSON.stringify({ type: "view", issue: issue, viewer: getViewer(true) || "unknown",
+                                       page: String(location.href).slice(0, 200) });
+    if (navigator.sendBeacon) navigator.sendBeacon(SINK_URL, new Blob([viewPayload], { type: "text/plain" }));
+    else fetch(SINK_URL, { method: "POST", mode: "no-cors", body: viewPayload });
+  } catch (e) {}
+
+  // --- 투표 + 의견 (저장한 뒤에도 바꿔서 다시 저장할 수 있다)
+  var panel = document.getElementById("cbm-feedback");
+  var msg = panel.querySelector(".cbm-msg");
+  var buttons = panel.querySelectorAll("button[data-vote]");
+  var opinion = panel.querySelector("textarea");
+  var saveButton = panel.querySelector(".cbm-save");
+  var picked = null;
+  panel.querySelector(".cbm-close").onclick = function () { panel.style.display = "none"; };
+
+  function pick(vote) {
+    picked = vote;
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i].getAttribute("data-vote") === vote;
+      buttons[i].className = on ? "cbm-picked" : "";
+      buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) buttons[i].disabled = busy;
+    opinion.disabled = saveButton.disabled = busy;
+  }
+
+  function save() {
+    if (!picked) { msg.textContent = "세 가지 중 하나를 먼저 골라 주세요."; return; }
+    var viewer = getViewer(true);
+    if (!viewer) { msg.textContent = "GitHub 아이디가 있어야 저장할 수 있어요."; return; }
+    var data = { vote: picked, reason: opinion.value.trim() };
+    setBusy(true);
+    msg.textContent = "저장 중...";
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(SINK_URL, { method: "POST",
+                      body: JSON.stringify({ type: "vote", issue: issue, viewer: viewer, vote: data.vote,
+                                             reason: data.reason, update: true }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.ok) {
+          store(voteKey, JSON.stringify(data));
+          saveButton.textContent = "수정 저장";
+          msg.textContent = res.updated ? "수정했어요." : "저장했어요. 나중에 바꿀 수 있어요.";
+        } else if (res.error === "already_voted") {
+          msg.textContent = "수정 실패: 이미 '" + (LABELS[res.vote] || res.vote) + "'(으)로 저장돼 있어요.";
+        } else { msg.textContent = "저장 실패: " + res.error; }
+      })
+      .catch(function () { msg.textContent = "저장에 실패했어요. 잠시 후 다시 눌러 주세요."; })
+      .then(function () { setBusy(false); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { pick(this.getAttribute("data-vote")); };
+  }
+  saveButton.onclick = save;
+
+  try {
+    var previous = JSON.parse(store(voteKey));
+    if (previous && LABELS[previous.vote]) {
+      pick(previous.vote);
+      opinion.value = previous.reason || "";
+      saveButton.textContent = "수정 저장";
+      msg.textContent = "이전에 저장한 내용이에요. 바꿔서 다시 저장할 수 있어요.";
+    }
+  } catch (e) {}
+})();
+</script>
+<!-- codebase-map:end -->
+</body>
+</html>
