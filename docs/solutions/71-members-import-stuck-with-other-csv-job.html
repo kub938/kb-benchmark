@@ -61,7 +61,275 @@
 <div class="card"><h3>영향을 받는 곳</h3><ul><li>멤버 화면의 사용자 가져오기와 팀 가져오기는 같은 폼을 쓰므로 둘 다 동작이 바뀐다. 미리보기와 실제 가져오기 두 단계를 모두 확인해야 한다.</li><li>jobId 가 등록된 뒤에 도착하는 메시지의 처리(다른 jobId 무시)는 그대로다.</li><li>같은 채널을 구독하는 CsvJobsTray 는 핸들러가 따로라서 영향이 없다. 정리할 때 이 폼의 핸들러만 해제하는 동작은 유지해야 한다.</li></ul></div>
 <details class="code"><summary>고르지 않은 방법</summary><ul><li>한 칸 버퍼를 유지하고 COMPLETED·FAILED 메시지만 저장한다 → 다른 작업의 COMPLETED 나 FAILED 가 뒤에 오면 여전히 덮어써진다.</li><li>jobId 를 비교하지 않고 도착한 메시지를 현재 작업의 것으로 처리한다 → 다른 가져오기의 결과를 이 가져오기의 결과로 보여 주게 되어 기대 결과에 어긋난다.</li><li>응답을 받은 뒤 서버에 작업 상태를 다시 조회한다 → 요청과 실패·진행 상태 처리가 추가되어 변경 범위가 커지며, 이번 원인은 화면의 버퍼만 고쳐도 없어진다.</li><li>서버가 작업별 채널로 메시지를 보내게 한다 → 같은 채널을 쓰는 다른 화면까지 함께 바꿔야 하고, 응답 전에는 jobId 를 모르는 문제도 남는다.</li></ul></details>
 <h2>통과 기준</h2><div class="card"><div class="scroll"><table class="review-table"><tr><th>기준</th><th>내용</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>미리보기 요청의 응답이 오기 전에 이 작업의 COMPLETED(성공 결과)가 도착하고 이어서 다른 jobId 의 IN_PROGRESS 가 도착한 상황에서, 응답이 오면 진행 표시가 사라지고 이 작업의 미리보기 결과와 가져오기 버튼이 보여야 한다.</td></tr><tr><td><span class="nowrap">AC-2</span></td><td>미리보기 요청의 응답이 오기 전에 이 작업의 FAILED 가 도착하고 이어서 다른 jobId 의 COMPLETED 가 도착한 상황에서, 응답이 오면 이 작업의 오류 메시지가 표시되고 진행 표시 없이 업로드 단계와 하단 버튼이 보여야 한다.</td></tr><tr><td><span class="nowrap">AC-3</span></td><td>미리보기를 마치고 실제 가져오기를 시작해, 응답 전에 이 작업의 COMPLETED(성공 결과)와 다른 jobId 의 메시지가 차례로 도착한 상황에서, 응답이 오면 진행 표시가 사라지고 가져오기 성공 화면이 보여야 한다.</td></tr><tr><td><span class="nowrap">AC-4</span></td><td>요청의 응답이 오기 전에 다른 jobId 의 COMPLETED 나 FAILED 만 도착한 상황에서, 응답이 온 뒤에도 그 결과나 오류를 보여 주지 않고 진행 표시를 유지해야 하며, 이어서 이 작업의 COMPLETED 가 오면 이 작업의 결과를 보여 줘야 한다.</td></tr></table></div></div>
-<h2>테스트 코드</h2><div class="card">테스트를 쓰고 수정 전 코드에서 실패하는지 확인하고 있습니다. 끝나면 이 자리에 테스트 코드와 검토 버튼이 생깁니다. 이 화면은 저절로 바뀌지 않으므로 새로고침해 주세요.</div>
+<h2>테스트 코드</h2><div class="card"><h3>테스트가 확인하는 것</h3><div class="scroll"><table class="review-table"><tr><th>기준</th><th>확인하는 동작</th><th>수정 전 예상</th><th>수정 전 결과</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>미리보기 응답 전에 다른 가져오기 메시지가 앞뒤로 섞여도 이 가져오기의 미리보기 결과와 가져오기 버튼이 보입니다.<br><code>shows the preview when another job message follows the early COMPLETED</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-2</span></td><td>응답 전에 온 이 가져오기의 실패가 다른 가져오기 메시지와 섞여도 오류가 표시되고 업로드 단계로 돌아옵니다.<br><code>shows the error when another job message follows the early FAILED</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-3</span></td><td>실제 가져오기 응답 전에 다른 가져오기 메시지가 섞여도 성공 화면이 보입니다.<br><code>shows the success screen when another job message follows the early import COMPLETED</code></td><td>실패해야 함 (이슈 재현)</td><td><strong>실패</strong></td></tr><tr><td><span class="nowrap">AC-4</span></td><td>다른 가져오기의 성공이나 실패는 보여 주지 않고, 이 가져오기의 완료가 오면 그 결과를 보여 줍니다.<br><code>does not show early results of other jobs as its own</code></td><td>통과해야 함 (원래 동작)</td><td><strong>통과</strong></td></tr></table></div></div><details class="code"><summary>openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/members/MembersImportForm.test.tsx</summary><pre><code>@@ -80,11 +80,173 @@ const selectFileAndStartPreview = async () =&gt; {
+   });
+ };
+ 
+<span class="diff-add">+const delayNextImportResponse = () =&gt; {</span>
+<span class="diff-add">+  let resolveResponse: (value: { jobId: string }) =&gt; void = () =&gt; undefined;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  (importTeam as jest.Mock).mockImplementationOnce(</span>
+<span class="diff-add">+    () =&gt;</span>
+<span class="diff-add">+      new Promise((resolve) =&gt; {</span>
+<span class="diff-add">+        resolveResponse = resolve;</span>
+<span class="diff-add">+      })</span>
+<span class="diff-add">+  );</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  return async (jobId: string) =&gt; {</span>
+<span class="diff-add">+    await act(async () =&gt; {</span>
+<span class="diff-add">+      resolveResponse({ jobId });</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+  };</span>
+<span class="diff-add">+};</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const successResult = {</span>
+<span class="diff-add">+  status: &#x27;success&#x27;,</span>
+<span class="diff-add">+  numberOfRowsPassed: 1,</span>
+<span class="diff-add">+  numberOfRowsProcessed: 1,</span>
+<span class="diff-add">+  numberOfRowsFailed: 0,</span>
+<span class="diff-add">+};</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const otherJobResult = {</span>
+<span class="diff-add">+  status: &#x27;failure&#x27;,</span>
+<span class="diff-add">+  numberOfRowsPassed: 0,</span>
+<span class="diff-add">+  numberOfRowsProcessed: 9,</span>
+<span class="diff-add">+  numberOfRowsFailed: 9,</span>
+<span class="diff-add">+};</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+const renderTeamsImportForm = () =&gt;</span>
+<span class="diff-add">+  render(</span>
+<span class="diff-add">+    &lt;MembersImportForm</span>
+<span class="diff-add">+      fqn=&quot;Organization&quot;</span>
+<span class="diff-add">+      importType=&quot;teams&quot;</span>
+<span class="diff-add">+      onClose={jest.fn()}</span>
+<span class="diff-add">+    /&gt;</span>
+<span class="diff-add">+  );</span>
+<span class="diff-add">+</span>
+ describe(&#x27;MembersImportForm&#x27;, () =&gt; {
+   beforeEach(() =&gt; {
+     jest.clearAllMocks();
+   });
+ 
+<span class="diff-add">+  it(&#x27;shows the preview when another job message follows the early COMPLETED&#x27;, async () =&gt; {</span>
+<span class="diff-add">+    const respond = delayNextImportResponse();</span>
+<span class="diff-add">+    renderTeamsImportForm();</span>
+<span class="diff-add">+    await selectFileAndStartPreview();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await emitCsvImportChannel({</span>
+<span class="diff-add">+      jobId: &#x27;other-job&#x27;,</span>
+<span class="diff-add">+      status: &#x27;IN_PROGRESS&#x27;,</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+    await emitCsvImportChannel({</span>
+<span class="diff-add">+      jobId: &#x27;job-1&#x27;,</span>
+<span class="diff-add">+      status: &#x27;COMPLETED&#x27;,</span>
+<span class="diff-add">+      result: successResult,</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+    await emitCsvImportChannel({</span>
+<span class="diff-add">+      jobId: &#x27;other-job&#x27;,</span>
+<span class="diff-add">+      status: &#x27;IN_PROGRESS&#x27;,</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+    await respond(&#x27;job-1&#x27;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    expect(screen.queryByTestId(&#x27;import-processing&#x27;)).not.toBeInTheDocument();</span>
+<span class="diff-add">+    expect(screen.getByTestId(&#x27;import-result-table&#x27;)).toBeInTheDocument();</span>
+<span class="diff-add">+    expect(screen.getByTestId(&#x27;import-summary&#x27;)).toHaveTextContent(</span>
+<span class="diff-add">+      &#x27;&quot;passed&quot;:1,&quot;failed&quot;:0,&quot;processed&quot;:1&#x27;</span>
+<span class="diff-add">+    );</span>
+<span class="diff-add">+    expect(screen.getByTestId(&#x27;confirm-import&#x27;)).toBeInTheDocument();</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  it(&#x27;shows the error when another job message follows the early FAILED&#x27;, async () =&gt; {</span>
+<span class="diff-add">+    const respond = delayNextImportResponse();</span>
+<span class="diff-add">+    renderTeamsImportForm();</span>
+<span class="diff-add">+    await selectFileAndStartPreview();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await emitCsvImportChannel({</span>
+<span class="diff-add">+      jobId: &#x27;other-job&#x27;,</span>
+<span class="diff-add">+      status: &#x27;IN_PROGRESS&#x27;,</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+    await emitCsvImportChannel({</span>
+<span class="diff-add">+      jobId: &#x27;job-1&#x27;,</span>
+<span class="diff-add">+      status: &#x27;FAILED&#x27;,</span>
+<span class="diff-add">+      error: &#x27;Boom&#x27;,</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+    await emitCsvImportChannel({</span>
+<span class="diff-add">+      jobId: &#x27;other-job&#x27;,</span>
+<span class="diff-add">+      status: &#x27;COMPLETED&#x27;,</span>
+<span class="diff-add">+      result: otherJobResult,</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+    await respond(&#x27;job-1&#x27;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    expect(showErrorToast).toHaveBeenCalledWith(&#x27;Boom&#x27;);</span>
+<span class="diff-add">+    expect(screen.queryByTestId(&#x27;import-processing&#x27;)).not.toBeInTheDocument();</span>
+<span class="diff-add">+    expect(screen.getByTestId(&#x27;active-step&#x27;)).toHaveTextContent(&#x27;0&#x27;);</span>
+<span class="diff-add">+    expect(screen.getByTestId(&#x27;members-import-footer&#x27;)).toBeInTheDocument();</span>
+<span class="diff-add">+    expect(screen.queryByTestId(&#x27;import-result-table&#x27;)).not.toBeInTheDocument();</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  it(&#x27;shows the success screen when another job message follows the early import COMPLETED&#x27;, async () =&gt; {</span>
+<span class="diff-add">+    renderTeamsImportForm();</span>
+<span class="diff-add">+    await selectFileAndStartPreview();</span>
+<span class="diff-add">+    await emitCsvImportChannel({</span>
+<span class="diff-add">+      jobId: &#x27;job-1&#x27;,</span>
+<span class="diff-add">+      status: &#x27;COMPLETED&#x27;,</span>
+<span class="diff-add">+      result: successResult,</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    const respond = delayNextImportResponse();</span>
+<span class="diff-add">+    await act(async () =&gt; {</span>
+<span class="diff-add">+      fireEvent.click(screen.getByTestId(&#x27;confirm-import&#x27;));</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await emitCsvImportChannel({</span>
+<span class="diff-add">+      jobId: &#x27;other-job&#x27;,</span>
+<span class="diff-add">+      status: &#x27;IN_PROGRESS&#x27;,</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+    await emitCsvImportChannel({</span>
+<span class="diff-add">+      jobId: &#x27;job-2&#x27;,</span>
+<span class="diff-add">+      status: &#x27;COMPLETED&#x27;,</span>
+<span class="diff-add">+      result: successResult,</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+    await emitCsvImportChannel({</span>
+<span class="diff-add">+      jobId: &#x27;other-job&#x27;,</span>
+<span class="diff-add">+      status: &#x27;IN_PROGRESS&#x27;,</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+    await respond(&#x27;job-2&#x27;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    expect(screen.queryByTestId(&#x27;import-processing&#x27;)).not.toBeInTheDocument();</span>
+<span class="diff-add">+    expect(screen.getByTestId(&#x27;import-success&#x27;)).toBeInTheDocument();</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  it(&#x27;does not show early results of other jobs as its own&#x27;, async () =&gt; {</span>
+<span class="diff-add">+    const respond = delayNextImportResponse();</span>
+<span class="diff-add">+    renderTeamsImportForm();</span>
+<span class="diff-add">+    await selectFileAndStartPreview();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await emitCsvImportChannel({</span>
+<span class="diff-add">+      jobId: &#x27;other-job&#x27;,</span>
+<span class="diff-add">+      status: &#x27;COMPLETED&#x27;,</span>
+<span class="diff-add">+      result: otherJobResult,</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+    await emitCsvImportChannel({</span>
+<span class="diff-add">+      jobId: &#x27;another-job&#x27;,</span>
+<span class="diff-add">+      status: &#x27;FAILED&#x27;,</span>
+<span class="diff-add">+      error: &#x27;Other boom&#x27;,</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+    await respond(&#x27;job-1&#x27;);</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    expect(showErrorToast).not.toHaveBeenCalled();</span>
+<span class="diff-add">+    expect(screen.getByTestId(&#x27;import-processing&#x27;)).toBeInTheDocument();</span>
+<span class="diff-add">+    expect(screen.queryByTestId(&#x27;import-result-table&#x27;)).not.toBeInTheDocument();</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    await emitCsvImportChannel({</span>
+<span class="diff-add">+      jobId: &#x27;job-1&#x27;,</span>
+<span class="diff-add">+      status: &#x27;COMPLETED&#x27;,</span>
+<span class="diff-add">+      result: successResult,</span>
+<span class="diff-add">+    });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    expect(screen.queryByTestId(&#x27;import-processing&#x27;)).not.toBeInTheDocument();</span>
+<span class="diff-add">+    expect(screen.getByTestId(&#x27;import-summary&#x27;)).toHaveTextContent(</span>
+<span class="diff-add">+      &#x27;&quot;passed&quot;:1,&quot;failed&quot;:0,&quot;processed&quot;:1&#x27;</span>
+<span class="diff-add">+    );</span>
+<span class="diff-add">+  });</span>
+<span class="diff-add">+</span>
+   it(&#x27;renders the stepper with the upload step active&#x27;, () =&gt; {
+     render(
+       &lt;MembersImportForm</code></pre></details>
+<h2>사용자 검토</h2>
+<!-- 사용자 검토 패널 (render_solution_page.py 가 자동 삽입, 직접 수정하지 말 것) -->
+<style>
+  #user-review label { display: block; font-weight: 600; margin: 14px 0 4px; }
+  #user-review textarea, #user-review input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg); color: var(--text); font: inherit; }
+  #user-review textarea { resize: vertical; }
+  #user-review .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  #user-review button { padding: 9px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text);
+    font: inherit; font-weight: 600; cursor: pointer; }
+  #user-review button.primary { background: #1f5fd6; border-color: #1f5fd6; color: #fff; }
+  #user-review button:disabled { opacity: .5; cursor: default; }
+  #user-review .hint { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+  #user-review .result { margin: 14px 0 0; min-height: 1.6em; }
+  #user-review .result.error { color: var(--hot); }
+</style>
+<div class="card" id="user-review">
+  <p style="margin:0">해결 방안과 테스트 코드를 확인하고 다음에 할 일을 고르세요. <strong>이 테스트가 통과하면 이슈가 정말 해결된 것인지</strong>를 중심으로 보면 됩니다.</p>
+  <label for="ur-request">요청 내용</label>
+  <textarea id="ur-request" rows="5" maxlength="4000" placeholder="예: 하위 도메인이 2단계 이상일 때도 확인하는 테스트를 추가해 주세요"></textarea>
+  <p class="hint">해결 방법을 바꾸거나 위의 정할 것에 답하려면 <strong>이슈 분석 다시</strong>에 적어 주세요. 다시 만들 때는 꼭 적어야 하고, 구현할 때는 추가로 부탁할 것이 있을 때만 적으면 됩니다.</p>
+  <label for="ur-password">승인 비밀번호</label>
+  <input id="ur-password" type="password" autocomplete="off" maxlength="200">
+  <div class="actions">
+    <button type="button" data-action="reanalyze">이슈 분석 다시</button>
+    <button type="button" data-action="rewrite-tests">테스트 코드 다시 작성</button>
+    <button type="button" data-action="implement" class="primary">해결 방안 구현 및 테스트</button>
+  </div>
+  <p class="hint" id="ur-blocked" hidden></p>
+  <p class="result" role="status" aria-live="polite"></p>
+</div>
+<script type="application/json" id="user-review-config">{"sink_url": "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec", "issue": "KB-71", "revision": 1, "blocked": "", "actions_url": "https://github.com/kub938/kb-benchmark/actions"}</script>
+<script>
+(function () {
+  var config = JSON.parse(document.getElementById("user-review-config").textContent);
+  var panel = document.getElementById("user-review");
+  var request = document.getElementById("ur-request"), password = document.getElementById("ur-password");
+  var result = panel.querySelector(".result"), buttons = panel.querySelectorAll("button[data-action]");
+  var ERRORS = {
+    wrong_password: "승인 비밀번호가 맞지 않습니다.",
+    locked: "비밀번호를 여러 번 틀려 잠시 막혔습니다. 10분 뒤에 다시 시도해 주세요.",
+    request_required: "요청 내용을 적어 주세요.",
+    not_configured: "Apps Script 설정(GITHUB_DISPATCH_TOKEN, APPROVAL_PASSWORD)이 없습니다.",
+    unknown_type: "Apps Script가 예전 버전입니다. Code.gs를 새 버전으로 배포해 주세요."
+  };
+  var DONE = {
+    reanalyze: "이슈 분석을 다시 시작했습니다. 해결 방안까지 나오면 이슈에 새 댓글을 달아 드려요.",
+    "rewrite-tests": "테스트 코드를 다시 쓰기 시작했습니다. 끝나면 이 문서가 바뀝니다.",
+    implement: "구현과 테스트를 시작했습니다. 끝나면 이슈에 댓글로 알려 드려요."
+  };
+
+  function show(text, isError) { result.textContent = text; result.className = isError ? "result error" : "result"; }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].disabled = busy || (buttons[i].getAttribute("data-action") === "implement" && !!config.blocked);
+    }
+    request.disabled = password.disabled = busy;
+  }
+
+  function send(action) {
+    var text = request.value.trim();
+    if (action !== "implement" && !text) { show(ERRORS.request_required, true); request.focus(); return; }
+    if (!password.value) { show("승인 비밀번호를 입력해 주세요.", true); password.focus(); return; }
+    if (action === "implement" && !window.confirm("테스트를 승인하고 구현을 시작할까요? 승인한 테스트는 구현하는 동안 바뀌지 않습니다.")) return;
+    setBusy(true);
+    show("요청을 보내는 중...");
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(config.sink_url, { method: "POST", body: JSON.stringify({
+      type: "user_review", issue: config.issue, revision: config.revision, action: action, request: text, password: password.value }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        password.value = "";
+        if (!res.ok) { setBusy(false); show(ERRORS[res.error] || "요청 실패: " + res.error, true); return; }
+        show(DONE[action] + " ");
+        var link = document.createElement("a");
+        link.href = config.actions_url; link.target = "_blank"; link.rel = "noopener"; link.textContent = "진행 상황 보기";
+        result.appendChild(link);
+      })
+      // 응답만 받지 못했을 수 있으므로 바로 다시 누르지 않게 알린다
+      .catch(function () { setBusy(false); show("응답을 받지 못했습니다. 이미 시작됐을 수 있으니 Actions를 확인한 뒤 다시 눌러 주세요.", true); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { send(this.getAttribute("data-action")); };
+  }
+  if (config.blocked) {
+    var blocked = document.getElementById("ur-blocked");
+    blocked.hidden = false;
+    blocked.textContent = "지금은 구현을 시작할 수 없습니다. " + config.blocked;
+  }
+  setBusy(false);
+})();
+</script>
+
   <footer>이 문서는 이슈를 분석한 시점의 코드를 기준으로 한다.</footer>
 </main>
 </body>

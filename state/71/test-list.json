@@ -1,0 +1,43 @@
+{
+  "unsupported": "",
+  "tests": [
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/members/MembersImportForm.test.tsx",
+      "names": [
+        "shows the preview when another job message follows the early COMPLETED"
+      ],
+      "criteria": ["AC-1"],
+      "before_fix": "fail",
+      "description": "미리보기 응답 전에 다른 가져오기 메시지가 앞뒤로 섞여도 이 가져오기의 미리보기 결과와 가져오기 버튼이 보입니다.",
+      "expected_failure": "이 작업의 COMPLETED 가 덮어써져 진행 표시(import-processing)가 계속 남습니다."
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/members/MembersImportForm.test.tsx",
+      "names": [
+        "shows the error when another job message follows the early FAILED"
+      ],
+      "criteria": ["AC-2"],
+      "before_fix": "fail",
+      "description": "응답 전에 온 이 가져오기의 실패가 다른 가져오기 메시지와 섞여도 오류가 표시되고 업로드 단계로 돌아옵니다.",
+      "expected_failure": "이 작업의 FAILED 가 덮어써져 오류 'Boom' 이 표시되지 않고 진행 표시가 남습니다."
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/members/MembersImportForm.test.tsx",
+      "names": [
+        "shows the success screen when another job message follows the early import COMPLETED"
+      ],
+      "criteria": ["AC-3"],
+      "before_fix": "fail",
+      "description": "실제 가져오기 응답 전에 다른 가져오기 메시지가 섞여도 성공 화면이 보입니다.",
+      "expected_failure": "이 작업의 COMPLETED 가 덮어써져 성공 화면 대신 진행 표시가 남습니다."
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/members/MembersImportForm.test.tsx",
+      "names": ["does not show early results of other jobs as its own"],
+      "criteria": ["AC-4"],
+      "before_fix": "pass",
+      "description": "다른 가져오기의 성공이나 실패는 보여 주지 않고, 이 가져오기의 완료가 오면 그 결과를 보여 줍니다.",
+      "expected_failure": ""
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+diff --git a/openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/members/MembersImportForm.test.tsx b/openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/members/MembersImportForm.test.tsx
+index d932a5cf..f2f4207c 100644
+--- a/openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/members/MembersImportForm.test.tsx
++++ b/openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/members/MembersImportForm.test.tsx
+@@ -80,11 +80,173 @@ const selectFileAndStartPreview = async () => {
+   });
+ };
+ 
++const delayNextImportResponse = () => {
++  let resolveResponse: (value: { jobId: string }) => void = () => undefined;
++
++  (importTeam as jest.Mock).mockImplementationOnce(
++    () =>
++      new Promise((resolve) => {
++        resolveResponse = resolve;
++      })
++  );
++
++  return async (jobId: string) => {
++    await act(async () => {
++      resolveResponse({ jobId });
++    });
++  };
++};
++
++const successResult = {
++  status: 'success',
++  numberOfRowsPassed: 1,
++  numberOfRowsProcessed: 1,
++  numberOfRowsFailed: 0,
++};
++
++const otherJobResult = {
++  status: 'failure',
++  numberOfRowsPassed: 0,
++  numberOfRowsProcessed: 9,
++  numberOfRowsFailed: 9,
++};
++
++const renderTeamsImportForm = () =>
++  render(
++    <MembersImportForm
++      fqn="Organization"
++      importType="teams"
++      onClose={jest.fn()}
++    />
++  );
++
+ describe('MembersImportForm', () => {
+   beforeEach(() => {
+     jest.clearAllMocks();
+   });
+ 
++  it('shows the preview when another job message follows the early COMPLETED', async () => {
++    const respond = delayNextImportResponse();
++    renderTeamsImportForm();
++    await selectFileAndStartPreview();
++
++    await emitCsvImportChannel({
++      jobId: 'other-job',
++      status: 'IN_PROGRESS',
++    });
++    await emitCsvImportChannel({
++      jobId: 'job-1',
++      status: 'COMPLETED',
++      result: successResult,
++    });
++    await emitCsvImportChannel({
++      jobId: 'other-job',
++      status: 'IN_PROGRESS',
++    });
++    await respond('job-1');
++
++    expect(screen.queryByTestId('import-processing')).not.toBeInTheDocument();
++    expect(screen.getByTestId('import-result-table')).toBeInTheDocument();
++    expect(screen.getByTestId('import-summary')).toHaveTextContent(
++      '"passed":1,"failed":0,"processed":1'
++    );
++    expect(screen.getByTestId('confirm-import')).toBeInTheDocument();
++  });
++
++  it('shows the error when another job message follows the early FAILED', async () => {
++    const respond = delayNextImportResponse();
++    renderTeamsImportForm();
++    await selectFileAndStartPreview();
++
++    await emitCsvImportChannel({
++      jobId: 'other-job',
++      status: 'IN_PROGRESS',
++    });
++    await emitCsvImportChannel({
++      jobId: 'job-1',
++      status: 'FAILED',
++      error: 'Boom',
++    });
++    await emitCsvImportChannel({
++      jobId: 'other-job',
++      status: 'COMPLETED',
++      result: otherJobResult,
++    });
++    await respond('job-1');
++
++    expect(showErrorToast).toHaveBeenCalledWith('Boom');
++    expect(screen.queryByTestId('import-processing')).not.toBeInTheDocument();
++    expect(screen.getByTestId('active-step')).toHaveTextContent('0');
++    expect(screen.getByTestId('members-import-footer')).toBeInTheDocument();
++    expect(screen.queryByTestId('import-result-table')).not.toBeInTheDocument();
++  });
++
++  it('shows the success screen when another job message follows the early import COMPLETED', async () => {
++    renderTeamsImportForm();
++    await selectFileAndStartPreview();
++    await emitCsvImportChannel({
++      jobId: 'job-1',
++      status: 'COMPLETED',
++      result: successResult,
++    });
++
++    const respond = delayNextImportResponse();
++    await act(async () => {
++      fireEvent.click(screen.getByTestId('confirm-import'));
++    });
++
++    await emitCsvImportChannel({
++      jobId: 'other-job',
++      status: 'IN_PROGRESS',
++    });
++    await emitCsvImportChannel({
++      jobId: 'job-2',
++      status: 'COMPLETED',
++      result: successResult,
++    });
++    await emitCsvImportChannel({
++      jobId: 'other-job',
++      status: 'IN_PROGRESS',
++    });
++    await respond('job-2');
++
++    expect(screen.queryByTestId('import-processing')).not.toBeInTheDocument();
++    expect(screen.getByTestId('import-success')).toBeInTheDocument();
++  });
++
++  it('does not show early results of other jobs as its own', async () => {
++    const respond = delayNextImportResponse();
++    renderTeamsImportForm();
++    await selectFileAndStartPreview();
++
++    await emitCsvImportChannel({
++      jobId: 'other-job',
++      status: 'COMPLETED',
++      result: otherJobResult,
++    });
++    await emitCsvImportChannel({
++      jobId: 'another-job',
++      status: 'FAILED',
++      error: 'Other boom',
++    });
++    await respond('job-1');
++
++    expect(showErrorToast).not.toHaveBeenCalled();
++    expect(screen.getByTestId('import-processing')).toBeInTheDocument();
++    expect(screen.queryByTestId('import-result-table')).not.toBeInTheDocument();
++
++    await emitCsvImportChannel({
++      jobId: 'job-1',
++      status: 'COMPLETED',
++      result: successResult,
++    });
++
++    expect(screen.queryByTestId('import-processing')).not.toBeInTheDocument();
++    expect(screen.getByTestId('import-summary')).toHaveTextContent(
++      '"passed":1,"failed":0,"processed":1'
++    );
++  });
++
+   it('renders the stepper with the upload step active', () => {
+     render(
+       <MembersImportForm
