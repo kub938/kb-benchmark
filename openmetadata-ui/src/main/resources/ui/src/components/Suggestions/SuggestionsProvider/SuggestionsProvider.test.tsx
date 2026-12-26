@@ -59,8 +59,32 @@ jest.mock('../../../rest/suggestionsAPI', () => ({
   getSuggestionsList: jest.fn(),
   getSuggestionsByUserId: jest.fn(),
   fetchSuggestionsByUserId: jest.fn(),
-  approveRejectAllSuggestions: jest.fn().mockResolvedValue({}),
+  approveRejectAllSuggestions: jest.fn(
+    jest.requireActual('../../../rest/suggestionsAPI')
+      .approveRejectAllSuggestions
+  ),
   updateSuggestionStatus: jest.fn().mockResolvedValue({}),
+}));
+
+// Accept-all runs for real, so each type finds one task and resolves it.
+jest.mock('../../../rest/axiosClient', () => ({
+  __esModule: true,
+  default: {
+    get: jest.fn().mockResolvedValue({
+      data: {
+        data: [
+          {
+            id: '1',
+            payload: { suggestionType: 'Description' },
+            status: 'Open',
+          },
+          { id: '2', payload: { suggestionType: 'Tag' }, status: 'Open' },
+        ],
+        paging: {},
+      },
+    }),
+    post: jest.fn().mockResolvedValue({ data: {} }),
+  },
 }));
 
 jest.mock('../../../context/PermissionProvider/PermissionProvider', () => ({
@@ -397,6 +421,13 @@ describe('SuggestionsProvider', () => {
   });
 
   it('handles acceptRejectAllSuggestions with active user', async () => {
+    (getSuggestionsList as jest.Mock)
+      .mockResolvedValueOnce(mockPagingResponse)
+      .mockResolvedValue({
+        data: [MOCK_SUGGESTIONS[1]],
+        paging: { total: 1, after: null, before: null },
+      });
+
     render(
       <SuggestionsProvider>
         <TestComponent />
@@ -430,7 +461,7 @@ describe('SuggestionsProvider', () => {
       );
     });
 
-    // Should optimistically remove user's suggestions
+    // Only the other user's suggestion is left
     await waitFor(() => {
       expect(screen.getByTestId('suggestions-count')).toHaveTextContent('1'); // Removed 2 user suggestions
     });
@@ -439,17 +470,22 @@ describe('SuggestionsProvider', () => {
   it('treats refs with the same user id but different names as one user', async () => {
     // getTaskCreatedBy builds a minimal ref named after task.updatedBy when the
     // expanded createdBy is missing, so one user can arrive under two names.
-    (getSuggestionsList as jest.Mock).mockResolvedValue({
-      ...mockPagingResponse,
-      data: [
-        MOCK_SUGGESTIONS[0],
-        MOCK_SUGGESTIONS[1],
-        {
-          ...MOCK_SUGGESTIONS[2],
-          createdBy: { id: '1', name: 'ingestion-bot', type: 'user' },
-        },
-      ],
-    });
+    (getSuggestionsList as jest.Mock)
+      .mockResolvedValueOnce({
+        ...mockPagingResponse,
+        data: [
+          MOCK_SUGGESTIONS[0],
+          MOCK_SUGGESTIONS[1],
+          {
+            ...MOCK_SUGGESTIONS[2],
+            createdBy: { id: '1', name: 'ingestion-bot', type: 'user' },
+          },
+        ],
+      })
+      .mockResolvedValue({
+        data: [MOCK_SUGGESTIONS[1]],
+        paging: { total: 1, after: null, before: null },
+      });
 
     render(
       <SuggestionsProvider>

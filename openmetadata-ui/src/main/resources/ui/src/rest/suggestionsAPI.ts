@@ -230,34 +230,71 @@ export const updateSuggestionStatus = async (
   return { data: result } as AxiosResponse;
 };
 
+// Every page is read before anything is resolved, so resolving does not move the cursor.
+// A page can come back empty and still be followed by more.
+const getAllOpenSuggestionTasks = async (
+  userId: string,
+  entityFQN: string,
+  suggestionType: SuggestionType
+): Promise<Task[]> => {
+  const tasks: Task[] = [];
+  let after: string | undefined;
+
+  do {
+    const response = await APIClient.get<PagingResponse<Task[]>>(
+      TASKS_BASE_URL,
+      {
+        params: {
+          aboutEntity: entityFQN,
+          type: TaskEntityType.Suggestion,
+          suggestionType:
+            suggestionType === SuggestionType.SuggestDescription
+              ? 'Description'
+              : 'Tag',
+          status: TaskEntityStatus.Open,
+          createdById: userId,
+          limit: 100,
+          after,
+          fields: SUGGESTION_FIELDS,
+        },
+      }
+    );
+
+    tasks.push(...response.data.data);
+    after = response.data.paging?.after;
+  } while (after);
+
+  return tasks;
+};
+
 export const approveRejectAllSuggestions = async (
   userId: string,
   entityFQN: string,
   suggestionType: SuggestionType,
   action: SuggestionAction
-): Promise<AxiosResponse> => {
-  const response = await APIClient.get<PagingResponse<Task[]>>(TASKS_BASE_URL, {
-    params: {
-      aboutEntity: entityFQN,
-      type: TaskEntityType.Suggestion,
-      status: TaskEntityStatus.Open,
-      createdById: userId,
-      limit: 100,
-      fields: SUGGESTION_FIELDS,
-    },
-  });
+): Promise<
+  AxiosResponse<{ resolvedSuggestions: Suggestion[]; failedCount: number }>
+> => {
+  const tasks = await getAllOpenSuggestionTasks(
+    userId,
+    entityFQN,
+    suggestionType
+  );
 
   const resolutionType =
     action === SuggestionAction.Accept
       ? TaskResolutionType.Approved
       : TaskResolutionType.Rejected;
 
-  const filteredTasks = response.data.data.filter(
+  const filteredTasks = tasks.filter(
     (task) =>
       mapSuggestionTypeFromPayload(
         task.payload as Record<string, unknown> | undefined
       ) === suggestionType
   );
+
+  const resolvedSuggestions: Suggestion[] = [];
+  let failedCount = 0;
 
   // Resolve sequentially to avoid optimistic-lock version conflicts on the entity.
   for (const task of filteredTasks) {
@@ -271,10 +308,13 @@ export const approveRejectAllSuggestions = async (
         : tagLabelsValue;
 
     // Mirror Promise.allSettled behavior: one failure must not block remaining tasks.
-    await resolveTask(task.id, { resolutionType, newValue }).catch(
-      () => undefined
-    );
+    try {
+      await resolveTask(task.id, { resolutionType, newValue });
+      resolvedSuggestions.push(suggestion);
+    } catch {
+      failedCount += 1;
+    }
   }
 
-  return { data: {} } as AxiosResponse;
+  return { data: { resolvedSuggestions, failedCount } } as AxiosResponse;
 };

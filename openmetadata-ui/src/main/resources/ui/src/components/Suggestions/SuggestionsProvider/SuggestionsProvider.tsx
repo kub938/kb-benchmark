@@ -210,38 +210,42 @@ const SuggestionsProvider = ({
         setLoadingReject(true);
       }
       try {
-        const promises = [
+        const resolvedSuggestions: Suggestion[] = [];
+        let hasFailure = false;
+
+        // One type at a time: both can change the same entity.
+        for (const suggestionType of [
           SuggestionType.SuggestDescription,
           SuggestionType.SuggestTagLabel,
-        ].map((suggestionType) =>
-          approveRejectAllSuggestions(
-            activeUser.id ?? '',
-            entityFqn,
-            suggestionType,
-            status
-          )
-        );
-
-        await Promise.allSettled(promises);
-
-        const userSuggestionsToRemove = selectedUserSuggestions.combinedData;
-
-        const updatedSuggestions = suggestions.filter(
-          (s) =>
-            !userSuggestionsToRemove.some(
-              (userSuggestion) => userSuggestion.id === s.id
-            )
-        );
-
-        if (isEmpty(updatedSuggestions)) {
-          await fetchSuggestions(undefined, true);
-        } else {
-          setSuggestions(updatedSuggestions);
-          setSuggestionLimit(suggestionLimit - userSuggestionsToRemove.length);
+        ]) {
+          try {
+            const { data } = await approveRejectAllSuggestions(
+              activeUser.id ?? '',
+              entityFqn,
+              suggestionType,
+              status
+            );
+            resolvedSuggestions.push(...data.resolvedSuggestions);
+            hasFailure = hasFailure || data.failedCount > 0;
+          } catch {
+            // Reported below; the other type is still processed.
+            hasFailure = true;
+          }
         }
 
+        if (hasFailure) {
+          showErrorToast(
+            t('server.entity-updating-error', {
+              entity: t('label.suggestion-lowercase-plural'),
+            })
+          );
+        }
+
+        // What is still open is known only to the server.
+        await fetchSuggestions(undefined, true);
+
         if (status === SuggestionAction.Accept) {
-          userSuggestionsToRemove.forEach((suggestion) => {
+          resolvedSuggestions.forEach((suggestion) => {
             publish('updateDetails', suggestion);
           });
           void refreshEntityDetails();
@@ -254,16 +258,7 @@ const SuggestionsProvider = ({
         setLoadingReject(false);
       }
     },
-    [
-      activeUser,
-      entityFqn,
-      selectedUserSuggestions,
-      suggestions,
-      suggestionLimit,
-      fetchSuggestions,
-      publish,
-      refreshEntityDetails,
-    ]
+    [activeUser, entityFqn, fetchSuggestions, publish, refreshEntityDetails]
   );
 
   useEffect(() => {
