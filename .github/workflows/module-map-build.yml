@@ -71,7 +71,7 @@ jobs:
         with:
           path: .tool
           persist-credentials: false
-          sparse-checkout: .github/kb
+          sparse-checkout: .claude/skills/module-map-writer
       - uses: actions/download-artifact@v8
         with:
           name: map-tasks
@@ -79,8 +79,9 @@ jobs:
       - name: 준비
         run: |
           find . -path ./.git -prune -o -path ./.tool -prune -o \( -name .claude -o -name .mcp.json -o -name CLAUDE.md -o -name CLAUDE.local.md -o -name AGENTS.md \) -prune -exec rm -rf {} +
-          mkdir -p .task
-          cp "$RUNNER_TEMP/tasks/${{ matrix.batch }}/modules.md" .tool/.github/kb/MODULE_PROMPT.md .task/
+          mkdir -p .task .claude/skills
+          cp "$RUNNER_TEMP/tasks/${{ matrix.batch }}/modules.md" .task/
+          cp -R .tool/.claude/skills/module-map-writer .claude/skills/
           rm -rf .tool
       - name: Claude 설명
         id: claude
@@ -88,7 +89,7 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ github.token }}
-          prompt: .task/MODULE_PROMPT.md 를 읽고 공통 규칙과 1번을 따라 .task/modules.md 의 모든 모듈 설명을 쓰세요.
+          prompt: .claude/skills/module-map-writer/SKILL.md 를 읽고 1번을 따라 .task/modules.md 의 모든 모듈 설명을 쓰세요.
           claude_args: |
             --model claude-sonnet-5-5
             --permission-mode default
@@ -126,7 +127,6 @@ jobs:
           mkdir -p "$RUNNER_TEMP/desc" .task
           python3 .github/kb/module_map.py collect "$RUNNER_TEMP/desc" module-map | tee -a "$GITHUB_STEP_SUMMARY"
           python3 .github/kb/module_map.py areas module-map .task | tee areas.json
-          cp .github/kb/MODULE_PROMPT.md .task/
           echo "AREAS=$(jq .areas areas.json)" >> "$GITHUB_ENV"
       - name: Claude 영역 설명
         id: claude
@@ -135,7 +135,7 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ github.token }}
-          prompt: .task/MODULE_PROMPT.md 를 읽고 공통 규칙과 1번의 영역 설명 부분만 따라 .task/areas.md 의 모든 영역 설명을 .task/areas.json 에 쓰세요. 모듈 설명은 쓰지 않습니다.
+          prompt: .claude/skills/module-map-writer/SKILL.md 를 읽고 2번을 따라 .task/areas.md 의 모든 영역 설명을 쓰세요.
           claude_args: |
             --model claude-sonnet-5-5
             --permission-mode default
