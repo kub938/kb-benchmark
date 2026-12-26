@@ -218,6 +218,8 @@ const TestSuiteDetail = () => {
     onDescriptionUpdate,
     handleDisplayNameChange,
     handleTestSuiteUpdate,
+    canRestorePermission,
+    handleRestore,
   } = useTestSuiteDetailsPage();
 
   // Consumer via the hook's raw `testSuitePermissions: OperationPermission` field, mirroring
@@ -285,6 +287,8 @@ const TestSuiteDetail = () => {
       return (
         <div className="tw:w-full">
           <TestSuitePipelineTab
+            // Remount on delete state change so restored pipelines are refetched
+            key={String(testSuite?.deleted)}
             deleted={testSuite?.deleted}
             testSuite={testSuite}
             onPipelinesChange={handlePipelinesChange}
@@ -450,6 +454,7 @@ const TestSuiteDetail = () => {
                   afterDeleteAction={afterDeleteAction}
                   allowSoftDelete={false}
                   canDelete={permissions.hasDeletePermission}
+                  canRestore={canRestorePermission}
                   deleted={testSuite?.deleted}
                   displayName={getEntityName(testSuite)}
                   editDisplayNamePermission={flags.canEditDisplayName}
@@ -458,6 +463,7 @@ const TestSuiteDetail = () => {
                   entityType={EntityType.TEST_SUITE}
                   extraDropdownContent={extraDropdownContent}
                   onEditDisplayName={handleDisplayNameChange}
+                  onRestoreEntity={handleRestore}
                 />
               </Box>
             </Box>

@@ -70,6 +70,7 @@ import {
   addTestCasesToLogicalTestSuiteBulk,
   getListTestCaseBySearch,
   ListTestCaseParamsBySearch,
+  restoreTestSuite,
   updateTestSuiteById,
 } from '../../../rest/testAPI';
 import { getTestCaseExportFilters } from '../../../utils/DataQuality/DataQualityPureUtils';
@@ -77,7 +78,7 @@ import { getEntityName } from '../../../utils/EntityNameUtils';
 import observabilityRouterClassBase from '../../../utils/ObservabilityRouterClassBase';
 import { checkPermission } from '../../../utils/PermissionsUtils';
 import { ExtraTestCaseDropdownOptions } from '../../../utils/TestCaseUtils';
-import { showErrorToast } from '../../../utils/ToastUtils';
+import { showErrorToast, showSuccessToast } from '../../../utils/ToastUtils';
 import { TEST_CASE_LIST_REFRESH_MAX_ATTEMPTS } from '../TestSuiteDetailsPage.constants';
 import { UseTestSuiteDetailsPageResult } from '../TestSuiteDetailsPage.interface';
 import {
@@ -702,6 +703,36 @@ export const useTestSuiteDetailsPage = (): UseTestSuiteDetailsPageResult => {
     [testSuite, saveAndUpdateTestSuiteData, queryClient, testSuiteQueryKey]
   );
 
+  const handleRestore = useCallback(async () => {
+    if (!testSuiteId) {
+      return false;
+    }
+
+    try {
+      const response = await restoreTestSuite(testSuiteId);
+
+      // The restore response omits the fields fetched with the suite (owners,
+      // domains, tests), so merge it over the cached value.
+      queryClient.setQueryData<TestSuite>(testSuiteQueryKey, (cached) => ({
+        ...cached,
+        ...response,
+      }));
+      // Restoring the suite also restores its ingestion pipelines.
+      queryClient.invalidateQueries({
+        queryKey: testSuiteIngestionPipelinesQueryKey(testSuiteFQN),
+      });
+      showSuccessToast(
+        t('server.restore-entity-success', { entity: t('label.test-suite') })
+      );
+
+      return true;
+    } catch (error) {
+      showErrorToast(error as AxiosError);
+
+      return false;
+    }
+  }, [testSuiteId, testSuiteFQN, testSuiteQueryKey, queryClient, t]);
+
   const handleTestCasePaging = useCallback(
     ({ currentPage }: PagingHandlerParams) => {
       if (currentPage) {
@@ -811,5 +842,7 @@ export const useTestSuiteDetailsPage = (): UseTestSuiteDetailsPageResult => {
     onDescriptionUpdate,
     handleDisplayNameChange,
     handleTestSuiteUpdate,
+    canRestorePermission: canEditAll,
+    handleRestore,
   };
 };

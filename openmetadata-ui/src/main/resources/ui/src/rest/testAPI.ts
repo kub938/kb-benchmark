@@ -529,6 +529,15 @@ export const updateTestSuiteById = async (id: string, data: Operation[]) => {
   return response.data;
 };
 
+export const restoreTestSuite = async (id: string) => {
+  const response = await APIClient.put<
+    RestoreRequestType,
+    AxiosResponse<TestSuite>
+  >(`${testSuiteUrl}/restore`, { id });
+
+  return response.data;
+};
+
 export const getDataQualityReport = async (
   params: DataQualityReportParamsType
 ) => {
