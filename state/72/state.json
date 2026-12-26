@@ -1,14 +1,19 @@
 {
   "issue": 72,
   "revision": 1,
-  "status": "waiting_review",
+  "status": "approved",
   "code_repo": "open-metadata/OpenMetadata",
   "code_sha": "98652e9b5b12c87fcdf67e82eee490190160b5c0",
   "doc": "docs/issues/72-openlineage-wrong-catalog-table.html",
   "doc_url": "https://kub938.github.io/kb-benchmark/issues/72-openlineage-wrong-catalog-table.html",
   "solution_doc": "docs/solutions/72-openlineage-wrong-catalog-table.html",
   "solution_url": "https://kub938.github.io/kb-benchmark/solutions/72-openlineage-wrong-catalog-table.html",
-  "approved": null,
+  "approved": {
+    "at": "2026-12-26T10:24:07Z",
+    "revision": 1,
+    "request": "",
+    "test_hashes_sha256": "94c5ab2cc2e92787eb86e26e296f48a4d625b7c7bb3e6479d472a443d2fec1c0"
+  },
   "comment_id": 8085362549,
   "blocked": ""
 }
