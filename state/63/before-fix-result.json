@@ -1,0 +1,248 @@
+{
+ "mode": "before-fix",
+ "outcome": "accepted",
+ "tests": [
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/SystemRepositoryEmailPasswordTest.java",
+   "name": "firstSaveOfForgedFernetPasswordIsRejected",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-1"
+   ],
+   "description": "서버 키로 복호화할 수 없는 fernet: 비밀번호는 처음 저장, 갱신, PATCH 모두 비밀번호를 노출하지 않는 400 오류로 거절되고 DB에 쓰이지 않습니다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "Expected jakarta.ws.rs.WebApplicationException to be thrown, but nothing was thrown.\norg.opentest4j.AssertionFailedError: Expected jakarta.ws.rs.WebApplicationException to be thrown, but nothing was thrown.\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)\n\tat org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)\n\tat org.openmetadata.service.jdbi3.SystemRepositoryEmailPasswordTest.assertRejected(SystemRepositoryEmailPasswordTest.java:206)\n\tat org.openmetadata.service.jdbi3.SystemRepositoryEmailPasswordTest.firstSaveOfForgedFernetPasswordIsRejected(SystemRepositoryEmailPasswordTest.java:92)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "firstSaveOfForgedFernetPasswordIsRejected",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/SystemRepositoryEmailPasswordTest.java",
+   "name": "updateToForgedFernetPasswordIsRejected",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-1"
+   ],
+   "description": "서버 키로 복호화할 수 없는 fernet: 비밀번호는 처음 저장, 갱신, PATCH 모두 비밀번호를 노출하지 않는 400 오류로 거절되고 DB에 쓰이지 않습니다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "Expected jakarta.ws.rs.WebApplicationException to be thrown, but nothing was thrown.\norg.opentest4j.AssertionFailedError: Expected jakarta.ws.rs.WebApplicationException to be thrown, but nothing was thrown.\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)\n\tat org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)\n\tat org.openmetadata.service.jdbi3.SystemRepositoryEmailPasswordTest.assertRejected(SystemRepositoryEmailPasswordTest.java:206)\n\tat org.openmetadata.service.jdbi3.SystemRepositoryEmailPasswordTest.updateToForgedFernetPasswordIsRejected(SystemRepositoryEmailPasswordTest.java:101)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "updateToForgedFernetPasswordIsRejected",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/SystemRepositoryEmailPasswordTest.java",
+   "name": "patchToForgedFernetPasswordIsRejected",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-1"
+   ],
+   "description": "서버 키로 복호화할 수 없는 fernet: 비밀번호는 처음 저장, 갱신, PATCH 모두 비밀번호를 노출하지 않는 400 오류로 거절되고 DB에 쓰이지 않습니다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "Expected jakarta.ws.rs.WebApplicationException to be thrown, but nothing was thrown.\norg.opentest4j.AssertionFailedError: Expected jakarta.ws.rs.WebApplicationException to be thrown, but nothing was thrown.\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)\n\tat org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)\n\tat org.openmetadata.service.jdbi3.SystemRepositoryEmailPasswordTest.assertRejected(SystemRepositoryEmailPasswordTest.java:206)\n\tat org.openmetadata.service.jdbi3.SystemRepositoryEmailPasswordTest.patchToForgedFernetPasswordIsRejected(SystemRepositoryEmailPasswordTest.java:110)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "patchToForgedFernetPasswordIsRejected",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/SystemRepositoryEmailPasswordTest.java",
+   "name": "tokenOfAnotherKeyIsRejected",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-1"
+   ],
+   "description": "서버 키로 복호화할 수 없는 fernet: 비밀번호는 처음 저장, 갱신, PATCH 모두 비밀번호를 노출하지 않는 400 오류로 거절되고 DB에 쓰이지 않습니다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "Expected jakarta.ws.rs.WebApplicationException to be thrown, but nothing was thrown.\norg.opentest4j.AssertionFailedError: Expected jakarta.ws.rs.WebApplicationException to be thrown, but nothing was thrown.\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)\n\tat org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)\n\tat org.openmetadata.service.jdbi3.SystemRepositoryEmailPasswordTest.assertRejected(SystemRepositoryEmailPasswordTest.java:206)\n\tat org.openmetadata.service.jdbi3.SystemRepositoryEmailPasswordTest.tokenOfAnotherKeyIsRejected(SystemRepositoryEmailPasswordTest.java:120)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "tokenOfAnotherKeyIsRejected",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/SystemRepositoryEmailPasswordTest.java",
+   "name": "newPasswordReplacesStoredForgedPassword",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-2"
+   ],
+   "description": "평문 fernet: 비밀번호가 이미 저장된 서버에서도 새 비밀번호를 PUT이나 PATCH로 저장하면 성공하고 암호화되어 저장됩니다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "Unexpected exception thrown: com.macasaet.fernet.IllegalTokenException: Not enough bits to generate a Token\norg.opentest4j.AssertionFailedError: Unexpected exception thrown: com.macasaet.fernet.IllegalTokenException: Not enough bits to generate a Token\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)\n\tat org.junit.jupiter.api.AssertDoesNotThrow.createAssertionFailedError(AssertDoesNotThrow.java:84)\n\tat org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:75)\n\tat org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:58)\n\tat org.junit.jupiter.api.Assertions.assertDoesNotThrow(Assertions.java:3259)\n\tat org.openmetadata.service.jdbi3.SystemRepositoryEmailPasswordTest.newPasswordReplacesStoredForgedPassword(SystemRepositoryEmailPasswordTest.java:129)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)\nCaused by: com.macasaet.fernet.IllegalTokenException: Not enough bits to generate a Token\n\tat com.macasaet.fernet.Token.fromBytes(Token.java:121)\n\tat com.macasaet.fernet.Token.fromString(Token.java:165)\n\tat org.openmetadata.service.fernet.Fernet.decrypt(Fernet.java:124)\n\tat org.openmetadata.service.jdbi3.SystemRepository.decryptEmailSetting(SystemRepository.java:1231)\n\tat org.openmetadata.service.jdbi3.SystemRepository.preserveEmailSettings(SystemRepository.java:770)\n\tat org.openmetadata.service.jdbi3.SystemRepository.createOrUpdate(SystemRepository.java:650)\n\tat org.openmetadata.service.jdbi3.SystemRepositoryEmailPasswordTest.lambda$newPasswordReplacesStoredForgedPassword$4(SystemRepositoryEmailPasswordTest.java:130)\n\tat org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:71)\n\t... 9 more",
+   "cases": [
+    {
+     "name": "newPasswordReplacesStoredForgedPassword",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/SystemRepositoryEmailPasswordTest.java",
+   "name": "patchWithNewPasswordReplacesStoredForgedPassword",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-2"
+   ],
+   "description": "평문 fernet: 비밀번호가 이미 저장된 서버에서도 새 비밀번호를 PUT이나 PATCH로 저장하면 성공하고 암호화되어 저장됩니다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "Unexpected exception thrown: com.macasaet.fernet.IllegalTokenException: Not enough bits to generate a Token\norg.opentest4j.AssertionFailedError: Unexpected exception thrown: com.macasaet.fernet.IllegalTokenException: Not enough bits to generate a Token\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)\n\tat org.junit.jupiter.api.AssertDoesNotThrow.createAssertionFailedError(AssertDoesNotThrow.java:84)\n\tat org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:75)\n\tat org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:58)\n\tat org.junit.jupiter.api.Assertions.assertDoesNotThrow(Assertions.java:3259)\n\tat org.openmetadata.service.jdbi3.SystemRepositoryEmailPasswordTest.patchWithNewPasswordReplacesStoredForgedPassword(SystemRepositoryEmailPasswordTest.java:139)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)\nCaused by: com.macasaet.fernet.IllegalTokenException: Not enough bits to generate a Token\n\tat com.macasaet.fernet.Token.fromBytes(Token.java:121)\n\tat com.macasaet.fernet.Token.fromString(Token.java:165)\n\tat org.openmetadata.service.fernet.Fernet.decrypt(Fernet.java:124)\n\tat org.openmetadata.service.jdbi3.SystemRepository.decryptEmailSetting(SystemRepository.java:1231)\n\tat org.openmetadata.service.jdbi3.SystemRepository.preserveEmailSettings(SystemRepository.java:770)\n\tat org.openmetadata.service.jdbi3.SystemRepository.patchSetting(SystemRepository.java:707)\n\tat org.openmetadata.service.jdbi3.SystemRepositoryEmailPasswordTest.lambda$patchWithNewPasswordReplacesStoredForgedPassword$5(SystemRepositoryEmailPasswordTest.java:139)\n\tat org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:71)\n\t... 9 more",
+   "cases": [
+    {
+     "name": "patchWithNewPasswordReplacesStoredForgedPassword",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/SystemRepositoryEmailPasswordTest.java",
+   "name": "maskedPasswordOverStoredForgedPasswordIsRejected",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-3"
+   ],
+   "description": "깨진 비밀번호가 저장된 상태에서 비밀번호를 새로 넣지 않고 저장하면 400 오류가 나고 DB는 바뀌지 않습니다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "Unexpected exception type thrown, expected: <jakarta.ws.rs.WebApplicationException> but was: <com.macasaet.fernet.IllegalTokenException>\norg.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <jakarta.ws.rs.WebApplicationException> but was: <com.macasaet.fernet.IllegalTokenException>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:67)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)\n\tat org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)\n\tat org.openmetadata.service.jdbi3.SystemRepositoryEmailPasswordTest.assertRejected(SystemRepositoryEmailPasswordTest.java:206)\n\tat org.openmetadata.service.jdbi3.SystemRepositoryEmailPasswordTest.maskedPasswordOverStoredForgedPasswordIsRejected(SystemRepositoryEmailPasswordTest.java:148)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)\nCaused by: com.macasaet.fernet.IllegalTokenException: Not enough bits to generate a Token\n\tat com.macasaet.fernet.Token.fromBytes(Token.java:121)\n\tat com.macasaet.fernet.Token.fromString(Token.java:165)\n\tat org.openmetadata.service.fernet.Fernet.decrypt(Fernet.java:124)\n\tat org.openmetadata.service.jdbi3.SystemRepository.decryptEmailSetting(SystemRepository.java:1231)\n\tat org.openmetadata.service.jdbi3.SystemRepository.preserveEmailSettings(SystemRepository.java:770)\n\tat org.openmetadata.service.jdbi3.SystemRepository.createOrUpdate(SystemRepository.java:650)\n\tat org.openmetadata.service.jdbi3.SystemRepositoryEmailPasswordTest.lambda$maskedPasswordOverStoredForgedPasswordIsRejected$6(SystemRepositoryEmailPasswordTest.java:150)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)\n\t... 10 more",
+   "cases": [
+    {
+     "name": "maskedPasswordOverStoredForgedPasswordIsRejected",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/SystemRepositoryEmailPasswordTest.java",
+   "name": "omittedPasswordOverStoredForgedPasswordIsRejected",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-3"
+   ],
+   "description": "깨진 비밀번호가 저장된 상태에서 비밀번호를 새로 넣지 않고 저장하면 400 오류가 나고 DB는 바뀌지 않습니다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "Unexpected exception type thrown, expected: <jakarta.ws.rs.WebApplicationException> but was: <com.macasaet.fernet.IllegalTokenException>\norg.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <jakarta.ws.rs.WebApplicationException> but was: <com.macasaet.fernet.IllegalTokenException>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:67)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)\n\tat org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)\n\tat org.openmetadata.service.jdbi3.SystemRepositoryEmailPasswordTest.assertRejected(SystemRepositoryEmailPasswordTest.java:206)\n\tat org.openmetadata.service.jdbi3.SystemRepositoryEmailPasswordTest.omittedPasswordOverStoredForgedPasswordIsRejected(SystemRepositoryEmailPasswordTest.java:159)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)\nCaused by: com.macasaet.fernet.IllegalTokenException: Not enough bits to generate a Token\n\tat com.macasaet.fernet.Token.fromBytes(Token.java:121)\n\tat com.macasaet.fernet.Token.fromString(Token.java:165)\n\tat org.openmetadata.service.fernet.Fernet.decrypt(Fernet.java:124)\n\tat org.openmetadata.service.jdbi3.SystemRepository.decryptEmailSetting(SystemRepository.java:1231)\n\tat org.openmetadata.service.jdbi3.SystemRepository.preserveEmailSettings(SystemRepository.java:770)\n\tat org.openmetadata.service.jdbi3.SystemRepository.createOrUpdate(SystemRepository.java:650)\n\tat org.openmetadata.service.jdbi3.SystemRepositoryEmailPasswordTest.lambda$omittedPasswordOverStoredForgedPasswordIsRejected$7(SystemRepositoryEmailPasswordTest.java:160)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)\n\t... 10 more",
+   "cases": [
+    {
+     "name": "omittedPasswordOverStoredForgedPasswordIsRejected",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/SystemRepositoryEmailPasswordTest.java",
+   "name": "patchKeepingStoredForgedPasswordIsRejected",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-3"
+   ],
+   "description": "깨진 비밀번호가 저장된 상태에서 비밀번호를 새로 넣지 않고 저장하면 400 오류가 나고 DB는 바뀌지 않습니다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "Unexpected exception type thrown, expected: <jakarta.ws.rs.WebApplicationException> but was: <com.macasaet.fernet.IllegalTokenException>\norg.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <jakarta.ws.rs.WebApplicationException> but was: <com.macasaet.fernet.IllegalTokenException>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:67)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)\n\tat org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)\n\tat org.openmetadata.service.jdbi3.SystemRepositoryEmailPasswordTest.assertRejected(SystemRepositoryEmailPasswordTest.java:206)\n\tat org.openmetadata.service.jdbi3.SystemRepositoryEmailPasswordTest.patchKeepingStoredForgedPasswordIsRejected(SystemRepositoryEmailPasswordTest.java:167)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)\nCaused by: com.macasaet.fernet.IllegalTokenException: Not enough bits to generate a Token\n\tat com.macasaet.fernet.Token.fromBytes(Token.java:121)\n\tat com.macasaet.fernet.Token.fromString(Token.java:165)\n\tat org.openmetadata.service.fernet.Fernet.decrypt(Fernet.java:124)\n\tat org.openmetadata.service.jdbi3.SystemRepository.decryptEmailSetting(SystemRepository.java:1231)\n\tat org.openmetadata.service.jdbi3.SystemRepository.preserveEmailSettings(SystemRepository.java:770)\n\tat org.openmetadata.service.jdbi3.SystemRepository.patchSetting(SystemRepository.java:707)\n\tat org.openmetadata.service.jdbi3.SystemRepositoryEmailPasswordTest.lambda$patchKeepingStoredForgedPasswordIsRejected$8(SystemRepositoryEmailPasswordTest.java:168)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)\n\t... 10 more",
+   "cases": [
+    {
+     "name": "patchKeepingStoredForgedPasswordIsRejected",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/SystemRepositoryEmailPasswordTest.java",
+   "name": "plainPasswordIsStoredEncrypted",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-4"
+   ],
+   "description": "일반 비밀번호는 지금처럼 암호화되어 저장됩니다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "plainPasswordIsStoredEncrypted",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/SystemRepositoryEmailPasswordTest.java",
+   "name": "maskedPasswordKeepsStoredPassword",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-5"
+   ],
+   "description": "암호화되어 저장된 비밀번호는 마스크로 보내거나 생략하고 다른 항목만 바꿔 저장해도 그대로 유지됩니다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "maskedPasswordKeepsStoredPassword",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/SystemRepositoryEmailPasswordTest.java",
+   "name": "omittedPasswordKeepsStoredPassword",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-5"
+   ],
+   "description": "암호화되어 저장된 비밀번호는 마스크로 보내거나 생략하고 다른 항목만 바꿔 저장해도 그대로 유지됩니다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "omittedPasswordKeepsStoredPassword",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/SystemRepositoryEmailPasswordTest.java",
+   "name": "patchOfAnotherFieldKeepsStoredPassword",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-5"
+   ],
+   "description": "암호화되어 저장된 비밀번호는 마스크로 보내거나 생략하고 다른 항목만 바꿔 저장해도 그대로 유지됩니다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "patchOfAnotherFieldKeepsStoredPassword",
+     "status": "passed"
+    }
+   ]
+  }
+ ],
+ "other_failures_in_test_files": [],
+ "related": {
+  "files": [],
+  "count": 0,
+  "new_failures": [],
+  "known_failures": []
+ },
+ "rejected_reasons": []
+}

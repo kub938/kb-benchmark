@@ -1,0 +1,61 @@
+{
+  "unsupported": "",
+  "tests": [
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/SystemRepositoryEmailPasswordTest.java",
+      "names": [
+        "firstSaveOfForgedFernetPasswordIsRejected",
+        "updateToForgedFernetPasswordIsRejected",
+        "patchToForgedFernetPasswordIsRejected",
+        "tokenOfAnotherKeyIsRejected"
+      ],
+      "criteria": ["AC-1"],
+      "before_fix": "fail",
+      "description": "서버 키로 복호화할 수 없는 fernet: 비밀번호는 처음 저장, 갱신, PATCH 모두 비밀번호를 노출하지 않는 400 오류로 거절되고 DB에 쓰이지 않습니다.",
+      "expected_failure": "오류 없이 저장되어 400 예외가 발생하지 않습니다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/SystemRepositoryEmailPasswordTest.java",
+      "names": [
+        "newPasswordReplacesStoredForgedPassword",
+        "patchWithNewPasswordReplacesStoredForgedPassword"
+      ],
+      "criteria": ["AC-2"],
+      "before_fix": "fail",
+      "description": "평문 fernet: 비밀번호가 이미 저장된 서버에서도 새 비밀번호를 PUT이나 PATCH로 저장하면 성공하고 암호화되어 저장됩니다.",
+      "expected_failure": "저장된 값을 복호화하다 예외가 나서 assertDoesNotThrow가 실패합니다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/SystemRepositoryEmailPasswordTest.java",
+      "names": [
+        "maskedPasswordOverStoredForgedPasswordIsRejected",
+        "omittedPasswordOverStoredForgedPasswordIsRejected",
+        "patchKeepingStoredForgedPasswordIsRejected"
+      ],
+      "criteria": ["AC-3"],
+      "before_fix": "fail",
+      "description": "깨진 비밀번호가 저장된 상태에서 비밀번호를 새로 넣지 않고 저장하면 400 오류가 나고 DB는 바뀌지 않습니다.",
+      "expected_failure": "400 오류 대신 복호화 예외가 발생합니다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/SystemRepositoryEmailPasswordTest.java",
+      "names": ["plainPasswordIsStoredEncrypted"],
+      "criteria": ["AC-4"],
+      "before_fix": "pass",
+      "description": "일반 비밀번호는 지금처럼 암호화되어 저장됩니다.",
+      "expected_failure": "수정 전에도 통과합니다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/SystemRepositoryEmailPasswordTest.java",
+      "names": [
+        "maskedPasswordKeepsStoredPassword",
+        "omittedPasswordKeepsStoredPassword",
+        "patchOfAnotherFieldKeepsStoredPassword"
+      ],
+      "criteria": ["AC-5"],
+      "before_fix": "pass",
+      "description": "암호화되어 저장된 비밀번호는 마스크로 보내거나 생략하고 다른 항목만 바꿔 저장해도 그대로 유지됩니다.",
+      "expected_failure": "수정 전에도 통과합니다."
+    }
+  ]
+}
