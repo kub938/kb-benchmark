@@ -1,0 +1,11 @@
+{
+  "title": "정책 권한 조회에서 모든 정책의 인가를 각각 평가",
+  "summary": "`GET /v1/permissions/policies` 가 `OperationContext` 하나를 모든 정책 ID 에 재사용해, 첫 정책이 허용되면 이후 정책의 거부·허용 규칙을 평가하지 않았습니다. 정책마다 `OperationContext` 를 새로 만들도록 고쳐, 볼 수 없는 정책이 하나라도 있으면 순서와 상관없이 403 이 됩니다. 두 번째 이후 정책에 대해 이전에는 200 이던 요청이 403 으로 바뀔 수 있습니다.",
+  "changes": [
+    {
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/resources/permissions/PermissionsResource.java",
+      "change": "getPermissionForPolicies 의 OperationContext 생성을 ID 루프 안으로 옮겼습니다."
+    }
+  ],
+  "plan_differences": []
+}
