@@ -1,0 +1,9 @@
+{
+  "title": "단위 없는 freshness SLA 가 품질 규칙과 다를 때 서버 오류 대신 충돌로 보고",
+  "summary": "충돌 메시지를 만들 때 단위 없는 refresh frequency 를 `24 (no unit)` 형태로 표현해, 가져오기와 미리보기의 NullPointerException 을 없앴습니다. SLA 값은 단위를 채우지 않고 그대로 유지합니다. SLA 검증은 단위 없는 refresh frequency 를 평가하지 않고 그 이유를 메시지로 남깁니다.",
+  "changes": [
+    { "path": "openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSFreshness.java", "change": "`describe` 가 단위 없는 `RefreshFrequency` 도 간격과 `(no unit)` 문구로 만들게 했습니다." },
+    { "path": "openmetadata-service/src/main/java/org/openmetadata/service/datacontract/sla/SlaCheck.java", "change": "refresh frequency 에 단위가 없으면 충족 여부를 비워 두고 평가하지 않은 이유를 메모에 남기게 했습니다." }
+  ],
+  "plan_differences": []
+}

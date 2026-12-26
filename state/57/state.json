@@ -1,7 +1,7 @@
 {
   "issue": 57,
   "revision": 1,
-  "status": "approved",
+  "status": "pr_opened",
   "code_repo": "open-metadata/OpenMetadata",
   "code_sha": "98652e9b5b12c87fcdf67e82eee490190160b5c0",
   "doc": "docs/issues/57-odcs-freshness-sla-missing-unit-500.html",
@@ -15,5 +15,6 @@
     "test_hashes_sha256": "2cf7b4e1aec7257904028d90e52fb68b07d754113846cee5ff67a3f5fce083ea"
   },
   "comment_id": 8084523103,
-  "blocked": ""
+  "blocked": "",
+  "pr_number": 78
 }
