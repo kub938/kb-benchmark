@@ -1,0 +1,41 @@
+{
+  "verdict": "merge",
+  "summary": "머지해도 됩니다. 용어나 데이터 계약 처리 중 하나라도 실패하면 예외가 MigrationWorkflow 까지 전달되어 데이터 마이그레이션 완료 기록과 버전 기록이 모두 남지 않고, 다음 일반 migrate 실행 때 v1104 가 다시 실행됩니다. 두 처리가 모두 실패할 때 용어 쪽 예외가 가려지는 낮은 심각도의 문제만 있습니다.",
+  "criteria": [
+    {
+      "id": "AC-1",
+      "met": true,
+      "reason": "건수 조회가 migrateGlossaryTermEntityExtensionStatus 의 try 안에 있고 catch 가 로그 후 `throw e` 한다. 진입 메서드는 데이터 계약 처리를 finally 에서 실행하므로 용어 쪽이 실패해도 시도되며, 그 뒤 예외가 호출자에게 전달된다."
+    },
+    {
+      "id": "AC-2",
+      "met": true,
+      "reason": "migrateDataContractEntityExtensionStatus 의 catch 도 `throw e` 하고, 진입 메서드에는 예외를 삼키는 catch 가 더 이상 없다."
+    },
+    {
+      "id": "AC-3",
+      "met": true,
+      "reason": "네 개의 배치 메서드(용어·데이터 계약 × MySQL·Postgres)는 execute() 의 예외를 잡지 않아 위의 catch 를 거쳐 그대로 올라간다. mysql/v1104 와 postgres/v1104 의 Migration.runDataMigration 은 @SneakyThrows 라 예외를 바꾸거나 숨기지 않는다. MigrationWorkflow 는 recordDataMigration 을 건너뛰고, 일반 실행에서는 예외를 다시 던져 updateMigrationStepInDB 도 실행하지 않는다."
+    },
+    {
+      "id": "AC-4",
+      "met": true,
+      "reason": "건수 조회와 UPDATE 의 SQL, 배치 반복 조건은 바뀌지 않았다. 대상이 0건이면 0 을 반환하고, 오류가 없으면 두 처리를 차례로 마친 뒤 이전과 같은 요약 로그를 남기고 끝난다."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "low",
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/migration/utils/v1104/MigrationUtil.java",
+      "line": 25,
+      "problem": "finally 안의 데이터 계약 처리가 예외를 던지면 try 에서 난 용어 처리 예외를 덮어쓰며, 덮인 예외는 suppressed 로도 남지 않는다.",
+      "scenario": "용어 UPDATE 도중 DB 연결이 끊기면 이어지는 데이터 계약 건수 조회도 실패한다. 이때 MigrationWorkflow 와 migrate 명령의 최종 오류에는 뒤따른 데이터 계약 쪽 오류만 나오고, 처음 원인은 앞쪽의 '✗ FAILED migrating entity_extension for glossaryTerm status' 로그에서 찾아야 한다. 마이그레이션이 실패로 끝나 재시도되는 동작에는 영향이 없다.",
+      "suggestion": "용어 처리 예외를 잡아 둔 뒤 데이터 계약 처리를 시도하고, 그것도 실패하면 addSuppressed 로 붙여 처음 예외를 던진다."
+    }
+  ],
+  "manual_checks": [
+    "실제 MySQL 과 Postgres 에서 v1104 실행 중 잠금 시간 초과를 일으켜 migrate 가 실패로 끝나는지, 다시 실행하면 남은 기록이 옮겨지고 용어와 데이터 계약의 이전 버전 조회가 정상인지 확인한다. 추가된 테스트는 모두 Handle 을 mock 으로 쓰며, 실제 SQL 과 재실행은 확인하지 않는다.",
+    "`migrate --force` 에서는 실패해도 다음 단계로 진행해 버전 기록이 남는다(계획에 적힌 기존 동작). 이후 버전까지 실행되면 일반 실행에서 v1104 가 재시도되지 않으므로, --force 를 쓰는 운영 절차가 있다면 실패 로그를 확인해야 한다.",
+    "이미 실패가 완료로 기록되고 1.10.4 보다 높은 버전까지 올라간 설치는 이 수정만으로 복구되지 않는다. 계획에서 범위 밖으로 가정한 사항이므로, 별도 복구가 필요한지 결정한다."
+  ]
+}
