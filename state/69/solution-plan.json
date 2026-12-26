@@ -1,0 +1,63 @@
+{
+  "cause": "테스트 결과를 저장한 뒤 테스트 케이스 상태를 맞추는 `syncTestCaseStatus` 가 `testCaseResult`, `testCaseStatus` 만 바꾸면서도 비교할 필드를 제한하지 않은 갱신기를 쓴다 (openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestCaseResultRepository.java:364-371). 그래서 `tags` 까지 비교·검증한다 (openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java:13009-13017, 13310). 이 `tags` 는 검색 색인용으로 읽으면서 테이블·컬럼에서 상속된 태그가 합쳐진 값이다 (openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestCaseRepository.java:819-838). 검증 때 용어가 가진 태그까지 풀리면서 테이블 태그와 배타 충돌이 나 400 이 된다.",
+  "summary": "테스트 결과를 저장할 때는 테스트 케이스의 상태와 최신 결과만 갱신하고, 태그를 비롯한 다른 항목은 검사하거나 바꾸지 않도록 합니다.",
+  "solution": "상태 동기화에 쓰는 갱신기에 비교 대상을 `testCaseStatus`, `testCaseResult` 두 필드로 지정한다. 태그는 지금처럼 읽어서 검색 문서에는 그대로 남기되, 쓰기 단계의 비교·검증·저장에서는 제외한다. 태그 검증 규칙과 태그 상속 방식은 바꾸지 않는다.",
+  "steps": [
+    "`TestCaseResultRepository` 에 상태 동기화가 바꾸는 필드 이름(`testCaseStatus`, `testCaseResult`)을 상수 `Set<String>` 으로 정의한다.",
+    "`syncTestCaseStatus` 에서 `getUpdater` 로 만든 갱신기에 `setPatchedFields` 로 그 상수를 지정한 뒤 `updateWithOptimisticLocking()` 또는 `update()` 를 실행한다.",
+    "`TEST_CASE_INDEX_FIELDS` 는 그대로 두어 검색 문서에 상속 태그, 소유자, 팔로워가 계속 담기게 한다."
+  ],
+  "files": [
+    {
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestCaseResultRepository.java",
+      "change": "`syncTestCaseStatus` 의 갱신기가 `testCaseStatus`, `testCaseResult` 만 비교하도록 `setPatchedFields` 를 지정한다.",
+      "reason": "상태 동기화가 바꾸지 않는 `tags` 를 비교·검증하는 것이 400 의 직접 원인이다.",
+      "new": false
+    }
+  ],
+  "impact": [
+    "결과 추가뿐 아니라 결과 수정(PATCH)과 삭제도 같은 상태 동기화를 타므로 함께 고쳐진다. 낙관적 잠금 재시도가 끝난 뒤의 `update()` 경로에도 같은 제한이 적용된다.",
+    "갱신기의 `tags` 외 다른 필드 비교도 건너뛴다. 동기화는 두 필드만 바꾸므로 저장되는 값과 변경 기록은 같아야 한다. 지금은 매번 실행되는 `dataQualityDimension` 관계의 삭제 후 재등록도 건너뛴다.",
+    "갱신 뒤 검색 색인에 넘기는 테스트 케이스 객체에는 상속 태그가 그대로 남는다. 색인 문서의 태그가 유지되는지 확인한다.",
+    "`EntityRepository` 와 `TagLabelUtil` 은 바꾸지 않으므로 다른 엔티티의 태그 검증은 그대로다."
+  ],
+  "criteria": [
+    {
+      "id": "AC-1",
+      "text": "테이블에 배타적 분류의 태그(`Data Security.Internal`)가 있고 테스트 대상 컬럼에 같은 분류의 다른 태그(`Data Security.Confidential`)를 가진 용어가 붙은 상황에서 테스트 결과를 저장하면, 상호 배타 오류 없이 테스트 케이스의 상태와 최신 결과가 그 결과 값으로 갱신되어야 한다."
+    },
+    {
+      "id": "AC-2",
+      "text": "상속된 태그가 있는 테스트 케이스의 결과를 저장하면, 테스트 케이스의 태그는 검사되지 않고 추가되거나 삭제되지도 않아야 하며 변경 기록에 `tags` 가 없어야 한다."
+    },
+    {
+      "id": "AC-3",
+      "text": "AC-1 과 같은 태그 상황에서 저장된 결과를 수정하거나 삭제해 상태를 다시 맞추면, 오류 없이 테스트 케이스 상태가 남아 있는 최신 결과를 따라야 한다."
+    },
+    {
+      "id": "AC-4",
+      "text": "상속 태그가 있는 테스트 케이스의 결과를 저장한 뒤, 검색 색인 갱신에 넘어가는 테스트 케이스에는 상속 태그가 그대로 있어야 한다."
+    },
+    {
+      "id": "AC-5",
+      "text": "이미 더 새로운 결과가 저장된 테스트 케이스에 더 오래된 결과를 저장하면, 테스트 케이스의 상태와 최신 결과는 바뀌지 않아야 한다."
+    }
+  ],
+  "alternatives": [
+    {
+      "option": "상태 동기화에서 테스트 케이스를 읽을 때 `tags` 를 빼기",
+      "reason": "갱신 뒤 색인에 쓰는 객체에서 태그가 빠지거나 다시 채우는 과정에 의존하게 되어 검색 문서가 달라질 위험이 있다."
+    },
+    {
+      "option": "`inheritTags` 의 충돌 필터가 용어가 가진 태그까지 풀어 걸러내기",
+      "reason": "읽기 결과에 보이는 태그가 달라지고, 결과 저장이 태그를 검사하지 않아야 한다는 기대를 만족하지 못한다."
+    },
+    {
+      "option": "`updateTags` 에서 태그가 바뀌지 않았으면 배타 검증을 건너뛰기",
+      "reason": "모든 엔티티의 태그 검증 동작이 바뀌어 영향 범위가 너무 크다."
+    }
+  ],
+  "policy_questions": [
+    "같은 태그 상황에서 테스트 케이스 자체를 수정(PATCH/PUT, 검사 쿼리 저장 등)해도 상속 태그가 검증되어 같은 오류가 날 수 있다(코드 흐름상 추정, 재현하지 않음). 이슈는 결과 저장만 다루므로 이번에는 고치지 않는다고 가정했다. 함께 고쳐야 하면 알려 주세요."
+  ]
+}

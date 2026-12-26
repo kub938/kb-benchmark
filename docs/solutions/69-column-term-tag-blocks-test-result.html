@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>해결 방안: 컬럼의 용어 태그가 테이블 태그와 다르면 테스트 결과를 저장할 수 없음</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+  .review-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .review-table th, .review-table td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+  .review-table th { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .scroll { overflow-x: auto; }
+  details.code { margin: 12px 0; } details.code summary { cursor: pointer; font-weight: 600; overflow-wrap: anywhere; }
+  .diff-add { background: rgba(46,160,67,.16); display: inline-block; min-width: 100%; }
+  .diff-del { background: rgba(209,36,47,.14); display: inline-block; min-width: 100%; }
+  .nowrap { white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta"><span><a href="https://github.com/kub938/kb-benchmark/issues/69">이슈 #69</a></span><span><a href="https://kub938.github.io/kb-benchmark/issues/69-column-term-tag-blocks-test-result.html">이슈 설명 문서</a></span><span>분석한 코드 <a href="https://github.com/open-metadata/OpenMetadata/tree/98652e9b5b12c87fcdf67e82eee490190160b5c0"><code>98652e9b5</code></a></span></div>
+  <h1>해결 방안: 컬럼의 용어 태그가 테이블 태그와 다르면 테스트 결과를 저장할 수 없음</h1>
+<h2>해결 방안</h2>
+<div class="card"><dl><dt>원인</dt><dd>테스트 결과를 저장한 뒤 테스트 케이스 상태를 맞추는 `syncTestCaseStatus` 가 `testCaseResult`, `testCaseStatus` 만 바꾸면서도 비교할 필드를 제한하지 않은 갱신기를 쓴다 (openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestCaseResultRepository.java:364-371). 그래서 `tags` 까지 비교·검증한다 (openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java:13009-13017, 13310). 이 `tags` 는 검색 색인용으로 읽으면서 테이블·컬럼에서 상속된 태그가 합쳐진 값이다 (openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestCaseRepository.java:819-838). 검증 때 용어가 가진 태그까지 풀리면서 테이블 태그와 배타 충돌이 나 400 이 된다.</dd><dt>해결 방안</dt><dd>상태 동기화에 쓰는 갱신기에 비교 대상을 `testCaseStatus`, `testCaseResult` 두 필드로 지정한다. 태그는 지금처럼 읽어서 검색 문서에는 그대로 남기되, 쓰기 단계의 비교·검증·저장에서는 제외한다. 태그 검증 규칙과 태그 상속 방식은 바꾸지 않는다.</dd><dt>구현 순서</dt><dd><ol><li>`TestCaseResultRepository` 에 상태 동기화가 바꾸는 필드 이름(`testCaseStatus`, `testCaseResult`)을 상수 `Set&lt;String&gt;` 으로 정의한다.</li><li>`syncTestCaseStatus` 에서 `getUpdater` 로 만든 갱신기에 `setPatchedFields` 로 그 상수를 지정한 뒤 `updateWithOptimisticLocking()` 또는 `update()` 를 실행한다.</li><li>`TEST_CASE_INDEX_FIELDS` 는 그대로 두어 검색 문서에 상속 태그, 소유자, 팔로워가 계속 담기게 한다.</li></ol></dd></dl></div>
+<div class="card hot"><h3>승인하기 전에 정해 주세요</h3><ul><li>같은 태그 상황에서 테스트 케이스 자체를 수정(PATCH/PUT, 검사 쿼리 저장 등)해도 상속 태그가 검증되어 같은 오류가 날 수 있다(코드 흐름상 추정, 재현하지 않음). 이슈는 결과 저장만 다루므로 이번에는 고치지 않는다고 가정했다. 함께 고쳐야 하면 알려 주세요.</li></ul></div>
+<div class="card"><h3>바꿀 파일</h3><div class="scroll"><table class="review-table"><tr><th>파일</th><th>바꿀 내용</th><th>이유</th></tr><tr><td><code>openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestCaseResultRepository.java</code></td><td>`syncTestCaseStatus` 의 갱신기가 `testCaseStatus`, `testCaseResult` 만 비교하도록 `setPatchedFields` 를 지정한다.</td><td>상태 동기화가 바꾸지 않는 `tags` 를 비교·검증하는 것이 400 의 직접 원인이다.</td></tr></table></div></div>
+<div class="card"><h3>영향을 받는 곳</h3><ul><li>결과 추가뿐 아니라 결과 수정(PATCH)과 삭제도 같은 상태 동기화를 타므로 함께 고쳐진다. 낙관적 잠금 재시도가 끝난 뒤의 `update()` 경로에도 같은 제한이 적용된다.</li><li>갱신기의 `tags` 외 다른 필드 비교도 건너뛴다. 동기화는 두 필드만 바꾸므로 저장되는 값과 변경 기록은 같아야 한다. 지금은 매번 실행되는 `dataQualityDimension` 관계의 삭제 후 재등록도 건너뛴다.</li><li>갱신 뒤 검색 색인에 넘기는 테스트 케이스 객체에는 상속 태그가 그대로 남는다. 색인 문서의 태그가 유지되는지 확인한다.</li><li>`EntityRepository` 와 `TagLabelUtil` 은 바꾸지 않으므로 다른 엔티티의 태그 검증은 그대로다.</li></ul></div>
+<details class="code"><summary>고르지 않은 방법</summary><ul><li>상태 동기화에서 테스트 케이스를 읽을 때 `tags` 를 빼기 → 갱신 뒤 색인에 쓰는 객체에서 태그가 빠지거나 다시 채우는 과정에 의존하게 되어 검색 문서가 달라질 위험이 있다.</li><li>`inheritTags` 의 충돌 필터가 용어가 가진 태그까지 풀어 걸러내기 → 읽기 결과에 보이는 태그가 달라지고, 결과 저장이 태그를 검사하지 않아야 한다는 기대를 만족하지 못한다.</li><li>`updateTags` 에서 태그가 바뀌지 않았으면 배타 검증을 건너뛰기 → 모든 엔티티의 태그 검증 동작이 바뀌어 영향 범위가 너무 크다.</li></ul></details>
+<h2>통과 기준</h2><div class="card"><div class="scroll"><table class="review-table"><tr><th>기준</th><th>내용</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>테이블에 배타적 분류의 태그(`Data Security.Internal`)가 있고 테스트 대상 컬럼에 같은 분류의 다른 태그(`Data Security.Confidential`)를 가진 용어가 붙은 상황에서 테스트 결과를 저장하면, 상호 배타 오류 없이 테스트 케이스의 상태와 최신 결과가 그 결과 값으로 갱신되어야 한다.</td></tr><tr><td><span class="nowrap">AC-2</span></td><td>상속된 태그가 있는 테스트 케이스의 결과를 저장하면, 테스트 케이스의 태그는 검사되지 않고 추가되거나 삭제되지도 않아야 하며 변경 기록에 `tags` 가 없어야 한다.</td></tr><tr><td><span class="nowrap">AC-3</span></td><td>AC-1 과 같은 태그 상황에서 저장된 결과를 수정하거나 삭제해 상태를 다시 맞추면, 오류 없이 테스트 케이스 상태가 남아 있는 최신 결과를 따라야 한다.</td></tr><tr><td><span class="nowrap">AC-4</span></td><td>상속 태그가 있는 테스트 케이스의 결과를 저장한 뒤, 검색 색인 갱신에 넘어가는 테스트 케이스에는 상속 태그가 그대로 있어야 한다.</td></tr><tr><td><span class="nowrap">AC-5</span></td><td>이미 더 새로운 결과가 저장된 테스트 케이스에 더 오래된 결과를 저장하면, 테스트 케이스의 상태와 최신 결과는 바뀌지 않아야 한다.</td></tr></table></div></div>
+<h2>테스트 코드</h2><div class="card">테스트를 쓰고 수정 전 코드에서 실패하는지 확인하고 있습니다. 끝나면 이 자리에 테스트 코드와 검토 버튼이 생깁니다. 이 화면은 저절로 바뀌지 않으므로 새로고침해 주세요.</div>
+  <footer>이 문서는 이슈를 분석한 시점의 코드를 기준으로 한다.</footer>
+</main>
+</body>
+</html>
