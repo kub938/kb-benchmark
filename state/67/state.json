@@ -1,14 +1,19 @@
 {
   "issue": 67,
   "revision": 1,
-  "status": "waiting_review",
+  "status": "approved",
   "code_repo": "open-metadata/OpenMetadata",
   "code_sha": "98652e9b5b12c87fcdf67e82eee490190160b5c0",
   "doc": "docs/issues/67-reserved-iri-domain-range-owl-export.html",
   "doc_url": "https://kub938.github.io/kb-benchmark/issues/67-reserved-iri-domain-range-owl-export.html",
   "solution_doc": "docs/solutions/67-reserved-iri-domain-range-owl-export.html",
   "solution_url": "https://kub938.github.io/kb-benchmark/solutions/67-reserved-iri-domain-range-owl-export.html",
-  "approved": null,
+  "approved": {
+    "at": "2026-12-26T10:22:50Z",
+    "revision": 1,
+    "request": "",
+    "test_hashes_sha256": "d315eb3547517db648d653b6bbcd60ff51c133504e28d9fc9d8e5f11de817d42"
+  },
   "comment_id": 8085064977,
   "blocked": ""
 }
