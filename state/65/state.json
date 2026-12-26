@@ -1,7 +1,7 @@
 {
   "issue": 65,
   "revision": 1,
-  "status": "approved",
+  "status": "pr_opened",
   "code_repo": "open-metadata/OpenMetadata",
   "code_sha": "98652e9b5b12c87fcdf67e82eee490190160b5c0",
   "doc": "docs/issues/65-asset-health-only-first-pipeline.html",
@@ -15,5 +15,6 @@
     "test_hashes_sha256": "087e390316dc7f69464b7bf0e27aac5dd7988bf83ecd7aa5cc7099acb41feafb"
   },
   "comment_id": 8084813574,
-  "blocked": ""
+  "blocked": "",
+  "pr_number": 84
 }
