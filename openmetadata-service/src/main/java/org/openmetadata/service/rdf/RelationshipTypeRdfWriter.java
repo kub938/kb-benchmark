@@ -23,6 +23,7 @@ import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.Property;
 import org.apache.jena.rdf.model.RDFNode;
 import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.Statement;
 import org.apache.jena.vocabulary.DCTerms;
 import org.apache.jena.vocabulary.OWL2;
 import org.apache.jena.vocabulary.RDF;
@@ -40,7 +41,8 @@ import org.openmetadata.service.rdf.OwlEntityDeclarations.EntityKind;
  * own meaning: its edges are written as they are, so an {@code rdfs:subClassOf} edge is a subclass
  * axiom and an {@code rdfs:seeAlso} edge an annotation. Such a type never becomes an {@code
  * owl:ObjectProperty} with characteristics, and other types never declare it as their inverse,
- * chain member or disjoint property; OWL 2 DL forbids all of these on reserved vocabulary. See
+ * chain member or disjoint property; OWL 2 DL forbids all of these on reserved vocabulary. Built-in
+ * RDF, RDFS, OWL and XSD IRIs named in a domain or range are left out of the projection. See
  * ADR:2026-10-11-glossary-ontology-projection-is-owl2-dl-with-one-class-iri-rule.
  */
 @Slf4j
@@ -66,13 +68,42 @@ final class RelationshipTypeRdfWriter {
     property.addProperty(RDFS.label, type.getDisplayName());
     addLiteral(property, RDFS.comment, type.getDescription());
     addCharacteristics(property, type.getCharacteristics());
-    addClassReferences(model, property, RDFS.domain, type.getDomain());
-    addClassReferences(model, property, RDFS.range, type.getRange());
+    addClassReferences(model, property, type, RDFS.domain, type.getDomain());
+    addClassReferences(model, property, type, RDFS.range, type.getRange());
     setOrEmpty(type.getDisjointWith())
         .forEach(reference -> addDisjointProperty(model, property, type, reference));
     addInverse(model, property, type);
     addPropertyChain(model, property, type);
     addDeprecation(model, property, type);
+  }
+
+  /**
+   * Applies the built-in domain and range rule to preserved import triples, which are merged into an
+   * export without passing through {@link #write}. Only triples about a projected object property
+   * are removed, so a datatype property keeps its XSD range.
+   */
+  void omitBuiltInClassReferences(final Model annex) {
+    allTypes.stream()
+        .map(type -> type.getRdfPredicate().toString())
+        .filter(predicate -> !OwlEntityDeclarations.isReservedVocabulary(predicate))
+        .map(annex::createResource)
+        .forEach(
+            property -> {
+              omitBuiltInObjects(annex, property, RDFS.domain);
+              omitBuiltInObjects(annex, property, RDFS.range);
+            });
+  }
+
+  private static void omitBuiltInObjects(
+      final Model annex, final Resource property, final Property predicate) {
+    final List<Statement> builtIns =
+        annex.listStatements(property, predicate, (RDFNode) null).toList().stream()
+            .filter(statement -> statement.getObject().isURIResource())
+            .filter(
+                statement ->
+                    OwlEntityDeclarations.isBuiltIn(statement.getObject().asResource().getURI()))
+            .toList();
+    annex.remove(builtIns);
   }
 
   private static void addCharacteristics(
@@ -85,12 +116,23 @@ final class RelationshipTypeRdfWriter {
   private static void addClassReferences(
       final Model model,
       final Resource property,
+      final RelationshipType type,
       final Property predicate,
       final Set<SemanticReference> references) {
     for (final SemanticReference reference : setOrEmpty(references)) {
-      final Resource referencedClass = model.createResource(reference.getIri().toString());
-      OwlEntityDeclarations.declare(model, referencedClass, EntityKind.CLASS);
-      property.addProperty(predicate, referencedClass);
+      final String iri = reference.getIri().toString();
+      if (OwlEntityDeclarations.isBuiltIn(iri)) {
+        LOG.warn(
+            "Relationship type '{}' names built-in vocabulary <{}> in its {}; the ontology"
+                + " projection omits it",
+            type.getName(),
+            iri,
+            predicate.getLocalName());
+      } else {
+        final Resource referencedClass = model.createResource(iri);
+        OwlEntityDeclarations.declare(model, referencedClass, EntityKind.CLASS);
+        property.addProperty(predicate, referencedClass);
+      }
     }
   }
 
