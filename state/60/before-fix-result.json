@@ -1,0 +1,104 @@
+{
+ "mode": "before-fix",
+ "outcome": "accepted",
+ "tests": [
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/Database/ColumnDetailPanel/ColumnDetailPanel.entityLink.test.tsx",
+   "name": "requests status counts with the column entityLink",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-1"
+   ],
+   "description": "컬럼 상세 패널을 열면 테스트 상태 개수 요청이 `테이블::columns::컬럼` 형식의 링크로 나간다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(jest.fn()).toHaveBeenLastCalledWith(...expected)\n\nExpected: ObjectContaining {\"entityLink\": \"<#E::table::my_service.my_db.my_schema.my_table::columns::my_column>\"}\nReceived: {\"entityLink\": \"<#E::table::my_service.my_db.my_schema.my_table.my_column>\", \"fields\": [\"testCaseResult\", \"incidentId\"], \"includeAllTests\": true, \"limit\": 100}\n\nNumber of calls: 1\n\nIgnored nodes: comments, script, style\n<html\n  style=\"padding-right: 1024px; overflow: hidden;\"\n>\n  <head />\n  <body>\n    <div\n      aria-hidden=\"true\"\n    />\n    <span\n      aria-hidden=\"true\"\n      data-focus-scope-start=\"true\"\n      hidden=\"\"\n    />\n    <div\n      class=\"tw:fixed tw:inset-0 tw:z-50 tw:flex tw:min-h-dvh tw:w-full tw:items-center tw:justify-end tw:bg-overlay/50 tw:pl-6 tw:outline-hidden tw:ease-linear tw:md:pl-10\"\n      data-rac=\"\"\n      style=\"--visual-viewport-width: 0px; --visual-viewport-height: 0px; --page-width: 0px; --page-height: 0px;\"\n    >\n      <div\n        class=\"tw:inset-y-0 tw:right-0 tw:h-full tw:w-full tw:max-w-100 tw:shadow-overlay tw:transition\"\n        data-rac=\"\"\n        style=\"max-width: 40%;\"\n      >\n        <div\n          style=\"border: 0px; clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;\"\n        >\n          <button\n            aria-label=\"Dismiss\"\n            id=\"react-aria-:r1:\"\n            style=\"width: 1px; height: 1px;\"\n            tabindex=\"-1\"\n          />\n        </div>\n        <section\n          aria-labelledby=\":r0:\"\n          class=\"tw:relative tw:flex tw:size-full tw:flex-col tw:items-start tw:gap-6 tw:overflow-y-auto tw:bg-overlay-surface tw:outline-1 tw:outline-secondary_alt column-detail-panel\"\n          data-rac=\"\"\n          data-variant=\"default\"\n          role=\"dialog\"\n          tabindex=\"-1\"\n        >\n          <header\n            class=\"tw:relative tw:z-1 tw:w-full tw:px-4 tw:pt-6 tw:md:px-6 tw:pr-8\"\n            id=\":r0:\"\n          >\n            <div\n              class=\"title-section tw:w-full tw:min-w-0 tw:overflow-hidden tw:pb-0\"\n            >\n              <div\n                class=\"tw:ml-4 tw:flex tw:flex-wrap tw:items-center tw:overflow-hidden\"\n              />\n              <div\n                class=\"tw:flex tw:flex-col tw:items-start tw:gap-4 tw:overflow-hidden\"\n              >\n                <div\n                  class=\"tw:flex tw:items-center tw:justify-between tw:w-full tw:min-w-0 tw:overflow-hidden\"\n                >\n                  <div\n                    class=\"tw:flex tw:items-center tw:min-w-0 tw:overflow-hidden tw:pr-4\"\n                    style=\"flex: 1;\"\n                  >\n                    <div\n                      class=\"tw:mr-2 tw:flex tw:shrink-0 tw:h-10 tw:w-10 tw:items-center tw:justify-center tw:rounded tw:shadow-sm\"\n                    >\n                      <svg\n                        aria-hidden=\"true\"\n                        class=\"tw:text-secondary\"\n                        color=\"currentColor\"\n ",
+   "cases": [
+    {
+     "name": "requests status counts with the column entityLink",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/Database/ColumnDetailPanel/ColumnDetailPanel.entityLink.test.tsx",
+   "name": "searches test cases in the Data Quality tab with the column entityLink",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-2"
+   ],
+   "description": "컬럼 상세 패널의 Data Quality 탭을 열면 테스트 케이스 검색이 컬럼 링크로 나간다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(jest.fn()).toHaveBeenLastCalledWith(...expected)\n\nExpected: ObjectContaining {\"entityLink\": \"<#E::table::my_service.my_db.my_schema.my_table::columns::my_column>\"}\nReceived: {\"entityLink\": \"<#E::table::my_service.my_db.my_schema.my_table.my_column>\", \"fields\": \"testCaseResult,incidentId\", \"include\": \"non-deleted\", \"includeAllTests\": true, \"limit\": 50, \"q\": undefined, \"sortField\": \"testCaseResult.timestamp\", \"sortType\": \"desc\", \"testCaseType\": \"all\"}\n\nNumber of calls: 1\n\nIgnored nodes: comments, script, style\n<html\n  style=\"padding-right: 1024px; overflow: hidden;\"\n>\n  <head />\n  <body>\n    <div\n      aria-hidden=\"true\"\n    />\n    <span\n      aria-hidden=\"true\"\n      data-focus-scope-start=\"true\"\n      hidden=\"\"\n    />\n    <div\n      class=\"tw:fixed tw:inset-0 tw:z-50 tw:flex tw:min-h-dvh tw:w-full tw:items-center tw:justify-end tw:bg-overlay/50 tw:pl-6 tw:outline-hidden tw:ease-linear tw:md:pl-10\"\n      data-rac=\"\"\n      style=\"--visual-viewport-width: 0px; --visual-viewport-height: 0px; --page-width: 0px; --page-height: 0px;\"\n    >\n      <div\n        class=\"tw:inset-y-0 tw:right-0 tw:h-full tw:w-full tw:max-w-100 tw:shadow-overlay tw:transition\"\n        data-rac=\"\"\n        style=\"max-width: 40%;\"\n      >\n        <div\n          style=\"border: 0px; clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;\"\n        >\n          <button\n            aria-label=\"Dismiss\"\n            id=\"react-aria-:rd:\"\n            style=\"width: 1px; height: 1px;\"\n            tabindex=\"-1\"\n          />\n        </div>\n        <section\n          aria-labelledby=\":rc:\"\n          class=\"tw:relative tw:flex tw:size-full tw:flex-col tw:items-start tw:gap-6 tw:overflow-y-auto tw:bg-overlay-surface tw:outline-1 tw:outline-secondary_alt column-detail-panel\"\n          data-rac=\"\"\n          data-variant=\"default\"\n          role=\"dialog\"\n          tabindex=\"-1\"\n        >\n          <header\n            class=\"tw:relative tw:z-1 tw:w-full tw:px-4 tw:pt-6 tw:md:px-6 tw:pr-8\"\n            id=\":rc:\"\n          >\n            <div\n              class=\"title-section tw:w-full tw:min-w-0 tw:overflow-hidden tw:pb-0\"\n            >\n              <div\n                class=\"tw:ml-4 tw:flex tw:flex-wrap tw:items-center tw:overflow-hidden\"\n              />\n              <div\n                class=\"tw:flex tw:flex-col tw:items-start tw:gap-4 tw:overflow-hidden\"\n              >\n                <div\n                  class=\"tw:flex tw:items-center tw:justify-between tw:w-full tw:min-w-0 tw:overflow-hidden\"\n                >\n                  <div\n                    class=\"tw:flex tw:items-center tw:min-w-0 tw:overflow-hidden tw:pr-4\"\n                    style=\"flex: 1;\"\n                  >\n                    <div\n                      class=\"tw:mr-2 tw:flex tw:shrink-0 tw:h-10 tw:w-10 tw:items-center tw:justify-center tw:rounded tw:shadow-sm\"\n                    >\n                      <svg\n                   ",
+   "cases": [
+    {
+     "name": "searches test cases in the Data Quality tab with the column entityLink",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/Database/ColumnDetailPanel/ColumnDetailPanel.entityLink.test.tsx",
+   "name": "requests status counts with the nested column entityLink",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-4"
+   ],
+   "description": "중첩 컬럼은 상태 개수 요청과 Data Quality 탭 검색 모두 `::columns::parent.child` 링크를 보낸다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(jest.fn()).toHaveBeenLastCalledWith(...expected)\n\nExpected: ObjectContaining {\"entityLink\": \"<#E::table::my_service.my_db.my_schema.my_table::columns::parent.child>\"}\nReceived: {\"entityLink\": \"<#E::table::my_service.my_db.my_schema.my_table.parent.child>\", \"fields\": [\"testCaseResult\", \"incidentId\"], \"includeAllTests\": true, \"limit\": 100}\n\nNumber of calls: 1\n\nIgnored nodes: comments, script, style\n<html\n  style=\"padding-right: 1024px; overflow: hidden;\"\n>\n  <head />\n  <body>\n    <div\n      aria-hidden=\"true\"\n    />\n    <span\n      aria-hidden=\"true\"\n      data-focus-scope-start=\"true\"\n      hidden=\"\"\n    />\n    <div\n      class=\"tw:fixed tw:inset-0 tw:z-50 tw:flex tw:min-h-dvh tw:w-full tw:items-center tw:justify-end tw:bg-overlay/50 tw:pl-6 tw:outline-hidden tw:ease-linear tw:md:pl-10\"\n      data-rac=\"\"\n      style=\"--visual-viewport-width: 0px; --visual-viewport-height: 0px; --page-width: 0px; --page-height: 0px;\"\n    >\n      <div\n        class=\"tw:inset-y-0 tw:right-0 tw:h-full tw:w-full tw:max-w-100 tw:shadow-overlay tw:transition\"\n        data-rac=\"\"\n        style=\"max-width: 40%;\"\n      >\n        <div\n          style=\"border: 0px; clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;\"\n        >\n          <button\n            aria-label=\"Dismiss\"\n            id=\"react-aria-:rv:\"\n            style=\"width: 1px; height: 1px;\"\n            tabindex=\"-1\"\n          />\n        </div>\n        <section\n          aria-labelledby=\":ru:\"\n          class=\"tw:relative tw:flex tw:size-full tw:flex-col tw:items-start tw:gap-6 tw:overflow-y-auto tw:bg-overlay-surface tw:outline-1 tw:outline-secondary_alt column-detail-panel\"\n          data-rac=\"\"\n          data-variant=\"default\"\n          role=\"dialog\"\n          tabindex=\"-1\"\n        >\n          <header\n            class=\"tw:relative tw:z-1 tw:w-full tw:px-4 tw:pt-6 tw:md:px-6 tw:pr-8\"\n            id=\":ru:\"\n          >\n            <div\n              class=\"title-section tw:w-full tw:min-w-0 tw:overflow-hidden tw:pb-0\"\n            >\n              <div\n                class=\"tw:ml-4 tw:flex tw:flex-wrap tw:items-center tw:overflow-hidden\"\n              />\n              <div\n                class=\"tw:flex tw:flex-col tw:items-start tw:gap-4 tw:overflow-hidden\"\n              >\n                <div\n                  class=\"tw:flex tw:items-center tw:justify-between tw:w-full tw:min-w-0 tw:overflow-hidden\"\n                >\n                  <div\n                    class=\"tw:flex tw:items-center tw:min-w-0 tw:overflow-hidden tw:pr-4\"\n                    style=\"flex: 1;\"\n                  >\n                    <div\n                      class=\"tw:mr-2 tw:flex tw:shrink-0 tw:h-10 tw:w-10 tw:items-center tw:justify-center tw:rounded tw:shadow-sm\"\n                    >\n                      <svg\n                        aria-hidden=\"true\"\n                        class=\"tw:text-secondary\"\n                        color=\"currentCo",
+   "cases": [
+    {
+     "name": "requests status counts with the nested column entityLink",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/Database/ColumnDetailPanel/ColumnDetailPanel.entityLink.test.tsx",
+   "name": "searches test cases in the Data Quality tab with the nested column entityLink",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-4"
+   ],
+   "description": "중첩 컬럼은 상태 개수 요청과 Data Quality 탭 검색 모두 `::columns::parent.child` 링크를 보낸다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(jest.fn()).toHaveBeenLastCalledWith(...expected)\n\nExpected: ObjectContaining {\"entityLink\": \"<#E::table::my_service.my_db.my_schema.my_table::columns::parent.child>\"}\nReceived: {\"entityLink\": \"<#E::table::my_service.my_db.my_schema.my_table.parent.child>\", \"fields\": \"testCaseResult,incidentId\", \"include\": \"non-deleted\", \"includeAllTests\": true, \"limit\": 50, \"q\": undefined, \"sortField\": \"testCaseResult.timestamp\", \"sortType\": \"desc\", \"testCaseType\": \"all\"}\n\nNumber of calls: 1\n\nIgnored nodes: comments, script, style\n<html\n  style=\"padding-right: 1024px; overflow: hidden;\"\n>\n  <head />\n  <body>\n    <div\n      aria-hidden=\"true\"\n    />\n    <span\n      aria-hidden=\"true\"\n      data-focus-scope-start=\"true\"\n      hidden=\"\"\n    />\n    <div\n      class=\"tw:fixed tw:inset-0 tw:z-50 tw:flex tw:min-h-dvh tw:w-full tw:items-center tw:justify-end tw:bg-overlay/50 tw:pl-6 tw:outline-hidden tw:ease-linear tw:md:pl-10\"\n      data-rac=\"\"\n      style=\"--visual-viewport-width: 0px; --visual-viewport-height: 0px; --page-width: 0px; --page-height: 0px;\"\n    >\n      <div\n        class=\"tw:inset-y-0 tw:right-0 tw:h-full tw:w-full tw:max-w-100 tw:shadow-overlay tw:transition\"\n        data-rac=\"\"\n        style=\"max-width: 40%;\"\n      >\n        <div\n          style=\"border: 0px; clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;\"\n        >\n          <button\n            aria-label=\"Dismiss\"\n            id=\"react-aria-:r1b:\"\n            style=\"width: 1px; height: 1px;\"\n            tabindex=\"-1\"\n          />\n        </div>\n        <section\n          aria-labelledby=\":r1a:\"\n          class=\"tw:relative tw:flex tw:size-full tw:flex-col tw:items-start tw:gap-6 tw:overflow-y-auto tw:bg-overlay-surface tw:outline-1 tw:outline-secondary_alt column-detail-panel\"\n          data-rac=\"\"\n          data-variant=\"default\"\n          role=\"dialog\"\n          tabindex=\"-1\"\n        >\n          <header\n            class=\"tw:relative tw:z-1 tw:w-full tw:px-4 tw:pt-6 tw:md:px-6 tw:pr-8\"\n            id=\":r1a:\"\n          >\n            <div\n              class=\"title-section tw:w-full tw:min-w-0 tw:overflow-hidden tw:pb-0\"\n            >\n              <div\n                class=\"tw:ml-4 tw:flex tw:flex-wrap tw:items-center tw:overflow-hidden\"\n              />\n              <div\n                class=\"tw:flex tw:flex-col tw:items-start tw:gap-4 tw:overflow-hidden\"\n              >\n                <div\n                  class=\"tw:flex tw:items-center tw:justify-between tw:w-full tw:min-w-0 tw:overflow-hidden\"\n                >\n                  <div\n                    class=\"tw:flex tw:items-center tw:min-w-0 tw:overflow-hidden tw:pr-4\"\n                    style=\"flex: 1;\"\n                  >\n                    <div\n                      class=\"tw:mr-2 tw:flex tw:shrink-0 tw:h-10 tw:w-10 tw:items-center tw:justify-center tw:rounded tw:shadow-sm\"\n                    >\n                      <svg\n          ",
+   "cases": [
+    {
+     "name": "searches test cases in the Data Quality tab with the nested column entityLink",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/Database/ColumnDetailPanel/ColumnDetailPanel.entityLink.test.tsx",
+   "name": "keeps the table entityLink when the Data Quality tab shows a table",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-3"
+   ],
+   "description": "테이블을 보는 Data Quality 탭은 지금처럼 테이블 링크로 검색한다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "keeps the table entityLink when the Data Quality tab shows a table",
+     "status": "passed"
+    }
+   ]
+  }
+ ],
+ "other_failures_in_test_files": [],
+ "related": {
+  "files": [],
+  "count": 0,
+  "new_failures": [],
+  "known_failures": []
+ },
+ "rejected_reasons": []
+}

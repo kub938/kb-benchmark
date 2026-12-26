@@ -1,0 +1,40 @@
+{
+  "unsupported": "",
+  "tests": [
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/Database/ColumnDetailPanel/ColumnDetailPanel.entityLink.test.tsx",
+      "names": ["requests status counts with the column entityLink"],
+      "criteria": ["AC-1"],
+      "before_fix": "fail",
+      "description": "컬럼 상세 패널을 열면 테스트 상태 개수 요청이 `테이블::columns::컬럼` 형식의 링크로 나간다.",
+      "expected_failure": "`::columns::` 없이 `<#E::table::my_service.my_db.my_schema.my_table.my_column>` 으로 요청합니다."
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/Database/ColumnDetailPanel/ColumnDetailPanel.entityLink.test.tsx",
+      "names": ["searches test cases in the Data Quality tab with the column entityLink"],
+      "criteria": ["AC-2"],
+      "before_fix": "fail",
+      "description": "컬럼 상세 패널의 Data Quality 탭을 열면 테스트 케이스 검색이 컬럼 링크로 나간다.",
+      "expected_failure": "`<#E::table::my_service.my_db.my_schema.my_table.my_column>` 으로 검색합니다."
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/Database/ColumnDetailPanel/ColumnDetailPanel.entityLink.test.tsx",
+      "names": [
+        "requests status counts with the nested column entityLink",
+        "searches test cases in the Data Quality tab with the nested column entityLink"
+      ],
+      "criteria": ["AC-4"],
+      "before_fix": "fail",
+      "description": "중첩 컬럼은 상태 개수 요청과 Data Quality 탭 검색 모두 `::columns::parent.child` 링크를 보낸다.",
+      "expected_failure": "`<#E::table::my_service.my_db.my_schema.my_table.parent.child>` 로 요청합니다."
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/Database/ColumnDetailPanel/ColumnDetailPanel.entityLink.test.tsx",
+      "names": ["keeps the table entityLink when the Data Quality tab shows a table"],
+      "criteria": ["AC-3"],
+      "before_fix": "pass",
+      "description": "테이블을 보는 Data Quality 탭은 지금처럼 테이블 링크로 검색한다.",
+      "expected_failure": "수정 전에도 통과합니다."
+    }
+  ]
+}
