@@ -46,8 +46,6 @@ def tests(result) -> str:
     if related.get("known_failures"):
         lines.append(f"- 수정 전부터 실패하던 테스트 {len(related['known_failures'])}개는 결과에서 뺐습니다: "
                      + ", ".join(f"`{c['name']}`" for c in related["known_failures"][:5]))
-    if related.get("omitted_files"):
-        lines.append(f"- 관련 테스트가 많아 파일 {related['omitted_files']}개는 실행하지 않았습니다")
     return "\n".join(lines)
 
 

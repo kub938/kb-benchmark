@@ -56,11 +56,22 @@ jobs:
             --permission-mode default
             --allowedTools "Read,Write,Edit,Glob,Grep"
             --disallowedTools "WebFetch,WebSearch,Bash,Monitor"
-      - name: 비용 기록
+      - name: 실행 기록 모으기
         if: ${{ !cancelled() && steps.claude.outputs.execution_file != '' }}
         env:
           TRANSCRIPT: ${{ steps.claude.outputs.execution_file }}
-        run: bash "$TOOL/issue-resolution/record_cost.sh" "코드 리뷰" "$TRANSCRIPT"
+        run: |
+          bash "$TOOL/issue-resolution/record_cost.sh" "코드 리뷰" "$TRANSCRIPT"
+          mkdir -p "$RUNNER_TEMP/record"
+          cp "$TRANSCRIPT" "$RUNNER_TEMP/record/transcript.json"
+          cp .issue/code-review.json "$RUNNER_TEMP/record/" || true
+      - name: 실행 기록 올리기
+        if: ${{ !cancelled() && steps.claude.outputs.execution_file != '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: code-review-${{ inputs.issue_number }}
+          path: ${{ runner.temp }}/record
+          overwrite: true
       - name: PR 에 댓글
         env:
           GH_TOKEN: ${{ github.token }}
