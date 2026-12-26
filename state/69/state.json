@@ -1,14 +1,19 @@
 {
   "issue": 69,
   "revision": 1,
-  "status": "waiting_review",
+  "status": "approved",
   "code_repo": "open-metadata/OpenMetadata",
   "code_sha": "98652e9b5b12c87fcdf67e82eee490190160b5c0",
   "doc": "docs/issues/69-column-term-tag-blocks-test-result.html",
   "doc_url": "https://kub938.github.io/kb-benchmark/issues/69-column-term-tag-blocks-test-result.html",
   "solution_doc": "docs/solutions/69-column-term-tag-blocks-test-result.html",
   "solution_url": "https://kub938.github.io/kb-benchmark/solutions/69-column-term-tag-blocks-test-result.html",
-  "approved": null,
+  "approved": {
+    "at": "2026-12-26T10:23:28Z",
+    "revision": 1,
+    "request": "",
+    "test_hashes_sha256": "f0bcd390fe1d9fb3d2b19d715bec685a5e8d99b2b592704e886c026ce46dbdbc"
+  },
   "comment_id": 8085084735,
   "blocked": ""
 }
