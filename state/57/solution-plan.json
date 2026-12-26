@@ -1,0 +1,47 @@
+{
+  "cause": "`unit` 이 없는 freshness SLA 는 `unit == null` 인 `RefreshFrequency` 로 변환된다(openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSSlaMapper.java:135-139). 품질 규칙의 빈도는 항상 단위가 있어 두 값이 다르다고 판정되고(openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSQualityRuleImporter.java:147-149), 충돌 메시지를 만들 때 `frequency.getUnit().value()` 에서 NPE 가 난다(openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSFreshness.java:66). 저장된 SLA 를 검증하는 코드도 단위가 있다고 가정한다(openmetadata-service/src/main/java/org/openmetadata/service/datacontract/sla/SlaCheck.java:104).",
+  "summary": "단위 없는 freshness SLA 가 품질 규칙과 다르면 서버 오류 대신 충돌로 보고하고, 이렇게 가져온 계약의 SLA 검증도 오류 없이 해당 항목만 건너뛰게 합니다.",
+  "solution": "충돌 메시지를 만드는 부분이 단위 없는 빈도도 표현할 수 있게 고쳐, 품질 규칙을 '실행하지 않음'과 그 이유로 보고합니다. SLA 에 적힌 값은 지금처럼 유지하고 단위를 추측해 채우지 않습니다. 수정 후에는 이런 문서가 계약으로 저장될 수 있으므로, SLA 검증은 단위 없는 refresh frequency 를 평가하지 않고 그 이유를 메시지로 남깁니다.",
+  "steps": [
+    "`ODCSFreshness.describe` 가 `unit` 이 null 이면 간격과 '단위 없음'을 나타내는 문구(예: `24 (no unit)`)를 돌려주고, 단위가 있으면 지금과 같은 문자열을 돌려주게 한다.",
+    "`SlaCheck.checkRefreshFrequency` 가 `unit` 이 null 이면 `refreshFrequencyMet` 을 비워 두고, 단위가 없어 평가하지 않았다는 메모를 남기게 한다.",
+    "단위 없는 SLA 와 freshness 규칙을 함께 넣은 가져오기·미리보기 테스트와, 단위 없는 SLA 를 검증하는 테스트로 확인한다."
+  ],
+  "files": [
+    {
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSFreshness.java",
+      "change": "`describe` 가 `unit` 이 null 인 `RefreshFrequency` 도 문자열로 만들게 한다.",
+      "reason": "이슈의 500 오류가 나는 지점이다.",
+      "new": false
+    },
+    {
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/datacontract/sla/SlaCheck.java",
+      "change": "refresh frequency 의 `unit` 이 null 이면 평가를 건너뛰고 이유를 메모에 남긴다.",
+      "reason": "가져오기가 성공하면 단위 없는 SLA 가 저장될 수 있고, 지금 코드는 이를 검증할 때 NPE 가 난다.",
+      "new": false
+    }
+  ],
+  "impact": [
+    "가져오기: 충돌한 freshness 규칙은 실행되지 않은 규칙으로 세어져 건너뛴 규칙 수 응답 헤더에 포함된다. SLA 값과 문서의 다른 규칙은 그대로 처리된다.",
+    "미리보기: import report 의 해당 규칙이 `NOT_EXECUTED` 와 충돌 이유로 표시된다. 이 충돌 자체는 가져오기를 막지 않는다.",
+    "`dataContract.json` 스키마는 `refreshFrequency` 의 `interval` 과 `unit` 을 필수로 정의한다. 단위 없는 값이 저장 단계에서 거절되는지는 확인하지 못했으므로, 가져오기가 끝까지 성공하는지 실제 서버에서 확인해야 한다.",
+    "SLA 를 ODCS 로 내보내는 코드는 null 단위를 이미 처리한다. 계약 편집 화면은 단위 칸이 빈 상태로 보일 것으로 예상되며, 그대로 저장할 때의 동작은 확인하지 않았다.",
+    "`maxLatency` 도 단위 없이 가져올 수 있고 SLA 검증에서 같은 방식(SlaCheck.java:128)으로 NPE 가 난다. 이 이슈의 freshness 범위 밖이라 이번에는 고치지 않는다."
+  ],
+  "criteria": [
+    { "id": "AC-1", "text": "`unit` 없는 freshness SLA(값 24)와 6시간 freshness 품질 규칙이 있는 테이블 계약을 가져오거나 미리보기하면, 예외 없이 끝나고 그 규칙이 실행되지 않음으로 보고되며 이유에 SLA 값 24 와 단위가 없다는 점, 규칙 값 `6 hour(s)` 가 담겨야 한다." },
+    { "id": "AC-2", "text": "위 문서에 테스트 케이스로 만들 수 있는 다른 품질 규칙이 함께 있으면, 그 규칙은 정상 처리되고 계약의 SLA refresh frequency 는 간격 24, 단위 없음 그대로여야 한다." },
+    { "id": "AC-3", "text": "단위가 있는 freshness SLA 는 지금과 같이 동작해야 한다. 규칙과 같으면 적용됨으로, 다르면(예: SLA 24시간, 규칙 6시간) `24 hour(s)` 와 `6 hour(s)` 가 담긴 충돌 이유로 보고되어야 한다." },
+    { "id": "AC-4", "text": "단위 없는 refresh frequency 를 가진 테이블 계약의 SLA 를 갱신 기록이 있는 상태에서 검증하면, 예외 없이 끝나고 refresh frequency 충족 여부는 비어 있으며 단위가 없어 평가하지 않았다는 메시지가 있어야 한다." }
+  ],
+  "alternatives": [
+    { "option": "가져올 때 단위 없는 freshness SLA 를 버리고 경고한다", "reason": "품질 규칙의 값이 SLA 로 들어가 충돌이 보고되지 않으므로, 충돌을 결과에 보고하라는 이슈의 기대와 다르다. 문서에 적힌 값 24 도 SLA 에서 빠진다." },
+    { "option": "단위가 없으면 `hour` 같은 기본 단위를 채운다", "reason": "문서에 없는 약속을 만들어 내며, 기본 단위를 정할 근거를 코드에서 확인하지 못했다." },
+    { "option": "`describe` 만 고친다", "reason": "가져오기의 500 은 없어지지만, 저장된 계약의 SLA 검증에서 같은 원인의 NPE 가 날 수 있다." }
+  ],
+  "policy_questions": [
+    "단위 없는 freshness SLA 의 처리: 값을 단위 없이 유지하고 규칙을 충돌로 보고한다고 가정했습니다. SLA 에서 빼고 규칙 값을 적용하거나 기본 단위를 채우는 쪽을 원하는지 정해 주세요.",
+    "SLA 값과 규칙 값의 숫자가 같고 SLA 에만 단위가 없는 경우(24 와 24시간)도 충돌로 본다고 가정했습니다.",
+    "단위 없는 `maxLatency` 의 검증 오류는 이번 범위에서 제외했습니다. 함께 고치기를 원하는지 정해 주세요."
+  ]
+}

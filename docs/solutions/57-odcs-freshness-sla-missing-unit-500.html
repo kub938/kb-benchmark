@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>해결 방안: ODCS 문서의 freshness SLA에 단위가 없으면 가져오기가 500으로 실패함</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+  .review-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .review-table th, .review-table td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+  .review-table th { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .scroll { overflow-x: auto; }
+  details.code { margin: 12px 0; } details.code summary { cursor: pointer; font-weight: 600; overflow-wrap: anywhere; }
+  .diff-add { background: rgba(46,160,67,.16); display: inline-block; min-width: 100%; }
+  .diff-del { background: rgba(209,36,47,.14); display: inline-block; min-width: 100%; }
+  .nowrap { white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta"><span><a href="https://github.com/kub938/kb-benchmark/issues/57">이슈 #57</a></span><span><a href="https://kub938.github.io/kb-benchmark/issues/57-odcs-freshness-sla-missing-unit-500.html">이슈 설명 문서</a></span><span>분석한 코드 <a href="https://github.com/open-metadata/OpenMetadata/tree/98652e9b5b12c87fcdf67e82eee490190160b5c0"><code>98652e9b5</code></a></span></div>
+  <h1>해결 방안: ODCS 문서의 freshness SLA에 단위가 없으면 가져오기가 500으로 실패함</h1>
+<h2>해결 방안</h2>
+<div class="card"><dl><dt>원인</dt><dd>`unit` 이 없는 freshness SLA 는 `unit == null` 인 `RefreshFrequency` 로 변환된다(openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSSlaMapper.java:135-139). 품질 규칙의 빈도는 항상 단위가 있어 두 값이 다르다고 판정되고(openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSQualityRuleImporter.java:147-149), 충돌 메시지를 만들 때 `frequency.getUnit().value()` 에서 NPE 가 난다(openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSFreshness.java:66). 저장된 SLA 를 검증하는 코드도 단위가 있다고 가정한다(openmetadata-service/src/main/java/org/openmetadata/service/datacontract/sla/SlaCheck.java:104).</dd><dt>해결 방안</dt><dd>충돌 메시지를 만드는 부분이 단위 없는 빈도도 표현할 수 있게 고쳐, 품질 규칙을 &#x27;실행하지 않음&#x27;과 그 이유로 보고합니다. SLA 에 적힌 값은 지금처럼 유지하고 단위를 추측해 채우지 않습니다. 수정 후에는 이런 문서가 계약으로 저장될 수 있으므로, SLA 검증은 단위 없는 refresh frequency 를 평가하지 않고 그 이유를 메시지로 남깁니다.</dd><dt>구현 순서</dt><dd><ol><li>`ODCSFreshness.describe` 가 `unit` 이 null 이면 간격과 &#x27;단위 없음&#x27;을 나타내는 문구(예: `24 (no unit)`)를 돌려주고, 단위가 있으면 지금과 같은 문자열을 돌려주게 한다.</li><li>`SlaCheck.checkRefreshFrequency` 가 `unit` 이 null 이면 `refreshFrequencyMet` 을 비워 두고, 단위가 없어 평가하지 않았다는 메모를 남기게 한다.</li><li>단위 없는 SLA 와 freshness 규칙을 함께 넣은 가져오기·미리보기 테스트와, 단위 없는 SLA 를 검증하는 테스트로 확인한다.</li></ol></dd></dl></div>
+<div class="card hot"><h3>승인하기 전에 정해 주세요</h3><ul><li>단위 없는 freshness SLA 의 처리: 값을 단위 없이 유지하고 규칙을 충돌로 보고한다고 가정했습니다. SLA 에서 빼고 규칙 값을 적용하거나 기본 단위를 채우는 쪽을 원하는지 정해 주세요.</li><li>SLA 값과 규칙 값의 숫자가 같고 SLA 에만 단위가 없는 경우(24 와 24시간)도 충돌로 본다고 가정했습니다.</li><li>단위 없는 `maxLatency` 의 검증 오류는 이번 범위에서 제외했습니다. 함께 고치기를 원하는지 정해 주세요.</li></ul></div>
+<div class="card"><h3>바꿀 파일</h3><div class="scroll"><table class="review-table"><tr><th>파일</th><th>바꿀 내용</th><th>이유</th></tr><tr><td><code>openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSFreshness.java</code></td><td>`describe` 가 `unit` 이 null 인 `RefreshFrequency` 도 문자열로 만들게 한다.</td><td>이슈의 500 오류가 나는 지점이다.</td></tr><tr><td><code>openmetadata-service/src/main/java/org/openmetadata/service/datacontract/sla/SlaCheck.java</code></td><td>refresh frequency 의 `unit` 이 null 이면 평가를 건너뛰고 이유를 메모에 남긴다.</td><td>가져오기가 성공하면 단위 없는 SLA 가 저장될 수 있고, 지금 코드는 이를 검증할 때 NPE 가 난다.</td></tr></table></div></div>
+<div class="card"><h3>영향을 받는 곳</h3><ul><li>가져오기: 충돌한 freshness 규칙은 실행되지 않은 규칙으로 세어져 건너뛴 규칙 수 응답 헤더에 포함된다. SLA 값과 문서의 다른 규칙은 그대로 처리된다.</li><li>미리보기: import report 의 해당 규칙이 `NOT_EXECUTED` 와 충돌 이유로 표시된다. 이 충돌 자체는 가져오기를 막지 않는다.</li><li>`dataContract.json` 스키마는 `refreshFrequency` 의 `interval` 과 `unit` 을 필수로 정의한다. 단위 없는 값이 저장 단계에서 거절되는지는 확인하지 못했으므로, 가져오기가 끝까지 성공하는지 실제 서버에서 확인해야 한다.</li><li>SLA 를 ODCS 로 내보내는 코드는 null 단위를 이미 처리한다. 계약 편집 화면은 단위 칸이 빈 상태로 보일 것으로 예상되며, 그대로 저장할 때의 동작은 확인하지 않았다.</li><li>`maxLatency` 도 단위 없이 가져올 수 있고 SLA 검증에서 같은 방식(SlaCheck.java:128)으로 NPE 가 난다. 이 이슈의 freshness 범위 밖이라 이번에는 고치지 않는다.</li></ul></div>
+<details class="code"><summary>고르지 않은 방법</summary><ul><li>가져올 때 단위 없는 freshness SLA 를 버리고 경고한다 → 품질 규칙의 값이 SLA 로 들어가 충돌이 보고되지 않으므로, 충돌을 결과에 보고하라는 이슈의 기대와 다르다. 문서에 적힌 값 24 도 SLA 에서 빠진다.</li><li>단위가 없으면 `hour` 같은 기본 단위를 채운다 → 문서에 없는 약속을 만들어 내며, 기본 단위를 정할 근거를 코드에서 확인하지 못했다.</li><li>`describe` 만 고친다 → 가져오기의 500 은 없어지지만, 저장된 계약의 SLA 검증에서 같은 원인의 NPE 가 날 수 있다.</li></ul></details>
+<h2>통과 기준</h2><div class="card"><div class="scroll"><table class="review-table"><tr><th>기준</th><th>내용</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>`unit` 없는 freshness SLA(값 24)와 6시간 freshness 품질 규칙이 있는 테이블 계약을 가져오거나 미리보기하면, 예외 없이 끝나고 그 규칙이 실행되지 않음으로 보고되며 이유에 SLA 값 24 와 단위가 없다는 점, 규칙 값 `6 hour(s)` 가 담겨야 한다.</td></tr><tr><td><span class="nowrap">AC-2</span></td><td>위 문서에 테스트 케이스로 만들 수 있는 다른 품질 규칙이 함께 있으면, 그 규칙은 정상 처리되고 계약의 SLA refresh frequency 는 간격 24, 단위 없음 그대로여야 한다.</td></tr><tr><td><span class="nowrap">AC-3</span></td><td>단위가 있는 freshness SLA 는 지금과 같이 동작해야 한다. 규칙과 같으면 적용됨으로, 다르면(예: SLA 24시간, 규칙 6시간) `24 hour(s)` 와 `6 hour(s)` 가 담긴 충돌 이유로 보고되어야 한다.</td></tr><tr><td><span class="nowrap">AC-4</span></td><td>단위 없는 refresh frequency 를 가진 테이블 계약의 SLA 를 갱신 기록이 있는 상태에서 검증하면, 예외 없이 끝나고 refresh frequency 충족 여부는 비어 있으며 단위가 없어 평가하지 않았다는 메시지가 있어야 한다.</td></tr></table></div></div>
+<h2>테스트 코드</h2><div class="card">테스트를 쓰고 수정 전 코드에서 실패하는지 확인하고 있습니다. 끝나면 이 자리에 테스트 코드와 검토 버튼이 생깁니다. 이 화면은 저절로 바뀌지 않으므로 새로고침해 주세요.</div>
+  <footer>이 문서는 이슈를 분석한 시점의 코드를 기준으로 한다.</footer>
+</main>
+</body>
+</html>
