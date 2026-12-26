@@ -1,0 +1,63 @@
+{
+  "verdict": "merge",
+  "summary": "머지해도 됩니다. 고른 종류의 열린 제안을 커서 끝까지 모아 모두 처리하고, 화면은 서버에서 다시 불러온 목록을 보여 주므로 이슈의 재현 단계가 해결됩니다. 다만 Redis 캐시를 켠 환경에서 '+N more' 수가 잠시 틀릴 수 있고, 긴 처리 도중 다른 자산으로 이동하면 화면 표시가 섞일 수 있어 후속 수정을 권합니다.",
+  "criteria": [
+    {
+      "id": "AC-1",
+      "met": true,
+      "reason": "`getAllOpenSuggestionTasks` 가 `paging.after` 가 없을 때까지 조회하고, 그 뒤에 태스크마다 `resolveTask` 를 한 번씩 호출합니다. 조회를 모두 끝낸 뒤 처리하므로 커서가 밀리지 않습니다. 서버의 `TaskAboutVisibility.retainViewable` 은 `data` 만 줄이고 커서는 그대로 두며, 반복 조건은 `data` 길이를 보지 않으므로 빈 페이지 뒤도 처리됩니다."
+    },
+    {
+      "id": "AC-2",
+      "met": true,
+      "reason": "`suggestionType` 을 `Description` 또는 `Tag` 로 보내고, 서버의 `TaskResource.list` 와 `ListFilter` 가 이 값을 payload 조건으로 씁니다. 응답에 다른 종류가 섞여도 `mapSuggestionTypeFromPayload` 필터가 걸러 냅니다."
+    },
+    {
+      "id": "AC-3",
+      "met": true,
+      "reason": "`resolveTask` 실패는 `failedCount` 로 세고 반복을 계속합니다. `failedCount > 0` 이면 `showErrorToast` 를 부르고, `fetchSuggestions(undefined, true)` 로 서버에 열린 제안을 다시 불러와 실패한 제안이 목록에 남습니다."
+    },
+    {
+      "id": "AC-4",
+      "met": true,
+      "reason": "종류별 호출을 각각 `try/catch` 로 감싸 한 종류의 조회가 실패해도 다음 종류를 처리합니다. 이때 `hasFailure` 로 오류 토스트를 띄우고 목록은 서버에서 다시 불러옵니다."
+    },
+    {
+      "id": "AC-5",
+      "met": true,
+      "reason": "실패가 없으면 토스트 없이 다시 불러온 목록으로 교체합니다. 목록 데이터는 서버가 항상 DB 에서 읽으므로 처리된 제안은 빠지고 다른 사용자의 제안은 남습니다. 수락이면 성공한 제안마다 `updateDetails` 를 발행하고 `refreshEntityDetails` 로 상세 쿼리를 무효화합니다. 단, 건수 표시는 findings 의 첫 항목처럼 잠시 틀릴 수 있습니다."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "medium",
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.tsx",
+      "line": 245,
+      "problem": "일괄 처리 직후 다시 불러온 `paging.total` 이 처리 전 값일 수 있는데, `fetchSuggestions` 가 이 값으로 `suggestionPendingCount` 를 계산합니다. 서버의 `ListCountCache` 는 목록 건수를 최대 60초 캐시하며 생성·삭제·복원이나 `entityStatus` 변경 때만 비웁니다. 태스크를 처리하면 `status` 만 바뀌므로 비워지지 않습니다. 이전에는 남은 제안이 있으면 다시 불러오지 않아 이 문제가 드러나지 않았습니다.",
+      "scenario": "Redis 캐시를 켠 서버에서 도메인 범위 제한이 없는 사용자가 화면을 연다(전체 5건, 모두 로드됨). 60초 안에 한 사용자의 3건을 모두 수락하면, 다시 불러온 목록은 2건이지만 `total` 은 캐시된 5건이라 '+3 more' 버튼이 나타난다. 캐시가 만료되기 전에는 눌러도 추가로 나오는 제안이 없어, 처리되지 않은 제안이 남은 것처럼 보인다. Redis 를 쓰지 않으면 생기지 않는다.",
+      "suggestion": "`fetchSuggestions` 에서 첫 페이지 응답에 `paging.after` 가 없으면 더 남은 것이 없으므로 `total` 대신 `data.length` 를 쓰도록 합니다. 또는 서버에서 태스크의 `status` 가 바뀔 때 `ListCountCache.invalidate` 를 호출합니다."
+    },
+    {
+      "severity": "medium",
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.tsx",
+      "line": 245,
+      "problem": "처리가 끝난 시점에 사용자가 아직 같은 자산을 보고 있는지 확인하지 않습니다. 전에도 있던 문제지만, 이제 모든 제안을 순서대로 처리하고 설명과 태그도 차례로 처리하므로 이동할 수 있는 시간이 훨씬 길어졌습니다.",
+      "scenario": "테이블 A 에서 250건을 '모두 수락'하고 처리 중에 테이블 B 로 이동한다. 처리가 끝나면 A 의 `entityFqn` 을 잡고 있던 `fetchSuggestions` 가 A 의 제안을 B 의 제안 패널에 넣는다. 전역으로 발행된 `updateDetails` 는 B 의 `TableDetailsPageV1` 이 받는데, A 의 컬럼을 B 에서 찾지 못하면 B 의 테이블 설명이나 태그를 A 의 제안 값으로 덮어 표시한다. `refreshEntityDetails` 는 A 만 무효화하므로 B 는 다시 조회될 때까지 틀린 값이 보인다. 서버 데이터는 바뀌지 않는다.",
+      "suggestion": "현재 `entityFqn` 을 ref 로 들고 있다가, 처리를 시작할 때의 값과 다르거나 언마운트됐으면 `fetchSuggestions` 와 `publish` 를 건너뜁니다. A 의 쿼리 무효화는 그대로 두면 됩니다."
+    },
+    {
+      "severity": "low",
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider/SuggestionsProvider.tsx",
+      "line": 248,
+      "problem": "성공한 제안마다 `updateDetails` 를 발행하는데, `DirectoryDetailsPage`, `FileDetailsPage`, `SpreadsheetDetailsPage`, `WorksheetDetailsPage` 는 이벤트 하나마다 자산 상세를 다시 조회합니다. 이전에는 화면에 로드된 제안 수만큼만 발행했지만 이제는 처리된 전체 수만큼 발행합니다.",
+      "scenario": "워크시트에서 제안 250건을 모두 수락하면 처리가 끝난 순간 같은 상세 조회 요청 250개가 한꺼번에 나간다. 결과 값은 같지만 서버와 브라우저에 불필요한 부하가 생긴다.",
+      "suggestion": "이 페이지들의 구독 콜백을 debounce 하거나, 일괄 처리에서는 제안 목록을 담은 이벤트를 한 번만 발행합니다."
+    }
+  ],
+  "manual_checks": [
+    "실제 서버에서 한 사용자의 제안을 100개 넘게(가능하면 설명과 태그를 섞어) 만들고 '모두 수락'과 '모두 거절'을 각각 실행한 뒤, 새로고침해도 다시 나타나지 않는지 확인합니다.",
+    "수백 건을 처리할 때 걸리는 시간과 버튼 로딩 표시가 받아들일 만한지 확인합니다. 진행률은 표시되지 않습니다.",
+    "처리 중에는 누른 버튼만 비활성화됩니다. '모두 수락' 처리 중에 '모두 거절'을 누르면 두 작업이 겹쳐 실행되는데(전부터 있던 동작), 처리 시간이 길어진 만큼 막을 필요가 있는지 판단합니다.",
+    "컬럼이 많은 테이블에서 화면에 로드되지 않았던 컬럼의 제안까지 수락한 뒤, 컬럼 설명과 태그가 새로고침 없이 맞게 보이는지 확인합니다."
+  ]
+}
