@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>해결 방안: admin 사용자가 없는 서버에서 Context Center의 메모리 추출이 실패함</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+  .review-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .review-table th, .review-table td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+  .review-table th { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .scroll { overflow-x: auto; }
+  details.code { margin: 12px 0; } details.code summary { cursor: pointer; font-weight: 600; overflow-wrap: anywhere; }
+  .diff-add { background: rgba(46,160,67,.16); display: inline-block; min-width: 100%; }
+  .diff-del { background: rgba(209,36,47,.14); display: inline-block; min-width: 100%; }
+  .nowrap { white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta"><span><a href="https://github.com/kub938/kb-benchmark/issues/73">이슈 #73</a></span><span><a href="https://kub938.github.io/kb-benchmark/issues/73-memory-extraction-fails-without-admin.html">이슈 설명 문서</a></span><span>분석한 코드 <a href="https://github.com/open-metadata/OpenMetadata/tree/98652e9b5b12c87fcdf67e82eee490190160b5c0"><code>98652e9b5</code></a></span></div>
+  <h1>해결 방안: admin 사용자가 없는 서버에서 Context Center의 메모리 추출이 실패함</h1>
+<h2>해결 방안</h2>
+<div class="card"><dl><dt>원인</dt><dd>추출기는 새 메모리의 `updatedBy` 를 사용자 존재 여부와 관계없이 `admin` 으로 두고 `owners` 는 비워 둔다(openmetadata-service/src/main/java/org/openmetadata/service/context/center/ContextMemoryExtractor.java:224). 저장할 때 `setCreatorAsDefaultOwner` 가 그 이름의 사용자를 조회해 소유자로 삼는데, `admin` 사용자가 없으면 `EntityNotFoundException` 이 그대로 전파되어 저장이 실패한다(openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ContextMemoryRepository.java:748-756). 앞 단계의 작성자 검사는 `admin` 을 이름만으로 특권 작성자로 인정하므로 통과한다(openmetadata-service/src/main/java/org/openmetadata/service/resources/context/ContextMemoryWriteAccess.java:74-77). `MemoryCopy` 가 만드는 복사본도 `updatedBy=admin` 에 소유자 없이 같은 생성 경로를 탄다(openmetadata-service/src/main/java/org/openmetadata/service/context/center/MemoryCopy.java:45).</dd><dt>해결 방안</dt><dd>새 메모리의 기본 소유자를 정할 때 작성자 사용자를 찾지 못하면 예외를 던지지 않고 소유자를 비워 둔 채 저장합니다. 작성자 사용자가 있으면 지금처럼 그 사용자가 소유자가 되고, 소유자를 직접 정한 메모리는 그대로 둡니다. 일반 작성자는 그 앞의 작성자 검사에서 이미 사용자 조회를 거치므로 존재하지 않는 사용자의 저장이 새로 허용되지는 않습니다. 추출과 복사가 같은 저장 경로를 쓰므로 한 곳만 고치면 둘 다 해결됩니다.</dd><dt>구현 순서</dt><dd><ol><li>`ContextMemoryRepository.setCreatorAsDefaultOwner` 에서 작성자 사용자 조회의 `EntityNotFoundException` 을 잡아, 소유자를 설정하지 않고 넘어가며 debug 로그를 남긴다.</li><li>메서드 주석에 작성자 사용자가 없는 서버(`admin` 이 없는 SSO 구성)에서는 메모리에 소유자가 없다는 이유를 적는다.</li></ol></dd></dl></div>
+<div class="card hot"><h3>승인하기 전에 정해 주세요</h3><ul><li>`admin` 사용자가 없을 때 추출 메모리를 소유자 없이 저장해도 되는가? 이슈는 저장되어야 한다고만 하므로 소유자 없음으로 가정했다. 다른 사용자나 팀을 소유자로 지정해야 하면 알려 달라.</li><li>이미 `Failed` 로 남은 문서를 자동으로 다시 추출해야 하는가? 이번 범위에는 넣지 않았다.</li></ul></div>
+<div class="card"><h3>바꿀 파일</h3><div class="scroll"><table class="review-table"><tr><th>파일</th><th>바꿀 내용</th><th>이유</th></tr><tr><td><code>openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ContextMemoryRepository.java</code></td><td>`setCreatorAsDefaultOwner` 가 작성자 사용자를 찾지 못하면 소유자를 비워 둔 채 진행하게 한다.</td><td>예외가 실제로 발생하는 곳이며, 추출과 복사본 생성이 모두 이 경로를 지난다.</td></tr></table></div></div>
+<div class="card"><h3>영향을 받는 곳</h3><ul><li>`admin` 사용자가 없는 서버에서 추출되거나 복사된 메모리는 소유자가 없다. 소유자 기준의 열람과 관리는 적용되지 않고, 관리자 권한, 공유 설정, 원본 문서 기준의 판단만 남는다.</li><li>검토 대기 중인 추출 메모리는 `ContextMemoryVisibility` 에서 메모리 소유자나 원본 문서 소유자에게 보인다. 소유자 없는 메모리는 원본 문서 소유자와 관리자가 확인하게 된다.</li><li>충돌 검토 작업의 담당자는 메모리 소유자와 원본 문서 소유자를 합쳐 정한다(`MemoryConflictReviewTasks.assignees`). 둘 다 없으면 담당자가 비게 되므로 관리자가 처리할 수 있는지 확인이 필요하다.</li><li>`admin` 사용자가 있는 서버는 동작이 달라지지 않는다.</li><li>이미 `Failed` 로 남은 문서는 이 수정만으로 자동으로 다시 처리되지 않는다. 추출을 다시 실행해야 한다.</li></ul></div>
+<details class="code"><summary>고르지 않은 방법</summary><ul><li>추출기와 복사 코드의 `updatedBy` 를 `governance-bot` 같은 항상 있는 계정으로 바꾼다. → `admin` 사용자가 있는 서버에서도 작성자와 소유자가 바뀌고, 고칠 곳이 여러 군데로 늘어난다.</li><li>`admin` 사용자가 없으면 원본 문서의 소유자를 메모리 소유자로 지정한다. → 원본 문서의 소유자가 바뀐 뒤에도 메모리를 계속 읽을 수 있게 된다. `MemoryConflictReviewTasks` 주석이 가리키는 설계 결정(ADR:2026-11-03)은 이를 피한다.</li><li>서버 시작 때 `admin` 사용자를 항상 만든다. → `adminPrincipals` 로 정한 계정 구성을 무시하고 관리자 계정을 추가하게 된다.</li></ul></details>
+<h2>통과 기준</h2><div class="card"><div class="scroll"><table class="review-table"><tr><th>기준</th><th>내용</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>`admin` 사용자가 없는 상태에서 작성자가 `admin` 이고 소유자를 정하지 않은 새 메모리를 저장 준비하면, 예외 없이 진행되고 메모리에 소유자가 없어야 한다.</td></tr><tr><td><span class="nowrap">AC-2</span></td><td>작성자에 해당하는 사용자가 있는 상태에서 소유자를 정하지 않은 새 메모리를 저장 준비하면, 그 사용자 한 명이 소유자가 되어야 한다.</td></tr><tr><td><span class="nowrap">AC-3</span></td><td>`admin` 사용자가 없는 상태에서 작성자가 `admin` 이고 소유자를 직접 정한 새 메모리를 저장 준비하면, 정한 소유자가 그대로 유지되어야 한다.</td></tr><tr><td><span class="nowrap">AC-4</span></td><td>관리자나 봇이 아니며 존재하지 않는 사용자 이름을 작성자로 한 새 메모리를 저장 준비하면, 지금처럼 실패해야 한다.</td></tr></table></div></div>
+<h2>테스트 코드</h2><div class="card">테스트를 쓰고 수정 전 코드에서 실패하는지 확인하고 있습니다. 끝나면 이 자리에 테스트 코드와 검토 버튼이 생깁니다. 이 화면은 저절로 바뀌지 않으므로 새로고침해 주세요.</div>
+  <footer>이 문서는 이슈를 분석한 시점의 코드를 기준으로 한다.</footer>
+</main>
+</body>
+</html>
