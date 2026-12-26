@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>해결 방안: 파이프라인을 읽을 때 태스크마다 태그 조회가 한 번씩 실행됨</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+  .review-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .review-table th, .review-table td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+  .review-table th { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .scroll { overflow-x: auto; }
+  details.code { margin: 12px 0; } details.code summary { cursor: pointer; font-weight: 600; overflow-wrap: anywhere; }
+  .diff-add { background: rgba(46,160,67,.16); display: inline-block; min-width: 100%; }
+  .diff-del { background: rgba(209,36,47,.14); display: inline-block; min-width: 100%; }
+  .nowrap { white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta"><span><a href="https://github.com/kub938/kb-benchmark/issues/68">이슈 #68</a></span><span><a href="https://kub938.github.io/kb-benchmark/issues/68-pipeline-task-tag-query-per-task.html">이슈 설명 문서</a></span><span>분석한 코드 <a href="https://github.com/open-metadata/OpenMetadata/tree/98652e9b5b12c87fcdf67e82eee490190160b5c0"><code>98652e9b5</code></a></span></div>
+  <h1>해결 방안: 파이프라인을 읽을 때 태스크마다 태그 조회가 한 번씩 실행됨</h1>
+<h2>해결 방안</h2>
+<div class="card"><dl><dt>원인</dt><dd>openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/PipelineRepository.java:836-842 의 getTaskTags 가 태그가 비어 있는 태스크마다 getTags(fqn) 을 불러 tag_usage 를 한 번씩 조회한다. 단건 읽기(PipelineRepository.java:140)와 일괄 읽기(PipelineRepository.java:209)가 모두 이 함수를 쓰고, 일괄 읽기는 파이프라인마다 따로 부른다. 또 태그를 요청한 일괄 읽기에서는 fetchAndSetTaskFieldsInBulk 가 필드 fetcher(PipelineRepository.java:127)와 fetchAndSetPipelineSpecificFields(PipelineRepository.java:173-174)에서 두 번 실행된다. 서비스 삭제는 EntityRepository.java:9815-9817 의 populateRelationFields 가 putFields(tags 포함)로 setFieldsInBulk 를 불러 이 경로를 탄다.</dd><dt>해결 방안</dt><dd>getTaskTags 를 일괄 조회로 바꿔, 태그가 비어 있는 태스크의 FQN 을 모아 기존 batchFetchTags 로 읽고 용어집 파생 태그도 한 번에 미리 읽어 태스크별로 합친다. 일괄 읽기에서는 모든 파이프라인의 태스크를 한 목록으로 모아 한 번만 호출하고, 태그 요청 시 태스크 처리가 두 번 실행되지 않게 한다. DAO, 스키마, API 계약은 바꾸지 않는다.</dd><dt>구현 순서</dt><dd><ol><li>getTaskTags 는 태그를 요청하지 않았으면 바로 끝내고, 요청했으면 태그가 null 이거나 빈 태스크만 모으며 대상이 없으면 조회하지 않는다.</li><li>모은 태스크 FQN 으로 batchFetchTags 를 한 번 호출한다.</li><li>조회된 모든 라벨로 batchFetchDerivedTagsGracefully 를 한 번 호출하고, 태스크마다 addDerivedTagsWithPreFetched 로 합쳐 설정한다(태스크마다 addDerivedTagsGracefully 를 부르면 용어집 태그에서 다시 태스크별 조회가 생긴다).</li><li>fetchAndSetTaskFieldsInBulk 에서 모든 파이프라인의 태스크를 한 목록으로 모아 getTaskTags 를 한 번 호출하고, 태스크 owner 처리는 지금처럼 둔다.</li><li>fetchAndSetPipelineSpecificFields 는 태그를 요청한 경우 필드 fetcher 가 이미 처리했으므로, owners 만 요청하고 tags 는 요청하지 않은 때에만 fetchAndSetTaskFieldsInBulk 를 부르게 하고 낡은 주석을 고친다.</li></ol></dd></dl></div>
+<div class="card hot"><h3>승인하기 전에 정해 주세요</h3><ul><li>이슈의 &#x27;한 번의 조회&#x27;는 태스크 수에 비례하지 않는 일괄 조회로 해석했다. 기존 DAO 는 30,000개를 넘으면 나눠 조회하며, 이 동작을 그대로 쓴다고 가정했다.</li></ul></div>
+<div class="card"><h3>바꿀 파일</h3><div class="scroll"><table class="review-table"><tr><th>파일</th><th>바꿀 내용</th><th>이유</th></tr><tr><td><code>openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/PipelineRepository.java</code></td><td>getTaskTags 를 일괄 조회로 바꾸고, fetchAndSetTaskFieldsInBulk 는 전체 태스크를 모아 한 번 호출하며, fetchAndSetPipelineSpecificFields 의 중복 호출을 없앤다.</td><td>태스크별 조회와 일괄 읽기의 중복 실행이 모두 이 파일에 있다. 필요한 일괄 조회 API 는 이미 있다.</td></tr></table></div></div>
+<div class="card"><h3>영향을 받는 곳</h3><ul><li>파이프라인 단건·목록 조회, 서비스 일괄 삭제, 태그를 포함해 파이프라인을 일괄로 읽는 다른 작업의 조회 횟수가 함께 줄어든다.</li><li>태스크 태그 결과는 지금과 같아야 한다. 직접 태그, 용어집 파생 태그, 인증(certification) 분류 태그 제외, 정렬 순서를 확인한다.</li><li>드문 차이 1: 단건 getTags 는 파생 태그를 붙인 뒤 인증 태그를 거르고, batchFetchTags 는 거른 뒤에 파생 태그를 붙인다. 용어집 용어 자체에 인증 분류 태그가 달려 있으면 태스크에 파생 태그로 남을 수 있다. 파이프라인 태그의 일괄 읽기는 이미 이 순서이다.</li><li>드문 차이 2: batchFetchTags 는 태그·용어의 이름과 설명을 한꺼번에 채우므로, 그 조회가 실패하면 삭제된 항목 하나가 아니라 해당 종류의 라벨 전체에서 이름과 설명이 빠질 수 있다. 라벨 자체는 남는다.</li><li>IN 목록은 30,000개 단위로 나뉘므로 태스크가 50,000개이면 태그 조회는 2번이다.</li><li>50,000개 태스크의 MySQL 서비스 삭제 시간은 단위 테스트로 확인할 수 없다. 삭제 경로의 다른 비용은 측정하지 않았다.</li></ul></div>
+<details class="code"><summary>고르지 않은 방법</summary><ul><li>테이블 컬럼처럼 Entity.populateEntityFieldTags(FQN 접두사 조회)를 재사용한다. → 파이프라인마다 한 번씩 조회하게 되고, 부모의 용어집 용어를 하위 필드에 상속시켜 태스크 태그가 지금과 달라질 수 있다.</li><li>getTaskTags 만 일괄 조회로 바꾸고 호출 구조는 그대로 둔다. → 일괄 읽기에서 파이프라인마다 조회하고, 중복 실행 때문에 태그 없는 태스크를 다시 조회한다.</li><li>삭제 경로에서만 태스크 태그를 읽지 않는다. → 읽기가 느린 문제는 남고, 공용 삭제 로직을 바꿔야 해 범위가 커진다.</li></ul></details>
+<h2>통과 기준</h2><div class="card"><div class="scroll"><table class="review-table"><tr><th>기준</th><th>내용</th></tr><tr><td><span class="nowrap">AC-1</span></td><td>태그가 비어 있는 태스크가 여러 개인 파이프라인 하나를 태그를 포함해 읽으면, 태스크 태그는 모든 태스크 FQN 을 담은 일괄 조회 한 번으로 읽히고 태스크 FQN 하나만 받는 태그 조회는 한 번도 실행되지 않아야 한다.</td></tr><tr><td><span class="nowrap">AC-2</span></td><td>태스크가 있는 파이프라인 여러 개를 tags 와 tasks 를 요청해 일괄로 읽으면, 태스크 태그 조회는 전체 태스크를 통틀어 한 번만 실행되어야 한다(태그가 없는 태스크가 섞여 있어도 다시 조회하지 않아야 한다).</td></tr><tr><td><span class="nowrap">AC-3</span></td><td>직접 태그, 용어집 용어(파생 태그가 있는 것), 인증 분류 태그가 달린 태스크와 태그가 없는 태스크를 함께 읽으면, 각 태스크에는 자기 직접 태그와 파생 태그만 정렬되어 붙고 인증 분류 태그는 빠지며 태그가 없는 태스크는 빈 목록이어야 한다.</td></tr><tr><td><span class="nowrap">AC-4</span></td><td>용어집 태그가 달린 태스크가 여러 개여도, 파생 태그 조회는 태스크 수와 무관하게 한 번에 묶여 실행되어야 한다.</td></tr><tr><td><span class="nowrap">AC-5</span></td><td>태그를 요청하지 않고 파이프라인을 단건 또는 일괄로 읽으면, 태스크 태그 조회가 실행되지 않고 태스크에 이미 있던 태그 값은 그대로여야 한다.</td></tr></table></div></div>
+<h2>테스트 코드</h2><div class="card">테스트를 쓰고 수정 전 코드에서 실패하는지 확인하고 있습니다. 끝나면 이 자리에 테스트 코드와 검토 버튼이 생깁니다. 이 화면은 저절로 바뀌지 않으므로 새로고침해 주세요.</div>
+  <footer>이 문서는 이슈를 분석한 시점의 코드를 기준으로 한다.</footer>
+</main>
+</body>
+</html>
