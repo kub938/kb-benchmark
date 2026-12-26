@@ -1,0 +1,47 @@
+{
+  "verdict": "fix_first",
+  "summary": "테이블 태그 저장 문제는 코드상 해결됐고 통과 기준도 모두 만족합니다. 하지만 함께 정리한 `aiRegistryAPI.ts` 에서 `getVersionETag` 를 import 하지 않아, AI 레지스트리 자산의 수정과 검토 요청이 항상 실패합니다. import 한 줄을 추가한 뒤 머지해야 합니다.",
+  "criteria": [
+    {
+      "id": "AC-1",
+      "met": true,
+      "reason": "`onUpdate` 와 `onTierUpdate` 가 모두 `onTableUpdate` → `saveUpdatedTableData` → `saveTableTags` 를 거칩니다. 최신 테이블의 `source`, `tagFQN`, `labelType` 목록이 화면의 태그와 다르면 버전과 상관없이 PATCH 없이 `setTableDetails(latest)` 와 경고를 실행합니다. 선택기는 다시 열 때 최신 값으로 초기화되므로(`tree-select.tsx:453`), 다시 시도해도 이전 선택으로 덮어쓰지 않습니다."
+    },
+    {
+      "id": "AC-2",
+      "met": true,
+      "reason": "`getTagKeys` 가 정렬한 뒤 비교하고 `style` 을 보지 않아 저장이 진행됩니다. 패치는 `compare(latest, { ...latest, tags })` 로 만들어, 최신 배열에 적용하면 사용자가 선택한 태그가 됩니다."
+    },
+    {
+      "id": "AC-3",
+      "met": true,
+      "reason": "`latest.version` 을 넘겨 `If-Match: W/\"1.0\"` 형식으로 보내며, 이는 서버의 `EntityETag.generateWeakETag` 형식과 같습니다. 응답은 `mergeEntityStateUpdate` 로 화면 상태에 반영됩니다."
+    },
+    {
+      "id": "AC-4",
+      "met": true,
+      "reason": "`saveTableTags` 가 412 를 잡아 서버 원문 대신 `message.tags-changed-elsewhere` 경고를 띄우고 `refetchTableDetails` 를 호출합니다. 다른 오류는 다시 던져 기존처럼 처리합니다."
+    },
+    {
+      "id": "AC-5",
+      "met": true,
+      "reason": "`tableDetails.tags` 와 `updatedData.tags` 에 차이가 없으면 기존처럼 `patchTableDetails(tableId, compare(tableDetails, updatedData))` 만 호출하며, 추가 조회와 `If-Match` 가 없습니다."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "high",
+      "path": "openmetadata-ui/src/main/resources/ui/src/rest/aiRegistryAPI.ts",
+      "line": 138,
+      "problem": "파일 안의 `registryVersionETag` 를 지우고 `getVersionETag` 를 호출하도록 바꿨지만 import 가 없습니다. 138번과 159번 줄이 정의되지 않은 이름을 참조합니다. Jest 는 타입을 검사하지 않고(`jest.config.js:51`) 두 함수를 부르는 단위 테스트도 없어, 테스트 통과로는 드러나지 않습니다.",
+      "scenario": "AI 레지스트리 상세 화면이나 수정 폼에서 자산을 고쳐 저장하면 `patchRegistryAsset` 에 `asset.version` 이 전달되어, 요청을 보내기 전에 `ReferenceError: getVersionETag is not defined` 가 나고 저장되지 않습니다. 새 자산을 만들면서 검토를 요청하면 자산은 만들어지지만 `transitionRegistryAsset` 이 같은 오류로 실패합니다. 이 PR 전에는 되던 기능이며, `yarn tsc:check` 도 실패합니다.",
+      "suggestion": "`aiRegistryAPI.ts` 에 `import { getVersionETag } from '../utils/ETagUtils';` 를 추가합니다. `version` 을 넘긴 `patchRegistryAsset` 과 `transitionRegistryAsset` 이 `If-Match` 헤더를 보내는지 확인하는 단위 테스트도 추가하는 것이 좋습니다."
+    }
+  ],
+  "manual_checks": [
+    "import 를 추가한 뒤 `yarn tsc:check` 가 통과하는지 확인합니다. 이 리뷰에서는 셸을 쓸 수 없어 실행하지 못했습니다.",
+    "AI 레지스트리에서 기존 자산 수정과 새 자산의 검토 요청이 실제로 저장되는지 확인합니다.",
+    "실제 서버에서 이슈의 재현 절차를 따라, 스타일이 있는 용어가 섞인 테이블에서도 `A.Public` 이 유지되고 `style` 400 오류 없이 경고가 보이는지 확인합니다.",
+    "계획에 적힌 남은 한계를 받아들일지 판단합니다. 최신 값을 읽은 직후 같은 사용자의 연속 PATCH 로 버전이 그대로인 채 태그가 바뀌면 걸러지지 않으며, 탐색 화면의 요약 패널 등 다른 태그 저장 경로는 바뀌지 않았습니다."
+  ]
+}
