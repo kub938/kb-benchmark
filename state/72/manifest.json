@@ -1,0 +1,10 @@
+{
+  "files": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageEntityResolver.java",
+    "openmetadata-service/src/test/java/org/openmetadata/service/openlineage/OpenLineageEntityResolverTest.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageMapper.java",
+    "openmetadata-service/src/test/java/org/openmetadata/service/openlineage/OpenLineageMapperTest.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageEntityCreator.java",
+    "openmetadata-service/src/test/java/org/openmetadata/service/resources/lineage/OpenLineageResourceTest.java"
+  ]
+}

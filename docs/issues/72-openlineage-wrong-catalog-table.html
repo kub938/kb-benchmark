@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#72 OpenLineage에서 카탈로그가 다른데 스키마와 테이블 이름이 같으면 엉뚱한 테이블에 연결됨</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }
+  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; }
+  .ln { color: var(--muted); user-select: none; display: inline-block; width: 3ch; text-align: right; margin-right: 12px; }
+  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }
+  .diagram { overflow-x: auto; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .diagram svg text { fill: var(--text); font: 13px -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }
+  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .diagram svg text.edge-label { fill: var(--muted); font-size: 11px; }
+  .legend { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+  .legend .swatch { width: 14px; height: 14px; border-radius: 3px; background: var(--hot-soft); border: 1.5px solid var(--hot); }
+  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }
+  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  ol.flow li.hot { border-left-color: var(--hot); }
+  ol.flow li.hot::before { background: var(--hot); color: #fff; }
+  ul.files { padding-left: 18px; }
+  ul.files li { overflow-wrap: anywhere; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">
+    <span><a href="https://github.com/kub938/kb-benchmark/issues/72">이슈 #72</a></span>
+    <span>작성 기준 커밋 <code>98652e9b</code></span>
+    <span>2026-12-26</span>
+  </div>
+  <h1>OpenLineage에서 카탈로그가 다른데 스키마와 테이블 이름이 같으면 엉뚱한 테이블에 연결됨</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card">
+    <dl>
+      <dt>문제</dt><dd><code>autoCreateEntities</code>를 켜고 <code>catalog_a.first_schema.table</code> → <code>catalog_b.first_schema.table</code> 이벤트를 보내면 <code>catalog_b</code> 테이블을 만들고 둘을 연결해야 합니다. 실제로는 출력이 <code>catalog_a</code> 테이블로 해석되어 <code>catalog_b</code> 테이블이 만들어지지 않고, <code>catalog_a</code>가 자기 자신과 연결됩니다. 두 테이블이 모두 없을 때도 같습니다.</dd>
+      <dt>문제 원인</dt><dd>3단 이름에서 <code>database = catalog_b</code>가 정해지는데도 일부 조회가 이를 버립니다. 두 원인은 서로 독립이라 하나만 고치면 다른 하나가 같은 증상을 만듭니다.
+        <ul>
+          <li>네임스페이스 매핑의 와일드카드 패턴이 <code>database</code>를 무시하고 점까지 빠져 다른 카탈로그와 맞습니다. <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageEntityResolver.java#L497-L497">OpenLineageEntityResolver.java:497</a></li>
+          <li>마지막 fallback이 <code>schema.table</code>만으로 접미사 검색을 합니다. <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageEntityResolver.java#L471-L473">OpenLineageEntityResolver.java:471-473</a></li>
+        </ul>
+      </dd>
+      <dt>결과</dt><dd>자기 자신으로 가는 lineage 엣지가 생기고, 올바른 <code>catalog_a → catalog_b</code> lineage는 저장되지 않습니다. 카탈로그만 다른 테이블이 있는 환경에서는 어떤 데이터셋이든 엉뚱한 테이블에 연결될 수 있으며, 경고 로그 외에는 사용자에게 알려지지 않습니다.</dd>
+    </dl>
+  </div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 880 460" role="img" aria-label="모듈 관계도">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+
+      <path class="edge" d="M250,45 L340,45" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="295" y="37" text-anchor="middle">이벤트 전달</text>
+      <path class="edge" d="M200,70 L360,170" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="240" y="118" text-anchor="middle">createMapper</text>
+      <path class="edge" d="M450,70 L450,170" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="500" y="124" text-anchor="middle">resolveDataset</text>
+      <path class="edge" d="M560,45 L650,45" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="605" y="37" text-anchor="middle">buildEdges</text>
+      <path class="edge" d="M340,183 L250,170" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="296" y="165" text-anchor="middle">extractCandidates</text>
+      <path class="edge" d="M340,208 L250,245" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="280" y="220" text-anchor="middle">serviceFor</text>
+      <path class="edge" d="M560,195 L650,195" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="605" y="187" text-anchor="middle">createTable</text>
+      <path class="edge" d="M405,220 L300,310" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="405" y="272" text-anchor="middle">.%.%schema.table</text>
+      <path class="edge" d="M495,220 L600,310" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="600" y="266" text-anchor="middle">schema.table 접미사</text>
+      <path class="edge" d="M290,360 L390,400" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="310" y="390" text-anchor="middle">LIKE 조회</text>
+      <path class="edge" d="M610,360 L510,400" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="590" y="390" text-anchor="middle">LIKE 조회</text>
+
+      <g class="node"><rect x="10" y="20" width="240" height="50" rx="8"/><text x="130" y="50" text-anchor="middle">OpenLineageResource</text></g>
+      <g class="node"><rect x="340" y="20" width="220" height="50" rx="8"/><text x="450" y="50" text-anchor="middle">OpenLineageMapper</text></g>
+      <g class="node"><rect x="650" y="20" width="220" height="50" rx="8"/><text x="760" y="50" text-anchor="middle">AddLineage</text></g>
+      <g class="node"><rect x="10" y="135" width="240" height="50" rx="8"/><text x="130" y="165" text-anchor="middle">OpenLineageDatasetNameNormalizer</text></g>
+      <g class="node"><rect x="10" y="230" width="240" height="50" rx="8"/><text x="130" y="260" text-anchor="middle">OpenLineageNamespaceMapping</text></g>
+      <g class="node hot"><rect x="340" y="170" width="220" height="50" rx="8"/><text x="450" y="200" text-anchor="middle">OpenLineageEntityResolver</text></g>
+      <g class="node"><rect x="650" y="170" width="220" height="50" rx="8"/><text x="760" y="200" text-anchor="middle">OpenLineageEntityCreator</text></g>
+      <g class="node"><rect x="180" y="310" width="220" height="50" rx="8"/><text x="290" y="340" text-anchor="middle">ListFilterByFqnPattern</text></g>
+      <g class="node"><rect x="500" y="310" width="220" height="50" rx="8"/><text x="610" y="340" text-anchor="middle">ListFilterByFqnSuffix</text></g>
+      <g class="node"><rect x="340" y="400" width="220" height="50" rx="8"/><text x="450" y="430" text-anchor="middle">Table 저장소</text></g>
+    </svg>
+    <div class="legend"><span class="swatch"></span>빨간색 칸 = 이슈 발생 지점</div>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <ol class="flow">
+      <li>클라이언트가 <code>catalog_a.first_schema.table</code>(입력) → <code>catalog_b.first_schema.table</code>(출력) 이벤트를 <code>POST /api/v1/openlineage/lineage</code>로 보냅니다. 네임스페이스 <code>trino://trino:8080</code>은 서비스에 매핑되어 있습니다. <code>OpenLineageResource.createMapper</code>가 resolver와 mapper를 만듭니다.</li>
+      <li><code>OpenLineageMapper.planEvent</code>가 입력 데이터셋을 <code>resolveDataset</code>으로 풀고, 이어서 출력 데이터셋을 풉니다.</li>
+      <li><code>resolveTableOrContainer</code>가 <code>resolveExisting</code> → <code>resolveTableInternal</code> → <code>resolveTableFqn</code> → <code>resolveCandidateFqn</code>을 부릅니다. 후보는 <code>catalog_b.first_schema.table</code>입니다(<code>database=catalog_b</code>, <code>schema=first_schema</code>, <code>table=table</code>).</li>
+      <li><code>resolveViaNamespaceMapping</code>이 정확한 패턴 <code>svc.catalog_b.first_schema.table</code>로 찾지만 없어서 <code>null</code>입니다.</li>
+      <li class="hot">같은 메서드가 497행에서 <code>svc.%.%first_schema.table</code>로 다시 찾습니다. 점이 빠진 이 패턴은 <code>svc.catalog_a.first_schema.table</code>과 맞습니다. <span class="badge hot">증상 발생</span></li>
+      <li class="hot">5단계에서도 못 찾으면, <code>resolveViaDatasource</code>와 <code>database.schema.table</code> 접미사 조회가 <code>null</code>인 뒤 마지막 <code>schema.table</code> 접미사 조회(472행)가 <code>catalog_a</code> 테이블을 찾습니다. <span class="badge hot">증상 발생</span></li>
+      <li><code>resolveTableInternal</code>이 <code>Entity.getEntityReferenceByName</code>으로 <code>catalog_a</code> 테이블의 참조를 얻어, <code>catalog_b</code> 데이터셋의 캐시 키 <code>namespace/name</code>에 저장합니다.</li>
+      <li><code>resolveExisting</code>이 <code>null</code>이 아닌 값을 돌려주므로 <code>createMissingTable</code>이 실행되지 않습니다. <code>catalog_b</code> 테이블은 만들어지지 않습니다.</li>
+      <li class="hot"><code>buildEdges</code>가 <code>catalog_a</code> → <code>catalog_a</code> 엣지를 만듭니다. 입력이 자기 자신과 연결됩니다. <span class="badge hot">증상 발생</span></li>
+      <li class="hot">두 테이블이 모두 없는 경우: 입력은 <code>createMissingTable</code>로 <code>catalog_a</code> 테이블이 만들어지고, 출력은 4~6단계에서 방금 만든 그 테이블로 해석됩니다. <span class="badge hot">증상 발생</span></li>
+    </ol>
+  </div>
+
+  <h2>모듈별 상세 동작</h2>
+
+  <div class="card hot">
+    <h3><code>OpenLineageEntityResolver</code> <span class="badge role">서비스 클래스</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>OpenLineage 데이터셋을 테이블, 컨테이너, 토픽의 <code>EntityReference</code>로 바꿉니다. 테이블이 없으면 <code>autoCreateEntities</code> 설정에 따라 <code>OpenLineageEntityCreator</code>로 만듭니다.</dd>
+      <dt>입력</dt><dd>데이터셋의 <code>namespace</code>, <code>name</code>, <code>DatasetFacets</code>(symlinks, datasource 등), <code>updatedBy</code></dd>
+      <dt>동작</dt><dd>후보 이름을 뽑고, 후보마다 다음 순서로 FQN을 찾습니다: 네임스페이스 매핑 → datasource → <code>database.schema.table</code> 접미사 → datasource 패턴 → <code>schema.table</code> 접미사. 앞 조회가 <code>null</code>이면 다음으로 넘어가며, 첫 번째로 맞은 것을 씁니다. 여러 건이 맞아도 <code>searchTableByFilter</code>가 <code>tables.getFirst()</code>를 고르고 <code>warnOnAmbiguousMatch</code>는 경고 로그만 남깁니다.</dd>
+      <dt>출력</dt><dd><code>OpenLineageResolution</code>(<code>Resolved</code> 또는 <code>Unresolved</code>)</dd>
+      <dt>이슈 관계</dt><dd>고칠 곳입니다. 3단 이름인데 <code>database</code>를 버리는 조회 때문에 다른 카탈로그의 테이블이 선택됩니다. 469행의 datasource 패턴도 <code>database</code>를 쓰지 않지만, datasource facet이 있을 때만 동작합니다.</dd>
+    </dl>
+    <pre><code><span class="ln">487</span>private String resolveViaNamespaceMapping(
+<span class="ln">488</span>    String namespace, String database, String schema, String table) {
+<span class="ln"></span>...
+<span class="ln">493</span>    result =
+<span class="ln">494</span>        searchTableByFqnPattern(mappedService + "." + database + "." + schema + "." + table);
+<span class="ln"></span>...
+<span class="ln">496</span>  if (result == null) {
+<span class="hl"><span class="ln">497</span>    result = searchTableByFqnPattern(mappedService + ".%.%" + schema + "." + table);</span>
+<span class="ln">498</span>  }</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageEntityResolver.java#L487-L508">OpenLineageEntityResolver.java:487-508</a>
+    <pre><code><span class="ln">465</span>if (result == null &amp;&amp; database != null) {
+<span class="ln">466</span>  result = searchTableByFqnSuffix(database + "." + schema + "." + table);
+<span class="ln">467</span>}
+<span class="ln">468</span>if (result == null &amp;&amp; datasourceName != null) {
+<span class="hl"><span class="ln">469</span>  result = searchTableByFqnPattern(datasourceName + ".%." + schema + "." + table);</span>
+<span class="ln">470</span>}
+<span class="ln">471</span>if (result == null) {
+<span class="hl"><span class="ln">472</span>  result = searchTableByFqnSuffix(schema + "." + table);</span>
+<span class="ln">473</span>}</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageEntityResolver.java#L452-L475">OpenLineageEntityResolver.java:452-475</a>
+  </div>
+
+  <div class="card">
+    <h3><code>OpenLineageDatasetNameNormalizer</code> <span class="badge role">유틸리티 클래스</span></h3>
+    <dl>
+      <dt>역할</dt><dd>Glue, Hive, Unity Catalog, 슬래시 형식의 데이터셋 이름을 <code>[catalog.]schema.table</code> 후보(<code>DatasetCandidate</code>)로 바꿉니다.</dd>
+      <dt>입력</dt><dd>데이터셋 namespace, name, facets(symlinks)</dd>
+      <dt>동작</dt><dd><code>extractCandidates</code>가 symlink 후보를 먼저, 데이터셋 이름 후보를 나중에 넣습니다. 3단 이상의 점 이름은 그대로 후보가 됩니다(<code>isDotForm</code>).</dd>
+      <dt>출력</dt><dd>중복을 뺀 후보 목록. 카탈로그 정보는 이름 문자열 안에만 있습니다.</dd>
+      <dt>이슈 관계</dt><dd>전제가 되는 곳입니다. 3단 이름이면 resolver가 <code>parts[length-3]</code>에서 <code>database</code>를 얻습니다. 여기는 고칠 필요가 없을 가능성이 높습니다. <span class="badge guess">추정</span></dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageDatasetNameNormalizer.java#L207-L214">OpenLineageDatasetNameNormalizer.java:207-214</a>
+  </div>
+
+  <div class="card">
+    <h3><code>OpenLineageNamespaceMapping</code> <span class="badge role">설정 조회 클래스</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>namespaceToServiceMapping</code> 설정에서 네임스페이스에 연결된 서비스 이름을 찾습니다.</dd>
+      <dt>입력</dt><dd>namespace 문자열</dd>
+      <dt>동작</dt><dd><code>serviceFor(namespace)</code>가 정확히 같은 키를 먼저 보고, 없으면 가장 긴 접두사를 씁니다.</dd>
+      <dt>출력</dt><dd><code>Optional&lt;String&gt;</code></dd>
+      <dt>이슈 관계</dt><dd>전제가 되는 곳입니다. 재현 조건에서 이 매핑이 있어 <code>resolveViaNamespaceMapping</code>의 와일드카드 조회가 실행됩니다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageNamespaceMapping.java">OpenLineageNamespaceMapping.java</a>
+  </div>
+
+  <div class="card">
+    <h3><code>OpenLineageEntityCreator</code> <span class="badge role">서비스 클래스</span></h3>
+    <dl>
+      <dt>역할</dt><dd>기존 테이블이 없을 때 매핑된 서비스 아래에 database, schema, table을 권한 검사 후 만듭니다. 컬럼이 없으면 만들지 않고, 실패하면 이미 만든 것을 되돌립니다.</dd>
+      <dt>입력</dt><dd><code>TableLocation(service, database, schema, table)</code>, facets, <code>createdBy</code></dd>
+      <dt>동작</dt><dd><code>createUnderService</code> → <code>createUnderDatabase</code> → <code>createValidated</code>에서 <code>findOrCreateDatabase</code>, <code>findOrCreateSchema</code>, <code>findOrCreateTable</code>을 부릅니다.</dd>
+      <dt>출력</dt><dd><code>Resolved(table ref)</code> 또는 <code>Unresolved(reason)</code></dd>
+      <dt>이슈 관계</dt><dd>고치면 영향을 받는 곳입니다. 지금은 여기에 도달하지 못합니다. resolver의 <code>tableLocation</code>(<a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageEntityResolver.java#L253-L260">253-260행</a>)이 <code>catalog_b</code>를 database로 넘기므로, 고친 뒤에는 이 경로로 테이블을 만들 수 있습니다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageEntityCreator.java#L154-L251">OpenLineageEntityCreator.java:154-251</a>
+  </div>
+
+  <div class="card">
+    <h3><code>OpenLineageMapper</code> <span class="badge role">서비스 클래스</span></h3>
+    <dl>
+      <dt>역할</dt><dd>OpenLineage 실행 이벤트를 <code>AddLineage</code> 엣지 목록으로 바꾸고, 풀리지 않은 데이터셋과 job은 응답용으로 모읍니다.</dd>
+      <dt>입력</dt><dd><code>OpenLineageRunEvent</code>, <code>updatedBy</code></dd>
+      <dt>동작</dt><dd><code>planEvent</code>가 입력과 출력을 <code>resolveDataset</code>으로 풀고(<a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageMapper.java#L130-L144">130-144행</a>), <code>buildEdges</code>가 출력 × 입력의 모든 쌍에 엣지를 만듭니다. 입력과 출력이 같은 엔티티인지는 검사하지 않습니다.</dd>
+      <dt>출력</dt><dd><code>OpenLineageEventPlan</code></dd>
+      <dt>이슈 관계</dt><dd>증상이 드러나는 곳입니다. 자기 자신으로 가는 엣지를 그대로 만들지만, 원인은 resolver에 있습니다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageMapper.java#L174-L192">OpenLineageMapper.java:174-192</a>
+  </div>
+
+  <div class="card">
+    <h3><code>OpenLineageResource</code> <span class="badge role">REST 리소스</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>POST /api/v1/openlineage/lineage</code> 진입점입니다.</dd>
+      <dt>입력</dt><dd>OpenLineage 이벤트</dd>
+      <dt>동작</dt><dd>설정을 읽고, <code>createMapper</code>가 <code>autoCreateEntities</code>, <code>namespaceToServiceMapping</code>, 생성 권한 검사 콜백을 넣어 resolver를 만듭니다. resolver는 요청마다 새로 만들어집니다.</dd>
+      <dt>출력</dt><dd>resolver를 연결한 mapper에 이벤트를 넘겨 처리합니다.</dd>
+      <dt>이슈 관계</dt><dd>진입점이며 고칠 필요는 없습니다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/resources/lineage/OpenLineageResource.java#L90-L113">OpenLineageResource.java:90-113</a>
+  </div>
+
+  <div class="card">
+    <h3><code>OpenLineageEntityResolverTest</code> <span class="badge role">단위 테스트</span></h3>
+    <dl>
+      <dt>역할</dt><dd>resolver의 조회 순서, 모호한 일치 경고, 3단 이름 우선순위를 검증합니다.</dd>
+      <dt>입력</dt><dd>테스트 시나리오. 예: <code>resolveTable_threePartSymlink_prefersDatabaseQualifiedMatch</code>(1179행)</dd>
+      <dt>동작</dt><dd>예: <code>resolveTable_glueSymlinkNoAccountScopedTable_fallsBackToSuffixMatch</code>(1551행), <code>resolveTable_multipleSuffixMatches_logsAmbiguityWarning</code>(1618행)</dd>
+      <dt>출력</dt><dd>테스트 통과 또는 실패</dd>
+      <dt>이슈 관계</dt><dd>함께 고칠 곳입니다. <code>database</code>가 있는 이름의 fallback을 기대하는 기존 테스트가 달라질 수 있고, 카탈로그가 다른 경우의 새 테스트가 필요합니다. 이 파일은 분석에서 일부만 읽었습니다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/test/java/org/openmetadata/service/openlineage/OpenLineageEntityResolverTest.java">OpenLineageEntityResolverTest.java</a>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li><code>resolveTable_glueSymlinkNoAccountScopedTable_fallsBackToSuffixMatch</code> 등 기존 테스트가 <code>database</code>가 있어도 <code>schema.table</code> fallback을 기대하는지는 확인하지 못했습니다. Glue ARN의 계정 ID 같은 database는 실제 database와 다를 수 있어, fallback을 완전히 없애면 이 경우가 깨질 수 있습니다. <span class="badge guess">추정</span></li>
+    <li>"두 테이블이 모두 없을 때"의 흐름은 코드를 따라가 확인했지만, 실제로 실행해 보지는 않았습니다.</li>
+    <li><code>.%.%</code>와 <code>schema</code> 사이에 <code>.</code>이 빠진 것은 오타일 가능성이 높지만 의도는 알 수 없습니다. <span class="badge guess">추정</span> 이 패턴을 고쳐도 마지막 <code>schema.table</code> fallback이 같은 증상을 만들 수 있습니다.</li>
+    <li><code>tableCache</code>가 <code>namespace/name</code> 키에 잘못 해석된 참조를 저장하므로, 같은 resolver 인스턴스에서는 이후 조회도 같은 잘못된 테이블을 돌려줍니다. resolver는 요청마다 새로 만들어집니다.</li>
+    <li><code>buildEdges</code>에서 입력과 출력이 같은 엔티티일 때 엣지를 건너뛰는 방어 로직이 필요한지는 결정하지 않았습니다.</li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul class="files">
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageEntityResolver.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageEntityResolver.java</code></a> — 데이터셋을 테이블로 해석하는 핵심 클래스. 이슈 원인이 있는 곳</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageDatasetNameNormalizer.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageDatasetNameNormalizer.java</code></a> — 데이터셋 이름을 <code>[catalog.]schema.table</code> 후보로 변환</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageEntityCreator.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageEntityCreator.java</code></a> — 없는 테이블, 스키마, database 생성</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageMapper.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageMapper.java</code></a> — 이벤트를 lineage 엣지로 변환</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageNamespaceMapping.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageNamespaceMapping.java</code></a> — 네임스페이스에서 서비스 이름 조회</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/resources/lineage/OpenLineageResource.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/resources/lineage/OpenLineageResource.java</code></a> — REST 진입점</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/test/java/org/openmetadata/service/openlineage/OpenLineageEntityResolverTest.java"><code>openmetadata-service/src/test/java/org/openmetadata/service/openlineage/OpenLineageEntityResolverTest.java</code></a> — resolver 단위 테스트</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/test/java/org/openmetadata/service/openlineage/OpenLineageMapperTest.java"><code>openmetadata-service/src/test/java/org/openmetadata/service/openlineage/OpenLineageMapperTest.java</code></a> — mapper 단위 테스트</li>
+  </ul>
+
+  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+<!-- codebase-map:start -->
+<!-- codebase-map: 측정용 블록 (inject_snippet.py가 자동 삽입, 직접 수정하지 말 것) -->
+<!-- 1) manifest: HTML이 "고칠 곳"이라고 판단한 파일 목록 (관련도 높은 순, 저장소 루트 기준 상대 경로) -->
+<script type="application/json" id="codebase-map-manifest">{"issue": "KB-72", "generated_at": "2026-12-26T05:15:31+00:00", "files": ["openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageEntityResolver.java", "openmetadata-service/src/test/java/org/openmetadata/service/openlineage/OpenLineageEntityResolverTest.java", "openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageMapper.java", "openmetadata-service/src/test/java/org/openmetadata/service/openlineage/OpenLineageMapperTest.java", "openmetadata-service/src/main/java/org/openmetadata/service/openlineage/OpenLineageEntityCreator.java", "openmetadata-service/src/test/java/org/openmetadata/service/resources/lineage/OpenLineageResourceTest.java"]}</script>
+
+<!-- 2) 피드백 패널 -->
+<style>
+  #cbm-feedback { position: fixed; right: 16px; bottom: 16px; z-index: 2147483647;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #fff; color: #1f2328; border: 1px solid #d0d7de; border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12); padding: 12px 14px; width: 260px; }
+  #cbm-feedback p { margin: 0 0 8px; font-weight: 600; }
+  #cbm-feedback .cbm-row { display: flex; gap: 6px; }
+  #cbm-feedback button { flex: 1; padding: 6px 4px; border: 1px solid #d0d7de; border-radius: 6px;
+    background: #f6f8fa; color: inherit; font: inherit; cursor: pointer; }
+  #cbm-feedback button:hover:not(:disabled) { background: #eaeef2; }
+  #cbm-feedback button:disabled { cursor: default; opacity: .55; }
+  #cbm-feedback button.cbm-picked { border-color: #0969da; background: #ddf4ff; }
+  #cbm-feedback textarea { box-sizing: border-box; width: 100%; margin: 8px 0 6px; padding: 6px 8px;
+    border: 1px solid #d0d7de; border-radius: 6px; background: #fff; color: inherit; font: inherit; resize: vertical; }
+  #cbm-feedback .cbm-msg { margin-top: 8px; color: #59636e; min-height: 1em; }
+  #cbm-feedback .cbm-close { position: absolute; top: 4px; right: 8px; border: 0; background: none;
+    flex: none; padding: 2px; color: #59636e; }
+</style>
+<div id="cbm-feedback" role="region" aria-label="분석 피드백">
+  <button class="cbm-close" type="button" aria-label="닫기">×</button>
+  <p>이 분석이 이슈 파악에 도움이 됐나요?</p>
+  <div class="cbm-row">
+    <button type="button" data-vote="helpful">도움됨</button>
+    <button type="button" data-vote="not_helpful">도움 안 됨</button>
+    <button type="button" data-vote="wrong">분석 오류</button>
+  </div>
+  <textarea rows="3" maxlength="1000" aria-label="의견" placeholder="의견을 남겨 주세요 (선택)"></textarea>
+  <div class="cbm-row"><button type="button" class="cbm-save">저장</button></div>
+  <div class="cbm-msg" aria-live="polite"></div>
+</div>
+
+<!-- 3) 열람 기록 + 투표 전송 -->
+<script>
+(function () {
+  var SINK_URL = "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec";
+  var VIEWER_KEY = "codebase-map-viewer";
+  var LABELS = { helpful: "도움됨", not_helpful: "도움 안 됨", wrong: "분석 오류" };
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function getViewer(ask) {
+    var v = store(VIEWER_KEY);
+    if (!v && ask) {
+      v = (window.prompt("측정용으로 GitHub 아이디를 입력해 주세요 (처음 한 번만 물어봐요)") || "").trim();
+      if (v) store(VIEWER_KEY, v);
+    }
+    return v;
+  }
+
+  var manifest;
+  try { manifest = JSON.parse(document.getElementById("codebase-map-manifest").textContent); } catch (e) { return; }
+  var issue = manifest.issue;
+  var voteKey = "codebase-map-vote:" + issue;
+
+  // --- 열람 기록 (실패해도 HTML 사용에는 영향 없음)
+  try {
+    var viewPayload = JSON.stringify({ type: "view", issue: issue, viewer: getViewer(true) || "unknown",
+                                       page: String(location.href).slice(0, 200) });
+    if (navigator.sendBeacon) navigator.sendBeacon(SINK_URL, new Blob([viewPayload], { type: "text/plain" }));
+    else fetch(SINK_URL, { method: "POST", mode: "no-cors", body: viewPayload });
+  } catch (e) {}
+
+  // --- 투표 + 의견 (저장한 뒤에도 바꿔서 다시 저장할 수 있다)
+  var panel = document.getElementById("cbm-feedback");
+  var msg = panel.querySelector(".cbm-msg");
+  var buttons = panel.querySelectorAll("button[data-vote]");
+  var opinion = panel.querySelector("textarea");
+  var saveButton = panel.querySelector(".cbm-save");
+  var picked = null;
+  panel.querySelector(".cbm-close").onclick = function () { panel.style.display = "none"; };
+
+  function pick(vote) {
+    picked = vote;
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i].getAttribute("data-vote") === vote;
+      buttons[i].className = on ? "cbm-picked" : "";
+      buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) buttons[i].disabled = busy;
+    opinion.disabled = saveButton.disabled = busy;
+  }
+
+  function save() {
+    if (!picked) { msg.textContent = "세 가지 중 하나를 먼저 골라 주세요."; return; }
+    var viewer = getViewer(true);
+    if (!viewer) { msg.textContent = "GitHub 아이디가 있어야 저장할 수 있어요."; return; }
+    var data = { vote: picked, reason: opinion.value.trim() };
+    setBusy(true);
+    msg.textContent = "저장 중...";
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(SINK_URL, { method: "POST",
+                      body: JSON.stringify({ type: "vote", issue: issue, viewer: viewer, vote: data.vote,
+                                             reason: data.reason, update: true }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.ok) {
+          store(voteKey, JSON.stringify(data));
+          saveButton.textContent = "수정 저장";
+          msg.textContent = res.updated ? "수정했어요." : "저장했어요. 나중에 바꿀 수 있어요.";
+        } else if (res.error === "already_voted") {
+          msg.textContent = "수정 실패: 이미 '" + (LABELS[res.vote] || res.vote) + "'(으)로 저장돼 있어요.";
+        } else { msg.textContent = "저장 실패: " + res.error; }
+      })
+      .catch(function () { msg.textContent = "저장에 실패했어요. 잠시 후 다시 눌러 주세요."; })
+      .then(function () { setBusy(false); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { pick(this.getAttribute("data-vote")); };
+  }
+  saveButton.onclick = save;
+
+  try {
+    var previous = JSON.parse(store(voteKey));
+    if (previous && LABELS[previous.vote]) {
+      pick(previous.vote);
+      opinion.value = previous.reason || "";
+      saveButton.textContent = "수정 저장";
+      msg.textContent = "이전에 저장한 내용이에요. 바꿔서 다시 저장할 수 있어요.";
+    }
+  } catch (e) {}
+})();
+</script>
+<!-- codebase-map:end -->
+</body>
+</html>
