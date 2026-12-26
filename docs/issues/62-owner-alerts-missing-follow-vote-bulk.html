@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#62 팔로우, 투표, 일괄 자산 변경 이벤트에서 소유자에게 알림이 가지 않음</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }
+  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  h3 code, ul.files code { overflow-wrap: anywhere; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; }
+  .ln { color: var(--muted); user-select: none; display: inline-block; width: 5ch; text-align: right; margin-right: 12px; }
+  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }
+  .diagram { overflow-x: auto; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .diagram svg text { fill: var(--text); font: 13px -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }
+  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .diagram svg text.edge-label { fill: var(--muted); font-size: 11px; }
+  .legend { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+  .legend .swatch { width: 14px; height: 14px; border-radius: 3px; background: var(--hot-soft); border: 1.5px solid var(--hot); }
+  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }
+  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  ol.flow li.hot { border-left-color: var(--hot); }
+  ol.flow li.hot::before { background: var(--hot); color: #fff; }
+  ul.files { padding-left: 18px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">
+    <span><a href="https://github.com/kub938/kb-benchmark/issues/62">이슈 #62</a></span>
+    <span>작성 기준 커밋 <code>98652e9</code></span>
+    <span>2026-12-26</span>
+  </div>
+  <h1>팔로우, 투표, 일괄 자산 변경 이벤트에서 소유자에게 알림이 가지 않음</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card">
+    <dl>
+      <dt>문제</dt><dd>수신 대상이 "소유자"(<code>SubscriptionCategory.OWNERS</code>)인 알림이 팔로우 추가·삭제, 투표, 일괄 자산 변경(assets 추가·제거) 이벤트에서 전송되지 않는다. 자산에 소유자와 Slack 주소가 있어도 <code>Not attempted: no owners with a slack address</code>로 기록되며, 일반 필드 수정 이벤트에서는 정상이다.</dd>
+      <dt>문제 원인</dt><dd>
+        <ol>
+          <li>이벤트를 만들 때 <code>owners</code>를 읽지 않은 엔티티를 <code>ChangeEvent.entity</code>에 싣는다. <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java#L6223-L6255">EntityRepository.java:6223-6255</a></li>
+          <li>수신자 결정은 이벤트 안의 엔티티만 읽고 저장소를 다시 읽지 않아, 소유자를 "아무도 없음"으로 본다. <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/alerting/audience/OwnerRecipientResolver.java#L61-L63">OwnerRecipientResolver.java:61-63</a></li>
+          <li>대상이 0개이고 실패한 조회도 없으면 "소유자 없음" 문구로 <code>notAttempted</code>를 기록한다. <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/alerting/delivery/ChannelDispatch.java#L118-L121">ChannelDispatch.java:118-121</a></li>
+        </ol>
+      </dd>
+      <dt>결과</dt><dd>해당 이벤트의 소유자 대상 알림이 아무에게도 가지 않고, 알림 상태에는 소유자가 없다는 잘못된 사유가 남아 설정이 틀렸다고 오해하기 쉽다. 같은 전략을 쓰는 소유자 대상 하위(downstream) 알림도 영향을 받는다.</dd>
+    </dl>
+  </div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 720 370" width="720" role="img" aria-label="모듈 관계도">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+
+      <g class="node hot"><rect x="20" y="20" width="220" height="50" rx="8"/><text x="130" y="50" text-anchor="middle">EntityRepository</text></g>
+      <path class="edge" d="M240,45 L300,45" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="270" y="36" text-anchor="middle">withEntity</text>
+      <g class="node"><rect x="300" y="20" width="140" height="50" rx="8"/><text x="370" y="50" text-anchor="middle">ChangeEvent</text></g>
+      <path class="edge" d="M440,45 L510,45" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="475" y="36" text-anchor="middle">이벤트 읽기</text>
+      <g class="node"><rect x="510" y="20" width="190" height="50" rx="8"/><text x="605" y="50" text-anchor="middle">ChannelDispatch</text></g>
+
+      <path class="edge" d="M605,70 L605,200" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="613" y="140">대상 계산</text>
+
+      <g class="node"><rect x="130" y="110" width="240" height="46" rx="8"/><text x="250" y="138" text-anchor="middle">LineageBasedDownstreamHandler</text></g>
+      <path class="edge" d="M350,200 L300,156" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="334" y="178">하위 알림</text>
+      <path class="edge" d="M180,156 L140,200" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="168" y="182">resolve(UUID)</text>
+
+      <g class="node hot"><rect x="20" y="200" width="220" height="50" rx="8"/><text x="130" y="230" text-anchor="middle">OwnerRecipientResolver</text></g>
+      <g class="node"><rect x="300" y="200" width="170" height="50" rx="8"/><text x="385" y="230" text-anchor="middle">RecipientResolver</text></g>
+      <g class="node"><rect x="510" y="200" width="190" height="50" rx="8"/><text x="605" y="230" text-anchor="middle">TargetResolver</text></g>
+      <path class="edge" d="M510,225 L470,225" marker-end="url(#arrow)"/>
+      <path class="edge" d="M300,225 L240,225" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="270" y="216" text-anchor="middle">OWNERS</text>
+
+      <path class="edge" d="M100,250 L100,310" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="92" y="284" text-anchor="end">getEntity</text>
+      <path class="edge" d="M190,250 L320,310" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="266" y="276">of</text>
+
+      <g class="node"><rect x="20" y="310" width="220" height="50" rx="8"/><text x="130" y="340" text-anchor="middle">AlertsRuleEvaluator</text></g>
+      <g class="node"><rect x="300" y="310" width="140" height="50" rx="8"/><text x="370" y="340" text-anchor="middle">Principals</text></g>
+      <path class="edge" d="M440,335 L480,335" marker-end="url(#arrow)"/>
+      <g class="node"><rect x="480" y="310" width="230" height="50" rx="8"/><text x="595" y="332" text-anchor="middle">UserRecipientResolver</text><text x="595" y="349" text-anchor="middle">TeamRecipientResolver</text></g>
+    </svg>
+    <div class="legend"><span class="swatch"></span>빨간색 칸 = 이슈 발생 지점</div>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <ol class="flow">
+      <li>소유자(Slack 주소 등록)가 있는 테이블에 "소유자에게 Slack으로 알림" 알림(<code>category=owners</code>, 채널 Slack)을 만든다.</li>
+      <li>다른 사용자가 <code>PUT /v1/tables/{id}/followers</code>로 팔로우한다. <code>EntityRepository.addFollower</code>가 <code>find(entityId, NON_DELETED)</code>로 테이블을 읽으며, 이때 <code>owners</code>는 채워지지 않는다.</li>
+      <li><code>addFollower</code>가 <code>followers</code>만 채운 엔티티를 <code>ChangeEvent.entity</code>에 담아 이벤트를 만든다. (투표는 <code>votes</code>만 채우고, 일괄 자산 변경은 <code>id</code>만 읽는다.)</li>
+      <li>이벤트가 <code>change_event</code>에 저장되고(팔로우·투표의 저장 경로는 <span class="badge guess">추정</span>) 알림 소비자가 틱에서 읽는다. 조건(예: <code>matchAnyOwnerName</code>)은 <code>resolveOwners</code>가 저장소에서 소유자를 다시 읽어 통과한다.</li>
+      <li><code>ChannelDispatch.sendToTargets</code> → <code>TargetResolver.resolve</code> → <code>RecipientResolver.recipientsOf</code> → <code>OwnerRecipientResolver.resolve(event, ...)</code>가 호출된다.</li>
+      <li class="hot"><code>AlertsRuleEvaluator.getEntity(event)</code>가 이벤트 JSON에서 엔티티를 복원하는데, <code>entity.getOwners()</code>가 null이다. <span class="badge hot">증상 발생</span></li>
+      <li><code>Principals.of(null, ...)</code>가 빈 <code>Recipients</code>를 돌려주어 대상이 0개가 된다. 실패한 조회도 없다.</li>
+      <li class="hot"><code>ChannelDispatch</code>가 <code>ChannelResult.Failed.notAttempted(..., "no owners with a slack address")</code>를 기록하고 알림은 전송되지 않는다. <span class="badge hot">증상 발생</span></li>
+    </ol>
+  </div>
+
+  <h2>모듈별 상세 동작</h2>
+
+  <div class="card hot">
+    <h3><code>alerting/audience/OwnerRecipientResolver.java</code> <span class="badge role">수신자 결정 전략 (OWNERS)</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>RecipientResolutionStrategy</code> 구현. 엔티티(대화·태스크는 작성자와 대상 엔티티)의 소유자 사용자·팀을 채널 주소가 있는 수신자로 바꾼다.</dd>
+      <dt>입력</dt><dd>이벤트 경로는 <code>event</code>, <code>destination</code>, <code>AddressDirectory</code>. ID 경로(하위 계보용)는 <code>entityId</code>, <code>entityType</code>.</dd>
+      <dt>동작</dt><dd>이벤트 경로의 기본 분기는 이벤트에 실린 엔티티를 복원해 <code>entity.getOwners()</code>로 <code>Principals.of</code>를 호출하며 저장소를 다시 읽지 않는다. ID 경로는 <code>stored(...)</code>로 <code>owners</code> 필드를 읽는다.</dd>
+      <dt>출력</dt><dd><code>Recipients</code> (found, failures)</dd>
+      <dt>이슈 관계</dt><dd>고칠 곳 <span class="badge guess">추정</span>. 이벤트 엔티티의 <code>owners</code>가 비어 있으면 <code>stored(event.getEntityType(), entity.getId())</code>로 폴백하고, 저장된 자산에도 소유자가 없으면 빈 결과를 유지하는 방향이다. 이벤트 생성부를 고치는 방법도 가능하지만, 모든 필드를 읽게 되므로 수신자 결정 쪽이 영향이 작다고 본다.</dd>
+    </dl>
+    <pre><code><span class="hl"><span class="ln">61</span>      default -&gt; Recipients.from(</span>
+<span class="hl"><span class="ln">62</span>          Lookup.of(what, () -&gt; AlertsRuleEvaluator.getEntity(event)),</span>
+<span class="hl"><span class="ln">63</span>          entity -&gt; of(entity, directory));</span>
+<span class="ln">...</span>
+<span class="ln">104</span>  private Recipients of(EntityInterface&lt;?&gt; entity, AddressDirectory directory) {
+<span class="hl"><span class="ln">105</span>    return Principals.of(entity.getOwners(), users, teams, directory);</span>
+<span class="ln">106</span>  }
+<span class="ln">...</span>
+<span class="ln">108</span>  private static Lookup&lt;EntityInterface&lt;?&gt;&gt; stored(String entityType, UUID entityId) {
+<span class="ln">109</span>    return Lookup.of(
+<span class="ln">110</span>        entityType + " " + entityId,
+<span class="ln">111</span>        () -&gt; Entity.getEntity(entityType, entityId, "owners", Include.NON_DELETED));</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/alerting/audience/OwnerRecipientResolver.java#L61-L111">OwnerRecipientResolver.java:61-111</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>jdbi3/EntityRepository.java</code> <span class="badge role">저장소 (변경 이벤트 생성)</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>팔로우, 투표, 일괄 자산 변경 시 <code>ChangeEvent</code>를 만든다.</dd>
+      <dt>입력</dt><dd>대상 엔티티 ID와 변경 요청 (<code>addFollower</code>/<code>deleteFollower</code>, <code>updateVote</code>, <code>recordBulkAssetsChange</code>)</dd>
+      <dt>동작</dt><dd>팔로우는 필드 없이 읽은 엔티티에 <code>followers</code>만, 투표는 <code>votes</code>만 채운다. 일괄 자산 변경은 <code>id</code>만 읽은 엔티티를 쓴다.</dd>
+      <dt>출력</dt><dd><code>owners</code>가 없는 엔티티를 실은 <code>ChangeEvent</code></dd>
+      <dt>이슈 관계</dt><dd>이벤트에 소유자가 없는 것의 출처. 여기를 고치는 대안도 있지만 다른 소비자(검색, 감사)에 영향이 있어 신중해야 한다.</dd>
+    </dl>
+    <pre><code><span class="hl"><span class="ln">6223</span>    T entity = find(entityId, NON_DELETED);</span>
+<span class="ln">6240</span>            .withEntity(entity)
+<span class="ln">6255</span>    entity.setFollowers(getFollowers(entity));
+<span class="ln">...</span>
+<span class="hl"><span class="ln">6289</span>    setFieldsInternal(originalEntity, new Fields(allowedFields, "votes"));</span>
+<span class="ln">...</span>
+<span class="hl"><span class="ln">11729</span>    EntityInterface&lt;?&gt; entityInterface = Entity.getEntity(fromEntity, entityId, "id", ALL);</span>
+<span class="ln">11733</span>    ChangeEvent changeEvent = getChangeEvent(entityInterface, change, fromEntity, entityInterface.getVersion());</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java#L6223-L6298">EntityRepository.java:6223-6298</a> ·
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java#L11729-L11733">EntityRepository.java:11729-11733</a>
+  </div>
+
+  <div class="card">
+    <h3><code>alerting/matching/AlertsRuleEvaluator.java</code> <span class="badge role">조건 평가기 · 엔티티 복원</span></h3>
+    <dl>
+      <dt>역할</dt><dd>SpEL 조건을 평가하고 이벤트 엔티티를 복원한다.</dd>
+      <dt>입력</dt><dd><code>ChangeEvent</code></dd>
+      <dt>동작</dt><dd><code>getEntity(event)</code>가 이벤트 JSON을 엔티티로 복원한다. <code>matchAnyOwnerName</code>은 소유자가 비면 저장소에서 다시 읽는다.</dd>
+      <dt>출력</dt><dd>복원한 엔티티, 조건 일치 여부</dd>
+      <dt>이슈 관계</dt><dd>수정 대상이 아니라 선례. 일치 판정에는 소유자 폴백이 있고 수신자 결정에는 없어, 조건은 통과해도 수신자가 비는 불일치가 생긴다. <code>owners</code>를 지원하는 타입만 재조회하는 점(<code>#31331</code> 주석)도 참고해야 한다. <code>OwnerRecipientResolver.stored</code>는 지원하지 않는 타입이면 <code>IllegalArgumentException</code> → <code>Lookup.Absent</code>로 처리되어 안전하다.</dd>
+    </dl>
+    <pre><code><span class="ln">168</span>  private List&lt;EntityReference&gt; resolveOwners(EntityInterface&lt;?&gt; entity) {
+<span class="ln">169</span>    List&lt;EntityReference&gt; ownerReferences = entity.getOwners();
+<span class="ln">170</span>    if (nullOrEmpty(ownerReferences)
+<span class="ln">171</span>        &amp;&amp; supports(changeEvent.getEntityType(), EntityRepository::isSupportsOwners)) {
+<span class="ln">172</span>      EntityInterface&lt;?&gt; storedEntity = readStoredEntity(entity.getId(), Entity.FIELD_OWNERS);
+<span class="ln">173</span>      ownerReferences = storedEntity == null ? ownerReferences : storedEntity.getOwners();</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/alerting/matching/AlertsRuleEvaluator.java#L168-L176">AlertsRuleEvaluator.java:168-176</a>
+  </div>
+
+  <div class="card">
+    <h3><code>alerting/delivery/ChannelDispatch.java</code> <span class="badge role">채널 전송 오케스트레이터</span></h3>
+    <dl>
+      <dt>역할</dt><dd>대상을 계산해 전송하고, 대상이 없으면 사유를 기록한다.</dd>
+      <dt>입력</dt><dd>이벤트와 목적지</dd>
+      <dt>동작</dt><dd>대상이 비고 실패한 조회도 없으면 <code>nobodyAmong(...)</code> 문구를 만든다.</dd>
+      <dt>출력</dt><dd>전송, 또는 <code>ChannelResult.Failed.notAttempted</code></dd>
+      <dt>이슈 관계</dt><dd>증상 문구가 만들어지는 곳이며 수정 대상은 아니다. 문구가 "소유자 없음"과 "주소 없음"을 구분하지 않아 원인을 가린다.</dd>
+    </dl>
+    <pre><code><span class="ln">118</span>    boolean nobodyToSendTo = resolved.targets().isEmpty() &amp;&amp; resolved.failedLookups().isEmpty();
+<span class="ln">119</span>    return nobodyToSendTo
+<span class="ln">120</span>        ? ChannelResult.Failed.notAttempted(firstDestination(), nobodyAmong(destinations()))
+<span class="ln">...</span>
+<span class="ln">166</span>    return String.format("no %s with %s %s address", who, articleFor(type), type);</code></pre>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/alerting/delivery/ChannelDispatch.java#L118-L167">ChannelDispatch.java:118-167</a>
+  </div>
+
+  <div class="card">
+    <h3><code>alerting/audience/RecipientResolver.java</code>, <code>alerting/delivery/TargetResolver.java</code> <span class="badge role">수신자 결정 진입점 · 대상 변환</span></h3>
+    <dl>
+      <dt>역할</dt><dd>카테고리별 전략을 고르고 결과를 전송 대상으로 바꾼다.</dd>
+      <dt>입력</dt><dd>이벤트와 목적지</dd>
+      <dt>동작</dt><dd><code>RecipientResolver.recipientsOf</code>가 <code>OWNERS</code>에 <code>OwnerRecipientResolver</code>를 고르고, <code>TargetResolver</code>가 결과를 대상으로 바꾼다.</dd>
+      <dt>출력</dt><dd>목적지별 대상</dd>
+      <dt>이슈 관계</dt><dd>호출 경로(전제). <code>downstreamRecipients</code>도 같은 전략을 쓰므로 <code>OwnerRecipientResolver</code> 수정은 하위 알림에도 영향을 준다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/alerting/audience/RecipientResolver.java#L98-L117">RecipientResolver.java:98-117</a>
+  </div>
+
+  <div class="card">
+    <h3><code>alerting/audience/Principals.java</code> <span class="badge role">내부 유틸</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>EntityReference</code> 목록에서 user/team ID를 골라 각 resolver로 수신자를 만든다.</dd>
+      <dt>입력</dt><dd>참조 목록</dd>
+      <dt>동작</dt><dd><code>listOrEmpty</code>로 null을 빈 목록으로 본다.</dd>
+      <dt>출력</dt><dd><code>Recipients</code></dd>
+      <dt>이슈 관계</dt><dd>null 소유자가 조용히 빈 결과가 되는 지점. 수정 대상은 아니고 전제다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/alerting/audience/Principals.java#L38-L38">Principals.java:38</a>
+  </div>
+
+  <div class="card">
+    <h3><code>alerting/audience/Lookup.java</code>, <code>Recipients.java</code> <span class="badge role">결과 타입</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>Lookup</code>은 값/없음/실패를 구분한다.</dd>
+      <dt>입력</dt><dd>조회 작업 (<code>Lookup.of</code>)</dd>
+      <dt>동작</dt><dd><code>Recipients.from</code>은 Found에서만 <code>reached</code>를 적용한다.</dd>
+      <dt>출력</dt><dd><code>Recipients</code></dd>
+      <dt>이슈 관계</dt><dd>폴백을 <code>Recipients.from(stored(...), ...)</code> 형태로 쓰면 조회 실패는 <code>failures</code>, 소유자 없음은 빈 결과로 구분되어 "소유자가 없으면 아무에게도 보내지 않는다"는 기대 동작과 맞는다.</dd>
+    </dl>
+    <a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/alerting/audience/Recipients.java#L54-L60">Recipients.java:54-60</a>
+  </div>
+
+  <div class="card">
+    <h3><code>alerting/audience/FollowerRecipientResolver.java</code> <span class="badge role">수신자 결정 전략 (FOLLOWERS)</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>OwnerRecipientResolver</code>와 같은 구조의 팔로워 전략</dd>
+      <dt>입력</dt><dd><code>ChangeEvent</code></dd>
+      <dt>동작</dt><dd>이벤트 엔티티의 <code>followers</code>를 읽는다.</dd>
+      <dt>출력</dt><dd>팔로워 수신자</dd>
+      <dt>이슈 관계</dt><dd>팔로우 이벤트는 <code>followers</code>를 채우므로 문제가 없다. 투표·일괄 자산 이벤트의 팔로워 대상 알림은 같은 문제가 있을 수 있다(이슈 범위 밖). <span class="badge guess">추정</span></dd>
+    </dl>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li>팔로우·투표 <code>PutResponse</code>의 <code>ChangeEvent</code>가 <code>change_event</code> 테이블에 저장되는 정확한 경로(<code>ChangeEventHandler</code>)는 읽지 않았다. 쓰기 응답 후 <code>ChangeEventHandler</code>가 저장하는 것으로 본다. <span class="badge guess">추정</span></li>
+    <li><code>Domain</code>/<code>Team</code>/<code>Metric</code> 등 <code>owners</code>를 지원하지 않는 엔티티 타입의 일괄 자산 변경 이벤트에서 폴백이 <code>Absent</code>로 끝나는지 테스트로 확인해야 한다.</li>
+    <li>이슈의 "일괄 자산 변경"에 <code>buildChangeEventJsonForBulkOperation</code> 경로(<a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java#L17434-L17464">EntityRepository.java:17434-17464</a>, 마스킹된 JSON)도 포함되는지는 확인하지 않았다.</li>
+    <li>소유자가 팀일 때 팀의 채널 주소 해석(<code>TeamRecipientResolver</code>)은 읽지 않았다.</li>
+    <li>실제 알림 서버를 띄워 재현하지는 않았다. 이 분석은 코드 읽기에 근거한다.</li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul class="files">
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/alerting/audience/OwnerRecipientResolver.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/alerting/audience/OwnerRecipientResolver.java</code></a> — 소유자 수신자 결정. 고칠 곳 <span class="badge guess">추정</span></li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/alerting/audience/Principals.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/alerting/audience/Principals.java</code></a> — 참조 목록을 수신자로 변환</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/alerting/audience/Lookup.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/alerting/audience/Lookup.java</code></a> — 값/없음/실패 구분</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/alerting/audience/Recipients.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/alerting/audience/Recipients.java</code></a> — 수신자 결과 타입</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/alerting/audience/RecipientResolver.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/alerting/audience/RecipientResolver.java</code></a> — 카테고리별 전략 선택, 하위 알림</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/alerting/audience/FollowerRecipientResolver.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/alerting/audience/FollowerRecipientResolver.java</code></a> — 같은 구조의 팔로워 전략</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/alerting/delivery/TargetResolver.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/alerting/delivery/TargetResolver.java</code></a> — 목적지별 대상 계산</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/alerting/delivery/ChannelDispatch.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/alerting/delivery/ChannelDispatch.java</code></a> — "no owners with a slack address" 문구 생성</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/alerting/matching/AlertsRuleEvaluator.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/alerting/matching/AlertsRuleEvaluator.java</code></a> — 이벤트 엔티티 복원과 소유자 폴백 선례</li>
+    <li><a href="https://github.com/open-metadata/OpenMetadata/blob/98652e9b5b12c87fcdf67e82eee490190160b5c0/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java"><code>openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java</code></a> — 팔로우·투표·일괄 자산 이벤트 생성</li>
+  </ul>
+
+  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+<!-- codebase-map:start -->
+<!-- codebase-map: 측정용 블록 (inject_snippet.py가 자동 삽입, 직접 수정하지 말 것) -->
+<!-- 1) manifest: HTML이 "고칠 곳"이라고 판단한 파일 목록 (관련도 높은 순, 저장소 루트 기준 상대 경로) -->
+<script type="application/json" id="codebase-map-manifest">{"issue": "KB-62", "generated_at": "2026-12-26T04:44:18+00:00", "files": ["openmetadata-service/src/main/java/org/openmetadata/service/alerting/audience/OwnerRecipientResolver.java", "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java", "openmetadata-service/src/main/java/org/openmetadata/service/alerting/matching/AlertsRuleEvaluator.java", "openmetadata-service/src/main/java/org/openmetadata/service/alerting/audience/Principals.java", "openmetadata-service/src/main/java/org/openmetadata/service/alerting/audience/FollowerRecipientResolver.java", "openmetadata-service/src/main/java/org/openmetadata/service/alerting/delivery/ChannelDispatch.java"]}</script>
+
+<!-- 2) 피드백 패널 -->
+<style>
+  #cbm-feedback { position: fixed; right: 16px; bottom: 16px; z-index: 2147483647;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #fff; color: #1f2328; border: 1px solid #d0d7de; border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12); padding: 12px 14px; width: 260px; }
+  #cbm-feedback p { margin: 0 0 8px; font-weight: 600; }
+  #cbm-feedback .cbm-row { display: flex; gap: 6px; }
+  #cbm-feedback button { flex: 1; padding: 6px 4px; border: 1px solid #d0d7de; border-radius: 6px;
+    background: #f6f8fa; color: inherit; font: inherit; cursor: pointer; }
+  #cbm-feedback button:hover:not(:disabled) { background: #eaeef2; }
+  #cbm-feedback button:disabled { cursor: default; opacity: .55; }
+  #cbm-feedback button.cbm-picked { border-color: #0969da; background: #ddf4ff; }
+  #cbm-feedback textarea { box-sizing: border-box; width: 100%; margin: 8px 0 6px; padding: 6px 8px;
+    border: 1px solid #d0d7de; border-radius: 6px; background: #fff; color: inherit; font: inherit; resize: vertical; }
+  #cbm-feedback .cbm-msg { margin-top: 8px; color: #59636e; min-height: 1em; }
+  #cbm-feedback .cbm-close { position: absolute; top: 4px; right: 8px; border: 0; background: none;
+    flex: none; padding: 2px; color: #59636e; }
+</style>
+<div id="cbm-feedback" role="region" aria-label="분석 피드백">
+  <button class="cbm-close" type="button" aria-label="닫기">×</button>
+  <p>이 분석이 이슈 파악에 도움이 됐나요?</p>
+  <div class="cbm-row">
+    <button type="button" data-vote="helpful">도움됨</button>
+    <button type="button" data-vote="not_helpful">도움 안 됨</button>
+    <button type="button" data-vote="wrong">분석 오류</button>
+  </div>
+  <textarea rows="3" maxlength="1000" aria-label="의견" placeholder="의견을 남겨 주세요 (선택)"></textarea>
+  <div class="cbm-row"><button type="button" class="cbm-save">저장</button></div>
+  <div class="cbm-msg" aria-live="polite"></div>
+</div>
+
+<!-- 3) 열람 기록 + 투표 전송 -->
+<script>
+(function () {
+  var SINK_URL = "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec";
+  var VIEWER_KEY = "codebase-map-viewer";
+  var LABELS = { helpful: "도움됨", not_helpful: "도움 안 됨", wrong: "분석 오류" };
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function getViewer(ask) {
+    var v = store(VIEWER_KEY);
+    if (!v && ask) {
+      v = (window.prompt("측정용으로 GitHub 아이디를 입력해 주세요 (처음 한 번만 물어봐요)") || "").trim();
+      if (v) store(VIEWER_KEY, v);
+    }
+    return v;
+  }
+
+  var manifest;
+  try { manifest = JSON.parse(document.getElementById("codebase-map-manifest").textContent); } catch (e) { return; }
+  var issue = manifest.issue;
+  var voteKey = "codebase-map-vote:" + issue;
+
+  // --- 열람 기록 (실패해도 HTML 사용에는 영향 없음)
+  try {
+    var viewPayload = JSON.stringify({ type: "view", issue: issue, viewer: getViewer(true) || "unknown",
+                                       page: String(location.href).slice(0, 200) });
+    if (navigator.sendBeacon) navigator.sendBeacon(SINK_URL, new Blob([viewPayload], { type: "text/plain" }));
+    else fetch(SINK_URL, { method: "POST", mode: "no-cors", body: viewPayload });
+  } catch (e) {}
+
+  // --- 투표 + 의견 (저장한 뒤에도 바꿔서 다시 저장할 수 있다)
+  var panel = document.getElementById("cbm-feedback");
+  var msg = panel.querySelector(".cbm-msg");
+  var buttons = panel.querySelectorAll("button[data-vote]");
+  var opinion = panel.querySelector("textarea");
+  var saveButton = panel.querySelector(".cbm-save");
+  var picked = null;
+  panel.querySelector(".cbm-close").onclick = function () { panel.style.display = "none"; };
+
+  function pick(vote) {
+    picked = vote;
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i].getAttribute("data-vote") === vote;
+      buttons[i].className = on ? "cbm-picked" : "";
+      buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  function setBusy(busy) {
+    for (var i = 0; i < buttons.length; i++) buttons[i].disabled = busy;
+    opinion.disabled = saveButton.disabled = busy;
+  }
+
+  function save() {
+    if (!picked) { msg.textContent = "세 가지 중 하나를 먼저 골라 주세요."; return; }
+    var viewer = getViewer(true);
+    if (!viewer) { msg.textContent = "GitHub 아이디가 있어야 저장할 수 있어요."; return; }
+    var data = { vote: picked, reason: opinion.value.trim() };
+    setBusy(true);
+    msg.textContent = "저장 중...";
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(SINK_URL, { method: "POST",
+                      body: JSON.stringify({ type: "vote", issue: issue, viewer: viewer, vote: data.vote,
+                                             reason: data.reason, update: true }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.ok) {
+          store(voteKey, JSON.stringify(data));
+          saveButton.textContent = "수정 저장";
+          msg.textContent = res.updated ? "수정했어요." : "저장했어요. 나중에 바꿀 수 있어요.";
+        } else if (res.error === "already_voted") {
+          msg.textContent = "수정 실패: 이미 '" + (LABELS[res.vote] || res.vote) + "'(으)로 저장돼 있어요.";
+        } else { msg.textContent = "저장 실패: " + res.error; }
+      })
+      .catch(function () { msg.textContent = "저장에 실패했어요. 잠시 후 다시 눌러 주세요."; })
+      .then(function () { setBusy(false); });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { pick(this.getAttribute("data-vote")); };
+  }
+  saveButton.onclick = save;
+
+  try {
+    var previous = JSON.parse(store(voteKey));
+    if (previous && LABELS[previous.vote]) {
+      pick(previous.vote);
+      opinion.value = previous.reason || "";
+      saveButton.textContent = "수정 저장";
+      msg.textContent = "이전에 저장한 내용이에요. 바꿔서 다시 저장할 수 있어요.";
+    }
+  } catch (e) {}
+})();
+</script>
+<!-- codebase-map:end -->
+</body>
+</html>

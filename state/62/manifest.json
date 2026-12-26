@@ -1,0 +1,10 @@
+{
+  "files": [
+    "openmetadata-service/src/main/java/org/openmetadata/service/alerting/audience/OwnerRecipientResolver.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/alerting/matching/AlertsRuleEvaluator.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/alerting/audience/Principals.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/alerting/audience/FollowerRecipientResolver.java",
+    "openmetadata-service/src/main/java/org/openmetadata/service/alerting/delivery/ChannelDispatch.java"
+  ]
+}
