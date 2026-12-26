@@ -19,7 +19,6 @@ CSV 가져오기와 내보내기 비동기 작업. CsvAsyncJobManager 가 작업
 ## service:jobs
 백그라운드 작업 큐. GenericBackgroundWorker 가 job 을 가져와 JobHandler 로 실행하고, JobDAO 가 background_jobs 를 다루며 BackgroundJobCleanupScheduler 가 오래된 작업을 정리한다.
 - 파일 10개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(BackgroundJobCleanupScheduler.java, BackgroundJobTypes.java, GenericBackgroundWorker.java, JobDAO.java); 새 이름: notifyJobEnqueued, touchInFlightJobs, backOff, logSurvivedFailure, awaitJobOrTimeout, handOff, updateLimitedJobCapacity, enqueueCsvJob, enqueueCsvJobWithRunAt
 - 이어진 모듈: service:context/center, service:ontology, service:, service:csv
 
 ## service:resources/csv

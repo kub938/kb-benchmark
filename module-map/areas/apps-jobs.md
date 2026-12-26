@@ -7,19 +7,16 @@ Applications, the app scheduler and marketplace, background jobs.
 ## service:apps
 네이티브 앱 실행 기반. AbstractNativeApplication 이 설치, 스케줄, 온디맨드 실행을 맡고, ApplicationHandler 와 ApplicationContext 가 앱 등록과 설정 암호화를 처리한다.
 - 파일 10개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AbstractNativeApplication.java, ApplicationHandler.java); 새 이름: validateConfigForSave, validateConfigurationForSave, findNativeApplicationClass, declaresOwnSaveCheck, configurationAsMap
 - 이어진 모듈: service:jdbi3, service:, service:resources/apps, schema:entity/applications
 
 ## service:apps/bundles/autoPilot
 AutoPilotApp. 서비스 설치 시 자동 수집용 워크플로를 만들고 삭제하거나 일시중지·재개하는 앱.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(AutoPilotApp.java); 새 이름: getRuntimeTriggerParameters, prepareTrigger, getServiceLink, triggerWorkflow, getRuntimeConfig
 - 이어진 모듈: service:jdbi3, service:governance/workflows, service:apps, service:exception
 
 ## service:apps/bundles/cache
 CacheWarmupApp. 대량 SQL과 Redis 파이프라인 쓰기로 엔티티 번들과 관계 캐시를 미리 채우는 앱.
 - 파일 1개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(CacheWarmupApp.java); 새 이름: validateConfigForSave
 - 이어진 모듈: service:cache, service:jdbi3, service:apps/scheduler, schema:entity/applications
 
 ## service:apps/bundles/dataContracts
@@ -30,7 +27,6 @@ CacheWarmupApp. 대량 SQL과 Redis 파이프라인 쓰기로 엔티티 번들�
 ## service:apps/bundles/dataRetention
 데이터 보존(DataRetention) 앱. DataRetention 이 오래된 변경 이벤트, 워크플로 실행 기록, 활동 스레드, 고아 관계를 지우고 BatchDrain 이 배치 삭제를 반복한다.
 - 파일 6개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 1개 바뀜(DataRetention.java); 새 이름: cleanActivityStream
 - 이어진 모듈: service:jdbi3, service:util, common/src/main/java/org/openmetadata/common/utils, schema:entity/applications/configuration/internal
 
 ## service:apps/bundles/insights
@@ -174,7 +170,6 @@ RDF 재색인용 단일 쓰기 싱크. RdfBulkSink 가 번역된 배치를 큐�
 ## service:apps/scheduler
 앱 스케줄러. AppScheduler 가 Quartz 로 앱을 등록·실행하고 AppTriggerRetry 가 실행 재시도를, OmAppJobListener 가 실행 상태 기록을 맡는다.
 - 파일 5개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AppScheduler.java, OmAppJobListener.java); 새 이름: initializeLocal, quartzProperties, driverDelegateClass, registerConnectionProvider, cronScheduleFor; 없어진 이름: overrideDefaultConfig, deleteOnDemandJob
 - 이어진 모듈: service:apps, service:jdbi3, schema:entity/applications, service:apps/bundles/insights
 
 ## service:jdbi3
@@ -185,13 +180,11 @@ JDBI3 기반 저장소 계층. EntityRepository 와 도메인별 Repository(Tabl
 ## service:jobs
 백그라운드 작업 큐. GenericBackgroundWorker 가 job 을 가져와 JobHandler 로 실행하고, JobDAO 가 background_jobs 를 다루며 BackgroundJobCleanupScheduler 가 오래된 작업을 정리한다.
 - 파일 10개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 4개 바뀜(BackgroundJobCleanupScheduler.java, BackgroundJobTypes.java, GenericBackgroundWorker.java, JobDAO.java); 새 이름: notifyJobEnqueued, touchInFlightJobs, backOff, logSurvivedFailure, awaitJobOrTimeout, handOff, updateLimitedJobCapacity, enqueueCsvJob, enqueueCsvJobWithRunAt
 - 이어진 모듈: service:context/center, service:ontology, service:, service:csv
 
 ## service:resources/apps
 애플리케이션 관리 REST API. AppResource 가 앱 설치·실행 이력·스케줄과 런타임 비밀값 제거를 맡고, AppMarketPlaceResource 가 마켓플레이스 앱 정의를 다룬다.
 - 파일 4개
-- ⚠ 설명을 쓴 뒤 코드가 바뀜: 파일 2개 바뀜(AppMarketPlaceMapper.java, AppResource.java); 새 이름: readsAppRunLogsFromStorage, touchesConfiguration, validatePatchedConfiguration, validateConfigurationBeforeSave, touchesScheduleOrConfig, authorizeBotConfiguration, overridesConfiguredValue, authorizeAppOperation, authorizeConfigurationOverride
 - 이어진 모듈: service:util, service:jdbi3, service:apps, schema:entity/applications
 
 ## service:util

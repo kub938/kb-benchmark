@@ -1,6 +1,6 @@
 # openmetadata-k8s-operator/src/main/java/org/openmetadata/operator/model
 
-OMJob, CronOMJob 커스텀 리소스의 모델. OMJobSpec 과 OMJobStatus, OMJobPhase 단계 전이, CronOMJobSpec 의 스케줄과 이력 제한을 정의한다.
+OMJob, CronOMJob 커스텀 리소스의 모델. OMJobSpec 이 파드 스펙과 volumes, volumeMounts 를 담고 OMJobStatus, OMJobPhase 단계 전이와 CronOMJobSpec 의 스케줄, 이력 제한을 정의한다.
 
 ## CronOMJobResource.java
 - 이 파일을 씀 (2): openmetadata-k8s-operator/src/main/java/org/openmetadata/operator/controller/ CronOMJobReconciler.java; openmetadata-k8s-operator/src/main/java/org/openmetadata/operator/model/ CronOMJobResourceList.java

@@ -1,6 +1,6 @@
 # openmetadata-k8s-operator/src/main/java/org/openmetadata/operator/util
 
-오퍼레이터 유틸. 환경 변수 정제(EnvVarUtils), 길이 제한 이름 생성(KubernetesNameBuilder), 라벨과 셀렉터 생성(LabelBuilder), 해시(HashUtils)를 맡는다.
+오퍼레이터 유틸. 환경 변수 정제(EnvVarUtils), 길이 제한 이름 생성(KubernetesNameBuilder), buildPodLabels 등 라벨과 셀렉터 생성(LabelBuilder), 해시(HashUtils)를 맡는다.
 
 ## EnvVarUtils.java
 - 이 파일을 씀 (1): openmetadata-k8s-operator/src/main/java/org/openmetadata/operator/service/ PodManager.java
