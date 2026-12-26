@@ -1,0 +1,66 @@
+{
+  "cause": "openmetadata-service/src/main/java/org/openmetadata/service/rdf/RelationshipTypeRdfWriter.java:90-93 의 addClassReferences 가 domain/range 의 모든 IRI 를 검사 없이 rdfs:domain / rdfs:range 에 쓴다. 92줄의 OwlEntityDeclarations.declare 는 RDF, RDFS, OWL, XSD IRI 의 클래스 선언을 이미 건너뛰지만, 93줄의 addProperty 는 무조건 실행된다. 따라서 예를 들어 `rdfs:domain xsd:string` 이 남아 문서가 OWL 2 DL 을 벗어난다. 이슈의 '클래스로 선언된다'는 부분은 현재 코드에서는 일어나지 않고, domain/range 트리플이 실제 문제다.",
+  "summary": "관계 타입의 domain과 range에 적힌 RDF, RDFS, OWL, XSD 예약 IRI는 온톨로지 내보내기에서 빼고 경고 로그를 남기며, 함께 적은 올바른 IRI와 나머지 내용은 그대로 내보냅니다.",
+  "solution": "domain/range 를 쓰는 한 곳에서 OwlEntityDeclarations.isBuiltIn 에 해당하는 IRI 는 선언도 트리플 추가도 하지 않고 건너뛴다. 건너뛴 항목은 관계 타입 이름, IRI, 역할(domain/range)을 담아 경고 로그로 남긴다. SKOS IRI 는 이슈가 말한 예약 범위가 아니므로 지금처럼 내보낸다. 저장된 관계 타입 값과 API 는 바꾸지 않는다.",
+  "steps": [
+    "RelationshipTypeRdfWriter.addClassReferences 가 관계 타입(또는 그 이름)을 받도록 바꾸고, domain 과 range 호출부를 함께 고친다.",
+    "참조 IRI 가 OwlEntityDeclarations.isBuiltIn 이면 경고 로그를 남기고 클래스 선언과 domain/range 추가를 모두 건너뛴다.",
+    "클래스 설명 주석에 domain/range 의 built-in IRI 는 내보내지 않는다는 내용을 한 문장 더한다."
+  ],
+  "files": [
+    {
+      "path": "openmetadata-service/src/main/java/org/openmetadata/service/rdf/RelationshipTypeRdfWriter.java",
+      "change": "addClassReferences 에서 built-in(RDF, RDFS, OWL, XSD) IRI 를 걸러내고 경고 로그를 남기며, 클래스 설명 주석을 보완한다.",
+      "reason": "관계 타입의 domain/range 트리플을 만드는 곳이고, 원인이 여기에 있다.",
+      "new": false
+    }
+  ],
+  "impact": [
+    "GET /api/v1/glossaries/{id}/exportOntology 결과의 모든 직렬화 형식에서 예약 IRI 의 domain/range 가 빠진다.",
+    "domain 또는 range 가 예약 IRI 뿐인 관계 타입은 해당 축 없이 object property 로 계속 내보내진다.",
+    "내보내기에 포함할 관계 타입을 고르는 기준(GlossaryOntologyModelBuilder.isRelevant)은 바꾸지 않으므로 포함되는 타입 목록은 같다.",
+    "저장된 RelationshipType 과 조회 API 응답에는 예약 IRI 가 그대로 남는다.",
+    "OntologyPropertyRdfWriter 도 온톨로지 속성의 domain/range 를 거르지 않고 쓴다. 용어집 내보내기가 아닌 릴리스 투영(OntologyReleaseProjection)에서 쓰이며, 저장 검증이 예약 IRI 를 막는지는 확인하지 않았다. 이번 범위에서는 바꾸지 않는다."
+  ],
+  "criteria": [
+    {
+      "id": "AC-1",
+      "text": "내보내기에 포함되는 관계 타입의 domain 과 range 에 XSD, RDF, RDFS, OWL 의 예약 IRI(예: xsd:string, rdf:Property, rdfs:Literal, owl:Thing)가 있는 상황에서 용어집 온톨로지를 만들면, 그 IRI 는 해당 속성의 rdfs:domain / rdfs:range 에 없어야 하고 owl:Class 로 선언되지도 않아야 한다."
+    },
+    {
+      "id": "AC-2",
+      "text": "같은 domain 과 range 에 예약 IRI 와 일반 IRI(예: https://example.org/retail/Retailer)를 함께 적은 상황에서 내보내면, 일반 IRI 는 그대로 domain / range 에 있고 owl:Class 로 선언되어야 한다."
+    },
+    {
+      "id": "AC-3",
+      "text": "domain 또는 range 에 예약 IRI 를 적은 관계 타입이 있는 용어집을 내보내고 OWL API 로 OWL 2 DL 검사를 하면, 위반이 하나도 없어야 한다."
+    },
+    {
+      "id": "AC-4",
+      "text": "domain 과 range 가 예약 IRI 뿐이고 용어 관계에 실제로 쓰인 관계 타입을 내보내면, 그 속성은 domain / range 없이 owl:ObjectProperty 로 선언되고 label 과 특성(characteristics), 용어 관계 트리플은 그대로 있어야 한다."
+    },
+    {
+      "id": "AC-5",
+      "text": "domain 또는 range 에 SKOS 클래스(예: skos:Concept)를 적은 관계 타입을 내보내면, 그 값은 지금처럼 domain / range 에 있어야 한다."
+    }
+  ],
+  "alternatives": [
+    {
+      "option": "관계 타입을 만들거나 고칠 때 예약 IRI 를 거부한다",
+      "reason": "이미 저장된 값이 있으면 내보내기는 계속 잘못되고, 기존에 성공하던 API 요청이 실패하게 된다. 이슈의 기대 결과는 내보내기에서 빼는 것이다."
+    },
+    {
+      "option": "isReservedVocabulary 로 걸러 SKOS 까지 뺀다",
+      "reason": "이슈가 말한 범위는 RDF, RDFS, OWL, XSD 이고, skos:Concept 같은 정상 클래스까지 사라진다."
+    },
+    {
+      "option": "직렬화 직전에 모델 전체에서 예약 IRI 의 domain/range 트리플을 지운다",
+      "reason": "원인을 두고 증상만 가리며, 병합된 다른 트리플까지 지울 수 있다."
+    }
+  ],
+  "policy_questions": [
+    "owl:Thing 이나 rdfs:Literal 처럼 예약 IRI 중 일부는 특정 위치에서 OWL 2 DL 상 쓸 수 있는 경우가 있다(owl:Thing 은 클래스로 유효). 이슈의 '예약된 IRI 는 빠진다'는 문구에 따라 네 네임스페이스 전체를 빼는 것으로 가정했다.",
+    "저장 시점에 예약 IRI 를 거부하는 검증도 필요한가? 이번에는 넣지 않는 것으로 가정했다.",
+    "온톨로지 속성(OntologyProperty)의 릴리스 투영도 같이 점검해야 하는가? 이슈가 관계 타입만 말하므로 범위에서 뺀 것으로 가정했다."
+  ]
+}
