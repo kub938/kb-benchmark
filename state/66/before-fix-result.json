@@ -1,0 +1,140 @@
+{
+ "mode": "before-fix",
+ "outcome": "accepted",
+ "tests": [
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/PortsLineageView/PortNodeLabel.component.test.tsx",
+   "name": "shows service, database and schema of an input port table",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-1"
+   ],
+   "description": "입력 포트와 출력 포트의 테이블 이름 아래에 서비스, 데이터베이스, 스키마가 순서대로 보인다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 0\n\n  Array [\n    \"mysql\",\n-   \"shop_db\",\n-   \"shop\",\n  ]\n    at Object.toEqual (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/PortsLineageView/PortNodeLabel.component.test.tsx:104:34)\n    at Promise.then.completed (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-circus/build/utils.js:298:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-circus/build/utils.js:231:10)\n    at _callCircusTest (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-circus/build/run.js:316:40)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at _runTest (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-circus/build/run.js:252:3)\n    at _runTestsForDescribeBlock (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-circus/build/run.js:126:9)\n    at _runTestsForDescribeBlock (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-circus/build/run.js:121:9)\n    at run (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-circus/build/run.js:71:3)\n    at runAndTransformResultsToJestFormat (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)\n    at jestAdapter (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapter.js:79:19)\n    at runTestInternal (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-runner/build/runTest.js:367:16)\n    at runTest (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-runner/build/runTest.js:444:34)",
+   "cases": [
+    {
+     "name": "shows service, database and schema of an input port table",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/PortsLineageView/PortNodeLabel.component.test.tsx",
+   "name": "shows service, database and schema of an output port table",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-1"
+   ],
+   "description": "입력 포트와 출력 포트의 테이블 이름 아래에 서비스, 데이터베이스, 스키마가 순서대로 보인다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 0\n\n  Array [\n    \"mysql\",\n-   \"shop_db\",\n-   \"shop\",\n  ]\n    at Object.toEqual (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/PortsLineageView/PortNodeLabel.component.test.tsx:110:34)\n    at Promise.then.completed (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-circus/build/utils.js:298:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-circus/build/utils.js:231:10)\n    at _callCircusTest (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-circus/build/run.js:316:40)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at _runTest (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-circus/build/run.js:252:3)\n    at _runTestsForDescribeBlock (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-circus/build/run.js:126:9)\n    at _runTestsForDescribeBlock (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-circus/build/run.js:121:9)\n    at run (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-circus/build/run.js:71:3)\n    at runAndTransformResultsToJestFormat (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)\n    at jestAdapter (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapter.js:79:19)\n    at runTestInternal (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-runner/build/runTest.js:367:16)\n    at runTest (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-runner/build/runTest.js:444:34)",
+   "cases": [
+    {
+     "name": "shows service, database and schema of an output port table",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/PortsLineageView/PortNodeLabel.component.test.tsx",
+   "name": "shows the dbt icon for a dbt model table port",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-2"
+   ],
+   "description": "dbt 모델 테이블 포트에는 dbt 아이콘이 보인다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(received).toBeInTheDocument()\n\nreceived value must be an HTMLElement or an SVGElement.\nReceived has value: null\n    at __EXTERNAL_MATCHER_TRAP__ (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/expect/build/index.js:325:30)\n    at Object.throwingMatcher [as toBeInTheDocument] (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/expect/build/index.js:326:15)\n    at Object.toBeInTheDocument (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/PortsLineageView/PortNodeLabel.component.test.tsx:118:46)\n    at Promise.then.completed (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-circus/build/utils.js:298:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-circus/build/utils.js:231:10)\n    at _callCircusTest (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-circus/build/run.js:316:40)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at _runTest (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-circus/build/run.js:252:3)\n    at _runTestsForDescribeBlock (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-circus/build/run.js:126:9)\n    at _runTestsForDescribeBlock (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-circus/build/run.js:121:9)\n    at run (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-circus/build/run.js:71:3)\n    at runAndTransformResultsToJestFormat (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)\n    at jestAdapter (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapter.js:79:19)\n    at runTestInternal (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-runner/build/runTest.js:367:16)\n    at runTest (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-runner/build/runTest.js:444:34)",
+   "cases": [
+    {
+     "name": "shows the dbt icon for a dbt model table port",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/PortsLineageView/PortNodeLabel.component.test.tsx",
+   "name": "shows no dbt icon for a table port that is not a dbt model",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-2"
+   ],
+   "description": "dbt 모델이 아닌 테이블과 dbt seed 테이블 포트에는 dbt 아이콘이 보이지 않는다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "shows no dbt icon for a table port that is not a dbt model",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/PortsLineageView/PortNodeLabel.component.test.tsx",
+   "name": "shows no dbt icon for a dbt seed table port",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-2"
+   ],
+   "description": "dbt 모델이 아닌 테이블과 dbt seed 테이블 포트에는 dbt 아이콘이 보이지 않는다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "shows no dbt icon for a dbt seed table port",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/PortsLineageView/PortNodeLabel.component.test.tsx",
+   "name": "shows the table badge and column count without column controls on a port",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-3"
+   ],
+   "description": "컬럼이 2개인 테이블 포트에는 테이블 배지와 컬럼 2개 표시가 보이고, 이름 외의 버튼은 없다.",
+   "status": "failed",
+   "type": "",
+   "message": "Error: expect(element).toHaveTextContent()\n\nExpected element to have text content:\n  /2\\s*(label\\.column|column)/i\nReceived:\n  ordersmysql\n    at Object.toHaveTextContent (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/PortsLineageView/PortNodeLabel.component.test.tsx:138:23)\n    at Promise.then.completed (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-circus/build/utils.js:298:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-circus/build/utils.js:231:10)\n    at _callCircusTest (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-circus/build/run.js:316:40)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at _runTest (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-circus/build/run.js:252:3)\n    at _runTestsForDescribeBlock (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-circus/build/run.js:126:9)\n    at _runTestsForDescribeBlock (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-circus/build/run.js:121:9)\n    at run (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-circus/build/run.js:71:3)\n    at runAndTransformResultsToJestFormat (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)\n    at jestAdapter (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapter.js:79:19)\n    at runTestInternal (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-runner/build/runTest.js:367:16)\n    at runTest (/home/runner/work/kb-benchmark/kb-benchmark/openmetadata-ui/src/main/resources/ui/node_modules/jest-runner/build/runTest.js:444:34)",
+   "cases": [
+    {
+     "name": "shows the table badge and column count without column controls on a port",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/PortsLineageView/PortNodeLabel.component.test.tsx",
+   "name": "keeps the column expand and filter buttons working on a regular lineage node",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-4"
+   ],
+   "description": "일반 lineage 노드에서는 컬럼 펼치기 버튼과 컬럼 필터 버튼이 지금처럼 동작한다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "keeps the column expand and filter buttons working on a regular lineage node",
+     "status": "passed"
+    }
+   ]
+  }
+ ],
+ "other_failures_in_test_files": [],
+ "related": {
+  "files": [],
+  "count": 0,
+  "new_failures": [],
+  "known_failures": []
+ },
+ "rejected_reasons": []
+}

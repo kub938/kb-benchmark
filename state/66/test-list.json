@@ -1,0 +1,55 @@
+{
+  "unsupported": "",
+  "tests": [
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/PortsLineageView/PortNodeLabel.component.test.tsx",
+      "names": [
+        "shows service, database and schema of an input port table",
+        "shows service, database and schema of an output port table"
+      ],
+      "criteria": ["AC-1"],
+      "before_fix": "fail",
+      "description": "입력 포트와 출력 포트의 테이블 이름 아래에 서비스, 데이터베이스, 스키마가 순서대로 보인다.",
+      "expected_failure": "상위 경로가 ['mysql'] 하나만 나온다."
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/PortsLineageView/PortNodeLabel.component.test.tsx",
+      "names": ["shows the dbt icon for a dbt model table port"],
+      "criteria": ["AC-2"],
+      "before_fix": "fail",
+      "description": "dbt 모델 테이블 포트에는 dbt 아이콘이 보인다.",
+      "expected_failure": "dbt 아이콘이 없다."
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/PortsLineageView/PortNodeLabel.component.test.tsx",
+      "names": [
+        "shows no dbt icon for a table port that is not a dbt model",
+        "shows no dbt icon for a dbt seed table port"
+      ],
+      "criteria": ["AC-2"],
+      "before_fix": "pass",
+      "description": "dbt 모델이 아닌 테이블과 dbt seed 테이블 포트에는 dbt 아이콘이 보이지 않는다.",
+      "expected_failure": ""
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/PortsLineageView/PortNodeLabel.component.test.tsx",
+      "names": [
+        "shows the table badge and column count without column controls on a port"
+      ],
+      "criteria": ["AC-3"],
+      "before_fix": "fail",
+      "description": "컬럼이 2개인 테이블 포트에는 테이블 배지와 컬럼 2개 표시가 보이고, 이름 외의 버튼은 없다.",
+      "expected_failure": "푸터가 없어 컬럼 2개 표시를 찾지 못한다."
+    },
+    {
+      "path": "openmetadata-ui/src/main/resources/ui/src/components/DataProducts/InputOutputPortsTab/PortsLineageView/PortNodeLabel.component.test.tsx",
+      "names": [
+        "keeps the column expand and filter buttons working on a regular lineage node"
+      ],
+      "criteria": ["AC-4"],
+      "before_fix": "pass",
+      "description": "일반 lineage 노드에서는 컬럼 펼치기 버튼과 컬럼 필터 버튼이 지금처럼 동작한다.",
+      "expected_failure": ""
+    }
+  ]
+}
