@@ -1,0 +1,86 @@
+{
+ "mode": "before-fix",
+ "outcome": "accepted",
+ "tests": [
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/clients/pipeline/k8s/K8sPipelineClientTest.java",
+   "name": "testRunPipelineWithOMJobOperatorSetsImagePullSecretsOnExitHandler",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-1"
+   ],
+   "description": "수집 파이프라인을 즉시 실행하면 종료 처리 Pod에도 메인 Pod와 같은 pull secret 두 개가 같은 순서로 들어갑니다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "expected: <[registry-a, registry-b]> but was: <[]>\norg.opentest4j.AssertionFailedError: expected: <[registry-a, registry-b]> but was: <[]>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)\n\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)\n\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)\n\tat org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)\n\tat org.openmetadata.service.clients.pipeline.k8s.K8sPipelineClientTest.assertImagePullSecretsOnBothPods(K8sPipelineClientTest.java:2014)\n\tat org.openmetadata.service.clients.pipeline.k8s.K8sPipelineClientTest.testRunPipelineWithOMJobOperatorSetsImagePullSecretsOnExitHandler(K8sPipelineClientTest.java:1930)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "testRunPipelineWithOMJobOperatorSetsImagePullSecretsOnExitHandler",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/clients/pipeline/k8s/K8sPipelineClientTest.java",
+   "name": "testCronOMJobSetsImagePullSecretsOnExitHandler",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-2"
+   ],
+   "description": "예약 수집 파이프라인의 CronOMJob에서도 종료 처리 Pod에 메인 Pod와 같은 pull secret이 들어갑니다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "expected: <[registry-a, registry-b]> but was: <[]>\norg.opentest4j.AssertionFailedError: expected: <[registry-a, registry-b]> but was: <[]>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)\n\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)\n\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)\n\tat org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)\n\tat org.openmetadata.service.clients.pipeline.k8s.K8sPipelineClientTest.assertImagePullSecretsOnBothPods(K8sPipelineClientTest.java:2014)\n\tat org.openmetadata.service.clients.pipeline.k8s.K8sPipelineClientTest.testCronOMJobSetsImagePullSecretsOnExitHandler(K8sPipelineClientTest.java:1940)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "testCronOMJobSetsImagePullSecretsOnExitHandler",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/clients/pipeline/k8s/K8sPipelineClientTest.java",
+   "name": "testRunApplicationFlowWithOMJobOperatorSetsImagePullSecretsOnExitHandler",
+   "before_fix": "fail",
+   "criteria": [
+    "AC-3"
+   ],
+   "description": "애플리케이션을 실행하면 종료 처리 Pod에도 메인 Pod와 같은 pull secret이 들어갑니다.",
+   "status": "failed",
+   "type": "org.opentest4j.AssertionFailedError",
+   "message": "expected: <[registry-a, registry-b]> but was: <[]>\norg.opentest4j.AssertionFailedError: expected: <[registry-a, registry-b]> but was: <[]>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)\n\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)\n\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)\n\tat org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)\n\tat org.openmetadata.service.clients.pipeline.k8s.K8sPipelineClientTest.assertImagePullSecretsOnBothPods(K8sPipelineClientTest.java:2014)\n\tat org.openmetadata.service.clients.pipeline.k8s.K8sPipelineClientTest.testRunApplicationFlowWithOMJobOperatorSetsImagePullSecretsOnExitHandler(K8sPipelineClientTest.java:1952)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)\n\tat java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)\n\tat java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)\n\tat java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)\n\tat java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)",
+   "cases": [
+    {
+     "name": "testRunApplicationFlowWithOMJobOperatorSetsImagePullSecretsOnExitHandler",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "path": "openmetadata-service/src/test/java/org/openmetadata/service/clients/pipeline/k8s/K8sPipelineClientTest.java",
+   "name": "testOMJobPodsHaveNoImagePullSecretsWhenNotConfigured",
+   "before_fix": "pass",
+   "criteria": [
+    "AC-4"
+   ],
+   "description": "pull secret을 설정하지 않으면 즉시 실행, 예약 실행, 애플리케이션 실행 모두 두 Pod에 imagePullSecrets가 없습니다.",
+   "status": "passed",
+   "type": "",
+   "message": "",
+   "cases": [
+    {
+     "name": "testOMJobPodsHaveNoImagePullSecretsWhenNotConfigured",
+     "status": "passed"
+    }
+   ]
+  }
+ ],
+ "other_failures_in_test_files": [],
+ "related": {
+  "files": [],
+  "count": 0,
+  "new_failures": [],
+  "known_failures": []
+ },
+ "rejected_reasons": []
+}

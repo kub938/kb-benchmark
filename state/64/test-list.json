@@ -1,0 +1,37 @@
+{
+  "unsupported": "",
+  "tests": [
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/clients/pipeline/k8s/K8sPipelineClientTest.java",
+      "names": ["testRunPipelineWithOMJobOperatorSetsImagePullSecretsOnExitHandler"],
+      "criteria": ["AC-1"],
+      "before_fix": "fail",
+      "description": "수집 파이프라인을 즉시 실행하면 종료 처리 Pod에도 메인 Pod와 같은 pull secret 두 개가 같은 순서로 들어갑니다.",
+      "expected_failure": "exitHandlerSpec의 secret 이름 목록이 [registry-a, registry-b]가 아니라 빈 목록이라 실패합니다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/clients/pipeline/k8s/K8sPipelineClientTest.java",
+      "names": ["testCronOMJobSetsImagePullSecretsOnExitHandler"],
+      "criteria": ["AC-2"],
+      "before_fix": "fail",
+      "description": "예약 수집 파이프라인의 CronOMJob에서도 종료 처리 Pod에 메인 Pod와 같은 pull secret이 들어갑니다.",
+      "expected_failure": "exitHandlerSpec의 secret 이름 목록이 [registry-a, registry-b]가 아니라 빈 목록이라 실패합니다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/clients/pipeline/k8s/K8sPipelineClientTest.java",
+      "names": ["testRunApplicationFlowWithOMJobOperatorSetsImagePullSecretsOnExitHandler"],
+      "criteria": ["AC-3"],
+      "before_fix": "fail",
+      "description": "애플리케이션을 실행하면 종료 처리 Pod에도 메인 Pod와 같은 pull secret이 들어갑니다.",
+      "expected_failure": "exitHandlerSpec의 secret 이름 목록이 [registry-a, registry-b]가 아니라 빈 목록이라 실패합니다."
+    },
+    {
+      "path": "openmetadata-service/src/test/java/org/openmetadata/service/clients/pipeline/k8s/K8sPipelineClientTest.java",
+      "names": ["testOMJobPodsHaveNoImagePullSecretsWhenNotConfigured"],
+      "criteria": ["AC-4"],
+      "before_fix": "pass",
+      "description": "pull secret을 설정하지 않으면 즉시 실행, 예약 실행, 애플리케이션 실행 모두 두 Pod에 imagePullSecrets가 없습니다.",
+      "expected_failure": ""
+    }
+  ]
+}
