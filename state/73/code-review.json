@@ -1,0 +1,34 @@
+{
+  "verdict": "merge",
+  "summary": "머지해도 됩니다. `admin` 사용자가 없을 때 추출을 실패시키던 소유자 조회 예외가 `setCreatorAsDefaultOwner` 에서 처리되고, 그 뒤의 저장·재추출 갱신·열람 판단 경로도 `admin` 사용자나 소유자 없이 진행되는 것을 코드로 확인했습니다. 일반 작성자에 대한 검사는 그대로이며, 고쳐야 할 문제는 찾지 못했습니다.",
+  "criteria": [
+    {
+      "id": "AC-1",
+      "met": true,
+      "reason": "`requireWritableByWriter` 는 `isPrivilegedWriter(\"admin\")` 이 이름만으로 true 라서 사용자 조회 없이 통과합니다. 이어서 `setCreatorAsDefaultOwner` 가 `getEntityReferenceByName` 의 `EntityNotFoundException` 을 잡고 `owners` 를 비워 둡니다. 이후 `EntityRepository.createInternal` 은 `ChangeActor.recorded` 가 `admin` 을 시스템으로 보아 권한 조회를 하지 않고, `storeOwners` 는 빈 소유자를 건너뜁니다."
+    },
+    {
+      "id": "AC-2",
+      "met": true,
+      "reason": "작성자 사용자가 있으면 예외가 나지 않으므로, 전과 같이 `List.of(...)` 로 그 사용자 한 명이 소유자가 됩니다."
+    },
+    {
+      "id": "AC-3",
+      "met": true,
+      "reason": "`owners` 가 비어 있지 않으면 메서드 첫 줄에서 바로 반환하는 조건이 그대로입니다. `admin` 은 특권 작성자라 `requireOwnedByWriter` 검사도 거치지 않아 정한 소유자가 유지됩니다."
+    },
+    {
+      "id": "AC-4",
+      "met": true,
+      "reason": "`isAdminOrBot` 은 없는 사용자에 false 를 돌려주므로, `requireWritableByWriter` 안의 `Entity.getEntityReferenceByName(Entity.USER, writer, ...)` 가 새 catch 보다 먼저 실행되어 `EntityNotFoundException` 을 그대로 던집니다."
+    }
+  ],
+  "findings": [],
+  "manual_checks": [
+    "`admin` 이 없는 SSO 서버에서 LLM 메모리 추출을 켜고 Knowledge Center 문서를 만들어, `processingStatus` 가 `Processed` 가 되고 메모리가 저장되는지 확인해 주세요. 추가된 테스트는 사용자 조회를 mock 으로 대신하고 `prepare` 만 호출하므로 DB 저장까지는 확인하지 않습니다.",
+    "같은 서버에서 문서 내용을 바꿔 다시 추출했을 때 기존 메모리가 갱신되는지 확인해 주세요. 코드로는 `authorOf` 가 `admin` 을 사용자 조회 없이 시스템 관리자로 처리해 문제가 없어 보입니다.",
+    "소유자 없는 메모리가 Context Center 목록에 잘 표시되는지 확인해 주세요. `MemoriesView` 는 소유자가 없으면 마지막 수정자 `admin` 을 표시하고 그 프로필을 조회하는데, 이 사용자가 없을 때의 화면은 확인하지 못했습니다.",
+    "소유자 없이 저장하는 정책이 괜찮은지 확인해 주세요. 검토 대기 중인 추출 메모리는 원본 문서 소유자와 관리자의 목록에만 나오며, 원본 문서에도 소유자가 없으면 관리자에게만 나옵니다. 이때 충돌 검토 작업은 담당자 없이 만들어질 수 있습니다.",
+    "이미 `Failed` 로 남은 문서는 자동으로 다시 처리되지 않으므로 배포 후 추출을 다시 요청해야 합니다."
+  ]
+}
