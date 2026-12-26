@@ -449,23 +449,37 @@ public class OpenLineageEntityResolver {
     return result;
   }
 
+  /**
+   * A database written in the name must match as a whole, so no lookup may drop it. One inferred from
+   * a Glue ARN is only a hint and can still fall back to matching by schema and table.
+   */
   private String resolveCandidateFqn(String namespace, String datasourceName, String candidate) {
     String[] parts = candidate.split("\\.");
-    String database = parts.length >= 3 ? parts[parts.length - 3] : null;
+    boolean databaseNamed = parts.length >= 3;
+    String database =
+        databaseNamed
+            ? parts[parts.length - 3]
+            : OpenLineageDatasetNameNormalizer.extractGlueCatalogId(namespace);
     String schema = parts[parts.length - 2];
     String table = parts[parts.length - 1];
-    if (database == null) {
-      database = OpenLineageDatasetNameNormalizer.extractGlueCatalogId(namespace);
-    }
 
-    String result = resolveViaNamespaceMapping(namespace, database, schema, table);
+    String result = resolveViaNamespaceMapping(namespace, database, schema, table, databaseNamed);
     if (result == null) {
       result = resolveViaDatasource(datasourceName, database, schema, table);
     }
     if (result == null && database != null) {
-      result = searchTableByFqnSuffix(database + "." + schema + "." + table);
+      String suffix = database + "." + schema + "." + table;
+      result = searchTableByFqnSuffix(databaseNamed ? "." + suffix : suffix);
     }
-    if (result == null && datasourceName != null) {
+    if (result == null && !databaseNamed) {
+      result = resolveBySchemaAndTable(datasourceName, schema, table);
+    }
+    return result;
+  }
+
+  private String resolveBySchemaAndTable(String datasourceName, String schema, String table) {
+    String result = null;
+    if (datasourceName != null) {
       result = searchTableByFqnPattern(datasourceName + ".%." + schema + "." + table);
     }
     if (result == null) {
@@ -485,7 +499,7 @@ public class OpenLineageEntityResolver {
   }
 
   private String resolveViaNamespaceMapping(
-      String namespace, String database, String schema, String table) {
+      String namespace, String database, String schema, String table, boolean databaseNamed) {
     String result = null;
     String mappedService = lookupServiceFromNamespace(namespace);
     if (mappedService != null) {
@@ -493,8 +507,8 @@ public class OpenLineageEntityResolver {
         result =
             searchTableByFqnPattern(mappedService + "." + database + "." + schema + "." + table);
       }
-      if (result == null) {
-        result = searchTableByFqnPattern(mappedService + ".%.%" + schema + "." + table);
+      if (result == null && !databaseNamed) {
+        result = searchTableByFqnPattern(mappedService + ".%." + schema + "." + table);
       }
       if (result != null) {
         LOG.debug(
