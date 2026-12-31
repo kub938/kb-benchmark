@@ -8,15 +8,27 @@ on:
       cases:
         description: "케이스 JSON 목록. 예: [\"c4\"]"
         required: true
+      analysis_runs:
+        description: "넣으면 이 실행들의 분석으로 해결 방안만 다시 만든다. 예: {\"c4\": \"123\"}"
+        default: ""
 
 permissions:
   contents: read
   issues: read
+  actions: read
 
 jobs:
   eval:
-    if: github.ref == 'refs/heads/eval/analysis-solution'
+    if: github.ref == 'refs/heads/eval/analysis-solution' && inputs.analysis_runs == ''
     uses: ./.github/workflows/eval-analysis-solution.yml
     with:
       cases: ${{ inputs.cases }}
+    secrets: inherit
+
+  solution-only:
+    if: github.ref == 'refs/heads/eval/analysis-solution' && inputs.analysis_runs != ''
+    uses: ./.github/workflows/eval-solution-only.yml
+    with:
+      cases: ${{ inputs.cases }}
+      analysis_runs: ${{ inputs.analysis_runs }}
     secrets: inherit

@@ -1,0 +1,109 @@
+name: Eval Solution Only
+
+# 앞선 평가 실행의 원인 분석을 그대로 쓰고 해결 방안만 다시 만든다. 평가 브랜치 전용.
+# 분석이 같으므로 해결 방안 지시문의 효과만 비교할 수 있다. 결과는 Artifacts 에만 남긴다.
+on:
+  workflow_call:
+    inputs:
+      cases:
+        type: string
+        required: true
+      analysis_runs:
+        description: "케이스마다 분석을 가져올 실행 번호. 예: {\"c4\": \"123\"}"
+        type: string
+        required: true
+
+jobs:
+  run:
+    name: ${{ matrix.case }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        case: ${{ fromJSON(inputs.cases) }}
+    permissions:
+      contents: read
+      issues: read
+      actions: read
+    env:
+      TOOL: ${{ github.workspace }}/../issue-tool
+    steps:
+      - name: 분석할 코드 받기
+        uses: actions/checkout@v6
+        with:
+          ref: case/${{ matrix.case }}
+          persist-credentials: false
+
+      - name: 스킬과 스크립트 받기
+        uses: actions/checkout@v6
+        with:
+          path: .tool
+          persist-credentials: false
+          sparse-checkout: |
+            .claude/skills/issue-solution-planner
+            .github/issue-resolution
+          sparse-checkout-cone-mode: false
+
+      - name: 앞선 분석 받기
+        uses: actions/download-artifact@v8
+        with:
+          name: eval-${{ matrix.case }}
+          run-id: ${{ fromJSON(inputs.analysis_runs)[matrix.case] }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/result
+
+      - name: 해결 방안 준비
+        run: |
+          R="$RUNNER_TEMP/result"
+          if [ "$(jq -r .code_sha "$R/meta.json")" != "$(git rev-parse HEAD)" ]; then echo "::error::분석한 코드와 커밋이 다름"; exit 1; fi
+          mkdir -p "$TOOL"
+          mv .tool/.claude/skills .tool/.github/issue-resolution "$TOOL/"
+          rm -rf .tool
+          find . -path ./.git -prune -o \( -name .claude -o -name .mcp.json -o -name CLAUDE.md -o -name CLAUDE.local.md -o -name AGENTS.md \) -prune -exec rm -rf {} +
+          mkdir -p .claude/skills .issue
+          cp -R "$TOOL/skills/issue-solution-planner" .claude/skills/
+          # 앞선 실행의 해결 방안은 Claude 에게 보이지 않게 지운다
+          rm -f "$R/solution-plan.json" "$R/solution-transcript.json"
+          cp "$R/issue.json" "$R/analysis.md" "$R/manifest.json" .issue/
+          REVIEW="$R/cause-review-2.json"; [ -f "$REVIEW" ] || REVIEW="$R/cause-review-1.json"
+          cp "$REVIEW" .issue/cause-review.json
+          echo "ISSUE_NUMBER=$(jq -r .issue "$R/meta.json")" >> "$GITHUB_ENV"
+          # 분석은 Claude 가 읽을 곳(.issue)에만 두고 나머지는 작업 폴더 밖 이름으로 옮긴다
+          mv "$R" "$TOOL/previous"
+
+      - name: Claude 해결 방안 작성
+        id: solution
+        uses: anthropics/claude-code-action@d5bb3f4e60fb9de377ffdd760488cd5aaa44232a
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: |
+            .claude/skills/issue-solution-planner/SKILL.md 를 읽고 그대로 따라 이슈 #${{ env.ISSUE_NUMBER }} 의 해결 방안을 쓰세요.
+          claude_args: |
+            --model claude-sonnet-5-6
+            --permission-mode default
+            --allowedTools "Read,Write,Edit,Glob,Grep"
+            --disallowedTools "WebFetch,WebSearch,Bash,Monitor"
+
+      - name: 해결 방안 형식 검사
+        run: python3 "$TOOL/issue-resolution/validate_solution_plan.py" . .issue/solution-plan.json
+
+      - name: 실행 기록 모으기
+        if: always()
+        env:
+          SOLUTION_LOG: ${{ steps.solution.outputs.execution_file }}
+        run: |
+          R="$RUNNER_TEMP/new-result"; mkdir -p "$R"
+          cp "$TOOL/previous/"* "$R/" 2>/dev/null || true
+          if [ -n "$SOLUTION_LOG" ]; then cp "$SOLUTION_LOG" "$R/solution-transcript.json"; fi
+          cp .issue/solution-plan.json "$R/" 2>/dev/null || true
+
+      - name: 실행 기록 올리기
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: eval-${{ matrix.case }}
+          path: ${{ runner.temp }}/new-result
+          overwrite: true
