@@ -1,0 +1,189 @@
+name: Eval Analysis Solution
+
+# 해결된 이슈를 수정 직전 코드(case/cN)로 분석하고 해결 방안까지만 만든다. 평가 브랜치 전용.
+# Claude 단계는 issue-analysis.yml, solution-prepare.yml 과 같다. 결과는 Artifacts 에만 남기고 아무 데도 쓰지 않는다.
+on:
+  workflow_call:
+    inputs:
+      cases:
+        type: string
+        required: true
+
+jobs:
+  run:
+    name: ${{ matrix.case }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        case: ${{ fromJSON(inputs.cases) }}
+    permissions:
+      contents: read
+      issues: read
+    env:
+      CODE_REPO: ${{ github.repository }}
+      MAP_REF: map-base
+      MODEL: claude-sonnet-5-5
+      GH_REPO: ${{ github.repository }}
+      CASE: ${{ matrix.case }}
+      TOOL: ${{ github.workspace }}/../issue-tool
+    steps:
+      # 정답(test/)이 든 폴더는 받지 않고 이슈 번호만 꺼낸다
+      - name: 이슈 번호 찾기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          N="$(gh issue list --state all --label "test:$CASE" --json number --jq 'if length == 1 then .[0].number else empty end')"
+          if [ -z "$N" ]; then echo "::error::test:$CASE 이슈가 정확히 1개여야 함"; exit 1; fi
+          echo "ISSUE_NUMBER=$N" >> "$GITHUB_ENV"
+
+      - name: 분석할 코드 받기
+        uses: actions/checkout@v6
+        with:
+          ref: case/${{ matrix.case }}
+          persist-credentials: false
+
+      - name: 스킬과 스크립트 받기
+        uses: actions/checkout@v6
+        with:
+          path: .tool
+          persist-credentials: false
+          sparse-checkout: |
+            .claude/skills/issue-module-picker
+            .claude/skills/issue-analyzer
+            .claude/skills/issue-solution-planner
+            .github/issue-resolution
+            .github/kb
+          sparse-checkout-cone-mode: false
+
+      - name: 분석 준비
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$TOOL"
+          mv .tool/.claude/skills .tool/.github/issue-resolution .tool/.github/kb "$TOOL/"
+          rm -rf .tool
+          find . -path ./.git -prune -o \( -name .claude -o -name .mcp.json -o -name CLAUDE.md -o -name CLAUDE.local.md -o -name AGENTS.md \) -prune -exec rm -rf {} +
+          mkdir -p .claude/skills .issue
+          cp -R "$TOOL/skills/issue-module-picker" "$TOOL/skills/issue-analyzer" .claude/skills/
+          # 테스트용 라벨은 Claude에게 보이지 않게 뺀다
+          gh issue view "$ISSUE_NUMBER" --json number,title,body,labels,url \
+            | jq '.labels |= map(select(.name | startswith("test:") | not))' > .issue/issue.json
+          SHA="$(git rev-parse HEAD)"
+          echo "CODE_SHA=$SHA" >> "$GITHUB_ENV"
+          jq -n --arg repo "$CODE_REPO" --arg sha "$SHA" \
+            '{code_repo: $repo, code_link_base: "https://github.com/\($repo)/blob/\($sha)", guides: []}' > .issue/run.json
+
+      - name: Java 호출 분석
+        run: bash "$TOOL/kb/code_calls.sh" "$TOOL/kb/module_map.py" "$RUNNER_TEMP/calls.json"
+
+      - name: 관계도 갱신
+        run: |
+          set -o pipefail
+          git clone -q --depth 1 --branch "$MAP_REF" "https://github.com/${GITHUB_REPOSITORY}.git" "$RUNNER_TEMP/map-repo"
+          MAP="$RUNNER_TEMP/map-repo/module-map"
+          # Claude 가 볼 관계도에는 원본 자료(graph.json, notes.json)를 넣지 않는다
+          # 새로 쓸 설명을 고를 수 있게 이 사본에만 바뀐 표시를 붙인다. 저장할 때는 표시 없이 덮어쓴다
+          MARK_CHANGED=1 CALLS="$RUNNER_TEMP/calls.json" python3 "$TOOL/kb/module_map.py" refresh . "$MAP" | tee "$RUNNER_TEMP/map.json"
+          mkdir -p .map
+          cp -R "$MAP/AREAS.md" "$MAP/areas" "$MAP/modules" .map/
+          printf '*\n' > .map/.gitignore
+
+      - name: Claude 원인 모듈 고르기
+        id: pick
+        uses: anthropics/claude-code-action@d5bb3f4e60fb9de377ffdd760488cd5aaa44232a
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: |
+            .claude/skills/issue-module-picker/SKILL.md 를 읽고 그대로 따라 이슈 #${{ env.ISSUE_NUMBER }} 의 원인 모듈을 고르세요.
+          claude_args: |
+            --model ${{ env.MODEL }}
+            --permission-mode default
+            --allowedTools "Read,Write,Edit"
+            --disallowedTools "WebFetch,WebSearch,Bash,Monitor"
+
+      - name: 이어진 파일 펼치기
+        env:
+          PICK_LOG: ${{ steps.pick.outputs.execution_file }}
+        run: |
+          # 다음 Claude 단계가 같은 파일에 기록을 덮어쓰므로 옮겨 둔다
+          cp "$PICK_LOG" "$RUNNER_TEMP/pick-transcript.json"
+          CALLS="$RUNNER_TEMP/calls.json" python3 "$TOOL/kb/module_map.py" expand . "$RUNNER_TEMP/map-repo/module-map" .issue/pick.json .issue/candidates.md | tee "$RUNNER_TEMP/expand.json"
+          mv .issue/expand.json "$RUNNER_TEMP/candidates.json"
+          if [ "$(jq .picked_modules "$RUNNER_TEMP/expand.json")" = 0 ]; then echo "::error::고른 모듈이 없음"; exit 1; fi
+
+      - name: Claude 분석
+        id: claude
+        # 액션 커밋을 고정해 모든 단계가 같은 Claude Code 버전을 쓴다
+        uses: anthropics/claude-code-action@d5bb3f4e60fb9de377ffdd760488cd5aaa44232a
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: |
+            .claude/skills/issue-analyzer/SKILL.md 를 읽고 그대로 따라 이슈 #${{ env.ISSUE_NUMBER }} 을 분석하세요.
+          # 액션의 기본값인 auto 모드는 목록에 없는 도구도 승인할 수 있어 default 로 고정한다.
+          # 셸과 웹은 도구 목록에서 아예 뺀다. 이슈나 코드에 적힌 지시로 명령이 실행되지 않는다.
+          claude_args: |
+            --model ${{ env.MODEL }}
+            --permission-mode default
+            --allowedTools "Read,Write,Edit,Glob,Grep"
+            --disallowedTools "WebFetch,WebSearch,Bash,Monitor"
+
+      - name: 분석 결과 확인하고 해결 방안 준비
+        env:
+          TRANSCRIPT: ${{ steps.claude.outputs.execution_file }}
+        run: |
+          cp "$TRANSCRIPT" "$RUNNER_TEMP/analysis-transcript.json"
+          for f in analysis.md manifest.json; do
+            if [ ! -s ".issue/$f" ]; then echo "::error::Claude가 .issue/$f 를 만들지 못함"; exit 1; fi
+          done
+          python3 "$TOOL/kb/module_map.py" check . .issue/candidates.md "$RUNNER_TEMP/analysis-transcript.json" >> "$GITHUB_STEP_SUMMARY" || true
+          R="$RUNNER_TEMP/result"; mkdir -p "$R"
+          cp .issue/* "$R/"
+          # 운영에서는 새로 받은 코드에서 해결 방안을 만든다. 관계도와 후보 목록이 보이지 않게 지워 똑같이 맞춘다
+          mkdir "$RUNNER_TEMP/keep"
+          mv .issue/issue.json .issue/analysis.md .issue/manifest.json "$RUNNER_TEMP/keep/"
+          rm -rf .issue .map .claude
+          mkdir -p .claude/skills
+          mv "$RUNNER_TEMP/keep" .issue
+          cp -R "$TOOL/skills/issue-solution-planner" .claude/skills/
+
+      - name: Claude 해결 방안 작성
+        id: solution
+        uses: anthropics/claude-code-action@d5bb3f4e60fb9de377ffdd760488cd5aaa44232a
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: |
+            .claude/skills/issue-solution-planner/SKILL.md 를 읽고 그대로 따라 이슈 #${{ env.ISSUE_NUMBER }} 의 해결 방안을 쓰세요.
+          claude_args: |
+            --model claude-sonnet-5-6
+            --permission-mode default
+            --allowedTools "Read,Write,Edit,Glob,Grep"
+            --disallowedTools "WebFetch,WebSearch,Bash,Monitor"
+
+      - name: 해결 방안 형식 검사
+        run: python3 "$TOOL/issue-resolution/validate_solution_plan.py" . .issue/solution-plan.json
+
+      - name: 실행 기록 모으기
+        if: always()
+        env:
+          SOLUTION_LOG: ${{ steps.solution.outputs.execution_file }}
+        run: |
+          R="$RUNNER_TEMP/result"; mkdir -p "$R"
+          cp "$RUNNER_TEMP/analysis-transcript.json" "$R/transcript.json" 2>/dev/null || true
+          if [ -n "$SOLUTION_LOG" ]; then cp "$SOLUTION_LOG" "$R/solution-transcript.json"; fi
+          cp .issue/solution-plan.json "$R/" 2>/dev/null || true
+          for f in pick-transcript map expand candidates; do cp "$RUNNER_TEMP/$f.json" "$R/" 2>/dev/null || true; done
+          jq -n --arg case "$CASE" --arg issue "${ISSUE_NUMBER:-}" --arg sha "${CODE_SHA:-}" '{case: $case, issue: $issue, code_sha: $sha}' > "$R/meta.json"
+
+      - name: 실행 기록 올리기
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: eval-${{ matrix.case }}
+          path: ${{ runner.temp }}/result
+          overwrite: true
