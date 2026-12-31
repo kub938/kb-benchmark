@@ -3,7 +3,7 @@ name: Issue Analysis
 # 이슈 하나를 분석해 설명 HTML을 만들고 이슈에 단다. issue-opened.yml 과 user-review.yml 이 부른다.
 #  1) OpenMetadata main 의 최신 코드를 받고, 이슈 내용과 스킬을 준비한다
 #  2) 모듈 관계도(module-map/)를 현재 코드로 갱신하고, Claude가 원인 모듈을 고른 뒤 이어진 파일을 후보로 펼친다
-#  3) Claude가 이슈와 해결에 필요한 모듈 관계를 분석하고, 다른 Claude가 그 결과만 보고 설명 HTML을 만든다
+#  3) Claude가 이슈와 해결에 필요한 모듈 관계를 분석하고, 다른 Claude가 원인을 검증한다. 확인되지 않으면 분석을 한 번 보완하고 다시 검증한다. 그 결과만 보고 설명 HTML을 만든다
 #  4) HTML에 투표·의견 패널을 넣고 예측 파일 목록을 구글 시트로 보낸다
 #  5) 문서 브랜치에 올리고(GitHub Pages), 다음 단계가 쓸 분석 결과를 state/<이슈번호>/ 에 저장한다. 댓글은 해결 방안까지 나온 뒤 solution-prepare.yml 이 단다
 #  6) 이번에 읽은 파일의 설명을 관계도에 저장한다. 다음 이슈가 이어서 쓴다
@@ -22,7 +22,7 @@ on:
 jobs:
   analyze:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 75
     permissions:
       contents: write
       issues: read
@@ -49,6 +49,7 @@ jobs:
           sparse-checkout: |
             .claude/skills/issue-module-picker
             .claude/skills/issue-analyzer
+            .claude/skills/issue-cause-verifier
             .claude/skills/issue-doc-writer
             .github/doc-feedback
             .github/issue-resolution
@@ -61,12 +62,12 @@ jobs:
           REQUEST: ${{ inputs.reanalysis_request }}
         run: |
           mkdir -p "$TOOL"
-          mv .tool/.claude/skills/issue-module-picker .tool/.claude/skills/issue-analyzer .tool/.claude/skills/issue-doc-writer .tool/.github/doc-feedback .tool/.github/issue-resolution .tool/.github/kb "$TOOL/"
+          mv .tool/.claude/skills/issue-module-picker .tool/.claude/skills/issue-analyzer .tool/.claude/skills/issue-cause-verifier .tool/.claude/skills/issue-doc-writer .tool/.github/doc-feedback .tool/.github/issue-resolution .tool/.github/kb "$TOOL/"
           rm -rf .tool
           # 받은 코드에 든 훅, MCP, 지시문이 이 저장소의 권한으로 실행되지 않게 지운다
           find . -path ./.git -prune -o \( -name .claude -o -name .mcp.json -o -name CLAUDE.md -o -name CLAUDE.local.md -o -name AGENTS.md \) -prune -exec rm -rf {} +
           mkdir -p .claude/skills .issue docs/issues
-          cp -R "$TOOL/issue-module-picker" "$TOOL/issue-analyzer" "$TOOL/issue-doc-writer" .claude/skills/
+          cp -R "$TOOL/issue-module-picker" "$TOOL/issue-analyzer" "$TOOL/issue-cause-verifier" "$TOOL/issue-doc-writer" .claude/skills/
           gh issue view "$ISSUE_NUMBER" --json number,title,body,labels,url > .issue/issue.json
           if [ -n "$REQUEST" ]; then
             bash "$TOOL/issue-resolution/issue_state.sh" load "$ISSUE_NUMBER" "$RUNNER_TEMP/state"
@@ -160,6 +161,97 @@ jobs:
           done
           # 모듈맵 없이 분석했어도 결과는 쓰되, 알 수 있게 남긴다
           python3 "$TOOL/kb/module_map.py" check . .issue/candidates.md "$RUNNER_TEMP/analysis-transcript.json" >> "$GITHUB_STEP_SUMMARY" || echo "::warning::모듈맵을 읽었는지 확인하지 못함"
+          mkdir -p "$RUNNER_TEMP/analysis-1"
+          cp .issue/analysis.md .issue/manifest.json "$RUNNER_TEMP/analysis-1/"
+          cp .issue/notes.json "$RUNNER_TEMP/analysis-1/" 2>/dev/null || true
+
+      # 분석한 Claude 와 다른 Claude 가 원인이 틀렸다는 증거를 찾는다. 확인되지 않으면 분석을 한 번만 보완하고 다시 검증한다
+      - name: Claude 원인 검증
+        id: verify
+        uses: anthropics/claude-code-action@d5bb3f4e60fb9de377ffdd760488cd5aaa44232a
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: |
+            .claude/skills/issue-cause-verifier/SKILL.md 를 읽고 그대로 따라 이슈 #${{ env.ISSUE_NUMBER }} 분석의 원인을 검증하세요.
+          claude_args: |
+            --model claude-sonnet-5-6
+            --permission-mode default
+            --allowedTools "Read,Write,Edit,Glob,Grep"
+            --disallowedTools "WebFetch,WebSearch,Bash,Monitor"
+
+      - name: 검증 결과 확인
+        id: review
+        env:
+          LOG: ${{ steps.verify.outputs.execution_file }}
+        run: |
+          cp "$LOG" "$RUNNER_TEMP/verify-1-transcript.json"
+          bash "$TOOL/issue-resolution/check_cause_review.sh"
+          cp .issue/cause-review.json "$RUNNER_TEMP/cause-review-1.json"
+          # 검증 단계가 분석을 고쳤더라도 원래 분석으로 되돌린다
+          cp "$RUNNER_TEMP/analysis-1/"* .issue/
+
+      - name: Claude 분석 보완
+        id: revise
+        if: steps.review.outputs.verdict != 'confirmed'
+        uses: anthropics/claude-code-action@d5bb3f4e60fb9de377ffdd760488cd5aaa44232a
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: |
+            .claude/skills/issue-analyzer/SKILL.md 를 읽고 그대로 따라 이슈 #${{ env.ISSUE_NUMBER }} 의 분석을 .issue/cause-review.json 을 반영해 보완하세요.
+          claude_args: |
+            --model ${{ env.MODEL }}
+            --permission-mode default
+            --allowedTools "Read,Write,Edit,Glob,Grep"
+            --disallowedTools "WebFetch,WebSearch,Bash,Monitor"
+
+      - name: 보완한 분석 확인
+        if: steps.review.outputs.verdict != 'confirmed'
+        env:
+          LOG: ${{ steps.revise.outputs.execution_file }}
+        run: |
+          cp "$LOG" "$RUNNER_TEMP/revise-transcript.json"
+          mkdir -p "$RUNNER_TEMP/analysis-2"
+          for f in analysis.md manifest.json; do
+            if [ ! -s ".issue/$f" ]; then echo "::error::보완 뒤 .issue/$f 가 없음"; exit 1; fi
+            cp ".issue/$f" "$RUNNER_TEMP/analysis-2/"
+          done
+          # 보완하며 새로 쓴 파일 설명이 첫 분석의 설명을 지우지 않게 합친다
+          if [ -s "$RUNNER_TEMP/analysis-1/notes.json" ]; then
+            if jq -s '.[0] + (.[1] // {})' "$RUNNER_TEMP/analysis-1/notes.json" .issue/notes.json > "$RUNNER_TEMP/notes.json"; then
+              cp "$RUNNER_TEMP/notes.json" .issue/notes.json
+            else
+              echo "::warning::파일 설명을 합치지 못해 첫 분석의 설명만 쓴다"
+              cp "$RUNNER_TEMP/analysis-1/notes.json" .issue/notes.json
+            fi
+          fi
+          # 재검증이 첫 판정에 끌려가지 않게 지운다
+          rm .issue/cause-review.json
+
+      - name: Claude 원인 재검증
+        id: reverify
+        if: steps.review.outputs.verdict != 'confirmed'
+        uses: anthropics/claude-code-action@d5bb3f4e60fb9de377ffdd760488cd5aaa44232a
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: |
+            .claude/skills/issue-cause-verifier/SKILL.md 를 읽고 그대로 따라 이슈 #${{ env.ISSUE_NUMBER }} 분석의 원인을 검증하세요.
+          claude_args: |
+            --model claude-sonnet-5-6
+            --permission-mode default
+            --allowedTools "Read,Write,Edit,Glob,Grep"
+            --disallowedTools "WebFetch,WebSearch,Bash,Monitor"
+
+      - name: 재검증 결과 확인
+        if: steps.review.outputs.verdict != 'confirmed'
+        env:
+          LOG: ${{ steps.reverify.outputs.execution_file }}
+        run: |
+          cp "$LOG" "$RUNNER_TEMP/verify-2-transcript.json"
+          bash "$TOOL/issue-resolution/check_cause_review.sh"
+          cp "$RUNNER_TEMP/analysis-2/"* .issue/
 
       # 분석 결과를 문서로 옮기기만 하므로 가벼운 모델을 쓴다. 코드를 다시 분석하지 않게 검색 도구를 뺀다
       - name: Claude 문서 작성
@@ -197,7 +289,7 @@ jobs:
         run: |
           URL="$(jq -r .pages_base_url "$TOOL/doc-feedback/config.json")/${DOC#docs/}"
           STATE="$RUNNER_TEMP/new-state"; mkdir -p "$STATE"
-          cp .issue/issue.json .issue/analysis.md .issue/manifest.json "$STATE/"
+          cp .issue/issue.json .issue/analysis.md .issue/manifest.json .issue/cause-review.json "$STATE/"
           if jq -e '(.problem | strings) and (.result | strings) and (.causes | length > 0)' .issue/summary.json > /dev/null 2>&1; then
             cp .issue/summary.json "$STATE/issue-summary.json"
           else
@@ -219,7 +311,9 @@ jobs:
           BY: issue-${{ inputs.issue_number }}
         run: |
           export CALLS="$RUNNER_TEMP/calls.json"
-          bash "$TOOL/kb/save_map.sh" "$MAP_REF" "$RUNNER_TEMP/merge.json" "$RUNNER_TEMP/pick-transcript.json" "$RUNNER_TEMP/analysis-transcript.json"
+          LOGS=("$RUNNER_TEMP/pick-transcript.json" "$RUNNER_TEMP/analysis-transcript.json")
+          if [ -s "$RUNNER_TEMP/revise-transcript.json" ]; then LOGS+=("$RUNNER_TEMP/revise-transcript.json"); fi
+          bash "$TOOL/kb/save_map.sh" "$MAP_REF" "$RUNNER_TEMP/merge.json" "${LOGS[@]}"
 
       # 관계도와 코드를 어떻게 읽었는지 확인할 때 쓴다. 중간에 실패해도 남긴다
       - name: 실행 기록 모으기
@@ -236,9 +330,15 @@ jobs:
           C="$TOOL/issue-resolution/record_cost.sh"
           bash "$C" "원인 모듈 고르기" "$RUNNER_TEMP/pick-transcript.json"
           bash "$C" "이슈 분석" "$RUNNER_TEMP/analysis-transcript.json"
+          bash "$C" "원인 검증" "$RUNNER_TEMP/verify-1-transcript.json"
+          if [ -s "$RUNNER_TEMP/revise-transcript.json" ]; then
+            bash "$C" "분석 보완" "$RUNNER_TEMP/revise-transcript.json"
+            bash "$C" "원인 재검증" "$RUNNER_TEMP/verify-2-transcript.json"
+          fi
           bash "$C" "설명 문서 작성" "$WRITE_LOG"
-          for f in pick-transcript map expand candidates merge; do cp "$RUNNER_TEMP/$f.json" "$R/" 2>/dev/null || true; done
-          cp .issue/analysis.md .issue/pick.json .issue/notes.json .issue/candidates.md "$R/" 2>/dev/null || true
+          for f in pick-transcript verify-1-transcript revise-transcript verify-2-transcript cause-review-1 map expand candidates merge; do cp "$RUNNER_TEMP/$f.json" "$R/" 2>/dev/null || true; done
+          cp .issue/analysis.md .issue/cause-review.json .issue/pick.json .issue/notes.json .issue/candidates.md "$R/" 2>/dev/null || true
+          cp -R "$RUNNER_TEMP/analysis-1" "$R/" 2>/dev/null || true
           jq -n --arg issue "$ISSUE_NUMBER" --arg sha "$CODE_SHA" '{issue: $issue, code_sha: $sha}' > "$R/meta.json"
 
       - name: 실행 기록 올리기

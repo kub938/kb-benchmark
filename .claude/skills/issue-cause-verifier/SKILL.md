@@ -1,6 +1,6 @@
 ---
 name: issue-cause-verifier
-description: 끝난 이슈 분석(.issue/analysis.md)의 원인이 맞는지 코드로 다시 확인해 .issue/cause-review.json 에 쓴다. 코드와 분석은 고치지 않는다. 평가 워크플로(.github/workflows/eval-analysis-solution.yml)가 issue-analyzer 다음에 사용한다. 원인이 확인되지 않으면 issue-analyzer 가 이 결과로 분석을 보완한다.
+description: 끝난 이슈 분석(.issue/analysis.md)의 원인이 맞는지 코드로 다시 확인해 .issue/cause-review.json 에 쓴다. 코드와 분석은 고치지 않는다. 이슈 설명 워크플로(.github/workflows/issue-analysis.yml)가 issue-analyzer 다음에 사용한다. 원인이 확인되지 않으면 issue-analyzer 가 이 결과로 분석을 보완한다.
 ---
 
 # Issue Cause Verifier
