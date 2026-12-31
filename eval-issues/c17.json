@@ -1,0 +1,10 @@
+{
+ "base": "2fa9050170a2d153d65d01b412ceb4745cfc3c69",
+ "issue": {
+  "number": 1017,
+  "title": "Metric의 Overview 탭에서 Dimensions와 Measures가 보이지 않음",
+  "body": "## 문제\nMetric 상세 화면의 Overview 탭에 있던 **Dimensions**와 **Measures** 카드가 2.1부터 보이지 않는다. 2.0.x에서는 보였다. API는 지금도 두 값을 저장하고 반환한다.\n\n## 원하는 동작\nOverview 탭에 두 카드가 다시 나온다. 항목마다 이름, 종류나 집계 방식, 표현식, 설명을 보여주고 설명은 수정할 수 있다. Customize Metric 화면에서도 두 위젯을 고를 수 있다.\n\n## 재현\n1. `PATCH /api/v1/metrics/name/<fqn>`으로 Metric에 `dimensions`와 `measures`를 추가한다.\n2. Metric의 Overview 탭을 연다.\n3. 두 카드가 모두 나오지 않는다.\n\n버전: 2.1.0, 2.1.1",
+  "labels": [],
+  "url": ""
+ }
+}

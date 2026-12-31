@@ -31,10 +31,28 @@ jobs:
       TOOL: ${{ github.workspace }}/../issue-tool
     steps:
       # 정답(test/)이 든 폴더는 받지 않고 이슈 번호만 꺼낸다
+      # c11 부터는 저장소 이슈로 만들지 않고 eval-issues/ 에서 읽는다. 이슈를 만들면 운영 워크플로가 실행되기 때문이다
+      - name: 이슈 파일 받기
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: /eval-issues/${{ matrix.case }}.json
+          sparse-checkout-cone-mode: false
+
       - name: 이슈 번호 찾기
+        id: case
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          F="eval-issues/$CASE.json"
+          if [ -f "$F" ]; then
+            jq .issue "$F" > "$RUNNER_TEMP/issue.json"
+            echo "ISSUE_NUMBER=$(jq .issue.number "$F")" >> "$GITHUB_ENV"
+            echo "CODE_REPO=open-metadata/OpenMetadata" >> "$GITHUB_ENV"
+            printf 'repo=open-metadata/OpenMetadata\nref=%s\n' "$(jq -r .base "$F")" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          printf 'repo=%s\nref=case/%s\n' "$GITHUB_REPOSITORY" "$CASE" >> "$GITHUB_OUTPUT"
           N="$(gh issue list --state all --label "test:$CASE" --json number --jq 'if length == 1 then .[0].number else empty end')"
           if [ -z "$N" ]; then echo "::error::test:$CASE 이슈가 정확히 1개여야 함"; exit 1; fi
           echo "ISSUE_NUMBER=$N" >> "$GITHUB_ENV"
@@ -42,7 +60,8 @@ jobs:
       - name: 분석할 코드 받기
         uses: actions/checkout@v6
         with:
-          ref: case/${{ matrix.case }}
+          repository: ${{ steps.case.outputs.repo }}
+          ref: ${{ steps.case.outputs.ref }}
           persist-credentials: false
 
       - name: 스킬과 스크립트 받기
@@ -67,11 +86,19 @@ jobs:
           mv .tool/.claude/skills .tool/.github/issue-resolution .tool/.github/kb "$TOOL/"
           rm -rf .tool
           find . -path ./.git -prune -o \( -name .claude -o -name .mcp.json -o -name CLAUDE.md -o -name CLAUDE.local.md -o -name AGENTS.md \) -prune -exec rm -rf {} +
+          # case/* 브랜치를 만들 때 지운 문서를 똑같이 지운다
+          find . -path ./.git -prune -o \( -name GEMINI.md -o -name ARCHITECTURE.md -o -name DEVELOPER.md \) -type f -exec rm -f {} +
+          rm -rf .agents .gitar .github .cursor skills docs openspec eval-issues
+          find . -maxdepth 1 -name '*.md' ! -name README.md -delete
           mkdir -p .claude/skills .issue
           cp -R "$TOOL/skills/issue-module-picker" "$TOOL/skills/issue-analyzer" "$TOOL/skills/issue-cause-verifier" .claude/skills/
           # 테스트용 라벨은 Claude에게 보이지 않게 뺀다
-          gh issue view "$ISSUE_NUMBER" --json number,title,body,labels,url \
-            | jq '.labels |= map(select(.name | startswith("test:") | not))' > .issue/issue.json
+          if [ -f "$RUNNER_TEMP/issue.json" ]; then
+            cp "$RUNNER_TEMP/issue.json" .issue/issue.json
+          else
+            gh issue view "$ISSUE_NUMBER" --json number,title,body,labels,url \
+              | jq '.labels |= map(select(.name | startswith("test:") | not))' > .issue/issue.json
+          fi
           SHA="$(git rev-parse HEAD)"
           echo "CODE_SHA=$SHA" >> "$GITHUB_ENV"
           jq -n --arg repo "$CODE_REPO" --arg sha "$SHA" \

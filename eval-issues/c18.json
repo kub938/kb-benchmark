@@ -1,0 +1,10 @@
+{
+ "base": "d01bcd6913bdd4ba866fc800011164094bcb1f7d",
+ "issue": {
+  "number": 1018,
+  "title": "새 파이프라인 실행을 추가해도 lineage 선의 상태가 바뀌지 않음",
+  "body": "## 문제\n`PUT /v1/pipelines/{fqn}/status`로 새 실행 결과를 추가하면 파이프라인 화면과 파이프라인 검색에는 최신 상태가 나온다. 하지만 lineage 그래프(Observability 보기)의 선 색은 계속 예전 실행 상태로 남는다. lineage 선을 다시 저장하면 그때 바뀐다.\n\n## 원하는 동작\nlineage 선이 파이프라인의 가장 최근 실행 상태를 보여준다.\n\n## 재현\n1. 테이블 두 개와 파이프라인을 만들고, 두 테이블 사이에 이 파이프라인을 쓰는 lineage를 추가한다.\n2. `executionStatus: Successful`로 실행 상태를 추가하고 lineage 선에 반영될 때까지 기다린다.\n3. 더 늦은 시각의 `executionStatus: Failed`를 추가한다.\n4. lineage 선은 계속 `Successful`로 나온다.\n\n버전: 1.13.0 이상. 1.12.x에서는 생기지 않음",
+  "labels": [],
+  "url": ""
+ }
+}

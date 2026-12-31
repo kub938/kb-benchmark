@@ -93,5 +93,97 @@
   "openmetadata-ui/src/main/resources/ui/src/utils/EntityLineageNodeUtils.ts",
   "openmetadata-ui/src/main/resources/ui/src/utils/Lineage/Layout/ELKUtil/ELKUtil.ts",
   "openmetadata-ui/src/main/resources/ui/src/utils/Lineage/Layout/ElkLayoutUtils.ts"
+ ],
+ "c11": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/authoring/WordDocument.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/resources/drive/ContextFileResource.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/resources/drive/ContextFileUploadSupport.java",
+  "openmetadata-ui/src/main/resources/ui/src/components/ContextCenter/DocumentsView/DocumentsView.component.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/components/ContextCenter/DocumentsView/FilePreviewModal/FilePreviewModal.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/components/common/FilePreviewer/CsvRenderer.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/components/common/FilePreviewer/FilePreviewer.constants.ts",
+  "openmetadata-ui/src/main/resources/ui/src/components/common/FilePreviewer/FilePreviewer.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/components/common/FilePreviewer/FilePreviewer.types.ts",
+  "openmetadata-ui/src/main/resources/ui/src/components/common/FilePreviewer/FilePreviewer.utils.ts",
+  "openmetadata-ui/src/main/resources/ui/src/components/common/FilePreviewer/PdfRenderer.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/components/common/FilePreviewer/htmlDocument.utils.ts",
+  "openmetadata-ui/src/main/resources/ui/src/components/common/FilePreviewer/usePreviewText.ts",
+  "openmetadata-ui/src/main/resources/ui/src/components/discovery/context-center/DocumentPage/DocumentPreview.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/utils/ContextCenterPureUtils.ts"
+ ],
+ "c12": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/OpenMetadataApplication.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/ResourceRegistry.java",
+  "openmetadata-spec/src/main/resources/json/schema/entity/policies/accessControl/resourceDescriptor.json",
+  "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/access-control/AccessControlRuleForm.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/utils/EntityNameUtils.ts"
+ ],
+ "c13": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityProfileRepository.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TableRepository.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/resources/entityProfiles/EntityProfileResource.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/security/mask/PIIMasker.java",
+  "openmetadata-ui/src/main/resources/ui/src/components/Visualisations/Chart/CardinalityDistributionChart.component.tsx"
+ ],
+ "c14": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/WorkflowHandler.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/WorkflowSignalDispatcher.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/governance/workflows/elements/nodes/userTask/CreateTask.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/resources/governance/WorkflowDefinitionResource.java",
+  "scripts/ci_plan.py"
+ ],
+ "c15": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityDataDAOs.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/MetricObservabilityBuilder.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/MetricRepository.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/resources/metrics/MetricResource.java",
+  "openmetadata-ui/src/main/resources/ui/src/components/Metric/MetricListHealth/MetricListHealth.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/hooks/useMetricLinkedAssets.ts",
+  "openmetadata-ui/src/main/resources/ui/src/hooks/useMetricObservability.ts",
+  "openmetadata-ui/src/main/resources/ui/src/pages/MetricsPage/MetricListPage/MetricListPage.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/rest/metricTabsAPI.ts",
+  "openmetadata-ui/src/main/resources/ui/src/rest/metricsAPI.ts"
+ ],
+ "c16": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/OpenMetadataApplication.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/events/lifecycle/EntityLifecycleEventDispatcher.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/events/lifecycle/OrderedLaneBatchTask.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/events/lifecycle/OrderedLaneExecutor.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/SearchIndexRetryQueue.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/SearchIndexRetryWorker.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/SearchRepository.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/vector/AbstractVectorIndexService.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/vector/ChunkSetStore.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/vector/VectorDocBuilder.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/vector/VectorIndexService.java"
+ ],
+ "c17": [
+  "openmetadata-ui/src/main/resources/ui/src/components/Metric/MetricSemanticList/MetricSemanticList.interface.ts",
+  "openmetadata-ui/src/main/resources/ui/src/components/Metric/MetricSemanticList/MetricSemanticList.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/utils/MetricEntityUtils/MetricDetailsClassBase.ts",
+  "openmetadata-ui/src/main/resources/ui/src/utils/MetricEntityUtils/MetricUtils.tsx"
+ ],
+ "c18": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/aicontext/PersonaContextCache.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/events/EventFilter.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/jobs/GenericBackgroundWorker.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/SearchClient.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/SearchIndexRetryWorker.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchClient.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchClient.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/util/PerRequestContextCleaner.java"
+ ],
+ "c19": [
+  "openmetadata-ui/src/main/resources/ui/src/components/Explore/ExploreQueryFilterChips/ExploreQueryFilterChips.component.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/components/Explore/ExploreQueryFilterChips/ExploreQueryFilterChips.interface.ts",
+  "openmetadata-ui/src/main/resources/ui/src/components/ExploreV1/ExploreV1.component.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/utils/ExplorePureUtils.ts"
+ ],
+ "c20": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/EntityManagementClient.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/InheritedFieldPropagationCheck.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/SearchRepository.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchEntityManager.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchEntityManager.java"
  ]
 }

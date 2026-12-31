@@ -1,0 +1,10 @@
+{
+ "base": "a0aa909c28db273b1a30ed80476de2ed052888b8",
+ "issue": {
+  "number": 1019,
+  "title": "Explore에서 필터 칩을 수정하면 화면에 보이지 않던 조건이 사라짐",
+  "body": "## 문제\n다른 화면에서 `quickFilter` 조건이 붙은 링크로 Explore를 열면, 일부 조건은 필터 칩으로 보이지만 `must_not` 같은 조건은 적용되면서도 화면에 보이지 않는다. 이 상태에서 칩을 추가하거나 바꾸거나 지우면 보이지 않던 조건이 함께 사라져 결과가 원래 범위보다 넓어진다.\n\n## 원하는 동작\n칩으로 표시되지 않는 조건도 칩을 수정할 때 유지된다. 사용자가 그 조건을 볼 수 있고, **Clear All**을 누르면 함께 지워진다.\n\n## 재현\n1. Data Quality → Summary에서 Tier를 Tier1로 고르고, **Data Assets Coverage**의 **Not covered** 영역을 누른다.\n2. Explore가 `Type: Table`, `Tier: Tier1` 칩과 함께 열린다. 테스트가 있는 테이블은 결과에 없다.\n3. `Tier1` 칩을 지운다.\n4. 테스트가 있는 테이블이 결과에 나온다.\n\n버전: main",
+  "labels": [],
+  "url": ""
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "base": "64ec9810cf0da84e7445c5b7b886dcd4525d9482",
+ "issue": {
+  "number": 1012,
+  "title": "정책 규칙 화면의 Resources에 내부 이름과 효과 없는 작업이 표시됨",
+  "body": "## 문제\n정책 규칙을 추가하는 화면(Settings → Access Control → Policies → Add Rule)의 **Resources** 항목에 내부 이름과 골라도 효과가 없는 선택지가 나온다.\n- AI 관련 리소스가 \"Ai Application\", RDF가 \"Rdf\"처럼 표시된다.\n- **Audit Log**와 **Rdf**에서 Create, Delete, Edit 등을 고를 수 있지만, 이런 작업으로 만든 규칙은 아무 효과가 없다.\n- 시스템만 쓰는 리소스도 새 규칙의 선택지에 나온다.\n\n## 원하는 동작\n- 리소스 이름이 제품의 다른 화면과 같이 읽기 쉽게 나온다.\n- 저장되는 엔티티가 아닌 리소스는 실제로 지원하는 작업만 보여준다.\n- 내부 리소스는 새 규칙의 선택지에 나오지 않는다. 이미 내부 리소스를 쓰는 규칙은 계속 동작하고 화면에도 보인다.\n\n## 재현\n1. 정책을 열고 **Add Rule**을 누른다.\n2. **Resources**를 열어 AI 항목과 \"Rdf\"를 본다.\n3. \"Rdf\"를 고르고 **Operations**를 연다.\n\n버전: main",
+  "labels": [],
+  "url": ""
+ }
+}
