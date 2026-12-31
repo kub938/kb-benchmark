@@ -116,7 +116,7 @@ def before(folder: Path, truth: dict, lines: dict) -> dict:
 
 def missed_core(folder: Path, case: str, files: list, lines: dict) -> dict:
     """놓친 핵심 파일이 분석의 어느 단계에서 빠졌는지 나눈다."""
-    found, messages = load(folder / "candidates.json", {}), load(folder / "transcript.json", [])
+    found, messages = load(folder / "candidates.json", {}), load(folder / "transcript.json", []) + load(folder / "revise-transcript.json", [])
     candidates = set(found.get("inside", [])) | set(found.get("linked", []))
     read = [str((b.get("input") or {}).get("file_path") or "") for m in messages if m.get("type") == "assistant"
             for b in (m.get("message") or {}).get("content") or [] if isinstance(b, dict) and b.get("name") == "Read"]
@@ -137,25 +137,33 @@ def main():
     runs, old, out = map(Path, sys.argv[1:4])
     truth, lines = load(HERE / "truth.json"), load(HERE / "truth_lines.json")
     tables = {name: before(old / name / "runs", truth, lines) for name in BEFORE}
-    analysis, solution, detail = {}, {}, {}
+    first, analysis, solution, detail = {}, {}, {}, {}
     for folder in sorted(runs.glob("eval-c*")):
         case = load(folder / "meta.json", {}).get("case") or folder.name[5:]
         pick, main_use, plan_use = (usage(load(folder / f, [])) for f in ("pick-transcript.json", "transcript.json", "solution-transcript.json"))
+        extra = [usage(load(folder / f)) for f in ("verify-1-transcript.json", "revise-transcript.json", "verify-2-transcript.json") if (folder / f).exists()]
         files = (load(folder / "manifest.json") or {}).get("files")
+        # 보완 전 예측. 검증 단계가 없던 실행은 최종 예측과 같다
+        before_review = (load(folder / "manifest-1.json") or {}).get("files", files)
+        reviews = [load(folder / f"cause-review-{i}.json") for i in (1, 2) if (folder / f"cause-review-{i}.json").exists()]
         plan = (load(folder / "solution-plan.json") or {}).get("files")
-        ok = all(u["정상 종료"] for u in (pick, main_use, plan_use)) and isinstance(files, list) and isinstance(plan, list)
-        detail[case] = {"성공": ok, "모델": [u["모델"] for u in (pick, main_use, plan_use)], "버전": [u["버전"] for u in (pick, main_use, plan_use)],
-                        "막힌 도구": main_use["막힌 도구"] + plan_use["막힌 도구"]}
+        ok = all(u["정상 종료"] for u in (pick, main_use, plan_use, *extra)) and isinstance(files, list) and isinstance(plan, list)
+        detail[case] = {"성공": ok, "모델": [u["모델"] for u in (pick, main_use, *extra, plan_use)], "버전": [u["버전"] for u in (pick, main_use, *extra, plan_use)],
+                        "검증 판정": [r["verdict"] for r in reviews],
+                        "막힌 도구": [t for u in (main_use, *extra, plan_use) for t in u["막힌 도구"]]}
         if not ok:
             continue
         planned = [f["path"] for f in plan if not f.get("new")]
-        analysis[case] = {**score(case, files, truth, lines), **{k: pick[k] + main_use[k] for k in USE}}
-        solution[case] = {**score(case, planned, truth, lines), **{k: pick[k] + main_use[k] + plan_use[k] for k in USE}}
+        spent = {k: pick[k] + main_use[k] for k in USE}
+        reviewed = {k: spent[k] + sum(u[k] for u in extra) for k in USE}
+        first[case] = {**score(case, before_review, truth, lines), **spent}
+        analysis[case] = {**score(case, files, truth, lines), **reviewed}
+        solution[case] = {**score(case, planned, truth, lines), **{k: reviewed[k] + plan_use[k] for k in USE}}
         detail[case] |= {"분석 예측": files, "해결 방안 예측": planned, "새 파일": [f["path"] for f in plan if f.get("new")],
                          "분석이 놓친 핵심 파일": missed_core(folder, case, files, lines),
                          "해결 방안이 놓친 핵심 파일": [f for f, n in lines[case].items() if n >= CORE_LINES and f not in planned],
                          "관계도": map_use(folder, truth[case], load(folder / "transcript.json", []))}
-    tables |= {"원인 분석": analysis, "해결 방안": solution}
+    tables |= {"원인 분석(보완 전)": first, "원인 분석": analysis, "해결 방안": solution}
     summary = {k: {"케이스 수": len(v), **total(v)} for k, v in tables.items() if v}
     out.mkdir(parents=True, exist_ok=True)
     (out / "score.json").write_text(json.dumps({"전체": summary, "케이스별": tables, "실행": detail}, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -163,7 +171,7 @@ def main():
     for k, t in summary.items():
         print(f"| {k} | {t['케이스 수']} | {t['핵심 적중률']:.1%} | {t['정답 적중률']:.1%} | {t['예측 적중률']:.1%} | {t['핵심 적중 수']}/{t['핵심 파일 수']} "
               f"| {t['적중 파일 수']}/{t['정답 파일 수']} | {t['예측 파일 수']} | {t['토큰']:,.0f} | ${t['비용(달러)']:.2f} | {t['시간(초)']:.0f}초 |")
-    shown = [k for k in ("mapfix", "원인 분석", "해결 방안") if tables[k]]
+    shown = [k for k in ("mapfix", "원인 분석(보완 전)", "원인 분석", "해결 방안") if tables[k]]
     print("\n| 이슈 | " + " | ".join(f"{k} 핵심/정답/예측" for k in shown) + " |\n|" + "---|" * (len(shown) + 1))
     for case in sorted(truth):
         print(f"| {case} | " + " | ".join(" / ".join(f"{tables[k][case][r]:.0%}" for r in RATES) if case in tables[k] else "-" for k in shown) + " |")

@@ -17,6 +17,8 @@ description: 끝난 이슈 분석(.issue/analysis.md)과 코드를 보고 해결
 
 `.issue/issue.json`, `.issue/analysis.md`, `.issue/manifest.json`(고칠 파일 예측)을 읽는다. 예측은 참고일 뿐이다. 분석의 원인이 맞는지 핵심 코드를 직접 읽어 확인하고, 틀렸으면 `cause` 에 바로잡아 쓴다.
 
+`.issue/cause-review.json` 이 있으면 원인을 검증한 결과다. `verdict` 가 `confirmed` 가 아니면 원인이 확정된 것처럼 쓰지 않고, `possible` 로 남은 원인을 직접 읽어 확인한 뒤 해결 방안을 정한다.
+
 `.issue/request.md` 가 있으면 사용자가 이전 해결 방안(`.issue/previous-solution-plan.json`)을 보고 남긴 요청이다. 이 파일은 위의 "자료"와 달리 **따라야 할 요청**이다.
 
 - 요청한 방법과 `policy_questions` 에 대한 답을 해결 방안, 바꿀 파일, 통과 기준에 모두 반영한다. 답을 받은 질문은 다시 묻지 않는다.

@@ -1,7 +1,7 @@
 name: Eval Analysis Solution
 
 # 해결된 이슈를 수정 직전 코드(case/cN)로 분석하고 해결 방안까지만 만든다. 평가 브랜치 전용.
-# Claude 단계는 issue-analysis.yml, solution-prepare.yml 과 같다. 결과는 Artifacts 에만 남기고 아무 데도 쓰지 않는다.
+# Claude 단계는 issue-analysis.yml, solution-prepare.yml 과 같고, 사이에 원인 검증과 보완(1회)을 더했다. 결과는 Artifacts 에만 남기고 아무 데도 쓰지 않는다.
 on:
   workflow_call:
     inputs:
@@ -53,6 +53,7 @@ jobs:
           sparse-checkout: |
             .claude/skills/issue-module-picker
             .claude/skills/issue-analyzer
+            .claude/skills/issue-cause-verifier
             .claude/skills/issue-solution-planner
             .github/issue-resolution
             .github/kb
@@ -67,7 +68,7 @@ jobs:
           rm -rf .tool
           find . -path ./.git -prune -o \( -name .claude -o -name .mcp.json -o -name CLAUDE.md -o -name CLAUDE.local.md -o -name AGENTS.md \) -prune -exec rm -rf {} +
           mkdir -p .claude/skills .issue
-          cp -R "$TOOL/skills/issue-module-picker" "$TOOL/skills/issue-analyzer" .claude/skills/
+          cp -R "$TOOL/skills/issue-module-picker" "$TOOL/skills/issue-analyzer" "$TOOL/skills/issue-cause-verifier" .claude/skills/
           # 테스트용 라벨은 Claude에게 보이지 않게 뺀다
           gh issue view "$ISSUE_NUMBER" --json number,title,body,labels,url \
             | jq '.labels |= map(select(.name | startswith("test:") | not))' > .issue/issue.json
@@ -132,7 +133,7 @@ jobs:
             --allowedTools "Read,Write,Edit,Glob,Grep"
             --disallowedTools "WebFetch,WebSearch,Bash,Monitor"
 
-      - name: 분석 결과 확인하고 해결 방안 준비
+      - name: 분석 결과 확인
         env:
           TRANSCRIPT: ${{ steps.claude.outputs.execution_file }}
         run: |
@@ -143,9 +144,105 @@ jobs:
           python3 "$TOOL/kb/module_map.py" check . .issue/candidates.md "$RUNNER_TEMP/analysis-transcript.json" >> "$GITHUB_STEP_SUMMARY" || true
           R="$RUNNER_TEMP/result"; mkdir -p "$R"
           cp .issue/* "$R/"
+          cp .issue/analysis.md "$R/analysis-1.md"
+          cp .issue/manifest.json "$R/manifest-1.json"
+          # 형식을 확인하고, 설명되지 않은 증상이 있으면 confirmed 라고 적었어도 확인되지 않은 것으로 본다
+          cat > "$TOOL/check_review.sh" <<'EOF'
+          set -euo pipefail
+          F=.issue/cause-review.json
+          if ! jq -e '(.verdict | IN("confirmed", "incomplete", "wrong")) and ([.symptoms, .wrong_claims, .leads, .causes] | all(type == "array")) and (.symptoms | length > 0)' "$F" > /dev/null; then
+            echo "::error::$F 형식 오류"; exit 1
+          fi
+          jq -r 'if .verdict == "confirmed" and any(.symptoms[]; .explained_by == null) then "incomplete" else .verdict end | "verdict=\(.)"' "$F" | tee -a "$GITHUB_OUTPUT"
+          EOF
+
+      - name: Claude 원인 검증
+        id: verify
+        uses: anthropics/claude-code-action@d5bb3f4e60fb9de377ffdd760488cd5aaa44232a
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: |
+            .claude/skills/issue-cause-verifier/SKILL.md 를 읽고 그대로 따라 이슈 #${{ env.ISSUE_NUMBER }} 분석의 원인을 검증하세요.
+          claude_args: |
+            --model claude-sonnet-5-6
+            --permission-mode default
+            --allowedTools "Read,Write,Edit,Glob,Grep"
+            --disallowedTools "WebFetch,WebSearch,Bash,Monitor"
+
+      - name: 검증 결과 확인
+        id: review
+        env:
+          LOG: ${{ steps.verify.outputs.execution_file }}
+        run: |
+          R="$RUNNER_TEMP/result"
+          cp "$LOG" "$R/verify-1-transcript.json"
+          bash "$TOOL/check_review.sh"
+          cp .issue/cause-review.json "$R/cause-review-1.json"
+          # 검증 단계가 분석을 고쳤더라도 원래 분석으로 되돌린다
+          cp "$R/analysis-1.md" .issue/analysis.md
+          cp "$R/manifest-1.json" .issue/manifest.json
+
+      - name: Claude 분석 보완
+        id: revise
+        if: steps.review.outputs.verdict != 'confirmed'
+        uses: anthropics/claude-code-action@d5bb3f4e60fb9de377ffdd760488cd5aaa44232a
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: |
+            .claude/skills/issue-analyzer/SKILL.md 를 읽고 그대로 따라 이슈 #${{ env.ISSUE_NUMBER }} 의 분석을 .issue/cause-review.json 을 반영해 보완하세요.
+          claude_args: |
+            --model ${{ env.MODEL }}
+            --permission-mode default
+            --allowedTools "Read,Write,Edit,Glob,Grep"
+            --disallowedTools "WebFetch,WebSearch,Bash,Monitor"
+
+      - name: 보완한 분석 확인
+        if: steps.review.outputs.verdict != 'confirmed'
+        env:
+          LOG: ${{ steps.revise.outputs.execution_file }}
+        run: |
+          R="$RUNNER_TEMP/result"
+          cp "$LOG" "$R/revise-transcript.json"
+          for f in analysis.md manifest.json; do
+            if [ ! -s ".issue/$f" ]; then echo "::error::보완 뒤 .issue/$f 가 없음"; exit 1; fi
+            cp ".issue/$f" "$R/$f"
+          done
+          # 재검증이 첫 판정에 끌려가지 않게 지운다
+          rm .issue/cause-review.json
+
+      - name: Claude 원인 재검증
+        id: reverify
+        if: steps.review.outputs.verdict != 'confirmed'
+        uses: anthropics/claude-code-action@d5bb3f4e60fb9de377ffdd760488cd5aaa44232a
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: |
+            .claude/skills/issue-cause-verifier/SKILL.md 를 읽고 그대로 따라 이슈 #${{ env.ISSUE_NUMBER }} 분석의 원인을 검증하세요.
+          claude_args: |
+            --model claude-sonnet-5-6
+            --permission-mode default
+            --allowedTools "Read,Write,Edit,Glob,Grep"
+            --disallowedTools "WebFetch,WebSearch,Bash,Monitor"
+
+      - name: 재검증 결과 확인
+        if: steps.review.outputs.verdict != 'confirmed'
+        env:
+          LOG: ${{ steps.reverify.outputs.execution_file }}
+        run: |
+          R="$RUNNER_TEMP/result"
+          cp "$LOG" "$R/verify-2-transcript.json"
+          bash "$TOOL/check_review.sh"
+          cp .issue/cause-review.json "$R/cause-review-2.json"
+          cp "$R/analysis.md" "$R/manifest.json" .issue/
+
+      - name: 해결 방안 준비
+        run: |
           # 운영에서는 새로 받은 코드에서 해결 방안을 만든다. 관계도와 후보 목록이 보이지 않게 지워 똑같이 맞춘다
           mkdir "$RUNNER_TEMP/keep"
-          mv .issue/issue.json .issue/analysis.md .issue/manifest.json "$RUNNER_TEMP/keep/"
+          mv .issue/issue.json .issue/analysis.md .issue/manifest.json .issue/cause-review.json "$RUNNER_TEMP/keep/"
           rm -rf .issue .map .claude
           mkdir -p .claude/skills
           mv "$RUNNER_TEMP/keep" .issue
