@@ -35,6 +35,7 @@ jobs:
       - name: 이슈 파일 받기
         uses: actions/checkout@v6
         with:
+          path: .case # 작업 폴더에 바로 받으면 일부만 받는 설정이 남아, 다음 단계에서 코드가 빠진다
           persist-credentials: false
           sparse-checkout: /eval-issues/${{ matrix.case }}.json
           sparse-checkout-cone-mode: false
@@ -44,7 +45,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          F="eval-issues/$CASE.json"
+          F=".case/eval-issues/$CASE.json"
           if [ -f "$F" ]; then
             jq .issue "$F" > "$RUNNER_TEMP/issue.json"
             echo "ISSUE_NUMBER=$(jq .issue.number "$F")" >> "$GITHUB_ENV"
@@ -82,7 +83,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if [ "$(find openmetadata-service/src/main openmetadata-ui/src/main -type f | wc -l)" -lt 5000 ]; then echo "::error::분석할 코드가 빠짐"; exit 1; fi
           mkdir -p "$TOOL"
+          rm -rf .case
           mv .tool/.claude/skills .tool/.github/issue-resolution .tool/.github/kb "$TOOL/"
           rm -rf .tool
           find . -path ./.git -prune -o \( -name .claude -o -name .mcp.json -o -name CLAUDE.md -o -name CLAUDE.local.md -o -name AGENTS.md \) -prune -exec rm -rf {} +
