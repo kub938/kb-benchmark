@@ -13,6 +13,7 @@
 |---|---|---|---|
 | 원인 모듈 고르기 | 이슈 등록 | `issue-opened.yml` → `issue-analysis.yml` | `issue-module-picker` |
 | 이슈 분석 | | `issue-analysis.yml` | `issue-analyzer` |
+| 원인 검증, 확인 안 되면 분석 보완 1회 | | `issue-analysis.yml` | `issue-cause-verifier`, `issue-analyzer` |
 | 설명 문서 작성 | | `issue-analysis.yml` | `issue-doc-writer` |
 | 해결 방안 문서, 이슈 댓글 | | `solution-prepare.yml` | `issue-solution-planner` |
 | 테스트 작성, 수정 전 실패 확인 | | `test-prepare.yml` | `issue-test-writer` |
