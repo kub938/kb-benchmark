@@ -2,7 +2,7 @@ name: Eval Gemini Duo
 
 # Claude 와 Gemini 가 따로 낸 해결 방안을 서로 검토해 하나로 정한다. 평가 브랜치 전용.
 # Gemini 단계는 로그인된 컴퓨터에서 test/gemini_local.py 가 하고 결과만 입력으로 넘긴다. API 키는 쓰지 않는다.
-# 입력에 review-final.json 이 없으면 초안: Claude 가 Gemini 안을 검토하고 두 안으로 초안을 정한다.
+# 입력에 review-final.json 이 없으면 초안: Claude 가 두 안이 다른 곳과 Gemini 안에서 가져올 부분만 코드로 확인해 초안을 정한다.
 #   analysis_runs 가 검토까지 끝난 실행이면 그 검토를 그대로 쓰고 결정만 다시 한다.
 # 있으면 확정: Gemini 가 초안을 확인한 결과를 Claude 가 코드로 확인해 한 번 고친다. 이때 analysis_runs 는 초안을 만든 실행이다.
 # improve.json 이 있으면 개선: Gemini 가 낸 더 나은 구현을 Claude 가 확인해 반영한다. 한 번 실행이 한 바퀴이고, analysis_runs 는 앞 바퀴의 실행이다.
@@ -150,19 +150,6 @@ jobs:
           fi
           echo "stage=$STAGE" | tee -a "$GITHUB_OUTPUT"
 
-      - name: Gemini 안을 Claude 가 검토
-        if: steps.prepare.outputs.stage == 'draft'
-        uses: kub938/kb-benchmark/.github/actions/design-step@eval/analysis-solution
-        with:
-          token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          github_token: ${{ github.token }}
-          model: ${{ inputs.model }}
-          name: r1-review-gemini
-          skill: issue-solution-reviewer
-          show: "plan-gemini.json"
-          out: review-gemini.json
-          prompt: "해결 방안을 검토하세요. 대상은 .issue/plan-gemini.json 이고 결과 파일은 .issue/review-gemini.json 입니다."
-
       - name: 초안 정하기
         if: steps.prepare.outputs.stage == 'draft' || steps.prepare.outputs.stage == 'decide'
         uses: kub938/kb-benchmark/.github/actions/design-step@eval/analysis-solution
@@ -173,7 +160,7 @@ jobs:
           name: r1-decide
           skill: issue-solution-decider
           also: issue-solution-planner
-          show: "plan-claude.json plan-gemini.json review-claude.json review-gemini.json"
+          show: "plan-claude.json plan-gemini.json review-claude.json ${{ steps.prepare.outputs.stage == 'decide' && 'review-gemini.json' || '' }}"
           out: "duo-decision.json solution-plan.json"
           prompt: "해결 방안을 정하세요."
 
