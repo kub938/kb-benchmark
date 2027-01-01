@@ -5,6 +5,7 @@ name: Eval Gemini Duo
 # 입력에 review-final.json 이 없으면 초안: Claude 가 Gemini 안을 검토하고 두 안으로 초안을 정한다.
 #   analysis_runs 가 검토까지 끝난 실행이면 그 검토를 그대로 쓰고 결정만 다시 한다.
 # 있으면 확정: Gemini 가 초안을 확인한 결과를 Claude 가 코드로 확인해 한 번 고친다. 이때 analysis_runs 는 초안을 만든 실행이다.
+# improve.json 이 있으면 개선: Gemini 가 낸 더 나은 구현을 Claude 가 확인해 반영한다. 한 번 실행이 한 바퀴이고, analysis_runs 는 앞 바퀴의 실행이다.
 # 결과는 Artifacts 에만 남긴다.
 on:
   workflow_call:
@@ -81,6 +82,7 @@ jobs:
           case "$FILES" in
             "plan-gemini.json review-claude.json") STAGE=draft ;;
             "review-final.json") STAGE=final ;;
+            "improve.json") STAGE=loop ;;
             *) echo "::error::입력에 있는 $CASE 의 Gemini 결과가 맞지 않음: $FILES"; exit 1 ;;
           esac
           if [ "$(find openmetadata-service/src/main openmetadata-ui/src/main -type f | wc -l)" -lt 5000 ]; then echo "::error::분석할 코드가 빠짐"; exit 1; fi
@@ -110,6 +112,13 @@ jobs:
             mv "$P/solution-plan.json" "$P/plan-claude.json"
             cp "$P/plan-claude.json" "$STORE/"
             mv "$P/solution-transcript.json" "$P/design-plan-claude-transcript.json"
+          elif [ "$STAGE" = loop ]; then
+            ROUND=1; while [ -f "$P/l$ROUND-duo-loop.json" ]; do ROUND=$((ROUND + 1)); done
+            echo "round=$ROUND" | tee -a "$GITHUB_OUTPUT"
+            mv "$P/solution-plan.json" "$P/plan-final.json"
+            mv "$P/solution-transcript.json" "$P/design-l$ROUND-before-transcript.json"
+            python3 "$TOOL/issue-resolution/loop_history.py" "$P" "$P/loop-history.json"
+            cp "$P/plan-final.json" "$P/plan-claude.json" "$P/plan-gemini.json" "$P/loop-history.json" "$STORE/"
           else
             mv "$P/solution-plan.json" "$P/plan-final.json"
             cp "$P/plan-final.json" "$STORE/"
@@ -130,6 +139,7 @@ jobs:
               *) python3 "$TOOL/issue-resolution/check_design.py" "$STORE/$f" ;;
             esac
           done
+          if [ "$STAGE" = loop ]; then mv "$RESULT/improve.json" "$RESULT/l$ROUND-improve.json"; fi
           echo "stage=$STAGE" | tee -a "$GITHUB_OUTPUT"
 
       - name: Gemini 안을 Claude 가 검토
@@ -145,7 +155,7 @@ jobs:
           prompt: "해결 방안을 검토하세요. 대상은 .issue/plan-gemini.json 이고 결과 파일은 .issue/review-gemini.json 입니다."
 
       - name: 초안 정하기
-        if: steps.prepare.outputs.stage != 'final'
+        if: steps.prepare.outputs.stage == 'draft' || steps.prepare.outputs.stage == 'decide'
         uses: kub938/kb-benchmark/.github/actions/design-step@eval/analysis-solution
         with:
           token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -170,6 +180,19 @@ jobs:
           out: "duo-final.json solution-plan.json"
           prompt: "해결 방안을 확정하세요."
 
+      - name: 개선 반영
+        if: steps.prepare.outputs.stage == 'loop'
+        uses: kub938/kb-benchmark/.github/actions/design-step@eval/analysis-solution
+        with:
+          token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          name: l${{ steps.prepare.outputs.round }}-loop
+          skill: issue-solution-decider
+          also: issue-solution-planner
+          show: "plan-final.json plan-claude.json plan-gemini.json loop-history.json improve.json"
+          out: "duo-loop.json solution-plan.json"
+          prompt: "해결 방안에 개선을 반영하세요."
+
       - name: 해결 방안 형식 검사
         run: python3 "$TOOL/issue-resolution/validate_solution_plan.py" . "$STORE/solution-plan.json"
 
@@ -177,11 +200,13 @@ jobs:
         if: always()
         env:
           STAGE: ${{ steps.prepare.outputs.stage }}
+          ROUND: ${{ steps.prepare.outputs.round }}
         run: |
           cp "$STORE/solution-plan.json" "$RESULT/" || true
           # 채점은 마지막 결정을 해결 방안 단계의 기록으로 쓴다
           LAST=design-r1-decide-transcript.json
           if [ "$STAGE" = final ]; then LAST=design-r2-final-transcript.json; fi
+          if [ "$STAGE" = loop ]; then LAST="design-l$ROUND-loop-transcript.json"; fi
           if [ -f "$RESULT/$LAST" ]; then mv "$RESULT/$LAST" "$RESULT/solution-transcript.json"; fi
 
       - name: 실행 기록 올리기

@@ -11,6 +11,8 @@ NEED = {  # 종류: (비면 안 되는 문장, 목록)
     "review": ([], ["problems", "better"]),
     "duo-decision": (["base", "reason"], ["limits", "findings"]),
     "duo-final": (["reason"], ["findings"]),
+    "improve": ([], ["limits", "proposals"]),
+    "duo-loop": (["reason"], ["findings", "remaining"]),
     "solution-plan": (["solution"], ["files"]),  # 자세한 검사는 validate_solution_plan.py 가 한다
 }
 
