@@ -21,6 +21,10 @@ on:
         description: "gemini_local.py pack 의 출력"
         type: string
         required: true
+      model:
+        description: "검토, 결정, 확정, 개선 반영에 쓸 Claude 모델"
+        type: string
+        default: claude-sonnet-5-6
 
 jobs:
   run:
@@ -148,6 +152,7 @@ jobs:
         with:
           token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ github.token }}
+          model: ${{ inputs.model }}
           name: r1-review-gemini
           skill: issue-solution-reviewer
           show: "plan-gemini.json"
@@ -160,6 +165,7 @@ jobs:
         with:
           token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ github.token }}
+          model: ${{ inputs.model }}
           name: r1-decide
           skill: issue-solution-decider
           also: issue-solution-planner
@@ -173,6 +179,7 @@ jobs:
         with:
           token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ github.token }}
+          model: ${{ inputs.model }}
           name: r2-final
           skill: issue-solution-decider
           also: issue-solution-planner
@@ -186,6 +193,7 @@ jobs:
         with:
           token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ github.token }}
+          model: ${{ inputs.model }}
           name: l${{ steps.prepare.outputs.round }}-loop
           skill: issue-solution-decider
           also: issue-solution-planner

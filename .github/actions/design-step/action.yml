@@ -9,6 +9,7 @@ inputs:
   show: { default: "", description: 기본 자료에 더해 보여 줄 파일 }
   out: { required: true, description: 만들어야 하는 결과 파일 }
   prompt: { required: true, description: 할 일 }
+  model: { default: claude-sonnet-5-6, description: Claude 모델 }
 runs:
   using: composite
   steps:
@@ -32,7 +33,7 @@ runs:
         prompt: |
           .claude/skills/${{ inputs.skill }}/SKILL.md 를 읽고 그대로 따라 이슈 #${{ env.ISSUE_NUMBER }} 의 ${{ inputs.prompt }}
         claude_args: |
-          --model claude-sonnet-5-6
+          --model ${{ inputs.model }}
           --permission-mode default
           --allowedTools "Read,Write,Edit,Glob,Grep"
           --disallowedTools "WebFetch,WebSearch,Bash,Monitor"

@@ -15,7 +15,7 @@ on:
         description: "test/gemini_local.py pack 의 출력. 넣으면 Gemini 안과 Claude 안을 비교해 해결 방안을 정한다"
         default: ""
       model:
-        description: "해결 방안만 다시 만들 때 쓸 Claude 모델"
+        description: "해결 방안 단계에 쓸 Claude 모델. 분석부터 새로 할 때는 쓰지 않는다"
         default: claude-sonnet-5-6
 
 permissions:
@@ -47,4 +47,5 @@ jobs:
       cases: ${{ inputs.cases }}
       analysis_runs: ${{ inputs.analysis_runs }}
       gemini_results: ${{ inputs.gemini_results }}
+      model: ${{ inputs.model }}
     secrets: inherit

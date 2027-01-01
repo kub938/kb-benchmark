@@ -26,6 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO, MODEL, LIMIT, ROUNDS = "kub938/kb-benchmark", "gemini-4-neon-medium", 1500, 3
+CLAUDE = os.environ.get("EVAL_CLAUDE_MODEL", "claude-sonnet-5-6")  # GitHub 에서 검토하고 결정할 Claude 모델
 CHECK = ROOT / ".github/issue-resolution"
 # eval-gemini-duo.yml 의 "준비"와 똑같이 문서를 지운다
 CLEAN = r"""
@@ -182,7 +183,7 @@ def remote(base: Path, stage: str, runs: dict, files: list) -> None:
     if left():
         out = gh("workflow", "run", "weekly-prompt-improvement.yml", "--ref", "eval/analysis-solution",
                  "-f", f"cases={json.dumps(left())}", "-f", f"analysis_runs={json.dumps({c: runs[c] for c in left()})}",
-                 "-f", f"gemini_results={pack(base, left(), files)}")
+                 "-f", f"model={CLAUDE}", "-f", f"gemini_results={pack(base, left(), files)}")
         number = out.strip().rsplit("/", 1)[-1]
         if not number.isdigit():
             sys.exit(f"실행 번호를 찾지 못함: {out}")
