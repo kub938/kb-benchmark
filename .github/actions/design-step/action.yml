@@ -9,10 +9,6 @@ inputs:
   show: { default: "", description: 기본 자료에 더해 보여 줄 파일 }
   out: { required: true, description: 만들어야 하는 결과 파일 }
   prompt: { required: true, description: 할 일 }
-outputs:
-  decision:
-    description: 시니어의 결정
-    value: ${{ steps.check.outputs.decision }}
 runs:
   using: composite
   steps:
@@ -66,4 +62,3 @@ runs:
         done
         rm -f "$STORE/solution-plan.json"
         if [ -f .issue/solution-plan.json ]; then cp .issue/solution-plan.json "$STORE/"; fi
-        case " $OUT " in *" design-decision.json "*) echo "decision=$(jq -r .decision "$STORE/design-decision.json")" | tee -a "$GITHUB_OUTPUT" ;; esac

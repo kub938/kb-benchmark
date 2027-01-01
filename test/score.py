@@ -142,7 +142,7 @@ def main():
         case = load(folder / "meta.json", {}).get("case") or folder.name[5:]
         pick, main_use, plan_use = (usage(load(folder / f, [])) for f in ("pick-transcript.json", "transcript.json", "solution-transcript.json"))
         extra = [usage(load(folder / f)) for f in ("verify-1-transcript.json", "revise-transcript.json", "verify-2-transcript.json") if (folder / f).exists()]
-        # 해결 방안을 여러 Claude 가 나눠 만든 실행의 나머지 단계. 비용과 시간은 해결 방안에 더한다
+        # 해결 방안을 Claude 와 Gemini 가 비교해 만든 실행의 나머지 Claude 단계. 비용과 시간은 해결 방안에 더한다
         team = [usage(load(f)) for f in sorted(folder.glob("design-*-transcript.json"))]
         files = (load(folder / "manifest.json") or {}).get("files")
         # 보완 전 예측. 검증 단계가 없던 실행은 최종 예측과 같다
