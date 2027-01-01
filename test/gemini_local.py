@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """이 컴퓨터에 로그인된 Antigravity CLI(agy)로 Gemini 단계만 실행한다. API 키는 쓰지 않는다. 평가 브랜치 전용.
 
-사용법:
-  gemini_local.py run <케이스> <앞선 평가 실행 번호> <작업 폴더>   Gemini 가 해결 방안을 내고 Claude 의 방안을 검토한다
-  gemini_local.py pack <작업 폴더> <케이스>...                     결과를 워크플로 입력 gemini_results 로 묶어 출력한다
+사용법: gemini_local.py gemini <작업 폴더> <케이스=앞선 평가 실행 번호>...   Gemini 의 제안과 검토만 한다
+        gemini_local.py all    <작업 폴더> <케이스=앞선 평가 실행 번호>...   끝까지 한다
 
-Claude 의 방안은 앞선 실행의 solution-plan.json 을 쓴다. 나머지 단계는 eval-gemini-duo.yml 이 GitHub 에서 한다.
+all 의 순서: Gemini 제안과 Claude 안 검토 -> GitHub 에서 Claude 의 검토와 초안 -> Gemini 가 초안 확인
+-> 지적이 있을 때만 GitHub 에서 확정. 초안은 <작업 폴더>/drafts, 최종 결과는 <작업 폴더>/results 에 모은다.
+끝난 단계는 건너뛰므로 중간에 끊기면 같은 명령을 다시 실행한다.
+Claude 의 제안은 앞선 실행의 solution-plan.json 을 쓴다.
 """
 import base64
 import gzip
@@ -15,6 +17,7 @@ import shutil
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -97,29 +100,117 @@ def ask(work: Path, skill: str, show: dict, result: str, todo: str) -> dict:
     return json.loads(made.read_text())
 
 
-def run(case: str, number: str, work: Path) -> None:
+def propose(base: Path, case: str, number: str) -> None:
+    work = base / case
     work.mkdir(parents=True, exist_ok=True)
     prepare(case, number, work)
+    for name, *args in (
+        ("plan-gemini.json", "issue-solution-planner", {}, "solution-plan.json", "해결 방안을 쓰세요."),
+        ("review-claude.json", "issue-solution-reviewer", {"plan-claude.json": work / "previous/solution-plan.json"}, "review-claude.json",
+         "해결 방안을 검토하세요. 대상은 .issue/plan-claude.json 이고 결과 파일은 .issue/review-claude.json 입니다."),
+    ):
+        save(work, name, args)
+
+
+def check_draft(base: Path, case: str) -> None:
+    draft = base / "drafts" / f"eval-{case}"
+    show = {"plan-final.json": draft / "solution-plan.json", "duo-decision.json": draft / "r1-duo-decision.json"}
+    save(base / case, "review-final.json", [
+        "issue-solution-reviewer", show, "review-final.json",
+        "최종안을 확인하세요. 대상은 .issue/plan-final.json 이고 결과 파일은 .issue/review-final.json 입니다."])
+
+
+def save(work: Path, name: str, args: list) -> None:
+    if (work / name).exists():
+        return
     start = time.time()
-    plan = ask(work, "issue-solution-planner", {}, "solution-plan.json", "해결 방안을 쓰세요.")
-    (work / "plan-gemini.json").write_text(json.dumps(plan, ensure_ascii=False, indent=2))
-    review = ask(work, "issue-solution-reviewer", {"plan-claude.json": work / "previous/solution-plan.json"},
-                 "review-claude.json", "해결 방안을 검토하세요. 대상은 .issue/plan-claude.json 이고 "
-                 "결과 파일은 .issue/review-claude.json 입니다.")
-    (work / "review-claude.json").write_text(json.dumps(review, ensure_ascii=False, indent=2))
-    print(f"{case} 완료 {time.time() - start:.0f}초")
+    data = ask(work, *args)
+    (work / name).write_text(json.dumps(data, ensure_ascii=False, indent=2))
+    print(f"{work.name} Gemini {name} {time.time() - start:.0f}초", flush=True)
 
 
-def pack(base: Path, cases: list) -> None:
-    data = {c: {f: json.loads((base / c / f).read_text()) for f in ("plan-gemini.json", "review-claude.json")} for c in cases}
+def each(job, cases: list) -> None:
+    """케이스마다 동시에 실행한다. 하나가 실패해도 나머지는 끝까지 한다."""
+    def safe(case):
+        try:
+            job(case)
+        except (Exception, SystemExit) as e:
+            return f"{case}: {e}"
+    with ThreadPoolExecutor(4) as pool:
+        failed = [x for x in pool.map(safe, cases) if x]
+    if failed:
+        sys.exit("실패\n" + "\n".join(failed))
+
+
+def pack(base: Path, cases: list, files: list) -> str:
+    data = {c: {f: json.loads((base / c / f).read_text()) for f in files} for c in cases}
     text = base64.b64encode(gzip.compress(json.dumps(data, ensure_ascii=False).encode(), 9)).decode()
     if len(text) > 60000:  # 워크플로 입력은 모두 합쳐 65,535자까지다
-        sys.exit(f"결과가 너무 큼({len(text)}자). 케이스를 나눠 보내야 함")
-    print(text)
+        sys.exit(f"결과가 너무 큼({len(text)}자). 케이스를 나눠 실행해야 함")
+    return text
+
+
+def gh(*args: str) -> str:
+    # 만료된 GITHUB_TOKEN 이 있으면 gh 로그인보다 먼저 쓰이므로 뺀다
+    env = {k: v for k, v in os.environ.items() if k != "GITHUB_TOKEN"}
+    return subprocess.run(["gh", *args, "-R", REPO], env=env, capture_output=True, text=True, check=True).stdout
+
+
+def remote(base: Path, stage: str, runs: dict, files: list) -> None:
+    """GitHub 에서 stage(drafts 또는 results)를 만들어 받는다. 기다리다 끊겼으면 그 실행부터 이어서 기다린다."""
+    state = base / f"{stage}-run.json"
+
+    def collect() -> None:
+        job = json.loads(state.read_text())
+        while (view := json.loads(gh("run", "view", job["run"], "--json", "status,jobs")))["status"] != "completed":
+            time.sleep(30)
+        good = {j["name"].split(" / ")[-1] for j in view["jobs"] if j["conclusion"] == "success"}
+        for c in good & set(job["cases"]):
+            folder = base / stage / f"eval-{c}"
+            shutil.rmtree(folder, ignore_errors=True)
+            gh("run", "download", job["run"], "-n", f"eval-{c}", "-D", str(folder))
+            (base / c / f"{stage}-run").write_text(job["run"])
+        state.unlink()
+
+    left = lambda: [c for c in runs if not (base / c / f"{stage}-run").exists()]
+    if state.exists():
+        collect()
+    if left():
+        out = gh("workflow", "run", "weekly-prompt-improvement.yml", "--ref", "eval/analysis-solution",
+                 "-f", f"cases={json.dumps(left())}", "-f", f"analysis_runs={json.dumps({c: runs[c] for c in left()})}",
+                 "-f", f"gemini_results={pack(base, left(), files)}")
+        number = out.strip().rsplit("/", 1)[-1]
+        if not number.isdigit():
+            sys.exit(f"실행 번호를 찾지 못함: {out}")
+        state.write_text(json.dumps({"run": number, "cases": left()}))
+        print(f"GitHub {stage} 실행 {number}: {' '.join(left())}", flush=True)
+        collect()
+    if left():
+        sys.exit(f"GitHub {stage} 단계가 실패함: {' '.join(left())}. 원인을 고친 뒤 같은 명령으로 이어서 할 수 있음")
+
+
+def finish(base: Path, runs: dict) -> None:
+    cases = list(runs)
+    remote(base, "drafts", runs, ["plan-gemini.json", "review-claude.json"])
+    each(lambda c: check_draft(base, c), cases)
+    again = []
+    for c in cases:
+        review = json.loads((base / c / "review-final.json").read_text())
+        if review["better"] or any(p.get("kind") != "outside" for p in review["problems"]):
+            again.append(c)
+        elif not (base / "results" / f"eval-{c}").exists():
+            shutil.copytree(base / "drafts" / f"eval-{c}", base / "results" / f"eval-{c}")
+            shutil.copy(base / c / "review-final.json", base / "results" / f"eval-{c}")
+    print(f"확정이 필요한 케이스: {' '.join(again) or '없음'}", flush=True)
+    remote(base, "results", {c: (base / c / "drafts-run").read_text() for c in again}, ["review-final.json"])
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "run":
-        run(sys.argv[2], sys.argv[3], Path(sys.argv[4]).resolve() / sys.argv[2])
-    else:
-        pack(Path(sys.argv[2]).resolve(), sys.argv[3:])
+    command, folder = sys.argv[1], Path(sys.argv[2]).resolve()
+    wanted = dict(x.split("=", 1) for x in sys.argv[3:])
+    if command not in ("gemini", "all") or not wanted:
+        sys.exit(__doc__)
+    each(lambda c: propose(folder, c, wanted[c]), list(wanted))
+    if command == "all":
+        finish(folder, wanted)
+    print("끝", flush=True)

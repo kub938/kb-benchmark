@@ -1,8 +1,10 @@
 name: Eval Gemini Duo
 
-# 앞선 평가 실행의 원인 분석과 Claude 해결 방안에, Gemini 가 따로 낸 해결 방안을 더해 비교한다. 평가 브랜치 전용.
-# Gemini 의 제안과 검토는 로그인된 컴퓨터에서 test/gemini_local.py 로 먼저 만들어 입력으로 넘긴다. API 키는 쓰지 않는다.
-# 여기서는 Claude 가 Gemini 안을 검토하고, 코드로 확인해 최종 방안을 정한다. 결과는 Artifacts 에만 남긴다.
+# Claude 와 Gemini 가 따로 낸 해결 방안을 서로 검토해 하나로 정한다. 평가 브랜치 전용.
+# Gemini 단계는 로그인된 컴퓨터에서 test/gemini_local.py 가 하고 결과만 입력으로 넘긴다. API 키는 쓰지 않는다.
+# 입력에 review-final.json 이 없으면 초안: Claude 가 Gemini 안을 검토하고 두 안으로 초안을 정한다.
+# 있으면 확정: Gemini 가 초안을 확인한 결과를 Claude 가 코드로 확인해 한 번 고친다. 이때 analysis_runs 는 초안을 만든 실행이다.
+# 결과는 Artifacts 에만 남긴다.
 on:
   workflow_call:
     inputs:
@@ -68,7 +70,18 @@ jobs:
           sparse-checkout-cone-mode: false
 
       - name: 준비
+        id: prepare
+        env:
+          GEMINI_RESULTS: ${{ inputs.gemini_results }}
+          CASE: ${{ matrix.case }}
         run: |
+          set -euo pipefail
+          FILES=$(printf %s "$GEMINI_RESULTS" | base64 -d | gunzip | jq -r --arg c "$CASE" '.[$c] // {} | keys[]' | paste -sd' ' -)
+          case "$FILES" in
+            "plan-gemini.json review-claude.json") STAGE=draft ;;
+            "review-final.json") STAGE=final ;;
+            *) echo "::error::입력에 있는 $CASE 의 Gemini 결과가 맞지 않음: $FILES"; exit 1 ;;
+          esac
           if [ "$(find openmetadata-service/src/main openmetadata-ui/src/main -type f | wc -l)" -lt 5000 ]; then echo "::error::분석할 코드가 빠짐"; exit 1; fi
           mkdir -p "$TOOL"
           mv .tool/.claude/skills .tool/.github/issue-resolution "$TOOL/"
@@ -83,31 +96,36 @@ jobs:
           printf '/.issue/\n/.claude/\n' >> .git/info/exclude
           P="$RUNNER_TEMP/previous"; STORE="$RUNNER_TEMP/store"; RESULT="$RUNNER_TEMP/result"
           mkdir -p "$STORE" "$RESULT"
-          # Claude 의 제안은 앞선 실행의 해결 방안을 그대로 쓴다. 비용은 해결 방안 비용에 더해지게 이름을 바꾼다
-          mv "$P/solution-plan.json" "$STORE/plan-claude.json"
-          cp "$STORE/plan-claude.json" "$RESULT/"
-          mv "$P/solution-transcript.json" "$RESULT/design-plan-claude-transcript.json"
+          # 앞 단계의 기록은 해결 방안 비용에 더해지게 이름을 바꾼다
+          if [ "$STAGE" = draft ]; then
+            # Claude 의 제안은 앞선 실행의 해결 방안을 그대로 쓴다
+            mv "$P/solution-plan.json" "$P/plan-claude.json"
+            cp "$P/plan-claude.json" "$STORE/"
+            mv "$P/solution-transcript.json" "$P/design-plan-claude-transcript.json"
+          else
+            mv "$P/solution-plan.json" "$P/plan-final.json"
+            cp "$P/plan-final.json" "$STORE/"
+            cp "$P/r1-duo-decision.json" "$STORE/duo-decision.json"
+            mv "$P/solution-transcript.json" "$P/design-r1-decide-transcript.json"
+          fi
           cp "$P/issue.json" "$P/analysis.md" "$P/manifest.json" "$STORE/"
           REVIEW="$P/cause-review-2.json"; [ -f "$REVIEW" ] || REVIEW="$P/cause-review-1.json"
           cp "$REVIEW" "$STORE/cause-review.json"
           cp "$P"/* "$RESULT/"
           rm -rf "$P"
           { echo "STORE=$STORE"; echo "RESULT=$RESULT"; echo "ISSUE_NUMBER=$(jq -r .issue "$RESULT/meta.json")"; } >> "$GITHUB_ENV"
-
-      - name: Gemini 결과 넣기
-        env:
-          GEMINI_RESULTS: ${{ inputs.gemini_results }}
-          CASE: ${{ matrix.case }}
-        run: |
-          set -euo pipefail
-          for f in plan-gemini.json review-claude.json; do
-            printf %s "$GEMINI_RESULTS" | base64 -d | gunzip | jq -e --arg c "$CASE" --arg f "$f" '.[$c][$f]' > "$STORE/$f" || { echo "::error::입력에 $CASE 의 $f 가 없음"; exit 1; }
-            cp "$STORE/$f" "$RESULT/$f"
+          for f in $FILES; do
+            printf %s "$GEMINI_RESULTS" | base64 -d | gunzip | jq --arg c "$CASE" --arg f "$f" '.[$c][$f]' > "$STORE/$f"
+            cp "$STORE/$f" "$RESULT/"
+            case "$f" in
+              plan-*) python3 "$TOOL/issue-resolution/validate_solution_plan.py" . "$STORE/$f" ;;
+              *) python3 "$TOOL/issue-resolution/check_design.py" "$STORE/$f" ;;
+            esac
           done
-          python3 "$TOOL/issue-resolution/validate_solution_plan.py" . "$STORE/plan-gemini.json"
-          python3 "$TOOL/issue-resolution/check_design.py" "$STORE/review-claude.json"
+          echo "stage=$STAGE" | tee -a "$GITHUB_OUTPUT"
 
       - name: Gemini 안을 Claude 가 검토
+        if: steps.prepare.outputs.stage == 'draft'
         uses: kub938/kb-benchmark/.github/actions/design-step@eval/analysis-solution
         with:
           token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -118,7 +136,8 @@ jobs:
           out: review-gemini.json
           prompt: "해결 방안을 검토하세요. 대상은 .issue/plan-gemini.json 이고 결과 파일은 .issue/review-gemini.json 입니다."
 
-      - name: 최종 결정
+      - name: 초안 정하기
+        if: steps.prepare.outputs.stage == 'draft'
         uses: kub938/kb-benchmark/.github/actions/design-step@eval/analysis-solution
         with:
           token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -128,17 +147,34 @@ jobs:
           also: issue-solution-planner
           show: "plan-claude.json plan-gemini.json review-claude.json review-gemini.json"
           out: "duo-decision.json solution-plan.json"
-          prompt: "최종 해결 방안을 정하세요."
+          prompt: "해결 방안을 정하세요."
+
+      - name: 확정
+        if: steps.prepare.outputs.stage == 'final'
+        uses: kub938/kb-benchmark/.github/actions/design-step@eval/analysis-solution
+        with:
+          token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          name: r2-final
+          skill: issue-solution-decider
+          also: issue-solution-planner
+          show: "plan-final.json duo-decision.json review-final.json"
+          out: "duo-final.json solution-plan.json"
+          prompt: "해결 방안을 확정하세요."
 
       - name: 해결 방안 형식 검사
         run: python3 "$TOOL/issue-resolution/validate_solution_plan.py" . "$STORE/solution-plan.json"
 
       - name: 실행 기록 모으기
         if: always()
+        env:
+          STAGE: ${{ steps.prepare.outputs.stage }}
         run: |
           cp "$STORE/solution-plan.json" "$RESULT/" || true
           # 채점은 마지막 결정을 해결 방안 단계의 기록으로 쓴다
-          if [ -f "$RESULT/design-r1-decide-transcript.json" ]; then mv "$RESULT/design-r1-decide-transcript.json" "$RESULT/solution-transcript.json"; fi
+          LAST=design-r1-decide-transcript.json
+          if [ "$STAGE" = final ]; then LAST=design-r2-final-transcript.json; fi
+          if [ -f "$RESULT/$LAST" ]; then mv "$RESULT/$LAST" "$RESULT/solution-transcript.json"; fi
 
       - name: 실행 기록 올리기
         if: always()

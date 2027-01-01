@@ -13,6 +13,8 @@ description: 서로 다른 모델이 쓴 두 해결 방안과 교차 검토를 �
 - 셸과 웹은 쓸 수 없다. 코드와 `.issue` 의 다른 파일은 고치지 않는다. 결과 파일만 Write 도구로 만든다.
 - 어느 모델이 썼는지는 근거가 아니다. 코드로 확인한 것만 근거로 쓴다.
 
+요청에 **확정**이라고 적혀 있으면 "정하기" 대신 맨 아래 "확정하기"를 따른다.
+
 ## 정하기
 
 1. `.issue/issue.json`, `.issue/analysis.md`, `.issue/cause-review.json` 과 위의 네 파일을 읽는다.
@@ -38,3 +40,24 @@ description: 서로 다른 모델이 쓴 두 해결 방안과 교차 검토를 �
 ```
 
 그다음 `.issue/solution-plan.json` 을 쓴다. 통과 기준과 결과 형식은 `.claude/skills/issue-solution-planner/SKILL.md` 의 3절과 4절을 그대로 따른다.
+
+## 확정하기
+
+`.issue/plan-final.json` 은 앞에서 정한 초안이고, `.issue/review-final.json` 은 다른 모델이 초안을 확인한 결과다. `.issue/duo-decision.json` 에 초안을 정한 이유가 있다.
+
+1. 지적을 하나씩 코드로 확인해 `인정`, `기각`, `확인 못 함` 으로 나눈다. 초안을 지키려고 기각하지 않는다. 기각할 때도 코드 근거를 적는다.
+2. 인정한 `missing`, `breaks` 를 없애는 데 필요한 수정만 초안에 더한다. `better` 는 초안보다 이슈를 더 완전히 해결하거나 한계를 없앨 때만 받아들인다. `outside` 는 고치지 않는다.
+3. 나머지는 초안을 그대로 둔다. 문장도 이유 없이 바꾸지 않는다.
+4. `확인 못 함` 이거나, 두 의견이 모두 코드로 맞고 우선순위만 다르면 추천안으로 완성하고 두 의견의 차이를 `policy_questions` 에 적는다.
+
+`.issue/duo-final.json` 을 먼저 쓰고, 그다음 `.issue/solution-plan.json` 에 확정한 계획을 **전부** 쓴다.
+
+```json
+{
+  "changed": true,
+  "reason": "초안에서 무엇을 왜 바꿨는지, 안 바꿨으면 그 이유",
+  "findings": [
+    { "kind": "missing | breaks | outside | better", "claim": "지적", "result": "인정 | 기각 | 확인 못 함", "evidence": "경로:줄", "applied": true }
+  ]
+}
+```

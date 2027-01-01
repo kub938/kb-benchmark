@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""해결 방안을 나눠 만드는 단계(제안, 검토, 결정)의 결과 형식을 검사한다. 평가 브랜치 전용.
+"""해결 방안을 나눠 만드는 단계(제안, 검토, 결정, 확정)의 결과 형식을 검사한다. 평가 브랜치 전용.
 
 사용법: check_design.py <결과 파일>   파일 이름으로 종류를 정한다
 """
@@ -10,6 +10,7 @@ from pathlib import Path
 NEED = {  # 종류: (비면 안 되는 문장, 목록)
     "review": ([], ["problems", "better"]),
     "duo-decision": (["base", "reason"], ["findings"]),
+    "duo-final": (["reason"], ["findings"]),
     "solution-plan": (["solution"], ["files"]),  # 자세한 검사는 validate_solution_plan.py 가 한다
 }
 
