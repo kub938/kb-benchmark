@@ -1,0 +1,10 @@
+# 읽기, 검색, 결과 쓰기만 허용한다. 셸과 웹, 나머지 도구는 모두 막는다
+[[rule]]
+toolName = "*"
+decision = "deny"
+priority = 900
+
+[[rule]]
+toolName = ["read_file", "read_many_files", "grep_search", "glob", "list_directory", "write_file", "replace"]
+decision = "allow"
+priority = 950

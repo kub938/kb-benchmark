@@ -1,0 +1,166 @@
+name: Eval Gemini Duo
+
+# 앞선 평가 실행의 원인 분석과 Claude 해결 방안을 그대로 쓰고, Gemini 가 해결 방안을 따로 내게 한다. 평가 브랜치 전용.
+# Gemini 제안 → 서로의 방안 검토 → Claude 가 코드로 확인해 결정. 저장소 시크릿 GEMINI_API_KEY 가 필요하다.
+# 결과는 Artifacts 에만 남긴다. Gemini 비용은 채점에 들어가지 않고 gemini-*.jsonl 에 토큰 수만 남는다.
+on:
+  workflow_call:
+    inputs:
+      cases:
+        type: string
+        required: true
+      analysis_runs:
+        description: "케이스마다 분석을 가져올 실행 번호. 예: {\"c4\": \"123\"}"
+        type: string
+        required: true
+
+jobs:
+  run:
+    name: ${{ matrix.case }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        case: ${{ fromJSON(inputs.cases) }}
+    permissions:
+      contents: read
+      issues: read
+      actions: read
+    env:
+      TOOL: ${{ github.workspace }}/../issue-tool
+    steps:
+      - name: Gemini 키 확인
+        env:
+          KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then echo "::error::저장소 시크릿 GEMINI_API_KEY 가 없음"; exit 1; fi
+
+      - name: 앞선 분석 받기
+        uses: actions/download-artifact@v8
+        with:
+          name: eval-${{ matrix.case }}
+          run-id: ${{ fromJSON(inputs.analysis_runs)[matrix.case] }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/previous
+
+      - name: 분석한 커밋 찾기
+        id: code
+        run: |
+          P="$RUNNER_TEMP/previous"
+          echo "repo=$(jq -r .code_repo "$P/run.json")" >> "$GITHUB_OUTPUT"
+          echo "sha=$(jq -r .code_sha "$P/meta.json")" >> "$GITHUB_OUTPUT"
+
+      - name: 분석할 코드 받기
+        uses: actions/checkout@v6
+        with:
+          repository: ${{ steps.code.outputs.repo }}
+          ref: ${{ steps.code.outputs.sha }}
+          persist-credentials: false
+
+      - name: 스킬과 스크립트 받기
+        uses: actions/checkout@v6
+        with:
+          path: .tool
+          persist-credentials: false
+          sparse-checkout: |
+            .claude/skills
+            .github/issue-resolution
+          sparse-checkout-cone-mode: false
+
+      - name: 준비
+        run: |
+          if [ "$(find openmetadata-service/src/main openmetadata-ui/src/main -type f | wc -l)" -lt 5000 ]; then echo "::error::분석할 코드가 빠짐"; exit 1; fi
+          mkdir -p "$TOOL"
+          mv .tool/.claude/skills .tool/.github/issue-resolution "$TOOL/"
+          rm -rf .tool
+          # eval-analysis-solution.yml 과 똑같이 문서를 지운다
+          find . -path ./.git -prune -o \( -name .claude -o -name .mcp.json -o -name CLAUDE.md -o -name CLAUDE.local.md -o -name AGENTS.md \) -prune -exec rm -rf {} +
+          find . -path ./.git -prune -o \( -name GEMINI.md -o -name ARCHITECTURE.md -o -name DEVELOPER.md \) -type f -exec rm -f {} +
+          rm -rf .agents .gitar .github .cursor skills docs openspec eval-issues
+          find . -maxdepth 1 -name '*.md' ! -name README.md -delete
+          # 지운 상태를 기준으로 삼아, Claude 가 코드를 고치면 되돌린다
+          git add -A
+          printf '/.issue/\n/.claude/\n' >> .git/info/exclude
+          P="$RUNNER_TEMP/previous"; STORE="$RUNNER_TEMP/store"; RESULT="$RUNNER_TEMP/result"
+          mkdir -p "$STORE" "$RESULT"
+          # Claude 의 제안은 앞선 실행의 해결 방안을 그대로 쓴다. 비용은 해결 방안 비용에 더해지게 이름을 바꾼다
+          mv "$P/solution-plan.json" "$STORE/plan-claude.json"
+          cp "$STORE/plan-claude.json" "$RESULT/"
+          mv "$P/solution-transcript.json" "$RESULT/design-plan-claude-transcript.json"
+          cp "$P/issue.json" "$P/analysis.md" "$P/manifest.json" "$STORE/"
+          REVIEW="$P/cause-review-2.json"; [ -f "$REVIEW" ] || REVIEW="$P/cause-review-1.json"
+          cp "$REVIEW" "$STORE/cause-review.json"
+          cp "$P"/* "$RESULT/"
+          rm -rf "$P"
+          { echo "STORE=$STORE"; echo "RESULT=$RESULT"; echo "ISSUE_NUMBER=$(jq -r .issue "$RESULT/meta.json")"; } >> "$GITHUB_ENV"
+
+      - name: Gemini CLI 설치
+        run: npm install --silent --no-audit --no-fund --global @google/gemini-cli@0.74.1
+
+      - name: Gemini 제안
+        uses: kub938/kb-benchmark/.github/actions/gemini-step@eval/analysis-solution
+        with:
+          api_key: ${{ secrets.GEMINI_API_KEY }}
+          name: plan
+          skill: issue-solution-planner
+          out: solution-plan.json
+          prompt: "해결 방안을 쓰세요."
+
+      - name: Gemini 제안 형식 검사
+        run: |
+          python3 "$TOOL/issue-resolution/validate_solution_plan.py" . "$STORE/solution-plan.json"
+          mv "$STORE/solution-plan.json" "$STORE/plan-gemini.json"
+          mv "$RESULT/plan-solution-plan.json" "$RESULT/plan-gemini.json"
+
+      - name: Claude 안을 Gemini 가 검토
+        uses: kub938/kb-benchmark/.github/actions/gemini-step@eval/analysis-solution
+        with:
+          api_key: ${{ secrets.GEMINI_API_KEY }}
+          name: r1
+          skill: issue-solution-reviewer
+          show: "plan-claude.json"
+          out: review-claude.json
+          prompt: "해결 방안을 검토하세요. 대상은 .issue/plan-claude.json 이고 결과 파일은 .issue/review-claude.json 입니다."
+
+      - name: Gemini 안을 Claude 가 검토
+        uses: kub938/kb-benchmark/.github/actions/design-step@eval/analysis-solution
+        with:
+          token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          name: r1-review-gemini
+          skill: issue-solution-reviewer
+          show: "plan-gemini.json"
+          out: review-gemini.json
+          prompt: "해결 방안을 검토하세요. 대상은 .issue/plan-gemini.json 이고 결과 파일은 .issue/review-gemini.json 입니다."
+
+      - name: 최종 결정
+        uses: kub938/kb-benchmark/.github/actions/design-step@eval/analysis-solution
+        with:
+          token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          name: r1-decide
+          skill: issue-solution-decider
+          also: issue-solution-planner
+          show: "plan-claude.json plan-gemini.json review-claude.json review-gemini.json"
+          out: "duo-decision.json solution-plan.json"
+          prompt: "최종 해결 방안을 정하세요."
+
+      - name: 해결 방안 형식 검사
+        run: python3 "$TOOL/issue-resolution/validate_solution_plan.py" . "$STORE/solution-plan.json"
+
+      - name: 실행 기록 모으기
+        if: always()
+        run: |
+          cp "$STORE/solution-plan.json" "$RESULT/" || true
+          # 채점은 마지막 결정을 해결 방안 단계의 기록으로 쓴다
+          if [ -f "$RESULT/design-r1-decide-transcript.json" ]; then mv "$RESULT/design-r1-decide-transcript.json" "$RESULT/solution-transcript.json"; fi
+
+      - name: 실행 기록 올리기
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: eval-${{ matrix.case }}
+          path: ${{ runner.temp }}/result
+          overwrite: true

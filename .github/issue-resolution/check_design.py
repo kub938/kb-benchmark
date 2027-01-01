@@ -12,6 +12,9 @@ NEED = {  # 종류: (비면 안 되는 문장, 목록)
     "design": (["design"], ["requirements", "files", "unchanged", "limits"]),
     "challenge": ([], ["problems"]),
     "design-decision": (["decision", "reason"], ["comparison", "challenges", "remaining_limits"]),
+    "review": ([], ["problems", "better"]),
+    "duo-decision": (["base", "reason"], ["findings"]),
+    "solution-plan": (["solution"], ["files"]),  # 자세한 검사는 validate_solution_plan.py 가 한다
 }
 
 

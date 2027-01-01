@@ -5,6 +5,7 @@ inputs:
   github_token: { required: true, description: GitHub 토큰 }
   name: { required: true, description: "실행 기록 이름. 예: r1-direction" }
   skill: { required: true, description: 읽을 스킬 }
+  also: { default: "", description: 함께 보여 줄 다른 스킬 }
   show: { default: "", description: 기본 자료에 더해 보여 줄 파일 }
   out: { required: true, description: 만들어야 하는 결과 파일 }
   prompt: { required: true, description: 할 일 }
@@ -19,11 +20,12 @@ runs:
     - shell: bash
       env:
         SKILL: ${{ inputs.skill }}
+        ALSO: ${{ inputs.also }}
         SHOW: ${{ inputs.show }}
       run: |
         rm -rf .issue .claude
         mkdir -p .issue .claude/skills
-        cp -R "$TOOL/skills/$SKILL" .claude/skills/
+        for s in $SKILL $ALSO; do cp -R "$TOOL/skills/$s" .claude/skills/; done
         for f in issue.json analysis.md manifest.json cause-review.json $SHOW; do cp "$STORE/$f" .issue/; done
 
     - id: claude

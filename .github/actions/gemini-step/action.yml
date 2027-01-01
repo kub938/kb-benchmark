@@ -1,0 +1,22 @@
+name: Gemini Step
+description: 해결 방안을 나눠 만드는 Gemini 단계 하나. design-step 과 같은 자료를 보여 주고 결과와 실행 기록을 보관한다. 평가 브랜치 전용.
+inputs:
+  api_key: { required: true, description: Gemini API 키 }
+  name: { required: true, description: "실행 기록 이름. 예: r1-plan-gemini" }
+  skill: { required: true, description: 읽을 스킬 }
+  show: { default: "", description: 기본 자료에 더해 보여 줄 파일 }
+  out: { required: true, description: 만들어야 하는 결과 파일 }
+  prompt: { required: true, description: 할 일 }
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        GEMINI_API_KEY: ${{ inputs.api_key }}
+        SKILL: ${{ inputs.skill }}
+        SHOW: ${{ inputs.show }}
+        NAME: ${{ inputs.name }}
+        OUT: ${{ inputs.out }}
+        TODO: ${{ inputs.prompt }}
+        ACTION: ${{ github.action_path }}
+      run: bash "$ACTION/run.sh"
