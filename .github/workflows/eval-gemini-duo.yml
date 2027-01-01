@@ -1,8 +1,8 @@
 name: Eval Gemini Duo
 
-# 앞선 평가 실행의 원인 분석과 Claude 해결 방안을 그대로 쓰고, Gemini 가 해결 방안을 따로 내게 한다. 평가 브랜치 전용.
-# Gemini 제안 → 서로의 방안 검토 → Claude 가 코드로 확인해 결정. 저장소 시크릿 GEMINI_API_KEY 가 필요하다.
-# 결과는 Artifacts 에만 남긴다. Gemini 비용은 채점에 들어가지 않고 gemini-*.jsonl 에 토큰 수만 남는다.
+# 앞선 평가 실행의 원인 분석과 Claude 해결 방안에, Gemini 가 따로 낸 해결 방안을 더해 비교한다. 평가 브랜치 전용.
+# Gemini 의 제안과 검토는 로그인된 컴퓨터에서 test/gemini_local.py 로 먼저 만들어 입력으로 넘긴다. API 키는 쓰지 않는다.
+# 여기서는 Claude 가 Gemini 안을 검토하고, 코드로 확인해 최종 방안을 정한다. 결과는 Artifacts 에만 남긴다.
 on:
   workflow_call:
     inputs:
@@ -11,6 +11,10 @@ on:
         required: true
       analysis_runs:
         description: "케이스마다 분석을 가져올 실행 번호. 예: {\"c4\": \"123\"}"
+        type: string
+        required: true
+      gemini_results:
+        description: "gemini_local.py pack 의 출력"
         type: string
         required: true
 
@@ -31,12 +35,6 @@ jobs:
     env:
       TOOL: ${{ github.workspace }}/../issue-tool
     steps:
-      - name: Gemini 키 확인
-        env:
-          KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: |
-          if [ -z "$KEY" ]; then echo "::error::저장소 시크릿 GEMINI_API_KEY 가 없음"; exit 1; fi
-
       - name: 앞선 분석 받기
         uses: actions/download-artifact@v8
         with:
@@ -96,33 +94,18 @@ jobs:
           rm -rf "$P"
           { echo "STORE=$STORE"; echo "RESULT=$RESULT"; echo "ISSUE_NUMBER=$(jq -r .issue "$RESULT/meta.json")"; } >> "$GITHUB_ENV"
 
-      - name: Gemini CLI 설치
-        run: npm install --silent --no-audit --no-fund --global @google/gemini-cli@0.74.1
-
-      - name: Gemini 제안
-        uses: kub938/kb-benchmark/.github/actions/gemini-step@eval/analysis-solution
-        with:
-          api_key: ${{ secrets.GEMINI_API_KEY }}
-          name: plan
-          skill: issue-solution-planner
-          out: solution-plan.json
-          prompt: "해결 방안을 쓰세요."
-
-      - name: Gemini 제안 형식 검사
+      - name: Gemini 결과 넣기
+        env:
+          GEMINI_RESULTS: ${{ inputs.gemini_results }}
+          CASE: ${{ matrix.case }}
         run: |
-          python3 "$TOOL/issue-resolution/validate_solution_plan.py" . "$STORE/solution-plan.json"
-          mv "$STORE/solution-plan.json" "$STORE/plan-gemini.json"
-          mv "$RESULT/plan-solution-plan.json" "$RESULT/plan-gemini.json"
-
-      - name: Claude 안을 Gemini 가 검토
-        uses: kub938/kb-benchmark/.github/actions/gemini-step@eval/analysis-solution
-        with:
-          api_key: ${{ secrets.GEMINI_API_KEY }}
-          name: r1
-          skill: issue-solution-reviewer
-          show: "plan-claude.json"
-          out: review-claude.json
-          prompt: "해결 방안을 검토하세요. 대상은 .issue/plan-claude.json 이고 결과 파일은 .issue/review-claude.json 입니다."
+          set -euo pipefail
+          for f in plan-gemini.json review-claude.json; do
+            printf %s "$GEMINI_RESULTS" | base64 -d | gunzip | jq -e --arg c "$CASE" --arg f "$f" '.[$c][$f]' > "$STORE/$f" || { echo "::error::입력에 $CASE 의 $f 가 없음"; exit 1; }
+            cp "$STORE/$f" "$RESULT/$f"
+          done
+          python3 "$TOOL/issue-resolution/validate_solution_plan.py" . "$STORE/plan-gemini.json"
+          python3 "$TOOL/issue-resolution/check_design.py" "$STORE/review-claude.json"
 
       - name: Gemini 안을 Claude 가 검토
         uses: kub938/kb-benchmark/.github/actions/design-step@eval/analysis-solution

@@ -15,10 +15,9 @@ on:
         description: "analysis_runs 의 분석으로 해결 방안을 여러 Claude 가 나눠 만든다"
         type: boolean
         default: false
-      gemini_duo:
-        description: "analysis_runs 의 분석으로 Claude 와 Gemini 가 해결 방안을 따로 내고 서로 검토한다"
-        type: boolean
-        default: false
+      gemini_results:
+        description: "test/gemini_local.py pack 의 출력. 넣으면 Gemini 안과 Claude 안을 비교해 해결 방안을 정한다"
+        default: ""
 
 permissions:
   contents: read
@@ -34,7 +33,7 @@ jobs:
     secrets: inherit
 
   solution-only:
-    if: github.ref == 'refs/heads/eval/analysis-solution' && inputs.analysis_runs != '' && !inputs.design_team && !inputs.gemini_duo
+    if: github.ref == 'refs/heads/eval/analysis-solution' && inputs.analysis_runs != '' && !inputs.design_team && inputs.gemini_results == ''
     uses: ./.github/workflows/eval-solution-only.yml
     with:
       cases: ${{ inputs.cases }}
@@ -42,7 +41,7 @@ jobs:
     secrets: inherit
 
   design-team:
-    if: github.ref == 'refs/heads/eval/analysis-solution' && inputs.analysis_runs != '' && inputs.design_team && !inputs.gemini_duo
+    if: github.ref == 'refs/heads/eval/analysis-solution' && inputs.analysis_runs != '' && inputs.design_team && inputs.gemini_results == ''
     uses: ./.github/workflows/eval-design-team.yml
     with:
       cases: ${{ inputs.cases }}
@@ -50,9 +49,10 @@ jobs:
     secrets: inherit
 
   gemini-duo:
-    if: github.ref == 'refs/heads/eval/analysis-solution' && inputs.analysis_runs != '' && inputs.gemini_duo
+    if: github.ref == 'refs/heads/eval/analysis-solution' && inputs.analysis_runs != '' && inputs.gemini_results != ''
     uses: ./.github/workflows/eval-gemini-duo.yml
     with:
       cases: ${{ inputs.cases }}
       analysis_runs: ${{ inputs.analysis_runs }}
+      gemini_results: ${{ inputs.gemini_results }}
     secrets: inherit
