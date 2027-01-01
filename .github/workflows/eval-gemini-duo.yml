@@ -6,6 +6,7 @@ name: Eval Gemini Duo
 #   analysis_runs 가 검토까지 끝난 실행이면 그 검토를 그대로 쓰고 결정만 다시 한다.
 # 있으면 확정: Gemini 가 초안을 확인한 결과를 Claude 가 코드로 확인해 한 번 고친다. 이때 analysis_runs 는 초안을 만든 실행이다.
 # improve.json 이 있으면 개선: Gemini 가 낸 더 나은 구현을 Claude 가 확인해 반영한다. 한 번 실행이 한 바퀴이고, analysis_runs 는 앞 바퀴의 실행이다.
+#   improve.json 의 limits 와 proposals 가 모두 비어 있으면 Gemini 대신 Claude 가 더 나은 구현부터 찾는다.
 # 결과는 Artifacts 에만 남긴다.
 on:
   workflow_call:
@@ -143,7 +144,10 @@ jobs:
               *) python3 "$TOOL/issue-resolution/check_design.py" "$STORE/$f" ;;
             esac
           done
-          if [ "$STAGE" = loop ]; then mv "$RESULT/improve.json" "$RESULT/l$ROUND-improve.json"; fi
+          if [ "$STAGE" = loop ]; then
+            mv "$RESULT/improve.json" "$RESULT/l$ROUND-improve.json"
+            echo "ask_claude=$(jq '.limits == [] and .proposals == []' "$STORE/improve.json")" | tee -a "$GITHUB_OUTPUT"
+          fi
           echo "stage=$STAGE" | tee -a "$GITHUB_OUTPUT"
 
       - name: Gemini 안을 Claude 가 검토
@@ -187,8 +191,35 @@ jobs:
           out: "duo-final.json solution-plan.json"
           prompt: "해결 방안을 확정하세요."
 
-      - name: 개선 반영
+      - name: 개선안을 Claude 가 제안
+        if: steps.prepare.outputs.ask_claude == 'true'
+        uses: kub938/kb-benchmark/.github/actions/design-step@eval/analysis-solution
+        with:
+          token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          model: ${{ inputs.model }}
+          name: l${{ steps.prepare.outputs.round }}-improve
+          skill: issue-solution-improver
+          show: "plan-final.json plan-claude.json plan-gemini.json loop-history.json"
+          out: improve.json
+          prompt: "해결 방안보다 나은 구현을 찾으세요. 결과 파일은 .issue/improve.json 입니다."
+
+      - name: 제안이 있는지 확인
+        id: improve
         if: steps.prepare.outputs.stage == 'loop'
+        env:
+          ROUND: ${{ steps.prepare.outputs.round }}
+        run: |
+          COUNT=$(jq '.proposals | length' "$STORE/improve.json")
+          echo "count=$COUNT" | tee -a "$GITHUB_OUTPUT"
+          # 낼 것이 없으면 앞선 방안과 그 기록을 그대로 최종 결과로 쓴다
+          if [ "$COUNT" = 0 ]; then
+            cp "$STORE/plan-final.json" "$STORE/solution-plan.json"
+            mv "$RESULT/design-l$ROUND-before-transcript.json" "$RESULT/solution-transcript.json"
+          fi
+
+      - name: 개선 반영
+        if: steps.prepare.outputs.stage == 'loop' && steps.improve.outputs.count != '0'
         uses: kub938/kb-benchmark/.github/actions/design-step@eval/analysis-solution
         with:
           token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
