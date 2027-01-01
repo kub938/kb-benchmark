@@ -12,15 +12,19 @@ on:
         description: "케이스마다 분석을 가져올 실행 번호. 예: {\"c4\": \"123\"}"
         type: string
         required: true
+      model:
+        description: "해결 방안을 쓸 Claude 모델"
+        type: string
+        default: claude-sonnet-5-6
 
 jobs:
   run:
     name: ${{ matrix.case }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     strategy:
       fail-fast: false
-      max-parallel: 5
+      max-parallel: 3
       matrix:
         case: ${{ fromJSON(inputs.cases) }}
     permissions:
@@ -30,10 +34,26 @@ jobs:
     env:
       TOOL: ${{ github.workspace }}/../issue-tool
     steps:
+      - name: 앞선 분석 받기
+        uses: actions/download-artifact@v8
+        with:
+          name: eval-${{ matrix.case }}
+          run-id: ${{ fromJSON(inputs.analysis_runs)[matrix.case] }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/result
+
+      - name: 분석한 커밋 찾기
+        id: code
+        run: |
+          R="$RUNNER_TEMP/result"
+          echo "repo=$(jq -r .code_repo "$R/run.json")" >> "$GITHUB_OUTPUT"
+          echo "sha=$(jq -r .code_sha "$R/meta.json")" >> "$GITHUB_OUTPUT"
+
       - name: 분석할 코드 받기
         uses: actions/checkout@v6
         with:
-          ref: case/${{ matrix.case }}
+          repository: ${{ steps.code.outputs.repo }}
+          ref: ${{ steps.code.outputs.sha }}
           persist-credentials: false
 
       - name: 스킬과 스크립트 받기
@@ -46,22 +66,19 @@ jobs:
             .github/issue-resolution
           sparse-checkout-cone-mode: false
 
-      - name: 앞선 분석 받기
-        uses: actions/download-artifact@v8
-        with:
-          name: eval-${{ matrix.case }}
-          run-id: ${{ fromJSON(inputs.analysis_runs)[matrix.case] }}
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/result
-
       - name: 해결 방안 준비
         run: |
           R="$RUNNER_TEMP/result"
           if [ "$(jq -r .code_sha "$R/meta.json")" != "$(git rev-parse HEAD)" ]; then echo "::error::분석한 코드와 커밋이 다름"; exit 1; fi
+          if [ "$(find openmetadata-service/src/main openmetadata-ui/src/main -type f | wc -l)" -lt 5000 ]; then echo "::error::분석할 코드가 빠짐"; exit 1; fi
           mkdir -p "$TOOL"
           mv .tool/.claude/skills .tool/.github/issue-resolution "$TOOL/"
           rm -rf .tool
           find . -path ./.git -prune -o \( -name .claude -o -name .mcp.json -o -name CLAUDE.md -o -name CLAUDE.local.md -o -name AGENTS.md \) -prune -exec rm -rf {} +
+          # eval-analysis-solution.yml 과 똑같이 문서를 지운다
+          find . -path ./.git -prune -o \( -name GEMINI.md -o -name ARCHITECTURE.md -o -name DEVELOPER.md \) -type f -exec rm -f {} +
+          rm -rf .agents .gitar .github .cursor skills docs openspec eval-issues
+          find . -maxdepth 1 -name '*.md' ! -name README.md -delete
           mkdir -p .claude/skills .issue
           cp -R "$TOOL/skills/issue-solution-planner" .claude/skills/
           # 앞선 실행의 해결 방안은 Claude 에게 보이지 않게 지운다
@@ -82,7 +99,7 @@ jobs:
           prompt: |
             .claude/skills/issue-solution-planner/SKILL.md 를 읽고 그대로 따라 이슈 #${{ env.ISSUE_NUMBER }} 의 해결 방안을 쓰세요.
           claude_args: |
-            --model claude-sonnet-5-6
+            --model ${{ inputs.model }}
             --permission-mode default
             --allowedTools "Read,Write,Edit,Glob,Grep"
             --disallowedTools "WebFetch,WebSearch,Bash,Monitor"
