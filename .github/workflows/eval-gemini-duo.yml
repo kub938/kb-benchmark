@@ -3,6 +3,7 @@ name: Eval Gemini Duo
 # Claude 와 Gemini 가 따로 낸 해결 방안을 서로 검토해 하나로 정한다. 평가 브랜치 전용.
 # Gemini 단계는 로그인된 컴퓨터에서 test/gemini_local.py 가 하고 결과만 입력으로 넘긴다. API 키는 쓰지 않는다.
 # 입력에 review-final.json 이 없으면 초안: Claude 가 Gemini 안을 검토하고 두 안으로 초안을 정한다.
+#   analysis_runs 가 검토까지 끝난 실행이면 그 검토를 그대로 쓰고 결정만 다시 한다.
 # 있으면 확정: Gemini 가 초안을 확인한 결과를 Claude 가 코드로 확인해 한 번 고친다. 이때 analysis_runs 는 초안을 만든 실행이다.
 # 결과는 Artifacts 에만 남긴다.
 on:
@@ -97,7 +98,14 @@ jobs:
           P="$RUNNER_TEMP/previous"; STORE="$RUNNER_TEMP/store"; RESULT="$RUNNER_TEMP/result"
           mkdir -p "$STORE" "$RESULT"
           # 앞 단계의 기록은 해결 방안 비용에 더해지게 이름을 바꾼다
-          if [ "$STAGE" = draft ]; then
+          if [ "$STAGE" = draft ] && [ -f "$P/r1-review-gemini.json" ]; then
+            # 검토까지 끝난 실행이면 결정만 다시 한다. 앞선 결정은 Claude 에게 보이지 않게 지운다
+            STAGE=decide
+            cmp <(printf %s "$GEMINI_RESULTS" | base64 -d | gunzip | jq -S --arg c "$CASE" '.[$c]["plan-gemini.json"]') <(jq -S . "$P/plan-gemini.json") || { echo "::error::검토한 Gemini 방안과 입력이 다름"; exit 1; }
+            rm -f "$P"/r1-duo-decision.json "$P"/*solution-plan.json "$P/solution-transcript.json" "$P"/design-r1-decide-transcript.json
+            cp "$P/plan-claude.json" "$STORE/"
+            cp "$P/r1-review-gemini.json" "$STORE/review-gemini.json"
+          elif [ "$STAGE" = draft ]; then
             # Claude 의 제안은 앞선 실행의 해결 방안을 그대로 쓴다
             mv "$P/solution-plan.json" "$P/plan-claude.json"
             cp "$P/plan-claude.json" "$STORE/"
@@ -137,7 +145,7 @@ jobs:
           prompt: "해결 방안을 검토하세요. 대상은 .issue/plan-gemini.json 이고 결과 파일은 .issue/review-gemini.json 입니다."
 
       - name: 초안 정하기
-        if: steps.prepare.outputs.stage == 'draft'
+        if: steps.prepare.outputs.stage != 'final'
         uses: kub938/kb-benchmark/.github/actions/design-step@eval/analysis-solution
         with:
           token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
