@@ -1,0 +1,67 @@
+name: Design Step
+description: 해결 방안을 나눠 만드는 Claude 단계 하나. 정한 파일만 보여 주고 결과와 실행 기록을 보관한다. 평가 브랜치 전용.
+inputs:
+  token: { required: true, description: Claude 토큰 }
+  github_token: { required: true, description: GitHub 토큰 }
+  name: { required: true, description: "실행 기록 이름. 예: r1-direction" }
+  skill: { required: true, description: 읽을 스킬 }
+  show: { default: "", description: 기본 자료에 더해 보여 줄 파일 }
+  out: { required: true, description: 만들어야 하는 결과 파일 }
+  prompt: { required: true, description: 할 일 }
+outputs:
+  decision:
+    description: 시니어의 결정
+    value: ${{ steps.check.outputs.decision }}
+runs:
+  using: composite
+  steps:
+    # 다른 단계의 결과가 섞여 보이지 않게 작업 폴더를 매번 새로 채운다
+    - shell: bash
+      env:
+        SKILL: ${{ inputs.skill }}
+        SHOW: ${{ inputs.show }}
+      run: |
+        rm -rf .issue .claude
+        mkdir -p .issue .claude/skills
+        cp -R "$TOOL/skills/$SKILL" .claude/skills/
+        for f in issue.json analysis.md manifest.json cause-review.json $SHOW; do cp "$STORE/$f" .issue/; done
+
+    - id: claude
+      uses: anthropics/claude-code-action@d5bb3f4e60fb9de377ffdd760488cd5aaa44232a
+      with:
+        claude_code_oauth_token: ${{ inputs.token }}
+        github_token: ${{ inputs.github_token }}
+        prompt: |
+          .claude/skills/${{ inputs.skill }}/SKILL.md 를 읽고 그대로 따라 이슈 #${{ env.ISSUE_NUMBER }} 의 ${{ inputs.prompt }}
+        claude_args: |
+          --model claude-sonnet-5-6
+          --permission-mode default
+          --allowedTools "Read,Write,Edit,Glob,Grep"
+          --disallowedTools "WebFetch,WebSearch,Bash,Monitor"
+
+    - if: always()
+      shell: bash
+      env:
+        LOG: ${{ steps.claude.outputs.execution_file }}
+        NAME: ${{ inputs.name }}
+      run: |
+        # 다음 Claude 단계가 같은 파일에 기록을 덮어쓰므로 옮겨 둔다
+        if [ -n "$LOG" ]; then cp "$LOG" "$RESULT/design-$NAME-transcript.json"; fi
+
+    - id: check
+      shell: bash
+      env:
+        NAME: ${{ inputs.name }}
+        OUT: ${{ inputs.out }}
+      run: |
+        set -euo pipefail
+        if ! git diff --quiet; then echo "::warning::$NAME 단계가 코드를 고쳐 되돌림"; git checkout -- .; fi
+        git clean -fdq # Claude 가 만든 임시 파일이 다음 단계에 보이지 않게 지운다
+        for f in $OUT; do
+          cp ".issue/$f" "$STORE/$f" || { echo "::error::$NAME 단계가 $f 를 만들지 못함"; exit 1; }
+          cp "$STORE/$f" "$RESULT/${NAME%%-*}-$f"
+          python3 "$TOOL/issue-resolution/check_design.py" "$STORE/$f"
+        done
+        rm -f "$STORE/solution-plan.json"
+        if [ -f .issue/solution-plan.json ]; then cp .issue/solution-plan.json "$STORE/"; fi
+        case " $OUT " in *" design-decision.json "*) echo "decision=$(jq -r .decision "$STORE/design-decision.json")" | tee -a "$GITHUB_OUTPUT" ;; esac

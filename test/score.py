@@ -142,15 +142,17 @@ def main():
         case = load(folder / "meta.json", {}).get("case") or folder.name[5:]
         pick, main_use, plan_use = (usage(load(folder / f, [])) for f in ("pick-transcript.json", "transcript.json", "solution-transcript.json"))
         extra = [usage(load(folder / f)) for f in ("verify-1-transcript.json", "revise-transcript.json", "verify-2-transcript.json") if (folder / f).exists()]
+        # 해결 방안을 여러 Claude 가 나눠 만든 실행의 나머지 단계. 비용과 시간은 해결 방안에 더한다
+        team = [usage(load(f)) for f in sorted(folder.glob("design-*-transcript.json"))]
         files = (load(folder / "manifest.json") or {}).get("files")
         # 보완 전 예측. 검증 단계가 없던 실행은 최종 예측과 같다
         before_review = (load(folder / "manifest-1.json") or {}).get("files", files)
         reviews = [load(folder / f"cause-review-{i}.json") for i in (1, 2) if (folder / f"cause-review-{i}.json").exists()]
         plan = (load(folder / "solution-plan.json") or {}).get("files")
-        ok = all(u["정상 종료"] for u in (pick, main_use, plan_use, *extra)) and isinstance(files, list) and isinstance(plan, list)
-        detail[case] = {"성공": ok, "모델": [u["모델"] for u in (pick, main_use, *extra, plan_use)], "버전": [u["버전"] for u in (pick, main_use, *extra, plan_use)],
+        ok = all(u["정상 종료"] for u in (pick, main_use, plan_use, *extra, *team)) and isinstance(files, list) and isinstance(plan, list)
+        detail[case] = {"성공": ok, "모델": [u["모델"] for u in (pick, main_use, *extra, *team, plan_use)], "버전": [u["버전"] for u in (pick, main_use, *extra, *team, plan_use)],
                         "검증 판정": [r["verdict"] for r in reviews],
-                        "막힌 도구": [t for u in (main_use, *extra, plan_use) for t in u["막힌 도구"]]}
+                        "막힌 도구": [t for u in (main_use, *extra, *team, plan_use) for t in u["막힌 도구"]]}
         if not ok:
             continue
         planned = [f["path"] for f in plan if not f.get("new")]
@@ -158,7 +160,7 @@ def main():
         reviewed = {k: spent[k] + sum(u[k] for u in extra) for k in USE}
         first[case] = {**score(case, before_review, truth, lines), **spent}
         analysis[case] = {**score(case, files, truth, lines), **reviewed}
-        solution[case] = {**score(case, planned, truth, lines), **{k: reviewed[k] + plan_use[k] for k in USE}}
+        solution[case] = {**score(case, planned, truth, lines), **{k: reviewed[k] + plan_use[k] + sum(u[k] for u in team) for k in USE}}
         detail[case] |= {"분석 예측": files, "해결 방안 예측": planned, "새 파일": [f["path"] for f in plan if f.get("new")],
                          "분석이 놓친 핵심 파일": missed_core(folder, case, files, lines),
                          "해결 방안이 놓친 핵심 파일": [f for f, n in lines[case].items() if n >= CORE_LINES and f not in planned],

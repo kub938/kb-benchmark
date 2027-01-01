@@ -1,0 +1,253 @@
+name: Eval Design Team
+
+# 앞선 평가 실행의 원인 분석을 그대로 쓰고, 해결 방안을 여러 Claude 가 나눠 만든다. 평가 브랜치 전용.
+# 방향 → 구현안 2개(서로 보지 못함) → 상대 구현안 반박 → 시니어 결정. 방향이 틀렸으면 방향부터 한 번만 다시 한다.
+# 결과는 Artifacts 에만 남긴다.
+on:
+  workflow_call:
+    inputs:
+      cases:
+        type: string
+        required: true
+      analysis_runs:
+        description: "케이스마다 분석을 가져올 실행 번호. 예: {\"c4\": \"123\"}"
+        type: string
+        required: true
+
+jobs:
+  run:
+    name: ${{ matrix.case }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        case: ${{ fromJSON(inputs.cases) }}
+    permissions:
+      contents: read
+      issues: read
+      actions: read
+    env:
+      TOOL: ${{ github.workspace }}/../issue-tool
+    steps:
+      - name: 앞선 분석 받기
+        uses: actions/download-artifact@v8
+        with:
+          name: eval-${{ matrix.case }}
+          run-id: ${{ fromJSON(inputs.analysis_runs)[matrix.case] }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/previous
+
+      - name: 분석한 커밋 찾기
+        id: code
+        run: |
+          P="$RUNNER_TEMP/previous"
+          echo "repo=$(jq -r .code_repo "$P/run.json")" >> "$GITHUB_OUTPUT"
+          echo "sha=$(jq -r .code_sha "$P/meta.json")" >> "$GITHUB_OUTPUT"
+
+      - name: 분석할 코드 받기
+        uses: actions/checkout@v6
+        with:
+          repository: ${{ steps.code.outputs.repo }}
+          ref: ${{ steps.code.outputs.sha }}
+          persist-credentials: false
+
+      - name: 스킬과 스크립트 받기
+        uses: actions/checkout@v6
+        with:
+          path: .tool
+          persist-credentials: false
+          sparse-checkout: |
+            .claude/skills
+            .github/issue-resolution
+          sparse-checkout-cone-mode: false
+
+      - name: 준비
+        run: |
+          if [ "$(find openmetadata-service/src/main openmetadata-ui/src/main -type f | wc -l)" -lt 5000 ]; then echo "::error::분석할 코드가 빠짐"; exit 1; fi
+          mkdir -p "$TOOL"
+          mv .tool/.claude/skills .tool/.github/issue-resolution "$TOOL/"
+          rm -rf .tool
+          # eval-analysis-solution.yml 과 똑같이 문서를 지운다
+          find . -path ./.git -prune -o \( -name .claude -o -name .mcp.json -o -name CLAUDE.md -o -name CLAUDE.local.md -o -name AGENTS.md \) -prune -exec rm -rf {} +
+          find . -path ./.git -prune -o \( -name GEMINI.md -o -name ARCHITECTURE.md -o -name DEVELOPER.md \) -type f -exec rm -f {} +
+          rm -rf .agents .gitar .github .cursor skills docs openspec eval-issues
+          find . -maxdepth 1 -name '*.md' ! -name README.md -delete
+          # 지운 상태를 기준으로 삼아, Claude 가 코드를 고치면 되돌린다
+          git add -A
+          printf '/.issue/\n/.claude/\n' >> .git/info/exclude
+          P="$RUNNER_TEMP/previous"; STORE="$RUNNER_TEMP/store"; RESULT="$RUNNER_TEMP/result"
+          mkdir -p "$STORE" "$RESULT"
+          # 앞선 실행의 해결 방안은 Claude 에게 보이지 않게 지운다
+          rm -f "$P/solution-plan.json" "$P/solution-transcript.json"
+          cp "$P/issue.json" "$P/analysis.md" "$P/manifest.json" "$STORE/"
+          REVIEW="$P/cause-review-2.json"; [ -f "$REVIEW" ] || REVIEW="$P/cause-review-1.json"
+          cp "$REVIEW" "$STORE/cause-review.json"
+          cp "$P"/* "$RESULT/"
+          rm -rf "$P"
+          { echo "STORE=$STORE"; echo "RESULT=$RESULT"; echo "ISSUE_NUMBER=$(jq -r .issue "$RESULT/meta.json")"; } >> "$GITHUB_ENV"
+
+      - name: 방향 정하기
+        uses: kub938/kb-benchmark/.github/actions/design-step@eval/analysis-solution
+        with:
+          token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          name: r1-direction
+          skill: issue-direction-planner
+          show: ""
+          out: direction.json
+          prompt: "해결 방향을 정하세요."
+
+      - name: 구현안 code
+        uses: kub938/kb-benchmark/.github/actions/design-step@eval/analysis-solution
+        with:
+          token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          name: r1-propose-code
+          skill: issue-design-proposer
+          show: "direction.json"
+          out: design-code.json
+          prompt: "구현안을 제안하세요. 역할은 code 이고 결과 파일은 .issue/design-code.json 입니다."
+
+      - name: 구현안 impact
+        uses: kub938/kb-benchmark/.github/actions/design-step@eval/analysis-solution
+        with:
+          token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          name: r1-propose-impact
+          skill: issue-design-proposer
+          show: "direction.json"
+          out: design-impact.json
+          prompt: "구현안을 제안하세요. 역할은 impact 이고 결과 파일은 .issue/design-impact.json 입니다."
+
+      - name: code 안 반박
+        uses: kub938/kb-benchmark/.github/actions/design-step@eval/analysis-solution
+        with:
+          token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          name: r1-challenge-code
+          skill: issue-design-challenger
+          show: "direction.json design-code.json"
+          out: challenge-code.json
+          prompt: "구현안을 반박하세요. 대상은 .issue/design-code.json 이고 관점은 impact 이며 결과 파일은 .issue/challenge-code.json 입니다."
+
+      - name: impact 안 반박
+        uses: kub938/kb-benchmark/.github/actions/design-step@eval/analysis-solution
+        with:
+          token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          name: r1-challenge-impact
+          skill: issue-design-challenger
+          show: "direction.json design-impact.json"
+          out: challenge-impact.json
+          prompt: "구현안을 반박하세요. 대상은 .issue/design-impact.json 이고 관점은 code 이며 결과 파일은 .issue/challenge-impact.json 입니다."
+
+      - name: 시니어 결정
+        id: decide1
+        uses: kub938/kb-benchmark/.github/actions/design-step@eval/analysis-solution
+        with:
+          token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          name: r1-decide
+          skill: issue-design-decider
+          show: "direction.json design-code.json design-impact.json challenge-code.json challenge-impact.json"
+          out: design-decision.json
+          prompt: "최종 해결 방안을 정하세요."
+
+      - name: 버린 방향 남기기
+        if: steps.decide1.outputs.decision == 'redirect'
+        run: cp "$STORE/direction.json" "$STORE/previous-direction.json"
+
+      - name: 방향 정하기 (다시)
+        if: steps.decide1.outputs.decision == 'redirect'
+        uses: kub938/kb-benchmark/.github/actions/design-step@eval/analysis-solution
+        with:
+          token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          name: r2-direction
+          skill: issue-direction-planner
+          show: "previous-direction.json design-decision.json"
+          out: direction.json
+          prompt: "해결 방향을 정하세요."
+
+      - name: 구현안 code (다시)
+        if: steps.decide1.outputs.decision == 'redirect'
+        uses: kub938/kb-benchmark/.github/actions/design-step@eval/analysis-solution
+        with:
+          token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          name: r2-propose-code
+          skill: issue-design-proposer
+          show: "direction.json"
+          out: design-code.json
+          prompt: "구현안을 제안하세요. 역할은 code 이고 결과 파일은 .issue/design-code.json 입니다."
+
+      - name: 구현안 impact (다시)
+        if: steps.decide1.outputs.decision == 'redirect'
+        uses: kub938/kb-benchmark/.github/actions/design-step@eval/analysis-solution
+        with:
+          token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          name: r2-propose-impact
+          skill: issue-design-proposer
+          show: "direction.json"
+          out: design-impact.json
+          prompt: "구현안을 제안하세요. 역할은 impact 이고 결과 파일은 .issue/design-impact.json 입니다."
+
+      - name: code 안 반박 (다시)
+        if: steps.decide1.outputs.decision == 'redirect'
+        uses: kub938/kb-benchmark/.github/actions/design-step@eval/analysis-solution
+        with:
+          token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          name: r2-challenge-code
+          skill: issue-design-challenger
+          show: "direction.json design-code.json"
+          out: challenge-code.json
+          prompt: "구현안을 반박하세요. 대상은 .issue/design-code.json 이고 관점은 impact 이며 결과 파일은 .issue/challenge-code.json 입니다."
+
+      - name: impact 안 반박 (다시)
+        if: steps.decide1.outputs.decision == 'redirect'
+        uses: kub938/kb-benchmark/.github/actions/design-step@eval/analysis-solution
+        with:
+          token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          name: r2-challenge-impact
+          skill: issue-design-challenger
+          show: "direction.json design-impact.json"
+          out: challenge-impact.json
+          prompt: "구현안을 반박하세요. 대상은 .issue/design-impact.json 이고 관점은 code 이며 결과 파일은 .issue/challenge-impact.json 입니다."
+
+      - name: 시니어 결정 (다시)
+        id: decide2
+        if: steps.decide1.outputs.decision == 'redirect'
+        uses: kub938/kb-benchmark/.github/actions/design-step@eval/analysis-solution
+        with:
+          token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          name: r2-decide
+          skill: issue-design-decider
+          show: "direction.json design-code.json design-impact.json challenge-code.json challenge-impact.json"
+          out: design-decision.json
+          prompt: "최종 해결 방안을 정하세요. 이번에는 방향을 다시 정할 수 없습니다."
+
+      - name: 해결 방안 형식 검사
+        run: python3 "$TOOL/issue-resolution/validate_solution_plan.py" . "$STORE/solution-plan.json"
+
+      - name: 실행 기록 모으기
+        if: always()
+        run: |
+          cp "$STORE/solution-plan.json" "$RESULT/" || true
+          # 채점은 마지막 결정을 해결 방안 단계의 기록으로 쓴다
+          for r in 2 1; do
+            if [ -f "$RESULT/design-r$r-decide-transcript.json" ]; then mv "$RESULT/design-r$r-decide-transcript.json" "$RESULT/solution-transcript.json"; break; fi
+          done
+
+      - name: 실행 기록 올리기
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: eval-${{ matrix.case }}
+          path: ${{ runner.temp }}/result
+          overwrite: true

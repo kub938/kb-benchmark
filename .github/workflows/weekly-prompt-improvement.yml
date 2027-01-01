@@ -11,6 +11,10 @@ on:
       analysis_runs:
         description: "넣으면 이 실행들의 분석으로 해결 방안만 다시 만든다. 예: {\"c4\": \"123\"}"
         default: ""
+      design_team:
+        description: "analysis_runs 의 분석으로 해결 방안을 여러 Claude 가 나눠 만든다"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -26,8 +30,16 @@ jobs:
     secrets: inherit
 
   solution-only:
-    if: github.ref == 'refs/heads/eval/analysis-solution' && inputs.analysis_runs != ''
+    if: github.ref == 'refs/heads/eval/analysis-solution' && inputs.analysis_runs != '' && !inputs.design_team
     uses: ./.github/workflows/eval-solution-only.yml
+    with:
+      cases: ${{ inputs.cases }}
+      analysis_runs: ${{ inputs.analysis_runs }}
+    secrets: inherit
+
+  design-team:
+    if: github.ref == 'refs/heads/eval/analysis-solution' && inputs.analysis_runs != '' && inputs.design_team
+    uses: ./.github/workflows/eval-design-team.yml
     with:
       cases: ${{ inputs.cases }}
       analysis_runs: ${{ inputs.analysis_runs }}
