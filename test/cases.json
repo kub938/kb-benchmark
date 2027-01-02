@@ -197,9 +197,9 @@
  },
  {
   "id": "c30",
-  "issue": 35879,
-  "base": "9fbd23c4b575830cdff52d2bca9236a22cef21c8",
-  "fix": "083060909",
-  "code_date": "2026-12-02"
+  "issue": 35382,
+  "base": "6415f46517c3a5f5a5d6e23f93b98c6bf43c84fd",
+  "fix": "4c1c56a7b",
+  "code_date": "2026-11-30"
  }
 ]

@@ -279,22 +279,9 @@
   "openmetadata-ui/src/main/resources/ui/src/components/DataProducts/DataProductsDetailsPage/DataProductsDetailsPage.component.tsx"
  ],
  "c30": [
-  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ContainerRepository.java",
-  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java",
-  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/GlossaryRepository.java",
-  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/QueryRepository.java",
-  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TeamRepository.java",
-  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/UsageRepository.java",
-  "openmetadata-service/src/main/java/org/openmetadata/service/search/SearchClient.java",
-  "openmetadata-service/src/main/java/org/openmetadata/service/search/SearchRepository.java",
-  "openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchEntityManager.java",
-  "openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/ContextFileIndex.java",
-  "openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/DashboardIndex.java",
-  "openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/DatabaseSchemaIndex.java",
-  "openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/MlModelIndex.java",
-  "openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/PipelineIndex.java",
-  "openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/QueryIndex.java",
-  "openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/UserIndex.java",
-  "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchEntityManager.java"
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/DataProductRepository.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/DomainRepository.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/GlossaryTermRepository.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/util/IntakeFormValidator.java"
  ]
 }
