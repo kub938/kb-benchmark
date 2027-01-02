@@ -1,0 +1,10 @@
+{
+ "base": "e00b7efae31f7f186da92efc85a27770d6ed15b8",
+ "issue": {
+  "number": 1027,
+  "title": "활동 기록이 삭제되지 않고 계속 쌓임",
+  "body": "## 문제\n엔티티가 바뀔 때마다 활동 기록이 `activity_stream` 테이블에 저장되는데, 오래된 기록이 전혀 지워지지 않는다. Data Retention 앱을 실행해도 이 테이블은 정리되지 않는다.\n\n이 테이블은 월별로 나누어 저장하도록 만들어졌지만, 월별 파티션은 하나도 생기지 않고 모든 행이 기본 파티션(PostgreSQL은 `activity_stream_default`, MySQL은 `p_max`)에만 쌓인다. 사용량이 많은 서버에서는 이 테이블이 빠르게 커진다.\n\n## 원하는 동작\n- 보관 기간이 지난 활동 기록이 정기적으로 지워진다. 이미 기본 파티션에 쌓인 기록도 정리된다.\n- 활동 기록의 보관 기간을 설정할 수 있다.\n\n## 재현\n1. 수집과 편집이 일어나는 서버를 한동안 운영한다.\n2. `SELECT COUNT(*) FROM activity_stream_default;`(PostgreSQL)를 실행하면 행이 계속 늘어난다.\n3. Data Retention 앱을 실행해도 행 수가 줄지 않는다.\n\n버전: 2.0.0-SNAPSHOT (main)",
+  "labels": [],
+  "url": ""
+ }
+}

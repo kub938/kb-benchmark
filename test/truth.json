@@ -185,5 +185,116 @@
   "openmetadata-service/src/main/java/org/openmetadata/service/search/SearchRepository.java",
   "openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchEntityManager.java",
   "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchEntityManager.java"
+ ],
+ "c21": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/apps/bundles/dataContracts/DataContractValidationApp.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/DataContractRepository.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/GovernanceDAOs.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/migration/mysql/v212/Migration.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/migration/postgres/v212/Migration.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/resources/data/DataContractResource.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/util/AsyncService.java",
+  "openmetadata-ui/src/main/resources/ui/src/components/DataContract/ContractDetailTab/ContractDetail.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/components/DataContract/ContractTab/ContractTab.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/components/DataContract/ODCSImportModal/ODCSImportModal.component.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/jsons/applicationSchemas/DataContractValidationApplication.json",
+  "openmetadata-ui/src/main/resources/ui/src/rest/contractAPI.ts",
+  "openmetadata-ui/src/main/resources/ui/src/utils/ApplicationSchemas/DataContractValidationApplication.json"
+ ],
+ "c22": [
+  "openmetadata-service/src/main/java/org/openmetadata/csv/CsvUtil.java",
+  "openmetadata-service/src/main/java/org/openmetadata/csv/EntityCsv.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java",
+  "openmetadata-service/src/main/resources/json/data/database/databaseCsvDocumentation.json",
+  "openmetadata-service/src/main/resources/json/data/databaseSchema/databaseSchemaCsvDocumentation.json",
+  "openmetadata-service/src/main/resources/json/data/databaseService/databaseServiceCsvDocumentation.json",
+  "openmetadata-service/src/main/resources/json/data/driveService/driveServiceCsvDocumentation.json",
+  "openmetadata-service/src/main/resources/json/data/entity/entityCsvDocumentation.json",
+  "openmetadata-service/src/main/resources/json/data/glossary/glossaryCsvDocumentation.json",
+  "openmetadata-service/src/main/resources/json/data/metric/metricCsvDocumentation.json",
+  "openmetadata-ui/src/main/resources/ui/src/components/Modals/ModalWithCustomProperty/ModalWithMarkdownEditor.interface.ts",
+  "openmetadata-ui/src/main/resources/ui/src/utils/CSV/CSVPureUtils.ts",
+  "openmetadata-ui/src/main/resources/ui/src/utils/CSV/CSVUtilsClassBase.tsx"
+ ],
+ "c23": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSLegacyQuality.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSOpenMetadataRules.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSTestCaseExporter.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSTestCaseMaterializer.java"
+ ],
+ "c24": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSExportService.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSFieldCoverage.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSPreservedFields.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSV22Mapper.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSV30Mapper.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSV31Mapper.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/datacontract/odcs/ODCSVersionAdapter.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/resources/data/DataContractResource.java"
+ ],
+ "c25": [
+  "openmetadata-ui-core-components/src/main/resources/ui/src/components/application/hover-card/hover-card.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityLineage/CanvasButtonPopover.component.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityLineage/CanvasEdgeRenderer.component.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/hooks/useCanvasEdgeRenderer.ts",
+  "openmetadata-ui/src/main/resources/ui/src/hooks/useCanvasMouseEvents.ts",
+  "openmetadata-ui/src/main/resources/ui/src/utils/CanvasButtonUtils.ts"
+ ],
+ "c26": [
+  "openmetadata-mcp/src/main/java/org/openmetadata/mcp/tools/CompanyContextTool.java",
+  "openmetadata-mcp/src/main/resources/json/data/mcp/tools.json",
+  "openmetadata-service/src/main/java/org/openmetadata/service/resources/context/ContextMemoryDocumentAccess.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/vector/AbstractVectorIndexService.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/vector/ElasticSearchVectorService.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/vector/OpenSearchVectorService.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/vector/VectorIndexService.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/vector/VectorSearchMemoryAccess.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/vector/VectorSearchQueryBuilder.java"
+ ],
+ "c27": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/apps/bundles/dataRetention/DataRetention.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ActivityAuditDAOs.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ActivityStreamRepository.java",
+  "openmetadata-service/src/main/resources/json/data/app/DataRetentionApplication.json",
+  "openmetadata-spec/src/main/resources/json/schema/entity/applications/configuration/internal/dataRetentionConfiguration.json",
+  "openmetadata-ui/src/main/resources/ui/src/jsons/applicationSchemas/DataRetentionApplication.json",
+  "openmetadata-ui/src/main/resources/ui/src/jsons/ingestionSchemas/application.json",
+  "openmetadata-ui/src/main/resources/ui/src/jsons/ingestionSchemas/applicationPipeline.json",
+  "openmetadata-ui/src/main/resources/ui/src/jsons/ingestionSchemas/workflow.json",
+  "openmetadata-ui/src/main/resources/ui/src/utils/ApplicationSchemas/DataRetentionApplication.json"
+ ],
+ "c28": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/alerting/content/template/handlebars/helpers/BuildEntityUrlHelper.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/util/EntityUrls.java",
+  "openmetadata-ui/src/main/resources/ui/src/components/integration/connections.module.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/constants/constants.ts",
+  "openmetadata-ui/src/main/resources/ui/src/pages/ServiceDetailsPage/ServiceDetailsPage.tsx"
+ ],
+ "c29": [
+  "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetHealthWidget/useAssetHealth.ts",
+  "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/DataAssetsHeader/DataAssetsHeader.component.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/components/DataContract/ContractDetailTab/ContractDetail.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/components/DataContract/ContractExecutionChart/ContractExecutionChart.component.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/components/DataContract/ContractTab/ContractTab.tsx",
+  "openmetadata-ui/src/main/resources/ui/src/components/DataProducts/DataProductsDetailsPage/DataProductsDetailsPage.component.tsx"
+ ],
+ "c30": [
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/ContainerRepository.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/EntityRepository.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/GlossaryRepository.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/QueryRepository.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TeamRepository.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/UsageRepository.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/SearchClient.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/SearchRepository.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/elasticsearch/ElasticSearchEntityManager.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/ContextFileIndex.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/DashboardIndex.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/DatabaseSchemaIndex.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/MlModelIndex.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/PipelineIndex.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/QueryIndex.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/indexes/UserIndex.java",
+  "openmetadata-service/src/main/java/org/openmetadata/service/search/opensearch/OpenSearchEntityManager.java"
  ]
 }

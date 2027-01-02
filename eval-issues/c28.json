@@ -1,0 +1,10 @@
+{
+ "base": "ff5c0eddf691f836e09042433f82a27aaa75ae88",
+ "issue": {
+  "number": 1028,
+  "title": "알림에 있는 수집 파이프라인 링크를 열면 빈 화면이 나옴",
+  "body": "## 문제\n수집 파이프라인 실패 같은 이벤트의 알림에 담긴 링크는 `/service/<서비스 종류>/<서비스>/ingestions`로 연결된다. 링크를 열면 서비스 화면의 머리말만 나오고, 선택된 탭 없이 본문이 비어 있다. 기본 템플릿을 쓰는 이메일과 Slack, Teams, Google Chat 알림에서 모두 생긴다.\n\n## 원하는 동작\n링크를 열면 그 서비스의 수집 에이전트 목록이 나온다.\n\n## 재현\n1. Settings → Notifications → Alerts에서 Source가 Ingestion Pipeline인 알림을 만들고, 이메일과 System Default Template을 고른다.\n2. 서비스 화면의 Agents에서 실패하는 에이전트를 실행한다.\n3. 받은 이메일의 링크를 누른다.\n\n버전: 2.0",
+  "labels": [],
+  "url": ""
+ }
+}

@@ -131,5 +131,75 @@
   "base": "6bd142fbb650709fe20582053874348a72bbd2e5",
   "fix": "d80aea0fb",
   "code_date": "2026-12-10"
+ },
+ {
+  "id": "c21",
+  "issue": 36658,
+  "base": "0b3571e2c34ac7f61d9b070372e036ff4e36bd76",
+  "fix": "e6d8a7c7d",
+  "code_date": "2026-12-09"
+ },
+ {
+  "id": "c22",
+  "issue": 39996,
+  "base": "13b8ead45edab93604acce518cd1575cf78dc019",
+  "fix": "2c72f9f35",
+  "code_date": "2026-12-07"
+ },
+ {
+  "id": "c23",
+  "issue": 39865,
+  "base": "35dd9247ec09e7f41e973078d15b45dc45748351",
+  "fix": "863db6f85",
+  "code_date": "2026-12-07"
+ },
+ {
+  "id": "c24",
+  "issue": 38981,
+  "base": "8dde69aa6cfc8b52b26a547748eb4bd54e6559b0",
+  "fix": "39c238bf2",
+  "code_date": "2026-12-07"
+ },
+ {
+  "id": "c25",
+  "issue": 38813,
+  "base": "62c52e0d792028e3876025d129423f11ad6a9885",
+  "fix": "13b8ead45",
+  "code_date": "2026-12-07"
+ },
+ {
+  "id": "c26",
+  "issue": 38205,
+  "base": "36c5214db3919ec49bfc3a8c589f7fcd9afa8ef1",
+  "fix": "2d0a37f92",
+  "code_date": "2026-12-04"
+ },
+ {
+  "id": "c27",
+  "issue": 30333,
+  "base": "e00b7efae31f7f186da92efc85a27770d6ed15b8",
+  "fix": "224ebfedd",
+  "code_date": "2026-12-04"
+ },
+ {
+  "id": "c28",
+  "issue": 39502,
+  "base": "ff5c0eddf691f836e09042433f82a27aaa75ae88",
+  "fix": "07c44b71e",
+  "code_date": "2026-12-02"
+ },
+ {
+  "id": "c29",
+  "issue": 39406,
+  "base": "51ae6e9e99ac5d9d08773f3365d1d89958af0f7a",
+  "fix": "72f8b9da4",
+  "code_date": "2026-12-02"
+ },
+ {
+  "id": "c30",
+  "issue": 35879,
+  "base": "9fbd23c4b575830cdff52d2bca9236a22cef21c8",
+  "fix": "083060909",
+  "code_date": "2026-12-02"
  }
 ]

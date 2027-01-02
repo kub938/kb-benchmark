@@ -1,0 +1,10 @@
+{
+ "base": "35dd9247ec09e7f41e973078d15b45dc45748351",
+ "issue": {
+  "number": 1023,
+  "title": "범위가 없는 행 수 테스트를 연결하면 데이터 계약을 ODCS로 내보낼 수 없음",
+  "body": "## 문제\n데이터 계약에 `minValue`와 `maxValue`가 모두 없는 `tableRowCountToBeBetween` 테스트가 연결되어 있으면 **Export as ODCS**가 계약 전체에 대해 400을 반환한다. 동적 기준(dynamic assertion)을 쓰는 행 수 테스트가 이렇게 저장된다.\n```\nCannot export ODCS v3.1.0: /schema/0/quality/0: must be valid to one and only one schema, but 0 are valid; ... required property 'mustBe' not found; ...\n```\n범위가 없는 `columnValuesToBeBetween` 테스트는 문제없이 내보내진다.\n\n## 원하는 동작\n계약이 내보내지고, 그 안에 행 수 테스트도 들어 있다.\n\n## 재현\n1. 동적 기준을 켠 **Table Row Count To Be Between** 테스트를 추가한다.\n2. 테이블의 데이터 계약에 연결한다.\n3. **Export as ODCS**를 누르면 400이 나온다.\n\n버전: main",
+  "labels": [],
+  "url": ""
+ }
+}

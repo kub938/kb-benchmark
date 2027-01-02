@@ -1,0 +1,10 @@
+{
+ "base": "36c5214db3919ec49bfc3a8c589f7fcd9afa8ef1",
+ "issue": {
+  "number": 1026,
+  "title": "MCP company context 질의가 문서에서 추출한 지식을 찾지 못함",
+  "body": "## 문제\nContext Center에 올린 문서에서 추출한 지식(knowledge pill)이 MCP의 company context를 `query`로 부를 때 나오지 않는다. 추출한 지식의 질문을 그대로 넣어도 `{\"returnedCount\": 0}`이 반환된다.\n\n추출 자체는 성공한다. 지식은 승인된 상태로 저장되고 임베딩도 들어 있으며, 공개 범위는 Entity다.\n- 같은 문장으로 검색 색인을 직접 조회하면 결과가 나온다.\n- 같은 사용자가 메타데이터 검색에서 contextMemory 타입으로 찾으면 모두 나온다.\n- company context를 `fqn`으로 부르면 내용이 모두 나온다.\n- 지식의 공개 범위를 Shared로 바꾸면 `query`로도 나온다.\n\n## 원하는 동작\ncompany context를 `query`로 부르면 문서에서 추출한 지식도 나온다.\n\n## 재현\n1. LLM과 LLM 메모리 추출을 켜고 채팅 모델을 설정한다.\n2. Context Center 문서에 5~6쪽짜리 텍스트 PDF를 올린다.\n3. 추출된 지식의 질문을 `query`로 넣어 company context를 부른다. `returnedCount`가 0이다.\n\n버전: 2.1.0rc2",
+  "labels": [],
+  "url": ""
+ }
+}
